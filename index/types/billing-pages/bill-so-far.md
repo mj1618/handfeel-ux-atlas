@@ -86,6 +86,7 @@ Each item is a block: name and amount, then what is included, used and what it w
 - [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - [Billing overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
+- Alternative to [Statement of the fees you paid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/statement-of-fees-you-paid.md) in Rates and fees pages: Your total for the month, then each fee: how often, at what rate, how much.
 
 ## Tested by agents, not by people
 

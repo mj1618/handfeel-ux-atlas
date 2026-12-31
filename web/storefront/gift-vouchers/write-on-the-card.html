@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write on the gift card itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 640px; margin-inline: auto; padding: 28px 16px 40px; display: grid; gap: 20px; } .gc { aspect-ratio: auto; min-height: 372px; padding: 32px; gap: 20px; border-radius: 20px; }
+.gc input, .gc textarea { width: 100%; min-width: 0; padding: 6px 10px; border: 1px dashed color-mix(in oklab, currentColor 60%, transparent); border-radius: var(--r-md); background: transparent; color: inherit; font: inherit; font-weight: var(--fw-medium); } .gc :is(input, textarea)::placeholder { color: inherit; opacity: 1; } .gc :is(input, textarea):hover { border-color: currentColor; } .gc :is(input, textarea):focus { outline: 2px solid currentColor; outline-offset: 1px; border-style: solid; } .gc :is(input, textarea)[aria-invalid="true"] { border: 2px solid currentColor; }
+.gc textarea { field-sizing: content; min-height: 92px; resize: none; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-regular); } .line { display: flex; align-items: center; gap: 4px; min-width: 0; } .line label { flex: none; padding-right: 10px; } .ends { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; } .ends .line { flex: 1 1 180px; } .price { display: flex; align-items: center; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); } .price input { width: 3.6ch; box-sizing: content-box; margin: 0 0 0 2px; padding: 2px 8px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.dress { display: flex; justify-content: center; gap: 12px; } .dot { width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; aspect-ratio: 1; cursor: pointer; } .dot > svg.pic { right: 6px; bottom: 6px; width: 32px; color: var(--gi, oklch(1 0 0)); } .dot.gc { min-height: 0; border-radius: 50%; } .dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.go { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 12px; align-items: start; } .go .ui-btn--primary { margin-top: 26px; } .msg { color: var(--bad); }
+@media (max-width: 640px) { .gc { padding: 22px; } .go { grid-template-columns: minmax(0, 1fr); } .go .ui-btn--primary { margin-top: 4px; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Write a Harbour Kitchen gift card</h1>
+  <form id="f" class="ui-stack ui-stack--lg" novalidate>
+    <div class="gc" id="card">
+      <div class="gc__top"><span>Harbour Kitchen</span><span>Gift card</span></div>
+      <div class="line"><label for="to">For</label><input id="to" placeholder="their name" autocomplete="off"></div>
+      <textarea id="words" maxlength="160" aria-label="Message" placeholder="Write your message here"></textarea>
+      <div class="ends"><div class="line"><label for="from">From</label><input id="from" placeholder="your name"></div><div class="price"><label for="sum" class="ui-sr">Amount in dollars, 20 to 500</label><span aria-hidden="true">$</span><input id="sum" inputmode="numeric" maxlength="3" value="100"></div></div>
+    </div>
+    <p class="ui-error" id="card-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="dress" role="group" aria-label="Design" id="dress"></div>
+    <div class="go"><div class="ui-field"><label class="ui-label" for="mail">Send to</label><input class="ui-input" id="mail" type="email" placeholder="name@company.example"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write a full email address</span></p></div><div class="ui-field"><label class="ui-label" for="day">On</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay">Pay $100</button></div>
+  </form>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sent" aria-labelledby="sent-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sent-t"></h2></div><div class="ui-dialog__body"><p id="sent-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* drawn for this demo */
+const PICS = { plate: '<circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="30"/><path d="M4 18v26a7 7 0 0 0 14 0V18M11 18v84M116 18c-8 6-9 30-4 40h4zv84"/>', lemon: '<circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><path d="M60 18v84M18 60h84M30 30l60 60M90 30L30 90"/>', leaf: '<path d="M14 106C6 50 46 10 108 12c4 60-34 100-94 94zM14 106L84 38M40 80V50M58 62V36M40 80h32M58 62h28"/>' };
+const pic = (k) => `<svg class="pic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICS[k]}</svg>`;
+const NAMES = { plate: 'Table', lemon: 'Lemon', leaf: 'Leaf' };
+$('#dress').innerHTML = Object.keys(PICS).map((k) => `<button class="gc dot" type="button" data-look="${k}" data-k="${k}" aria-label="${NAMES[k]}" aria-pressed="false">${pic(k)}</button>`).join('');
+const wear = (k) => { const c = $('#card'); c.dataset.look = k; $('.pic', c)?.remove(); c.insertAdjacentHTML('beforeend', pic(k)); $$('.dot').forEach((d) => d.setAttribute('aria-pressed', d.dataset.k === k)); };
+const sum = () => Number($('#sum').value) || 0, label = () => { $('#pay').textContent = sum() ? `Pay $${sum()}` : 'Pay'; };
+const grow = () => { if (CSS.supports('field-sizing', 'content')) return; const t = $('#words'); t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; };
+const cardError = () => { const bad = !$('#to').value.trim() ? ['to', 'Write who it is for, on the card'] : !$('#from').value.trim() ? ['from', 'Write who it is from, on the card'] : sum() < 20 || sum() > 500 ? ['sum', 'The amount can be $20 to $500'] : null; ['to', 'from', 'sum'].forEach((id) => $(`#${id}`).setAttribute('aria-invalid', bad?.[0] === id)); $('#card-e').hidden = !bad; $('#card-e span').textContent = bad?.[1] || ''; return bad?.[0]; };
+const mailError = () => { const bad = !/^\S+@\S+\.\S{2,}$/.test($('#mail').value.trim()); $('#mail-e').hidden = !bad; $('#mail').setAttribute('aria-invalid', bad); return bad && 'mail'; };
+$('#dress').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) wear(b.dataset.k); });
+$('#card').addEventListener('input', () => { label(); grow(); if (!$('#card-e').hidden) cardError(); }); $('#mail').addEventListener('input', () => { if (!$('#mail-e').hidden) mailError(); });
+$('#sum').addEventListener('focus', (e) => e.target.select());
+const done = () => { const v = $('#day-box').uiValue || '2026-12-28', now = v === ui.date.iso(ui.date.today()); $('#sent-t').textContent = now ? 'Your card is on its way' : `Your card arrives ${ui.date.text(ui.date.fromIso(v))}`; $('#sent-p').textContent = `$${sum()} for ${$('#to').value}, by email to ${$('#mail').value}${now ? '.' : ' at 9 am.'}`; ui.open('sent'); };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const a = cardError(), b = mailError(); if (a || b) return $(`#${a || b}`).focus(); if (!$('#day-box').uiValue) return $('#day').focus(); done(); });
+document.addEventListener('ui:state', () => { const s = ui.state; wear(s === 'default' ? 'leaf' : 'plate'); const full = s !== 'blank' && s !== 'errors'; $('#to').value = full ? 'Mei' : ''; $('#words').value = full ? 'Happy birthday, Mei. Dinner is on us.\nTake the table by the window.' : ''; $('#from').value = s === 'errors' ? '' : 'Daniel'; $('#mail').value = full ? 'mei@lindqvist.example' : ''; label(); grow(); if (s === 'errors') { cardError(); mailError(); } if (s === 'sent') queueMicrotask(done); });
+</script>
+</body>
+</html>

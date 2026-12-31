@@ -3,7 +3,7 @@
  "name": "Analytics report pages",
  "section": "dashboards",
  "job": "See what changed in the numbers and find the reason without asking an analyst.",
- "summary": "Whole report pages: overview, explorer, report menu, goals, metric tree, notebook and live view.",
+ "summary": "Whole report pages: overview, explorer, settings form, report menu, goals, metric tree, notebook, live view.",
  "usefulness": 60,
  "aka": [
   "web analytics page",
@@ -17,7 +17,11 @@
   "decomposition tree",
   "realtime report",
   "data explorer page",
-  "KPI scorecard"
+  "KPI scorecard",
+  "report settings form",
+  "report parameters",
+  "run report form",
+  "report filters before running"
  ],
  "tags": [
   "analytics",
@@ -65,6 +69,11 @@
    "if": "A launch or a sale is being watched as it happens",
    "use": "live-view",
    "because": "The last minutes, today, and each device beside its usual rate are there without a press. It does not say why."
+  },
+  {
+   "if": "A report is printed, sent on or slow to count, with the same settings each time",
+   "use": "settings-then-report",
+   "because": "Everything is chosen before it runs once, and saved settings repeat last month’s report in two presses."
   }
  ],
  "compare": {
@@ -132,6 +141,14 @@
     "Yes, but it changes",
     "None",
     "Good"
+   ],
+   "settings-then-report": [
+    "A form and a sketch",
+    "Several: choose, run, change",
+    "Good, within the form",
+    "Yes, with a saved set",
+    "Saved sets with clear names",
+    "Good, form then report"
    ]
   }
  },
@@ -145,7 +162,8 @@
   "A small line inside every figure",
   "Coloured or plain changes",
   "Sending the page by email every Monday",
-  "Currency, week start and time zone"
+  "Currency, week start and time zone",
+  "Settings above the report, at its side, or in a panel that opens"
  ],
  "pitfalls": [
   "Today counts as a full day, so every morning looks like a disaster. End the period yesterday, or compare up to the same minute.",
@@ -158,7 +176,8 @@
   "A filter stays on without being seen, and somebody quotes the wrong figure. Keep it in view with a way to take it off.",
   "What the company did is missing from the chart. A mark on the day of the new checkout answers most questions.",
   "Empty charts with zeros before the first data. Say when figures will start to show.",
-  "Back leaves the page after somebody pressed three rows. Let it take off the last filter, report or split, and keep every choice in the address."
+  "Back leaves the page after somebody pressed three rows. Let it take off the last filter, report or split, and keep every choice in the address.",
+  "The settings have changed and the figures have not, and nothing says so. Mark old figures until the report is updated."
  ],
  "usedIn": [
   "analytics-screen",
@@ -177,7 +196,8 @@
   "report-library-pages",
   "report-builders",
   "empty-states",
-  "loading"
+  "loading",
+  "financial-reports"
  ],
  "sources": [
   {
@@ -274,6 +294,30 @@
    "publisher": "Datadog",
    "howUsed": "Text and live graphs one after the other, written together from templates and used for investigations and reviews after an incident.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How report configuration works",
+   "url": "https://docs.stripe.com/reports/options",
+   "publisher": "Stripe",
+   "howUsed": "Date range, currency and columns are chosen before a report; it starts with the month before.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Paginated report parameters in Report Builder",
+   "url": "https://learn.microsoft.com/en-us/sql/reporting-services/report-design/report-parameters-report-builder-and-report-designer",
+   "publisher": "Microsoft",
+   "howUsed": "Parameters decide which data a report holds and how it is presented.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dashboard filters",
+   "url": "https://www.metabase.com/docs/latest/dashboards/filters",
+   "publisher": "Metabase",
+   "howUsed": "Large pages can wait until all filters are set, and then refresh once.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -534,7 +578,12 @@
     "crm",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "analytics-report-pages/settings-then-report",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/analytics-report-pages/report-menu.html",
    "preview": "web/dashboards/analytics-report-pages/previews/report-menu.jpg",
    "previewSize": [
@@ -666,11 +715,11 @@
      "as": "alternative"
     },
     {
-     "ref": "tree-tables/two-directions",
+     "ref": "analytics-report-pages/settings-then-report",
      "as": "alternative"
     },
     {
-     "ref": "analytics-report-pages/analysis-notebook",
+     "ref": "tree-tables/two-directions",
      "as": "alternative"
     }
    ],
@@ -681,6 +730,140 @@
     900
    ],
    "previewPhone": "web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg"
+  },
+  {
+   "id": "settings-then-report",
+   "name": "Report settings form",
+   "usefulness": 60,
+   "origin": "sourced",
+   "idea": "Choose dates, limits, columns and layout in a form. The report runs when you press Run.",
+   "bestFor": "Reports that are printed, sent to an accountant or slow to count, and are run with the same settings every month",
+   "avoidWhen": "People are exploring and want an answer after every press. Use the metric explorer",
+   "tradeoffs": {
+    "gains": [
+     "Nothing is counted until everything is chosen, so a slow report runs once",
+     "Saved settings bring back last month’s report in two presses",
+     "Page layout and columns are part of the report, so it prints as planned",
+     "The settings stand under the title in words, also on paper"
+    ],
+    "costs": [
+     "A form stands before the first figure",
+     "You must know which settings answer your question",
+     "Changing one thing takes three presses: open, change, update"
+    ]
+   },
+   "seenIn": [
+    "Stripe reports",
+    "Microsoft Report Builder",
+    "Metabase (filters applied together)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title “Sales report” and one line: choose what to count and how it looks, then run it",
+     "Saved settings: a menu button with the name of the set in use. “Save these settings” appears beside it once something differs",
+     "What to count: Period, Dates, Compare with, One row for each, Device, State",
+     "How it looks: Columns (tick boxes), Layout (Table, or Chart and table), On paper (Upright, Sideways)",
+     "Run report, and beside it what will come: “8 rows and a total, 1 page”",
+     "At the right a sketch of the page with title, dates, chart shape and columns, but no figures",
+     "After running: the report’s name, its settings in one sentence, Change settings, CSV, Print, then chart and table with a total row"
+    ],
+    "flow": [
+     "The form opens with the settings used last, so Run report works at once",
+     "Every change redraws the sketch and the line about its size. Nothing is counted yet",
+     "Press Run report or Enter in a field: the form goes away and the report takes the whole width",
+     "Press Change settings: the same form opens beside the report, in one column",
+     "Change something: a line over the figures says they still have the old settings. The figures stay readable",
+     "Press Update report to count again. Cancel, the cross or Escape puts the settings back to those of the report",
+     "Pick a saved set to fill the whole form. Save these settings asks only for a name"
+    ],
+    "behaviour": [
+     "Period and Dates are one setting. A period fills the dates; typing dates that match no period turns the period to “Own dates”",
+     "Dates take “1 oct to 31 oct”. The last day is yesterday, because today is not complete",
+     "A saved set keeps the period, not the dates: “Last month” is counted from the day it runs. Own dates stay as they are, and the dialog says so",
+     "Saving under an existing name replaces that set, with Undo. “Standard” cannot be replaced",
+     "The report is named by its first measure and its rows: “Sales by source”",
+     "Up to 120 days are counted at once with a busy button. Above that a bar shows the days counted, with Stop. Stop leads back to the form or to the report before",
+     "Long reports show 40 rows and “Show all 365 rows”. Print and CSV always take all",
+     "Column heads sort. The total row stays last",
+     "Print uses the chosen page direction and leaves out buttons and the panel"
+    ],
+    "states": [
+     "Default: the form with the sketch",
+     "Report: figures at full width, settings in a sentence",
+     "Changing: form beside the report, line about old settings, Update report",
+     "Long run: progress over 730 days with Stop",
+     "Wrong dates: “Yesterday, 27 December, is the last full day” under the field. Run puts the focus there",
+     "No column ticked: “Choose at least one column”",
+     "Nothing found: says so and offers Change settings"
+    ],
+    "keyboard": [
+     "Enter in any field: run or update",
+     "Tab goes through the settings in reading order",
+     "Escape in the side panel: close it and keep the report as it was",
+     "Arrow keys in the menu of saved settings and in the calendar"
+    ],
+    "phone": "One column of fields with Run report and the size in a bar at the bottom. The sketch comes after the form. Change settings replaces the report with the form, with Update report and Cancel in the bar. The table becomes one card per row with the other columns in a second line.",
+    "a11y": [
+     "The settings are a real form in two groups with legends",
+     "After running, the focus goes to the report’s title and the number of rows is announced",
+     "The change to old figures is announced once, not at every key",
+     "The sketch is hidden from screen readers; the line about rows and pages says the same"
+    ],
+    "copy": [
+     "“Run report” the first time, “Update report” after that. Not Submit or Apply",
+     "“One row for each” instead of Group by or Dimension",
+     "“Standard, changed” as the name of a set that differs",
+     "“8 rows and a total, 1 page. Takes a few seconds” before running"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The form fills the screen, Run stands at the bottom, and Change settings swaps the report for the form"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A saved set runs on the first of the month and arrives as a PDF"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Run last month for the accountant”: a saved set by its name"
+    }
+   ],
+   "alternatives": [
+    "metric-explorer",
+    "report-menu",
+    "financial-reports",
+    "report-builders",
+    "date-ranges"
+   ],
+   "states": [
+    "default",
+    "report",
+    "changing",
+    "long-run",
+    "wrong-dates"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "analytics",
+    "commerce",
+    "hr",
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/analytics-report-pages/settings-then-report.html",
+   "preview": "web/dashboards/analytics-report-pages/previews/settings-then-report.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/dashboards/analytics-report-pages/previews/settings-then-report-phone.jpg"
   },
   {
    "id": "goals-scorecard",

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI code generator with changes to review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the app that gets built: the same in every option of this type */
+  .app { container-type: inline-size; background: var(--surface); color: var(--text); overflow: auto; min-width: 0; } .app__in { display: grid; gap: var(--sp-6); max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-10); }
+  .app h2, .app h3 { margin: 0; } .app h2 { font-size: var(--fs-24); line-height: 32px; } .app h3 { font-size: var(--fs-16); line-height: 24px; } .app p { margin: 0; }
+  .app .ui-segment { justify-self: start; }
+  .app__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .app__left b { font-size: var(--fs-20); }
+  .app form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: end; } .app form > .ui-btn, .app form > .full { justify-self: start; } .app form > .full { grid-column: 1 / -1; justify-self: stretch; }
+  .app ul.reqs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .app ul.reqs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .app .reqs .ui-two { flex: 1 1 150px; } .app .reqs .acts { display: flex; gap: var(--sp-2); }
+  .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .month > span { text-align: center; font-size: var(--fs-12); color: var(--text-muted); } .month button { min-height: 44px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .month button:disabled { color: var(--text-muted); background: var(--surface-2); cursor: default; } .month button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; } .month .away { box-shadow: inset 0 -4px 0 var(--warn); }
+  @container (max-width: 560px) { .app form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .app form > .wide { grid-column: 1 / -1; } .app form > .ui-btn { grid-column: 1 / -1; justify-self: stretch; } }
+  [tabindex="-1"]:focus { outline: 0; }
+  /* the conversation */
+  .turn { display: grid; gap: var(--sp-3); } .said { justify-self: end; max-width: 90%; margin: 0; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; } .reply { margin: 0; line-height: 1.5; }
+  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; } .ask textarea { display: block; width: 100%; min-height: 52px; max-height: 176px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; } .ask__foot { display: flex; justify-content: flex-end; }
+  .steps { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .steps li { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .steps .is-now { color: var(--text); } .steps i, .steps svg, .steps .ui-spinner { flex: none; } .steps .dot { width: 16px; text-align: center; }
+  .desk { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100dvh; } .side { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-right: 1px solid var(--line); min-width: 0; min-height: 0; } .talk { overflow-y: auto; padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-5); align-content: start; } .side form { margin: var(--sp-3); }
+  .files { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .files button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 44px; padding: var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .files button:hover { background: var(--wash-1); } .files [aria-current] { background: var(--wash-accent); } .files span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .plus { color: var(--good); } .minus { color: var(--bad); } .files .off { text-decoration: line-through; color: var(--text-muted); }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px minmax(0, 1fr) auto; min-width: 0; min-height: 0; } .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-4); border-bottom: 1px solid var(--line); } .bar .path { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .code { overflow: auto; background: var(--surface); } .code table { border-collapse: collapse; min-width: 100%; font-family: var(--font-mono); font-size: var(--fs-13); line-height: 22px; } .code td { padding: 0 var(--sp-3) 0 0; white-space: pre; } .code td:first-child { width: 48px; padding: 0 var(--sp-2); text-align: right; color: var(--text-muted); user-select: none; } .code td:nth-child(2) { width: 16px; padding: 0; user-select: none; } .code .add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .code .del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .code .err td { box-shadow: inset 0 -2px 0 var(--bad); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .foot p { display: flex; align-items: center; gap: var(--sp-2); margin: 0; flex: 1 1 200px; } .ok { color: var(--good); } .bad { color: var(--bad); } [hidden] { display: none !important; }
+  @media (max-width: 860px) { .desk { display: block; height: auto; } .side { border: 0; } .talk { padding-bottom: 0; } .side form { margin: var(--sp-3) var(--sp-4) 0; } .ask textarea { min-height: 28px; } .code { max-height: 380px; } .main { margin-top: var(--sp-4); border-top: 1px solid var(--line); grid-template-rows: 52px auto auto; } .foot { position: sticky; bottom: 0; background: var(--surface); } .bar .path { display: none; } }
+</style>
+</head>
+<body>
+<div class="desk"><section class="side" aria-label="Request"><div class="talk" id="talk"></div><form class="ask" id="f"><textarea id="q" rows="2" aria-label="What should change in the code?" placeholder="What should change?"></textarea><div class="ask__foot"><button class="ui-btn ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form></section>
+  <main class="main"><div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="tabs"><button aria-pressed="true" data-value="code">Changes</button><button aria-pressed="false" data-value="app">Preview</button></span><span class="path" id="path"></span><span class="ui-row" id="file-acts"><button class="ui-btn ui-btn--sm ui-btn--ghost" id="copy">Copy</button><button class="ui-btn ui-btn--sm" id="undo1"></button></span></div>
+    <div class="code" id="code" tabindex="0" role="region" aria-label="Changes in the file"></div><div id="app" hidden></div>
+    <div class="foot" id="foot"></div></main></div>
+<script>
+/* the app that gets built: leave requests for one firm. The same in every option of this type, and it really works */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], short = s => { const [, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}`; };
+const workDays = (a, b) => { let n = 0; for (let d = ui.date.fromIso(a); ui.date.iso(d) <= b && n < 99; d = ui.date.addDays(d, 1)) if (d.getDay() % 6) n++; return n; }, daysText = n => n === 1 ? '1 day' : n + ' days';
+const requests = () => [{ who: 'Priya Raghunathan', from: '2027-01-11', to: '2027-01-15', kind: 'Annual leave', state: 'waiting' }, { who: 'Tom Beckett', from: '2027-01-25', to: '2027-01-25', kind: 'Moving house', state: 'waiting' }, { who: 'me', from: '2027-01-04', to: '2027-01-06', kind: 'Annual leave', state: 'waiting' }, { who: 'me', from: '2026-11-23', to: '2026-11-27', kind: 'Annual leave', state: 'approved' }];
+/* v: layout form | calendar | steps, and which parts are there */
+let apps = 0;
+function leaveApp(el, v) {
+  const id = 'app' + ++apps, data = requests(); let page = v.page || 'ask', step = 0, from = '', to = '', kind = 'Annual leave', saying = '';
+  const range = r => r.from === r.to ? short(r.from) : `${short(r.from)} to ${short(r.to)}`, left = () => 12 - data.filter(r => r.who === 'me' && r.from > '2026-12').reduce((n, r) => n + (r.state === 'declined' ? 0 : workDays(r.from, r.to)), 0);
+  const badge = r => r.state === 'approved' ? '<span class="ui-status ui-status--done">Approved</span>' : r.state === 'declined' ? '<span class="ui-status ui-status--stopped">Declined</span>' : '<span class="ui-status ui-status--part">Waiting</span>';
+  const dateBox = (k, label, val) => `<div class="ui-field" data-part="${label} field"><label class="ui-label" for="${id}${k}">${label}</label><div class="ui-control" data-ui-date data-k="${k}"><input class="ui-input" id="${id}${k}" data-min="2026-12-28" ${val ? `data-value="${val}"` : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>`;
+  const kinds = `<div class="ui-field wide" data-part="Kind of leave"><label class="ui-label" for="${id}k">Kind</label><span class="ui-select"><select id="${id}k" data-k="kind">${['Annual leave', 'Sick leave', 'Moving house', 'Other'].map(k => `<option ${k === kind ? 'selected' : ''}>${k}</option>`).join('')}</select></span></div>`;
+  const month = () => `<div class="month" data-part="Calendar" role="group" aria-label="January 2027">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => `<span aria-hidden="true">${d}</span>`).join('')}${'<i></i>'.repeat(4)}${Array.from({ length: 31 }, (_, i) => { const iso = `2027-01-${String(i + 1).padStart(2, '0')}`, off = (i + 4) % 7 > 4, away = data.some(r => r.who !== 'me' && r.state !== 'declined' && r.from <= iso && iso <= r.to); return `<button type="button" data-d="${iso}" class="${away && !off ? 'away' : ''}" ${off ? 'disabled' : ''} aria-label="${i + 1} January${away ? ', somebody is away' : ''}" aria-pressed="${!!from && iso >= from && iso <= (to || from)}">${i + 1}</button>`; }).join('')}</div>`;
+  const mine = () => `<div class="ui-stack ui-stack--sm"><h3 data-part="Heading">Your requests</h3><ul class="reqs" data-part="List of requests">${data.filter(r => r.who === 'me').map(r => `<li><span class="ui-two"><span>${range(r)}</span><small>${r.kind}, ${daysText(workDays(r.from, r.to))}</small></span>${badge(r)}</li>`).join('')}</ul></div>`;
+  const away = () => v.broken ? '<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Who is away did not load</p></div></div>' : `<div class="ui-stack ui-stack--sm"><h3>Who is away in January</h3><ul class="reqs">${data.filter(r => r.who !== 'me' && r.state !== 'declined').map(r => `<li><span>${r.who}</span><span class="ui-muted">${range(r)}</span></li>`).join('')}</ul></div>`;
+  function ask() {
+    const note = saying ? `<p class="full" role="status">${saying}</p>` : '', send = `<button class="ui-btn ui-btn--primary" data-part="Send button">Send request</button>`;
+    if (v.layout === 'calendar') return month() + `<p class="ui-muted ui-small">A line under a day: somebody is away.</p><form novalidate>${kinds}<p class="wide" style="align-self:center">${from ? `${range({ from, to: to || from })}, <b>${daysText(workDays(from, to || from))}</b>` : 'Press the first and the last day'}</p>${send}${note}</form>` + (v.list ? mine() : '');
+    if (v.layout === 'steps') return `<form novalidate>${note || [`<div class="full"><h3>When is your first day off?</h3></div><div class="full">${dateBox('from', 'First day', from)}</div>`, `<div class="full"><h3>And the last?</h3></div><div class="full">${dateBox('to', 'Last day', to || from)}</div>`, `<div class="full"><h3>What is it for?</h3></div><div class="full">${kinds}</div>`][step]}${note ? '<button class="ui-btn" type="button" data-again>Ask for more</button>' : `<button class="ui-btn ui-btn--primary">${step === 2 ? 'Send request' : 'Next'}</button>`}</form>${note ? '' : `<p class="ui-muted ui-small">Question ${step + 1} of 3</p>`}` + (v.list ? mine() : '');
+    return `<form novalidate>${dateBox('from', 'First day', from)}${dateBox('to', 'Last day', to)}${kinds}${send}${note}</form>` + (v.cal ? month() : '') + (v.team ? away() : '') + (v.list === false ? '' : mine());
+  }
+  const decide = () => { const l = data.filter(r => r.who !== 'me' && r.state === 'waiting'); return l.length ? `<ul class="reqs">${l.map(r => `<li data-i="${data.indexOf(r)}"><span class="ui-two"><span>${r.who}</span><small>${range(r)}, ${r.kind.toLowerCase()}</small></span><span class="acts"><button class="ui-btn ui-btn--sm" data-yes>Approve</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-no>Decline</button></span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing is waiting for you.</p>'; };
+  function draw() {
+    const n = data.filter(r => r.who !== 'me' && r.state === 'waiting').length;
+    el.innerHTML = `<div class="app__in"><div class="app__top"><h2 data-part="Title">${page === 'ask' ? 'Ask for leave' : 'To approve'}</h2>${v.left && page === 'ask' ? `<p class="app__left" data-part="Days left"><b>${left()}</b> days left</p>` : ''}</div>${v.approve === false ? '' : `<span class="ui-segment" role="group" aria-label="Page" data-part="Menu"><button type="button" aria-pressed="${page === 'ask'}" data-value="ask">My leave</button><button type="button" aria-pressed="${page === 'decide'}" data-value="decide">To approve ${n || ''}</button></span>`}${page === 'ask' ? ask() : decide()}</div>`;
+    v.after?.(el);
+  }
+  el.classList.add('app');
+  el.onclick = e => { const d = e.target.closest('[data-d]'), li = e.target.closest('[data-i]'); if (d) { const x = d.dataset.d; saying = ''; if (!from || to || x < from) { from = x; to = ''; } else to = x; draw(); $(`[data-d="${x}"]`, el).focus(); } if (li && e.target.closest('button')) { data[li.dataset.i].state = e.target.closest('[data-yes]') ? 'approved' : 'declined'; draw(); ($('.reqs button', el) || $('[data-value="decide"]', el)).focus(); } if (e.target.closest('[data-again]')) { saying = ''; step = 0; from = to = ''; draw(); } };
+  const onPick = e => { const k = e.target.dataset?.k; if (k === 'from') { from = e.detail.value || ''; if (to && to < from) to = ''; } else if (k === 'to') to = e.detail.value || ''; else if (['ask', 'decide'].includes(e.detail?.value)) { page = e.detail.value; saying = ''; draw(); $(`[data-value="${page}"]`, el).focus(); } };
+  el.addEventListener('ui:change', onPick); el.onchange = e => { if (e.target.dataset.k === 'kind') kind = e.target.value; };
+  el.onsubmit = e => { e.preventDefault(); const miss = $('[data-ui-date] input', el);
+    if (v.layout === 'steps' && step < 2) { if (!(step ? to || from : from)) return miss.focus(); if (step && !to) to = from; step++; return draw(); }
+    if (!from) return (miss || $('[data-d]:not(:disabled)', el)).focus(); if (!to || to < from) to = from; const n = workDays(from, to);
+    if (v.block && n > left()) { saying = `<span class="ui-error"><i data-ui-icon="alert sm"></i><span>That is ${daysText(n)}, and you have ${left()} left</span></span>`; return draw(); }
+    data.unshift({ who: 'me', from, to, kind, state: 'waiting' }); saying = `<b>Sent.</b> ${range({ from, to })}, ${daysText(n)}. ${v.decider || 'Your manager'} decides.`; from = to = ''; step = 0; draw(); };
+  draw(); return { draw, stop() { el.removeEventListener('ui:change', onPick); el.onclick = el.onchange = el.onsubmit = null; } };
+}
+/* first letter of each line: + new, - gone, blank as before */
+const FILES = [{ path: 'app/leave/page.tsx', src: ` import { LeaveForm } from "./leave-form";
+ import { RequestList } from "./request-list";
++import { daysLeft } from "@/lib/days-left";
+ 
+ export default async function LeavePage() {
+   const person = await currentPerson();
+   const requests = await requestsOf(person.id);
++  const left = daysLeft(person.daysPerYear, requests);
+ 
+   return (
+     <main>
+-      <h1>Ask for leave</h1>
++      <header>
++        <h1>Ask for leave</h1>
++        <p><strong>{left}</strong> days left</p>
++      </header>
+       <LeaveForm />
+       <RequestList requests={requests} />
+     </main>
+   );
+ }` }, { path: 'lib/days-left.ts', src: `+import { workDays } from "./work-days";
++import type { Request } from "./types";
++
++/** Days a person can still take this year. Declined requests do not count. */
++export function daysLeft(perYear: number, requests: Request[]) {
++  const used = requests
++    .filter((r) => r.state !== "declined")
++    .reduce((sum, r) => sum + workDays(r.from, r.to), 0);
++
++  return perYear - used;
++}` }, { path: 'lib/days-left.test.ts', src: `+import { expect, test } from "vitest";
++import { daysLeft } from "./days-left";
++
++const week = { from: "2027-01-11", to: "2027-01-15" };
++
++test("a waiting request already counts", () => {
++  expect(daysLeft(20, [{ ...week, state: "waiting" }])).toBe(15);
++});
++
++test("a declined request gives the days back", () => {
++  expect(daysLeft(20, [{ ...week, state: "declined" }])).toBe(20);
++});` }];
+const BAD = '    .filter((r) => r.state !== "declined")', count = (f, c) => f.src.split('\n').filter(l => l[0] === c).length;
+let cur = 0, off = new Set(), phase = 'review', tab = 'code', timer = 0, shownLines = 1e9, say = 'The page now shows the days left. The sum is in its own file, with two tests.';
+function talk() { $('#talk').innerHTML = `<div class="turn"><p class="said">Show how many days people have left</p>${phase === 'writing' ? `<p class="reply ui-row"><span class="ui-spinner ui-spinner--sm"></span>Writing ${FILES[cur].path}</p>` : `<p class="reply">${say}</p>`}</div><ul class="files" aria-label="Changed files">${FILES.filter((f, i) => phase !== 'writing' || i <= cur).map((f, i) => `<li><button data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}><span class="${off.has(i) ? 'off' : ''}">${f.path}</span>${off.has(i) ? '<span class="ui-small">Undone</span>' : `<span class="ui-num ui-small"><span class="plus">+${count(f, '+')}</span>${count(f, '-') ? ` <span class="minus">−${count(f, '-')}</span>` : ''}</span>`}</button></li>`).join('')}</ul>`; }
+function code() { const f = FILES[cur], undone = off.has(cur); let n = 0; const lines = f.src.split('\n').filter(l => undone ? l[0] !== '+' : true).slice(0, shownLines); $('#path').textContent = f.path;
+  $('#code').innerHTML = undone && !lines.length ? '<div class="ui-empty"><h3>This new file will not be added</h3></div>' : `<table><tbody>${lines.map(l => { const t = l[0], gone = t === '-' && !undone; if (!gone) n++; const err = phase === 'test-fails' && cur === 1 && l.includes('!== "declined"'); return `<tr class="${t === '+' ? 'add' : gone ? 'del' : ''}${err ? ' err' : ''}"><td>${gone ? '' : n}</td><td>${t === '+' ? '+' : gone ? '−' : ''}</td><td>${E(err ? l.slice(1).replace('!==', '===') : l.slice(1)) || ' '}</td></tr>`; }).join('')}</tbody></table>`;
+  $('#undo1').textContent = undone ? 'Put it back' : 'Undo this file'; }
+const needs = () => !off.has(1) ? '' : !off.has(0) ? 'page.tsx' : !off.has(2) ? 'days-left.test.ts' : '';
+function foot() { const kept = FILES.length - off.size; $('#foot').innerHTML = phase === 'writing' ? '<p class="ui-muted">Nothing is saved until you keep it.</p><button class="ui-btn" data-a="stop">Stop</button>' : phase === 'checking' ? '<p><span class="ui-spinner ui-spinner--sm"></span>Running 16 tests</p>' : phase === 'test-fails' ? `<p class="bad">${ui.icon('x-circle', 'sm')}<span>1 of 16 tests fails: a declined request gives the days back</span></p><span class="ui-row"><button class="ui-btn" data-a="keep">Keep anyway</button><button class="ui-btn ui-btn--primary" data-a="fix">Fix it</button></span>` : phase === 'kept' ? `<p>${ui.icon('check', 'sm')}<span>Saved as “Show days left”</span></p><button class="ui-btn" data-a="unkeep">Undo</button>` : phase === 'dropped' ? '<p>All changes undone. The code is as it was.</p><button class="ui-btn" data-a="unkeep">Put them back</button>' : `<p>${needs() ? `<span class="bad">${needs()} needs days-left.ts</span>` : `<span class="ok">${ui.icon('check-circle', 'sm')}</span><span>All ${off.has(2) ? 14 : 16} tests pass</span>`}</p><span class="ui-row"><button class="ui-btn ui-btn--ghost" data-a="drop">Undo all</button><button class="ui-btn ui-btn--primary" data-a="keep" ${kept && !needs() ? '' : 'disabled'}>Keep ${kept === 1 ? '1 file' : kept + ' files'}</button></span>`;
+  $('#undo1').hidden = !['review', 'test-fails'].includes(phase); }
+function show() { $('#code').hidden = tab !== 'code'; $('#app').hidden = tab !== 'app'; $('#file-acts').hidden = tab !== 'code'; $('#path').style.visibility = tab === 'code' ? '' : 'hidden'; $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === tab))); if (tab === 'app') { const b = document.createElement('div'); b.id = 'app'; $('#app').replaceWith(b); leaveApp(b, { left: !off.has(0) && phase !== 'dropped' }); } }
+const draw = () => { talk(); code(); foot(); show(); };
+function write(hold) { phase = 'writing'; tab = 'code'; cur = 0; off = new Set(); shownLines = hold ? 9 : 1; draw(); if (hold) return; timer = setInterval(() => { shownLines++; if (shownLines > FILES[cur].src.split('\n').length) { if (cur === 2) { clearInterval(timer); shownLines = 1e9; cur = 0; phase = 'checking'; draw(); setTimeout(() => { phase = 'review'; draw(); ui.say('Ready to review. All tests pass'); }, 1200); return; } cur++; shownLines = 1; talk(); } code(); }, 70); }
+$('#talk').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b || phase === 'writing') return; cur = +b.dataset.i; tab = 'code'; draw(); $(`[data-i="${cur}"]`).focus(); });
+$('#tabs').addEventListener('ui:change', e => { tab = e.detail.value; show(); });
+$('#undo1').addEventListener('click', () => { off.has(cur) ? off.delete(cur) : off.add(cur); draw(); }); $('#copy').addEventListener('click', async () => { const text = FILES[cur].src.split('\n').filter(l => l[0] !== '-').map(l => l.slice(1)).join('\n'); try { await navigator.clipboard.writeText(text); ui.toast(`${FILES[cur].path} copied`); } catch { ui.toast('This browser does not allow copying here'); } });
+$('#foot').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'stop') { clearInterval(timer); shownLines = 1e9; phase = 'dropped'; cur = 0; } if (a === 'keep') phase = 'kept'; if (a === 'drop') phase = 'dropped'; if (a === 'unkeep') phase = 'review'; if (a === 'fix') { phase = 'checking'; cur = 1; draw(); say = 'The filter was the wrong way round: only declined requests were counted. It is right now.'; return setTimeout(() => { phase = 'review'; draw(); }, 1300); } draw(); ui.settle($('#foot')); ($('#foot button:last-child') || $('#code')).focus(); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#f').requestSubmit(); } }); $('#f').addEventListener('submit', e => { e.preventDefault(); if (!$('#q').value.trim() || phase === 'writing') return; $('#q').value = ''; say = 'This demo knows one request, so here it is again: the page shows the days left.'; write(); });
+function start() { const s = ui.state; clearInterval(timer); shownLines = 1e9; off = new Set(); cur = 0; tab = 'code'; phase = 'review'; if (s === 'writing') return write(true); if (s === 'test-fails') { phase = 'test-fails'; cur = 1; } if (s === 'kept') phase = 'kept'; if (s === 'preview') tab = 'app'; if (s === 'file-undone') { off.add(2); cur = 2; } draw(); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); draw();
+</script>
+</body>
+</html>

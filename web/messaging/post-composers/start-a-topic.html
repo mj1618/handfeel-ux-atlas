@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New topic form with similar topics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 24px 64px; } h1 { margin: 0 0 20px; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .crumb .ui-link { display: inline-block; padding: 4px 0; } .crumb { margin: 0; font-size: var(--fs-13); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0 48px; align-items: start; } .two > * { min-width: 0; } .form { display: grid; gap: 20px; }
+  #boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; } #boards .ui-choice { min-width: 0; padding: 10px 12px; }
+  #title { font-size: 16px; } .modes { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; } .modes h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } #parts { display: grid; gap: 18px; } #parts textarea { field-sizing: content; min-height: 60px; } #parts textarea.is-tall { min-height: 116px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-top: 16px; border-top: 1px solid var(--line); } .end .ui-small { flex: 1; min-width: 150px; }
+  .like { position: sticky; top: 24px; } .like__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; } .like h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .like p { margin: 4px 0 0; } .like ul { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .like li { border-bottom: 1px solid var(--line); } .t { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 2px 10px; width: 100%; padding: 11px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .t:hover b { text-decoration: underline; } .t b { font-weight: var(--fw-medium); line-height: 20px; } .t b mark { background: none; color: inherit; font-weight: var(--fw-strong); } .t > .ui-icon { margin-top: 2px; color: var(--text-muted); transition: transform var(--dur-1); } .t[aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+  .m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .m .ok { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-weight: var(--fw-medium); }
+  .ans { padding: 0 0 14px; } .ans blockquote { margin: 0 0 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--wash-1); line-height: 21px; } .ans blockquote small { display: block; margin-top: 6px; font-size: var(--fs-13); color: var(--text-muted); } .ans div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .post { padding: 4px 0; } .post h2 { margin: 0 0 6px; font-size: 22px; line-height: 29px; letter-spacing: -.012em; overflow-wrap: anywhere; } .post h3 { margin: 18px 0 2px; font-size: var(--fs-14); line-height: 20px; } .post p { margin: 0; font-size: 15px; line-height: 23px; white-space: pre-wrap; overflow-wrap: anywhere; } .by { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--text-muted); font-size: var(--fs-13); }
+  .after { max-width: 680px; outline: 0; } .after .ui-alert { margin-bottom: 24px; } .fold { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: 16px 16px 40px; } .two { display: flex; flex-direction: column; gap: 20px; } .two > *, .form { width: 100%; } .form { display: contents; } .form > * { width: 100%; order: 3; } .form > .f-board { order: 0; } .form > .f-title { order: 1; } .like { order: 2; position: static; margin-top: -8px; } .like.is-none { display: none; }
+    .like__head { min-height: 0; } .like h2 { display: none; } .fold { display: flex; } .like:not(.is-open) .body { display: none; } #boards { grid-template-columns: minmax(0, 1fr); gap: 0; } .end .ui-btn--primary { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <div id="write"><p class="crumb"><a class="ui-link" href="#community">Fernhill customer community</a></p><h1>Start a topic</h1>
+    <div class="two"><form class="form" id="form" novalidate>
+      <fieldset class="ui-choices f-board" id="f-board"><legend>What is it?</legend><div id="boards"></div></fieldset>
+      <div class="ui-field f-title"><label class="ui-label" for="title" id="title-l"></label><input class="ui-input" id="title" maxlength="120" autocomplete="off" aria-describedby="title-h title-e"><p class="ui-help" id="title-h"></p><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="modes"><h2>Details</h2><span class="ui-segment" id="mode" role="group" aria-label="Details"><button type="button" aria-pressed="true" data-value="write">Write</button><button type="button" aria-pressed="false" data-value="look">Preview</button></span></div>
+      <div id="parts"></div><div class="post" id="look" hidden></div>
+      <div class="end"><button class="ui-btn ui-btn--primary" id="go"></button><span class="ui-small ui-muted" id="kept" role="status"></span></div>
+    </form>
+    <aside class="like" id="like" aria-label="Similar topics"><div class="like__head"><h2 id="like-h"></h2><button class="ui-btn ui-btn--sm fold" type="button" id="fold" aria-expanded="false"></button></div><div class="body" id="body"></div></aside></div>
+  </div>
+  <div class="after" id="after" hidden tabindex="-1"></div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon;
+  /* Each board asks for what its readers need. "body" is shared, so a change of board never loses it. */
+  const BOARD = {
+    ask: { name: 'Question', about: 'Something you want to know', go: 'Post question', title: 'Your question in one line', hint: 'For example: Can the linen covers go in the dryer?', parts: [['body', 'What do you want to know?', 'Say what you have already looked at, so nobody repeats it.', 1, 1]] },
+    fix: { name: 'Problem', about: 'Something is broken or missing', go: 'Post problem', title: 'The problem in one line', hint: 'For example: A drawer of the desk will not close', parts: [['what', 'Which product is it?', 'Name and colour are enough.', 1, 0], ['body', 'What happens?', 'When did it start?', 1, 1], ['tried', 'What have you tried?', '', 0, 0]] },
+    idea: { name: 'Idea', about: 'Something we should sell or do', go: 'Post idea', title: 'Your idea in one line', hint: 'For example: Sell spare shades for the table lamp', parts: [['body', 'What should we do?', '', 1, 1], ['why', 'What would it be good for?', 'Ideas with a reason get more votes.', 0, 0]] } };
+  const TOPICS = [
+    { t: 'Table lamp flickers with an LED bulb', w: 'flicker flickering flickers blink blinking light led bulb dim', b: 'Problem', n: 14, ok: 1, by: 'Tomas, Fernhill', a: 'The dimmer in the cable needs at least 5 watts. Most small LED bulbs use less and flicker. Take one of 6 watts or more that says “dimmable”.' },
+    { t: 'Which bulb fits the table lamp?', w: 'bulb light led screw e27 watt', b: 'Question', n: 6, ok: 1, by: 'Ruth P.', a: 'E27, the large screw. Up to 40 watts, or an LED of 6 to 8 watts.' },
+    { t: 'Lamp hums when it is dimmed', w: 'hum humming noise buzz dim dimmer light', b: 'Problem', n: 3, by: 'Ines D.', a: 'Same here, only below half brightness. I have written to the shop and will post the answer.' },
+    { t: 'Can the stoneware vase stand outside in frost?', w: 'vase outside winter frost crack garden', b: 'Question', n: 8, ok: 1, by: 'Tomas, Fernhill', a: 'No. Water in the clay freezes and cracks it. Bring it in below 2 degrees.' },
+    { t: 'How do I get tea stains out of the mugs?', w: 'mug mugs stain stains clean tea coffee cup', b: 'Question', n: 21, ok: 1, by: 'Hana M.', a: 'Baking soda and a damp cloth, then rinse. No steel wool, it scratches the glaze.' },
+    { t: 'Is the large mug safe in the dishwasher?', w: 'mug mugs dishwasher wash clean cup', b: 'Question', n: 5, ok: 1, by: 'Tomas, Fernhill', a: 'Yes, in the upper rack. Only the pieces with a gold rim are washed by hand.' },
+    { t: 'Reading chair: one leg is shorter', w: 'chair leg wobble wobbles wobbling short uneven', b: 'Problem', n: 9, ok: 1, by: 'Tomas, Fernhill', a: 'Turn the foot under the leg, it can be set by 8 mm. If that is not enough, we send a new one.' },
+    { t: 'Spare parts for older lamps', w: 'spare part parts shade lamp replace', b: 'Idea', n: 17, by: 'Oscar B.', a: 'Shades would be a start. Mine is ten years old and works, only the shade is torn.' }];
+  const STOP = new Set('a an the is are was it its to of in on for and or with my our i we you your do does can how what which when after at from be not no this that have has one new fernhill'.split(' '));
+  const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+  const root = (w) => w.replace(/(ing|ers|er|ed|es|s)$/, '');
+  let board, val, title, seen, openT, shown, touched, timer, posted;
+
+  const score = (x, q) => { const a = words(x.t).map(root), b = x.w.split(' ').map(root); return q.reduce((s, w) => s + (a.includes(root(w)) ? 2 : b.includes(root(w)) ? 1 : 0), 0); };
+  function similar() { const q = words(title); if (!q.length) return []; return TOPICS.map((x) => [score(x, q), x]).filter(([s]) => s >= Math.min(2, q.length)).sort((a, b) => b[0] - a[0] || b[1].n - a[1].n).slice(0, 4).map(([, x]) => x); }
+  function side(focus) {
+    shown = similar(); const n = shown.length, L = $('like'); L.classList.toggle('is-none', !n && !(words(title).length > 1));
+    $('like-h').textContent = n ? 'Already answered here?' : 'Similar topics'; $('fold').innerHTML = `${n ? `${n} similar topic${n > 1 ? 's' : ''}` : 'No similar topics'}${n ? I('chevron-down', 'sm') : ''}`; $('fold').disabled = !n; $('fold').setAttribute('aria-expanded', L.classList.contains('is-open'));
+    $('body').innerHTML = n ? `<ul>${shown.map((x) => { const i = TOPICS.indexOf(x), o = openT === i; return `<li><button class="t" type="button" data-i="${i}" aria-expanded="${o}"><b>${words(title).reduce((s, w) => s.replace(new RegExp(`\\b(${root(w)}\\w*)`, 'i'), '<mark>$1</mark>'), esc(x.t))}</b>${I('chevron-down', 'sm')}<span class="m">${x.ok ? `<span class="ok">${I('check', 'sm')}Solved</span>` : 'Open'}<span>${x.n} replies</span></span></button>${o ? `<div class="ans"><blockquote>${esc(x.a)}<small>${esc(x.by)}${x.ok ? ', marked as the answer' : ', latest reply'}</small></blockquote><div>${x.ok ? '<button class="ui-btn ui-btn--sm" type="button" data-yes>This answers it</button>' : '<button class="ui-btn ui-btn--sm" type="button" data-join>Join this topic</button>'}<a class="ui-btn ui-btn--ghost ui-btn--sm" href="#topic" data-all>Read all ${x.n} replies</a></div></div>` : ''}</li>`; }).join('')}</ul>`
+      : `<p class="ui-small ui-muted">${words(title).length > 1 ? 'Nothing like it yet. Yours will be the first.' : 'They appear here as you type the title.'}</p>`;
+    if (focus !== undefined) $('body').querySelector(`[data-i="${focus}"]`)?.focus(); if (side.last !== n && title) ui.say(n ? `${n} similar topics` : 'No similar topics'); side.last = n;
+  }
+  function form() {
+    const b = BOARD[board]; $('boards').innerHTML = Object.entries(BOARD).map(([k, x]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="board" value="${k}"${k === board ? ' checked' : ''}><span class="ui-choice__text"><b>${x.name}</b><span class="ui-small ui-muted">${x.about}</span></span></label>`).join('');
+    $('title-l').textContent = b.title; $('title-h').textContent = b.hint; $('go').textContent = b.go;
+    $('parts').innerHTML = b.parts.map(([k, l, h, must, tall]) => `<div class="ui-field"><label class="ui-label" for="p-${k}">${l}${must ? '' : ' <span class="ui-label__hint">Optional</span>'}</label><textarea class="ui-textarea${tall ? ' is-tall' : ''}" id="p-${k}" data-k="${k}" rows="1" aria-describedby="h-${k} e-${k}">${esc(val[k] || '')}</textarea>${h ? `<p class="ui-help" id="h-${k}">${h}</p>` : ''}<p class="ui-error" id="e-${k}" hidden>${I('alert', 'sm')}<span>${k === 'what' ? 'Name the product, so others can compare' : 'Write one or two sentences'}</span></p></div>`).join('');
+  }
+  const article = () => { const b = BOARD[board], P = b.parts.filter(([k]) => (val[k] || '').trim()); return `<h2>${esc(title.trim()) || 'No title yet'}</h2><div class="by"><span class="ui-avatar ui-avatar--sm ui-avatar--4" aria-hidden="true">LB</span><span>Lena Brandt, just now</span><span class="ui-badge">${b.name}</span></div>${P.map(([k, l]) => `${b.parts.length > 1 ? `<h3>${l.replace('Which product is it?', 'Product').replace('What have you tried?', 'Already tried').replace('What happens?', 'What happens').replace('What should we do?', 'The idea').replace('What would it be good for?', 'Good for')}</h3>` : ''}<p>${esc(val[k].trim())}</p>`).join('') || '<p class="ui-muted">Nothing written yet</p>'}`; };
+  function mode(m) { $('mode').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === m)); $('parts').hidden = m !== 'write'; $('look').hidden = m === 'write'; if (m !== 'write') $('look').innerHTML = article(); }
+  const keep = () => { $('kept').textContent = 'Saving draft'; clearTimeout(keep.t); keep.t = setTimeout(() => { $('kept').textContent = 'Draft saved on this device'; }, 500); };
+
+  $('form').addEventListener('input', (e) => { const t = e.target; if (t.id === 'title') { title = t.value; clearTimeout(timer); timer = setTimeout(() => side(), 250); $('title-e').hidden = true; t.removeAttribute('aria-invalid'); keep(); } if (t.dataset.k) { val[t.dataset.k] = t.value; $('e-' + t.dataset.k).hidden = true; t.removeAttribute('aria-invalid'); keep(); } });
+  $('boards').addEventListener('change', (e) => { board = e.target.value; form(); mode('write'); $('boards').querySelector(':checked').focus(); $('title-e').hidden = true; $('title').removeAttribute('aria-invalid'); keep(); });
+  $('mode').addEventListener('ui:change', (e) => mode(e.detail.value));
+  $('title').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mode('write'); $('parts').querySelector('textarea').focus(); } });
+  $('fold').onclick = () => { $('like').classList.toggle('is-open'); side(); };
+  $('body').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { const i = +b.dataset.i; openT = openT === i ? -1 : i; seen.add(i); side(i); } const x = TOPICS[openT]; if (e.target.closest('[data-all]')) { e.preventDefault(); ui.toast('Would open the topic in a new tab. Your draft stays here'); } if (e.target.closest('[data-yes]')) done('solved', x); if (e.target.closest('[data-join]')) done('joined', x); });
+  function done(how, x) {
+    $('write').hidden = true; const A = $('after'); A.hidden = false;
+    A.innerHTML = how === 'posted' ? `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your topic is online</p><p>We email you at the first reply. You can change it for 24 hours.</p></div></div><div class="post">${article()}</div><p style="margin-top:24px"><button class="ui-btn" type="button" id="edit">Edit</button></p>`
+      : `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${how === 'solved' ? 'Good. You did not need a new topic' : 'You follow this topic now'}</p><p>${how === 'solved' ? 'Your vote for the answer is counted. The draft is kept for a week.' : 'We email you when somebody replies. The draft is kept for a week.'}</p></div></div><div class="post"><h2>${esc(x.t)}</h2><div class="m" style="margin-bottom:14px">${x.ok ? `<span class="ok">${I('check', 'sm')}Solved</span>` : 'Open'}<span>${x.n} replies</span></div><p>${esc(x.a)}</p><p class="ui-small ui-muted">${esc(x.by)}</p></div><p style="margin-top:24px"><button class="ui-btn" type="button" id="edit">Back to my draft</button></p>`;
+    scrollTo(0, 0); ui.settle(A); A.focus(); $('edit').onclick = () => { A.hidden = true; $('write').hidden = false; $('title').focus(); };
+  }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = title.trim(), bad = []; if (t.length < 10 || words(t).length < 2) { $('title-e').lastElementChild.textContent = t ? 'Say a little more, so others know what it is about' : 'Write a title'; $('title-e').hidden = false; $('title').setAttribute('aria-invalid', 'true'); bad.push($('title')); }
+    BOARD[board].parts.forEach(([k, , , must]) => { if (must && !(val[k] || '').trim()) { $('e-' + k).hidden = false; $('p-' + k).setAttribute('aria-invalid', 'true'); bad.push($('p-' + k)); } }); if (bad.length) { if (bad.some((x) => x !== $('title'))) mode('write'); bad[0].focus(); return; }
+    done('posted'); });
+
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; $('after').hidden = true; $('write').hidden = false; seen = new Set(); openT = -1; side.last = undefined; $('kept').textContent = 'Draft saved on this device'; $('like').classList.remove('is-open');
+    board = 'fix'; title = 'Table lamp flickers after changing the bulb'; val = { what: 'Table lamp, clay', body: 'Since I put in a new bulb on Saturday it flickers whenever it is dimmed. At full brightness it is fine.', tried: '' };
+    if (s === 'empty') { title = ''; val = {}; board = 'ask'; $('kept').textContent = ''; } if (s === 'question') { board = 'ask'; title = 'Can the large mug go in the oven?'; val = { body: '' }; } if (s === 'nothing-similar') { board = 'idea'; title = 'Offer gift wrapping at checkout'; val = { body: 'A box to tick at checkout: wrapped in paper, with a card.' }; } if (s === 'missing') { title = 'Help'; val = {}; }
+    if (['default', 'preview'].includes(s)) { openT = 0; $('like').classList.add('is-open'); } $('title').value = title; form(); mode(s === 'preview' ? 'look' : 'write'); side(); if (s === 'missing') $('form').requestSubmit(); if (s === 'posted') done('posted'); });
+})();
+</script>
+</body>
+</html>

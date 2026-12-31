@@ -88,6 +88,7 @@ The list fills the screen. A card opens over it with Back at the top, and the fo
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
+- Alternative to [Check gift card balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/check-balance.md) in Gift cards and vouchers: Type the number and PIN, or scan the card, and see what is left in one large figure.
 - Alternative to [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-at-checkout.md) in Loyalty points and referrals: On the payment page, choose how many points to use and see the total drop.
 
 ## Tested by agents, not by people

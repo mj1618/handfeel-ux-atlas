@@ -100,7 +100,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Blurred image while loading `blurred-image-placeholder` | element | 40 | built | `images` | 1 of 3 | A rough picture stands in until the sharp one is there |
 | Cookies page `cookies-page` | page | 40 | built | `policy-pages` | 1 of 1 | Explain cookies and let people change them |
 | Interruption page `interruption-page` | page | 40 | reviewed | `confirmations` | 1 of 3 | Full page that stops people to read one important thing |
-| Shared item activity `shared-item-activity` | component | 40 | mapped |  | 0 of 0 | Who is here, what changed, manage access |
+| Shared item activity `shared-item-activity` | component | 40 | built | `share-dialogs` | 1 of 1 | Who is here, what changed, manage access |
 | Swipe to dismiss `swipe-to-dismiss` | element | 40 | built | `toasts` | 1 of 2 | Slide a notice away to close it |
 | Unsupported browser notice `unsupported-browser` | component | 40 | built | `error-pages` | 1 of 5 | This browser or device cannot do it, and what to use |
 | Checks before going on `preflight-checks` | component | 39 | mapped |  | 0 of 3 | Lists what must be right first and tests it again in place |

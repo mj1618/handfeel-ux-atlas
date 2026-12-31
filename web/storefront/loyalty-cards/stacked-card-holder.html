@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card holder with stacked cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { max-width: 1000px; margin-inline: auto; padding: 32px; } .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 20px; } .left { display: grid; gap: 16px; }
+.stack { display: grid; } .stack li { min-width: 0; } .stack li + li { margin-top: -20px; }
+.slip { display: flex; width: 100%; justify-content: space-between; gap: 12px; align-items: flex-start; min-height: 84px; padding: 18px 20px; border: 0; border-radius: 16px; font: inherit; color: oklch(1 0 0); background: var(--tone); cursor: pointer; text-align: left; box-shadow: 0 -1px 0 color-mix(in oklab, oklch(1 0 0) 34%, transparent); } .slip b { font-size: var(--fs-16); min-width: 0; overflow-wrap: anywhere; } .slip small { font-size: var(--fs-13); color: oklch(.95 0 0); white-space: nowrap; } .slip:focus-visible { position: relative; z-index: 2; } .slip:hover { background: color-mix(in oklab, var(--tone) 90%, oklch(1 0 0)); } .slip[aria-current] { box-shadow: inset 0 0 0 3px oklch(1 0 0); } @media (max-width: 760px) { .slip[aria-current] { box-shadow: 0 -1px 0 color-mix(in oklab, oklch(1 0 0) 34%, transparent); } }
+.open { position: sticky; top: 24px; display: grid; gap: 14px; } .open .pass { padding: 24px; gap: 24px; } .open .bars { height: 112px; } .open .qr { width: 184px; } .open .n { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-align: center; overflow-wrap: anywhere; } .back { display: none; } .view { display: grid; place-items: center; min-height: 150px; border-radius: var(--r-lg); background: oklch(.3 .015 250); color: oklch(1 0 0); } .frame { width: 72%; height: 84px; border: 2px solid oklch(1 0 0); border-radius: 10px; }
+@media (max-width: 760px) { main { padding: 16px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .open { position: static; } .open:not(.is-up) { display: none; } .two:has(.is-up) .left { display: none; } .back { display: inline-flex; justify-self: start; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ui-spread"><h1 class="ui-title">My cards</h1><button class="ui-btn" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a card</button></div>
+  <div class="two" id="two"><div class="left"><div class="ui-control" id="find-box" hidden><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a card" placeholder="Find a card"></div><ul class="stack" id="stack" aria-label="Cards, last used first"></ul><p class="ui-muted" id="none" hidden></p></div><section class="open" id="open" aria-label="Chosen card"></section></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="shelf"></i><h3>No cards yet</h3><p>Put your loyalty and membership cards here and leave the plastic at home.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add a card</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add a card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="add-f" novalidate><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="shop">Shop</label><input class="ui-input" id="shop" autofocus placeholder="Name on the card"><p class="ui-error" id="shop-e" hidden><i data-ui-icon="alert sm"></i><span>Write the name of the shop</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="no">Card number</label><div class="ui-control"><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" placeholder="Below the barcode"><button class="ui-btn ui-btn--ghost" type="button" id="scan"><i data-ui-icon="barcode"></i>Scan</button></div><p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span>Write at least 6 digits, or scan the card</span></p></div>
+    <div class="view" id="view" hidden role="status"><span class="frame"></span><span>Hold the barcode in the frame</span></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add card</button></div></form>
+</dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* Code 128: digits in pairs, everything else letter by letter. A real barcode, so a scanner reads it. */
+const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+const bars = (text) => { const t = text.replace(/ /g, ''), v = /^(\d\d)+$/.test(t) ? [105, ...t.match(/../g).map(Number)] : [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, n, i) => s + n * (i || 1), 0) % 103, 106); let x = 0, d = ''; [...v.map((n) => C128[n]).join('')].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v40h-${n}z`; x += +n; }); return `<svg class="bars" viewBox="0 0 ${x} 40" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+const TONES = ['var(--c1) 34%, oklch(.22 .03 240)', 'var(--c2) 34%, oklch(.24 .04 40)', 'var(--c6) 34%, oklch(.24 .03 150)', 'var(--c5) 34%, oklch(.24 .04 340)', 'var(--c3) 34%, oklch(.24 .04 290)', 'var(--c4) 34%, oklch(.24 .03 80)'];
+const SEED = [['Northside Market', '1,240 points', '6034229177450183'], ['Corner Pharmacy', 'Member', '9310774028', 'qr'], ['Ridgeway Hardware', '3% back', '277104556320'], ['City Library', 'Until 31 Mar 2027', '20048812'], ['Eastgate Swim and Gym', '8 visits left', '55102874', 'qr']];
+const MORE = ['Bakery on Fifth', 'Petworks', 'Greenleaf Garden Centre', 'Linen and Loft', 'Page Turner Books', 'Station Coffee', 'Bright Optical', 'Two Wheels Cycles', 'Fabric House'];
+let cards = [], cur = null, up = false, q = '', timer = 0;
+const tone = (c) => `--tone:color-mix(in oklab, ${TONES[c.t % 6]})`, group = (n) => n.replace(/(.{4})(?=.)/g, '$1 ');
+const make = ([name, fact, num, kind], i) => ({ id: `c${i}`, name, fact, num, kind: kind || 'bar', t: i });
+const drawList = () => { const seen = cards.filter((c) => ui.matches(c.name, q)); $('#stack').innerHTML = seen.map((c) => `<li><button class="slip" type="button" data-id="${c.id}" style="${tone(c)}" ${c.id === cur ? 'aria-current="true"' : ''}><b>${esc(c.name)}</b><small>${esc(c.fact)}</small></button></li>`).join(''); $('#none').hidden = !!seen.length || !cards.length; $('#none').textContent = `No card called “${q}”`; };
+const drawOpen = () => { const c = cards.find((x) => x.id === cur), o = $('#open'); o.classList.toggle('is-up', up && !!c); o.innerHTML = c ? `<button class="ui-btn ui-btn--ghost back" type="button" data-back>${icon('arrow-left')}All cards</button><div class="pass" style="${tone(c)}"><div class="pass__top"><b>${esc(c.name)}</b><small>${esc(c.fact)}</small></div><div class="code">${c.kind === 'qr' ? qr(`QR code ${c.num}`, 7 + c.t * 31) : bars(c.num)}<span class="n">${group(c.num)}</span></div></div><div class="ui-spread"><span class="ui-small ui-muted">Works without signal</span><button class="ui-btn ui-btn--danger-quiet" type="button" data-remove>Remove card</button></div>` : ''; };
+const draw = () => { $('#two').hidden = !cards.length; $('#empty').hidden = !!cards.length; $('#find-box').hidden = cards.length < 8; drawList(); drawOpen(); };
+$('#stack').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; cur = b.dataset.id; up = true; $$('.slip').forEach((s) => s.toggleAttribute('aria-current', false)); b.setAttribute('aria-current', 'true'); drawOpen(); ui.say(`${b.firstChild.textContent} card shown`); if (matchMedia('(max-width: 760px)').matches) { scrollTo(0, 0); $('[data-back]').focus(); } });
+$('#open').addEventListener('click', (e) => { if (e.target.closest('[data-back]')) { up = false; drawOpen(); $(`[data-id="${cur}"]`)?.focus(); }
+  if (e.target.closest('[data-remove]')) { const i = cards.findIndex((c) => c.id === cur), gone = cards[i]; cards.splice(i, 1); cur = cards[Math.min(i, cards.length - 1)]?.id; up = false; draw(); ($(`[data-id="${cur}"]`) || $('#empty .ui-btn')).focus(); ui.toast(`${gone.name} removed`, { action: 'Undo', onAction() { cards.splice(i, 0, gone); cur = gone.id; draw(); } }); } });
+$('#find').addEventListener('input', (e) => { q = e.target.value; drawList(); });
+const err = (id, bad) => { $(`#${id}-e`).hidden = !bad; $(`#${id}`).setAttribute('aria-invalid', bad); return bad; };
+$('#scan').addEventListener('click', () => { $('#view').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('#view').hidden = true; $('#no').value = '4400 1827 3365'; err('no', false); if (!$('#shop').value) $('#shop').focus(); ui.say('Card read'); }, 1400); });
+$('#add-f').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#no').value.replace(/\s/g, ''), b2 = err('no', n.length < 6), b1 = err('shop', !$('#shop').value.trim()); if (b1 || b2) return $(b1 ? '#shop' : '#no').focus(); const c = { id: `n${Date.now()}`, name: $('#shop').value.trim(), fact: 'Added today', num: n, kind: 'bar', t: cards.length }; cards.unshift(c); cur = c.id; up = true; q = $('#find').value = ''; ui.close('add'); draw(); ui.toast(`${c.name} added`, { kind: 'good' }); });
+$('#add').addEventListener('close', () => { clearTimeout(timer); $('#view').hidden = true; $('#add-f').reset(); err('shop', false); err('no', false); });
+document.addEventListener('ui:state', () => { const s = ui.state; cards = s === 'empty' ? [] : SEED.map(make); if (s === 'many') cards.push(...MORE.map((n, i) => make([n, 'Member', String(40028100 + i * 7)], i + 5))); up = s === 'open'; cur = cards[up ? 1 : 0]?.id; draw(); });
+</script>
+</body>
+</html>

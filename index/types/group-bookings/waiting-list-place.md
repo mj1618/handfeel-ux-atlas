@@ -81,3 +81,4 @@ The same, one column. The offer opens from the text message.
 
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
 - [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/earlier-time-waitlist.md) in Booking pages and time slots: Book a time now; when an earlier one opens, see both and choose to move or keep.
+- Alternative to [Course page with start dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/choose-a-start-date.md) in Course sales pages: Choose a group by day and time, see its six dates and the places left, then join it.

@@ -4,7 +4,7 @@
 See what takes space, get an earlier state back, or remove all of it for good.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: storage settings, storage manager, free up space, disk space, quota, backup settings, restore points, snapshots, point-in-time recovery, disaster recovery, database backup, system backup, delete workspace, purge data, delete all records, wipe account.
+8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: storage settings, storage manager, free up space, disk space, quota, backup settings, restore points, snapshots, point-in-time recovery, disaster recovery, database backup, system backup, delete workspace, purge data, delete all records, wipe account, camera upload, auto upload, camera roll backup, photo sync, photo backup, free up phone space.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your plan has a storage limit and people ask what fills it: **Storage by kind** (`storage-by-kind`). One bar and six rows answer it, and each row opens its largest files. Build this first.
 - If space should be won without going through files: **Suggested clean-up** (`suggested-clean-up`). Copies, old versions and exports are safe to take. One button frees them, and it can repeat monthly.
 - If admins look after deep shared folders and ask where it went: **Folder size map (treemap)** (`folder-size-map`). The big and old ones stand out at once, at every level.
+- If people take photos with their phone that must not get lost: **Automatic photo backup** (`automatic-photo-backup`). One switch, and it runs by itself. Wi-Fi only and only the camera folder at the start.
 - If you keep copies and somebody may need one back: **List of backups** (`backup-list-and-restore`). It says when the last good copy was made and tried out, and restores beside the live one.
 - If something went wrong at a known time today: **Point-in-time restore** (`point-in-time-restore`). Go back to the minute before it, and check before anybody else is moved.
 - If only some records were lost or changed: **Restore selected records** (`restore-selected-records`). It compares then and now, and leaves everybody’s other work alone.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Storage by kind | What fills it? | One file | Yes, from the bin | No | Very good | Low |
 | List of backups | Do we have a good copy? | Everything | Yes, a copy is made first | Only when replacing | Good | High: copies and trials |
+| Automatic photo backup | Are my photos safe? | One photo | Yes, copies stay | No | Best: made for it | High: work in the background |
 | Suggested clean-up | What can go? | A whole group | Yes, except the bin | No | Very good | Medium: finding copies |
 | Delete all data of a workspace | How do we leave for good? | Everything | For 30 days | Everyone | Good | High: every system |
 | Point-in-time restore | When did it go wrong? | Everything, to the minute | Yes, for 7 days | Only at the switch | Fair | Very high: every change kept |
@@ -41,27 +43,32 @@ One bar shows what fills the space. Open a kind to see its largest files first. 
 When the last good backup was made and tried out, and every earlier one to restore. Best for: Any product that keeps a company’s data and lets its owner get a copy back. Avoid when: You keep every change anyway: then let people choose a minute instead of a copy.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/backup-list-and-restore.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/backup-list-and-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/backup-list-and-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/backup-list-and-restore.html)
 
-### 3. Suggested clean-up (`suggested-clean-up`)
+### 3. Automatic photo backup (`automatic-photo-backup`)
+
+One switch sends new photos from the phone by itself, and shows how many are left. Best for: Phone apps in which people take photos that must not get lost: field work, deliveries, personal photos. Avoid when: Only a few photos matter: let people attach those. Or photos may be private and nobody asked: never switch it on for them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/automatic-photo-backup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/automatic-photo-backup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/automatic-photo-backup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/automatic-photo-backup.html)
+
+### 4. Suggested clean-up (`suggested-clean-up`)
 
 Groups that are safe to remove, already ticked. One button frees the space. Best for: People who want space, not a job: shared drives, media libraries, mail. Avoid when: You cannot tell what is safe. Then show the largest files and let people choose.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/suggested-clean-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/suggested-clean-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/suggested-clean-up.html)
 
-### 4. Delete all data of a workspace (`delete-workspace-data`)
+### 5. Delete all data of a workspace (`delete-workspace-data`)
 
 Copy first, type the name, 30 days to change your mind, then a certificate. Best for: Products that companies buy. Many contracts and privacy laws ask for it. Avoid when: One person leaves: delete only their account.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/delete-workspace-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/delete-workspace-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/delete-workspace-data.html)
 
-### 5. Point-in-time restore (`point-in-time-restore`)
+### 6. Point-in-time restore (`point-in-time-restore`)
 
 Choose the minute before it went wrong, check it beside the live one, then switch. Best for: Products where a bad import or script can spoil thousands of records in a second. Avoid when: You keep only nightly copies: do not show minutes you cannot give back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/point-in-time-restore.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/point-in-time-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/point-in-time-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/point-in-time-restore.html)
 
-### 6. Restore selected records (`restore-selected-records`)
+### 7. Restore selected records (`restore-selected-records`)
 
 Compares a backup with now. Tick the records that should come back. Best for: Somebody deleted three customers or a script changed one column, and the day’s work must stay. Avoid when: Nearly everything is wrong: going back as a whole is quicker and safer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/restore-selected-records.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/restore-selected-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/restore-selected-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/restore-selected-records.html)
 
-### 7. Folder size map (treemap) (`folder-size-map`)
+### 8. Folder size map (treemap) (`folder-size-map`)
 
 Folders as blocks: the larger, the more space. Press one to look inside. Best for: Admins of shared drives and servers with deep folders. Avoid when: Most people only need the largest files: show storage by kind.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/folder-size-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/folder-size-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/previews/folder-size-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/storage-and-backups/folder-size-map.html)
@@ -79,9 +86,10 @@ Folders as blocks: the larger, the more space. Press one to look inside. Best fo
 - Deleting at once. Most regrets come within a week.
 - Saying “everything is deleted” while backups still hold it. Give both dates.
 - Bringing back an order without its customer.
+- Counting a photo as backed up when it was sent, not when it arrived. People then delete the only copy.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=storage-and-backups. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.json

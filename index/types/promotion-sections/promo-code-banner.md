@@ -80,3 +80,4 @@ Text, then the card. The button is as wide as the card. The effect stands right 
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
 - Alternative to [Promo code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
+- Alternative to [Clip coupons to your card](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/clip-coupons.md) in Loyalty and membership cards: Press Clip on what you want; the money comes off when the card is scanned.

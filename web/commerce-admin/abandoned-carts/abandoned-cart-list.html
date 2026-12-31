@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abandoned cart list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn products: one colour each, with a darker and a lighter part made from it */
+  .art { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: color-mix(in oklab, var(--c4) 7%, var(--surface-2)); }
+  .art .a { fill: var(--k); } .art .d { fill: color-mix(in oklab, var(--k) 76%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 62%, var(--surface)); }
+  .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 76%, var(--text)); stroke-width: 5; stroke-linecap: round; } .art .t { stroke-width: 1.6; }
+  .art .g { fill: color-mix(in oklab, var(--text) 13%, transparent); }
+  .k-sand { --k: color-mix(in oklab, var(--c4) 38%, var(--surface)); } .k-clay { --k: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .k-sage { --k: color-mix(in oklab, var(--c6) 48%, var(--surface)); }
+  .k-sea { --k: color-mix(in oklab, var(--c1) 58%, var(--surface)); } .k-plum { --k: color-mix(in oklab, var(--c5) 52%, var(--surface)); } .k-ink { --k: color-mix(in oklab, var(--c3) 52%, var(--text)); }
+  .k-chalk { --k: color-mix(in oklab, var(--c4) 9%, var(--surface)); } .k-oak { --k: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 66%, var(--surface)); }
+  .pic { flex: none; width: 48px; } .pic .art { border-radius: var(--r-sm); }
+  .things { margin: 0; padding: 0; list-style: none; } .things li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; } .things li > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .things small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .ui-page { padding-bottom: 96px; } tbody tr { cursor: pointer; } .open { min-height: 28px; text-align: left; } .open.ui-link--quiet { color: inherit; }
+  td .ui-two--wrap span { overflow-wrap: anywhere; }
+  .mail { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .mail h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-20); line-height: var(--lh-20); } .mail p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; }
+  .mail .go { display: inline-block; padding: 8px 16px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); }
+  .sum { display: flex; justify-content: space-between; padding: var(--sp-3) 0; border-top: 1px solid var(--line); font-weight: var(--fw-strong); }
+  #ask .ui-dialog__body, #cart .ui-dialog__body { display: grid; gap: var(--sp-4); align-content: start; } #ask p, #cart p { margin: 0; } #ask .mail p { margin-bottom: var(--sp-3); }
+  .ph { display: none; } @media (max-width: 640px) { .ph { display: inline; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Abandoned carts</h1></div>
+    <div class="ui-pagehead__actions" id="head"><button class="ui-btn ui-btn--primary" id="all"></button></div>
+  </header>
+  <div data-ui-when="default cart-open recovered cannot-remind" class="ui-stack">
+    <div class="ui-figs" role="tablist" aria-label="Carts by state" id="tabs"></div>
+    <div id="panel">
+      <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="some">Remind them</button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="table" data-ui-select="bulk" data-ui-sort>
+        <thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+      <div class="ui-empty" id="none" hidden><h3>Everybody here has been reminded</h3><p>New carts show up one hour after somebody leaves.</p></div>
+    </div>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="box"></i><h3>No carts left behind</h3><p>When somebody fills a cart, types an email address and leaves, the cart shows up here after an hour.</p></div></div>
+  <div data-ui-when="error" hidden><div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The carts could not be loaded</p><p>Nothing is lost, and no reminder was sent.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="cart" aria-labelledby="cart-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cart-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="cart-b"></div><div class="ui-dialog__foot" id="cart-f"></div></dialog>
+<dialog class="ui-dialog" id="ask" aria-labelledby="ask-t" data-ui-strict>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="ask-to"></p>
+    <div class="ui-field"><label class="ui-label" for="line">Add a line of your own <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="line" placeholder="We put the throw aside for you" maxlength="140"></div>
+    <div class="mail" id="mail" aria-label="The email"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</dialog>
+<script>
+/* A homeware shop. name, picture, colour, kind, price, sold in 30 days, in stock, days since it was added, label */
+const P = [
+  ['Stoneware mug, sage', 'mug', 'sage', 'Tableware', 24, 148, 86, 210, 'summer'], ['Linen throw, sand', 'throw', 'sand', 'Textiles', 89, 96, 41, 300, ''],
+  ['Water jug, sea', 'jug', 'sea', 'Tableware', 58, 91, 23, 34, 'summer'], ['Serving bowl, chalk', 'bowl', 'chalk', 'Tableware', 64, 84, 37, 150, 'summer'],
+  ['Oak serving board', 'board', 'oak', 'Tableware', 72, 77, 18, 400, 'summer'], ['Dinner plate, clay', 'plate', 'clay', 'Tableware', 32, 73, 120, 95, 'summer'],
+  ['Beach basket, oak', 'basket', 'oak', 'Storage', 79, 66, 12, 21, 'summer'], ['Tumbler, sea, set of 4', 'glass', 'sea', 'Tableware', 46, 61, 54, 28, 'summer'],
+  ['Citronella candle', 'candle', 'chalk', 'Candles', 29, 58, 0, 40, 'summer'], ['Cushion, plum', 'cushion', 'plum', 'Textiles', 49, 52, 33, 260, ''],
+  ['Table lamp, clay', 'lamp', 'clay', 'Lighting', 139, 47, 9, 180, ''], ['Bud vase, sage', 'vase', 'sage', 'Decoration', 34, 45, 48, 60, 'summer'],
+  ['Teapot, ink', 'teapot', 'ink', 'Tableware', 82, 39, 15, 330, ''], ['Beach towel, sea stripe', 'towel', 'sea', 'Textiles', 55, 38, 62, 16, 'summer'],
+  ['Pasta bowl, sage', 'bowl', 'sage', 'Tableware', 36, 36, 71, 88, 'summer'], ['Side plate, chalk', 'plate', 'chalk', 'Tableware', 22, 35, 140, 95, ''],
+  ['Cushion, sand', 'cushion', 'sand', 'Textiles', 49, 33, 29, 260, ''], ['Espresso cup, ink', 'mug', 'ink', 'Tableware', 18, 31, 64, 210, ''],
+  ['Tall vase, clay', 'vase', 'clay', 'Decoration', 76, 29, 11, 75, ''], ['Hand towel, plum', 'towel', 'plum', 'Textiles', 26, 27, 80, 120, ''],
+  ['Fig candle', 'candle', 'plum', 'Candles', 38, 26, 44, 190, ''], ['Picnic basket with lid and carrying handle, large', 'basket', 'sand', 'Storage', 119, 24, 6, 12, 'summer'],
+  ['Milk jug, chalk', 'jug', 'chalk', 'Tableware', 28, 22, 39, 150, ''], ['Wool throw, ink', 'throw', 'ink', 'Textiles', 159, 21, 17, 240, 'autumn'],
+  ['Bedside lamp, sage', 'lamp', 'sage', 'Lighting', 98, 19, 0, 180, ''], ['Tumbler, plum, set of 4', 'glass', 'plum', 'Tableware', 46, 18, 32, 28, 'summer'],
+  ['Teapot, clay', 'teapot', 'clay', 'Tableware', 82, 17, 13, 330, 'autumn'], ['Bread board, oak', 'board', 'oak', 'Tableware', 48, 16, 26, 400, ''],
+  ['Wool cushion, clay', 'cushion', 'clay', 'Textiles', 69, 14, 22, 45, 'autumn'], ['Soup bowl, clay', 'bowl', 'clay', 'Tableware', 34, 13, 90, 45, 'autumn'],
+  ['Cedar candle', 'candle', 'oak', 'Candles', 38, 12, 57, 45, 'autumn'], ['Storage basket, plum', 'basket', 'plum', 'Storage', 64, 11, 19, 110, ''],
+].map(([name, pic, k, kind, price, sold, stock, days, label], i) => ({ id: 'p' + i, name, pic, k, kind, price, sold, stock, days, label }));
+const G = (rx, y = 84) => `<ellipse class="g" cx="50" cy="${y}" rx="${rx}" ry="3.5"/>`;
+const PIC = {
+  mug: G(24) + '<path class="s" d="M66 45h5a9 9 0 0 1 9 9v2a10 10 0 0 1-10 10h-4"/><path class="a" d="M29 36h38v38a9 9 0 0 1-9 9H38a9 9 0 0 1-9-9z"/><ellipse class="d" cx="48" cy="36" rx="19" ry="4.5"/>',
+  bowl: G(20) + '<path class="a" d="M16 44h68c0 24-14 39-34 39S16 68 16 44z"/><ellipse class="d" cx="50" cy="44" rx="34" ry="7"/>',
+  plate: '<circle class="g" cx="51" cy="53" r="35"/><circle class="a" cx="50" cy="50" r="35"/><circle class="l" cx="50" cy="50" r="24"/>',
+  jug: G(22) + '<path class="s" d="M66 34c14-3 18 6 15 16-2 8-7 12-14 14"/><path class="a" d="M32 24l-5-6h36l3 8c0 14 4 20 4 34 0 16-6 23-21 23S28 76 28 60c0-14 4-20 4-36z"/><path class="d" d="M27 18h36l1.500 4H30.500z"/>',
+  vase: G(17) + '<path class="a" d="M42 20h16l-2 17c12 5 17 14 17 24 0 14-8 22-23 22s-23-8-23-22c0-10 5-19 17-24z"/><ellipse class="d" cx="50" cy="20" rx="8" ry="2.500"/>',
+  glass: G(17) + '<path class="l" d="M30 26h40l-5 57H35z"/><path class="a" d="M31.700 45h36.600L65 83H35z"/><ellipse class="d" cx="50" cy="45" rx="18.300" ry="3"/>',
+  cushion: G(30, 82) + '<path class="a" d="M20 24c18 5 42 5 60 0-4 18-4 38 0 56-18-4-42-4-60 0 4-18 4-38 0-56z"/><path class="s t" d="M27 32c14 3 32 3 46 0-3 14-3 28 0 41-14-3-32-3-46 0 3-13 3-27 0-41z"/>',
+  throw: G(32) + '<rect class="d" x="18" y="64" width="64" height="19" rx="9"/><rect class="a" x="18" y="48" width="64" height="19" rx="9"/><rect class="l" x="18" y="32" width="64" height="19" rx="9"/><path class="s t" d="M66 33v17M71 33v17M66 49v17M71 49v17"/>',
+  candle: G(20) + '<path class="s t" d="M50 42v-8"/><path class="l" d="M50 16c6 8 7 11 7 14a7 7 0 0 1-14 0c0-3 1-6 7-14z"/><rect class="a" x="31" y="42" width="38" height="41" rx="5"/><rect class="l" x="37" y="54" width="26" height="16" rx="2"/>',
+  basket: G(28) + '<path class="s" d="M30 46c0-32 40-32 40 0"/><path class="a" d="M18 44h64l-7 34a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z"/><path class="s t" d="M21 55h58M23 66h54M36 45l3 37M50 45v37M64 45l-3 37"/>',
+  lamp: G(17) + '<path class="s" d="M50 54v26"/><rect class="d" x="35" y="78" width="30" height="5" rx="2.500"/><path class="a" d="M35 18h30l12 37H23z"/>',
+  board: G(24, 87) + '<path class="a" d="M43 14h14v14h8a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V35a7 7 0 0 1 7-7h8z"/><circle class="d" cx="50" cy="21" r="2.600"/><path class="s t" d="M38 40v36M50 36v44M61 42v32"/>',
+  teapot: G(24) + '<path class="s" d="M27 48c-14-2-16 20 3 21"/><path class="a" d="M70 66c9-2 8-18 17-21l-4-3c-9 2-9 8-16 9z"/><path class="a" d="M50 36c18 0 26 11 26 25 0 12-7 22-26 22s-26-10-26-22c0-14 8-25 26-25z"/><path class="d" d="M35 39c4-6 26-6 30 0-6 3-24 3-30 0z"/><circle class="d" cx="50" cy="30" r="4"/>',
+  towel: '<path class="s" d="M18 20h64"/><path class="a" d="M28 20h44v62H28z"/><path class="l" d="M28 56h44v5H28zM28 65h44v5H28z"/><path class="d" d="M28 20h44v4H28z"/>',
+};
+const art = (p) => `<svg class="art k-${p.k}" viewBox="0 0 100 100" aria-hidden="true">${PIC[p.pic]}</svg>`;
+const esc = ui.escape, $ = (id) => document.getElementById(id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+/* Carts left behind, the same in every option. It is Mon 28 Dec, 10:20 am.
+   customer, email, phone, town, things [product, number], minutes since they left, where they stopped, reason, state */
+const CARTS = [
+  ['Priya Raghunathan', 'priya.r@lakeside.example', '0491 570 156', 'Broome WA', [[10, 2], [1, 1], [9, 2]], 185, 'Delivery', 'delivery', 'new', 38],
+  ['Tom Beckett', 'tom@beckettjoinery.example', '0491 570 006', 'Geelong VIC', [[0, 6], [5, 6]], 42, 'Payment', 'card', 'new'],
+  ['Amelia Hartono', 'amelia.hartono@post.example', '0491 570 157', 'Brunswick VIC', [[1, 1], [2, 1], [0, 2]], 65, 'Payment', 'none', 'new'],
+  ['Office at Bellbird Primary School', 'office@bellbirdprimary.example', '0491 570 110', 'Ballarat VIC', [[17, 24], [15, 12]], 1210, 'Payment', 'card', 'new'],
+  ['Joel Marsh', 'joel.marsh@post.example', '', 'Derby WA', [[3, 1]], 260, 'Delivery', 'delivery', 'new', 34],
+  ['Sinead O’Rourke', 'sinead@orourke.example', '0491 570 158', 'Hobart TAS', [[23, 1], [20, 2]], 340, 'Payment', 'code', 'new'],
+  ['Wen Zhao', 'wen.zhao@post.example', '', 'Kununurra WA', [[11, 2], [8, 1]], 520, 'Delivery', 'delivery', 'new', 34],
+  ['Dimitra Papadopoulos-Whitfield', 'dimitra.papadopoulos-whitfield@longmail.example', '0491 570 159', 'Adelaide SA', [[12, 1], [22, 1], [17, 4]], 610, 'Delivery', 'none', 'new'],
+  ['Marcus Lindqvist', 'marcus@lindqvist.example', '', 'Perth WA', [[21, 1], [13, 2]], 730, 'Payment', 'soldout', 'new'],
+  ['Farah Aziz', 'farah.aziz@post.example', '', 'Parramatta NSW', [[18, 1]], 1320, 'Payment', 'code', 'new'],
+  ['Ruby Nakamura', 'ruby.n@post.example', '', 'Fitzroy VIC', [[24, 1], [16, 2]], 1500, 'Payment', 'soldout', 'sent'],
+  ['Callum Reid', 'callum.reid@post.example', '', 'Cairns QLD', [[4, 1], [27, 1]], 1610, 'Delivery', 'none', 'sent'],
+  ['Hannah Vogel', 'hannah@vogel.example', '', 'Broome WA', [[6, 1]], 1700, 'Delivery', 'delivery', 'sent', 29],
+  ['Luca Ferrante', 'luca.f@post.example', '', 'Newcastle NSW', [[7, 3], [25, 1]], 2900, 'Payment', 'none', 'sent'],
+  ['Grace Oduya', 'grace.oduya@post.example', '', 'Darwin NT', [[10, 1], [20, 1]], 3100, 'Payment', 'none', 'won'],
+  ['Ben Alcott', 'ben@alcott.example', '', 'Bendigo VIC', [[0, 4], [12, 1]], 4400, 'Delivery', 'none', 'won'],
+  ['Noor Rahimi', 'noor.rahimi@post.example', '', 'Sunshine VIC', [[1, 2]], 5900, 'Payment', 'card', 'won'],
+  ['No name yet', '', '', 'Sydney NSW', [[9, 2]], 95, 'Contact details', 'none', 'cant'],
+  ['Ivy Prentice', 'ivy.prentice@post.example', '', 'Albury NSW', [[19, 4]], 890, 'Delivery', 'none', 'cant'],
+].map(([name, email, phone, town, items, mins, stop, why, state, post], i) => ({ id: 'c' + i, n: 7340 - i, name, email, phone, town, items, mins, stop, why, state, post: post || 0, total: items.reduce((s, [p, q]) => s + P[p].price * q, 0) }));
+const cart = (id) => CARTS.find((c) => c.id === id), first = (c) => c.name.startsWith('Office') ? 'there' : c.name.split(' ')[0];
+const ago = (m) => m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2880 ? 'Yesterday' : `${Math.floor(m / 1440)} days ago`;
+const count = (c) => c.items.reduce((s, x) => s + x[1], 0);
+const brief = (c) => P[c.items[0][0]].name + (c.items.length > 1 ? ` and ${c.items.length - 1} more` : '');
+const things = (c) => `<ul class="things">${c.items.map(([p, q]) => `<li><span class="pic">${art(P[p])}</span><span>${esc(P[p].name)}${q > 1 ? `<small>${q} at ${ui.money(P[p].price)}</small>` : ''}</span><span class="ui-num">${ui.money(P[p].price * q)}</span></li>`).join('')}</ul>`;
+const TABS = [['new', 'not reminded'], ['sent', 'reminded'], ['won', 'recovered this month'], ['cant', 'cannot be reminded']];
+const SEEN = { c10: 'Opened 9:12 am', c11: 'Sent, not opened', c12: 'Came back, did not order', c13: 'Opened yesterday' }, ORDER = { c14: '#4211', c15: '#4198', c16: '#4176' }, WHY = { c17: 'Left no email address', c18: 'Unsubscribed on 3 Dec' };
+const HEAD = { new: 'Stopped at', sent: 'Reminder', won: 'Order', cant: 'Reason' };
+let tab = 'new', asked = [];
+const of = (s) => CARTS.filter((c) => c.state === s).sort((a, b) => a.mins - b.mins), sum = (l) => l.reduce((s, c) => s + c.total, 0);
+const info = (c) => c.state === 'new' ? c.stop : c.state === 'sent' ? SEEN[c.id] || 'Sent just now' : c.state === 'won' ? ORDER[c.id] : WHY[c.id];
+function figures() {
+  if (!$('tabs').children.length) $('tabs').innerHTML = TABS.map(([s]) => `<button class="ui-fig" role="tab" data-value="${s}" aria-controls="panel" aria-selected="${s === tab}"><b></b><span></span></button>`).join('');
+  TABS.forEach(([s, words], i) => { const b = $('tabs').children[i], l = of(s); b.firstChild.textContent = ui.money(sum(l)).replace('.00', ''); b.lastChild.textContent = `${l.length} ${words}`; });
+  const n = of('new').length; $('all').textContent = n === 1 ? 'Remind 1 person' : `Remind all ${n}`; $('head').hidden = tab !== 'new' || !n || ['empty', 'error'].includes(ui.state);
+}
+const th = (words, num) => `<th${num ? ' class="is-num"' : ''} aria-sort="none"><button class="ui-sort">${words}<i data-ui-icon="arrow-down"></i></button></th>`;
+function draw() {
+  const l = of(tab), pick = tab === 'new';
+  $('thead').innerHTML = `<tr>${pick ? '<th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th>' : ''}${th('Customer')}<th>Cart</th>${th('Left')}<th>${HEAD[tab]}</th>${th('Total', 1)}${pick ? '<th><span class="ui-sr">Remind</span></th>' : ''}</tr>`;
+  $('rows').innerHTML = l.map((c) => `<tr data-id="${c.id}">${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(c.name)}"></td>` : ''}
+    <td data-m="title" data-value="${esc(c.name)}"><button class="open ui-link ui-link--quiet">${esc(c.name)}</button></td><td data-m="meta">${esc(brief(c))}</td><td data-m="meta-end" data-value="${c.mins}">${ago(c.mins)}</td>
+    <td data-m="status">${tab === 'new' ? '<span class="ph">Stopped at </span>' : ''}${info(c)}</td><td class="is-num" data-m="end" data-value="${c.total}"><b>${ui.money(c.total)}</b></td>${pick ? `<td class="is-num" data-m="status-end"><button class="ui-btn ui-btn--sm one" aria-label="Remind ${esc(c.name)}">Remind</button></td>` : ''}</tr>`).join('');
+  $('table').hidden = !l.length; $('none').hidden = !!l.length; $('bulk').hidden = true; figures();
+}
+$('tabs').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== tab) { tab = e.detail.value; draw(); } });
+$('rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr'); if (!tr || e.target.closest('.is-check')) return;
+  e.target.closest('.one') ? ask([cart(tr.dataset.id)]) : show(cart(tr.dataset.id));
+});
+$('all').onclick = () => ask(of('new'));
+$('some').onclick = () => ask([...$('rows').querySelectorAll('tr')].filter((r) => r.querySelector('.ui-check')?.checked).map((r) => cart(r.dataset.id)));
+$('again').onclick = () => { ui.setState('default'); };
+function show(c) {
+  $('cart-t').textContent = c.name;
+  const steps = [`<li class="is-done"><span>Cart left at: ${c.stop}</span><time>${ago(c.mins)}</time></li>`];
+  if (c.state === 'sent') steps.push(`<li class="is-now"><b>${info(c)}</b></li>`); if (c.state === 'won') steps.push(`<li class="is-done"><span>Reminder sent</span></li>`, `<li class="is-done"><b>Ordered, ${info(c)}</b></li>`);
+  $('cart-b').innerHTML = `<p class="ui-muted">${[c.email && esc(c.email), c.phone, c.town].filter(Boolean).join('<br>')}</p><div>${things(c)}<div class="sum"><span>Total</span><span class="ui-num">${ui.money(c.total)}</span></div></div><ol class="ui-timeline">${steps.join('')}</ol>${c.state === 'cant' ? `<p>${info(c)}, so no reminder can be sent.</p>` : ''}`;
+  $('cart-f').innerHTML = `${c.state === 'won' ? '' : `<button class="ui-btn" data-ui-copy="https://fernhill.example/cart/${c.n}">Copy cart link</button>`}${c.state === 'new' ? '<button class="ui-btn ui-btn--primary" id="from">Remind</button>' : ''}`;
+  if ($('from')) $('from').onclick = () => { ui.close('cart'); ask([c]); };
+  $('cart-f').hidden = c.state === 'won'; if (!$('cart').open) ui.open('cart');
+}
+function ask(list) {
+  if (!list.length) return; asked = list; const c = list[0], n = list.length;
+  $('ask-t').textContent = n === 1 ? `Remind ${c.name}` : `Remind ${n} people`;
+  $('ask-to').textContent = n === 1 ? `Goes to ${c.email} now.` : `Each gets their own cart, worth ${ui.money(sum(list))} together. This is the one for ${c.name}.`;
+  $('mail').innerHTML = `<h3>Your cart is still here</h3><p>Hello ${esc(first(c))}, you left ${count(c) === 1 ? 'this' : 'these'} behind. We cannot hold stock, but everything is there today.</p><p id="own" hidden></p>${things(c)}<div class="sum"><span>Total</span><span class="ui-num">${ui.money(c.total)}</span></div><span class="go">Go back to the cart</span>`;
+  $('line').value = ''; $('send').textContent = n === 1 ? 'Send reminder' : `Send ${n} reminders`; ui.open('ask');
+}
+$('line').oninput = () => { $('own').textContent = $('line').value; $('own').hidden = !$('line').value.trim(); };
+$('send').onclick = () => {
+  const l = asked; l.forEach((c) => { c.state = 'sent'; }); ui.close('ask'); draw(); ui.settle($('rows'));
+  ui.toast(l.length === 1 ? `Reminder sent to ${l[0].name}` : `${l.length} reminders sent`, { action: 'Undo', ms: 10000, onAction() { l.forEach((c) => { c.state = 'new'; }); draw(); ui.say('Not sent'); } });
+};
+document.addEventListener('ui:state', () => {
+  const s = ui.state; tab = s === 'recovered' ? 'won' : s === 'cannot-remind' ? 'cant' : 'new';
+  draw(); [...$('tabs').children].forEach((b) => b.setAttribute('aria-selected', b.dataset.value === tab));
+  if (s === 'cart-open') queueMicrotask(() => show(cart('c0')));
+});
+</script>
+</body>
+</html>

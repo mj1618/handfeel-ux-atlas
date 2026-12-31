@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a gift card to your account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 640px; margin-inline: auto; padding: 40px 24px; display: grid; gap: 32px; } .hero .left { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } h1 { font-size: var(--fs-16); font-weight: var(--fw-medium); } .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; } .add .ui-btn { margin-top: 26px; } .add input { text-transform: uppercase; } .add input::placeholder { text-transform: none; }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; } .rows .in { color: var(--good); } h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-bottom: 8px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; gap: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><h1>Your balance</h1><p class="left" id="left" role="status"></p><p class="ui-muted" id="say"></p></div>
+  <form class="add" id="f" novalidate><div class="ui-field"><label class="ui-label" for="code">Add a gift card</label><input class="ui-input" id="code" autocomplete="off" spellcheck="false" placeholder="Code from the card or email" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Add</button></form>
+  <section id="hist"><h2>What came in and went out</h2><ul class="rows" id="rows"></ul></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const START = [['Order 4471, cookware', '19 Dec', -45.5], ['Gift card from Daniel, HK7Q', '2 Dec', 50], ['Refund for order 4390', '14 Nov', 32]];
+const CODES = { 'HK4M9PX2': ['Gift card from Mei', 100], 'HK22BEAN': ['Gift card', 25] }; let rows = [], used = [];
+const flat = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), sum = () => rows.reduce((s, r) => s + r[2], 0);
+const draw = () => { const n = sum(); $('#left').textContent = money(n); $('#say').textContent = n ? 'Comes off your next order by itself.' : 'Add a gift card, and it comes off your next order.'; $('#hist').hidden = !rows.length; $('#rows').innerHTML = rows.map(([t, d, a]) => `<li><span class="ui-two ui-two--wrap"><span>${t}</span><small>${d}</small></span><b class="ui-num ${a > 0 ? 'in' : ''}">${a > 0 ? `+${money(a)}` : money(a)}</b></li>`).join(''); };
+const err = (t) => { $('#code-e').hidden = !t; $('#code-e span').textContent = t; $('#code').setAttribute('aria-invalid', !!t); };
+const add = () => { const v = flat($('#code').value), hit = CODES[v]; const bad = !v ? 'Write the code from the card or email' : used.includes(v) ? 'This card is already in your balance' : v === 'HK0LDONE' ? 'This card was added to another account on 3 Dec. Ask us if that was not you' : !hit ? 'We do not know this code. Check 0 and O, 1 and I' : ''; err(bad); if (bad) return $('#code').focus(); $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); used.push(v); rows.unshift([`${hit[0]}, ${v.slice(0, 4)}`, 'Today', hit[1]]); draw(); $('#code').value = ''; $('#code').focus(); ui.toast(`${money(hit[1])} added`, { kind: 'good' }); }, 400); };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); if (!$('#go').hasAttribute('aria-busy')) add(); });
+$('#code').addEventListener('input', () => { if (!$('#code-e').hidden) err(''); });
+document.addEventListener('ui:state', () => { const s = ui.state; rows = s === 'empty' ? [] : START.map((r) => [...r]); used = []; err(''); $('#code').value = s === 'empty' ? '' : s === 'taken' ? 'HK0L-DONE' : s === 'unknown' ? 'HK4M-9PXZ' : 'HK4M-9PX2'; if (s === 'added') { rows.unshift(['Gift card from Mei, HK4M', 'Today', 100]); used.push('HK4M9PX2'); $('#code').value = ''; } draw(); if (s === 'taken' || s === 'unknown') add(); });
+</script>
+</body>
+</html>

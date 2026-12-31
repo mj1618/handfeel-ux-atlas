@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assets by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-tag] { cursor: pointer; } tr[data-tag]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .wraps { white-space: normal; }
+  .part { display: grid; gap: var(--sp-3); } .part > h2, .part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  html, body { height: 100%; } .desk { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100dvh; }
+  .side { display: grid; grid-template-rows: auto minmax(0, 1fr); border-right: 1px solid var(--line); min-width: 0; } .side header { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-4) var(--sp-3); } .side h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .side nav { overflow-y: auto; padding-bottom: var(--sp-4); }
+  .side .ui-list__row { width: 100%; border-inline: 0; border-top: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .leaves { color: var(--bad); }
+  .main { overflow-y: auto; padding: var(--sp-8); min-width: 0; } .main > div { max-width: 720px; display: grid; gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .head > div { flex: 1 1 240px; min-width: 0; } .head h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; overflow-wrap: anywhere; } .head p { margin: 0; color: var(--text-muted); }
+  .got { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .got li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .got .ui-two { flex: 1; min-width: 0; } .got .acts { display: flex; gap: var(--sp-1); flex: none; align-items: center; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .foot p { margin: 0; }
+  .backto { display: none; justify-self: start; }
+  @media (max-width: 860px) { .desk { grid-template-columns: minmax(0, 1fr); height: auto; } .side { border: 0; } .is-one .side, .desk:not(.is-one) .main { display: none; } .main { padding: var(--sp-4); } .backto { display: inline-flex; margin-left: -8px; } .side nav { overflow: visible; } }
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <section class="side" aria-label="People"><header><h1>Who has what</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a person or a thing" placeholder="Person or thing"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header><nav aria-label="People"><ul class="ui-list" id="people"></ul></nav></section>
+  <main class="main"><div id="main"></div></main>
+</div>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-k="damaged"><span>Back, but damaged</span></button><button class="ui-menu__item" data-k="lost"><span>Lost</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="give" aria-labelledby="give-t"><form id="give-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="give-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="give-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Give</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="left" aria-labelledby="left-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="left-t"></h2></div><div class="ui-dialog__body" id="left-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the list open</button><button class="ui-btn" data-ui-close="missing">Mark as missing and finish</button></div></dialog>
+<script>
+/* one business, the same in every option of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const PEOPLE = { hw: ['Hana Whitlock', 'Sales', 'Brisbane office', 1], os: ['Omar Siddiqui', 'Design', 'Brisbane office', 2], pr: ['Priya Raghunathan', 'Accounts', 'Brisbane office', 5], sw: ['Sam Whitford', 'Office manager', 'Brisbane office', 3],
+  tb: ['Tom Beckett', 'Driver', 'Warehouse', 4], go: ['Grace Oduya', 'Warehouse lead', 'Warehouse', 6], lm: ['Leo Marchetti', 'Sales', 'Sydney office', 2], av: ['Anneliese van der Westhuizen-Carmichael', 'Customer support', 'Sydney office', 5], id: ['Ines Duarte', 'Marketing', 'Sydney office', 1], jk: ['Jonah Kerr', 'Customer support', 'Sydney office', 3] };
+const PLACES = ['Brisbane office', 'Sydney office', 'Warehouse'], B = PLACES[0], Y = PLACES[1], W = PLACES[2];
+/* tag, name, kind, place, person, since, cost, bought, life in years (0: too small to depreciate), state, due back */
+const ASSETS = [
+  ['MS-0101', 'Delivery van, long wheelbase', 'Vehicles', W, 'tb', '2023-07-03', 52400, '2023-07-03', 8], ['MS-0102', 'Delivery van, tail lift', 'Vehicles', W, 'go', '2025-02-10', 61900, '2025-02-10', 8], ['MS-0103', 'Sales car, hybrid', 'Vehicles', Y, 'lm', '2024-05-20', 38750, '2024-05-20', 8],
+  ['MS-0111', 'Electric forklift, 2.5 t', 'Machinery', W, '', '2021-03-15', 34800, '2021-03-15', 10], ['MS-0113', 'Conveyor, packing line 2', 'Machinery', W, '', '2022-09-05', 18420, '2022-09-05', 10], ['MS-0114', 'Floor scale, 1,500 kg', 'Machinery', W, '', '2016-10-10', 2380, '2016-10-10', 10],
+  ['MS-0121', 'Laptop, 14 inch', 'Computers', B, 'hw', '2024-02-05', 2149, '2024-02-05', 4], ['MS-0122', 'Laptop, 16 inch', 'Computers', B, 'os', '2025-08-18', 3899, '2025-08-18', 4], ['MS-0123', 'Laptop, 14 inch', 'Computers', B, 'pr', '2022-12-12', 1980, '2022-12-12', 4], ['MS-0124', 'Laptop, 14 inch', 'Computers', Y, 'lm', '2024-07-01', 2149, '2024-07-01', 4],
+  ['MS-0125', 'Laptop, 14 inch', 'Computers', Y, 'av', '2025-03-03', 2210, '2025-03-03', 4], ['MS-0126', 'Laptop, 16 inch', 'Computers', Y, 'id', '2026-04-13', 3899, '2026-04-13', 4], ['MS-0127', 'Laptop, 14 inch', 'Computers', B, '', '2026-11-20', 2149, '2024-02-05', 4], ['MS-0128', 'Laptop, 14 inch', 'Computers', B, 'sw', '2026-07-06', 2290, '2026-07-06', 4], ['MS-0129', 'Laptop, 14 inch', 'Computers', Y, '', '2026-12-15', 2149, '2024-07-01', 4, 'repair'],
+  ['MS-0131', 'Colour printer, A3', 'Office equipment', B, '', '2023-11-06', 6480, '2023-11-06', 5], ['MS-0132', 'Meeting room screen, 75 inch', 'Office equipment', Y, '', '2024-09-02', 3290, '2024-09-02', 5], ['MS-0133', 'Boardroom screen, 85 inch, with camera bar, wall mount and wireless sharing', 'Office equipment', B, '', '2025-10-06', 5120, '2025-10-06', 5], ['MS-0134', 'Network server', 'Office equipment', B, '', '2022-04-04', 7900, '2022-04-04', 5],
+  ['MS-0141', 'Standing desks, set of 12', 'Furniture', B, '', '2022-06-20', 10680, '2022-06-20', 10], ['MS-0142', 'Warehouse shelving, aisles A to D', 'Furniture', W, '', '2020-08-17', 27300, '2020-08-17', 10], ['MS-0143', 'Boardroom table and 10 chairs', 'Furniture', Y, '', '2024-06-03', 6240, '2024-06-03', 10],
+  ['MS-0201', 'Phone', 'Phones and tablets', B, 'hw', '2024-02-05', 849, '2024-02-05', 0], ['MS-0202', 'Phone', 'Phones and tablets', W, 'tb', '2025-05-12', 699, '2025-05-12', 0], ['MS-0203', 'Phone', 'Phones and tablets', Y, 'lm', '2024-05-20', 849, '2024-05-20', 0], ['MS-0205', 'Phone', 'Phones and tablets', B, '', '2026-10-02', 699, '2025-05-12', 0], ['MS-0211', 'Tablet, 11 inch', 'Phones and tablets', W, 'go', '2025-02-10', 780, '2025-02-10', 0], ['MS-0212', 'Tablet, 11 inch', 'Phones and tablets', Y, 'id', '2026-04-13', 780, '2026-04-13', 0],
+  ['MS-0221', 'Camera kit', 'Shared equipment', B, 'os', '2026-12-14', 960, '2025-01-20', 0, '', '2026-12-22'], ['MS-0222', 'Projector, portable', 'Shared equipment', Y, 'id', '2026-12-21', 890, '2024-10-14', 0, '', '2026-12-28'], ['MS-0223', 'Label printer, portable', 'Shared equipment', W, '', '2026-12-02', 420, '2025-06-16', 0], ['MS-0224', 'Tool kit', 'Shared equipment', W, 'tb', '2026-12-18', 385, '2023-03-06', 0, '', '2027-01-04'], ['MS-0225', 'Trade show stand', 'Shared equipment', Y, 'lm', '2026-12-10', 980, '2024-08-05', 0, '', '2027-01-29'], ['MS-0226', 'Speakerphone', 'Shared equipment', B, '', '2026-11-27', 310, '2025-09-01', 0],
+  ['MS-0227', 'Barcode scanner', 'Shared equipment', W, '', '2026-09-30', 450, '2024-03-11', 0, 'missing'], ['MS-0228', 'Barcode scanner', 'Shared equipment', W, '', '2026-12-23', 450, '2024-03-11', 0],
+  ['MS-0231', 'Monitor, 27 inch', 'Office equipment', B, 'hw', '2024-02-05', 520, '2024-02-05', 0], ['MS-0232', 'Monitor, 27 inch', 'Office equipment', B, 'pr', '2023-01-16', 495, '2023-01-16', 0], ['MS-0241', 'Access card, all doors', 'Keys and cards', B, 'hw', '2024-02-05', 25, '2024-02-05', 0]
+].map(([tag, name, kind, place, who, since, cost, bought, life, state = '', due = '']) => ({ tag, name, kind, place, who, since, cost, bought, life, state, due }));
+const TODAY = '2026-12-28', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}${year ? ' ' + y : ''}`; };
+const nameOf = id => PEOPLE[id][0], byTag = t => ASSETS.find(a => a.tag === t);
+const face = id => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[id][3]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('')}</span>`;
+const who = id => `<span class="ui-person">${face(id)}<span class="wraps">${E(nameOf(id))}</span></span>`;
+const things = n => n === 1 ? '1 thing' : n + ' things';
+const personBox = (id, label, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-combo id="${id}-box"><div class="ui-control"><input class="ui-input" id="${id}" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(PEOPLE).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${E(p[0])}"><span class="ui-two"><span>${E(p[0])}</span><small>${p[1]}, ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a person from the list</span></p>${hint}</div>`;
+const LEAVES = { hw: '2026-12-31' }; let cur = 'hw', back = {}, finished = false, menuFor = '';
+const has = id => ASSETS.filter(a => a.who === id), first = id => nameOf(id).split(' ')[0];
+function people() {
+  const q = $('#q').value.trim(), ids = Object.keys(PEOPLE).filter(id => ui.matches([nameOf(id), ...has(id).map(a => a.name + ' ' + a.tag)].join(' '), q)).sort((a, b) => !!LEAVES[b] - !!LEAVES[a] || nameOf(a).localeCompare(nameOf(b)));
+  $('#people').innerHTML = ids.map(id => `<li><button class="ui-list__row" data-id="${id}" ${id === cur ? 'aria-current="true"' : ''}>${face(id)}<span class="ui-two"><span>${ui.mark(nameOf(id), q)}</span><small>${LEAVES[id] && !finished ? '<span class="leaves">Last day Thu 31 Dec</span>' : PEOPLE[id][1]}</small></span><span class="ui-list__end ui-num">${has(id).length || '<span class="ui-muted">0</span>'}</span></button></li>`).join('') || `<li class="ui-empty"><h3>Nobody has “${E(q)}”</h3><p>Try a name, a thing or the number on its label.</p></li>`;
+}
+const STATE = { ok: ['Back', ''], damaged: ['Back, damaged', 'warn'], lost: ['Lost', 'bad'] };
+function main() {
+  const id = cur, l = has(id), leaving = LEAVES[id] && !finished, all = leaving ? [...l, ...Object.keys(back).map(byTag)].sort((a, b) => a.tag.localeCompare(b.tag)) : l, n = Object.keys(back).length;
+  $('#main').innerHTML = `<button class="ui-btn ui-btn--ghost backto" id="to-list"><i data-ui-icon="chevron-left"></i>All people</button>
+    <div class="head"><div><h2 tabindex="-1" id="h">${leaving ? `Get ${things(l.length)} back from ${E(first(id))}` : `${E(nameOf(id))} has ${l.length ? things(l.length) : 'nothing'}`}</h2><p>${leaving ? `${E(nameOf(id))}’s last day is Thursday 31 December` : `${PEOPLE[id][1]}, ${PEOPLE[id][2]}`}</p></div>${leaving ? '' : `<button class="ui-btn ui-btn--primary" id="give-b1">Give something</button>`}</div>
+    ${all.length ? `<ul class="got">${all.map(a => { const b = back[a.tag]; return `<li data-tag="${a.tag}"><span class="ui-two ui-two--wrap"><span>${E(a.name)}</span><small>${a.tag}, ${b ? 'had it since ' + day(b.old.since) : 'since ' + day(a.since)}${a.due && a.due < TODAY ? '. <span class="leaves">Was due ' + day(a.due, false) + '</span>' : ''}</small></span><span class="acts">${b ? `<span class="ui-status ui-status--done${STATE[b.how][1] ? ' ui-status--' + STATE[b.how][1] : ''}">${STATE[b.how][0]}</span><button class="ui-btn ui-btn--sm ui-btn--ghost" data-k="undo" aria-label="Undo ${E(a.name)}">Undo</button>` : `<button class="ui-btn ui-btn--sm" data-k="ok" aria-label="${E(a.name)} is back">Got it back</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${E(a.name)}"><i data-ui-icon="more"></i></button>`}</span></li>`; }).join('')}</ul>` : `<div class="ui-empty"><h3>Nothing on ${E(first(id))}’s name</h3><p>Laptop, phone, keys: what you give shows here until it comes back.</p></div>`}
+    ${leaving ? `<div class="foot"><p class="ui-muted" aria-live="polite">${n} of ${all.length} settled</p><button class="ui-btn${l.length ? '' : ' ui-btn--primary'}" id="finish">Finish ${E(first(id))}’s list</button></div>` : ''}`;
+}
+function draw() { people(); main(); }
+function take(tag, how) {
+  const a = byTag(tag), old = { ...a }, leaving = LEAVES[cur] && !finished; Object.assign(a, { who: '', due: '', since: TODAY, state: how === 'damaged' ? 'repair' : how === 'lost' ? 'missing' : '' });
+  if (leaving) back[tag] = { how, old }; draw(); if (leaving) { $(`[data-tag="${tag}"] [data-k="undo"]`)?.focus(); ui.settle($('.got')); }
+  else { ui.toast(`${a.name}: ${STATE[how][0].toLowerCase()}`, { action: 'Undo', onAction() { Object.assign(a, old); draw(); } }); if ($('.got')) ui.settle($('.got')); $('#h').focus(); }
+}
+function finish() { finished = true; const n = nameOf(cur); draw(); $('#h').focus(); ui.toast(`${n}’s list is finished`, { kind: 'good' }); }
+const go = id => { cur = id; $('#desk').classList.add('is-one'); draw(); };
+$('#people').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; go(b.dataset.id); innerWidth <= 860 ? $('#h').focus() : $(`[data-id="${cur}"]`).focus(); });
+$('#q').addEventListener('input', people);
+$('#main').addEventListener('click', e => {
+  const li = e.target.closest('li[data-tag]'), k = e.target.closest('[data-k]')?.dataset.k; if (li) menuFor = li.dataset.tag;
+  if (k === 'ok') take(li.dataset.tag, 'ok'); if (k === 'undo') { const t = li.dataset.tag; Object.assign(byTag(t), back[t].old); delete back[t]; draw(); $(`[data-tag="${t}"] [data-k="ok"]`).focus(); }
+  if (e.target.closest('#to-list')) { $('#desk').classList.remove('is-one'); $(`[data-id="${cur}"]`)?.focus(); }
+  if (e.target.closest('#give-b1')) give();
+  if (e.target.closest('#finish')) { const l = has(cur); if (!l.length) return finish(); $('#left-t').textContent = `${first(cur)} still has ${things(l.length)}`; $('#left-b').innerHTML = `<p style="margin:0">${l.map(a => `${E(a.name)} (${a.tag})`).join('<br>')}</p>`; ui.open('left'); }
+});
+$('#left').addEventListener('close', () => { if ($('#left').returnValue !== 'missing') return; has(cur).forEach(a => { back[a.tag] = { how: 'lost', old: { ...a } }; Object.assign(a, { who: '', state: 'missing', since: TODAY }); }); finish(); });
+$('#more').addEventListener('click', e => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) { ui.hide($('#more')); take(menuFor, k); } });
+function give() { const free = ASSETS.filter(a => !a.who && !a.state && !['Machinery', 'Furniture'].includes(a.kind) && a.cost < 3000 || a.tag === 'MS-0127' && !a.who); $('#give-t').textContent = `Give something to ${first(cur)}`;
+  $('#give-b').innerHTML = `<div class="ui-field"><label class="ui-label" for="what">What?</label><div class="ui-combo" data-ui-combo id="what-box"><div class="ui-control"><input class="ui-input" id="what" placeholder="Laptop, phone, or the number on the label" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show what is free"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Free to give"><div class="ui-listbox__label">Nobody has these</div>${free.map(a => `<div class="ui-option" role="option" data-value="${a.tag}" data-label="${E(a.name)} (${a.tag})"><span class="ui-two"><span>${E(a.name)}</span><small>${a.tag}, ${a.place}</small></span></div>`).join('')}</div></div><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Choose something from the list</span></p></div>`; ui.open('give'); }
+$('#give-f').addEventListener('submit', e => { e.preventDefault(); const a = byTag($('#what-box').uiValue); if (!a) { $('#what-e').hidden = false; $('#what').setAttribute('aria-invalid', 'true'); return $('#what').focus(); } const old = { ...a }; Object.assign(a, { who: cur, since: TODAY, place: PEOPLE[cur][2] }); ui.close('give'); draw(); ui.toast(`${a.name} is with ${nameOf(cur)}`, { action: 'Undo', onAction() { Object.assign(a, old); draw(); } }); });
+function start() { const s = ui.state; if (s !== 'default') $('#desk').classList.add('is-one'); if (s === 'part-way') { ['MS-0201', 'MS-0231'].forEach(t => { back[t] = { how: 'ok', old: { ...byTag(t) } }; Object.assign(byTag(t), { who: '', since: TODAY }); }); } if (s === 'one-person') cur = 'lm'; if (s === 'has-nothing') cur = 'jk'; if (s === 'nothing-found') { $('#desk').classList.remove('is-one'); $('#q').value = 'drone'; } draw(); if (s === 'give-something') { cur = 'jk'; draw(); give(); } if (s === 'still-out') { has('hw').slice(1).forEach(a => { back[a.tag] = { how: 'ok', old: { ...a } }; a.who = ''; }); draw(); $('#finish').click(); } }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); draw();
+</script>
+</body>
+</html>

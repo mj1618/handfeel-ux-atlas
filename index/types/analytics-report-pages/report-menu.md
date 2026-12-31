@@ -3,7 +3,7 @@
 
 A list of named reports at the side. Each one has the same chart and table.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where many people answer the same questions every week
@@ -84,6 +84,7 @@ The report comes first with "All reports" above its title, which opens the list 
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- Alternative to [Report settings form](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/settings-then-report.md): Choose dates, limits, columns and layout in a form. The report runs when you press Run.
 
 ## Tested by agents, not by people
 

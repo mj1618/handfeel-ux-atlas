@@ -3,7 +3,7 @@
 
 All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites of about 5 to 100 pages where people decide which pages exist, where they stand in the menu and what is online.
@@ -98,6 +98,6 @@ Rows have the name with state and hidden on a second line; address, eye and date
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- Alternative to [Page structure tree (layers)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-structure-tree.md): A nested list of every part of one page. Press a row to find that part, drag it to move it.
 - Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
 - Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
-- Alternative to [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.

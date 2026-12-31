@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline rates, then all fees</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-12) var(--sp-8); }
+h1 { font-size: 32px; line-height: 1.15; margin: 0; text-wrap: balance; } .lead { font-size: var(--fs-16); margin: var(--sp-2) 0 0; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--sp-8) 0 0; border-block: 1px solid var(--line); }
+.big > div { padding: var(--sp-6) var(--sp-5); border-left: 1px solid var(--line); } .big > div:first-child { border: 0; padding-left: 0; }
+.big dt { font-weight: var(--fw-medium); } .big dd { margin: 0; } .big b { display: block; font-size: 40px; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: var(--sp-1) 0 var(--sp-2); } .big b small { font-size: var(--fs-20); letter-spacing: 0; }
+.free { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); list-style: none; padding: 0; margin: var(--sp-5) 0 var(--sp-10); } .free li { display: flex; gap: var(--sp-2); align-items: center; }
+.all summary { font-size: var(--fs-16); } .ui-accordion.all details > dl { margin: 0 0 var(--sp-3); max-width: none; }
+.fee { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); padding: 9px 0; border-bottom: 1px solid var(--line); } .fee:last-child { border: 0; } .fee dt small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .fee dd { margin: 0; }
+@media (max-width: 640px) {
+  .wrap { padding: var(--sp-8) var(--sp-4); } h1 { font-size: 26px; } .big { grid-template-columns: 1fr; margin-top: var(--sp-5); }
+  .big > div { border: 0; border-top: 1px solid var(--line); padding: var(--sp-4) 0; } .big > div:first-child { border: 0; } .big b { font-size: 32px; margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>$12 a month, and a small fee when you are paid by card</h1>
+  <p class="lead ui-muted">Business account. Prices include GST.</p>
+  <dl class="big">
+    <div><dt>Account</dt><dd><b>$12 <small>a month</small></b><span class="ui-muted">For up to three people</span></dd></div>
+    <div><dt>Card in person</dt><dd><b>1.4%</b><span class="ui-muted">You keep $98.60 of $100</span></dd></div>
+    <div><dt>Card online</dt><dd><b>1.7% <small>+ 30c</small></b><span class="ui-muted">You keep $98.00 of $100</span></dd></div>
+  </dl>
+  <ul class="free" aria-label="Free"><li><i data-ui-icon="check sm"></i>Free bank transfers</li><li><i data-ui-icon="check sm"></i>Free card payments in Australia</li><li><i data-ui-icon="check sm"></i>Free to close</li></ul>
+  <div class="ui-heading"><h2>All other fees</h2><button class="ui-btn ui-btn--sm" id="all" aria-expanded="false">Open all</button></div>
+  <div class="ui-accordion all" id="list"></div>
+</main>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+const SHOWN = ['Monthly fee', 'Card in person', 'Card online, Australian', 'Bank transfer to you', 'Bank transfer in Australia', 'Paying by card in Australia', 'Closing the account'];
+$('list').innerHTML = FEES.map(([kind, rows]) => `<details><summary>${kind}</summary><dl>${rows.filter((r) => !SHOWN.includes(r[0])).map((r) => `<div class="fee"><dt>${r[0]}${r[1] ? `<small>${r[1]}</small>` : ''}</dt><dd class="ui-num ui-strong">${r[3]}</dd></div>`).join('')}</dl></details>`).join('');
+const parts = [...$('list').children];
+function label() { const open = parts.every((d) => d.open); $('all').textContent = open ? 'Close all' : 'Open all'; $('all').setAttribute('aria-expanded', open); }
+parts.forEach((d) => d.addEventListener('toggle', label));
+$('all').onclick = () => { const open = !parts.every((d) => d.open); parts.forEach((d) => { d.open = open; }); label(); };
+document.addEventListener('ui:state', () => { if (ui.state === 'all-open') parts.forEach((d) => { d.open = true; }); if (ui.state === 'one-open') parts[1].open = true; label(); });
+</script>
+</body>
+</html>

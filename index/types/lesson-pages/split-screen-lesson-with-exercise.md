@@ -95,6 +95,7 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Free first lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/free-first-lesson.md) in Course sales pages: The first lesson runs on the page, without an account. Joining is offered when you finish it.
 
 ## Tested by agents, not by people
 

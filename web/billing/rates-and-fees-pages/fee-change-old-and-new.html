@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee change: old and new side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 720px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } .lead { font-size: var(--fs-16); line-height: var(--lh-16); margin: var(--sp-2) 0 var(--sp-6); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; font-weight: var(--fw-regular); }
+thead th { font-size: var(--fs-13); color: var(--text-muted); padding-block: 6px; border-bottom: 2px solid var(--text); }
+.n { text-align: right; padding-left: var(--sp-5); white-space: nowrap; } tbody th small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.new { font-size: var(--fs-20); font-weight: var(--fw-strong); } .old { color: var(--text-muted); }
+.new span { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.same { margin: var(--sp-4) 0 var(--sp-8); } .same summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-sm); list-style: none; } .same summary::-webkit-details-marker { display: none; } .same[open] summary svg { transform: rotate(90deg); }
+.same dl { margin: var(--sp-2) 0 0; } .same dl div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 8px 0; border-bottom: 1px solid var(--line); } .same dd { margin: 0; }
+.leave { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .leave p { margin: 0 0 var(--sp-3); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } .n { padding-left: var(--sp-4); } .same summary { min-height: 44px; } .new { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="ttl"></h1>
+  <p class="lead" id="lead"></p>
+  <table><thead><tr><th scope="col">Fee</th><th scope="col" class="n" id="c1">Now</th><th scope="col" class="n" id="c2">From 1 March</th></tr></thead><tbody id="rows"></tbody></table>
+  <details class="same"><summary><i data-ui-icon="chevron-right sm"></i><span id="same-t"></span></summary><dl id="same"></dl></details>
+  <div class="leave" id="leave"><p id="leave-t"></p><div class="ui-row ui-row--wrap" id="acts"><button class="ui-btn" id="remind"><i data-ui-icon="bell"></i>Remind me in February</button><button class="ui-btn ui-btn--ghost" data-ui-dialog="close">Close my account</button></div></div>
+</main>
+<dialog class="ui-dialog" id="close" aria-labelledby="close-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="close-t">Close your Business account?</h2></div><div class="ui-dialog__body"><p>Closing is free. First move the $18,204.60 in it to another account, then we close it on the day you choose.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="go">Choose a day</button></div></dialog>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+/* [fee, new price, what the reader would have paid more for it last month] */
+const UP = [['Card online, Australian', '1.8% + 30c', 1.08], ['Transfer in one minute', '80c', 0.9], ['Cash withdrawal abroad', '$5', 0]];
+const DOWN = [['Transfer abroad', '0.5%', -0.9], ['Paying in another currency', '0.8%', 0]];
+const flat = FEES.flatMap((g) => g[1]);
+function draw(state) {
+  const down = state === 'only-lower', past = state === 'in-force', set = down ? DOWN : UP, sum = set.reduce((n, r) => n + r[2], 0), word = down ? 'less' : 'more';
+  $('ttl').textContent = `${down ? 'Two fees go down' : past ? 'Three fees went up' : 'Three fees go up'} on 1 March 2027`;
+  $('lead').innerHTML = `With what you did in November, you would pay <b class="ui-num">${ui.money(Math.abs(sum))} ${word}</b> a month.`;
+  $('c1').textContent = past ? 'Before' : 'Now'; $('c2').textContent = past ? 'Since 1 March' : 'From 1 March';
+  $('rows').innerHTML = set.map(([name, next, extra]) => `<tr><th scope="row">${name}<small>${extra ? `${ui.money(Math.abs(extra))} ${word} for you` : 'You did not use this'}</small></th><td class="n ui-num old">${flat.find((r) => r[0] === name)[3]}</td><td class="n ui-num new">${next}</td></tr>`).join('');
+  const rest = flat.filter((r) => !set.some((s) => s[0] === r[0]));
+  $('same-t').textContent = `The other ${rest.length} fees stay the same`; $('same').innerHTML = rest.map((r) => `<div><dt>${r[0]}</dt><dd class="ui-num">${r[3]}</dd></div>`).join('');
+  $('leave').hidden = down; $('remind').hidden = past;
+  $('leave-t').textContent = past ? 'If this no longer suits you, you can close your account free at any time.' : 'You do not have to do anything. If you do not agree, close your account free before 1 March.';
+}
+let on = false;
+$('remind').onclick = () => { on = !on; $('remind').innerHTML = on ? `${ui.icon('check')}Reminder set for Mon 22 Feb` : `${ui.icon('bell')}Remind me in February`; $('remind').setAttribute('aria-pressed', on); ui.say(on ? 'Reminder set' : 'Reminder removed'); };
+$('close').addEventListener('close', () => { if ($('close').returnValue === 'go') ui.toast('The calendar for the closing day opens here'); });
+document.addEventListener('ui:state', () => draw(ui.state));
+</script>
+</body>
+</html>

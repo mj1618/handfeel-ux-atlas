@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--sp-16); align-items: start; }
+  .ringbox { position: relative; } .ring { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; outline-offset: 4px; border-radius: 50%; } .ring path { fill: none; stroke-width: 30; } .ring .tr { stroke: var(--surface-2); } .ring .pe { stroke: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .ring .fe { stroke: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .ring .tick { fill: var(--text-muted); } .ring .ov { fill: none; stroke: var(--accent); stroke-width: 3; } .ring .knob { fill: var(--strong); stroke: var(--surface); stroke-width: 4; } .ring .kt { fill: var(--on-strong); font: 600 17px var(--font-ui); text-anchor: middle; font-variant-numeric: tabular-nums; } .ring .ghost { fill: var(--surface); stroke: var(--strong); stroke-width: 3; }
+  .mid { position: absolute; inset: 21%; display: grid; align-content: center; justify-items: center; gap: 4px; text-align: center; pointer-events: none; } .mid h1 { font-size: 22px; letter-spacing: 0; } .mid h1 b { display: block; font-size: 60px; line-height: 1; letter-spacing: -.035em; } .mid h1.txt { font-size: 32px; letter-spacing: -.02em; } .mid p { margin: 4px 0 0; color: var(--text-muted); font-size: 16px; line-height: 1.4; }
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: 14px; } .key li { display: flex; align-items: center; gap: 7px; } .key i { width: 22px; height: 12px; border-radius: 6px; } .k-p { background: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .k-f { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .key .k-o { width: 13px; height: 13px; border: 3px solid var(--accent); }
+  .act { display: flex; justify-content: center; margin-top: var(--sp-5); min-height: 44px; }
+  .side { display: grid; gap: var(--sp-10); padding-top: var(--sp-4); } .often { margin: var(--sp-3) 0 0; padding: 0; list-style: none; } .often li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; } .often span { color: var(--text-muted); font-size: 15px; } .fine { margin: var(--sp-3) 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .past { margin: var(--sp-3) 0 0; padding: 0; list-style: none; } .past li { display: grid; grid-template-columns: 62px minmax(0, 1fr) 58px; gap: 12px; align-items: center; min-height: 34px; font-size: 14px; } .past li > span:last-child { text-align: right; color: var(--text-muted); } .dots { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 2px; } .dots i { aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); } .dots .p { background: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .dots .f { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .dots .t { background: var(--text); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .mid h1 { font-size: 18px; } .mid h1 b { font-size: 50px; } .mid h1.txt { font-size: 24px; } .mid p { font-size: 15px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="cols"><section aria-label="Your cycle"><div class="ringbox"><div id="ring"></div><div class="mid" id="mid" aria-live="polite"></div></div><ul class="key"><li><i class="k-p"></i>Period</li><li><i class="k-f"></i>Fertile days</li><li><i class="k-o"></i>Ovulation likely</li></ul><div class="act" id="act"></div></section>
+  <div class="side"><section id="often"></section><section id="past"></section></div></div>
+</main>
+<script>
+const D = ui.date, T = D.today(), iso = D.iso, add = (k, n) => iso(D.addDays(D.fromIso(k), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), TK = iso(T);
+const long = k => new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).format(D.fromIso(k)), short = k => new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).format(D.fromIso(k));
+const FEEL = ['Cramps', 'Headache', 'Tired', 'Bloated', 'Sore breasts', 'Low mood', 'Full of energy', 'Slept badly'];
+const LEN = [28, 27, 29, 28, 28], FLOW = [2, 3, 3, 2, 1];
+// Days somebody logged: { flow: 0 to 3, feel: [] }. The starts of periods are worked out from the days with bleeding.
+function seed(last, cycles = 6) { const log = {}; let s = last; for (let c = 0; c < cycles; c++) { const len = LEN[c % 5]; FLOW.forEach((f, i) => { const k = add(s, i); if (k <= TK) log[k] = { flow: f, feel: i < 2 ? [0] : [] }; }); [[23, [1]], [24, [1, 2]], [26, [5]], [12, [6]], [19, [2]]].forEach(([d, f], i) => { const k = add(s, d); if ((c || k < TK) && (c + i) % 4 !== 3 && k < TK && !(log[k])) log[k] = { flow: 0, feel: f }; }); s = add(s, -len); } return log; }
+function model(log) { const days = Object.keys(log).filter(k => log[k].flow > 0).sort(), st = []; for (const k of days) { const l = st.at(-1); if (!l || gap(l.end, k) > 9) st.push({ start: k, end: k }); else l.end = k; } const lens = st.slice(1).map((s, i) => gap(st[i].start, s.start)).slice(-6), avg = lens.length ? Math.round(lens.reduce((a, b) => a + b) / lens.length) : 0, last = st.at(-1); if (!last) return { st, lens, avg: 0 };
+  const nextUp = avg ? add(last.start, avg) : null; return { st, lens, avg, last, day: gap(last.start, TK) + 1, next: nextUp, left: nextUp ? gap(TK, nextUp) : null, lo: lens.length ? Math.min(...lens) - avg : 0, hi: lens.length ? Math.max(...lens) - avg : 0 }; }
+const n_ = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+let log, M, look = 0;
+const C = 230, R = 190, N = () => Math.max(M.avg, M.day), ang = d => (d - .5) / N() * Math.PI * 2 - Math.PI / 2, P = (a, r = R) => [C + r * Math.cos(a), C + r * Math.sin(a)].map(n => n.toFixed(1)).join(' ');
+const arc = (a, b, c) => { const s = ang(a) - Math.PI / N() + .012, e = ang(b) + Math.PI / N() - .012; return `<path class="${c}" d="M${P(s)}A${R} ${R} 0 ${e - s > Math.PI ? 1 : 0} 1 ${P(e)}"/>`; };
+const ov = () => M.avg - 13, inP = d => d <= 5, inF = d => d >= ov() - 5 && d <= ov();
+function draw() {
+  M = model(log); const d = look || M.day, n = N(), k = add(M.last.start, d - 1), own = d === M.day, kx = P(ang(d)).split(' '), tx = P(ang(M.day)).split(' '), had = document.activeElement?.closest?.('#ring');
+  ring.innerHTML = `<svg class="ring" viewBox="0 0 460 460" role="slider" tabindex="0" aria-label="Day of your cycle" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="Day ${d}, ${short(k)}${inP(d) ? ', period' : inF(d) ? ', fertile' : ''}"><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke-width="30" class="tr"/>${arc(1, 5, 'pe')}${arc(ov() - 5, ov(), 'fe')}${Array.from({ length: n }, (_, i) => { const [x, y] = P(ang(i + 1)).split(' '); return i + 1 === ov() ? `<circle class="ov" cx="${x}" cy="${y}" r="9"/>` : `<circle class="tick" cx="${x}" cy="${y}" r="2.2"/>`; }).join('')}${own ? '' : `<circle class="ghost" cx="${tx[0]}" cy="${tx[1]}" r="10"/>`}<circle class="knob" cx="${kx[0]}" cy="${kx[1]}" r="23"/><text class="kt" x="${kx[0]}" y="${+kx[1] + 6}">${d}</text></svg>`;
+  if (had) ring.firstChild.focus({ preventScroll: true });
+  const L = M.left; let a, b;
+  if (own) { if (L < 0) { a = `<b>${-L}</b> ${-L === 1 ? 'day' : 'days'} late`; b = `Expected ${short(M.next)}`; } else if (inP(d)) { a = `Period,<br>day ${d}`; b = `Next one about ${short(M.next)}`; } else if (inF(d)) { a = d === ov() ? 'Ovulation likely today' : 'Fertile days'; b = `Until ${short(add(M.last.start, ov() - 1))}<br>Period in ${n_(L, 'day')}`; } else { a = `<b>${L}</b> ${L === 1 ? 'day' : 'days'} to your period`; b = `About ${short(M.next)}`; } }
+  else { a = short(k); b = `Day ${d}<br>${d <= 5 ? 'Period' : d === ov() ? 'Ovulation likely' : inF(d) ? 'Fertile day' : 'Low chance of pregnancy'.replace('Low chance of pregnancy', 'Between period and forecast days')}`; if (!inP(d) && !inF(d)) b = `Day ${d}`; }
+  mid.innerHTML = `<h1 class="${a.startsWith('<b>') ? '' : 'txt'}">${a}</h1><p>${b}</p>`;
+  const f = document.activeElement?.closest?.('#act'); act.innerHTML = own ? (inP(d) && L >= 0 ? '' : `<button class="ui-btn ui-btn--lg ${L <= 2 ? 'ui-btn--primary' : ''}" type="button" data-start>My period started today</button>`) : `<button class="ui-btn ui-btn--lg" type="button" data-now>Back to today</button>`; if (f) (act.querySelector('button') || ring.firstChild).focus({ preventScroll: true });
+  const prev = M.st.slice(0, -1), cnt = FEEL.map((t, i) => [t, prev.filter(s => [-2, -1, 0, 1, 2].some(o => log[add(s.start, d - 1 + o)]?.feel.includes(i))).length]).filter(x => x[1] > 1).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  often.innerHTML = `<h2>${own ? 'What you often notice around now' : `What you often notice around day ${d}`}</h2>${cnt.length ? `<ul class="often">${cnt.map(([t, c]) => `<li>${t}<span>${c} of ${prev.length} cycles</span></li>`).join('')}</ul>` : '<p class="fine">Nothing that comes back at this time.</p>'}`;
+  past.innerHTML = `<h2>Last cycles</h2><ul class="past">${M.st.slice().reverse().map((s, i) => { const now = i === 0, len = now ? M.day : gap(s.start, M.st[M.st.length - i].start), o = (now ? M.avg : len) - 13; return `<li><span>${now ? 'Now' : new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short' }).format(D.fromIso(s.start))}</span><span class="dots" aria-hidden="true">${Array.from({ length: Math.min(30, len) }, (_, j) => `<i class="${now && j + 1 === M.day ? 't' : j < 5 ? 'p' : j + 1 >= o - 5 && j + 1 <= o ? 'f' : ''}"></i>`).join('')}</span><span>${now ? 'day ' + len : len + ' days'}</span></li>`; }).join('')}</ul><p class="fine">Forecasts are estimates from these cycles. Do not rely on them to avoid pregnancy.</p>`;
+}
+function pick(e) { const q = ring.getBoundingClientRect(), x = e.clientX - q.left - q.width / 2, y = e.clientY - q.top - q.height / 2; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2; const d = Math.min(N(), Math.floor(a / (Math.PI * 2) * N()) + 1); if (d !== (look || M.day)) { look = d; draw(); } }
+let drag = false; ring.addEventListener('pointerdown', e => { const q = ring.getBoundingClientRect(), r = Math.hypot(e.clientX - q.left - q.width / 2, e.clientY - q.top - q.height / 2) / (q.width / 2); if (r < .6 || r > 1.02) return; drag = true; ring.setPointerCapture(e.pointerId); pick(e); }); ring.addEventListener('pointermove', e => drag && pick(e)); ring.addEventListener('pointerup', () => drag = false); ring.addEventListener('pointercancel', () => drag = false);
+ring.addEventListener('keydown', e => { const c = look || M.day, n = { ArrowRight: c + 1, ArrowUp: c + 1, ArrowLeft: c - 1, ArrowDown: c - 1, Home: 1, End: N(), Escape: M.day }[e.key]; if (n == null) return; e.preventDefault(); look = (n - 1 + N()) % N() + 1; draw(); });
+act.addEventListener('click', e => { if (e.target.closest('[data-now]')) { look = 0; draw(); } else if (e.target.closest('[data-start]')) { const o = log[TK]; log[TK] = { flow: 2, feel: o?.feel || [] }; look = 0; draw(); ui.settle(act); ui.toast('Period started today', { action: 'Undo', onAction() { if (o) log[TK] = o; else delete log[TK]; draw(); } }); } });
+function start() { log = seed({ 'fertile-days': '2026-12-17', period: '2026-12-27', late: '2026-11-26' }[ui.state] || '2026-12-09'); look = 0; draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

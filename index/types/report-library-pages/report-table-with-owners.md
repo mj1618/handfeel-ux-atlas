@@ -3,7 +3,7 @@
 
 A sortable table shows who owns each report, who reads it and when it is sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where many people make reports, and somebody has to keep the list in order
@@ -96,6 +96,7 @@ Each row becomes a card: tick box, name with "Checked" and a star if you starred
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
 - Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Dashboards list with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/dashboards-list.md): All dashboards with a small picture. Star the ones you use, file the rest in folders.
 - Alternative to [Scheduled export](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
 
 ## Tested by agents, not by people

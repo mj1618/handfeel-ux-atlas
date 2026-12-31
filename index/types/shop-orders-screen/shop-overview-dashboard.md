@@ -95,6 +95,7 @@ One column, with “Find an order” under the title. In a line the button stand
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [My work today](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Order table with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
+- Alternative to [Seller home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/seller-day.md) in App home pages: Today’s orders or arrivals with their next step, then who needs help, money and standards.
 
 ## Tested by agents, not by people
 

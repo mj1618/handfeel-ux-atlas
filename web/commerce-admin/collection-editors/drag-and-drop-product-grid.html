@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag-and-drop product grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn products: one colour each, with a darker and a lighter part made from it */
+  .art { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: color-mix(in oklab, var(--c4) 7%, var(--surface-2)); }
+  .art .a { fill: var(--k); } .art .d { fill: color-mix(in oklab, var(--k) 76%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 62%, var(--surface)); }
+  .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 76%, var(--text)); stroke-width: 5; stroke-linecap: round; } .art .t { stroke-width: 1.6; }
+  .art .g { fill: color-mix(in oklab, var(--text) 13%, transparent); }
+  .k-sand { --k: color-mix(in oklab, var(--c4) 38%, var(--surface)); } .k-clay { --k: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .k-sage { --k: color-mix(in oklab, var(--c6) 48%, var(--surface)); }
+  .k-sea { --k: color-mix(in oklab, var(--c1) 58%, var(--surface)); } .k-plum { --k: color-mix(in oklab, var(--c5) 52%, var(--surface)); } .k-ink { --k: color-mix(in oklab, var(--c3) 52%, var(--text)); }
+  .k-chalk { --k: color-mix(in oklab, var(--c4) 9%, var(--surface)); } .k-oak { --k: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 66%, var(--surface)); }
+  .ui-page { padding-bottom: 112px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: var(--sp-6) var(--sp-4); margin: 0; padding: 0; list-style: none; position: relative; }
+  .tile { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; scroll-margin-block: 72px 112px; } .tile .art { margin-bottom: var(--sp-2); } .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); font-variant-numeric: tabular-nums; } .tile .soldout { color: var(--warn); }
+  .corner { position: absolute; top: 6px; z-index: 1; } .corner.is-left { left: 6px; } .corner.is-right { right: 6px; }
+  .num { display: grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 6px; border-radius: 13px; background: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tile .ui-btn--icon { background: var(--surface); }
+  .can-drag .tile { cursor: grab; user-select: none; -webkit-user-select: none; } .grab { touch-action: none; cursor: grab; }
+  .tile.is-gap .art { opacity: .28; } .tile.is-gap { outline: 2px dashed var(--accent); outline-offset: 5px; border-radius: var(--r-sm); } .tile.is-with .art { opacity: .5; } .tile.is-held { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: var(--r-sm); }
+  .fly { position: fixed; z-index: 50; left: 0; top: 0; pointer-events: none; } .fly .art { box-shadow: var(--shadow); } .fly .many { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; min-width: 28px; height: 28px; padding-inline: 6px; border-radius: 14px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .pickrows { display: grid; max-height: 46vh; overflow: auto; } .pickrows label { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; min-height: 56px; cursor: pointer; } .pickrows .pic { flex: none; width: 44px; } .pickrows .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .ui-savebar .is-first { margin-right: auto; }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-wrap: wrap; column-gap: var(--sp-3); row-gap: 0; } .ui-pagehead__title h1 { flex: 1 0 100%; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-3); } }
+  .ui-page:has(> .ui-savebar:not([hidden])) { padding-bottom: 0; } /* the bar stays at the very bottom, so messages stand above it */
+  .tools { position: sticky; top: 0; z-index: 4; } .tools .ui-input { width: 64px; } .tools form { display: flex; align-items: center; gap: var(--sp-2); }
+  .tile .ui-check { position: absolute; top: 10px; left: 10px; z-index: 1; } .tile.is-on .art { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tile .num { position: absolute; left: 6px; top: calc(100cqw - 32px); } .tile { container-type: inline-size; }
+  @media (max-width: 640px) { .tools { flex-wrap: wrap; height: auto; padding-block: var(--sp-2); } .tools .ui-bulk__sep { display: none; } .tile .ui-check { top: 8px; left: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Summer table</h1><span class="ui-muted" id="n"></span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="more"><i data-ui-icon="plus"></i>Add products</button></div></header>
+  <div class="ui-bulk tools" id="tools" hidden><b id="chosen"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="start">To the start</button><button class="ui-btn ui-btn--sm" id="finish">To the end</button>
+    <form id="to"><label for="pos">Position</label><input class="ui-input ui-input--sm ui-input--num" id="pos" inputmode="numeric"><button class="ui-btn ui-btn--sm">Move</button></form><button class="ui-btn ui-btn--sm" id="out">Take out</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" id="clear" aria-label="Choose none"><i data-ui-icon="x sm"></i></button></div>
+  <ol class="tiles" id="grid" aria-label="Products in the order shoppers see"></ol>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>No products yet</h3><p>Add some, then drag them into the order shoppers should see.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first"><i data-ui-icon="plus"></i>Add products</button></div></div>
+  <div class="ui-savebar" id="bar" hidden><p>New order, not in the shop yet</p><button class="ui-btn" id="undo" data-ui-key="mod+z">Undo</button><button class="ui-btn" id="discard">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save order</button></div>
+</main>
+<dialog class="ui-dialog" id="add" aria-labelledby="add-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add products</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="add-find" type="search" aria-label="Find a product" placeholder="Find a product" autofocus></div><div class="pickrows" id="add-list"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add-go">Add</button></div></dialog>
+<script>
+/* A homeware shop. name, picture, colour, kind, price, sold in 30 days, in stock, days since it was added, label */
+const P = [
+  ['Stoneware mug, sage', 'mug', 'sage', 'Tableware', 24, 148, 86, 210, 'summer'], ['Linen throw, sand', 'throw', 'sand', 'Textiles', 89, 96, 41, 300, ''],
+  ['Water jug, sea', 'jug', 'sea', 'Tableware', 58, 91, 23, 34, 'summer'], ['Serving bowl, chalk', 'bowl', 'chalk', 'Tableware', 64, 84, 37, 150, 'summer'],
+  ['Oak serving board', 'board', 'oak', 'Tableware', 72, 77, 18, 400, 'summer'], ['Dinner plate, clay', 'plate', 'clay', 'Tableware', 32, 73, 120, 95, 'summer'],
+  ['Beach basket, oak', 'basket', 'oak', 'Storage', 79, 66, 12, 21, 'summer'], ['Tumbler, sea, set of 4', 'glass', 'sea', 'Tableware', 46, 61, 54, 28, 'summer'],
+  ['Citronella candle', 'candle', 'chalk', 'Candles', 29, 58, 0, 40, 'summer'], ['Cushion, plum', 'cushion', 'plum', 'Textiles', 49, 52, 33, 260, ''],
+  ['Table lamp, clay', 'lamp', 'clay', 'Lighting', 139, 47, 9, 180, ''], ['Bud vase, sage', 'vase', 'sage', 'Decoration', 34, 45, 48, 60, 'summer'],
+  ['Teapot, ink', 'teapot', 'ink', 'Tableware', 82, 39, 15, 330, ''], ['Beach towel, sea stripe', 'towel', 'sea', 'Textiles', 55, 38, 62, 16, 'summer'],
+  ['Pasta bowl, sage', 'bowl', 'sage', 'Tableware', 36, 36, 71, 88, 'summer'], ['Side plate, chalk', 'plate', 'chalk', 'Tableware', 22, 35, 140, 95, ''],
+  ['Cushion, sand', 'cushion', 'sand', 'Textiles', 49, 33, 29, 260, ''], ['Espresso cup, ink', 'mug', 'ink', 'Tableware', 18, 31, 64, 210, ''],
+  ['Tall vase, clay', 'vase', 'clay', 'Decoration', 76, 29, 11, 75, ''], ['Hand towel, plum', 'towel', 'plum', 'Textiles', 26, 27, 80, 120, ''],
+  ['Fig candle', 'candle', 'plum', 'Candles', 38, 26, 44, 190, ''], ['Picnic basket with lid and carrying handle, large', 'basket', 'sand', 'Storage', 119, 24, 6, 12, 'summer'],
+  ['Milk jug, chalk', 'jug', 'chalk', 'Tableware', 28, 22, 39, 150, ''], ['Wool throw, ink', 'throw', 'ink', 'Textiles', 159, 21, 17, 240, 'autumn'],
+  ['Bedside lamp, sage', 'lamp', 'sage', 'Lighting', 98, 19, 0, 180, ''], ['Tumbler, plum, set of 4', 'glass', 'plum', 'Tableware', 46, 18, 32, 28, 'summer'],
+  ['Teapot, clay', 'teapot', 'clay', 'Tableware', 82, 17, 13, 330, 'autumn'], ['Bread board, oak', 'board', 'oak', 'Tableware', 48, 16, 26, 400, ''],
+  ['Wool cushion, clay', 'cushion', 'clay', 'Textiles', 69, 14, 22, 45, 'autumn'], ['Soup bowl, clay', 'bowl', 'clay', 'Tableware', 34, 13, 90, 45, 'autumn'],
+  ['Cedar candle', 'candle', 'oak', 'Candles', 38, 12, 57, 45, 'autumn'], ['Storage basket, plum', 'basket', 'plum', 'Storage', 64, 11, 19, 110, ''],
+].map(([name, pic, k, kind, price, sold, stock, days, label], i) => ({ id: 'p' + i, name, pic, k, kind, price, sold, stock, days, label }));
+const G = (rx, y = 84) => `<ellipse class="g" cx="50" cy="${y}" rx="${rx}" ry="3.5"/>`;
+const PIC = {
+  mug: G(24) + '<path class="s" d="M66 45h5a9 9 0 0 1 9 9v2a10 10 0 0 1-10 10h-4"/><path class="a" d="M29 36h38v38a9 9 0 0 1-9 9H38a9 9 0 0 1-9-9z"/><ellipse class="d" cx="48" cy="36" rx="19" ry="4.5"/>',
+  bowl: G(20) + '<path class="a" d="M16 44h68c0 24-14 39-34 39S16 68 16 44z"/><ellipse class="d" cx="50" cy="44" rx="34" ry="7"/>',
+  plate: '<circle class="g" cx="51" cy="53" r="35"/><circle class="a" cx="50" cy="50" r="35"/><circle class="l" cx="50" cy="50" r="24"/>',
+  jug: G(22) + '<path class="s" d="M66 34c14-3 18 6 15 16-2 8-7 12-14 14"/><path class="a" d="M32 24l-5-6h36l3 8c0 14 4 20 4 34 0 16-6 23-21 23S28 76 28 60c0-14 4-20 4-36z"/><path class="d" d="M27 18h36l1.500 4H30.500z"/>',
+  vase: G(17) + '<path class="a" d="M42 20h16l-2 17c12 5 17 14 17 24 0 14-8 22-23 22s-23-8-23-22c0-10 5-19 17-24z"/><ellipse class="d" cx="50" cy="20" rx="8" ry="2.500"/>',
+  glass: G(17) + '<path class="l" d="M30 26h40l-5 57H35z"/><path class="a" d="M31.700 45h36.600L65 83H35z"/><ellipse class="d" cx="50" cy="45" rx="18.300" ry="3"/>',
+  cushion: G(30, 82) + '<path class="a" d="M20 24c18 5 42 5 60 0-4 18-4 38 0 56-18-4-42-4-60 0 4-18 4-38 0-56z"/><path class="s t" d="M27 32c14 3 32 3 46 0-3 14-3 28 0 41-14-3-32-3-46 0 3-13 3-27 0-41z"/>',
+  throw: G(32) + '<rect class="d" x="18" y="64" width="64" height="19" rx="9"/><rect class="a" x="18" y="48" width="64" height="19" rx="9"/><rect class="l" x="18" y="32" width="64" height="19" rx="9"/><path class="s t" d="M66 33v17M71 33v17M66 49v17M71 49v17"/>',
+  candle: G(20) + '<path class="s t" d="M50 42v-8"/><path class="l" d="M50 16c6 8 7 11 7 14a7 7 0 0 1-14 0c0-3 1-6 7-14z"/><rect class="a" x="31" y="42" width="38" height="41" rx="5"/><rect class="l" x="37" y="54" width="26" height="16" rx="2"/>',
+  basket: G(28) + '<path class="s" d="M30 46c0-32 40-32 40 0"/><path class="a" d="M18 44h64l-7 34a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z"/><path class="s t" d="M21 55h58M23 66h54M36 45l3 37M50 45v37M64 45l-3 37"/>',
+  lamp: G(17) + '<path class="s" d="M50 54v26"/><rect class="d" x="35" y="78" width="30" height="5" rx="2.500"/><path class="a" d="M35 18h30l12 37H23z"/>',
+  board: G(24, 87) + '<path class="a" d="M43 14h14v14h8a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V35a7 7 0 0 1 7-7h8z"/><circle class="d" cx="50" cy="21" r="2.600"/><path class="s t" d="M38 40v36M50 36v44M61 42v32"/>',
+  teapot: G(24) + '<path class="s" d="M27 48c-14-2-16 20 3 21"/><path class="a" d="M70 66c9-2 8-18 17-21l-4-3c-9 2-9 8-16 9z"/><path class="a" d="M50 36c18 0 26 11 26 25 0 12-7 22-26 22s-26-10-26-22c0-14 8-25 26-25z"/><path class="d" d="M35 39c4-6 26-6 30 0-6 3-24 3-30 0z"/><circle class="d" cx="50" cy="30" r="4"/>',
+  towel: '<path class="s" d="M18 20h64"/><path class="a" d="M28 20h44v62H28z"/><path class="l" d="M28 56h44v5H28zM28 65h44v5H28z"/><path class="d" d="M28 20h44v4H28z"/>',
+};
+const art = (p) => `<svg class="art k-${p.k}" viewBox="0 0 100 100" aria-hidden="true">${PIC[p.pic]}</svg>`;
+const esc = ui.escape, $ = (id) => document.getElementById(id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const prod = (id) => P.find((p) => p.id === id), SUMMER = P.filter((p) => p.label === 'summer').map((p) => p.id);
+const still = matchMedia('(prefers-reduced-motion: reduce)'), money = (n) => ui.money(n).replace('.00', '');
+/* Tiles slide from where they were to where they are now, so the eye can follow. */
+function slide(grid, change) {
+  const at = (x) => [x.offsetLeft, x.offsetTop], was = new Map([...grid.children].map((x) => [x.dataset.id, at(x)])); change(); if (still.matches) return;
+  for (const x of grid.children) { const a = was.get(x.dataset.id), b = at(x); if (a && (a[0] !== b[0] || a[1] !== b[1])) x.animate([{ transform: `translate(${a[0] - b[0]}px, ${a[1] - b[1]}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+}
+/* Drag a tile: with the mouse anywhere on it, with a finger on its handle (.grab). With the keyboard: Space on the handle, arrows, Space.
+   ids() is the order now, set(order) takes the new one, group(id) the tiles that go along. */
+function sortable(grid, { ids, set, group = (id) => [id] }) {
+  let d = null, held = null; const tiles = () => [...grid.children].filter((x) => x.dataset.id), name = (id) => prod(id).name;
+  grid.classList.add('can-drag');
+  const merge = (id, along) => { const line = tiles().map((x) => x.dataset.id).filter((x) => x === id || !along.includes(x)); line.splice(line.indexOf(id), 1, ...along); return line; };
+  const place = (li, to) => { const all = tiles(), i = all.indexOf(li); to = Math.max(0, Math.min(all.length - 1, to)); if (to !== i) slide(grid, () => grid.insertBefore(li, to > i ? all[to].nextSibling : all[to])); return to; };
+  function drag() {
+    const { x, y, li } = d; d.fly.style.transform = `translate(${x - d.dx}px, ${y - d.dy}px) rotate(2deg)`;
+    const box = grid.getBoundingClientRect(), px = x - box.left, py = y - box.top, all = tiles();
+    const over = all.findIndex((t) => t !== li && px > t.offsetLeft && px < t.offsetLeft + t.offsetWidth && py > t.offsetTop && py < t.offsetTop + t.offsetHeight); if (over >= 0 && performance.now() - d.last > 120) { d.last = performance.now(); place(li, over); }
+  }
+  function tick() { if (!d) return; if (d.fly) { const edge = d.y < 70 ? d.y - 70 : d.y > innerHeight - 90 ? d.y - innerHeight + 90 : 0; if (edge) { scrollBy(0, edge / 5); drag(); } } d.raf = requestAnimationFrame(tick); }
+  function end(keep) {
+    if (!d) return; const { li, fly, along, before } = d; cancelAnimationFrame(d.raf); d = null; if (!fly) return; fly.remove(); tiles().forEach((t) => t.classList.remove('is-gap', 'is-with'));
+    const line = keep ? merge(li.dataset.id, along) : before; if (line.join() !== before.join()) { set(line); ui.say(`${name(li.dataset.id)}, now number ${line.indexOf(li.dataset.id) + 1}`); } else set(before, true);
+    /* The click that follows a drop is not a press */ const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 0);
+  }
+  grid.addEventListener('pointerdown', (e) => {
+    const li = e.target.closest('.tile'); if (!li || e.button || held) return; const grip = e.target.closest('.grab'); if (e.pointerType !== 'mouse' && !grip) return; if (!grip && e.target.closest('button, input, a')) return;
+    d = { li, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, before: ids().slice(), last: 0, id: e.pointerId }; if (e.pointerType === 'mouse' && !grip) e.preventDefault(); tick();
+  });
+  addEventListener('pointermove', (e) => {
+    if (!d || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY;
+    if (!d.fly) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6) return; const pic = d.li.querySelector('.art'), b = pic.getBoundingClientRect(); d.along = group(d.li.dataset.id); d.fly = document.createElement('div'); d.fly.className = 'fly'; d.fly.style.width = b.width + 'px'; d.fly.append(pic.cloneNode(true)); if (d.along.length > 1) d.fly.insertAdjacentHTML('beforeend', `<span class="many">${d.along.length}</span>`); d.dx = d.x0 - b.left; d.dy = d.y0 - b.top; document.body.append(d.fly); tiles().forEach((t) => t.classList.toggle('is-with', t !== d.li && d.along.includes(t.dataset.id))); d.li.classList.add('is-gap'); }
+    drag();
+  });
+  addEventListener('pointerup', (e) => { if (d && e.pointerId === d.id) end(true); }); addEventListener('pointercancel', () => end(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.fly) { e.preventDefault(); end(false); } });
+  const columns = () => { const all = tiles(), top = all[0]?.offsetTop; return Math.max(1, all.filter((t) => t.offsetTop === top).length); };
+  const drop = (keep) => { const { li, before, along } = held, id = li.dataset.id; held = null; const line = keep ? merge(id, along) : before; set(line, !keep); grid.querySelector(`[data-id="${id}"] .grab`)?.focus(); ui.say(keep ? `Dropped. ${name(id)} is number ${line.indexOf(id) + 1}` : 'Put back'); };
+  grid.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.grab'); if (!g) return; const li = g.closest('.tile');
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (held) return drop(true); held = { li, before: ids().slice(), along: group(li.dataset.id) }; li.classList.add('is-held'); ui.say(`${name(li.dataset.id)} picked up. Arrow keys move it, Space drops it, Escape puts it back`); }
+    else if (held && e.key === 'Escape') { e.preventDefault(); drop(false); }
+    else if (held && e.key.startsWith('Arrow')) { e.preventDefault(); const i = tiles().indexOf(li), by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns(), ArrowDown: columns() }[e.key], to = place(li, i + by); g.focus(); li.scrollIntoView({ block: 'nearest' }); ui.say(`Number ${to + 1}`); }
+  });
+  grid.addEventListener('focusout', (e) => { if (held && e.target.closest('.grab') && !e.relatedTarget) setTimeout(() => { if (held && !grid.contains(document.activeElement)) drop(true); }, 60); });
+}
+const grab = (p) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm corner is-right grab" aria-label="Move ${esc(p.name)}">${ui.icon('grip', 'sm')}</button>`;
+const facts = (p) => `<b>${esc(p.name)}</b><small>${money(p.price)}${p.stock ? '' : ', <span class="soldout">sold out</span>'}</small>`;
+/* Choose products to add: a dialog that lists what is not in yet. */
+function picker(taken, done) {
+  const box = $('add'), list = $('add-list'), find = $('add-find'), on = new Set(), rest = P.filter((p) => !taken.includes(p.id));
+  list.innerHTML = rest.map((p) => `<label data-n="${esc(p.name + ' ' + p.kind)}"><input class="ui-check" type="checkbox" value="${p.id}"><span class="pic">${art(p)}</span><span class="nm">${esc(p.name)}</span><span class="ui-num">${money(p.price)}</span></label>`).join('') + '<p id="add-none" hidden>Nothing by that name</p>';
+  const words = () => { $('add-go').textContent = on.size ? `Add ${many(on.size, 'product')}` : 'Add'; $('add-go').disabled = !on.size; };
+  find.value = ''; words(); list.onchange = (e) => { on[e.target.checked ? 'add' : 'delete'](e.target.value); words(); };
+  find.oninput = () => { let n = 0; list.querySelectorAll('label').forEach((l) => { l.hidden = !ui.matches(l.dataset.n, find.value); l.style.display = l.hidden ? 'none' : ''; n += !l.hidden; }); $('add-none').hidden = !!n; };
+  $('add-go').onclick = () => { ui.close('add'); done([...on]); }; ui.open('add');
+}
+let order = [], saved = [], past = [], on = new Set();
+function draw(quiet) {
+  const paint = () => { $('grid').innerHTML = order.map((id, i) => { const p = prod(id); return `<li class="tile${on.has(id) ? ' is-on' : ''}" data-id="${id}"><input class="ui-check" type="checkbox" aria-label="Choose ${esc(p.name)}"${on.has(id) ? ' checked' : ''}>${grab(p)}${art(p)}<span class="num">${i + 1}</span>${facts(p)}</li>`; }).join(''); };
+  quiet ? paint() : slide($('grid'), paint); marks();
+}
+function marks() {
+  $('n').textContent = many(order.length, 'product'); $('none').hidden = !!order.length; $('more').hidden = !order.length; $('bar').hidden = order.join() === saved.join(); $('undo').disabled = !past.length;
+  $('tools').hidden = !on.size; $('chosen').textContent = `${on.size} chosen`;
+}
+const set = (line, same) => { if (!same && line.join() !== order.join()) past.push(order); order = line.slice(); draw(same); };
+/* The chosen tiles keep their own order and end up next to each other. */
+const group = (id) => on.has(id) ? order.filter((x) => on.has(x)) : [id];
+const move = (to) => { const go = order.filter((x) => on.has(x)), rest = order.filter((x) => !on.has(x)); rest.splice(Math.max(0, Math.min(rest.length, to)), 0, ...go); set(rest); $('grid').querySelector(`[data-id="${go[0]}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ui.say(`Moved to position ${order.indexOf(go[0]) + 1}`); };
+sortable($('grid'), { ids: () => order, set, group });
+$('grid').addEventListener('change', (e) => { const li = e.target.closest('.tile'); on[e.target.checked ? 'add' : 'delete'](li.dataset.id); li.classList.toggle('is-on', e.target.checked); marks(); });
+$('start').onclick = () => move(0); $('finish').onclick = () => move(999); $('clear').onclick = () => { on.clear(); draw(true); $('grid').querySelector('.ui-check')?.focus(); };
+$('to').onsubmit = (e) => { e.preventDefault(); const n = parseInt($('pos').value, 10); if (n > 0) move(n - 1); else $('pos').focus(); $('pos').value = ''; };
+$('out').onclick = () => { const n = on.size, line = order.filter((x) => !on.has(x)); on.clear(); set(line); ui.toast(`${many(n, 'product')} taken out`, { action: 'Undo', onAction: back }); ($('grid').querySelector('.ui-check') || $('first')).focus(); };
+const back = () => { if (past.length) { order = past.pop(); draw(); ui.say('Undone'); } };
+const add = () => picker(order, (l) => { on = new Set(l); set([...order, ...l]); $('tools').scrollIntoView({ block: 'nearest' }); $('start').focus(); ui.toast(`${many(l.length, 'product')} added at the end, still chosen`); });
+$('undo').onclick = back; $('discard').onclick = () => { order = saved.slice(); past = []; on.clear(); draw(); }; $('save').onclick = () => { saved = order.slice(); past = []; on.clear(); draw(true); ui.toast('Saved. Shoppers see this order now.', { kind: 'good' }); };
+$('more').onclick = $('first').onclick = add;
+document.addEventListener('ui:state', () => { const s = ui.state; order = s === 'empty' ? [] : s === 'many' ? P.map((p) => p.id) : SUMMER.slice(); saved = order.slice(); past = []; on = new Set(s === 'chosen' ? [order[4], order[6], order[7]] : []); if (s === 'not-saved') { past = [saved]; order = [order[6], ...order.filter((_, i) => i !== 6)]; } draw(true); });
+</script>
+</body>
+</html>

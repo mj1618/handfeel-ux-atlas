@@ -3,7 +3,7 @@
 
 Make a public page from a private document, with a preview of what everybody will see.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document.
@@ -89,6 +89,7 @@ A tall sheet with two tabs, Settings and Preview. The main button stays at the b
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - Alternative to [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- Alternative to [Share a dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-a-dashboard.md): Four tabs: people, public link, embed code, PDF. A picture shows what they will see.
 
 ## Tested by agents, not by people
 

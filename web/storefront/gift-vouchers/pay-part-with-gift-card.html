@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay part with a gift card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 960px; margin-inline: auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 56px; align-items: start; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); } .pay { display: grid; gap: 28px; min-width: 0; } .part { display: grid; gap: 12px; }
+.gcs { display: grid; gap: 10px; } .g { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .g b { font-variant-numeric: tabular-nums; } .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; } .add .ui-btn { margin-top: 26px; }
+.sum { position: sticky; top: 24px; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .sum .ui-totals { width: 100%; } .off { color: var(--good); } .none { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .done { grid-column: 1 / -1; max-width: 440px; margin-inline: auto; display: grid; gap: 20px; width: 100%; } .done .ok { color: var(--good); } .done .ok .ui-icon { width: 40px; height: 40px; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 16px 40px; } .sum { position: static; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="pay"><h1>Payment</h1>
+    <section class="part"><h2>Gift cards</h2><div class="gcs" id="gcs"></div><div><button class="ui-btn ui-btn--link" type="button" id="more" aria-expanded="false" aria-controls="add">Add a gift card</button></div><form class="add" id="add" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Gift card code</label><input class="ui-input" id="code" autocomplete="off" placeholder="HK22-BEAN"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--lg">Add</button></form></section>
+    <section class="part" id="rest"></section></div>
+  <aside class="sum" aria-label="Your order"><dl class="ui-totals" id="tot"></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"></button><p class="ui-small ui-muted" id="note" role="status"></p></aside>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const ORDER = [['Cast-iron pan', 89], ['Linen apron', 32], ['Delivery', 9]], TOTAL = 130; let cards = [], way = 'card';
+/* The card that ends first pays first; what is left goes to the next, then to the bank card. */
+const split = () => { let due = TOTAL; cards.forEach((c) => { c.take = c.on ? Math.min(c.left, due) : 0; due = Math.round((due - c.take) * 100) / 100; }); return due; };
+const drawCards = () => { $('#gcs').innerHTML = cards.length ? cards.map((c, i) => `<label class="g"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${c.on ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>Gift card ${c.end}</span><small data-has="${i}"></small></span><b data-take="${i}"></b></label>`).join('') : '<p class="ui-muted">None on your account.</p>'; };
+const show = () => { const due = split(); cards.forEach((c, i) => { $(`[data-take="${i}"]`).textContent = c.take ? money(-c.take) : ''; $(`[data-has="${i}"]`).textContent = c.take ? c.left > c.take ? `${money(c.left - c.take)} stays on it` : 'All of it is used' : `${money(c.left)} on it`; });
+  const paid = TOTAL - due; $('#tot').innerHTML = `${ORDER.map(([t, n]) => `<dt>${t}</dt><dd>${money(n)}</dd>`).join('')}${paid ? `<dt class="off">Gift cards</dt><dd class="off">${money(-paid)}</dd>` : ''}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${money(due)}</dd></div>`;
+  $('#pay').textContent = due ? `Pay ${money(due)}` : 'Place order'; $('#note').textContent = due ? paid ? `${money(paid)} by gift card, ${money(due)} by ${way === 'card' ? 'card' : 'bank'}` : '' : 'Your gift cards cover everything';
+  const r = $('#rest'); if (!due) r.innerHTML = `<h2>The rest</h2><p class="none">${icon('check', 'sm')} Nothing left to pay</p>`; else if (!$('.ui-choices', r)) r.innerHTML = `<h2></h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How to pay the rest">${[['card', 'Card ending 4471', 'Expires 08/28'], ['bank', 'Bank transfer', 'Ships when it arrives, 1 to 2 days']].map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${v}" ${v === way ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</div>`; if (due) $('h2', r).textContent = paid ? `The other ${money(due)}` : `Pay ${money(due)}`; };
+const err = (t) => { $('#code-e').hidden = !t; $('#code-e span').textContent = t; $('#code').setAttribute('aria-invalid', !!t); };
+$('#gcs').addEventListener('change', (e) => { cards[e.target.dataset.i].on = e.target.checked; show(); });
+$('#rest').addEventListener('change', (e) => { way = e.target.value; show(); });
+const openAdd = (on) => { $('#add').hidden = !on; $('#more').setAttribute('aria-expanded', on); };
+$('#more').addEventListener('click', () => { openAdd($('#add').hidden); if (!$('#add').hidden) $('#code').focus(); });
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), bad = !v ? 'Write the code from the card or email' : cards.some((c) => c.code === v) ? 'This card is already here' : v === 'HK00ZERO' ? 'Nothing is left on this card' : v !== 'HK22BEAN' ? 'We do not know this code. Check 0 and O, 1 and I' : ''; err(bad); if (bad) return $('#code').focus(); cards.push({ end: 'BEAN', left: 50, on: true, code: v }); drawCards(); show(); $('#code').value = ''; openAdd(false); $(`[data-i="${cards.length - 1}"]`).focus(); ui.toast('$50.00 gift card added', { kind: 'good' }); });
+$('#code').addEventListener('input', () => { if (!$('#code-e').hidden) err(''); });
+const done = () => { const due = split(); $('#main').innerHTML = `<div class="done"><span class="ok">${icon('check-circle')}</span><h1 tabindex="-1">Order placed</h1><dl class="ui-dl ui-dl--rows">${cards.filter((c) => c.take).map((c) => `<div><dt>Gift card ${c.end}</dt><dd class="ui-num">${money(c.take)}</dd></div>`).join('')}${due ? `<div><dt>${way === 'card' ? 'Card ending 4471' : 'Bank transfer'}</dt><dd class="ui-num">${money(due)}</dd></div>` : ''}</dl>${cards.filter((c) => c.left > c.take).map((c) => `<p>${money(c.left - c.take)} is still on gift card ${c.end}.</p>`).join('')}<p class="ui-small ui-muted">If you send something back, the money returns to the gift card first.</p></div>`; $('h1').focus(); };
+$('#pay').addEventListener('click', () => { const b = $('#pay'); if (b.hasAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(done, 600); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (!$('#gcs')) return location.reload(); cards = s === 'none' ? [] : [{ end: '7731', left: s === 'covers-all' ? 150 : 64.5, on: true, code: 'HK7731' }]; way = 'card'; drawCards(); show(); openAdd(s === 'none' || s === 'wrong-code'); err(''); if (s === 'wrong-code') { $('#code').value = 'HK00-ZERO'; err('Nothing is left on this card'); } if (s === 'placed') done(); });
+</script>
+</body>
+</html>

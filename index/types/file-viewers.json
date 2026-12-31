@@ -3,7 +3,7 @@
  "name": "File viewers, galleries and players",
  "section": "files-content",
  "job": "Let someone look closely at a picture, document or recording without downloading it.",
- "summary": "Photos in full, galleries, PDF pages, marking up and filling in PDFs, files with comments, sound with words, redaction.",
+ "summary": "Photos in full, galleries, PDF pages and marks, any file with comments, spreadsheets, sound with words, redaction.",
  "usefulness": 62,
  "aka": [
   "lightbox",
@@ -38,7 +38,14 @@
   "fill in PDF form",
   "fillable PDF",
   "fill and sign",
-  "PDF form fields"
+  "PDF form fields",
+  "CSV viewer",
+  "CSV preview",
+  "spreadsheet viewer",
+  "data file preview",
+  "dataset viewer",
+  "table preview",
+  "Excel preview"
  ],
  "tags": [
   "photos",
@@ -55,7 +62,10 @@
   "stamp",
   "measure",
   "forms",
-  "signature"
+  "signature",
+  "csv",
+  "spreadsheet",
+  "data"
  ],
  "decide": [
   {
@@ -82,6 +92,11 @@
    "if": "Attachments are a mix of spreadsheets, PDFs, photos and videos",
    "use": "file-preview-with-details",
    "because": "One frame shows every kind, with comments beside it and a clear answer when there is no preview."
+  },
+  {
+   "if": "The file is a spreadsheet or CSV with hundreds of rows, and people must know what is in it",
+   "use": "spreadsheet-preview",
+   "because": "The small summary over each column shows gaps and odd values before anybody uses the file."
   },
   {
    "if": "You want to offer a few related things in little height",
@@ -172,6 +187,14 @@
     "No, needs the window",
     "Fair: form is good, drawing small",
     "High, or a library"
+   ],
+   "spreadsheet-preview": [
+    "Rows and columns of data",
+    "Pages of 100, search, filter",
+    "Good: facts of each column",
+    "No, needs the window",
+    "Fair: scrolls sideways",
+    "Medium: reading rules"
    ]
   }
  },
@@ -198,7 +221,8 @@
   "Pinch and double tap that do nothing, or a page that blocks them. Many people try them first.",
   "A transcript that scrolls back to the voice while somebody reads ahead.",
   "Only fields on the paper on a phone. They are too small to press: offer the same questions as an ordinary form.",
-  "Saving marks over the first file. Keep it, and make a copy."
+  "Saving marks over the first file. Keep it, and make a copy.",
+  "Showing the first 1,000 rows of a data file without saying that there are more."
  ],
  "usedIn": [
   "file-managers",
@@ -218,7 +242,8 @@
   "card-grids",
   "share-dialogs",
   "video-pages",
-  "search-boxes"
+  "search-boxes",
+  "imports-exports"
  ],
  "sources": [
   {
@@ -375,6 +400,30 @@
    "publisher": "Apryse",
    "howUsed": "Measuring distance, area and perimeter on a page inside a web viewer. Basis for the length tool in mark-up-a-pdf.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Working with non-code files",
+   "url": "https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files",
+   "publisher": "GitHub",
+   "howUsed": "CSV files become a table with header and row numbers, a search box that filters rows, and a message that names the reading error.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Data Studio",
+   "url": "https://huggingface.co/docs/hub/data-studio",
+   "publisher": "Hugging Face",
+   "howUsed": "Pages of 100 rows; graphs over the columns show the spread and what is missing; pressing a bar or a class filters the rows.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CSV preview view",
+   "url": "https://raw.githubusercontent.com/alphagov/frontend/main/app/views/csv_preview/show.html.erb",
+   "publisher": "GOV.UK",
+   "howUsed": "A cut-off file says that the preview shows the first 1,000 rows and 50 columns and links to the download with its size.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -967,6 +1016,137 @@
     680
    ],
    "previewPhone": "web/files-content/file-viewers/previews/file-preview-with-details-phone.jpg"
+  },
+  {
+   "id": "spreadsheet-preview",
+   "name": "Spreadsheet and CSV preview",
+   "usefulness": 50,
+   "idea": "The file opens as a table with a small summary over each column; also as chart, map or text.",
+   "bestFor": "Looking into a data file before importing, sharing or trusting it: exports, public data, attachments with many rows.",
+   "avoidWhen": "People need to change cells or formulas: open a real spreadsheet. A sheet with 20 rows is fine in the general preview.",
+   "tradeoffs": {
+    "gains": [
+     "The summary over each column shows gaps and odd values at once",
+     "Finds out in seconds whether it is the right file",
+     "No spreadsheet program needed, also on a phone"
+    ],
+    "costs": [
+     "Reading rules (separator, first row, dates) can be guessed wrongly",
+     "Very large files show only their start",
+     "Formulas, colours and several sheets are lost"
+    ]
+   },
+   "seenIn": [
+    "GitHub (CSV as a table with row numbers and a filter box)",
+    "Hugging Face Data Studio (100 rows a page, a graph over each column, press it to filter)",
+    "GOV.UK (first 1,000 rows and 50 columns, with a download)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Header: file name, “1,284 rows, 9 columns, 131 KB”, Download, Use this file",
+     "Row of tabs: Table, Chart, Map, Text. At its right: search in all rows, How it is read",
+     "Table: row numbers that stay at the left, names that stay on top. Over each column its kind (number, date, words, one of a few) and a small picture of its values, or how many are empty",
+     "Foot: “Rows 1 to 100 of 1,284”, Back, Next"
+    ],
+    "flow": [
+     "Open the file: the table is there at once",
+     "Glance over the column heads: a gap, a peak or an odd kind shows there",
+     "Press a head: empty rows, lowest, highest, average or each value with its number. Press a value to keep only those rows, or sort",
+     "Search filters all rows, not only the page shown, and marks the hits",
+     "Chart: choose what to add up and by which column. Map: one circle per place, press it to see its rows",
+     "Use this file goes on to the import, Download gives the original"
+    ],
+    "behaviour": [
+     "100 rows a page. Sorting and search work on all rows that were read",
+     "Up to 1,000 rows of a very large file are shown, and a line says so, with the full number",
+     "The separator is recognised. If everything lands in one column, a line offers the right one: Split at semicolons",
+     "First row holds the names is on at the start and can be switched off",
+     "Numbers stand right, with the same decimals. Empty cells have a grey ground, so they differ from a blank word",
+     "Dates stay as written in the file, not turned into the local form",
+     "A filter shows as a chip above the rows and also applies to Chart and Map",
+     "Chart takes the first column with few values and the first column of amounts. Map appears only when the file has places or coordinates",
+     "Nothing here changes the file"
+    ],
+    "states": [
+     "default: the table",
+     "chart: total cost by trade",
+     "map: repairs by suburb",
+     "text: the first 60 lines as they are",
+     "wrong-separator: one column, with the way out",
+     "too-large: the first 1,000 of 48,310",
+     "no-match: what was searched, Clear search"
+    ],
+    "keyboard": [
+     "Tab: tabs, search, How it is read, the column heads, then the foot",
+     "Left and Right: between Table, Chart, Map and Text",
+     "In the table area: arrow keys, Page Up and Page Down scroll",
+     "Enter on a head: opens its facts. Escape closes them"
+    ],
+    "phone": "The table stays a table and scrolls sideways, with the row numbers fixed. The facts of a column come up from the bottom. Download and Use this file share a row under the name.",
+    "a11y": [
+     "A real table with column and row heads; the sorted column says so",
+     "The small pictures are not read; the button opens the same facts as text",
+     "An empty cell is read as empty",
+     "The number of rows found is announced after a search"
+    ],
+    "copy": [
+     "Say how much is shown: “These are the first 1,000 of 48,310 rows.”",
+     "“28 empty”, not “null: 2.2%”",
+     "“How it is read”, not “Parsing options”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same table, scrolled sideways; Chart is often the better view there"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a computer"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The first ten rows in aligned columns, then a line per column with kind and gaps"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“1,284 repairs from 2024 to 2026. Plumbing is the most frequent.”"
+    }
+   ],
+   "alternatives": [
+    "file-preview-with-details",
+    "imports-exports/match-check-import",
+    "imports-exports/see-the-result-first"
+   ],
+   "states": [
+    "default",
+    "chart",
+    "map",
+    "text",
+    "wrong-separator",
+    "too-large",
+    "no-match"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "analytics",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/file-viewers/spreadsheet-preview.html",
+   "preview": "web/files-content/file-viewers/previews/spreadsheet-preview.jpg",
+   "previewSize": [
+    737,
+    491
+   ],
+   "previewPhone": "web/files-content/file-viewers/previews/spreadsheet-preview-phone.jpg"
   },
   {
    "id": "mark-up-a-pdf",

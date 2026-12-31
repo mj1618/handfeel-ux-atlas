@@ -83,6 +83,7 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
+- Alternative to [About dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-dialog.md) in About and version pages: A small window with name, version, one copy button and three links.
 
 ## Tested by agents, not by people
 

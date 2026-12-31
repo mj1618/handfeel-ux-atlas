@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee calculator for one payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 680px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-5); }
+.ask { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: end; } .ask .ui-field { flex: 0 1 240px; } #amount { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+.ask .ui-segment button { min-height: 32px; }
+#err { margin-top: var(--sp-2); }
+#cols { display: flex; justify-content: space-between; margin-top: var(--sp-8); padding-bottom: var(--sp-2); border-bottom: 2px solid var(--text); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-5); padding: 14px 0; border-bottom: 1px solid var(--line); }
+li b { font-size: var(--fs-16); } li .fee { font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: right; } li .ui-small { grid-row: 2; } li .ui-small + .ui-small { text-align: right; }
+.no .fee { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); align-self: center; } .no b { font-weight: var(--fw-regular); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } .ask > * { flex: 1 1 100%; } .ask .ui-segment { display: flex; } .ask .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>What will this payment cost?</h1>
+  <div class="ask">
+    <div class="ui-field"><label class="ui-label" for="amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal" autocomplete="off" aria-describedby="err"></div></div>
+    <span class="ui-segment" id="dir" role="group" aria-label="What you do"><button aria-pressed="true" data-value="in">I get paid</button><button aria-pressed="false" data-value="out">I pay somebody</button></span>
+  </div>
+  <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span>Write an amount in figures, such as 1250</span></p>
+  <div id="cols" class="ui-small ui-muted"><span>Cheapest first</span><span>Fee</span></div>
+  <ul id="list"></ul>
+  <p class="ui-sr" id="say" role="status"></p>
+</main>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+/* rate in percent, fixed and lowest fee in dollars, highest amount allowed */
+const WAYS = {
+  in: [{ name: 'Bank transfer', when: 'Next business day', rate: 0, fixed: 0 }, { name: 'Card in person', when: 'Next business day', rate: 1.4, fixed: 0, max: 20000 }, { name: 'Card online, Australian', when: '2 business days', rate: 1.7, fixed: 0.3, max: 20000 }, { name: 'Card online, from abroad', when: '2 business days', rate: 3.2, fixed: 0.3, max: 20000 }, { name: 'Cash paid in at a post office', when: 'Same day', rate: 1, fixed: 0, max: 5000 }],
+  out: [{ name: 'Bank transfer in Australia', when: 'Arrives next business day', rate: 0, fixed: 0 }, { name: 'Your card', when: 'At once', rate: 0, fixed: 0, max: 10000 }, { name: 'Transfer in one minute', when: 'At once, at any hour', rate: 0, fixed: 0.5, max: 25000 }, { name: 'Your card, in another currency', when: 'At once', rate: 1, fixed: 0, max: 10000 }, { name: 'Transfer abroad', when: 'Arrives in 1 to 3 business days', rate: 0.6, fixed: 0, min: 3 }],
+};
+let dir = 'in', timer;
+const read = () => { const t = $('amount').value.replace(/[$,\s]/g, ''); return t === '' ? 0 : /^\d*\.?\d{0,2}$/.test(t) && t !== '.' ? Number(t) : NaN; };
+const cents = (n) => Math.round(n * 100 + 1e-7) / 100;
+function how(w) {
+  if (!w.rate && !w.fixed) return 'Always free';
+  const parts = [w.rate && `${w.rate}%`, w.fixed && (w.fixed < 1 ? `${Math.round(w.fixed * 100)}c` : ui.money(w.fixed))].filter(Boolean).join(' + ');
+  return w.min ? `${parts}, at least ${ui.money(w.min)}` : parts;
+}
+function draw() {
+  const n = read(), bad = Number.isNaN(n);
+  if (bad) return;
+  $('err').hidden = true; $('amount').removeAttribute('aria-invalid');
+  const rows = WAYS[dir].map((w) => ({ ...w, over: w.max && n > w.max, fee: n ? cents(Math.max(w.min || 0, n * w.rate / 100 + w.fixed)) : 0 }))
+    .sort((a, b) => !!a.over - !!b.over || a.fee - b.fee);
+  $('list').innerHTML = rows.map((w) => w.over
+    ? `<li class="no"><b>${w.name}</b><span class="fee ui-num">Up to ${ui.money(w.max).replace('.00', '')}</span></li>`
+    : `<li><b>${w.name}</b><span class="fee ui-num">${n ? (w.fee ? ui.money(w.fee) : 'Free') : how(w).replace('Always free', 'Free')}</span><span class="ui-small ui-muted">${n && how(w) !== 'Always free' ? `${how(w)}. ` : ''}${w.when}</span><span class="ui-small ui-muted ui-num">${n ? (dir === 'in' ? `You get ${ui.money(n - w.fee)}` : `You pay ${ui.money(n + w.fee)}`) : ''}</span></li>`).join('');
+  clearTimeout(timer); timer = setTimeout(() => { $('say').textContent = n ? `${rows[0].name}: ${rows[0].fee ? ui.money(rows[0].fee) : 'free'}. ${rows.length} ways listed.` : ''; }, 700);
+}
+$('amount').oninput = draw;
+$('amount').onchange = () => { const n = read(), bad = Number.isNaN(n); $('err').hidden = !bad; $('amount').setAttribute('aria-invalid', bad); if (!bad && n) ui.write($('amount'), ui.money(n, '')); };
+$('dir').addEventListener('ui:change', (e) => { dir = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => {
+  $('amount').value = { empty: '', 'over-the-limit': '24,000.00' }[ui.state] ?? '1,250.00';
+  if (ui.state === 'sending') { dir = 'out'; $('dir').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'out')); }
+  draw();
+});
+</script>
+</body>
+</html>

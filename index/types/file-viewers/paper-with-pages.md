@@ -3,7 +3,7 @@
 
 Pages scroll one under another; small pages, contents and search results sit at the side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, reports, manuals and statements that are read inside the product, from 3 to several hundred pages.

@@ -3,7 +3,7 @@
 
 Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, short films, and players in a feed or a chat
@@ -78,3 +78,4 @@ This is the phone form. At 390 px the three buttons are 32 px apart. In full scr
 
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- Alternative to [Controls over a picture or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-over-the-picture.md): A few round buttons float on the picture itself and fade when nobody uses them.

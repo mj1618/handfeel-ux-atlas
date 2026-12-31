@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset register</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-tag] { cursor: pointer; } tr[data-tag]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .wraps { white-space: normal; }
+  .part { display: grid; gap: var(--sp-3); } .part > h2, .part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .find { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .find .ui-control { flex: 1 1 240px; max-width: 380px; }
+  .late { color: var(--bad); }
+  .now { display: flex; align-items: center; gap: var(--sp-3); } .now p { margin: 0; min-width: 0; } .now .ui-avatar { flex: none; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ui-dialog__body { display: grid; gap: var(--sp-6); align-content: start; }
+  @media (max-width: 640px) { .find .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Assets</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add asset</button></div></header>
+  <div data-ui-when="default asset-open hand-over spare missing nothing-found" class="ui-stack">
+    <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+    <div class="find" id="list"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find an asset" placeholder="Name, tag or person"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-select"><select id="place" aria-label="Place"><option value="">All places</option><option>Brisbane office</option><option>Sydney office</option><option>Warehouse</option></select></span></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Asset<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Who has it<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Where<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Since<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p>Try part of the name, the number on the label, or who uses it.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all assets</button></div></div>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="box"></i><h3>No assets yet</h3><p>Add what the business owns: laptops, phones, vans, tools. Each gets a number for its label.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="add">Add the first one</button><button class="ui-btn ui-btn--ghost">Import a spreadsheet</button></div></div></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><div class="ui-two ui-two--wrap"><h2 class="ui-dialog__title" id="one-t"></h2><small id="one-tag"></small></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div>
+  <div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="repair"><span>Send for repair</span></button><button class="ui-menu__item" data-do="missing"><span>Report as missing</span></button></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="hand" aria-labelledby="hand-t"><form id="hand-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hand-t">Hand over</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="hand-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Hand over</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><form id="add-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add asset</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="n-name">What is it?</label><input class="ui-input" id="n-name" placeholder="Laptop, 14 inch" autofocus><p class="ui-error" id="n-name-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name people will recognise</span></p></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="n-tag">Number on the label</label><input class="ui-input" id="n-tag"><p class="ui-error" id="n-tag-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half"><label class="ui-label" for="n-place">Where is it?</label><span class="ui-select"><select id="n-place"><option>Brisbane office</option><option>Sydney office</option><option>Warehouse</option></select></span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add asset</button></div></form></dialog>
+<script>
+/* one business, the same in every option of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const PEOPLE = { hw: ['Hana Whitlock', 'Sales', 'Brisbane office', 1], os: ['Omar Siddiqui', 'Design', 'Brisbane office', 2], pr: ['Priya Raghunathan', 'Accounts', 'Brisbane office', 5], sw: ['Sam Whitford', 'Office manager', 'Brisbane office', 3],
+  tb: ['Tom Beckett', 'Driver', 'Warehouse', 4], go: ['Grace Oduya', 'Warehouse lead', 'Warehouse', 6], lm: ['Leo Marchetti', 'Sales', 'Sydney office', 2], av: ['Anneliese van der Westhuizen-Carmichael', 'Customer support', 'Sydney office', 5], id: ['Ines Duarte', 'Marketing', 'Sydney office', 1], jk: ['Jonah Kerr', 'Customer support', 'Sydney office', 3] };
+const PLACES = ['Brisbane office', 'Sydney office', 'Warehouse'], B = PLACES[0], Y = PLACES[1], W = PLACES[2];
+/* tag, name, kind, place, person, since, cost, bought, life in years (0: too small to depreciate), state, due back */
+const ASSETS = [
+  ['MS-0101', 'Delivery van, long wheelbase', 'Vehicles', W, 'tb', '2023-07-03', 52400, '2023-07-03', 8], ['MS-0102', 'Delivery van, tail lift', 'Vehicles', W, 'go', '2025-02-10', 61900, '2025-02-10', 8], ['MS-0103', 'Sales car, hybrid', 'Vehicles', Y, 'lm', '2024-05-20', 38750, '2024-05-20', 8],
+  ['MS-0111', 'Electric forklift, 2.5 t', 'Machinery', W, '', '2021-03-15', 34800, '2021-03-15', 10], ['MS-0113', 'Conveyor, packing line 2', 'Machinery', W, '', '2022-09-05', 18420, '2022-09-05', 10], ['MS-0114', 'Floor scale, 1,500 kg', 'Machinery', W, '', '2016-10-10', 2380, '2016-10-10', 10],
+  ['MS-0121', 'Laptop, 14 inch', 'Computers', B, 'hw', '2024-02-05', 2149, '2024-02-05', 4], ['MS-0122', 'Laptop, 16 inch', 'Computers', B, 'os', '2025-08-18', 3899, '2025-08-18', 4], ['MS-0123', 'Laptop, 14 inch', 'Computers', B, 'pr', '2022-12-12', 1980, '2022-12-12', 4], ['MS-0124', 'Laptop, 14 inch', 'Computers', Y, 'lm', '2024-07-01', 2149, '2024-07-01', 4],
+  ['MS-0125', 'Laptop, 14 inch', 'Computers', Y, 'av', '2025-03-03', 2210, '2025-03-03', 4], ['MS-0126', 'Laptop, 16 inch', 'Computers', Y, 'id', '2026-04-13', 3899, '2026-04-13', 4], ['MS-0127', 'Laptop, 14 inch', 'Computers', B, '', '2026-11-20', 2149, '2024-02-05', 4], ['MS-0128', 'Laptop, 14 inch', 'Computers', B, 'sw', '2026-07-06', 2290, '2026-07-06', 4], ['MS-0129', 'Laptop, 14 inch', 'Computers', Y, '', '2026-12-15', 2149, '2024-07-01', 4, 'repair'],
+  ['MS-0131', 'Colour printer, A3', 'Office equipment', B, '', '2023-11-06', 6480, '2023-11-06', 5], ['MS-0132', 'Meeting room screen, 75 inch', 'Office equipment', Y, '', '2024-09-02', 3290, '2024-09-02', 5], ['MS-0133', 'Boardroom screen, 85 inch, with camera bar, wall mount and wireless sharing', 'Office equipment', B, '', '2025-10-06', 5120, '2025-10-06', 5], ['MS-0134', 'Network server', 'Office equipment', B, '', '2022-04-04', 7900, '2022-04-04', 5],
+  ['MS-0141', 'Standing desks, set of 12', 'Furniture', B, '', '2022-06-20', 10680, '2022-06-20', 10], ['MS-0142', 'Warehouse shelving, aisles A to D', 'Furniture', W, '', '2020-08-17', 27300, '2020-08-17', 10], ['MS-0143', 'Boardroom table and 10 chairs', 'Furniture', Y, '', '2024-06-03', 6240, '2024-06-03', 10],
+  ['MS-0201', 'Phone', 'Phones and tablets', B, 'hw', '2024-02-05', 849, '2024-02-05', 0], ['MS-0202', 'Phone', 'Phones and tablets', W, 'tb', '2025-05-12', 699, '2025-05-12', 0], ['MS-0203', 'Phone', 'Phones and tablets', Y, 'lm', '2024-05-20', 849, '2024-05-20', 0], ['MS-0205', 'Phone', 'Phones and tablets', B, '', '2026-10-02', 699, '2025-05-12', 0], ['MS-0211', 'Tablet, 11 inch', 'Phones and tablets', W, 'go', '2025-02-10', 780, '2025-02-10', 0], ['MS-0212', 'Tablet, 11 inch', 'Phones and tablets', Y, 'id', '2026-04-13', 780, '2026-04-13', 0],
+  ['MS-0221', 'Camera kit', 'Shared equipment', B, 'os', '2026-12-14', 960, '2025-01-20', 0, '', '2026-12-22'], ['MS-0222', 'Projector, portable', 'Shared equipment', Y, 'id', '2026-12-21', 890, '2024-10-14', 0, '', '2026-12-28'], ['MS-0223', 'Label printer, portable', 'Shared equipment', W, '', '2026-12-02', 420, '2025-06-16', 0], ['MS-0224', 'Tool kit', 'Shared equipment', W, 'tb', '2026-12-18', 385, '2023-03-06', 0, '', '2027-01-04'], ['MS-0225', 'Trade show stand', 'Shared equipment', Y, 'lm', '2026-12-10', 980, '2024-08-05', 0, '', '2027-01-29'], ['MS-0226', 'Speakerphone', 'Shared equipment', B, '', '2026-11-27', 310, '2025-09-01', 0],
+  ['MS-0227', 'Barcode scanner', 'Shared equipment', W, '', '2026-09-30', 450, '2024-03-11', 0, 'missing'], ['MS-0228', 'Barcode scanner', 'Shared equipment', W, '', '2026-12-23', 450, '2024-03-11', 0],
+  ['MS-0231', 'Monitor, 27 inch', 'Office equipment', B, 'hw', '2024-02-05', 520, '2024-02-05', 0], ['MS-0232', 'Monitor, 27 inch', 'Office equipment', B, 'pr', '2023-01-16', 495, '2023-01-16', 0], ['MS-0241', 'Access card, all doors', 'Keys and cards', B, 'hw', '2024-02-05', 25, '2024-02-05', 0]
+].map(([tag, name, kind, place, who, since, cost, bought, life, state = '', due = '']) => ({ tag, name, kind, place, who, since, cost, bought, life, state, due }));
+const TODAY = '2026-12-28', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}${year ? ' ' + y : ''}`; };
+const nameOf = id => PEOPLE[id][0], byTag = t => ASSETS.find(a => a.tag === t);
+const face = id => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[id][3]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('')}</span>`;
+const who = id => `<span class="ui-person">${face(id)}<span class="wraps">${E(nameOf(id))}</span></span>`;
+const things = n => n === 1 ? '1 thing' : n + ' things';
+const personBox = (id, label, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-combo id="${id}-box"><div class="ui-control"><input class="ui-input" id="${id}" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(PEOPLE).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${E(p[0])}"><span class="ui-two"><span>${E(p[0])}</span><small>${p[1]}, ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a person from the list</span></p>${hint}</div>`;
+const LOG = { 'MS-0121': [['Given to Hana Whitlock', '2024-02-05'], ['Bought for $2,149.00', '2024-02-05']], 'MS-0127': [['Returned by Jonah Kerr', '2026-11-20'], ['Given to Jonah Kerr', '2024-02-05'], ['Bought for $2,149.00', '2024-02-05']], 'MS-0227': [['Not found in the September check', '2026-09-30'], ['Returned by Tom Beckett', '2026-08-14'], ['Given to Tom Beckett', '2026-08-03'], ['Bought for $450.00', '2024-03-11']] };
+const log = a => LOG[a.tag] ||= [[a.state === 'repair' ? 'Sent for repair' : a.who ? 'Given to ' + nameOf(a.who) : 'In place at ' + a.place, a.since], ...(a.since !== a.bought || a.who ? [['Bought for ' + ui.money(a.cost), a.bought]] : [])];
+const LENT = ['Computers', 'Phones and tablets', 'Shared equipment', 'Keys and cards']; /* the rest stays where it is */
+const FIGS = [['all', 'All', () => true], ['with', 'With someone', a => a.who], ['spare', 'Free to hand out', a => !a.who && !a.state && LENT.includes(a.kind)], ['repair', 'In repair', a => a.state === 'repair'], ['missing', 'Missing', a => a.state === 'missing']];
+let show = 'all', open = null;
+const holder = a => a.state === 'missing' ? '<span class="ui-badge ui-badge--bad">Missing</span>' : a.state === 'repair' ? '<span class="ui-badge ui-badge--warn">In repair</span>' : a.who ? who(a.who) : `<span class="ui-muted">${LENT.includes(a.kind) ? 'Nobody' : 'Stays in place'}</span>`;
+const when = a => a.due && a.due < TODAY ? `<span class="late">Due back ${day(a.due)}</span>` : a.due ? `Due back ${day(a.due)}` : day(a.since);
+function draw() {
+  const pick = FIGS.find(f => f[0] === show)[2], q = $('#q').value.trim(), place = $('#place').value;
+  $('#figs').innerHTML = FIGS.map(([k, t, f]) => `<button class="ui-fig${k === 'missing' && ASSETS.some(f) ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="wrap" aria-selected="${k === show}" tabindex="${k === show ? 0 : -1}"><b>${ASSETS.filter(f).length}</b><span>${t}</span></button>`).join('');
+  rows();
+}
+function rows() {
+  const pick = FIGS.find(f => f[0] === show)[2], q = $('#q').value.trim(), place = $('#place').value;
+  const list = ASSETS.filter(a => pick(a) && (!place || a.place === place) && ui.matches([a.name, a.tag, a.tag.replace('-', ''), a.who && nameOf(a.who), a.kind, a.place].join(' '), q));
+  $('#rows').innerHTML = list.map(a => `<tr data-tag="${a.tag}"><td data-m="title" data-value="${E(a.name)}"><span class="ui-two ui-two--wrap"><button class="open" data-open="${a.tag}">${ui.mark(a.name, q)}</button><small>${ui.mark(a.tag, q)}</small></span></td><td data-m="status" data-value="${a.who ? E(nameOf(a.who)) : 'zz'}">${holder(a)}</td><td data-m="meta">${a.place}</td><td data-m="meta-end" data-value="${a.due || a.since}">${when(a)}</td></tr>`).join('');
+  $('#wrap').hidden = !list.length; $('#none').hidden = !!list.length;
+  $('#none-t').textContent = q ? `Nothing called “${q}”${place ? ' at ' + place : ''}` : 'Nothing here' + (place ? ' at ' + place : '');
+  return list;
+}
+function panel(a) {
+  open = a; $('#one-t').textContent = a.name; $('#one-tag').textContent = `${a.tag}, ${a.kind.toLowerCase()}`;
+  const main = a.state === 'missing' ? '<button class="ui-btn ui-btn--primary" data-do="found">It turned up</button>' : a.state === 'repair' ? '<button class="ui-btn ui-btn--primary" data-do="fixed">Back from repair</button>' : a.who ? '<button class="ui-btn ui-btn--primary" data-do="back">Mark as returned</button><button class="ui-btn" data-do="hand">Hand to someone else</button>' : '<button class="ui-btn ui-btn--primary" data-do="hand">Hand over</button>';
+  $('#one-b').innerHTML = `<div class="now">${a.who ? face(a.who).replace('--sm', '--lg') : ''}<p><b>${a.state === 'missing' ? 'Missing' : a.state === 'repair' ? 'In repair' : a.who ? E(nameOf(a.who)) + ' has it' : LENT.includes(a.kind) ? 'Nobody has it' : 'Stays in place'}</b><br><span class="ui-muted">${a.place}, since ${day(a.since)}${a.due ? '. ' + 'Due back ' + day(a.due) : ''}</span></p></div>
+    <div class="acts">${main}${a.state ? '' : '<button class="ui-btn ui-btn--ghost" data-ui-menu="more">More<i data-ui-icon="chevron-down sm"></i></button>'}</div>
+    <div class="part"><h3>What happened to it</h3><ol class="ui-timeline">${log(a).map(([t, d], i) => `<li class="${i ? 'is-done' : 'is-now'}"><span>${E(t)}</span><time>${day(d)}</time></li>`).join('')}</ol></div>`;
+}
+function change(a, set, text, line) {
+  const old = { ...a }, lines = [...log(a)]; Object.assign(a, { due: '', since: TODAY }, set); LOG[a.tag] = [[line, TODAY], ...lines]; draw(); panel(a);
+  ui.toast(text, { action: 'Undo', onAction() { Object.assign(a, old); LOG[a.tag] = lines; draw(); if (open === a) panel(a); } });
+}
+function hand(a) {
+  open = a; $('#hand-t').textContent = 'Hand over ' + a.name.split(',')[0].toLowerCase();
+  $('#hand-b').innerHTML = personBox('to', 'Who gets it?') + '<div class="ui-field"><label class="ui-label" for="due">Back by <span class="ui-label__hint">Leave empty if they keep it</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="due" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>';
+  ui.open('hand'); setTimeout(() => $('#to').focus(), 30);
+}
+$('#rows').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { panel(byTag(r.dataset.tag)); ui.open('one', $('.open', r)); } });
+$('#figs').addEventListener('ui:change', e => { show = e.detail.value; rows(); });
+$('#q').addEventListener('input', () => { rows(); }); $('#place').addEventListener('change', rows);
+$('#clear').addEventListener('click', () => { $('#q').value = ''; $('#place').value = ''; show = 'all'; draw(); $('#q').focus(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const a = open, k = b.dataset.do;
+  if (k === 'hand') hand(a);
+  if (k === 'back') change(a, { who: '' }, `${a.name} is back from ${nameOf(a.who)}`, 'Returned by ' + nameOf(a.who));
+  if (k === 'found') change(a, { state: '' }, `${a.name} is no longer missing`, 'Turned up');
+  if (k === 'fixed') change(a, { state: '' }, `${a.name} is back from repair`, 'Back from repair');
+  if (k === 'repair') change(a, { state: 'repair', who: '' }, `${a.name} is in repair`, 'Sent for repair');
+  if (k === 'missing') change(a, { state: 'missing', who: '' }, `${a.name} is marked as missing`, 'Reported missing' + (a.who ? ', last with ' + nameOf(a.who) : '')); });
+$('#hand').addEventListener('ui:change', e => { if (e.target.id === 'to-box') $('#to-e').hidden = true; });
+$('#hand-f').addEventListener('submit', e => { e.preventDefault(); const id = $('#to-box').uiValue; if (!PEOPLE[id]) { $('#to-e').hidden = false; $('#to').setAttribute('aria-invalid', 'true'); $('#to').focus(); return; }
+  const due = $('#hand [data-ui-date]').uiValue || ''; if ($('#due').getAttribute('aria-invalid') === 'true') return $('#due').focus();
+  ui.close('hand'); change(open, { who: id, due }, `${open.name} is with ${nameOf(id)}`, 'Given to ' + nameOf(id)); });
+$('#add').addEventListener('ui:open', () => { $('#n-name').value = ''; $('#n-tag').value = 'MS-0242'; $$('#add .ui-error').forEach(x => x.hidden = true); $$('#add input').forEach(x => x.removeAttribute('aria-invalid')); });
+$('#add-f').addEventListener('submit', e => { e.preventDefault(); const n = $('#n-name'), t = $('#n-tag'), tag = t.value.trim().toUpperCase(), twin = byTag(tag); const bad = (i, on, text) => { i.toggleAttribute('aria-invalid', false); if (on) i.setAttribute('aria-invalid', 'true'); $('#' + i.id + '-e').hidden = !on; if (text) $('#' + i.id + '-e span').textContent = text; return on; };
+  const x = bad(n, !n.value.trim()), y = bad(t, !tag || !!twin, twin ? `${tag} is already on ${twin.name}` : 'Type the number on the label'); if (x) return n.focus(); if (y) return t.focus();
+  const a = { tag, name: n.value.trim(), kind: 'Office equipment', place: $('#n-place').value, who: '', since: TODAY, cost: 0, bought: TODAY, life: 0, state: '', due: '' }; ASSETS.unshift(a); LOG[tag] = [['Added at ' + a.place, TODAY]]; ui.close('add'); if (ui.state === 'empty') ui.setState('default'); show = 'all'; $('#q').value = ''; $('#place').value = ''; draw(); panel(a); setTimeout(() => ui.open('one'), 60); });
+function start() { const s = ui.state; show = s === 'spare' ? 'spare' : s === 'missing' ? 'missing' : 'all'; $('#q').value = s === 'nothing-found' ? 'drone' : ''; draw(); if (s === 'asset-open') { panel(byTag('MS-0121')); ui.open('one'); } if (s === 'hand-over') hand(byTag('MS-0127')); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email, print or post a gift card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 1040px; margin-inline: auto; padding: 32px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .need { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 20px; } .need .ui-control { width: 190px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .way { display: grid; gap: 12px; align-content: start; cursor: pointer; } .way .ui-icon { width: 28px; height: 28px; } .way__top { display: flex; justify-content: space-between; align-items: start; } .way b { font-size: var(--fs-20); line-height: var(--lh-20); } .way .late { color: var(--bad); font-weight: var(--fw-medium); } .way .fits { color: var(--good); font-weight: var(--fw-medium); }
+.way { padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .way:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .way > .how { display: block; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; margin-top: 28px; align-items: start; } .fields { display: grid; gap: 20px; } .sheet { max-width: 360px; padding: 20px; aspect-ratio: .74; display: grid; grid-template-rows: 1fr 1fr; } .sheet .gc { border-radius: 8px; aspect-ratio: auto; } .sheet > div:last-child { display: grid; align-content: center; justify-items: center; gap: 8px; border-top: 1px dashed var(--line-field); margin-top: 16px; text-align: center; } .sheet .bars { width: 200px; height: 44px; } .gc p { overflow-wrap: anywhere; }
+.done { display: grid; gap: 20px; justify-items: center; } .done .sheet { width: 100%; }
+@media (max-width: 860px) { main { padding: 20px 16px 40px; } .ways { grid-template-columns: minmax(0, 1fr); gap: 10px; } .way { grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 2px 14px; padding: 14px 16px; } .way__top { display: contents; } .way__top .ui-icon { grid-row: 1 / span 2; } .way__top .ui-radio { grid-column: 3; grid-row: 1 / span 2; } .way b { grid-column: 2; grid-row: 1; font-size: var(--fs-16); } .way .how { grid-column: 2; grid-row: 2; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media print { body * { visibility: hidden; } #print-me, #print-me * { visibility: visible; } #print-me { position: absolute; inset: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="buy"><h1>How should the $100 gift card arrive?</h1>
+    <div class="need"><label for="need">Needed by</label><div class="ui-control" data-ui-date id="need-box"><input class="ui-input" id="need" data-value="2027-01-02" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <form id="f" novalidate><div class="ways" role="radiogroup" aria-label="How it arrives" id="ways"></div>
+      <div class="two"><div class="fields" id="fields"></div><div id="side"></div></div></form></div>
+  <div class="done" id="done" hidden></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* Code 128: digits in pairs, everything else letter by letter. A real barcode, so a scanner reads it. */
+const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+const bars = (text) => { const t = text.replace(/ /g, ''), v = /^(\d\d)+$/.test(t) ? [105, ...t.match(/../g).map(Number)] : [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, n, i) => s + n * (i || 1), 0) % 103, 106); let x = 0, d = ''; [...v.map((n) => C128[n]).join('')].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v40h-${n}z`; x += +n; }); return `<svg class="bars" viewBox="0 0 ${x} 40" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+/* drawn for this demo */
+const PICS = { plate: '<circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="30"/><path d="M4 18v26a7 7 0 0 0 14 0V18M11 18v84M116 18c-8 6-9 30-4 40h4zv84"/>', lemon: '<circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><path d="M60 18v84M18 60h84M30 30l60 60M90 30L30 90"/>', leaf: '<path d="M14 106C6 50 46 10 108 12c4 60-34 100-94 94zM14 106L84 38M40 80V50M58 62V36M40 80h32M58 62h28"/>' };
+const pic = (k) => `<svg class="pic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICS[k]}</svg>`;
+const WAYS = { email: { t: 'Email', i: 'mail', cost: 0, day: '2026-12-28', how: 'Free. In minutes', pay: 'Pay $100 and send' }, print: { t: 'Print it yourself', i: 'printer', cost: 0, day: '2026-12-28', how: 'Free. A PDF right now', pay: 'Pay $100 and print' }, post: { t: 'Post a card', i: 'truck', cost: 6.5, day: '2027-01-05', how: '$6.50. Tue 5 Jan', pay: 'Pay $106.50 and post' } };
+let way = 'email', need = '2027-01-02'; const keep = { to: 'Mei Lindqvist', words: 'Happy birthday, Mei. Dinner is on us.', mail: 'mei@lindqvist.example', street: '', town: '' };
+$('#ways').innerHTML = Object.entries(WAYS).map(([k, w]) => `<label class="way"><span class="way__top">${icon(w.i)}<input class="ui-radio ui-radio--lg" type="radio" name="way" value="${k}"></span><b>${w.t}</b><span class="how"><span>${w.how}</span><br><span class="fit" data-fit="${k}"></span></span></label>`).join('');
+const fit = () => $$('[data-fit]').forEach((s) => { const late = need && WAYS[s.dataset.fit].day > need; s.textContent = need ? late ? 'Too late' : 'In time' : ''; s.className = late ? 'late' : 'fits'; });
+const field = (id, l, type = 'text', err = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" type="${type}" value="${esc(keep[id])}" data-keep="${id}">${err ? `<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p>` : ''}</div>`;
+const sheet = (id = '') => `<article class="ui-paper sheet" ${id}><div class="gc"><div class="gc__top"><span>Harbour Kitchen</span><span>$100</span></div><p class="gc__words" data-out="words">${esc(keep.words)}</p><p data-out="to">For ${esc(keep.to)}</p>${pic('plate')}</div><div>${bars('HK4417902265')}<b class="ui-num">HK44 1790 2265</b><p class="ui-small">14 Harbour Road. Valid until 28 December 2029</p></div></article>`;
+const card = () => `<div class="gc"><div class="gc__top"><span>Harbour Kitchen</span><span data-out="to">For ${esc(keep.to)}</span></div><p class="gc__words" data-out="words">${esc(keep.words)}</p><p class="gc__sum">$100</p>${pic('plate')}</div>`;
+const draw = () => { const w = WAYS[way]; $(`[value=${way}]`).checked = true; $('#fields').innerHTML = `${field('to', 'Who is it for?', 'text', 'Write a name')}<div class="ui-field"><label class="ui-label" for="words">Message</label><textarea class="ui-textarea" id="words" maxlength="120" rows="2" data-keep="words">${esc(keep.words)}</textarea></div>${way === 'email' ? field('mail', 'Their email', 'email', 'Write a full email address') : ''}${way === 'post' ? field('street', 'Street', 'text', 'Write street and number') + field('town', 'Suburb and postcode', 'text', 'Write suburb and postcode') : ''}<div><button class="ui-btn ui-btn--primary ui-btn--xl">${w.pay}</button></div>`;
+  $('#side').innerHTML = way === 'print' ? `${sheet()}<p class="ui-small ui-muted" style="margin-top:12px">One A4 page. Fold at the dashed line.</p>` : `${card()}<p class="ui-small ui-muted" style="margin-top:12px">${way === 'post' ? 'A printed card in an envelope. No price on the outside.' : 'An email with this card and its code.'}</p>`; fit(); };
+$('#ways').addEventListener('change', (e) => { way = e.target.value; draw(); });
+$('#need-box').addEventListener('ui:change', (e) => { need = e.detail.value || ''; fit(); });
+$('#fields').addEventListener('input', (e) => { const k = e.target.dataset.keep; if (!k) return; keep[k] = e.target.value; $$(`[data-out="${k}"]`).forEach((o) => { o.textContent = k === 'to' ? `For ${keep.to}` : keep.words; }); if (e.target.getAttribute('aria-invalid') === 'true') test(k); });
+const test = (id) => { const bad = id === 'mail' ? !/^\S+@\S+\.\S{2,}$/.test(keep.mail.trim()) : !keep[id].trim(); $(`#${id}-e`).hidden = !bad; $(`#${id}`).setAttribute('aria-invalid', bad); return !bad; };
+const finish = () => { $('#buy').hidden = true; const d = $('#done'); d.hidden = false; const T = { email: ['Sent', `On its way to ${keep.mail}.`], print: ['Ready to print', 'We also sent the PDF to your own email.'], post: ['In the post tomorrow', `Arrives Tuesday 5 January at ${keep.street}, ${keep.town}.`] }[way]; d.innerHTML = `<div style="text-align:center"><h1 tabindex="-1">${T[0]}</h1><p class="ui-muted">${esc(T[1])}</p></div><div class="ui-row ui-row--wrap">${way === 'print' ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-print>${icon('printer')}Print</button>` : ''}<button class="ui-btn ui-btn--lg" data-new>Buy another</button></div>${way === 'print' ? sheet('id="print-me"') : ''}`; $('h1', d).focus(); scrollTo(0, 0); };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const bad = ['to', ...(way === 'email' ? ['mail'] : way === 'post' ? ['street', 'town'] : [])].filter((id) => !test(id)); bad.length ? $(`#${bad[0]}`).focus() : finish(); });
+$('#done').addEventListener('click', (e) => { if (e.target.closest('[data-print]')) print(); if (e.target.closest('[data-new]')) { $('#done').hidden = true; $('#buy').hidden = false; draw(); $('#ways input:checked').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; $('#done').hidden = true; $('#buy').hidden = false; way = { print: 'print', ready: 'print', post: 'post' }[s] || 'email'; draw(); if (s === 'ready') finish(); });
+</script>
+</body>
+</html>

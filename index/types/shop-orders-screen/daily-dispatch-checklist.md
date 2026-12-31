@@ -100,6 +100,7 @@ The state stands under the name of the step. Buttons go under their text. Shelf 
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/full-screen-packing-mode.md): One box fills the screen; press each item as it goes in, print, next box.
 - [Batch picking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+- Alternative to [Seller home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/seller-day.md) in App home pages: Today’s orders or arrivals with their next step, then who needs help, money and standards.
 
 ## Tested by agents, not by people
 

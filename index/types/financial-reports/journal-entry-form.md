@@ -95,6 +95,7 @@ One block per line: account, then debit and credit side by side, then the note. 
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
+- Alternative to [Depreciation run](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/depreciation-run.md) in Asset registers: The month’s depreciation as one amount, what differs from last month, and one button to post.
 
 ## Tested by agents, not by people
 

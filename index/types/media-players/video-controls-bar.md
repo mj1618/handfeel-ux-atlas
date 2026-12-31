@@ -3,7 +3,7 @@
 
 One row over the bottom of the video: play, time line, sound, captions, full screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any video in a product: help, lessons, product films, recordings
@@ -89,3 +89,4 @@ Same row with play, time, time line, captions, speed and full screen, 44 px each
 - [Minimal tap controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- Alternative to [Controls over a picture or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-over-the-picture.md): A few round buttons float on the picture itself and fade when nobody uses them.

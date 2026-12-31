@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls over a picture or video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--surface); } main { max-width: 960px; margin: 0 auto; display: grid; gap: 24px; }
+  .ov { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); aspect-ratio: 16 / 9; outline: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .ov:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ov:fullscreen { border-radius: 0; } .ov.is-wide { position: fixed; inset: 0; z-index: 50; aspect-ratio: auto; border-radius: 0; }
+  .ov__pic { position: absolute; inset: 0; display: grid; } .ov__pic svg { width: 100%; height: 100%; transition: transform var(--dur-2) var(--ease-out); } .ov.is-in .ov__pic { cursor: grab; touch-action: none; } .ov.is-held .ov__pic { cursor: grabbing; } .ov.is-held svg { transition: none; }
+  .ov__pic text { font-family: var(--font-ui); }
+  /* Each group floats on its own dark ground, so it can be read on any picture */
+  .fl { position: absolute; z-index: 1; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 99px; background: color-mix(in oklab, var(--night) 88%, transparent); transition: opacity var(--dur-3); }
+  .fl--l { left: 16px; top: 50%; translate: 0 -50%; } .fl--r { right: 16px; top: 50%; translate: 0 -50%; } .fl--tl { left: 16px; top: 16px; padding: 6px 14px; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .fl--br { right: 16px; bottom: 16px; } .fl--bl { left: 16px; bottom: 16px; }
+  .b { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+  @media (hover: hover) { .b:hover { background: color-mix(in oklab, var(--day) 20%, transparent); } } .b:focus-visible { outline: 2px solid var(--day); outline-offset: -2px; } .b[aria-disabled="true"] { color: color-mix(in oklab, var(--day) 58%, var(--night)); cursor: default; }
+  .b--zoom { min-width: 60px; }
+  .ov.is-idle .fl { opacity: 0; visibility: hidden; transition: opacity var(--dur-3), visibility var(--dur-3); } .ov.is-idle { cursor: none; }
+  .strip { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; gap: 2px; padding: 4px 6px 4px 14px; background: color-mix(in oklab, var(--night) 90%, transparent); } .strip b { flex: 1; min-width: 0; font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .how { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .how p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; flex: 1 1 260px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; } .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { body { padding: 16px; } .b { min-width: 44px; height: 44px; } .fl--l, .fl--tl { left: 8px; } .fl--r, .fl--br { right: 8px; } .fl--tl { top: 8px; } .fl--br, .fl--bl { bottom: 8px; } #ov { aspect-ratio: 4 / 3; } #ov [data-a="out"], #ov [data-a="in"] { display: none; } .how .ui-segment { width: 100%; } .how .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Controls over a picture or video</h1>
+  <section class="ov" id="ov" tabindex="0" aria-label="Pictures of the lesson" aria-describedby="say">
+    <div class="ov__pic" id="pic"></div>
+    <span class="fl fl--tl" id="n"></span>
+    <div class="fl fl--l"><button class="b" data-a="prev" aria-label="Picture before"></button></div>
+    <div class="fl fl--r"><button class="b" data-a="next" aria-label="Next picture"></button></div>
+    <div class="fl fl--br"><button class="b" data-a="out" aria-label="Smaller"></button><button class="b b--zoom" data-a="fit"></button><button class="b" data-a="in" aria-label="Larger"></button><button class="b" data-a="full" aria-label="Full screen"></button></div>
+  </section>
+  <div class="how"><span class="ui-segment" role="group" aria-label="When the buttons show" id="mode"><button aria-pressed="true" data-value="fade">Fade</button><button aria-pressed="false" data-value="tap">On tap</button><button aria-pressed="false" data-value="stay">Always there</button></span><p id="say"></p></div>
+  <div class="two">
+    <section><p class="cap">A short clip without sound: two buttons in a corner</p><div class="ov" id="clip"><div class="ov__pic" id="cpic"></div><div class="fl fl--bl"><button class="b" id="cplay"></button><button class="b" id="csound" aria-pressed="false"></button></div></div></section>
+    <section><p class="cap">On a dark strip: for a name beside the buttons</p><div class="ov"><div class="ov__pic" id="spic"></div><div class="strip"><b class="ui-truncate">Lesson 4, reminders</b><button class="b" id="fav" aria-pressed="false" aria-label="Favourite"></button><button class="b" id="get" aria-label="Download"></button></div></div></section>
+  </div>
+</main>
+<script>
+/* Pictures from the same lesson as in every option of this type: Get paid on time */
+const C = { paper: 'oklch(0.965 0.012 85)', ink: 'oklch(0.27 0.03 265)', grey: 'oklch(0.55 0.02 265)', line: 'oklch(0.87 0.015 85)', card: 'oklch(0.995 0.003 85)', sea: 'oklch(0.52 0.13 255)', sand: 'oklch(0.86 0.07 75)', green: 'oklch(0.55 0.11 155)', red: 'oklch(0.58 0.16 28)' };
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${more}/>`;
+const T = (x, y, s, text, f = C.ink, w = 600, a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}">${text}</text>`;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const person = (x, y, s, who, open) => { const hair = who ? 'oklch(0.42 0.05 55)' : 'oklch(0.24 0.03 40)', skin = who ? 'oklch(0.84 0.06 60)' : 'oklch(0.68 0.08 55)', top = who ? C.green : C.sea;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-120 200c0-84 50-118 120-118s120 34 120 118z" fill="${top}"/><rect x="-24" y="42" width="48" height="60" rx="22" fill="${skin}"/>${who ? '' : `<path d="M-76 40c-16-130 168-130 152 0l-6 52h-140z" fill="${hair}"/>`}<ellipse cx="0" cy="0" rx="58" ry="68" fill="${skin}"/><path d="${who ? 'M-62-6c-8-86 132-86 124 0-10-34-40-42-62-42s-52 8-62 42z' : 'M-62 0c-6-88 130-88 124 0-14-30-50-48-76-48-22 0-40 20-48 48z'}" fill="${hair}"/><circle cx="-21" cy="2" r="5" fill="${C.ink}"/><circle cx="21" cy="2" r="5" fill="${C.ink}"/><ellipse cx="0" cy="33" rx="${open ? 13 : 15}" ry="${open ? 9 : 2.5}" fill="${open ? 'oklch(0.36 0.09 25)' : C.ink}"/></g>`; };
+const scenes = [
+  (p, t, talk) => T(96, 190, 62, 'Get paid on time') + T(98, 240, 28, 'Lesson 3 of 8', C.grey, 400) + Array.from({ length: 28 }, (_, i) => { const x = 98 + i % 7 * 74, y = 300 + Math.floor(i / 7) * 74, late = i > 13, on = i < p * 34; return R(x, y, 62, 62, on ? late ? C.red : C.sand : C.card, 10, `stroke="${C.line}" stroke-width="2"`) + T(x + 31, y + 40, 24, i + 1, on && late ? C.card : C.ink, 600, 'middle'); }).join('') + person(985, 390, 1.75, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => { const rows = [['Kitchen bench, oak', '2,400.00'], ['Fitting, 6 hours', '570.00'], ['Delivery', '85.00'], ['Removal of old bench', '120.00']], n = clamp(Math.floor(p * 6), 0, 4); return R(120, 60, 640, 620, C.card, 14, `stroke="${C.line}" stroke-width="2"`) + T(168, 138, 40, 'Tax invoice') + T(712, 138, 26, 'INV-2046', C.grey, 400, 'end') + T(168, 196, 26, 'Bellbird Primary School', C.ink, 400) + R(168, 226, 544, 3, C.ink) + rows.map((r, i) => i < n ? T(168, 284 + i * 62, 27, r[0], C.ink, 400) + T(712, 284 + i * 62, 27, r[1], C.ink, 400, 'end') + R(168, 306 + i * 62, 544, 2, C.line) : i === n ? R(168, 262 + i * 62, clamp(p * 6 % 1) * 340, 26, C.sand, 4) : '').join('') + (p > .72 ? T(168, 560, 30, 'Due 11 January') + R(158, 582, 300, 6, C.red, 3) : '') + T(712, 640, 44, '$' + ['0.00', '2,400.00', '2,970.00', '3,055.00', '3,175.00'][n], C.ink, 700, 'end') + person(1010, 420, 1.35, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2); },
+  (p, t, talk) => R(120, 90, 720, 520, C.card, 14, `stroke="${C.line}" stroke-width="2"`) + T(164, 160, 27, 'To', C.grey, 400) + T(250, 160, 27, 'office@bellbird.example') + R(164, 184, 632, 2, C.line) + T(164, 232, 27, 'Invoice 2046 for $3,175.00') + [0, 1, 2].map((i) => R(164, 276 + i * 44, clamp(p * 5 - i) * [560, 600, 320][i], 18, C.line, 9)).join('') + R(164, 440, 260, 76, C.sand, 10) + T(294, 488, 26, 'INV-2046.pdf', C.ink, 600, 'middle') + R(596, 510, 200, 64, p > .75 ? C.green : C.sea, 10) + T(696, 552, 28, p > .75 ? 'Sent' : 'Send', C.card, 600, 'middle') + (p > .3 ? `<path d="M0 0v44l11-10 8 18 9-4-8-18h15z" transform="translate(${760 - clamp((p - .3) * 3) * 60} ${660 - clamp((p - .3) * 3) * 116})" fill="${C.ink}" stroke="${C.card}" stroke-width="3"/>` : '') + person(1050, 420, 1.3, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => T(96, 170, 52, 'Three friendly reminders') + R(130, 330, 700, 6, C.line, 3) + R(130, 330, clamp(p * 1.2) * 700, 6, C.sea, 3) + [['3 days before', 'Nearly due'], ['On the day', 'Due today'], ['7 days after', 'Now late']].map((r, i) => { const x = 150 + i * 330, on = p * 1.2 > i / 2 - .02; return `<circle cx="${x}" cy="333" r="22" fill="${on ? C.sea : C.card}" stroke="${on ? C.sea : C.line}" stroke-width="5"/>` + T(i ? i > 1 ? x + 20 : x : x - 20, 410, 28, r[0], C.ink, 600, ['start', 'middle', 'end'][i]) + T(i ? i > 1 ? x + 20 : x : x - 20, 450, 26, r[1], C.grey, 400, ['start', 'middle', 'end'][i]); }).join('') + person(1060, 430, 1.25, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2),
+  (p, t, talk) => T(96, 160, 30, 'Business account', C.grey, 400) + T(96, 236, 72, '$' + Math.round(8420 + clamp(p * 1.6) * 3175).toLocaleString('en-AU') + '.00') + [.35, .5, .42, .66, .58, .74, clamp(p * 1.6)].map((h, i) => R(100 + i * 100, 620 - h * 300, 70, h * 300, i === 6 ? C.green : C.sand, 8)).join('') + R(96, 622, 720, 3, C.ink) + (p > .6 ? R(520, 90, 300, 74, C.green, 37) + T(670, 137, 28, 'Paid in 9 days', C.card, 600, 'middle') : '') + person(1040, 420, 1.3, talk === 1 ? 1 : 0, talk >= 0 && Math.floor(t * 5) % 2)
+];
+const own = (d, more = '') => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${more}>${d}</svg>`;
+const $ = (id) => document.getElementById(id), svg = (i, p, t = 0) => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${NAMES[i]}">${R(0, 0, 1280, 720, C.paper)}${scenes[i](p, t, -1)}</svg>`;
+const NAMES = ['A calendar with the late days in red', 'A tax invoice for $3,175.00', 'An email with the invoice attached', 'Three reminders on a line', 'The bank balance after the payment'], AT = [.62, .9, .6, .7, .9];
+const IC = { prev: ui.icon('chevron-left'), next: ui.icon('chevron-right'), out: ui.icon('minus'), in: ui.icon('plus'), full: ui.icon('maximize'), play: own('<path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/>'), pause: own('<path d="M6.5 4v12M13.5 4v12" stroke-width="3.2"/>'), sound: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/>'), mute: own('<path d="M3 7.5v5h3l4 3.5V4L6 7.5zM13.5 8l4 4M17.5 8l-4 4"/>') };
+const ov = $('ov'), b = (a) => ov.querySelector(`[data-a="${a}"]`); for (const a of ['prev', 'next', 'out', 'in', 'full']) b(a).innerHTML = IC[a];
+let at = 1, z = 1, x = 0, y = 0, mode = 'fade', wait = 0;
+const SAY = { fade: 'Move the pointer or press a key and they come back. They leave 3 seconds after you stop.', tap: 'Tap the picture to show them, tap again to hide them.', stay: 'For a few buttons on a picture nobody has to study.' };
+const show = (i) => { at = Math.min(4, Math.max(0, i)); z = 1; x = y = 0; $('pic').innerHTML = svg(at, AT[at]); paint(); };
+function paint() { const lim = (z - 1) / 2; x = Math.min(lim, Math.max(-lim, x)); y = Math.min(lim, Math.max(-lim, y)); $('pic').firstChild.style.transform = `translate(${x * 100}%, ${y * 100}%) scale(${z})`; ov.classList.toggle('is-in', z > 1);
+  $('n').textContent = `${at + 1} of 5`; const off = (a, v) => b(a).setAttribute('aria-disabled', v); off('prev', !at); off('next', at === 4); off('out', z <= 1); off('in', z >= 4); b('fit').textContent = `${Math.round(z * 100)}%`; b('fit').setAttribute('aria-label', `${Math.round(z * 100)} percent, ${z > 1 ? 'show all of it' : 'zoom in'}`); $('say').textContent = SAY[mode]; }
+/* Hidden only when nobody needs them: not under the pointer, not while the keyboard is on one */
+const held = () => ov.querySelector('.fl :focus-visible') || ov.querySelector('.fl:hover');
+const idle = () => { clearTimeout(wait); if (mode === 'stay') return; if (held()) { wait = setTimeout(idle, 1000); return; } if (ov.querySelector('.fl :focus')) ov.focus({ preventScroll: true }); /* the keys go on working */ ov.classList.add('is-idle'); };
+const wake = () => { ov.classList.remove('is-idle'); clearTimeout(wait); if (mode === 'fade') wait = setTimeout(idle, 3000); };
+const wide = () => { if (ov.classList.contains('is-wide')) ov.classList.remove('is-wide'); else if (document.fullscreenElement) document.exitFullscreen(); else if (ov.requestFullscreen) ov.requestFullscreen().catch(() => ov.classList.add('is-wide')); else ov.classList.add('is-wide'); };
+const zoom = (v) => { z = Math.min(4, Math.max(1, v)); paint(); };
+const act = { prev: () => at ? show(at - 1) : 0, next: () => at < 4 ? show(at + 1) : 0, out: () => zoom(z - .5), in: () => zoom(z + .5), fit: () => zoom(z > 1 ? 1 : 2), full: wide };
+ov.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) { act[a](); if (a === 'prev' || a === 'next') ui.say(`${at + 1} of 5, ${NAMES[at]}`); wake(); } });
+/* On the picture itself: a drag moves it when it is larger, a tap shows or hides the buttons, a double press zooms */
+let from = null, moved = false, was = false; const pic = $('pic');
+pic.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientX, e.clientY, x, y]; moved = false; was = ov.classList.contains('is-idle'); pic.setPointerCapture(e.pointerId); });
+pic.addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (Math.hypot(dx, dy) > 6) moved = true; if (z > 1 && moved) { ov.classList.add('is-held'); x = from[2] + dx / pic.clientWidth; y = from[3] + dy / pic.clientHeight; paint(); } });
+pic.addEventListener('pointerup', (e) => { if (!from) return; const dx = e.clientX - from[0]; from = null; ov.classList.remove('is-held'); if (moved) { if (z === 1 && Math.abs(dx) > 40) act[dx < 0 ? 'next' : 'prev'](); return; } if (mode === 'tap' || e.pointerType !== 'mouse' && mode === 'fade') was ? wake() : idle(); });
+pic.addEventListener('pointercancel', () => { from = null; ov.classList.remove('is-held'); });
+pic.addEventListener('dblclick', () => act.fit());
+ov.addEventListener('pointermove', (e) => { if (mode === 'fade' && e.pointerType === 'mouse') wake(); }); ov.addEventListener('focusin', () => { if (ov.matches(':focus-visible') || ov.querySelector(':focus-visible')) wake(); }); ov.addEventListener('pointerleave', (e) => { if (mode === 'fade' && e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(idle, 600); } });
+ov.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = { ArrowLeft: 'prev', ArrowRight: 'next', '+': 'in', '=': 'in', '-': 'out', '0': 'fit', f: 'full', F: 'full' }[e.key]; if (e.key === 'Escape' && ov.classList.contains('is-wide')) wide(); else if (k === 'fit') zoom(1); else if (k) act[k](); else if (!['Tab', 'Enter', ' '].includes(e.key)) return; if (k) e.preventDefault(); wake(); });
+$('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; paint(); wake(); });
+/* The clip: goes round for 8 seconds, silent until somebody asks for the sound */
+let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, sound = false, t = 3.2, last = 0;
+const cpaint = () => { $('cplay').innerHTML = on ? IC.pause : IC.play; $('cplay').setAttribute('aria-label', on ? 'Pause the clip' : 'Play the clip'); $('csound').innerHTML = sound ? IC.sound : IC.mute; $('csound').setAttribute('aria-label', 'Sound'); $('csound').setAttribute('aria-pressed', sound); };
+const tick = (n) => { if (on && n - last > 90) { if (!(window.hf && hf.paused)) t = (t + Math.min(.2, (n - last) / 1000)) % 8; last = n; $('cpic').innerHTML = svg(2, t / 8, t); } requestAnimationFrame(tick); };
+$('cplay').onclick = () => { on = !on; cpaint(); }; $('csound').onclick = () => { sound = !sound; cpaint(); }; $('cpic').innerHTML = svg(2, t / 8, t); cpaint(); requestAnimationFrame(tick);
+$('spic').innerHTML = svg(3, .7); $('fav').innerHTML = ui.icon('star'); $('get').innerHTML = ui.icon('download'); $('fav').onclick = () => { const v = $('fav').getAttribute('aria-pressed') !== 'true'; $('fav').setAttribute('aria-pressed', v); $('fav').querySelector('svg').style.fill = v ? 'currentColor' : ''; }; $('get').onclick = () => ui.toast('lesson-4-reminders.png saved');
+document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'on-tap' ? 'tap' : 'fade'; for (const i of $('mode').children) i.setAttribute('aria-pressed', i.dataset.value === mode); show(s === 'zoomed' ? 1 : s === 'last' ? 4 : 1); if (s === 'zoomed') zoom(2); ov.classList.toggle('is-idle', s === 'hidden' || s === 'on-tap'); });
+show(1);
+</script>
+</body>
+</html>

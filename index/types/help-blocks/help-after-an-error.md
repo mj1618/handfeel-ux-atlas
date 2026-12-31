@@ -81,3 +81,4 @@ The box is as wide as the fields, buttons across the full width. It is scrolled 
 - [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 - [Contextual help on an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
 - [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [System information to copy for support](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/system-information-for-support.md) in About and version pages: One button copies everything support will ask for, listed below it.

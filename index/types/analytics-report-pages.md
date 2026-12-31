@@ -3,8 +3,8 @@
 
 See what changed in the numbers and find the reason without asking an analyst.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: web analytics page, metrics page, reports page, insights page, KPI report, stats page, analytics dashboard, site statistics, decomposition tree, realtime report, data explorer page, KPI scorecard.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: analytics-report-pages/settings-then-report.
+8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: web analytics page, metrics page, reports page, insights page, KPI report, stats page, analytics dashboard, site statistics, decomposition tree, realtime report, data explorer page, KPI scorecard, report settings form, report parameters, run report form, report filters before running.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team meets weekly about targets: **Goals scorecard** (`goals-scorecard`). Late goals come first, and an opened goal names the part that cost it most.
 - If somebody has to explain a result to others: **Analysis notebook** (`analysis-notebook`). It keeps the reasoning with the charts. Somebody has to find the reason first, with one of the others.
 - If a launch or a sale is being watched as it happens: **Live view** (`live-view`). The last minutes, today, and each device beside its usual rate are there without a press. It does not say why.
+- If a report is printed, sent on or slow to count, with the same settings each time: **Report settings form** (`settings-then-report`). Everything is chosen before it runs once, and saved settings repeat last month’s report in two presses.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One-page overview | Five figures and a chart | None or one: the row that fell | A few, by pressing rows | Yes, until somebody filters | None | Good, lists are far down |
 | Report menu with standard reports | A list of named reports | One, if you know which | Few: limit and save | Best: one report per question | Prune the list | Good, list in a drawer |
 | Metric explorer | One large chart | Two choices: measure, split | Best: any combination | Only with a shared link | None | Slower, choices in a sheet |
+| Report settings form | A form and a sketch | Several: choose, run, change | Good, within the form | Yes, with a saved set | Saved sets with clear names | Good, form then report |
 | Goals scorecard | Goals that are behind | One, if it is a goal | No | Yes, targets are agreed | Targets, owners and notes | Good, one card per goal |
 | Metric tree | The biggest cause, in dollars | None, it opens there | Splits of one figure | Yes, same order for all | None once it is set up | Works, but very long |
 | Analysis notebook | A title and a conclusion | None, somebody wrote it down | Yes, while editing | Yes, for that one question | Best kept short: takes writing | Good to read, slow to edit |
@@ -46,22 +48,27 @@ A list of named reports at the side. Each one has the same chart and table. Best
 Pick a measure, a split and limits at the side. One large chart answers. Best for: Marketers and analysts who bring their own questions. Avoid when: People only want to know if things are normal today. Take analytics-screen/single-report-explorer when one answer is written down and sent to others, and report-builders/choose-the-parts when people build reports to keep and open again; this one when people explore for themselves. In the test: The clearest picture of a fault: one line drops and two do not. You have to know what to ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/metric-explorer.html)
 
-### 4. Goals scorecard (`goals-scorecard`)
+### 4. Report settings form (`settings-then-report`)
+
+Choose dates, limits, columns and layout in a form. The report runs when you press Run. Best for: Reports that are printed, sent to an accountant or slow to count, and are run with the same settings every month. Avoid when: People are exploring and want an answer after every press. Use the metric explorer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/settings-then-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/settings-then-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/settings-then-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/settings-then-report.html)
+
+### 5. Goals scorecard (`goals-scorecard`)
 
 One row per goal: now, target, last 8 weeks and who looks after it. Worst first. Best for: Teams that meet every week to talk about what is behind. Avoid when: Nobody has agreed on targets, or people want to explore. In the test: The meeting starts by itself: what is behind is on top, with a name. Digging stops after one step.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/goals-scorecard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/goals-scorecard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/goals-scorecard.html)
 
-### 5. Metric tree (`metric-tree`)
+### 6. Metric tree (`metric-tree`)
 
 One figure splits into its causes, column by column, the largest first. Best for: Finding out why one main figure moved, and proving it to others. Avoid when: There is no main figure, or nothing to compare it with. In the test: It names the reason and its price before you ask. After that every step makes the page longer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/metric-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/metric-tree.html)
 
-### 6. Analysis notebook (`analysis-notebook`)
+### 7. Analysis notebook (`analysis-notebook`)
 
 A document of text and live charts that explains one question from top to bottom. Best for: Reviews, one-time investigations and results that others have to believe. Avoid when: The same figures are needed every day. In the test: Reads like a short article that has thought of your questions. Somebody else did that work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/analysis-notebook.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/analysis-notebook.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/analysis-notebook-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/analysis-notebook.html)
 
-### 7. Live view (`live-view`)
+### 8. Live view (`live-view`)
 
 What happens right now, minute by minute, with today beside last Monday. Best for: The first hours of a launch, a sale or a change. Avoid when: Decisions about weeks and months, or finding a reason. In the test: Alive and quick to read. It says that phones sell badly today, and nothing about why or since when.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/live-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/analytics-report-pages/live-view.html)
@@ -79,6 +86,7 @@ What happens right now, minute by minute, with today beside last Monday. Best fo
 - What the company did is missing from the chart. A mark on the day of the new checkout answers most questions.
 - Empty charts with zeros before the first data. Say when figures will start to show.
 - Back leaves the page after somebody pressed three rows. Let it take off the last filter, report or split, and keep every choice in the address.
+- The settings have changed and the figures have not, and nothing says so. Mark old figures until the report is updated.
 
 ## Test results
 
@@ -113,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Heat maps, scatter plots and histograms](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md)
+[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Heat maps, scatter plots and histograms](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=analytics-report-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.json

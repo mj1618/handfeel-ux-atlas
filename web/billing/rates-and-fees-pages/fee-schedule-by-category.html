@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee schedule by category</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+header h1 { font-size: 28px; line-height: 1.2; margin: 0; } header p { margin: var(--sp-1) 0 0; }
+.body { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--sp-10); margin-top: var(--sp-6); align-items: start; }
+.jump { position: sticky; top: var(--sp-5); } .jump .ui-nav__item { min-height: 36px; }
+.find { margin-bottom: var(--sp-6); }
+section { margin-bottom: var(--sp-8); scroll-margin-top: var(--sp-5); }
+section h2 { font-size: var(--fs-16); margin: 0; padding-bottom: var(--sp-2); border-bottom: 2px solid var(--text); }
+.fee { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-5); padding: 11px 0; border-bottom: 1px solid var(--line); margin: 0; align-items: baseline; }
+.fee dt small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .fee dd { margin: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); white-space: nowrap; } .fee dd.free { font-weight: var(--fw-regular); }
+dl { margin: 0; }
+@media (max-width: 860px) {
+  .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } header h1 { font-size: 24px; } .body { display: block; margin-top: var(--sp-4); }
+  .jump { top: 0; z-index: 2; background: var(--bg); margin: 0 calc(-1 * var(--sp-4)) var(--sp-5); padding: var(--sp-1) var(--sp-4) 0; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .jump ul { display: flex; width: max-content; } .jump .ui-nav__item { white-space: nowrap; min-height: 44px; } section { scroll-margin-top: 68px; }
+}
+@media print { .jump, .find, #pdf { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread"><div><h1>Rates and fees</h1><p class="ui-muted">Business account. In Australian dollars with GST, since 1 July 2026.</p></div>
+    <button class="ui-btn" id="pdf"><i data-ui-icon="printer"></i>Print or save as PDF</button></header>
+  <div class="body">
+    <nav class="jump" aria-label="Kinds of fees"><ul class="ui-nav" id="jump"></ul></nav>
+    <div>
+      <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a fee, such as overseas or ATM" aria-label="Find a fee"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div id="list"></div>
+      <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p>If it is not on this page, we do not charge for it.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all fees</button></div></div>
+    </div>
+  </div>
+</main>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+/* Other words people type for the same fee. */
+const WORDS = { 'Card online, from abroad': 'international foreign overseas', 'Transfer abroad': 'international overseas wire swift foreign', 'Paying in another currency': 'foreign exchange fx overseas', 'Cash withdrawal abroad': 'atm overseas foreign', 'Cash withdrawal in Australia': 'atm', 'Cash paid in': 'deposit', 'Disputed card payment': 'chargeback', 'New card': 'replacement lost stolen', 'Direct debit that bounces': 'dishonour returned overdrawn', 'Transfer in one minute': 'instant fast', 'Monthly fee': 'subscription', 'Extra user': 'seat person team', 'Closing the account': 'cancel' };
+const slug = (t) => t.toLowerCase().replace(/ /g, '-');
+function draw() {
+  const q = $('find').value.trim();
+  const groups = FEES.map(([kind, rows]) => [kind, rows.filter((r) => ui.matches(`${kind} ${r[0]} ${r[1]} ${WORDS[r[0]] || ''}`, q))]).filter((g) => g[1].length);
+  $('list').innerHTML = groups.map(([kind, rows]) => `<section id="${slug(kind)}" aria-labelledby="h-${slug(kind)}"><h2 id="h-${slug(kind)}" tabindex="-1">${kind}</h2><dl>${rows.map((r) => `<div class="fee"><dt>${ui.mark(r[0], q)}${r[1] ? `<small>${ui.mark(r[1], q)}</small>` : ''}</dt><dd class="ui-num${r[3] === 'Free' ? ' free' : ''}">${r[3]}</dd></div>`).join('')}</dl></section>`).join('');
+  $('none').hidden = groups.length > 0; $('none-t').textContent = `No fee found for “${q}”`;
+  $('jump').querySelectorAll('li').forEach((li) => { li.hidden = !groups.some((g) => g[0] === li.dataset.kind); });
+  spy();
+}
+$('jump').innerHTML = FEES.map(([kind]) => `<li data-kind="${kind}"><a class="ui-nav__item" href="#${slug(kind)}"><span>${kind}</span></a></li>`).join('');
+$('jump').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const to = $(a.getAttribute('href').slice(1)); to.scrollIntoView(); $(`h-${to.id}`).focus({ preventScroll: true }); held = to.id; mark(held); };
+let held = '';
+function mark(id) { $('jump').querySelectorAll('a').forEach((a) => { const on = a.getAttribute('href') === `#${id}`; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+function spy() { if (held) return; const all = [...$('list').children]; const at = all.filter((s) => s.getBoundingClientRect().top < 160).pop() || all[0]; if (at) mark(at.id); }
+addEventListener('scroll', spy, { passive: true });
+for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { held = ''; }, { passive: true });
+$('find').oninput = () => { held = ''; draw(); };
+$('clear').onclick = () => { $('find').value = ''; draw(); $('find').focus(); };
+$('pdf').onclick = () => print();
+document.addEventListener('ui:state', () => { $('find').value = { search: 'overseas', none: 'inactivity' }[ui.state] || ''; draw(); });
+</script>
+</body>
+</html>

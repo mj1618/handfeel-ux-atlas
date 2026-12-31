@@ -3,7 +3,7 @@
 
 Shows the set-up steps that are left until the account is ready to use.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first week of a new account, for the person who sets it up

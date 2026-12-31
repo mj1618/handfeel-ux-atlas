@@ -87,6 +87,7 @@ The note stands above the items. Tiles are 88 px high with a 72 px picture. Box,
 - watch: The items of this box as a list to tick, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: A headset reads “Shelf C3, fig candle, small, two”. You answer “two”.
 - tv: Box count and time to the courier for everybody at the table. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/stat-tiles-on-tv/)
+- Equivalent to [Seller home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/seller-day.md) in App home pages: Today’s orders or arrivals with their next step, then who needs help, money and standards.
 
 ## Also consider
 

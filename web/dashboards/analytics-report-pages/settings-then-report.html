@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics: report settings form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 1200px; margin-inline: auto; width: 100%; } .rail .ui-nav { display: grid; gap: 2px; } .rail .ui-avatar--mark { margin: 2px auto 14px; }
+  .scope { margin: 0; color: var(--text-muted); flex-basis: 100%; text-wrap: pretty; } h1:focus { outline: 0; }
+  /* three looks of one page: the form with a sketch, the report, the report with the form beside it */
+  .work { display: grid; gap: var(--sp-8); align-items: start; grid-template-columns: minmax(0, 1fr); } .work > * { min-width: 0; }
+  .work[data-look="form"] { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--sp-12); } .work[data-look="change"] { grid-template-columns: minmax(0, 1fr) 320px; }
+  .set { display: grid; gap: var(--sp-6); } .set fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set .ui-fields { gap: var(--sp-4); }
+  .saved { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .saved > span { font-weight: var(--fw-medium); } .saved .ui-btn { max-width: 100%; } .saved [data-ui-label] { overflow: hidden; text-overflow: ellipsis; }
+  .cols { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); } .cols .ui-choice { min-height: 32px; }
+  .goes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .goes p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 200px; }
+  .side { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); position: sticky; top: var(--sp-5); max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; } .side__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); } .side__head h2 { margin: 0; font-size: var(--fs-16); }
+  .side .ui-field { grid-column: 1 / -1; } .side .saved > span { display: none; } .side .goes { position: sticky; bottom: calc(var(--sp-5) * -1); margin: 0 calc(var(--sp-5) * -1) calc(var(--sp-5) * -1); padding: var(--sp-3) var(--sp-5); background: var(--surface); border-top: 1px solid var(--line); } .side .goes .ui-btn { flex: 1; } .side .goes p { flex-basis: 100%; }
+  /* the sketch: the shape of the page before any figure is counted */
+  .sketch { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); } .sketch > p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .desk { display: grid; place-items: center; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .sheet { width: 100%; max-width: 268px; min-height: 0; aspect-ratio: 210 / 297; padding: 18px; box-sizing: border-box; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; overflow: hidden; font-size: var(--fs-12); line-height: 16px; } .sheet.is-wide { max-width: none; aspect-ratio: 297 / 210; }
+  .sheet b { display: block; font-size: var(--fs-13); line-height: 18px; } .sheet i { display: block; border-radius: 2px; background: color-mix(in oklab, currentColor 14%, transparent); height: 6px; }
+  .sheet__pic { display: grid; gap: 5px; padding-block: 4px; } .sheet__pic i { height: 9px; background: color-mix(in oklab, currentColor 26%, transparent); } .sheet__pic.is-line { height: 64px; } .sheet__pic svg { width: 100%; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .sheet__rows { display: grid; align-content: start; overflow: hidden; } .sheet__rows > div { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(var(--n), minmax(0, 1fr)); gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 14%, transparent); } .sheet__rows > div:first-child { align-items: end; } .sheet__rows span { overflow-wrap: anywhere; font-weight: var(--fw-medium); } .sheet__rows > div:first-child i { background: color-mix(in oklab, currentColor 50%, transparent); } .sheet__rows :is(i, span) + i { justify-self: end; width: 70%; }
+  /* the report */
+  .report { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .old { margin: 0; }
+  .bars { display: grid; gap: 8px; grid-template-columns: minmax(80px, max-content) minmax(0, 1fr); align-items: center; gap: 8px 16px; font-size: var(--fs-13); max-width: 760px; } .bars i { display: block; height: 18px; border-radius: 2px; background: var(--c1); min-width: 2px; } .bars div { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .bars div i { width: calc(var(--v) * (100% - 76px)); }
+  .rows td:first-child, .rows th:first-child { padding-left: 0; } .rows td:last-child, .rows th:last-child { padding-right: 0; } .rows tfoot td { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+  .chg { color: var(--text-muted); } .chg.is-bad { color: var(--bad); } .busy { display: grid; gap: var(--sp-3); max-width: 480px; padding: var(--sp-10) 0; } .busy p { margin: 0; } .busy .ui-btn { justify-self: start; }
+  @media (max-width: 1100px) { .work[data-look="form"] { grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8); } .desk { padding: var(--sp-4); } .work[data-look="change"] { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6); } .rows .is-extra { display: none; } }
+  @media (max-width: 860px) { .work.work { grid-template-columns: minmax(0, 1fr); } .sketch { position: static; order: 2; } .work[data-look="change"] .report { display: none; } .side { position: static; max-height: none; border: 0; padding: 0; } .side__head, .work[data-look="change"] ~ *, .ui-pagehead:has(+ [data-look="change"]) .ui-pagehead__actions { display: none; }
+    .goes, .side .goes { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } .goes .ui-btn--primary { flex: 1; } .goes p { flex-basis: 100%; order: -1; } .rows.rows tr { padding-inline: 0; } }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-basis: 100%; } .ui-pagehead__actions { flex-wrap: wrap; } .cols .ui-choice { min-height: 44px; flex: 1 0 40%; } .ui-segment { display: flex; } .ui-segment > button { flex: 1; min-height: 44px; } }
+  @media print { .goes, .old { display: none; } }
+</style>
+</head>
+<body>
+<div class="ui-app ui-app--rail">
+  <aside class="ui-sidebar rail"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span><nav aria-label="Main"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home" data-away="Home" data-ui-tip="Home"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#orders" data-away="Orders" data-ui-tip="Orders"><i data-ui-icon="receipt"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#products" data-away="Products" data-ui-tip="Products"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers" data-away="Customers" data-ui-tip="Customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#marketing" data-away="Marketing" data-ui-tip="Marketing"><i data-ui-icon="send"></i><span>Marketing</span></a></li><li><a class="ui-nav__item" href="#analytics" aria-current="page" data-ui-tip="Analytics"><i data-ui-icon="chart"></i><span>Analytics</span></a></li></ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings" data-ui-tip="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a></div></aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Larkfield Home</span></div>
+    <div class="ui-page">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title" tabindex="-1">Sales report</h1></div><div class="ui-pagehead__actions ui-noprint" id="acts" hidden><button class="ui-btn" id="change" aria-expanded="false" aria-controls="side"><i data-ui-icon="gear"></i>Change settings</button><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>CSV</button><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div><p class="scope" id="scope"></p></header>
+      <div class="work" id="work" data-look="form">
+        <section class="report" id="report" aria-labelledby="title" hidden></section>
+        <aside class="" id="side"><div class="side__head" id="sidehead" hidden><h2 id="sideh">Settings</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close the settings"><i data-ui-icon="x"></i></button></div>
+          <form class="set" id="form" novalidate aria-label="Report settings">
+            <div class="saved"><span id="fromh">Settings</span><button class="ui-btn" type="button" id="from" data-ui-menu="sets" aria-describedby="fromh"><span data-ui-label id="fromname"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost" type="button" id="keep" hidden><i data-ui-icon="bookmark"></i>Save these settings</button></div>
+            <fieldset><legend>What to count</legend><div class="ui-fields">
+              <div class="ui-field is-half"><label class="ui-label" for="period">Period</label><span class="ui-select"><select id="period"><option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="month">Last month</option><option value="quarter">Last quarter</option><option value="year">Last 12 months</option><option value="own">Own dates</option></select></span></div>
+              <div class="ui-field is-half"><label class="ui-label" for="dates">Dates</label><div class="ui-control" data-ui-date="range" id="datebox"><input class="ui-input" id="dates" data-min="2024-01-01" data-max="2026-12-27" aria-describedby="dates-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="dates-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+              <div class="ui-field is-half"><label class="ui-label" for="compare">Compare with</label><span class="ui-select"><select id="compare"><option value="">Nothing</option><option value="before">The period before</option><option value="year">The same weekdays last year</option></select></span></div>
+              <div class="ui-field is-half"><label class="ui-label" for="by">One row for each</label><span class="ui-select"><select id="by"><option value="source">Source</option><option value="device">Device</option><option value="page">First page</option><option value="place">State</option><option value="day">Day</option><option value="week">Week</option></select></span></div>
+              <div class="ui-field is-half"><label class="ui-label" for="device">Device</label><span class="ui-select"><select id="device"></select></span></div>
+              <div class="ui-field is-half"><label class="ui-label" for="place">State</label><span class="ui-select"><select id="place"></select></span></div>
+            </div></fieldset>
+            <fieldset><legend>How it looks</legend><div class="ui-fields">
+              <div class="ui-field"><span class="ui-label" id="colsh">Columns</span><div class="cols" role="group" aria-labelledby="colsh" id="cols"></div><p class="ui-error" id="cols-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one column</span></p></div>
+              <div class="ui-field is-half"><span class="ui-label">Layout</span><span class="ui-segment" role="group" aria-label="Layout" id="layout"><button type="button" value="table">Table</button><button type="button" value="both">Chart and table</button></span></div>
+              <div class="ui-field is-half"><span class="ui-label">On paper</span><span class="ui-segment" role="group" aria-label="On paper" id="paper"><button type="button" value="up">Upright</button><button type="button" value="wide">Sideways</button></span></div>
+            </div></fieldset>
+            <div class="goes ui-noprint"><button class="ui-btn ui-btn--primary ui-btn--lg" id="run">Run report</button><button class="ui-btn ui-btn--lg" type="button" id="cancel" hidden>Cancel</button><p id="size" role="status"></p></div>
+          </form></aside>
+        <aside class="sketch" id="sketch" aria-label="Sketch of the report"><div class="desk"><div class="ui-paper sheet" id="sheet" aria-hidden="true"></div></div><p id="sketchp">A sketch. The figures come when you run it.</p></aside>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Larkfield Home</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home" data-away="Home"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#orders" data-away="Orders"><i data-ui-icon="receipt"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#products" data-away="Products"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers" data-away="Customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#marketing" data-away="Marketing"><i data-ui-icon="send"></i><span>Marketing</span></a></li><li><a class="ui-nav__item" href="#analytics" aria-current="page"><i data-ui-icon="chart"></i><span>Analytics</span></a></li></ul></nav></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="sets" popover aria-label="Saved settings"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="name"><form method="dialog" id="nameform"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save these settings</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="setname">Name</label><input class="ui-input" id="setname" autofocus autocomplete="off" aria-describedby="setname-h"><p class="ui-help" id="setname-h"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+/* ---- The shop's figures. The same made-up visits on every option of this page, so only the layout differs. ---- */
+const TODAY = '2026-12-28', NOW = 14 * 60 + 40, EVENT = { day: '2026-12-14', name: 'New checkout' };
+const DIMS = {
+  device: { name: 'Device', all: 'All devices', many: 'devices', parts: ['Phone', 'Computer', 'Tablet'] },
+  source: { name: 'Source', all: 'All sources', many: 'sources', parts: ['Search engines', 'Direct', 'Social posts', 'Search ads', 'Newsletter', 'Social ads', 'Partner sites', 'Price comparison'] },
+  page: { name: 'First page', all: 'All first pages', many: 'pages', parts: ['Home page', 'Linen quilt covers', 'Christmas gifts', 'Table lamps', 'Stoneware dinner sets', 'Sale', 'Wool rugs', 'Storage baskets', 'Bath towels', 'Gift cards'] },
+  place: { name: 'State', all: 'All states', many: 'states', parts: ['New South Wales', 'Victoria', 'Queensland', 'Western Australia', 'South Australia', 'Australian Capital Territory', 'Tasmania', 'Northern Territory'] }
+};
+const KEYS = Object.keys(DIMS), SIZE = KEYS.map((k) => DIMS[k].parts.length), CELLS = SIZE.reduce((a, b) => a * b);
+const whole = (n) => Math.round(n).toLocaleString('en-AU');
+const METRICS = {
+  sales: { name: 'Sales', of: (t) => t.s, fmt: (n) => (n < 0 ? '−$' : '$') + whole(Math.abs(n)), axis: (n) => n >= 1000 ? '$' + +(n / 1000).toFixed(1) + 'k' : '$' + whole(n), line: 'What customers paid, before delivery and GST.', how: ['Paid orders only. Cancelled orders are left out.', 'Discounts are taken off. Delivery and GST are not in it.', 'A refund comes off on the day it is made.'] },
+  orders: { name: 'Orders', of: (t) => t.o, fmt: whole, axis: whole, line: 'Orders that were paid.', how: ['An order counts on the day it is paid.', 'Cancelled orders are left out.', 'One basket is one order, whatever is in it.'] },
+  visits: { name: 'Visits', of: (t) => t.v, fmt: whole, axis: (n) => n >= 1000 ? +(n / 1000).toFixed(1) + 'k' : whole(n), line: 'Times somebody came to the shop.', how: ['A visit ends after 30 minutes without a press.', 'The same person can visit more than once.', 'Visits by our own team and by robots are left out.'] },
+  rate: { name: 'Conversion rate', of: (t) => t.v ? t.o / t.v * 100 : null, fmt: (n) => n.toFixed(1) + '%', axis: (n) => +n.toFixed(1) + '%', ratio: 'v', line: 'Orders out of every 100 visits.', how: ['Paid orders divided by visits.', '2.5% means that 25 of 1,000 visits ended with an order.', 'Under 100 visits no rate is shown, because one order would change it too much.'] },
+  basket: { name: 'Average order', of: (t) => t.o ? t.s / t.o : null, fmt: (n) => '$' + n.toFixed(2), axis: (n) => '$' + whole(n), ratio: 'o', line: 'Sales divided by orders.', how: ['Sales divided by the number of paid orders.', 'Delivery and GST are not in it.'] }
+};
+const iso = (d) => ui.date.iso(d), day = (s) => ui.date.fromIso(s), plus = (s, n) => iso(ui.date.addDays(day(s), n)), gap = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const short = (s) => { const d = day(s); return d.getDate() + ' ' + M3[d.getMonth()]; }, long = (s) => D3[day(s).getDay()] + ' ' + short(s);
+const span = (a, b) => a === b ? long(a) : day(a).getMonth() === day(b).getMonth() ? `${day(a).getDate()} to ${short(b)}` : `${short(a)} to ${short(b)}`;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+
+const dayStore = {}, cubeStore = {};
+function visitsOf(date) { // every visit of one day, always the same for the same day
+  if (dayStore[date]) return dayStore[date];
+  let a = gap('2020-01-01', date) * 2654435761 >>> 0;
+  const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  for (let i = 0; i < 4; i++) rnd();
+  const d = day(date), wd = d.getDay(), since = gap(EVENT.day, date), mmdd = date.slice(5), year = gap(date, TODAY) > 300 ? .88 : 1;
+  const xmas = mmdd >= '12-01' && mmdd <= '12-20' ? 1.1 : mmdd === '12-25' ? .5 : mmdd === '12-24' ? .8 : mmdd > '12-25' ? 1.04 : 1;
+  const n = Math.round(4100 * year * xmas * [1.02, 1.06, 1, .97, 1.02, .93, .9][wd] * (.97 + rnd() * .06));
+  const w = [[31, 18, 16, 12, wd === 4 ? 17 : 7, 9, 4, 3], [30, 13, mmdd >= '12-01' && mmdd < '12-24' ? 13 : mmdd > '11-14' && mmdd < '12-01' ? 5 : .4, 9, 8, mmdd > '12-25' ? 16 : 6, 6, 7, 5, 3], [32, 26, 19, 9, 7, 3, 3, 1]].map((l) => { let t = 0; const s = l.reduce((x, y) => x + y); return l.map((x) => (t += x) / s); });
+  const pick = (l, r) => { let i = 0; while (r > l[i]) i++; return i; };
+  const phone = [.58, .6, .84, .62, .56, .85, .55, .66], conv = [.024 * (since >= 0 ? .55 : 1), .0365, .029], bySource = [1, 1.2, .55, 1.05, 1.75, .55, .95, 1.05], byPage = [1, 1.05, 1.1, .95, .9, 1.25, .6, 1.05, 1.1, 1.3], jit = [0, 1, 2].map(() => .95 + rnd() * .1), left = [rnd(), rnd(), rnd()];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const s = pick(w[0], rnd()), r = rnd(), dv = r < phone[s] ? 0 : r < phone[s] + (1 - phone[s]) * .85 ? 1 : 2, p = pick(w[1], rnd()), l = pick(w[2], rnd());
+    const h = rnd(), m = h < .06 ? rnd() * 420 : 420 + (rnd() + rnd()) * 510;
+    left[dv] += conv[dv] * jit[dv] * bySource[s] * byPage[p] * .97;
+    let c = 0; if (left[dv] >= 1) { left[dv]--; c = Math.round((45 + (rnd() + rnd()) * 83) * [.95, 1.1, 1.02][dv]) * 100 - 5; }
+    out.push([m, dv, s, p, l, c]);
+  }
+  return dayStore[date] = out.sort((x, y) => x[0] - y[0]);
+}
+function cube(date, from = 0, to = 1440) {
+  const key = date + from + '-' + to; if (cubeStore[key]) return cubeStore[key];
+  const c = { v: new Uint16Array(CELLS), o: new Uint16Array(CELLS), s: new Float64Array(CELLS) };
+  for (const [m, a, b, p, l, x] of visitsOf(date)) if (m >= from && m < to) { const i = ((a * SIZE[1] + b) * SIZE[2] + p) * SIZE[3] + l; c.v[i]++; if (x) { c.o[i]++; c.s[i] += x / 100; } }
+  return cubeStore[key] = c;
+}
+/* Add up days (or parts of days). only = { device: 0 }. by = 'source' gives a list, one entry per part. */
+function count(pieces, only = {}, by) {
+  const out = (by ? DIMS[by].parts : [0]).map(() => ({ v: 0, o: 0, s: 0 })), r = KEYS.map((k, i) => only[k] == null ? [0, SIZE[i]] : [only[k], only[k] + 1]), at = KEYS.indexOf(by), x = [0, 0, 0, 0];
+  for (const p of pieces) { const c = cube(...p);
+    for (x[0] = r[0][0]; x[0] < r[0][1]; x[0]++) for (x[1] = r[1][0]; x[1] < r[1][1]; x[1]++) for (x[2] = r[2][0]; x[2] < r[2][1]; x[2]++) { const base = ((x[0] * SIZE[1] + x[1]) * SIZE[2] + x[2]) * SIZE[3];
+      for (x[3] = r[3][0]; x[3] < r[3][1]; x[3]++) { const i = base + x[3]; if (!c.v[i]) continue; const t = out[by ? x[at] : 0]; t.v += c.v[i]; t.o += c.o[i]; t.s += c.s[i]; } } }
+  return by ? out : out[0];
+}
+
+/* ---- this option: choose first, then count ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, END = plus(TODAY, -1);
+const COLS = ['visits', 'orders', 'rate', 'basket', 'sales'], BY = { source: 'source', device: 'device', page: 'first page', place: 'state', day: 'day', week: 'week' };
+const SETS = [
+  { name: 'Standard', period: '28', compare: 'before', by: 'source', device: '', place: '', cols: [...COLS], layout: 'both', paper: 'up' },
+  { name: 'Month for the accountant', period: 'month', compare: 'year', by: 'week', device: '', place: '', cols: ['orders', 'sales'], layout: 'table', paper: 'up' },
+  { name: 'Phones, day by day', period: '28', compare: 'before', by: 'day', device: '0', place: '', cols: ['visits', 'orders', 'rate'], layout: 'both', paper: 'up' }
+];
+let from = SETS[0], S, R = null, look = 'form', all = false, sort = null, rows = [], total = null, job = 0;
+const monthStart = (n) => iso(new Date(2026, 11 + n, 1)), monthEnd = (n) => iso(new Date(2026, 12 + n, 0));
+const datesOf = (p) => p === 'month' ? [monthStart(-1), monthEnd(-1)] : p === 'quarter' ? ['2026-07-01', '2026-09-30'] : p === 'year' ? [monthStart(-12), monthEnd(-1)] : [plus(END, 1 - +p), END];
+const take = (set) => { S = { ...set, cols: [...set.cols], dates: set.period === 'own' ? set.dates : datesOf(set.period).join('/') }; delete S.name; };
+const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+const isFrom = () => { const now = S; take(from); const x = same(S, now); S = now; return x; };
+const ends = (x = S) => x.dates.split('/'), days = (x = S) => { const [a, b] = ends(x); return gap(a, b) + 1; };
+const beforeOf = (x) => { const [a, b] = ends(x), n = gap(a, b) + 1; return x.compare === 'before' ? [plus(a, -n), plus(b, -n)] : x.compare === 'year' ? [plus(a, -364), plus(b, -364)] : null; };
+const main = (x) => x.cols.includes('sales') ? 'sales' : x.cols[0], nameOf = (x) => `${METRICS[main(x)].name} by ${BY[x.by]}`;
+const full = (a, b) => `${a.slice(0, 4) === b.slice(0, 4) ? span(a, b) : `${short(a)} ${a.slice(0, 4)} to ${short(b)}`} ${b.slice(0, 4)}`;
+const rowCount = (x) => x.by === 'day' ? days(x) : x.by === 'week' ? Math.ceil(days(x) / 7) : DIMS[x.by].parts.length;
+const parts = [[$('period'), 'period'], [$('compare'), 'compare'], [$('by'), 'by'], [$('device'), 'device'], [$('place'), 'place']];
+for (const k of ['device', 'place']) $(k).innerHTML = `<option value="">${DIMS[k].all}</option>` + DIMS[k].parts.map((p, i) => `<option value="${i}">${p}</option>`).join('');
+$('cols').innerHTML = COLS.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"><span>${METRICS[k].name}</span></label>`).join('');
+
+/* ---- the form ---- */
+function fill() { // settings into the fields
+  for (const [el, k] of parts) el.value = S[k];
+  $('datebox').uiSet?.(S.dates); for (const c of $('cols').querySelectorAll('input')) c.checked = S.cols.includes(c.value);
+  for (const k of ['layout', 'paper']) for (const b of $(k).children) b.setAttribute('aria-pressed', b.value === S[k]);
+  problem('dates', ''); $('cols-e').hidden = true; tell();
+}
+function problem(id, text) { $(id).toggleAttribute('aria-invalid', !!text); if (text) $(id).setAttribute('aria-invalid', 'true'); $(id + '-e').hidden = !text; $(id + '-e').lastElementChild.textContent = text; }
+function tell() { // everything that says what the settings mean, at once and without counting
+  const kept = isFrom(); $('fromname').textContent = from.name + (kept ? '' : ', changed'); $('keep').hidden = kept;
+  const n = rowCount(S), long = days(S) * (S.compare ? 2 : 1) > 120, pages = Math.max(1, Math.ceil((n + (S.layout === 'both' ? 16 : 0)) / (S.paper === 'up' ? 38 : 24)));
+  const changed = R && !same(S, R);
+  $('size').textContent = `${n} ${n === 1 ? 'row' : 'rows'} and a total, ${pages} ${pages === 1 ? 'page' : 'pages'}${long ? '. Takes a few seconds' : ''}`;
+  $('run').textContent = look === 'change' ? 'Update report' : 'Run report';
+  const old = $('old'); if (old) { const h = !(look === 'change' && changed); if (old.hidden && !h) ui.say('The figures still have the old settings'); old.hidden = h; }
+  if (look !== 'form') return;
+  const [a, b] = ends(), c = beforeOf(S), only = ['device', 'place'].filter((k) => S[k] !== '').map((k) => 'only ' + DIMS[k].parts[S[k]]);
+  const cols = S.cols.map((k) => METRICS[k].name).concat(S.compare ? ['Change'] : []), wide = [92, 74, 60, 47, 33, 25, 16, 10];
+  $('sketchp').textContent = `A sketch${cols.length ? ' with ' + cols.join(', ').toLowerCase().replace(/, ([^,]*)$/, ' and $1') : ''}. The figures come when you run it.`;
+  $('sheet').classList.toggle('is-wide', S.paper === 'wide');
+  $('sheet').innerHTML = `<div><b>${S.cols.length ? nameOf(S) : 'No column chosen'}</b>${full(a, b)}${c ? `, compared with ${full(...c)}` : ''}${only.length ? `, ${only.join(', ')}` : ''}</div>${S.layout === 'both' ? (S.by === 'day' || S.by === 'week' ? '<div class="sheet__pic is-line"><svg viewBox="0 0 200 64" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 30 20 22 40 34 60 26 80 18 100 30 120 40 140 34 160 46 180 38 200 44"/></svg></div>' : `<div class="sheet__pic">${wide.slice(0, Math.min(n, 6)).map((w) => `<i style="width:${w}%"></i>`).join('')}</div>`) : '<div></div>'}<div class="sheet__rows" style="--n:${cols.length}"><div><span>${S.by === 'day' || S.by === 'week' ? (S.by === 'day' ? 'Day' : 'Week') : DIMS[S.by].name}</span>${cols.map(() => '<i></i>').join('')}</div>${Array.from({ length: Math.min(n, 24) }, (_, i) => `<div><i style="width:${[86, 62, 74, 58, 80, 66, 70, 52][i % 8]}%"></i>${cols.map(() => '<i></i>').join('')}</div>`).join('')}</div>`;
+}
+for (const [el, k] of parts) el.addEventListener('change', () => {
+  S[k] = el.value;
+  if (k === 'period') { if (S.period === 'own') { $('dates').focus(); $('dates').select(); } else { S.dates = datesOf(S.period).join('/'); $('datebox').uiSet(S.dates); problem('dates', ''); } }
+  tell();
+});
+$('datebox').addEventListener('ui:change', (e) => {
+  const v = e.detail.value; if (e.detail.bad || !v) { problem('dates', 'Write two days, such as 1 nov to 30 nov'); return; }
+  let [a, b = a] = v.split('/'); if (b < a) [a, b] = [b, a];
+  if (a < '2024-01-01') { problem('dates', 'The figures start on 1 January 2024'); return; } if (b > END) { problem('dates', 'Yesterday, 27 December, is the last full day'); return; }
+  problem('dates', ''); S.dates = `${a}/${b}`; const hit = ['7', '28', 'month', 'quarter', 'year'].find((p) => datesOf(p).join('/') === S.dates); S.period = $('period').value = hit ?? 'own'; tell();
+});
+$('cols').addEventListener('change', () => { S.cols = COLS.filter((k) => $('cols').querySelector(`[value="${k}"]`).checked); $('cols-e').hidden = !!S.cols.length; tell(); });
+for (const k of ['layout', 'paper']) $(k).addEventListener('ui:change', (e) => { S[k] = e.detail.value; tell(); });
+function drawSets() { $('sets').innerHTML = `<div class="ui-menu__label">Saved settings</div>` + SETS.map((s, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === from}" data-set="${i}"><i data-ui-icon="check"></i><span>${esc(s.name)}</span></button>`).join(''); }
+$('sets').addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (!b) return; from = SETS[+b.dataset.set]; take(from); fill(); drawSets(); });
+$('keep').onclick = () => { $('setname').value = from === SETS[0] ? '' : from.name; $('setname-h').textContent = S.period === 'own' ? `Always ${full(...ends())}.` : `The period moves on: “${$('period').selectedOptions[0].text}” is counted from the day you run it.`; ui.open('name', $('keep')); };
+$('nameform').addEventListener('submit', (e) => { const n = $('setname').value.trim(); if (!n) { e.preventDefault(); $('setname').setAttribute('aria-invalid', 'true'); $('setname-h').textContent = 'Give it a name, such as Monday meeting'; return; }
+  $('setname').removeAttribute('aria-invalid'); const i = SETS.findIndex((s, j) => j && s.name.toLowerCase() === n.toLowerCase()), was = SETS[i], prev = from, set = { ...S, cols: [...S.cols], name: n }; if (i > 0) SETS[i] = set; else SETS.push(set); from = set; drawSets(); tell();
+  setTimeout(() => $('from').focus()); ui.toast(i > 0 ? `“${n}” now has these settings` : `“${n}” is saved`, { action: 'Undo', onAction() { if (i > 0) SETS[i] = was; else SETS.splice(SETS.indexOf(set), 1); from = prev; drawSets(); tell(); } }); });
+
+/* ---- counting ---- */
+const wait = () => new Promise((r) => setTimeout(r));
+async function run() {
+  const bad = document.querySelector('#form [aria-invalid="true"]'); if (bad) { bad.focus(); return; } if (!S.cols.length) { $('cols').querySelector('input').focus(); return; }
+  const mine = ++job, x = { ...S, cols: [...S.cols] }, now = ends(x), then = beforeOf(x), list = ([a, b]) => Array.from({ length: gap(a, b) + 1 }, (_, i) => plus(a, i)), one = list(now), two = then ? list(then) : [], todo = [...one, ...two], back = R;
+  const long = todo.length > 120; if (long) { show('report'); $('report').innerHTML = `<div class="busy"><p id="busyp" role="status">Counting ${todo.length} days</p><progress class="ui-progress" id="bar" max="${todo.length}" value="0" aria-label="Counting"></progress><button class="ui-btn" id="stop" type="button">Stop</button></div>`; $('acts').hidden = true; $('scope').textContent = 'You can stop at any time. The settings stay.';
+    $('stop').onclick = () => { job++; R = back; if (back) { S = { ...back, cols: [...back.cols] }; fill(); finish(back, false); } else { show('form'); $('run').focus(); } ui.say('Stopped'); }; $('stop').focus(); } else $('run').setAttribute('aria-busy', 'true');
+  let t = performance.now(); for (let i = 0; i < todo.length; i++) { cube(todo[i]); delete dayStore[todo[i]]; if (performance.now() - t > 24) { if (long) { $('bar').value = i + 1; } await wait(); if (mine !== job) { $('run').removeAttribute('aria-busy'); return; } t = performance.now(); } }
+  $('run').removeAttribute('aria-busy');
+  const only = {}; for (const k of ['device', 'place']) if (x[k] !== '') only[k] = +x[k]; const pack = (l) => l.map((d) => [d]);
+  if (x.by === 'day' || x.by === 'week') { const step = x.by === 'day' ? 1 : 7; rows = []; for (let i = 0; i < one.length; i += step) rows.push({ name: step === 1 ? long_(one[i]) : `${short(one[i])} to ${short(one[Math.min(i + 6, one.length - 1)])}`, at: i, now: count(pack(one.slice(i, i + step)), only), then: then && count(pack(two.slice(i, i + step)), only) }); }
+  else { const a = count(pack(one), only, x.by), b = then && count(pack(two), only, x.by); rows = a.map((n, i) => ({ name: DIMS[x.by].parts[i], at: i, now: n, then: b?.[i] })).filter((r) => r.now.v || r.then?.v); }
+  total = { now: count(pack(one), only), then: then && count(pack(two), only) }; R = x; all = false; const time = x.by === 'day' || x.by === 'week'; sort = time ? { k: 'name', dir: 1 } : { k: main(x), dir: -1 }; finish(x, true);
+}
+const long_ = (s) => long(s);
+function show(l) {
+  look = l; $('work').dataset.look = l; $('report').hidden = l === 'form'; $('side').hidden = l === 'report'; $('sketch').hidden = l !== 'form'; $('sidehead').hidden = l !== 'change'; $('side').className = l === 'change' ? 'side ui-noprint' : ''; $('cancel').hidden = l !== 'change'; $('change').setAttribute('aria-expanded', l === 'change'); $('change').hidden = l === 'change'; $('acts').hidden = l === 'form';
+  $('title').textContent = l === 'form' ? 'Sales report' : l === 'change' && innerWidth <= 860 ? 'Report settings' : nameOf(R ?? S); $('scope').textContent = l === 'form' ? 'Choose what to count and how it looks, then run it.' : R ? words(R) : ''; tell();
+}
+const words = (x) => { const [a, b] = ends(x), c = beforeOf(x); return `${full(a, b)}${c ? `, compared with ${full(...c)}` : ''}. ${x.device === '' ? 'All devices' : 'Only ' + DIMS.device.parts[x.device]}, ${x.place === '' ? 'all states' : 'only ' + DIMS.place.parts[x.place]}.`; };
+const val = (k, t) => { const m = METRICS[k]; return k === 'rate' && t.v < 100 ? null : m.of(t); }, txt = (k, t) => { const v = val(k, t); return v == null ? (k === 'rate' ? 'Too few' : '–') : METRICS[k].fmt(v); };
+function change(k, r) { const a = val(k, r.now), b = r.then && val(k, r.then); if (a == null || !b) return '<span class="chg">–</span>'; const p = (a - b) / b * 100; return `<span class="chg${p <= -10 && r.then.v >= 300 ? ' is-bad' : ''}">${Math.abs(p) < .05 ? 'No change' : (Math.abs(p) < 10 ? Math.abs(p).toFixed(1) : Math.round(Math.abs(p))) + '% ' + (p > 0 ? 'up' : 'down')}</span>`; }
+function finish(x, fresh) { const keep = look === 'change' ? 'report' : 'report'; show(keep); draw(); if (fresh) { $('title').focus(); scrollTo(0, 0); ui.say(`${nameOf(x)}, ${rows.length} rows`); ui.settle($('report')); } else $('title').focus(); }
+function draw() {
+  const x = R, k0 = main(x), time = x.by === 'day' || x.by === 'week', head = (k, name, cls) => `<th class="${cls}" aria-sort="${sort.k === k ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${name}<i data-ui-icon="${sort.k === k && sort.dir > 0 ? 'arrow-up' : 'arrow-down'}"></i></button></th>`;
+  const key = (r) => sort.k === 'name' ? (time ? r.at : r.name) : val(sort.k, r.now) ?? -1, list = [...rows].sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * sort.dir), cut = all ? list : list.slice(0, 40);
+  const cell = (r) => x.cols.map((k) => `<td class="is-num ${k === k0 ? '' : 'is-extra'}" ${k === k0 ? 'data-m="end"' : ''}>${txt(k, r.now)}</td>`).join('') + (x.compare ? `<td class="is-num" data-m="meta-end">${change(k0, r)}</td>` : '');
+  const line = (r, tag = 'td') => `<td data-m="title">${esc(r.name)}</td><td class="only-s" data-m="meta">${x.cols.filter((k) => k !== k0).map((k) => `${METRICS[k].name} ${txt(k, r.now)}`).join(', ')}</td>${cell(r)}`;
+  $('report').innerHTML = `<div class="ui-alert ui-alert--warn old ui-noprint" id="old" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p>These figures still have the old settings. Press Update report to count again.</p></div></div>` + (rows.length ? `${x.layout === 'both' ? (time ? '<figure class="ui-chart" id="chart"><figcaption>' + METRICS[k0].name + '</figcaption></figure>' : `<div class="bars" role="img" aria-label="${esc(nameOf(x))}, as bars. The table has the figures.">${[...rows].sort((a, b) => val(k0, b.now) - val(k0, a.now)).map((r, i, l) => `<span>${esc(r.name)}</span><div><i style="--v:${(val(k0, r.now) ?? 0) / (val(k0, l[0].now) || 1)}"></i>${txt(k0, r.now)}</div>`).join('')}</div>`) : ''}
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow rows" id="table"><thead><tr>${head('name', time ? (x.by === 'day' ? 'Day' : 'Week') : DIMS[x.by].name, '')}<th class="only-s" hidden></th>${x.cols.map((k) => head(k, METRICS[k].name, 'is-num ' + (k === k0 ? '' : 'is-extra'))).join('')}${x.compare ? `<th class="is-num">Change in ${METRICS[k0].name.toLowerCase()}</th>` : ''}</tr></thead><tbody>${cut.map((r) => `<tr>${line(r)}</tr>`).join('')}</tbody><tfoot><tr>${line({ name: 'All together', ...total })}</tr></tfoot></table></div>${cut.length < list.length ? `<button class="ui-btn ui-noprint" id="more" style="justify-self:start">Show all ${list.length} rows</button>` : ''}` : `<div class="ui-empty"><h3>Nothing to count</h3><p>Nobody visited with these settings. Try more days, or all states.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Change settings</button></div></div>`);
+  for (const td of $('report').querySelectorAll('td.only-s')) td.hidden = innerWidth > 640;
+  if ($('chart')) ui.chart($('chart'), { type: 'line', height: 220, format: k0 === 'sales' || k0 === 'basket' ? 'money' : k0 === 'rate' ? 'percent' : 'number', labels: rows.map((r) => x.by === 'day' ? r.name.slice(4) : r.name.split(' to ')[0]), series: [{ name: METRICS[k0].name, values: rows.map((r) => +(val(k0, r.now) ?? 0).toFixed(k0 === 'rate' ? 1 : 0)) }, ...(x.compare ? [{ name: x.compare === 'year' ? 'Last year' : 'The period before', colour: 2, values: rows.map((r) => +(val(k0, r.then) ?? 0).toFixed(k0 === 'rate' ? 1 : 0)) }] : [])] });
+  if ($('more')) $('more').onclick = () => { all = true; draw(); $('report').querySelectorAll('tbody tr')[40]?.scrollIntoView({ block: 'center' }); ui.say(`${rows.length} rows`); };
+  if ($('again')) $('again').onclick = edit; tell();
+}
+addEventListener('resize', () => { for (const td of document.querySelectorAll('td.only-s')) td.hidden = innerWidth > 640; });
+$('report').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; const k = b.dataset.sort; sort = sort.k === k ? { k, dir: -sort.dir } : { k, dir: k === 'name' ? 1 : -1 }; draw(); $('report').querySelector(`[data-sort="${k}"]`).focus(); });
+
+/* ---- going to and fro ---- */
+const edit = () => { show('change'); if (innerWidth <= 860) { scrollTo(0, 0); $('title').focus(); } else $('period').focus({ preventScroll: true }); };
+const leave = () => { S = { ...R, cols: [...R.cols] }; fill(); show('report'); $('change').focus(); }; // closing puts the settings back to those of the report
+$('change').onclick = edit; $('shut').onclick = $('cancel').onclick = leave;
+$('side').addEventListener('keydown', (e) => { if (e.key === 'Escape' && look === 'change' && !e.defaultPrevented && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, .ui-listbox:popover-open')) leave(); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+$('print').onclick = () => { let st = $('page'); if (!st) { st = document.createElement('style'); st.id = 'page'; document.head.append(st); } st.textContent = `@page { size: A4 ${R.paper === 'wide' ? 'landscape' : 'portrait'}; }`; all = true; draw(); print(); };
+$('csv').onclick = () => { all = true; draw(); const text = [...$('table').rows].map((r) => [...r.cells].filter((c) => !c.classList.contains('only-s')).map((c) => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(',')).join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' })); a.download = nameOf(R).toLowerCase().replace(/\W+/g, '-') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); ui.toast(`${a.download} has ${rows.length} rows and a total`); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } else if (e.target.closest('a[href="#analytics"]')) { e.preventDefault(); if (R) { R = null; job++; show('form'); } } }, true);
+
+take(from); drawSets();
+addEventListener('DOMContentLoaded', async () => { await wait();
+  if (ui.state === 'long-run') { from = { ...SETS[0], period: 'year', by: 'day', compare: 'year' }; take(from); from = SETS[0]; }
+  fill(); show('form');
+  if (ui.state === 'wrong-dates') { S.period = $('period').value = 'own'; $('dates').value = '20 dec to 15 jan'; problem('dates', 'Yesterday, 27 December, is the last full day'); tell(); }
+  if (['report', 'changing', 'long-run'].includes(ui.state)) await run();
+  if (ui.state === 'changing') { edit(); S.by = 'device'; $('by').value = 'device'; tell(); }
+});
+</script>
+</body>
+</html>

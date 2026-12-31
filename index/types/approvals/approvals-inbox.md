@@ -3,7 +3,7 @@
 
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.
@@ -105,8 +105,8 @@ First only the list. A press opens the request on the full screen, with All requ
 - [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
 - Alternative to [Approve new members](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
-- Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
 
 ## Tested by agents, not by people
 

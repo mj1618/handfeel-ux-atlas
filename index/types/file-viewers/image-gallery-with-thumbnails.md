@@ -3,7 +3,7 @@
 
 One large picture in the page with small ones below it; press a small one to swap.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: A product, a home, a room or a car: 3 to 20 pictures of one thing, looked at beside its price and facts.

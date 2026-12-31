@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan a code to add a pass from a computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { max-width: 920px; margin-inline: auto; padding: 48px 32px; min-height: 100dvh; display: grid; align-content: center; } .two { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 56px; align-items: center; } .do { display: grid; gap: 20px; justify-items: start; min-width: 0; } .do h1 { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); }
+.scan { width: 224px; border: 1px solid var(--line); padding: 20px; } .scan .qr { width: 100%; } .scan.is-old .qr { filter: blur(5px); } .wait { display: flex; gap: 10px; align-items: center; } .send { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; width: 100%; } .send .ui-field { flex: 1 1 200px; }
+.pass h2 { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .pass dl { display: grid; gap: 12px; } .pass dt { font-size: var(--fs-13); color: oklch(.94 0 0); } .pass { gap: 24px; padding: 24px; } .ok { color: var(--good); } .ok .ui-icon { width: 40px; height: 40px; }
+.phone { display: none; }
+@media (max-width: 760px) { main { padding: 24px 16px 40px; align-content: start; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .do { justify-items: stretch; } .desk { display: none !important; } .phone { display: grid; gap: 12px; } }
+</style>
+</head>
+<body>
+<main><div class="two">
+  <div class="pass"><span class="pass__top"><b>Northside Market</b><small>Ticket</small></span><h2>Knife skills class</h2><dl><div><dt>When</dt><dd>Sat 16 January, 10 am</dd></div><div><dt>Where</dt><dd>14 Harbour Road, upstairs</dd></div><div><dt>Tickets</dt><dd>2, for Priya Raghunathan</dd></div></dl></div>
+  <div class="do" id="do"></div>
+</div></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+let step = 'wait', sent = '', timer = 0;
+const demo = (t, l) => `<button class="ui-btn ui-btn--link desk" type="button" data-to="${t}">${l}</button>`;
+const draw = (focus) => { clearTimeout(timer); const o = $('#do');
+  o.innerHTML = step === 'added' ? `<span class="ok">${icon('check-circle')}</span><h1 tabindex="-1">The ticket is on your phone</h1><p class="ui-muted">It comes up on the lock screen on the day. You can close this page.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-pdf>Download PDF too</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-to="wait">Add to another phone</button></div>`
+  : step === 'opened' ? `<h1 tabindex="-1">Now press Add on your phone</h1><p class="wait" role="status"><span class="ui-spinner" role="img" aria-label="Waiting"></span>Your phone has the ticket open</p>${demo('added', 'Demo: press Add on the phone')}`
+  : `<h1 tabindex="-1" class="desk">Scan to put it on your phone</h1><div class="code scan desk${step === 'old' ? ' is-old' : ''}">${qr('Code to scan with your phone camera')}</div>${step === 'old' ? '<p class="desk"><b>This code has run out.</b> It works for 10 minutes.</p><button class="ui-btn ui-btn--primary ui-btn--lg desk" data-to="wait">Show a new code</button>' : `<p class="ui-muted desk">Point the camera of your phone at the code. No app needed.</p>${sent ? `<p class="desk" role="status">Link sent to <b>${esc(sent)}</b>. <button class="ui-link" data-nosend>Use another number</button></p>` : `<form class="send desk" id="send" novalidate><div class="ui-field"><label class="ui-label" for="tel">Or get the link by text message</label><input class="ui-input" id="tel" type="tel" autocomplete="tel" placeholder="0400 000 000" aria-describedby="tel-e"><p class="ui-error" id="tel-e" hidden>${icon('alert', 'sm')}<span>Write a mobile number, such as 0400 000 000</span></p></div><button class="ui-btn ui-btn--lg">Send link</button></form>`}${demo('opened', 'Demo: scan it with a phone')}`}<div class="phone"><h1>Put it on this phone</h1><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-to="added">${icon('wallet')}Add to wallet</button><button class="ui-btn ui-btn--xl ui-btn--block" data-pdf>Download PDF</button></div>`;
+  if (focus) $('h1', o)?.focus(); };
+$('#do').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.to) { step = b.dataset.to; draw(true); } if ('pdf' in b.dataset) ui.toast('tickets-16-jan.pdf downloaded'); if ('nosend' in b.dataset) { sent = ''; draw(); $('#tel').focus(); } });
+$('#do').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#tel').value.trim(), bad = v.replace(/\D/g, '').length < 10; $('#tel-e').hidden = !bad; $('#tel').setAttribute('aria-invalid', bad); if (bad) return $('#tel').focus(); sent = v; draw(true); });
+document.addEventListener('ui:state', () => { step = { opened: 'opened', added: 'added', 'ran-out': 'old' }[ui.state] || 'wait'; sent = ''; draw(); });
+</script>
+</body>
+</html>

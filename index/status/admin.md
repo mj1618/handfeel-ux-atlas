@@ -128,7 +128,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Family account `family-group` | page | 44 | built | `team-members` | 1 of 3 | Share one plan at home, with own places |
 | Managed by your organisation notice `managed-setting-notice` | component | 44 | built | `company-defaults` | 1 of 2 | A setting is fixed by an administrator, and whom to ask |
 | Notification channels setup `notification-channels` | component | 44 | built | `notification-preferences` | 1 of 2 | Connect and test the ways news can reach me: mail, phone, chat |
-| Waiting for approval banner `pending-approval-banner` | component | 44 | mapped |  | 0 of 0 | Who must approve and since when |
+| Waiting for approval banner `pending-approval-banner` | component | 44 | built | `approvals` | 1 of 1 | Who must approve and since when |
 | Subscription confirmed screen `subscription-confirmed` | screen | 44 | built | `subscription-changes` | 2 of 2 | The plan is active: what is new and what to do first |
 | Backup and restore `backup-restore` | page | 43 | built | `storage-and-backups` | 3 of 7 | Keep copies and bring back an earlier state |
 | Currencies settings `currencies-settings` | page | 43 | built | `company-defaults` | 2 of 3 | Which currencies we use and their rates |
@@ -142,11 +142,11 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Directory sync `directory-sync` | page | 42 | reviewed | `team-members` | 1 of 3 | Add and remove people by themselves from the company directory |
 | Plans and prices setup `price-setup` | page | 42 | built | `price-setup` | 5 of 5 | Tell the billing system what we sell and how it is charged |
 | Redeem a code `promo-redemption` | component | 42 | built | `subscription-changes` | 1 of 3 | Turn a code into credit, a plan or a discount |
-| Spreadsheet file preview `spreadsheet-file-preview` | component | 42 | mapped |  | 0 of 3 | See rows of a file before using it |
+| Spreadsheet file preview `spreadsheet-file-preview` | component | 42 | built | `file-viewers` | 1 of 4 | See rows of a file before using it |
 | Text size control `text-size-control` | component | 42 | built | `display-density` | 1 of 4 | Make the text larger or smaller |
 | Theme customiser `theme-customiser` | page | 42 | reviewed | `page-builders` `colour-pickers` | 7 of 12 | Set colours, type and spacing for a whole site or product |
 | Units preference `units-setting` | component | 42 | built | `company-defaults` | 1 of 3 | Metric or imperial, per kind of measure |
-| About and version `about-and-version` | page | 41 | mapped, brief ready |  | 0 of 5 | Version, licences, legal links and what to tell support |
+| About and version `about-and-version` | page | 41 | built | `about-and-version` | 6 of 6 | Version, licences, legal links and what to tell support |
 | Access review `access-review` | screen | 41 | reviewed | `permissions` | 1 of 3 | Go through who has access and keep or remove it |
 | Paid add-ons `addons-page` | page | 41 | reviewed | `plan-pickers` | 1 of 2 | Extra functions or amounts on top of a plan |
 | App directory `app-directory` | page | 41 | built | `integrations` | 0 of 0 | Find an app, see its ratings and add it |

@@ -96,6 +96,7 @@ Two lines per entry: who and the sum with Dr or Cr, below them the date, the wor
 - [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
 - Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
 - Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
+- Alternative to [Fixed asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/fixed-asset-register.md) in Asset registers: Every asset with its cost, depreciation so far and book value, with a total per class.
 
 ## Tested by agents, not by people
 

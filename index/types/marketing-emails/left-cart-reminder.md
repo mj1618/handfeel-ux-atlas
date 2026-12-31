@@ -90,6 +90,7 @@ Rows keep picture, name and price in one line, with a picture of 60 px. The butt
 - phone: A notification “Your cart: 3 things, $596.70” in the app of the shop, instead of the email and never as well. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
 - watch: Not sent there: nobody finishes a cart on the wrist. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - web page: The cart the button opens. See [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- Equivalent to [Restored cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/abandoned-carts/restored-cart-page.md) in Abandoned carts: The link in the email opens the same cart, says what changed, and goes to payment.
 
 ## Also consider
 
@@ -97,3 +98,4 @@ Rows keep picture, name and price in one line, with a picture of 60 px. The butt
 - [Back in stock alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
 - [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 - Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
+- Alternative to [Abandoned cart email sequence](https://mj1618.github.io/handfeel-ux-atlas/index/types/abandoned-carts/abandoned-cart-emails.md) in Abandoned carts: Emails in a line with a waiting time before each. Every email shows what it earned.

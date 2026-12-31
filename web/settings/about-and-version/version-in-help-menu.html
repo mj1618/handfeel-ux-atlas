@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version line in the help menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--bg); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); height: 60px; padding: 0 var(--sp-5); background: var(--surface); border-bottom: 1px solid var(--line); }
+.stage { max-width: 440px; margin: 0 auto; padding-top: var(--sp-8); }
+.stage .bar { border: 1px solid var(--line); border-radius: var(--r-lg); }
+.bar b { flex: 1; min-width: 0; }
+#help-btn { position: relative; }
+.dot { position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+#help { width: min(304px, calc(100vw - 16px)); }
+#help .ui-menu__item { min-height: 40px; }
+#ver { min-height: 52px; } #ver span span { display: block; } #ver .ui-small { white-space: normal; }
+@media (max-width: 640px) { .stage { padding: 0; } .stage .bar { border-width: 0 0 1px; border-radius: 0; } #help .ui-menu__item { min-height: 48px; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="bar"><b>Harrow Books</b>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="help-btn" data-ui-menu="help" data-ui-align="end" aria-label="Help"><i data-ui-icon="help"></i></button>
+    <span class="ui-avatar ui-avatar--5" aria-hidden="true">PR</span></header>
+</div>
+<div class="ui-menu" id="help" popover>
+  <button class="ui-menu__item" data-go="Help centre"><i data-ui-icon="help"></i><span>Help centre</span></button>
+  <button class="ui-menu__item" data-go="Messages to support"><i data-ui-icon="chat"></i><span>Contact support</span></button>
+  <button class="ui-menu__item" data-go="What is new"><i data-ui-icon="sparkle"></i><span>What is new</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" id="ver"></button>
+</div>
+
+<script>
+const APP = { name: 'Harrow Books', version: '8.42.1', released: '21 December 2026', build: '20261221.4', next: '8.43.0' };
+const DETAILS = [
+  ['Version', `${APP.name} ${APP.version}`],
+  ['Browser', 'Chrome 143 on macOS 26'],
+  ['Workspace ID', 'WS-40718'],
+  ['Time zone', 'Melbourne, GMT+11'],
+];
+const asText = (rows) => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+/* Copies, and says whether it worked: a browser can refuse. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the old way below */ }
+  const box = document.createElement('textarea');
+  box.value = text; box.className = 'ui-sr';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  const back = document.activeElement; box.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove(); back?.focus(); return ok;
+}
+/* The button answers where it was pressed, then turns back. */
+function answer(button, words, ms = 2500) {
+  button.dataset.words ??= button.innerHTML;
+  button.innerHTML = ui.icon('check', 'sm') + words; ui.say(words);
+  clearTimeout(button.timer); button.timer = setTimeout(() => { button.innerHTML = button.dataset.words; }, ms);
+}
+const $ = (id) => document.getElementById(id);
+let mode = 'copy';
+function line(first, second, icon) { $('ver').innerHTML = `${ui.icon(icon)}<span><span>${first}</span><span class="ui-small ui-muted">${second}</span></span>`; }
+function draw(next) {
+  mode = next;
+  const btn = $('help-btn'); btn.querySelector('.dot')?.remove(); btn.setAttribute('aria-label', next === 'update' ? 'Help, update ready' : 'Help');
+  if (next === 'update') { line('Reload to update', `You have ${APP.version}, ${APP.next} is ready`, 'refresh'); btn.insertAdjacentHTML('beforeend', '<span class="dot"></span>'); }
+  else if (next === 'copied') line(`Version ${APP.version}`, 'Copied with browser and workspace', 'check');
+  else if (next === 'refused') line(`Version ${APP.version}`, 'Copying is blocked in this browser', 'info');
+  else line(`Version ${APP.version}`, 'Press to copy for support', 'copy');
+}
+$('ver').addEventListener('click', async (e) => {
+  e.stopPropagation(); /* the menu stays open, so the answer can be read where it was pressed */
+  if (mode === 'update') {
+    line('Updating', 'This takes a few seconds', 'refresh');
+    setTimeout(() => { APP.version = APP.next; DETAILS[0][1] = `${APP.name} ${APP.next}`; draw('copy'); ui.hide($('help')); ui.toast('Updated to version 8.43.0', { kind: 'good' }); }, 1100);
+    return;
+  }
+  const ok = await copyText(asText(DETAILS)); draw(ok ? 'copied' : 'refused'); ui.say(ok ? 'Copied' : 'Copying is blocked');
+});
+$('help').addEventListener('click', (e) => { const go = e.target.closest('[data-go]'); if (go) { ui.hide($('help')); ui.toast(`${go.dataset.go} opens here`); } });
+$('help').addEventListener('toggle', (e) => { if (e.newState === 'closed' && (mode === 'copied' || mode === 'refused')) draw('copy'); });
+document.addEventListener('ui:state', () => { draw({ update: 'update', copied: 'copied' }[ui.state] || 'copy'); setTimeout(() => { if (ui.state !== 'closed' && !$('help').matches(':popover-open')) $('help-btn').click(); }, 60); });
+</script>
+</body>
+</html>

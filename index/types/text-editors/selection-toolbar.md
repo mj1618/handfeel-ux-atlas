@@ -3,7 +3,7 @@
 
 A clean page with no toolbar. Select words and a small one appears above them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Posts, news, announcements and simple pages where the page should look as it will be published.

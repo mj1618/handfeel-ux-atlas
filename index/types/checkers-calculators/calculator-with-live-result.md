@@ -93,7 +93,7 @@ One column, inputs first. The figure sits in a bar at the bottom with See detail
 - [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
 - Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
-- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
+- Alternative to [Fee calculator for one payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-calculator-for-one-payment.md) in Rates and fees pages: Type an amount and see the fee for every way to pay, cheapest first.
 
 ## Tested by agents, not by people
 

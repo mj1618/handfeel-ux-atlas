@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rates by account type</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+.tools { margin: var(--sp-4) 0 var(--sp-4); min-height: 40px; }
+#pick { display: none; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+col.what { width: 40%; }
+th, td { text-align: left; padding: 11px var(--sp-4); border-bottom: 1px solid var(--line); vertical-align: baseline; font-weight: var(--fw-regular); }
+th:first-child { padding-left: 0; } th small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 2px solid var(--text); padding-block: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+thead th small { font-weight: var(--fw-regular); min-height: 20px; }
+.group th { font-weight: var(--fw-strong); padding-top: var(--sp-6); }
+.mine { background: var(--wash-accent); font-weight: var(--fw-strong); } thead .mine { background: color-mix(in oklab, var(--accent) 10%, var(--bg)); }
+@media (max-width: 640px) {
+  .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } .tools { display: grid; gap: var(--sp-3); }
+  #pick { display: flex; } #pick button { flex: 1; } thead { display: none; } table, tbody { display: block; } colgroup { display: none; }
+  tr { display: flex; justify-content: space-between; gap: var(--sp-4); border-bottom: 1px solid var(--line); } tr[hidden] { display: none; }
+  th, td { border: 0; padding: 11px 0; } td { display: none; flex: none; white-space: nowrap; font-weight: var(--fw-strong); } td.on { display: block; } .mine { background: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Fees by account</h1>
+  <div class="tools ui-spread">
+    <span class="ui-segment" id="pick" role="group" aria-label="Account"><button aria-pressed="false" data-value="0">Starter</button><button aria-pressed="true" data-value="1">Business</button><button aria-pressed="false" data-value="2">Plus</button></span>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only what differs</span></label>
+    <span class="ui-small ui-muted" id="note" role="status"></span>
+  </div>
+  <table aria-label="Fees of the three accounts"><colgroup><col class="what"><col><col><col></colgroup><thead id="head"></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+const NAMES = ['Starter', 'Business', 'Plus'];
+let mine = 1, shown = 1;
+function draw() {
+  const only = $('diff').checked, same = (r) => r[2] === r[3] && r[3] === r[4];
+  const cls = (i) => `${i === mine ? 'mine ' : ''}${i === shown ? 'on' : ''}`.trim();
+  $('head').innerHTML = `<tr><th scope="col"><span class="ui-sr">Fee</span></th>${NAMES.map((n, i) => `<th scope="col" class="${cls(i)}">${n}<small>${i === mine ? 'Your account' : ''}</small></th>`).join('')}</tr>`;
+  let hidden = 0;
+  $('rows').innerHTML = FEES.map(([kind, rows]) => {
+    const left = rows.filter((r) => !(only && same(r))); hidden += rows.length - left.length;
+    return left.length ? `<tr class="group"><th colspan="4" scope="colgroup">${kind}</th></tr>${left.map((r) => `<tr><th scope="row">${r[0]}${r[1] ? `<small>${r[1]}</small>` : ''}</th>${[0, 1, 2].map((i) => `<td class="ui-num ${cls(i)}">${r[i + 2]}</td>`).join('')}</tr>`).join('')}` : '';
+  }).join('');
+  $('note').textContent = only ? `${hidden} fees are the same in all three` : 'Prices include GST, since 1 July 2026';
+}
+$('diff').onchange = draw;
+$('pick').addEventListener('ui:change', (e) => { shown = +e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'differences') $('diff').checked = true; if (ui.state === 'visitor') mine = -1; draw(); });
+</script>
+</body>
+</html>

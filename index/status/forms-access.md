@@ -138,7 +138,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Contact details section `contact-details-section` | section | 38 | mapped |  | 1 of 4 | Name, email, phone and how to be reached, as one group |
 | ID document scanner `id-document-scanner` | component | 38 | mapped |  | 0 of 0 | Photograph an identity document |
 | Example file for an import `import-sample-file` | element | 38 | mapped |  | 0 of 3 | Give a file with the right columns to fill in |
-| Faces scale `mood-scale` | component | 38 | mapped |  | 0 of 5 | Say how you feel with a face |
+| Faces scale `mood-scale` | component | 38 | built | `health-diaries` | 1 of 6 | Say how you feel with a face |
 | Accessibility issue report `accessibility-issue-report` | screen | 37 | mapped |  | 0 of 0 | Problem, place, fix |
 | Continue on another device `device-handoff` | flow | 37 | reviewed | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
 | Pair a device `device-pairing` | flow | 37 | mapped |  | 0 of 7 | Connect a new accessory or gadget by code, camera or nearness |

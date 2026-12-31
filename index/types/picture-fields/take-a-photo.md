@@ -3,7 +3,7 @@
 
 Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Damage, meters, delivered goods, receipts, identity papers and portraits for a card.
@@ -88,3 +88,4 @@ The same steps, or the camera app of the phone. In the page, the frame may fill 
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - [Photo list with captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/photos-with-captions.md): One photo after another, each with a line of text beside it, in the order you choose.
 - [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- Alternative to [Document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/scan-a-document.md) in File uploads: The camera finds the edges of the paper, straightens each page and makes one PDF.

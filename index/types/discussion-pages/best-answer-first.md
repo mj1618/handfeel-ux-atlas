@@ -92,6 +92,7 @@ The votes move from the left into the row of buttons under the text. The button 
 - [Help article with side navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
+- Alternative to [New topic form with similar topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/start-a-topic.md) in Post and broadcast composers: As you type the title, topics like it appear with their answers. The form asks what each board needs.
 - Alternative to [Split view](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
 
 ## Tested by agents, not by people

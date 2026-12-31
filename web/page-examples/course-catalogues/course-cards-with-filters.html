@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course cards with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 32px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 36px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-2); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:hover { color: var(--text); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .receipt > * + * { margin-top: var(--sp-3); } .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+  .pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  .pic .p { fill: var(--surface); stroke: var(--line-press); } .pic .l { stroke: var(--line-press); stroke-width: 4; stroke-linecap: round; fill: none; } .pic .t { stroke: var(--text); stroke-width: 5; stroke-linecap: round; } .pic .a { fill: var(--accent); } .pic .s { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; } .pic .q { fill: color-mix(in oklab, var(--accent) 28%, var(--surface)); } .pic .k { stroke: var(--on-accent); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic text { font: 600 22px var(--font-ui); fill: var(--text); } .pic .w { fill: var(--on-accent); }
+  .one { max-width: 640px; } .one .lead { margin-bottom: var(--sp-6); } .one h2 { margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .one form { display: grid; gap: var(--sp-5); margin-top: var(--sp-6); max-width: 400px; } .one .ui-btn--primary { justify-self: start; }
+  @media (max-width: 860px) { .one .ui-btn--primary { justify-self: stretch; } }
+  /* This option */
+  .hunt { max-width: 560px; margin-top: var(--sp-5); }
+  .cols { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 48px; margin-top: 32px; align-items: start; }
+  .filters { display: grid; gap: var(--sp-6); } .filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .filters legend { padding: 0 0 6px; font-weight: var(--fw-strong); }
+  .filters label { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .filters output { margin-inline-start: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 20px; } .bar h2 { font-size: var(--fs-16); line-height: 24px; margin-inline-end: 8px; } .bar .ui-select { margin-inline-start: auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr)); gap: 36px 24px; }
+  .cards li { position: relative; min-width: 0; } .cards h3 { margin-top: 12px; } .cards p { margin-top: 2px; color: var(--text-muted); line-height: 20px; } .cards .when { margin-top: 8px; color: var(--text); } .cards .end { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; margin-top: 0; color: var(--text); font-variant-numeric: tabular-nums; } .few { color: var(--warn); font-weight: var(--fw-medium); }
+  .cards a { color: inherit; text-decoration: none; } .cards a::after { content: ""; position: absolute; inset: 0; } .cards a:focus-visible { outline: 0; } .cards a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-lg); } .cards li:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .none { padding-block: 24px; } .none h3 + p { margin-top: 4px; color: var(--text-muted); } .none .ui-row { margin-top: 16px; }
+  #open { display: none; }
+  @media (max-width: 860px) { .cols { display: block; margin-top: 12px; } #open { display: inline-flex; } .bar { margin-bottom: 16px; } .bar h2 { flex: 1 1 100%; order: 3; } .bar .ui-token { order: 4; } .filters label { min-height: 44px; }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 0; } .cards li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-top: 1px solid var(--line); } .cards h3 { margin-top: 0; } .cards a:focus-visible::after { outline-offset: -2px; } }
+  @media (min-width: 641px) and (max-width: 860px) { .cards li { grid-template-columns: 160px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Kestrel Lane College</b><a href="tel:+61355500142">03 5550 0142</a></div></header>
+<main id="list" class="wrap page">
+  <h1>Find a course</h1>
+  <div class="ui-control ui-control--xl hunt"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" id="q" type="search" placeholder="Spanish, spreadsheets, a teacher" aria-label="Search courses" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div class="cols"><aside id="side" aria-label="Filters"><form class="filters" id="f"></form></aside>
+    <section aria-labelledby="n"><div class="bar"><h2 id="n" role="status"></h2><button class="ui-btn" id="open" type="button" data-ui-dialog="sheet"><i data-ui-icon="filter"></i><span>Filters</span></button><span class="ui-select"><select id="sort" aria-label="Sort"><option value="soon">Starting soon</option><option value="price">Lowest price</option><option value="az">A to Z</option></select></span></div>
+      <ul class="cards" id="cards"></ul><div class="none" id="none" hidden></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Filters</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" id="wipe">Clear</button><button class="ui-btn ui-btn--primary" type="button" id="see" data-ui-close></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const short = (d) => d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3), long = (d) => DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()];
+const clock = (n) => { const h = Math.floor(n / 100), m = n % 100; return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
+const span = (a, b) => ((a < 1200) === (b < 1200) ? clock(a).replace(/ [ap]m/, '') : clock(a)) + ' to ' + clock(b);
+const mail = (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim());
+function wrong(input, text) {
+  const id = input.id + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); note?.remove(); return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; input.closest('.ui-field').append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+/* Name and email, checked on leaving the field and on sending */
+function guard(form, done) {
+  const rules = [['[name=who]', (v) => v.trim() ? '' : 'Write your name'], ['[name=mail]', (v) => mail(v) ? '' : 'Write an email address such as name@company.example']];
+  form.noValidate = true;
+  for (const [s, r] of rules) { const i = $(s, form); i.addEventListener('change', () => { if (i.value.trim()) wrong(i, r(i.value)); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !r(i.value)) wrong(i, ''); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = rules.filter(([s, r]) => !wrong($(s, form), r($(s, form).value))); if (bad.length) { $(bad[0][0], form).focus(); return; }
+    const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(form.elements.who.value.trim(), form.elements.mail.value.trim()); }, 500); });
+}
+/* The college. Course: [id, title, subject, level, what you can do after it, price, weeks, teacher, picture, classes]. Class: [day, from, to, term start, places left, where] */
+const COURSES = [
+  ['spanish-1', 'Spanish 1', 'Languages', 'Beginner', 'Introduce yourself, order food and ask the way', 340, 10, 'Lucía Herrera', 'talk', [[2, 1830, 2030, 'feb', 7, 'Room 4'], [6, 1000, 1200, 'feb', 3, 'Room 4']]],
+  ['spanish-2', 'Spanish 2', 'Languages', 'Beginner', 'Talk about your week, your work and your plans', 340, 10, 'Lucía Herrera', 'talk', [[4, 1830, 2030, 'feb', 9, 'Room 4']]],
+  ['spanish-3', 'Spanish 3', 'Languages', 'Intermediate', 'Tell a story and follow a film with subtitles', 360, 10, 'Mateo Ibarra', 'talk', [[1, 1830, 2030, 'feb', 5, 'Room 4']]],
+  ['spanish-4', 'Spanish 4: conversation', 'Languages', 'Advanced', 'Give your opinion and disagree politely', 360, 10, 'Mateo Ibarra', 'talk', [[3, 1830, 2030, 'feb', 4, 'Online']]],
+  ['french-1', 'French 1', 'Languages', 'Beginner', 'Introduce yourself, shop and make small talk', 340, 10, 'Camille Roux', 'talk', [[1, 1800, 2000, 'feb', 11, 'Room 2'], [5, 1000, 1200, 'feb', 6, 'Room 2']]],
+  ['english-work', 'English for work', 'Languages', 'Intermediate', 'Write clear emails and speak up in meetings', 290, 8, 'Naomi Achterberg', 'talk', [[2, 1000, 1200, 'jan', 8, 'Online'], [4, 1800, 2000, 'jan', 2, 'Room 2']]],
+  ['computer-basics', 'Computer basics', 'Computers', 'Beginner', 'Send email, find files and stay safe online', 160, 6, 'Trevor Lindqvist', 'web', [[2, 1000, 1200, 'jan', 6, 'Room 7']]],
+  ['excel-1', 'Excel 1', 'Computers', 'Beginner', 'Build a clean list and add it up without a calculator', 240, 6, 'Dana Whitlock', 'cells', [[1, 1800, 2000, 'jan', 4, 'Room 7'], [6, 930, 1230, 'feb', 9, 'Room 7']]],
+  ['excel-2', 'Excel 2', 'Computers', 'Intermediate', 'Turn a long list into a monthly report', 290, 6, 'Dana Whitlock', 'cells', [[2, 1800, 2000, 'feb', 3, 'Room 7'], [4, 1230, 1330, 'feb', 12, 'Online']]],
+  ['excel-3', 'Excel 3', 'Computers', 'Advanced', 'Make reports that refresh by themselves', 320, 6, 'Dana Whitlock', 'cells', [[3, 1800, 2000, 'feb', 8, 'Room 7']]],
+  ['python-1', 'Python 1', 'Computers', 'Beginner', 'Write small programs that save you an hour a week', 390, 10, 'Ravi Subramanian', 'code', [[3, 1830, 2030, 'feb', 6, 'Online']]],
+  ['sql', 'Data analysis with SQL', 'Computers', 'Intermediate', 'Ask a database your own questions', 390, 8, 'Ravi Subramanian', 'code', [[4, 1830, 2030, 'feb', 0, 'Online']]],
+  ['bookkeeping-1', 'Bookkeeping 1', 'Business', 'Beginner', 'Record sales, bills and wages, and match the bank', 420, 10, 'Priscilla Anand', 'books', [[3, 1800, 2030, 'feb', 5, 'Room 1'], [6, 930, 1200, 'feb', 10, 'Room 1']]],
+  ['bookkeeping-2', 'Bookkeeping 2', 'Business', 'Intermediate', 'Close a month and prepare the tax statement', 460, 10, 'Priscilla Anand', 'books', [[1, 1800, 2030, 'feb', 7, 'Room 1']]],
+  ['month-end', 'Month-end accounts', 'Business', 'Advanced', 'Read a balance sheet and explain the figures', 480, 8, 'Howard Beaumont', 'books', [[2, 1800, 2030, 'feb', 6, 'Room 1']]],
+  ['payroll', 'Payroll', 'Business', 'Intermediate', 'Run a pay day with leave, tax and super', 310, 6, 'Priscilla Anand', 'books', [[4, 1000, 1230, 'feb', 9, 'Room 1']]],
+  ['projects', 'Project management basics', 'Business', 'Beginner', 'Plan the work, see delays early and tell people', 280, 6, 'Howard Beaumont', 'plan', [[1, 1230, 1330, 'jan', 14, 'Online'], [3, 1800, 2000, 'feb', 8, 'Room 3']]],
+  ['lead', 'Leading a team for the first time', 'Business', 'Intermediate', 'Give feedback, share out work and run a meeting', 350, 6, 'Yasmin Okonkwo', 'team', [[2, 1800, 2000, 'feb', 1, 'Room 3']]],
+  ['speaking', 'Speaking in public', 'Business', 'Beginner', 'Stand up and give a clear five-minute talk', 220, 5, 'Yasmin Okonkwo', 'team', [[4, 1800, 2000, 'jan', 5, 'Room 3']]],
+  ['photo-1', 'Photography 1', 'Design', 'Beginner', 'Take sharp, well-lit photos with your own camera', 295, 6, 'Marguerite Sato', 'photo', [[6, 1300, 1600, 'feb', 4, 'Studio'], [3, 1300, 1600, 'feb', 7, 'Studio']]],
+  ['photo-2', 'Photography 2: portraits', 'Design', 'Intermediate', 'Light and direct a person so they look natural', 330, 6, 'Marguerite Sato', 'photo', [[5, 1330, 1630, 'feb', 6, 'Studio']]],
+  ['graphic', 'Graphic design basics', 'Design', 'Beginner', 'Lay out a flyer, a menu and a social post', 310, 8, 'Tobias Engel', 'shapes', [[1, 1330, 1530, 'feb', 9, 'Room 5'], [2, 1830, 2030, 'feb', 2, 'Room 5']]],
+  ['website', 'Build your own website', 'Design', 'Beginner', 'Put a five-page site online, with your own address', 330, 8, 'Tobias Engel', 'web', [[4, 1830, 2030, 'feb', 8, 'Room 5']]],
+  ['video', 'Video for social media', 'Design', 'Intermediate', 'Film and cut a one-minute video on your phone', 260, 5, 'Marguerite Sato', 'photo', [[6, 1000, 1200, 'jan', 6, 'Studio']]],
+].map(([id, title, subject, level, after, price, weeks, teacher, pic, runs]) => ({ id, title, subject, level, after, price, weeks, teacher, pic, runs: runs.map(([day, from, to, term, left, where], n) => ({ n, day, from, to, left, where, starts: ui.date.addDays(ui.date.fromIso({ jan: '2027-01-11', feb: '2027-02-01' }[term]), day - 1), when: day === 6 ? 'Saturday' : from >= 1700 ? 'Weekday evening' : 'Weekday daytime' })) }));
+const COURSE = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+const first = (runs) => [...runs].sort((a, b) => (!a.left - !b.left) || a.starts - b.starts)[0];
+const slot = (r) => DAYS[r.day] + ' ' + span(r.from, r.to);
+const left = (r) => r.left === 0 ? 'Full' : r.left <= 4 ? (r.left === 1 ? '1 place left' : r.left + ' places left') : '';
+const LEVELS = ['Beginner', 'Intermediate', 'Advanced'], SUBJECTS = ['Business', 'Computers', 'Design', 'Languages'];
+const sheet = (x, y, w, h, inside = '') => `<g transform="translate(${x} ${y})"><rect class="p" width="${w}" height="${h}" rx="6"/>${inside}</g>`;
+const DRAW = {
+  talk: '<path class="p" d="M72 40h112a10 10 0 0 1 10 10v46a10 10 0 0 1-10 10h-82l-20 18v-18H72a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z"/><path class="t" d="M82 64h64"/><path class="l" d="M82 82h84"/><path class="a" d="M164 88h84a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10v16l-18-16h-66a10 10 0 0 1-10-10V98a10 10 0 0 1 10-10z"/><path class="k" d="M174 107h56M174 122h36"/>',
+  cells: sheet(74, 34, 172, 112, '<path d="M0 6a6 6 0 0 1 6-6h160a6 6 0 0 1 6 6v20H0z" class="q"/><path class="l" style="stroke-width:1.5" d="M0 48h172M0 70h172M0 92h172M44 0v112M88 0v112M130 0v112"/><rect class="a" x="88" y="70" width="42" height="22"/><path class="t" style="stroke-width:4" d="M12 37h20M12 59h16M12 81h22M12 103h14"/>'),
+  code: sheet(74, 34, 172, 112, '<circle class="q" cx="16" cy="14" r="4"/><circle class="q" cx="30" cy="14" r="4"/><path class="l" style="stroke-width:1.5" d="M0 28h172"/><path class="s" d="m18 46 10 8-10 8"/><path class="t" d="M42 54h48"/><path class="l" d="M42 74h82M42 92h54"/>'),
+  books: sheet(66, 40, 90, 110, '<path class="t" d="M14 22h34"/><path class="l" d="M14 42h60M14 58h52M14 74h60M14 90h40"/>') + sheet(164, 40, 90, 110, '<path class="t" d="M14 22h34"/><path class="l" d="M14 42h24M58 42h18M14 58h30M58 58h18M14 74h22M58 74h18"/><path class="s" d="M54 92h24"/>'),
+  plan: sheet(74, 34, 172, 112, '<path class="l" style="stroke-width:1.5" d="M43 0v112M86 0v112M129 0v112"/><rect class="q" x="12" y="18" width="62" height="14" rx="7"/><rect class="a" x="52" y="42" width="58" height="14" rx="7"/><rect class="q" x="92" y="66" width="46" height="14" rx="7"/><rect class="q" x="118" y="88" width="42" height="14" rx="7"/>'),
+  team: '<circle class="a" cx="160" cy="66" r="20"/><path class="a" d="M122 140a38 38 0 0 1 76 0z"/><circle class="q" cx="98" cy="84" r="15"/><path class="q" d="M70 140a28 28 0 0 1 48-20 48 48 0 0 0-6 20z"/><circle class="q" cx="222" cy="84" r="15"/><path class="q" d="M250 140a28 28 0 0 0-48-20 48 48 0 0 1 6 20z"/>',
+  photo: sheet(82, 34, 156, 112, '<rect class="q" x="10" y="10" width="136" height="92" rx="3"/><circle class="a" cx="112" cy="36" r="12"/><path d="m10 88 38-38 26 26 18-16 54 42v0H13a3 3 0 0 1-3-3z" class="p"/>'),
+  shapes: '<circle class="a" cx="126" cy="80" r="38"/><rect class="p" x="150" y="54" width="76" height="76" rx="6"/><path class="q" d="m112 146 36-62 36 62z"/>',
+  web: sheet(74, 34, 172, 112, '<path class="l" style="stroke-width:1.5" d="M0 24h172"/><circle class="q" cx="16" cy="12" r="4"/><circle class="q" cx="30" cy="12" r="4"/><rect class="q" x="14" y="38" width="66" height="60" rx="3"/><path class="t" d="M94 46h48"/><path class="l" d="M94 62h62M94 76h52"/><rect class="a" x="92" y="86" width="36" height="12" rx="6"/>'),
+};
+const pic = (name) => `<svg class="pic" viewBox="0 0 320 180" aria-hidden="true">${DRAW[name]}</svg>`;
+/* Where a course leads: its own short page with every class to choose from. Back returns to the same place */
+(() => {
+  const list = $('#list'), one = document.createElement('main'); one.id = 'one'; one.className = 'wrap page'; one.hidden = true; list.after(one);
+  let y = 0, last = '';
+  const show = () => {
+    const [id, n] = location.hash.slice(2).split('/'), c = COURSE[id];
+    if (!c) { if (!one.hidden) { one.hidden = true; list.hidden = false; scrollTo(0, y); (window.comeBack?.(last) ?? $(`#list a[href="${last}"]`))?.focus({ preventScroll: true }); } return; }
+    if (one.hidden) y = scrollY; last = location.hash; list.hidden = true; one.hidden = false;
+    const pick = c.runs[n]?.left ? c.runs[n] : first(c.runs);
+    one.innerHTML = `<a class="back" href="#">${ui.icon('arrow-left', 'sm')}Back</a><article class="one"><h1 tabindex="-1">${c.title}</h1><p class="lead">${c.after}. ${c.level}, ${c.weeks} weeks, with ${c.teacher}.</p>
+      <h2 id="pick-h">Choose a class</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="pick-h">${c.runs.map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="run" value="${r.n}"${r === pick ? ' checked' : ''}><span class="ui-choice__text"><span>${slot(r)}</span><span class="ui-small ui-muted">From ${short(r.starts)}, ${r.where}${left(r) ? ', ' + left(r).toLowerCase() : ''}</span></span></label>`).join('')}</div>
+      <form><div class="ui-field"><label class="ui-label" for="who">Your name</label><input class="ui-input" id="who" name="who" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" name="mail" type="email" autocomplete="email"></div><button class="ui-btn ui-btn--primary ui-btn--lg"></button></form></article>`;
+    const now = () => c.runs[$('[name=run]:checked', one).value], word = () => { $('form button', one).textContent = now().left ? 'Join for ' + cash(c.price) : 'Join the waiting list'; };
+    word(); one.onchange = (e) => { if (e.target.name === 'run') word(); };
+    guard($('form', one), (who, at) => { const r = now(); $('.one', one).innerHTML = `<div class="receipt"><span class="receipt__mark">${ui.icon('check')}</span><h1 tabindex="-1">${r.left ? 'Your place is booked' : 'You are on the list'}, ${esc(who)}</h1><p>${c.title}, ${slot(r)}, from ${long(r.starts)}. ${r.left ? 'The invoice for ' + cash(c.price) + ' goes to' : 'If a place opens we write to'} ${esc(at)}.</p></div>`; $('.receipt h1', one).focus(); });
+    scrollTo(0, 0); $('h1', one).focus({ preventScroll: true }); ui.settle(one);
+  };
+  addEventListener('hashchange', show); document.addEventListener('DOMContentLoaded', show);
+})();
+
+/* This option */
+const GROUPS = [['subject', 'Subject', SUBJECTS], ['level', 'Level', LEVELS], ['when', 'When', ['Weekday daytime', 'Weekday evening', 'Saturday']]];
+const on = { subject: new Set(), level: new Set(), when: new Set() }, q = $('#q'), sort = $('#sort'), side = $('#side');
+$('#f').innerHTML = GROUPS.map(([k, name, list]) => `<fieldset><legend>${name}</legend>${list.map((v) => `<label><input class="ui-check" type="checkbox" name="${k}" value="${v}"><span>${v}</span><output></output></label>`).join('')}</fieldset>`).join('');
+/* Inside a group either will do, between groups both must fit. Day and level are looked at together with the class that fits */
+const runsOf = (c, sel = on) => c.runs.filter((r) => !sel.when.size || sel.when.has(r.when));
+const fits = (c, sel = on) => (!sel.subject.size || sel.subject.has(c.subject)) && (!sel.level.size || sel.level.has(c.level)) && runsOf(c, sel).length && ui.matches([c.title, c.after, c.teacher, c.subject, c.level, c.pic === 'cells' ? 'spreadsheets' : '', c.pic === 'books' ? 'accounting accounts' : ''].join(' '), q.value);
+const list = (sel) => COURSES.filter((c) => fits(c, sel));
+const all = () => GROUPS.flatMap(([k]) => [...on[k]].map((v) => [k, v]));
+function draw() {
+  const hits = list(), by = sort.value, start = (c) => first(runsOf(c)).starts;
+  hits.sort(by === 'price' ? (a, b) => a.price - b.price : by === 'az' ? (a, b) => a.title.localeCompare(b.title) : (a, b) => !first(runsOf(a)).left - !first(runsOf(b)).left || start(a) - start(b));
+  $('#n').textContent = hits.length === 1 ? '1 course' : hits.length + ' courses';
+  $('#cards').innerHTML = hits.map((c) => { const r = first(runsOf(c)), few = left(r); return `<li>${pic(c.pic)}<div><h3><a href="#/${c.id}/${r.n}">${c.title}</a></h3><p>${c.after}</p><p class="when">${slot(r)}, from ${short(r.starts)}</p><p class="end"><span>${c.level}, ${cash(c.price)}</span>${few ? `<span class="${r.left ? 'few' : ''}">${few}</span>` : ''}</p></div></li>`; }).join('');
+  for (const box of $$('#f input')) { box.checked = on[box.name].has(box.value); $('output', box.parentNode).textContent = list({ ...on, [box.name]: new Set([box.value]) }).length; }
+  $$('.bar .ui-token').forEach((t) => t.remove()); $('#n').insertAdjacentHTML('afterend', all().map(([k, v]) => `<span class="ui-token">${v}<button type="button" data-off="${k}|${v}" aria-label="Remove ${v}">${ui.icon('x', 'sm')}</button></span>`).join(''));
+  $('#open span').textContent = all().length ? 'Filters, ' + all().length : 'Filters'; $('#see').textContent = hits.length ? 'Show ' + (hits.length === 1 ? '1 course' : hits.length + ' courses') : 'No courses'; 
+  const none = $('#none'); none.hidden = hits.length > 0;
+  if (!hits.length) { const ways = all().map(([k, v]) => { const s = new Set(on[k]); s.delete(v); return [k, v, list({ ...on, [k]: s }).length]; }).filter((w) => w[2]).sort((a, b) => b[2] - a[2]).slice(0, 2);
+    none.innerHTML = '<h3>No course fits all of this</h3><p>' + esc([q.value && '“' + q.value + '”', ...all().map((a) => a[1])].filter(Boolean).join(', ')) + '</p><div class="ui-row ui-row--wrap">' + ways.map(([k, v, n]) => `<button class="ui-btn" type="button" data-off="${k}|${v}">Without ${v}: ${n}</button>`).join('') + '<button class="ui-btn" type="button" data-all>Show all 24 courses</button></div>'; }
+}
+const clear = () => { for (const k in on) on[k].clear(); };
+$('#f').onchange = (e) => { on[e.target.name][e.target.checked ? 'add' : 'delete'](e.target.value); draw(); };
+q.oninput = draw; sort.onchange = draw; $('#f').onsubmit = (e) => e.preventDefault(); $('#wipe').onclick = () => { clear(); draw(); };
+$('#list').addEventListener('click', (e) => { const off = e.target.closest('[data-off]'); if (off) { const [k, v] = off.dataset.off.split('|'); on[k].delete(v); draw(); ($('.bar .ui-token button') || q).focus(); } if (e.target.closest('[data-all]')) { clear(); q.value = ''; draw(); q.focus(); } });
+/* The same filters stand at the side, or in a sheet on a phone */
+const narrow = matchMedia('(max-width: 860px)'), place = () => { if (narrow.matches) $('#sheet .ui-dialog__body').append($('#f')); else { if ($('#sheet').open) $('#sheet').close(); side.append($('#f')); } side.hidden = narrow.matches; }; narrow.onchange = place; place();
+document.addEventListener('ui:state', () => { clear(); q.value = ''; if (ui.state === 'filtered') { on.subject.add('Languages'); on.when.add('Weekday evening'); } if (ui.state === 'nothing') { on.subject.add('Design'); on.level.add('Advanced'); on.when.add('Saturday'); } draw(); }); draw();
+</script>
+</body>
+</html>

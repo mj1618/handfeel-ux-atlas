@@ -3,7 +3,7 @@
 
 Press a text or picture on the finished page and change it right there. The design stays locked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites that a designer built and other people keep up to date: opening hours, prices of a sale, team pictures, a new sentence.
@@ -94,4 +94,4 @@ The page is shown as it is on phones. A press opens the text in place. The bar d
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md) in Properties and side panels: A panel at the side shows the settings of whatever you select.
 - Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/only-the-changeable-parts.md) in Message and email templates: Shows the finished email; only the three parts with a dashed line can be typed in.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- Alternative to [Block toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-toolbar.md) in Text and block editors: Press any part of the page and its own tools appear above it: change, move, format, more.

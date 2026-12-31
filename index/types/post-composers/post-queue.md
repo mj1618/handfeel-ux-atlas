@@ -3,7 +3,7 @@
 
 Set the times once; every new post takes the next free one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person who writes several posts at a time and wants them spread out.
@@ -79,3 +79,4 @@ One column: field, queue, then the page. Hold a post to drag it, or use its menu
 
 - [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
 - [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- Alternative to [Drafts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/drafts-list.md) in Inbox pages: Everything you started and did not send, in one list. Press one and write on where you stopped.

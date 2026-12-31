@@ -3,7 +3,7 @@
 
 You see named sets with a cover first; open one to see, add and share its pictures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops

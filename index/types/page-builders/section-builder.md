@@ -3,7 +3,7 @@
 
 Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, company sites and landing pages made by people who are not designers. The default for a page builder.
@@ -95,4 +95,4 @@ Two tabs under the bar: Sections and Page. Sections is the same list with 44 px 
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md): All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 - Alternative to [Block inserter](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- Alternative to [Page structure tree (layers)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-structure-tree.md): A nested list of every part of one page. Press a row to find that part, drag it to move it.

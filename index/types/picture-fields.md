@@ -4,7 +4,7 @@
 Put the right picture in place, from a file, the camera or nothing at all.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: profile picture, profile photo, avatar upload, change photo, image upload field, photo field, camera field, take a photo, photo capture, cover image, logo upload, crop circle, reposition cover, avatar maker, avatar builder, initials avatar, photo with caption, inspection photos, gravatar, company logo lookup.
+7 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: profile picture, profile photo, avatar upload, change photo, image upload field, photo field, camera field, take a photo, photo capture, cover image, logo upload, crop circle, reposition cover, avatar maker, avatar builder, initials avatar, photo with caption, inspection photos, gravatar, company logo lookup, alt text, alternative text, image description, picture description, describe this picture, decorative image, accessible picture.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the picture fills a fixed place on a page, such as a cover, a logo or a product photo: **Image frame with drag to reposition** (`drag-to-reposition-frame`). People see the real shape before they choose, and move the picture right there.
 - If the thing to show is in front of the person now: damage, a meter, a face for a staff card: **Take a photo with the camera** (`take-a-photo`). No detour through the photo roll, and a bad shot is taken again at once.
 - If several photos have to be explained: repairs, inspections, claims: **Photo list with captions** (`photos-with-captions`). The note stands beside its photo and a missing one is easy to see.
+- If the picture is published and people who cannot see it must know what it shows: **Picture description (alt text)** (`describe-the-picture`). One field, a suggestion to start from, and a way to hear the result.
 - If people may not want their photo online, or most never upload one: **Initials or avatar builder** (`initials-or-avatar-builder`). Everybody gets a picture that can be told apart, without a photo.
 - If your records have a website or an email address, and nobody will collect pictures by hand: **Picture found from email or website** (`picture-from-email-or-website`). Most companies get their logo with no work at all.
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Profile picture upload | A file | Circle in a dialog, with zoom | Change, choose, save | Yes | Medium |
 | Image frame with drag to reposition | A file, chosen or dropped | In the place itself | Drop, move, save | Yes | Medium |
 | Take a photo with the camera | The camera | None: you aim instead | Take, use | Taken now | High: permissions, devices |
+| Picture description (alt text) | It is already there | None | Write, or suggest and check | Yes | Low; suggestions need a service |
 | Photo list with captions | Files or camera, several | None | Add, write, repeat | Yes, several | Medium |
 | Initials or avatar builder | Letters or drawn parts | None | None, or a few presses | No | Low, or high with drawings |
 | Picture found from email or website | Found online by address | None: made to fit | None | No | Medium: needs a lookup service |
@@ -44,17 +46,22 @@ The empty frame has the real shape; drop a picture in and drag it until it sits 
 Opens the camera inside the field, with a frame to aim, then Retake or Use this photo. Best for: Damage, meters, delivered goods, receipts, identity papers and portraits for a card. Avoid when: The photo already exists, or the form is mostly filled in on computers without a good camera.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/take-a-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/take-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/take-a-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/take-a-photo.html)
 
-### 4. Photo list with captions (`photos-with-captions`)
+### 4. Picture description (alt text) (`describe-the-picture`)
+
+A text field beside the picture for people who cannot see it. Suggest one, or listen to it. Best for: Every place where pictures are published: pages, posts, shop products, reports, help articles. Avoid when: The picture stays internal and is explained by its caption. Do not ask twice: use the caption.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/describe-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/describe-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/describe-the-picture.html)
+
+### 5. Photo list with captions (`photos-with-captions`)
 
 One photo after another, each with a line of text beside it, in the order you choose. Best for: Repair and inspection reports, insurance claims, handovers, proof of work. Avoid when: The photos speak for themselves, such as a product gallery, or there are more than about 20.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/photos-with-captions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/photos-with-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/photos-with-captions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/photos-with-captions.html)
 
-### 5. Initials or avatar builder (`initials-or-avatar-builder`)
+### 6. Initials or avatar builder (`initials-or-avatar-builder`)
 
 No photo needed: pick letters and a colour, or put a small figure together from parts. Best for: Teams and communities where many people do not want to show a photo, schools, games. Avoid when: People have to be recognised in person: staff cards, taxis, doctors.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/initials-or-avatar-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/initials-or-avatar-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/initials-or-avatar-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/initials-or-avatar-builder.html)
 
-### 6. Picture found from email or website (`picture-from-email-or-website`)
+### 7. Picture found from email or website (`picture-from-email-or-website`)
 
 Type an email or web address and the photo or logo appears by itself, ready to keep or remove. Best for: Customer lists, suppliers and contacts, where nobody will upload pictures for others. Avoid when: The address is private and may not leave your system, or the picture must be the right one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/picture-from-email-or-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/picture-from-email-or-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/previews/picture-from-email-or-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/picture-fields/picture-from-email-or-website.html)
@@ -72,9 +79,10 @@ Type an email or web address and the photo or logo appears by itself, ready to k
 - Keeping the place where a photo was taken inside a public file
 - A grey silhouette for everybody who has no picture, so a list of ten people shows ten equal heads
 - Taking a colour for initials at random at each visit
+- A suggested description that is published unread. It names the objects and misses why the picture is there.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=picture-fields. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.json

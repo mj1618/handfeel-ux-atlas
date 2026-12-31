@@ -3,7 +3,7 @@
 
 Add names, choose view, comment or edit, and see everyone who has access.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company.

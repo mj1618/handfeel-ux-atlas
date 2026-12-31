@@ -4,7 +4,7 @@
 Play sound or film, with controls, captions and a way back to where you stopped.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you show a video in a normal product: **Video player with one control row** (`video-controls-bar`). Everybody knows one row at the bottom, and the browser gives you most of it.
 - If videos are longer than about ten minutes or have chapters: **Two-row video controls with chapters** (`two-row-controls`). The time line gets the full width, so people land closer to the moment they want.
 - If people watch on a phone, mostly from start to end: **Minimal tap controls** (`tap-controls`). Big buttons in the middle, and nothing covers the picture in between.
+- If it is a picture, a live view or a short silent clip and needs only a few buttons: **Controls over a picture or video** (`controls-over-the-picture`). No row and no time line: a few round buttons on the picture that fade.
 - If there is only sound: calls, podcasts, voice messages: **Audio player** (`audio-player`). It needs no picture and stays on one line in a list.
 - If people speak in the video: **Subtitles and captions with a style panel** (`subtitles-and-captions`). Many watch without sound, and some cannot hear it. Combine it with any player here.
 - If people have several unfinished videos at once: **Continue watching row** (`continue-watching-row`). All of them stand side by side with the time that is left.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Two-row video controls with chapters | Controls over a video | A higher strip and a title | Best: full width and chapters | Rows stand below the picture | Medium |
 | Continue watching row | Way back to many videos | No player until pressed | Goes on where you stopped | Row to swipe | Medium: store positions |
 | Minimal tap controls | Controls over a video | All of it, only when tapped | Weak: steps of 10 seconds | Made for it | Medium: gestures clash |
+| Controls over a picture or video | Buttons on a picture | Corners only, then nothing | None: no time line | Shown on tap, swipe instead | Low; fading needs care |
 | Resume card on top | Way back to one video | No player until pressed | Goes on where you stopped | Card fills the width | Medium: store positions |
 
 ## Options
@@ -61,7 +63,12 @@ A row of videos you have started, each with a bar and the minutes that are left.
 Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds. Best for: Phones, short films, and players in a feed or a chat. Avoid when: People have to find exact moments, or work with a mouse all day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/tap-controls.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/tap-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/tap-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/tap-controls.html)
 
-### 7. Resume card on top (`resume-card`)
+### 7. Controls over a picture or video (`controls-over-the-picture`)
+
+A few round buttons float on the picture itself and fade when nobody uses them. Best for: Pictures, slides, maps, live video and short silent clips that need two to six buttons and no time line. Avoid when: People edit the picture or have to study all of it: buttons hide a part. Or there is a time line: use a control row.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-over-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/controls-over-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/controls-over-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/controls-over-the-picture.html)
+
+### 8. Resume card on top (`resume-card`)
 
 One large card with the last lesson, where you stopped, and a Continue button. Best for: A course, a series or a training that people go through in order. Avoid when: People watch many things side by side, or in no order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/resume-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/resume-card.html)

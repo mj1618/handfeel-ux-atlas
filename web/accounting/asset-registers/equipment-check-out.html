@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment check-out and return</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-tag] { cursor: pointer; } tr[data-tag]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .wraps { white-space: normal; }
+  .part { display: grid; gap: var(--sp-3); } .part > h2, .part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-10); align-items: start; }
+  .scan { position: relative; } .scan .ui-listbox { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface-float); border-radius: var(--r-md); box-shadow: var(--shadow); max-height: 300px; overflow-y: auto; } .scan .ui-option { height: auto; padding-block: 6px; } .scan .ui-listbox[hidden] { display: none; }
+  .bag { list-style: none; margin: 0; padding: 0; } .bag li, .out li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .bag .ui-two, .out .ui-two { flex: 1; min-width: 0; }
+  .out { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .out li { padding: var(--sp-3) 0; } .out li.is-new { background: var(--wash-accent); } .out .acts { display: flex; gap: var(--sp-1); flex: none; }
+  .late { color: var(--bad); font-weight: var(--fw-medium); } #form { display: grid; gap: var(--sp-5); } #form[hidden] { display: none; } #form .ui-segment { justify-self: start; }
+  #day[hidden] { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Shared equipment</h1></div></header>
+  <div class="two">
+    <section class="ui-stack">
+      <div class="ui-field"><label class="ui-label" for="q">Scan a label or type a name</label><div class="scan"><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input ui-input--xl" id="q" role="combobox" aria-expanded="false" aria-controls="hits" autocomplete="off" aria-describedby="q-h"></div><div class="ui-listbox" id="hits" role="listbox" aria-label="Equipment" hidden></div></div><p class="ui-help" id="q-h">What is here goes out. What is out comes back.</p><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <form id="form" hidden novalidate><ul class="bag" id="bag" aria-label="Going out"></ul><div id="person"></div>
+        <div class="ui-field"><span class="ui-label" id="due-l">Back by</span><span class="ui-segment" role="group" aria-labelledby="due-l" id="due"><button type="button" aria-pressed="false" data-value="2026-12-28">Today</button><button type="button" aria-pressed="false" data-value="2026-12-29">Tomorrow</button><button type="button" aria-pressed="true" data-value="2027-01-04">4 Jan</button><button type="button" aria-pressed="false" data-value="other">Other</button></span><div class="ui-control" data-ui-date id="day" hidden><input class="ui-input" aria-label="Day it comes back" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></form>
+    </section>
+    <section class="part"><div class="ui-heading"><h2 id="out-t"></h2></div><ul class="out" id="out"></ul><div class="ui-empty" id="none" hidden><h3>Everything is back</h3><p>What you check out shows here until it returns.</p></div></section>
+  </div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-k="longer"><span>Give them one more week</span></button><button class="ui-menu__item" data-k="damaged"><span>It came back damaged</span></button></div>
+<script>
+/* one business, the same in every option of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const PEOPLE = { hw: ['Hana Whitlock', 'Sales', 'Brisbane office', 1], os: ['Omar Siddiqui', 'Design', 'Brisbane office', 2], pr: ['Priya Raghunathan', 'Accounts', 'Brisbane office', 5], sw: ['Sam Whitford', 'Office manager', 'Brisbane office', 3],
+  tb: ['Tom Beckett', 'Driver', 'Warehouse', 4], go: ['Grace Oduya', 'Warehouse lead', 'Warehouse', 6], lm: ['Leo Marchetti', 'Sales', 'Sydney office', 2], av: ['Anneliese van der Westhuizen-Carmichael', 'Customer support', 'Sydney office', 5], id: ['Ines Duarte', 'Marketing', 'Sydney office', 1], jk: ['Jonah Kerr', 'Customer support', 'Sydney office', 3] };
+const PLACES = ['Brisbane office', 'Sydney office', 'Warehouse'], B = PLACES[0], Y = PLACES[1], W = PLACES[2];
+/* tag, name, kind, place, person, since, cost, bought, life in years (0: too small to depreciate), state, due back */
+const ASSETS = [
+  ['MS-0101', 'Delivery van, long wheelbase', 'Vehicles', W, 'tb', '2023-07-03', 52400, '2023-07-03', 8], ['MS-0102', 'Delivery van, tail lift', 'Vehicles', W, 'go', '2025-02-10', 61900, '2025-02-10', 8], ['MS-0103', 'Sales car, hybrid', 'Vehicles', Y, 'lm', '2024-05-20', 38750, '2024-05-20', 8],
+  ['MS-0111', 'Electric forklift, 2.5 t', 'Machinery', W, '', '2021-03-15', 34800, '2021-03-15', 10], ['MS-0113', 'Conveyor, packing line 2', 'Machinery', W, '', '2022-09-05', 18420, '2022-09-05', 10], ['MS-0114', 'Floor scale, 1,500 kg', 'Machinery', W, '', '2016-10-10', 2380, '2016-10-10', 10],
+  ['MS-0121', 'Laptop, 14 inch', 'Computers', B, 'hw', '2024-02-05', 2149, '2024-02-05', 4], ['MS-0122', 'Laptop, 16 inch', 'Computers', B, 'os', '2025-08-18', 3899, '2025-08-18', 4], ['MS-0123', 'Laptop, 14 inch', 'Computers', B, 'pr', '2022-12-12', 1980, '2022-12-12', 4], ['MS-0124', 'Laptop, 14 inch', 'Computers', Y, 'lm', '2024-07-01', 2149, '2024-07-01', 4],
+  ['MS-0125', 'Laptop, 14 inch', 'Computers', Y, 'av', '2025-03-03', 2210, '2025-03-03', 4], ['MS-0126', 'Laptop, 16 inch', 'Computers', Y, 'id', '2026-04-13', 3899, '2026-04-13', 4], ['MS-0127', 'Laptop, 14 inch', 'Computers', B, '', '2026-11-20', 2149, '2024-02-05', 4], ['MS-0128', 'Laptop, 14 inch', 'Computers', B, 'sw', '2026-07-06', 2290, '2026-07-06', 4], ['MS-0129', 'Laptop, 14 inch', 'Computers', Y, '', '2026-12-15', 2149, '2024-07-01', 4, 'repair'],
+  ['MS-0131', 'Colour printer, A3', 'Office equipment', B, '', '2023-11-06', 6480, '2023-11-06', 5], ['MS-0132', 'Meeting room screen, 75 inch', 'Office equipment', Y, '', '2024-09-02', 3290, '2024-09-02', 5], ['MS-0133', 'Boardroom screen, 85 inch, with camera bar, wall mount and wireless sharing', 'Office equipment', B, '', '2025-10-06', 5120, '2025-10-06', 5], ['MS-0134', 'Network server', 'Office equipment', B, '', '2022-04-04', 7900, '2022-04-04', 5],
+  ['MS-0141', 'Standing desks, set of 12', 'Furniture', B, '', '2022-06-20', 10680, '2022-06-20', 10], ['MS-0142', 'Warehouse shelving, aisles A to D', 'Furniture', W, '', '2020-08-17', 27300, '2020-08-17', 10], ['MS-0143', 'Boardroom table and 10 chairs', 'Furniture', Y, '', '2024-06-03', 6240, '2024-06-03', 10],
+  ['MS-0201', 'Phone', 'Phones and tablets', B, 'hw', '2024-02-05', 849, '2024-02-05', 0], ['MS-0202', 'Phone', 'Phones and tablets', W, 'tb', '2025-05-12', 699, '2025-05-12', 0], ['MS-0203', 'Phone', 'Phones and tablets', Y, 'lm', '2024-05-20', 849, '2024-05-20', 0], ['MS-0205', 'Phone', 'Phones and tablets', B, '', '2026-10-02', 699, '2025-05-12', 0], ['MS-0211', 'Tablet, 11 inch', 'Phones and tablets', W, 'go', '2025-02-10', 780, '2025-02-10', 0], ['MS-0212', 'Tablet, 11 inch', 'Phones and tablets', Y, 'id', '2026-04-13', 780, '2026-04-13', 0],
+  ['MS-0221', 'Camera kit', 'Shared equipment', B, 'os', '2026-12-14', 960, '2025-01-20', 0, '', '2026-12-22'], ['MS-0222', 'Projector, portable', 'Shared equipment', Y, 'id', '2026-12-21', 890, '2024-10-14', 0, '', '2026-12-28'], ['MS-0223', 'Label printer, portable', 'Shared equipment', W, '', '2026-12-02', 420, '2025-06-16', 0], ['MS-0224', 'Tool kit', 'Shared equipment', W, 'tb', '2026-12-18', 385, '2023-03-06', 0, '', '2027-01-04'], ['MS-0225', 'Trade show stand', 'Shared equipment', Y, 'lm', '2026-12-10', 980, '2024-08-05', 0, '', '2027-01-29'], ['MS-0226', 'Speakerphone', 'Shared equipment', B, '', '2026-11-27', 310, '2025-09-01', 0],
+  ['MS-0227', 'Barcode scanner', 'Shared equipment', W, '', '2026-09-30', 450, '2024-03-11', 0, 'missing'], ['MS-0228', 'Barcode scanner', 'Shared equipment', W, '', '2026-12-23', 450, '2024-03-11', 0],
+  ['MS-0231', 'Monitor, 27 inch', 'Office equipment', B, 'hw', '2024-02-05', 520, '2024-02-05', 0], ['MS-0232', 'Monitor, 27 inch', 'Office equipment', B, 'pr', '2023-01-16', 495, '2023-01-16', 0], ['MS-0241', 'Access card, all doors', 'Keys and cards', B, 'hw', '2024-02-05', 25, '2024-02-05', 0]
+].map(([tag, name, kind, place, who, since, cost, bought, life, state = '', due = '']) => ({ tag, name, kind, place, who, since, cost, bought, life, state, due }));
+const TODAY = '2026-12-28', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}${year ? ' ' + y : ''}`; };
+const nameOf = id => PEOPLE[id][0], byTag = t => ASSETS.find(a => a.tag === t);
+const face = id => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[id][3]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('')}</span>`;
+const who = id => `<span class="ui-person">${face(id)}<span class="wraps">${E(nameOf(id))}</span></span>`;
+const things = n => n === 1 ? '1 thing' : n + ' things';
+const personBox = (id, label, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-combo id="${id}-box"><div class="ui-control"><input class="ui-input" id="${id}" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(PEOPLE).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${E(p[0])}"><span class="ui-two"><span>${E(p[0])}</span><small>${p[1]}, ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a person from the list</span></p>${hint}</div>`;
+const POOL = ASSETS.filter(a => a.kind === 'Shared equipment' || a.tag === 'MS-0127' || a.tag === 'MS-0205'), input = $('#q'), hits = $('#hits');
+let bag = [], due = '2027-01-04', fresh = '', menuFor = null;
+const late = a => a.due < TODAY, dueText = a => late(a) ? `<span class="late">Was due ${day(a.due, false)}</span>` : a.due === TODAY ? 'Due today' : 'Due ' + day(a.due, a.due > '2027');
+function drawOut() {
+  const l = POOL.filter(a => a.who).sort((a, b) => a.due.localeCompare(b.due)), n = l.filter(late).length;
+  $('#out-t').textContent = `${l.length} out${n ? `, ${n} late` : ''}`; $('#out').hidden = !l.length; $('#none').hidden = !!l.length;
+  $('#out').innerHTML = l.map(a => `<li data-tag="${a.tag}" class="${fresh.includes(a.tag) ? 'is-new' : ''}"><span class="ui-two ui-two--wrap"><span><b>${E(a.name)}</b></span><small>${E(nameOf(a.who))}. ${dueText(a)}</small></span><span class="acts"><button class="ui-btn ui-btn--sm" data-k="back" aria-label="${E(a.name)} is back">It is back</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${E(a.name)}"><i data-ui-icon="more"></i></button></span></li>`).join('');
+}
+function drawBag() {
+  $('#form').hidden = !bag.length; $('#bag').innerHTML = bag.map(a => `<li data-tag="${a.tag}"><span class="ui-two"><span>${E(a.name)}</span><small>${a.tag}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Leave out ${E(a.name)}"><i data-ui-icon="x sm"></i></button></li>`).join('');
+  $('#go').textContent = 'Check out ' + things(bag.length); if (bag.length && !$('#to')) $('#person').innerHTML = personBox('to', 'Who takes it?');
+}
+const err = t => { $('#q-e').hidden = !t; $('#q-h').hidden = !!t; $('#q-e span').textContent = t; t ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); };
+function back(a, damaged) { const old = { ...a }, n = nameOf(a.who); Object.assign(a, { who: '', due: '', since: TODAY, state: damaged ? 'repair' : '' }); drawOut(); ui.toast(damaged ? `${a.name} is back and marked for repair` : `${a.name} is back from ${n}`, { kind: 'good', action: 'Undo', onAction() { Object.assign(a, old); drawOut(); } }); }
+function take(a) {
+  close(); input.value = ''; err('');
+  if (!a) return; if (a.who) return back(a);
+  if (a.state === 'repair') return err(`${a.name} is in repair and cannot go out`);
+  if (bag.includes(a)) return err(`${a.name} is already on the list`);
+  if (a.state === 'missing') { a.state = ''; ui.toast(`${a.name} was missing. Good that it turned up`, { kind: 'good' }); }
+  bag.push(a); drawBag(); ui.say(a.name + ' added');
+}
+function close() { hits.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+const find = q => POOL.filter(a => ui.matches(a.name + ' ' + a.tag + ' ' + a.tag.replace('-', ''), q));
+const nav = ui.listbox(input, hits, { first: true, pick(o) { take(byTag(o.dataset.tag)); } });
+input.addEventListener('input', () => { err(''); const q = input.value.trim(), l = q ? find(q) : []; hits.innerHTML = l.map(a => `<div class="ui-option" role="option" data-tag="${a.tag}"><span class="ui-two"><span>${ui.mark(a.name, q)}</span><small>${ui.mark(a.tag, q)}</small></span><span class="ui-option__end">${a.who ? 'Comes back from ' + E(nameOf(a.who).split(' ')[0]) : a.state === 'repair' ? 'In repair' : a.state === 'missing' ? 'Missing' : 'Goes out'}</span></div>`).join(''); hits.hidden = !l.length; input.setAttribute('aria-expanded', String(!!l.length)); nav.refresh(); });
+input.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && hits.hidden && input.value.trim()) { e.preventDefault(); err(`No shared equipment called “${input.value.trim()}”. Check the label, or type part of the name`); input.select(); } });
+input.addEventListener('blur', () => setTimeout(close, 150));
+$('#bag').addEventListener('click', e => { if (!e.target.closest('button')) return; const t = e.target.closest('li').dataset.tag; bag = bag.filter(a => a.tag !== t); drawBag(); input.focus(); });
+$('#due').addEventListener('ui:change', e => { due = e.detail.value; $('#day').hidden = due !== 'other'; if (due === 'other') $('#day input').focus(); });
+$('#form').addEventListener('ui:change', e => { if (e.target.id === 'to-box') { $('#to-e').hidden = true; $('#to').removeAttribute('aria-invalid'); } });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const id = $('#to-box').uiValue, d = due === 'other' ? $('#day').uiValue : due; if (!PEOPLE[id]) { $('#to-e').hidden = false; $('#to').setAttribute('aria-invalid', 'true'); return $('#to').focus(); } if (!d) return $('#day input').focus();
+  const l = bag; l.forEach(a => Object.assign(a, { who: id, due: d, since: TODAY })); fresh = l.map(a => a.tag); bag = []; $('#person').innerHTML = ''; drawBag(); drawOut(); input.focus();
+  ui.toast(`${things(l.length)} out to ${nameOf(id)}, back by ${day(d, false)}`, { action: 'Undo', onAction() { l.forEach(a => Object.assign(a, { who: '', due: '' })); fresh = ''; drawOut(); } }); });
+$('#out').addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; menuFor = byTag(li.dataset.tag); if (e.target.closest('[data-k="back"]')) { back(menuFor); ui.settle($('#out')); } });
+$('#more').addEventListener('click', e => { const k = e.target.closest('[data-k]')?.dataset.k, a = menuFor; if (!k) return; ui.hide($('#more')); if (k === 'damaged') return back(a, true); const old = a.due; a.due = ui.date.iso(ui.date.addDays(ui.date.fromIso(a.due < TODAY ? TODAY : a.due), 7)); drawOut(); ui.toast(`${nameOf(a.who)} has the ${a.name.toLowerCase()} until ${day(a.due, false)}`, { action: 'Undo', onAction() { a.due = old; drawOut(); } }); });
+function start() { const s = ui.state; bag = []; err(''); input.value = ''; if (s === 'going-out') bag = [byTag('MS-0226'), byTag('MS-0223')]; if (s === 'everything-back') POOL.forEach(a => { a.who = ''; a.due = ''; }); drawBag(); drawOut(); if (s === 'unknown-label') { input.value = 'MS-0888'; err('No shared equipment called “MS-0888”. Check the label, or type part of the name'); } if (s === 'already-out') { input.value = 'camera'; input.focus(); input.dispatchEvent(new Event('input')); } if (s === 'default' && innerWidth > 860) input.focus(); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); drawBag(); drawOut();
+</script>
+</body>
+</html>

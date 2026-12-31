@@ -3,7 +3,7 @@
 
 The few you use are tiles with their latest figure. The rest is behind search.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who look at the same three to ten reports every day or week

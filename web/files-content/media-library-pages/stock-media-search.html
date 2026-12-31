@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock photo search in the editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); overflow: hidden; } h1, h2, h3, p { margin: 0; }
+  .work { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 460px; height: 100dvh; }
+  .work__top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px; border-bottom: 1px solid var(--line); } .work__top b { flex: 1; min-width: 0; font-weight: var(--fw-medium); }
+  .text { overflow: auto; padding: 40px 32px 80px; } .text article { max-width: 600px; margin: 0 auto; display: grid; gap: 18px; font-size: 16px; line-height: 26px; } .text h1 { font-size: var(--fs-32); line-height: 40px; text-wrap: balance; }
+  .slot { display: grid; justify-items: center; gap: 12px; padding: 36px 16px; border: 1px dashed var(--line-field); border-radius: var(--r-md); text-align: center; } .slot.is-on { border: 2px solid var(--accent); }
+  .slot .ui-row { justify-content: center; } .put { margin: 0; outline: none; } .put img { display: block; width: 100%; border-radius: var(--r-md); } .put figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .find { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-left: 1px solid var(--line); background: var(--surface); } .find[hidden] { display: none; } .work.is-shut { grid-template-columns: minmax(0, 1fr); }
+  .find__top { display: grid; gap: 12px; padding: 14px 20px 12px; border-bottom: 1px solid var(--line); } .find__h { display: flex; align-items: center; gap: 4px; } .find__h h2 { flex: 1; font-size: var(--fs-16); line-height: 24px; }
+  .find__in { overflow: auto; padding: 14px 20px 32px; outline: none; } .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .try span { color: var(--text-muted); font-size: var(--fs-13); }
+  .n { margin-bottom: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  /* Pictures keep their shape, in columns filled from the shortest */
+  .cols { display: flex; gap: 10px; align-items: flex-start; } .cols > div { flex: 1; min-width: 0; display: grid; gap: 10px; }
+  .ph { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); cursor: pointer; } .ph img { display: block; width: 100%; height: auto; } .ph::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); } .ph:hover::after { box-shadow: inset 0 0 0 2px var(--text); } .ph:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tag { position: absolute; left: 6px; bottom: 6px; padding: 0 7px; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font-size: var(--fs-12); line-height: 22px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .tag--r { left: auto; right: 6px; }
+  .one { display: grid; gap: 16px; } .one__pic { border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); text-align: center; } .one__pic img { display: block; margin: 0 auto; max-width: 100%; max-height: 44dvh; } .one h3 { font-size: var(--fs-16); line-height: 24px; outline: none; } .like { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .like .ph { aspect-ratio: 1; } .like .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .snd { margin: 0; padding: 0; list-style: none; } .snd li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .snd .ui-progress { grid-column: 2 / -1; width: 100%; }
+  .work.is-full { grid-template-columns: 0 minmax(0, 1fr); } .is-full .text { visibility: hidden; padding: 0; } .is-full .find { border: 0; } .is-full .one { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 24px 32px; align-items: start; } .is-full .one__pic { grid-row: 1 / 9; } .is-full .one__pic img { max-height: 74dvh; }
+  .more { display: grid; justify-items: center; margin-top: 16px; }
+  @media (max-width: 960px) { .work { grid-template-columns: minmax(0, 1fr); } .find { position: fixed; inset: 0; z-index: 10; border: 0; } #wide { display: none; } .find__top { padding: 8px 12px 12px 16px; } .find__in { padding: 12px 16px 32px; } .text { padding: 24px 16px 80px; } .work__top { padding: 8px 12px 8px 16px; } .text h1 { font-size: var(--fs-24); line-height: 32px; } .is-full .one { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="work" id="work">
+  <header class="work__top"><b class="ui-truncate">Journal, setting a small table</b><span class="ui-small ui-muted" id="saved">Draft</span><button class="ui-btn" id="pub">Publish</button></header>
+  <div class="text"><article>
+    <h1>Setting a small table</h1>
+    <p>You do not need a dining room to have people over. Two plates, two glasses and a candle are enough, as long as nothing on the table has to be moved when the food comes.</p>
+    <div id="place"></div>
+    <p>Start with the plates and leave a hand’s width between them. Put the candle low, so that you can see each other over it.</p>
+  </article></div>
+  <aside class="find" id="find" aria-labelledby="find-t">
+    <div class="find__top"><div class="find__h"><h2 id="find-t">Find a picture</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="wide" aria-pressed="false" aria-label="Full window"><i data-ui-icon="maximize"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close search"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search free and licensed media" placeholder="Search 3 million pictures" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Kind" id="kind"><button data-value="photo" aria-pressed="true">Photos</button><button data-value="video" aria-pressed="false">Videos</button><button data-value="sound" aria-pressed="false">Sounds</button></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="free"><span>Free only</span></label></div>
+    </div>
+    <div class="find__in" id="in" tabindex="-1"></div>
+  </aside>
+</main>
+<script>
+/* The same shop as in every option of this type, Fern Lane, and its drawn pictures */
+  const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+  const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+  function artist() {
+    let n = 0; const defs = [];
+    const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+    const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+    const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+    const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+    const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+    const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+    const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+    const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+    const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+    /* Each stands with its foot at 0,0 and is about 120 wide */
+    const things = {
+      sofa: (c) => el(8, -2, 172, 16, glow([28, 30, 14], .5)) + [-138, 130].map((x) => box(x, -20, 8, 20, 2, tint(TONE.walnut))).join('') + box(-150, -132, 300, 92, 20, down(c, 5, -8)) + box(-140, -78, 138, 42, 12, down(c, 10, 0)) + box(2, -78, 138, 42, 12, down(c, 8, -2)) + box(-168, -102, 40, 88, 16, side(c)) + box(128, -102, 40, 88, 16, side(c)) + box(-132, -42, 264, 28, 6, down(c, -4, -14)),
+      frame: (c, on = TONE.chalk) => box(-42, -4, 92, 118, 2, glow([28, 30, 14], .35)) + box(-46, 0, 92, 116, 2, tint(c)) + box(-40, 6, 80, 104, 1, tint(TONE.chalk, 3)) + el(6, 48, 22, 22, tint(on)) + p('M-32 96 C-14 62 6 92 32 70 V102 H-32Z', tint(on, -16)),
+      rug: (c, on = TONE.cream) => el(0, 0, 190, 26, tint(c)) + `<ellipse cx="0" cy="0" rx="172" ry="21" fill="none" stroke="${tint(on)}" stroke-width="5"/><ellipse cx="0" cy="0" rx="120" ry="13" fill="none" stroke="${tint(on)}" stroke-width="3"/>`,
+      sidetable: (c) => shade(66) + line('M-40 -92 L-50 -2 M40 -92 L50 -2', side(c), 7) + p('M-66 -100 V-92 A66 11 0 0 0 66 -92 V-100Z', side([c[0], c[1], c[2] - 6])) + el(0, -100, 66, 11, down(c, 8, 10)),
+      mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+      bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+      vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+      bottle: (c, dry) => shade(34) + (dry ? sprig(0, -150, -226, 14, dry) + sprig(-1, -150, -212, -20, dry) : '') + p('M-8 -156 V-112 C-8 -98 -32 -96 -32 -74 V-12 Q-32 0 -20 0 H20 Q32 0 32 -12 V-74 C32 -96 8 -98 8 -112 V-156Z', side(c)) + el(0, -156, 8, 2.4, tint(c, -22)),
+      lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+      pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+      chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+      stool: (c) => shade(54) + line('M0 -88 L4 -6', tint(c, -20), 8) + line('M-32 -34 Q0 -22 33 -34', tint(c, -12), 5) + line('M-30 -92 L-44 0 M30 -92 L46 0', side(c), 9) + p('M-54 -108 V-98 A54 12 0 0 0 54 -98 V-108Z', side([c[0], c[1], c[2] - 8])) + el(0, -108, 54, 12, down(c, 6, 10)),
+      cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+      candle: (c) => shade(42) + el(0, -112, 40, 40, glow([42, 95, 78], .85)) + p('M-36 -84 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-84Z', side(c)) + el(0, -84, 36, 8, tint(c, 7)) + el(0, -83, 31, 6, tint([44, 50, 90])) + line('M0 -84 V-94', tint(TONE.coal), 2) + p('M0 -122 C10 -108 8 -94 0 -94 C-8 -94 -10 -108 0 -122Z', tint([38, 98, 62])) + p('M0 -110 C5 -103 4 -96 0 -96 C-4 -96 -5 -103 0 -110Z', tint([50, 100, 86])) + box(-20, -56, 40, 32, 2, tint(TONE.chalk, 2)) + line('M-11 -45 H11 M-7 -37 H7', tint(TONE.coal, 34), 2),
+      basket: (c) => { const weave = def((id) => `<pattern id="${id}" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 h8 M8 9 h8" stroke="${tint(c, -15)}" stroke-width="4" stroke-linecap="round"/><path d="M8 3 h8 M0 9 h8" stroke="${tint(c, 9)}" stroke-width="4" stroke-linecap="round"/></pattern>`); const d = 'M-62 -92 H62 L50 -6 Q49 0 42 0 H-42 Q-49 0 -50 -6Z'; return shade(64) + line('M-30 -96 C-28 -136 28 -136 30 -96', tint(c, -16), 7) + p(d, side(c)) + `<g opacity=".7">${p(d, weave)}</g>` + p('M20 -92 H62 L50 -6 Q49 0 42 0 H14Z', def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -30), 0], [1, tint(c, -30), .45]])}</linearGradient>`)) + el(0, -92, 62, 11, tint(c, -20)) + `<ellipse cx="0" cy="-92" rx="62" ry="11" fill="none" stroke="${tint(c, 2)}" stroke-width="6"/>`; },
+      clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+      teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+      jug: (c) => shade(48) + line('M34 -112 C78 -118 74 -42 40 -40', side(c), 9) + p('M-42 -134 L-28 -126 H34 C30 -100 46 -78 46 -48 C46 -14 32 0 22 0 H-22 C-32 0 -46 -14 -46 -48 C-46 -78 -30 -96 -28 -118Z', side(c)) + p('M-42 -134 L-28 -126 H34 Q2 -116 -28 -120Z', tint(c, -22)),
+      blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+      mirror: (c) => el(6, -84, 62, 92, glow([28, 30, 14], .4)) + p('M-54 0 V-116 A54 54 0 0 1 54 -116 V0Z', side(c)) + p('M-46 -8 V-116 A46 46 0 0 1 46 -116 V-8Z', def((id) => `<linearGradient id="${id}" x2="1" y2="1">${stops([[0, tint([205, 24, 90])], [.45, tint([205, 18, 80])], [.46, tint([205, 24, 88])], [.62, tint([205, 22, 86])], [.63, tint([205, 16, 76])], [1, tint([205, 16, 70])]])}</linearGradient>`)),
+      plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+      board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+      glasses: (c) => [[-26, 0], [24, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shade(28, 4)}<path d="M-25 -80 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L25 -80Z" fill="${tint(c)}" fill-opacity=".45"/><path d="M-23 -50 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L23 -50Z" fill="${tint(c, -8)}" fill-opacity=".5"/><ellipse cx="0" cy="-80" rx="25" ry="5.5" fill="${tint(c, 14)}" fill-opacity=".7" stroke="${tint(c, -8)}" stroke-width="1.5"/><ellipse cx="0" cy="-50" rx="23" ry="4.5" fill="${tint(c, 6)}" fill-opacity=".7"/><path d="M-17 -70 L-14 -14" stroke="${tint(TONE.chalk, 6)}" stroke-width="4" stroke-linecap="round" stroke-opacity=".75"/></g>`).join(''),
+      plates: (c) => shade(78) + [0, 1, 2, 3].map((i) => p(`M-72 ${-8 - i * 10} C-50 ${i * -10 + 2} 50 ${i * -10 + 2} 72 ${-8 - i * 10}Z`, side([c[0], c[1], c[2] - i]))+ el(0, -8 - i * 10, 72, 11, tint(c, 6 - (3 - i) * 5))).join('') + el(0, -38, 50, 6.5, tint(c, -5)) + el(0, -37.4, 47, 5.6, tint(c, 4)),
+    };
+    return { things, defs, def, stops, el, p, line, box, down, glow };
+  }
+  /* One product on a plain backdrop, or a scene: a wall, a table, and things standing on it */
+  const asImage = (w, h, body, defs) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+  /* ---- pictures drawn from a short description, so the library is as big as a real one without a single file ---- */
+  const WALL = { green: [152, 12, 72], warm: [32, 26, 84], pink: [12, 36, 82], blue: [210, 24, 76], night: [214, 24, 30], stone: [36, 8, 78], straw: [44, 46, 78], white: [40, 12, 94], rust: [14, 38, 48] };
+  const TABLE = { oak: [31, 36, 64], white: [38, 14, 92], walnut: [23, 30, 34], linen: [38, 22, 84], slate: [212, 9, 44] };
+  const SIZE = { mug: [114, 92, .82], bowl: [138, 68, .95], vase: [100, 134, 1.12], bottle: [66, 156, 1], lamp: [120, 168, 1.35], pendant: [134, 90, 1.2], chair: [116, 180, 1.9], stool: [112, 120, 1.55], cushion: [138, 130, 1.1], candle: [76, 122, .72], basket: [128, 132, 1.15], clock: [134, 158, 1], teapot: [160, 114, 1], jug: [120, 134, .95], blanket: [140, 92, 1.1], mirror: [110, 172, 1.4], plant: [130, 196, 1.05], board: [94, 168, 1.05], glasses: [100, 86, .8], plates: [146, 52, 1], sofa: [340, 134, 1.7], sidetable: [134, 106, 1.45] };
+  function sketch(spec) {
+    const { W, H, wall, table, edge, things, zoom = 1, dx = 0, sun = 1, word } = spec, a = artist(), y = H - edge, w = WALL[wall], t = TABLE[table];
+    let body;
+    if (spec.type === 'pattern') {
+      const c = TONE[things[0]], d = TONE[things[1]], k = spec.n;
+      const id = a.def((i) => `<pattern id="${i}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${tint(c)}"/>${k % 3 === 0 ? `<circle cx="30" cy="30" r="13" fill="${tint(d)}"/>` : k % 3 === 1 ? `<path d="M0 30 Q15 6 30 30 T60 30" fill="none" stroke="${tint(d)}" stroke-width="7"/>` : `<path d="M30 6 C44 20 44 40 30 54 C16 40 16 20 30 6Z" fill="${tint(d)}"/>`}</pattern>`);
+      body = `<rect width="${W}" height="${H}" fill="${id}"/>`;
+    } else if (spec.type === 'mark') {
+      const c = TONE[things[0]], d = TONE[things[1]], r = H * .24;
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><g transform="translate(${W > H * 1.6 ? H * .46 : W / 2} ${W > H * 1.6 ? H / 2 : H * .5})"><path d="M0 ${r} C${-r * 1.1} ${r * .3} ${-r * .7} ${-r * .8} 0 ${-r} C${r * .7} ${-r * .8} ${r * 1.1} ${r * .3} 0 ${r}Z M0 ${r * 1.25} V${-r * .3}" fill="none" stroke="${tint(d)}" stroke-width="${r * .13}" stroke-linecap="round"/></g>${W > H * 1.6 ? `<text x="${H * .8}" y="${H * .58}" font-family="Georgia, serif" font-size="${H * .24}" fill="${tint(d)}">Fern Lane</text>` : ''}`;
+    } else if (spec.type === 'card') {
+      const c = TONE[things[0]], d = TONE[things[1]];
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><circle cx="${W * .86}" cy="${H * .2}" r="${H * .42}" fill="${tint(c, 7)}"/><text x="${W * .07}" y="${H * .47}" font-family="Georgia, serif" font-size="${Math.min(H * .2, W * .13)}" fill="${tint(d)}">${word[0]}</text><text x="${W * .075}" y="${H * .47 + Math.min(H * .17, W * .1)}" font-family="system-ui, sans-serif" font-size="${Math.min(H * .085, W * .05)}" fill="${tint(d)}">${word[1]}</text>`;
+    } else {
+      const light = a.def((id) => `<linearGradient id="${id}" x2="1" y2="1">${a.stops([[0, tint(w, 5)], [.6, tint(w, -2)], [1, tint(w, -11)]])}</linearGradient>`);
+      const top = a.def((id) => `<linearGradient id="${id}" x2="0" y2="1">${a.stops([[0, tint(t, 6)], [1, tint(t, -7)]])}</linearGradient>`);
+      const s0 = W * (.06 + sun * .05), sunshine = sun ? `<path d="M${s0} 0 L${s0 + H * .7} 0 L${s0 + H * 1.35} ${y} L${s0 + H * .5} ${y}Z" fill="${tint(w, 14)}" fill-opacity=".28"/>` : '';
+      const put = things.map(([kind, tone, x, s, extra, up]) => `<g transform="translate(${x} ${up !== undefined && up !== null ? up : y + edge * .36}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`).join('');
+      body = spec.plain ? `<rect width="${W}" height="${H}" fill="${a.def((id) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".95">${a.stops([[0, tint(w, 5)], [1, tint(w, -4)]])}</radialGradient>`)}"/>${put}`
+        : `<rect width="${W}" height="${H}" fill="${light}"/>${sunshine}<rect y="${y}" width="${W}" height="${edge}" fill="${top}"/><rect y="${y}" width="${W}" height="1.5" fill="${tint(t, -14)}" fill-opacity=".5"/>${put}`;
+    }
+    const vw = W / zoom, vh = H / zoom, vx = Math.min(W - vw, Math.max(0, (W - vw) / 2 + dx * W)), vy = (H - vh) * .78;
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" width="${W}" height="${H}"><defs>${a.defs.join('')}</defs>${body}</svg>`)}`;
+  }
+  const drawn = new Map();
+  /* The picture of a file. Drawn once, on demand; the oldest go when there are many */
+  function pic(f) {
+    
+    const key = f.spec; if (drawn.has(key)) return drawn.get(key);
+    const url = sketch(key); drawn.set(key, url); if (drawn.size > 500) drawn.delete(drawn.keys().next().value);
+    return url;
+  }
+  function arrange(W, H, edge, list, fill = .8, high = .7) {
+    const real = list.map(([k]) => SIZE[k][0] * SIZE[k][2]), tall = Math.max(...list.map(([k, , e]) => (SIZE[k][1] + (e && /vase|bottle/.test(k) ? 88 : 0)) * SIZE[k][2]));
+    const gap = W > H * 3.5 ? 70 : 16, sum = real.reduce((a, b) => a + b, 0) + gap * (list.length - 1), s = Math.min(W * fill / sum, H * high / tall);
+    let x = (W - sum * s) / 2;
+    return list.map(([k, tone, extra], i) => { const at = x + real[i] * s / 2 - (k === 'mug' || k === 'jug' ? 10 * s : 0); x += (real[i] + gap) * s; return [k, tone, Math.round(at), +(SIZE[k][2] * s).toFixed(3), extra, k === 'pendant' ? H * .1 + 150 * SIZE[k][2] * s : k === 'clock' ? Math.max(H * .12 + 158 * SIZE[k][2] * s, H * .56) : undefined]; });
+  }
+  const SHAPES = { wide: [480, 320, 5400, 3600], tall: [320, 480, 3600, 5400], four: [480, 360, 4000, 3000], portrait: [360, 450, 3200, 4000], square: [400, 400, 3000, 3000], film: [480, 270, 3840, 2160], banner: [900, 300, 4800, 1600], strip: [1280, 256, 6000, 1200] };
+  function specOf(set, shape, take = 0) {
+    const [W, H] = SHAPES[shape], edge = Math.round(H * (set.room ? .24 : .27));
+    let things;
+    if (set.plain) { const [k, tone, extra] = set.list[0], [sw, sh, r] = SIZE[k], tall = sh + (extra && /vase|bottle/.test(k) ? 88 : 0), s = Math.min(W * .62 / sw, H * .66 / tall); things = [[k, tone, Math.round(W / 2 - (/mug|jug|teapot/.test(k) ? 9 * s : 0)), +s.toFixed(3), extra, Math.round(H / 2 + tall * s / 2)]]; }
+    else things = arrange(W, H, edge, set.list, shape === 'tall' || shape === 'portrait' ? .68 : .8, set.room ? .6 : .7);
+    if (set.room && shape !== 'strip') { const big = set.list.some(([k]) => /chair|sofa|stool|sidetable/.test(k)); if (big) things.unshift(['rug', take % 2 ? 'cream' : 'sand', W / 2, W / 420, 'chalk', H - edge * .52]); if (set.list[0][0] === "sofa") things.unshift(['frame', 'oak', W * .3, H / 420, 'clay', H * .1], ['frame', 'oak', W * .3 + 112 * H / 420, H / 420, 'sage', H * .1]); }
+    return { W, H, wall: set.wall, table: set.table, edge, things, plain: set.plain, zoom: shape === 'tall' || shape === 'portrait' ? [1, 1.05, 1.08, 1.12][take % 4] : [1, 1.12, 1.22, 1.06][take % 4], dx: H > W ? 0 : [0, -.02, .03, .02][take % 4], sun: [1, 2, 0, 3][take % 4] };
+  }
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => n.toLocaleString('en-AU');
+/* What the library offers: name | things on it | wall | table | shape | who made it | terms (0 free, 1 free with credit, 2 one credit of the plan) | seconds */
+const BY = ['Ines Aldana', 'Kofi Mensah', 'Marit Solberg', 'Studio Lark', 'Jun Watari'];
+const STOCK = `Small table set for two|plates:cream glasses:sky candle:sand|warm|oak|wide|0|1
+Candle and glasses|candle:cream glasses:sky|night|walnut|portrait|2|0
+Plates on a linen cloth|plates:cream bowl:sage|green|linen|square|1|0
+Table for two in the evening|plates:sand candle:clay glasses:sky|rust|walnut|wide|3|2
+Two mugs in the morning|mug:sand mug:sage|straw|oak|tall|0|0
+Olive branches on the table|vase:cream:leaf|white|linen|portrait|4|1
+Low candle on an oak table|candle:mustard|stone|oak|four|2|0
+Jug, glasses and plates|jug:sky glasses:sky plates:cream|pink|white|wide|1|1
+Tea for two|teapot:sage mug:cream mug:cream|blue|oak|four|4|0
+Bowl of soup, small table|bowl:clay glasses:sky|warm|slate|square|3|2
+Dinner table with a pendant light|pendant:night plates:cream glasses:sky|stone|walnut|portrait|0|0
+Breakfast plates|plates:rose mug:rose|white|white|wide|2|0
+Vase and candle|vase:sage:leaf candle:cream|pink|walnut|tall|1|1
+Table with a blue jug|jug:night bowl:cream|straw|linen|four|3|0
+Set table, seen from the side|plates:sage glasses:sky vase:rose:leaf candle:sand|white|oak|wide|4|2
+Stool as a small table|stool:oak mug:night|green|oak|square|0|0
+Red bowls|bowl:clay bowl:rose|blue|white|wide|1|0
+Chopping board and jug|board:walnut jug:cream|warm|slate|four|2|1
+Steam over a teapot|teapot:clay mug:sand|night|walnut|film|3|0|12
+Candle being lit|candle:cream candle:sand|rust|oak|film|0|1|8
+Laying the table|plates:cream glasses:sky|warm|linen|film|4|2|21
+Pouring from a jug|jug:sky glasses:sky|stone|white|film|1|0|9`.split('\n').map((l, i) => { const [name, things, wall, table, shape, by, terms, secs] = l.split('|'); return { id: i, name, kind: secs ? 'video' : 'photo', secs: +secs, by: BY[by], terms: +terms, w: SHAPES[shape][2], h: SHAPES[shape][3], hay: `${name} ${things.replace(/[:]/g, ' ')} ${/plates|glasses|candle|jug|bowl/.test(things) ? 'small' : ''} table food kitchen dinner`.toLowerCase(), key: things.split(' ').map((t) => t.split(':')[0]), spec: specOf({ list: things.split(' ').map((t) => t.split(':')), wall, table }, shape) }; });
+const SOUNDS = [['Rain on a window', 'rain', 1], ['Small bell, once', 'bell', 0], ['Kitchen timer', 'timer', 0], ['Glasses touching', 'glass', 1], ['Low room hum', 'hum', 0]].map(([name, k, terms], i) => ({ id: 100 + i, name, k, terms, kind: 'sound', by: BY[i], secs: [8, 3, 4, 2, 8][i], hay: `${name} table dinner kitchen`.toLowerCase() }));
+const TERMS = ['Free', 'Free with credit', '1 credit'], WHY = ['Free to use, also in adverts. No credit needed.', 'Free to use when the maker is named. The line goes under it by itself.', 'Part of your plan: 14 of 50 credits left this month.'];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+let S, put = null, plays = null, sink = 0;
+const TRY = ['small table', 'candle', 'glasses'];
+const hits = () => { const q = S.q.toLowerCase().trim(); return (S.kind === 'sound' ? SOUNDS : STOCK).filter((f) => f.kind === S.kind && (!S.free || f.terms < 2) && (!q || q.split(/\s+/).every((w) => f.hay.includes(w.replace(/(?<=..)s$/, ''))))); };
+const tile = (f) => `<button class="ph" data-f="${f.id}" aria-label="${esc(f.name)}, by ${f.by}, ${TERMS[f.terms]}${f.secs ? `, video of ${f.secs} seconds` : ''}"><img src="${pic(f)}" width="${f.w}" height="${f.h}" alt="">${f.terms ? `<span class="tag">${TERMS[f.terms]}</span>` : ''}${f.secs ? `<span class="tag tag--r">${clock(f.secs)}</span>` : ''}</button>`;
+function wall(l) { const n = Math.max(2, Math.min(5, Math.floor($('in').clientWidth / 210))), c = Array.from({ length: n }, () => ({ h: 0, l: [] })); l.forEach((f) => { const s = c.reduce((a, b) => b.h < a.h - .01 ? b : a); s.l.push(f); s.h += f.h / f.w + .05; }); return `<div class="cols">${c.map((x) => `<div>${x.l.map(tile).join('')}</div>`).join('')}</div>`; }
+function draw() { hush(); const f = S.one, box = $('in'); $('work').classList.toggle('is-shut', !S.open); $('work').classList.toggle('is-full', S.open && S.full); $('find').hidden = !S.open; $('wide').setAttribute('aria-pressed', S.full);
+  for (const b of $('kind').children) b.setAttribute('aria-pressed', b.dataset.value === S.kind); $('find-t').textContent = { photo: 'Find a picture', video: 'Find a video', sound: 'Find a sound' }[S.kind]; $('q').placeholder = { photo: 'Search 3 million pictures', video: 'Search videos', sound: 'Search sounds' }[S.kind];
+  if (f) { const like = STOCK.filter((o) => o !== f && o.kind === f.kind && o.key.some((k) => f.key.includes(k))).slice(0, 6); box.innerHTML = `<div class="one"><div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="list"><i data-ui-icon="arrow-left"></i>All results</button></div><div class="one__pic"><img src="${pic(f)}" alt="${esc(f.name)}"></div><div><h3 tabindex="-1" id="one-t">${esc(f.name)}</h3><p class="ui-muted">${f.by}, Openshelf. ${num(f.w)} by ${num(f.h)}${f.secs ? `, ${f.secs} seconds` : ''}</p></div><p class="ui-row" style="align-items:flex-start">${ui.icon(f.terms === 2 ? 'wallet' : 'check-circle')}<span>${WHY[f.terms]}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="put">${f.terms === 2 ? 'Use 1 credit and put in' : 'Put in the text'}</button>${like.length ? `<div class="ui-stack ui-stack--sm"><b>Similar ones</b><div class="like">${like.map(tile).join('')}</div></div>` : ''}</div>`; box.scrollTop = 0; return; }
+  const l = hits(), q = S.q.trim(), many = l.length > 9 ? 1240 + l.length : l.length; const hint = `<div class="try"><span>From your text:</span>${TRY.map((t) => `<button class="ui-btn ui-btn--sm" data-try="${t}" aria-pressed="${t === q}">${t}</button>`).join('')}</div>`;
+  box.innerHTML = S.off ? `<div class="ui-empty"><i data-ui-icon="offline"></i><h3>The picture library does not answer</h3><p>Your text is safe. Try again in a moment, or upload a picture of your own.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="retry">Try again</button></div></div>`
+    : !l.length ? `${hint}<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing for “${esc(q)}”</h3><p>${S.free ? 'Look at licensed ones too, or use' : 'Use'} fewer or plainer words.</p><div class="ui-empty__actions">${S.free ? '<button class="ui-btn" data-a="all">Show licensed too</button>' : '<button class="ui-btn" data-a="clear">Clear search</button>'}</div></div>`
+    : `${hint}<p class="n" role="status" style="margin-top:12px">${num(many)} ${{ photo: 'picture', video: 'video', sound: 'sound' }[S.kind]}${many === 1 ? '' : 's'}${q ? ` for “${esc(q)}”` : ''}</p>${S.kind === 'sound' ? `<ul class="snd">${l.map((s) => `<li><button class="ui-btn ui-btn--icon" data-play="${s.id}" aria-label="Play ${esc(s.name)}">${ui.icon('play')}</button><span class="ui-two"><span>${esc(s.name)}</span><small>${clock(s.secs)}, ${s.by}, ${TERMS[s.terms].toLowerCase()}</small></span><button class="ui-btn ui-btn--sm" data-put="${s.id}" aria-label="Put in ${esc(s.name)}">Put in</button></li>`).join('')}</ul>` : wall(l)}${many > l.length ? '<div class="more"><button class="ui-btn" data-a="more">Show more</button></div>' : ''}`; }
+function place() { const f = put; $('place').innerHTML = !f ? `<div class="slot${S.open ? ' is-on' : ''}"><p class="ui-muted">${S.open ? 'The picture goes here' : 'A picture helps here'}</p>${S.open ? '' : `<div class="ui-row ui-row--wrap"><button class="ui-btn" data-a="open">${ui.icon('search')}Find a picture</button><button class="ui-btn ui-btn--ghost" data-a="own">Upload</button></div>`}</div>`
+  : `<figure class="put" tabindex="-1">${f.kind === 'sound' ? `<p class="ui-row">${ui.icon('volume' in ui.icons ? 'volume' : 'play')}<b>${esc(f.name)}</b> <span class="ui-muted">${clock(f.secs)}</span></p>` : `<img src="${pic(f)}" alt="${esc(f.name)}">`}<figcaption><span>${f.terms === 1 ? `${{ photo: 'Photo', video: 'Video', sound: 'Sound' }[f.kind]}: ${f.by}, Openshelf` : esc(f.name)}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-a="open">Change</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-a="off">Remove</button></span></figcaption></figure>`; }
+/* Sounds are made here, so a press on play is heard */
+let au; const hush = () => { if (!plays) return; clearInterval(plays.t); plays.stop(); plays.b.innerHTML = ui.icon('play'); plays.b.setAttribute('aria-label', `Play ${plays.s.name}`); plays.b.closest('li')?.querySelector('progress')?.remove(); plays = null; };
+function play(b, s) { hush(); const nodes = []; try { au ||= new AudioContext(); const now = au.currentTime, out = au.createGain(); out.gain.value = .12; out.connect(au.destination); nodes.push(out); const tone = (f, at, len, type = 'sine') => { const o = au.createOscillator(), g = au.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(1, now + at); g.gain.exponentialRampToValueAtTime(.001, now + at + len); o.connect(g).connect(out); o.start(now + at); o.stop(now + at + len); };
+    if (s.k === 'rain' || s.k === 'hum') { const n = au.createBufferSource(), d = au.createBuffer(1, au.sampleRate * 2, au.sampleRate), c = d.getChannelData(0), f = au.createBiquadFilter(); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; n.buffer = d; n.loop = true; f.type = 'lowpass'; f.frequency.value = s.k === 'rain' ? 2400 : 160; n.connect(f).connect(out); n.start(); } else if (s.k === 'bell') { tone(880, 0, 2.8); tone(1760, 0, 1.4); } else if (s.k === 'glass') { tone(2093, 0, 1.2); tone(3136, .12, 1.4); } else for (let i = 0; i < 8; i++) tone(1320, i * .5, .12, 'square'); } catch { /* no sound device: the bar still runs */ }
+  b.innerHTML = ui.icon('stop'); b.setAttribute('aria-label', `Stop ${s.name}`); b.closest('li').insertAdjacentHTML('beforeend', `<progress class="ui-progress" max="${s.secs}" value="0" aria-label="Played"></progress>`); const bar = b.closest('li').querySelector('progress'), from = performance.now(); plays = { b, s, stop: () => nodes.forEach((n) => n.disconnect()), t: setInterval(() => { bar.value = (performance.now() - from) / 1000; if (bar.value >= s.secs) hush(); }, 100) }; }
+function insert(f) { const old = put; put = f; S.open = false; S.one = null; draw(); place(); $('saved').textContent = 'Saved'; const el = $('place').firstChild; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); ui.settle(el); ui.toast(f.terms === 2 ? 'Put in. 13 credits left.' : f.terms === 1 ? 'Put in, with the maker named' : 'Put in', { action: 'Undo', onAction() { put = old; place(); ($('place').querySelector('button') || $('q')).focus(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, all = [...STOCK, ...SOUNDS];
+  if (d.f) { S.from = S.one ? S.from : { id: d.f, y: $('in').scrollTop }; S.one = STOCK[d.f]; draw(); $('one-t').focus(); ui.settle($('in')); } if (d.try) { S.q = $('q').value = S.q === d.try ? '' : d.try; draw(); $('in').querySelector(`[data-try="${d.try}"]`).focus(); } if (d.play) { const s = all.find((x) => x.id === +d.play); plays?.b === b ? hush() : play(b, s); } if (d.put) insert(all.find((x) => x.id === +d.put));
+  if (d.a === 'list') { S.one = null; draw(); $('in').scrollTop = S.from?.y || 0; $('in').querySelector(`[data-f="${S.from?.id}"]`)?.focus({ preventScroll: true }); } if (d.a === 'put') insert(S.one); if (d.a === 'open') { S.open = true; draw(); place(); $('q').focus(); } if (d.a === 'off') { const old = put; put = null; place(); $('place').querySelector('button').focus(); ui.toast('Taken out', { action: 'Undo', onAction() { put = old; place(); } }); } if (d.a === 'own') ui.toast('The file window of your computer opens here'); if (d.a === 'more') ui.toast('The next 20 load here'); if (d.a === 'retry') { S.off = false; draw(); } if (d.a === 'all') { S.free = $('free').checked = false; draw(); $('in').focus(); } if (d.a === 'clear') { S.q = $('q').value = ''; draw(); $('q').focus(); }
+  if (b.id === 'wide') { S.full = !S.full; draw(); } if (b.id === 'shut') shut(); if (b.id === 'pub') ui.toast('Journal post published'); });
+const shut = () => { S.open = false; S.full = false; draw(); place(); $('place').querySelector('[data-a="open"]').focus(); };
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !S.open || e.defaultPrevented || e.target.id === 'q' && S.q) return; if (S.one) $('in').querySelector('[data-a="list"]').click(); else if (S.full) { S.full = false; draw(); $('wide').focus(); } else shut(); });
+$('q').addEventListener('input', () => { clearTimeout(sink); sink = setTimeout(() => { S.q = $('q').value; S.one = null; draw(); }, 200); }); $('kind').addEventListener('ui:change', (e) => { S.kind = e.detail.value; S.one = null; draw(); }); $('free').addEventListener('change', (e) => { S.free = e.target.checked; S.one = null; draw(); });
+let wide = 0; new ResizeObserver(([r]) => { if (Math.abs(r.contentRect.width - wide) > 20 && S.open && !S.one && S.kind !== 'sound') { wide = r.contentRect.width; draw(); } }).observe($('in'));
+const set = () => { const s = ui.state; put = s === 'put-in' ? STOCK[0] : null; S = { open: s !== 'put-in', q: s === 'no-match' ? 'fondue set' : s === 'sounds' ? '' : 'small table', kind: s === 'sounds' ? 'sound' : 'photo', free: false, full: s === 'full-window', one: s === 'one-open' ? STOCK[0] : null, off: s === 'no-answer' }; $('q').value = S.q; $('free').checked = false; draw(); place(); };
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

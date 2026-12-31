@@ -3,7 +3,7 @@
 
 Choose the size on a small grid, then press or drag a handle on a row or column.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, sizes, opening hours and comparisons of up to about ten columns inside a text

@@ -3,7 +3,7 @@
 
 Pictures on the left; press one and the panel on the right says all about it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most

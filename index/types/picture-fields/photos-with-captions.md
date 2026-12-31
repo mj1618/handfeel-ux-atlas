@@ -3,7 +3,7 @@
 
 One photo after another, each with a line of text beside it, in the order you choose.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Repair and inspection reports, insurance claims, handovers, proof of work.
@@ -85,3 +85,4 @@ Photo 104 px, note beside it, menu at the end; the menu comes up as a sheet. Add
 - [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/take-a-photo.md): Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- Alternative to [Picture description (alt text)](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md): A text field beside the picture for people who cannot see it. Suggest one, or listen to it.

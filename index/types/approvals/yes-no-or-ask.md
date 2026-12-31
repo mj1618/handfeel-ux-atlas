@@ -3,7 +3,7 @@
 
 One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to.
@@ -101,7 +101,7 @@ One column: request first, answer card last. As soon as something happened (ques
 - [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
 
 ## Tested by agents, not by people
 

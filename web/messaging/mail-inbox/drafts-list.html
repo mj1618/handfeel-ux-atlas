@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-03-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Drafts list: Tidewater Kitchens</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; } .page { display: flex; flex-direction: column; height: 100dvh; background: var(--surface); overflow: hidden; } .ui-navbar { flex: none; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px minmax(0, 400px) minmax(0, 1fr); } .cols > * { min-width: 0; min-height: 0; } .menu { padding: 12px 8px; border-right: 1px solid var(--line); background: var(--bg); }
+  .lst { display: flex; flex-direction: column; border-right: 1px solid var(--line); } .lst__head { flex: none; display: grid; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid var(--line); } .lst__head > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; } .lst__head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .rows { flex: 1; overflow-y: auto; padding-bottom: 80px; } .day { margin: 0; padding: 14px 16px 6px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .it { position: relative; border-bottom: 1px solid var(--line); } .it__go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 11px 16px 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; outline-offset: -2px; } .it:hover { background: var(--wash-1); } .it.is-on { background: var(--wash-accent); }
+  .it b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .it.is-new b { font-weight: var(--fw-strong); } .it time { font-size: var(--fs-13); color: var(--text-muted); } .it__sub, .it__txt { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .it__txt { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .it b.is-none { color: var(--text-muted); font-style: italic; }
+  .d { color: var(--bad); font-weight: var(--fw-medium); } .flag { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 19px; color: var(--warn); } .it .bin { position: absolute; right: 10px; bottom: 8px; opacity: 0; background: var(--surface); } .it:hover .bin, .bin:focus-visible { opacity: 1; }
+  .rd { overflow-y: auto; } .rd__in { max-width: 720px; padding: 20px 32px 96px; display: grid; gap: 16px; } .rd__in > * { min-width: 0; } .rd h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; overflow-wrap: anywhere; } .rd__top { display: none; }
+  .mail { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding-top: 14px; border-top: 1px solid var(--line); } .mail header { display: flex; flex-wrap: wrap; gap: 0 10px; } .mail time { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); } .mail p { grid-column: 2; margin: 6px 0 0; font-size: 15px; line-height: 23px; text-wrap: pretty; }
+  .box { display: grid; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .box > label, .box__to { display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 40px; border-bottom: 1px solid var(--line); color: var(--text-muted); } .box input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--text); outline: 0; height: 38px; } .box__to b { color: var(--text); font-weight: var(--fw-medium); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .box textarea { width: 100%; min-height: 132px; padding: 12px 14px; border: 0; background: none; outline: 0; resize: none; field-sizing: content; font: inherit; font-size: 15px; line-height: 23px; color: inherit; } .box__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); } .box__foot .ui-small { flex: 1; min-width: 90px; text-align: right; } .files { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  .none { padding: 48px 24px; } #new2 { display: none; }
+  @media (min-width: 861px) and (max-width: 1080px) { .cols { grid-template-columns: 148px minmax(0, 300px) minmax(0, 1fr); } .rd__in { padding-inline: 20px; } }
+  @media (max-width: 860px) {
+    .cols { display: block; position: relative; } .menu, .page > .ui-navbar { display: none; } .lst, .rd { height: 100%; border: 0; } .rd, .is-reading .lst { display: none; } .is-reading .rd { display: block; } .is-reading ~ .ui-tabbar { display: none; }
+    .rd__top { display: flex; align-items: center; gap: 4px; position: sticky; top: 0; z-index: 2; padding: 6px 8px; background: var(--surface); border-bottom: 1px solid var(--line); } .rd__in { padding: 16px 16px 96px; } .it .bin { display: none; } #new2 { display: inline-flex; margin-left: auto; } .rows { padding-bottom: 96px; } .box input { height: 44px; font-size: 16px; } .box textarea { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="ui-navbar"><a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">TJ</span>Tidewater Kitchens</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#jobs">Jobs</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#inbox" aria-current="page">Inbox</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#calendar">Calendar</a></nav><div class="ui-navbar__end"><button class="ui-btn ui-btn--sm" type="button" id="new"><i data-ui-icon="edit sm"></i>New mail</button><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Nell Arden, you">NA</span></div></header>
+  <div class="cols" id="cols">
+    <nav class="menu" aria-label="Mail"><ul class="ui-nav" id="nav"></ul></nav>
+    <main class="lst"><div class="lst__head"><div><h1 id="h"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="new2" aria-label="New mail"><i data-ui-icon="plus"></i></button><span class="ui-segment" id="seg" role="group" aria-label="Show"><button type="button" data-value="drafts" aria-pressed="true">Drafts</button><button type="button" data-value="later" aria-pressed="false">Scheduled</button></span></div><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" aria-label="Search" placeholder="Search"></div></div><div class="rows" id="rows"></div></main>
+    <section class="rd" id="rd" aria-label="Message"></section>
+  </div>
+  <nav class="ui-tabbar" aria-label="Mail on a phone" id="tabs"></nav>
+</div>
+<div class="ui-menu ui-menu--sheet" id="m-later" popover aria-label="Send later"><button class="ui-menu__item" data-w="Fri 13 March, 8:00 am"><span>Tomorrow morning</span><span class="ui-menu__end">Fri 8:00 am</span></button><button class="ui-menu__item" data-w="Mon 16 March, 8:00 am"><span>Monday morning</span><span class="ui-menu__end">Mon 8:00 am</span></button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, small = () => matchMedia('(max-width: 860px)').matches;
+  /* Thursday 12 March 2026, 9:40 am */
+  const MAIL = [
+    { id: 'priya', who: 'Priya Raman', c: 1, sub: 'Benchtop: we are going with the oak', at: '9:12 am', day: 'Today', isNew: 1, text: ['The samples arrived and it is not even close, we want the oak.', 'Can you confirm two things: is the price still $6,840, and does installing on Tuesday 24 March still work? The plumber needs to know by tomorrow lunchtime.'] },
+    { id: 'dimitri', who: 'Dimitri Kostas', c: 4, sub: 'Oak goes up 8% on Monday', at: '8:47 am', day: 'Today', isNew: 1, text: ['Oak goes up 8% from Monday 16 March. If your order is in by 4 pm tomorrow I can hold the old price.'] },
+    { id: 'lena', who: 'Lena Brandt', c: 5, sub: 'Invoice 1182: the GST looks wrong', at: '7:31 am', day: 'Today', isNew: 1, text: ['Invoice 1182 shows GST of $312, but 10% of $2,840 is $284. Could you check it and send a new one?'] },
+    { id: 'ines', who: 'Ines Duarte', c: 2, sub: 'The drawer fronts are scratched', at: '6:50 am', day: 'Today', isNew: 1, older: { at: 'Wed 11:15 am', text: ['The vanity looks great, but two of the drawer fronts have long scratches. Photos attached.'] }, text: ['I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?'] },
+    { id: 'noah', who: 'Noah Lindqvist', c: 6, sub: 'Can you come at 7 instead of 8 on Friday?', at: 'Wed', day: 'Yesterday', text: ['The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8? I will open up.'] },
+    { id: 'alex', who: 'Alexandra Papadopoulos-Whitmore', c: 3, sub: 'Variation 4 to the kitchen contract for units 2, 5, 11 and 14', at: 'Wed', day: 'Yesterday', text: ['Please find variation 4 attached. We need a signed copy back by Wednesday 18 March so the board can approve it.'] },
+    { id: 'hana', who: 'Hana Mori', c: 1, sub: 'Handles: brass or black?', at: 'Tue', day: 'Earlier', text: ['The client likes both. Which one holds up better in a kitchen with three children?'] }];
+  const FIRST = () => [
+    { id: 'd1', re: 'priya', text: 'Lovely choice, Priya. Yes, the price is still $6,840, and Tuesday 24 March', at: '9:21 am', day: 'Today', n: 9 },
+    { id: 'd2', re: 'ines', text: 'Hi Ines, I am sorry about the scratches. I have asked Marcus which fronts we still have in', at: 'Wed 5:05 pm', day: 'Yesterday', n: 8, stale: 1 },
+    { id: 'd3', re: 'alex', text: 'Thank you, Alexandra. The door schedule is right for units 2 and 5. For unit 11 we would need', at: 'Wed 4:12 pm', day: 'Yesterday', n: 7, files: ['variation-4-signed.pdf'] },
+    { id: 'd4', to: '', sub: 'Order: 14 boards of 40 mm oak', text: 'Please put 14 boards of the 40 mm oak aside for us at the old price.', at: 'Wed 3:40 pm', day: 'Yesterday', n: 6 },
+    { id: 'd5', post: 1, sub: 'Post for the company page', text: 'We are looking for a second apprentice from July. You will learn', at: 'Tue 2:18 pm', day: 'Earlier', n: 5 },
+    { id: 'd6', to: 'grace@achebeaccounts.example', sub: 'Documents for the March quarter', text: 'Hi Grace, here is the February statement. The fuel receipts will follow', at: '9 Feb', day: 'Earlier', n: 4, files: ['statement-february.pdf', 'spray-booth-invoice.pdf'] }];
+  const LATER = () => [{ id: 's1', re: 'noah', text: 'Yes, 7 am on Friday works. Marcus and Yusuf will be at the door.', when: 'Today, 12:00 pm', n: 2 }, { id: 's2', re: 'hana', text: 'Black, powder-coated. Brass marks within a month. Shall I order 26 of the 160 mm?', when: 'Mon 16 March, 8:00 am', n: 1 }];
+  let D, L, S, view = 'drafts', on = '', q = '', seq = 20;
+  const mail = (id) => MAIL.find((m) => m.id === id), get = (id) => D.find((d) => d.id === id) || L.find((d) => d.id === id), of = (m) => D.find((d) => d.re === m.id);
+  const who = (d) => (d.re ? mail(d.re).who : d.post ? 'Company page' : d.to || ''), sub = (d) => (d.re ? 'Re: ' + mail(d.re).sub : d.sub || 'No subject');
+  const tail = (t) => { t = t.trim().replace(/\s+/g, ' '); return t.length > 56 ? '…' + t.slice(-54).replace(/^\S*\s/, '') : t; };
+
+  function nav() {
+    const items = [['inbox', 'inbox', 'Inbox', MAIL.filter((m) => m.isNew).length], ['drafts', 'edit', 'Drafts', D.length], ['sent', 'send', 'Sent', 0]], cur = view === 'later' ? 'drafts' : view;
+    $('nav').innerHTML = items.map(([v, i, w, n]) => `<li><a class="ui-nav__item" href="#${v}" data-v="${v}"${v === cur ? ' aria-current="page"' : ''}>${I(i)}<span>${w}</span>${n ? `<span class="ui-count">${n}</span>` : ''}</a></li>`).join('');
+    $('tabs').innerHTML = items.map(([v, i, w, n]) => `<a href="#${v}" data-v="${v}"${v === cur ? ' aria-current="page"' : ''}>${I(i)}<span>${w}${n ? ` ${n}` : ''}</span></a>`).join('');
+    $('seg').hidden = cur !== 'drafts'; $('seg').querySelectorAll('button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === view); b.textContent = b.dataset.value === 'drafts' ? `Drafts ${D.length}` : `Scheduled ${L.length}`; });
+    $('h').textContent = { inbox: 'Inbox', drafts: 'Drafts', later: 'Drafts', sent: 'Sent' }[view]; $('find').placeholder = view === 'inbox' ? 'Search mail' : 'Search people and words';
+  }
+  function list() {
+    nav(); if (['loading', 'error'].includes(ui.state) && !list.ok) return $('rows').innerHTML = ui.state === 'loading' ? Array(5).fill('<div class="it" style="padding:14px 16px;display:grid;gap:8px"><span class="ui-skel" style="width:45%"></span><span class="ui-skel" style="width:80%"></span></div>').join('') : `<div style="padding:16px"><div class="ui-alert ui-alert--bad">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your drafts could not be loaded</p><p>They are safe. Nothing was deleted.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></div>`;
+    const hit = (s) => !q || ui.matches(s, q), row = (id, cls, name, at, a, b, bin) => `<div class="it${id === on ? ' is-on' : ''}${cls}"><button class="it__go" type="button" data-id="${id}"${id === on ? ' aria-current="true"' : ''}>${name}<time>${at}</time><span class="it__sub">${a}</span>${b}</button>${bin ? `<button class="ui-btn ui-btn--icon ui-btn--sm bin" type="button" data-del="${id}" aria-label="Delete this draft">${I('trash', 'sm')}</button>` : ''}</div>`;
+    let html = '', day = '', none = '';
+    if (view === 'inbox') { MAIL.filter((m) => hit(`${m.who} ${m.sub} ${m.text}`)).forEach((m) => { const d = of(m); if (m.day !== day) html += `<h2 class="day">${day = m.day}</h2>`; html += row(m.id, m.isNew ? ' is-new' : '', `<b>${esc(m.who)}</b>`, m.at, esc(m.sub), `<span class="it__txt">${d ? `<span class="d">Draft</span> ${esc(tail(d.text))}` : esc(m.text[0])}</span>`); }); }
+    else if (view === 'drafts') { D.slice().sort((a, b) => b.n - a.n).filter((d) => hit(`${who(d)} ${sub(d)} ${d.text}`)).forEach((d) => { if (d.day !== day) html += `<h2 class="day">${day = d.day}</h2>`; const w = who(d); html += row(d.id, '', w ? `<b>${esc(w)}</b>` : '<b class="is-none">No recipient yet</b>', d.at, esc(sub(d)), `<span class="it__txt">${esc(tail(d.text)) || 'Nothing written yet'}${d.files ? `, ${d.files.length} file${d.files.length > 1 ? 's' : ''}` : ''}</span>${d.stale ? `<span class="flag">${I('info', 'sm')}${esc(w.split(' ')[0])} has written again since</span>` : ''}`, 1); });
+      none = '<div class="ui-empty none"><i data-ui-art="done"></i><h3>No drafts</h3><p>Anything you start and do not send is kept here by itself.</p></div>'; }
+    else if (view === 'later') { L.forEach((d) => { if (hit(`${who(d)} ${sub(d)} ${d.text}`)) html += row(d.id, '', `<b>${esc(who(d))}</b>`, '', esc(sub(d)), `<span class="it__txt">Goes out ${d.when.replace('Today', 'today')}</span>`); }); none = '<div class="ui-empty none"><h3>Nothing scheduled</h3><p>Choose Send later on a message, and it waits here.</p></div>'; }
+    else { S.forEach((d) => { html += row(d.id, '', `<b>${esc(who(d))}</b>`, d.at, esc(sub(d)), `<span class="it__txt">${esc(d.text)}</span>`); }); none = '<div class="ui-empty none"><h3>Nothing sent today</h3></div>'; }
+    $('rows').innerHTML = html || (q ? `<div class="ui-empty none"><h3>Nothing with “${esc(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div></div>` : none);
+  }
+  const letter = (m, t, at) => `<article class="mail"><span class="ui-avatar ui-avatar--${m.c}" aria-hidden="true">${m.who.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span><header><b>${esc(m.who)}</b><time>${at}</time></header>${t.map((x) => `<p>${esc(x)}</p>`).join('')}</article>`;
+  function read(focus) {
+    $('cols').classList.toggle('is-reading', !!on); const rd = $('rd'); rd.scrollTop = 0;
+    const top = `<div class="rd__top"><button class="ui-btn ui-btn--ghost" type="button" id="back">${I('chevron-left')}${{ inbox: 'Inbox', drafts: 'Drafts', later: 'Scheduled', sent: 'Sent' }[view]}</button></div>`;
+    if (!on) { rd.innerHTML = D.length && view === 'drafts' ? '<div class="ui-empty none"><h3>Pick a draft to go on writing</h3></div>' : ''; return; }
+    if (view === 'sent') { const d = S.find((x) => x.id === on); rd.innerHTML = `${top}<div class="rd__in"><h2>${esc(sub(d))}</h2><p style="margin:0;font-size:15px;line-height:23px">${esc(d.text)}</p></div>`; return; }
+    let d = view === 'inbox' ? of(mail(on)) : get(on); const m = view === 'inbox' ? mail(on) : d.re && mail(d.re), late = view === 'later';
+    const mails = m ? (m.older ? letter(m, m.older.text, m.older.at) : '') + (d?.stale ? `<div class="ui-alert ui-alert--warn">${I('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(m.who)} wrote again after you stopped</p><p>Your draft is from ${d.at}. The newest message is below.</p></div></div>` : '') + letter(m, m.text, m.day === 'Today' ? 'Today, ' + m.at : m.at) : '';
+    const saved = d ? (late ? '' : `Saved ${d.at}`) : '';
+    rd.innerHTML = `${top}<div class="rd__in"><h2>${esc(m ? m.sub : d.post ? 'Post for the company page' : d.sub || 'New mail')}</h2>${late ? `<div class="ui-alert ui-alert--info">${I('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Goes out ${d.when.replace('Today', 'today')}</p></div><button class="ui-btn ui-btn--sm" type="button" id="unlater">Back to drafts</button></div>` : ''}${mails}
+      <form class="box" id="box">${m ? `<div class="box__to">To <b>${esc(m.who)}</b></div>` : d.post ? `<div class="box__to">On <b>Company page</b></div>` : `<label>To <input id="to" type="text" value="${esc(d.to)}" autocomplete="off" aria-describedby="to-e"></label><label>Subject <input id="sub" value="${esc(d.sub)}" autocomplete="off"></label>`}
+      <textarea id="txt" aria-label="${d?.post ? 'Your post' : 'Your message'}" placeholder="${m ? `Reply to ${esc(m.who.split(' ')[0])}` : 'Write here'}"${late ? ' readonly' : ''}>${esc(d?.text || '')}</textarea>${d?.files ? `<div class="files">${d.files.map((f) => `<span class="ui-token">${I('paperclip', 'sm')}${f}</span>`).join('')}</div>` : ''}
+      <div class="box__foot"><button class="ui-btn ui-btn--primary" id="send">${late ? 'Send now' : d?.post ? 'Post' : 'Send'}</button>${late ? '' : `<button class="ui-btn" type="button" data-ui-menu="m-later">Send later</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="bin" aria-label="Delete draft"${d ? '' : ' hidden'}>${I('trash')}</button>`}<span class="ui-small ui-muted" id="saved" role="status">${saved}</span></div></form><p class="ui-error" id="to-e" hidden>${I('alert', 'sm')}<span>Add who it goes to</span></p></div>`;
+    const t = $('txt'); if (d && !late) { t.setSelectionRange(t.value.length, t.value.length); if (focus) { t.focus({ preventScroll: true }); const b = $('box').getBoundingClientRect(), r = rd.getBoundingClientRect(); if (b.bottom > r.bottom) rd.scrollTop += b.bottom - r.bottom + 24; } }
+  }
+  const row = (id) => $('rows').querySelector(`[data-id="${id}"]`);
+  function tidy() { D = D.filter((d) => d.text.trim() || d.files || d.to || d.sub); } /* an empty draft goes when it is left */
+  function show(v, id = '', focus) { tidy(); if (v !== view) { q = ''; $('find').value = ''; } view = v; on = id; list(); read(focus); }
+  const cur = () => (view === 'inbox' ? of(mail(on)) : get(on));
+  function touch(fn) { let d = cur(); if (!d) { d = { id: 'd' + ++seq, re: on, text: '' }; D.push(d); $('bin').hidden = false; } fn(d); Object.assign(d, { at: '9:41 am', day: 'Today', n: ++seq, stale: 0 }); $('saved').textContent = 'Saving'; clearTimeout(touch.t); touch.t = setTimeout(() => { if ($('saved')) $('saved').textContent = 'Saved just now'; list(); }, 500); }
+  $('rd').addEventListener('input', (e) => { const k = { txt: 'text', to: 'to', sub: 'sub' }[e.target.id]; if (!k) return; $('to-e').hidden = true; $('to')?.removeAttribute('aria-invalid'); touch((d) => { d[k] = e.target.value; }); });
+  function after(gone, rows) { const next = rows[rows.indexOf(gone) + 1] || rows[rows.indexOf(gone) - 1]; if (view === 'inbox') { list(); read(); $('txt').focus({ preventScroll: true }); return; } on = !small() && next && next !== gone && get(next) ? next : ''; list(); read(); ui.settle($('rows')); (row(on) || $('rows').querySelector('.it__go') || $('find')).focus({ preventScroll: true }); }
+  const order = () => [...$('rows').querySelectorAll('.it__go')].map((b) => b.dataset.id);
+  function del(id) { const d = view === 'inbox' ? of(mail(on)) : get(id), R = order(), was = [view, on]; if (!d) return; clearTimeout(touch.t); D = D.filter((x) => x !== d); if (view === 'inbox' || on === id) after(id, R); else { list(); (row(on) || $('find')).focus(); } ui.toast('Draft deleted', { action: 'Undo', ms: 10000, onAction() { D.push(d); show(...was, true); } }); }
+  function send() {
+    const d = cur(); if (!d?.text.trim()) { $('txt').focus(); return ui.toast('Write something first'); } if (!d.re && !d.post && !d.to.trim()) { $('to-e').hidden = false; $('to').setAttribute('aria-invalid', 'true'); return $('to').focus(); }
+    clearTimeout(touch.t); const R = order(), was = [view, on], late = L.includes(d), old = { ...d }; D = D.filter((x) => x !== d); L = L.filter((x) => x !== d); S.unshift({ ...d, at: 'Just now' }); after(on, R);
+    ui.toast(d.post ? 'Posted on the company page' : `Sent to ${who(d)}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { S.shift(); (late ? L : D).push(old); show(...was, true); } });
+  }
+  function later(w) { const d = cur(); if (!d?.text.trim()) return ui.toast('Write something first'); if (!d.re && !d.post && !d.to.trim()) return send(); clearTimeout(touch.t); const R = order(), was = [view, on]; D = D.filter((x) => x !== d); L.push(d); d.when = w; after(on, R); ui.toast(`Goes out ${w}`, { action: 'Undo', ms: 10000, onAction() { L = L.filter((x) => x !== d); delete d.when; D.push(d); show(...was, true); } }); }
+
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'again') { list.ok = 1; return show('drafts'); } if (b.id === 'clear') { q = ''; $('find').value = ''; list(); return $('find').focus(); } if (b.dataset.del) return del(b.dataset.del); show(view, b.dataset.id, view !== 'inbox' || !!of(mail(b.dataset.id))); if (document.activeElement.id !== 'txt') (small() ? $('back') : row(on))?.focus({ preventScroll: true }); });
+  $('rows').addEventListener('keydown', (e) => { const b = e.target.closest('.it__go'); if (!b) return; const all = [...$('rows').querySelectorAll('.it__go')], i = all.indexOf(b), t = { ArrowDown: all[i + 1], ArrowUp: all[i - 1], Home: all[0], End: all.at(-1) }[e.key]; if (t) { e.preventDefault(); t.focus(); } if (/Delete|Backspace/.test(e.key) && view === 'drafts') { e.preventDefault(); del(b.dataset.id); } });
+  $('rd').addEventListener('click', (e) => { if (e.target.closest('#back')) { const id = on; show(view); (row(id) || $('find')).focus(); } if (e.target.closest('#bin')) del(on); if (e.target.closest('#unlater')) { const d = get(on); L = L.filter((x) => x !== d); D.push(Object.assign(d, { at: '9:41 am', day: 'Today', n: ++seq })); show('drafts', d.id, true); } });
+  $('rd').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  $('rd').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); send(); } if (e.key === 'Escape') { if (small()) $('back').click(); else row(on)?.focus(); } });
+  $('m-later').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { ui.hide($('m-later')); setTimeout(() => later(b.dataset.w)); } };
+  for (const n of ['nav', 'tabs']) $(n).addEventListener('click', (e) => { const a = e.target.closest('[data-v]'); if (a) { e.preventDefault(); list.ok = 1; show(a.dataset.v); $(n).querySelector('[aria-current]').focus(); } });
+  $('seg').addEventListener('ui:change', (e) => { show(e.detail.value); });
+  $('find').addEventListener('input', () => { q = $('find').value.trim(); list(); });
+  $('new').onclick = $('new2').onclick = () => { tidy(); const d = { id: 'd' + ++seq, to: '', sub: '', text: '', at: '9:41 am', day: 'Today', n: ++seq }; D.push(d); view = 'drafts'; on = d.id; list(); read(); $('to').focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; list.ok = 0; q = ''; D = FIRST(); L = LATER(); S = []; if (['empty', 'loading'].includes(s)) { D = s === 'empty' ? [] : D; if (s === 'empty') L = []; }
+    const at = { inbox: ['inbox', 'priya'], 'wrote-again': ['drafts', 'd2'], scheduled: ['later', 's1'], 'no-recipient': ['drafts', 'd4'], default: ['drafts', 'd1'] }[s] || ['drafts', '']; if (small() && ['default', 'inbox', 'scheduled'].includes(s)) at[1] = ''; show(...at, true); if (s === 'no-recipient') send(); if (['loading', 'error'].includes(s)) { $('rd').innerHTML = ''; } });
+})();
+</script>
+</body>
+</html>

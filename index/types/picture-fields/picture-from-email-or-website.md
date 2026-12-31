@@ -3,7 +3,7 @@
 
 Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer lists, suppliers and contacts, where nobody will upload pictures for others.

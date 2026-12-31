@@ -88,6 +88,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Continue where you left off](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Courses by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/courses-by-level.md) in Course catalogues: The levels of one subject as steps. Each says what you can do before it and after it.
 - Alternative to [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
 
 ## Tested by agents, not by people

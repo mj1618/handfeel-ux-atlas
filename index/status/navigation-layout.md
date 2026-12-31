@@ -151,7 +151,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Greeting header `greeting-header` | section | 40 | built | `app-home-pages` | 1 of 3 | Hello with the main facts of the day |
 | Home screen of a phone `home-screen` | screen | 40 | mapped |  | 0 of 4 | Pages of app icons and widgets |
 | Next step at the end `next-step-link` | component | 40 | built | `text-links` | 2 of 3 | Says what to do next where a page or task ends |
-| Controls over a picture or video `overlay-controls` | component | 40 | mapped |  | 0 of 3 | Buttons that float on a picture or video and fade when unused |
+| Controls over a picture or video `overlay-controls` | component | 40 | built | `media-players` | 1 of 4 | Buttons that float on a picture or video and fade when unused |
 | Edge-to-edge and safe areas `safe-area-layout` | layout | 40 | built | `page-layouts` | 1 of 3 | Content runs under system bars yet nothing sits below a notch or corner |
 | Card at the bottom of the sidebar `sidebar-card` | component | 40 | built | `sidebars` | 2 of 4 | Plan use, a trial, news or setup steps inside the menu |
 | Footer at the bottom of short pages `sticky-footer-layout` | layout | 40 | built | `page-layouts` | 1 of 2 | Keeps the footer at the window's end when there is little content |

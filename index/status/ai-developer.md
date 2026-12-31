@@ -72,7 +72,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 4 | Find a good prompt again and share it |
 | Prompt with blanks `prompt-template` | component | 43 | reviewed | `prompt-boxes` `ai-assistant-pages` | 2 of 2 | A ready request where only a few words are filled in |
 | Slash commands in a prompt `slash-commands` | component | 43 | reviewed | `launchers` | 1 of 2 | Type / to run a command or use a saved prompt |
-| App builder by prompt `ai-app-builders` | screen | 42 | mapped |  | 0 of 3 | Say what is needed and watch a working page or tool appear |
+| App builder by prompt `ai-app-builders` | screen | 42 | built | `app-builders` | 5 of 5 | Say what is needed and watch a working page or tool appear |
 | What this AI can and cannot do `ai-capability-notice` | component | 42 | built | `ai-notices` | 1 of 1 | Says plainly what to expect |
 | AI evaluation `ai-evaluations` | screen | 42 | built | `assistant-setup` | 1 of 3 | Find out if a changed prompt or model answers better |
 | Generated interface in an answer `generated-interface` | component | 42 | reviewed | `ai-answers` | 1 of 3 | Answer with a working control, form or chart instead of text |

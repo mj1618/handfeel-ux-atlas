@@ -3,7 +3,7 @@
 
 One line above the feed that opens into a text field with photo, link and poll.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, intranets, company pages and any product with its own feed.
@@ -90,4 +90,5 @@ Opens over the whole screen, with Close left, New post, and Post right at the to
 - [Full-screen photo post](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md): Pictures first: choose, crop, then write the caption, one step per screen.
 - [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- Alternative to [New topic form with similar topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/start-a-topic.md): As you type the title, topics like it appear with their answers. The form asks what each board needs.
 - Alternative to [Close friends list](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/close-friends-list.md) in Subscriber lists: Keep one private list of people, and choose it as the audience while you post.

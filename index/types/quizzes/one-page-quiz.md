@@ -89,4 +89,5 @@ The same single column with 16 px at the sides. Each answer row is at least 48 p
 - [Full test with question navigator](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 - [Single-column form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Course fit check](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/tick-what-you-can-do.md) in Course sales pages: Tick what you can already do and see which weeks are new to you, or a course that fits better.
 - Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.

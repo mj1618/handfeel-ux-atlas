@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System information to copy for support</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 680px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0; }
+.lead { margin: var(--sp-1) 0 var(--sp-5); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.ui-alert { margin-bottom: var(--sp-5); }
+#rows > div { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); padding: 12px 0; }
+.never { display: flex; gap: var(--sp-2); margin-top: var(--sp-4); } .never svg { flex: none; margin-top: 1px; }
+#raw { width: 100%; min-height: 190px; font-family: var(--font-mono); font-size: var(--fs-13); }
+.sent { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Details for support</h1>
+  <p class="ui-muted lead">Paste these into your message, so nobody has to ask.</p>
+  <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your browser is too old for Harrow Books</p><p>Chrome 109 stopped getting updates. This may be the cause: update Chrome to 120 or later first.</p></div></div>
+  <div class="acts" id="acts">
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"><i data-ui-icon="copy"></i>Copy details</button>
+    <button class="ui-btn ui-btn--lg" id="send" data-ui-dialog="msg">Send to support</button>
+  </div>
+  <div class="ui-field" id="manual" hidden><label class="ui-label" for="raw">Your browser did not allow copying. Copy this text yourself.</label><textarea class="ui-textarea" id="raw" readonly></textarea><br></div>
+  <div class="ui-alert ui-alert--good" id="sent" role="status" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sent as request HD-5521</p><p>We answer to priya@pellrowe.example, usually within 4 hours.</p></div></div>
+  <dl class="ui-dl ui-dl--rows" id="rows"></dl>
+  <p class="ui-small ui-muted never"><i data-ui-icon="lock sm"></i><span>Never included: customers, invoices, bank details and passwords.</span></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" aria-labelledby="msg-t"><button class="ui-sheet__grip" type="button"></button>
+  <form id="form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="msg-t">Send to support</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="what">What went wrong?</label><textarea class="ui-textarea" id="what" rows="4" autofocus aria-describedby="what-h what-e"></textarea><p class="ui-help" id="what-h">The details on this page are sent with it.</p><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so we know what to look for</span></p></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Send</button></div>
+  </form></dialog>
+
+<script>
+const APP = { name: 'Harrow Books', version: '8.42.1', released: '21 December 2026', build: '20261221.4', next: '8.43.0' };
+const DETAILS = [
+  ['Version', `${APP.name} ${APP.version}`],
+  ['Browser', 'Chrome 143 on macOS 26'],
+  ['Workspace ID', 'WS-40718'],
+  ['Time zone', 'Melbourne, GMT+11'],
+];
+const asText = (rows) => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+/* Copies, and says whether it worked: a browser can refuse. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the old way below */ }
+  const box = document.createElement('textarea');
+  box.value = text; box.className = 'ui-sr';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  const back = document.activeElement; box.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove(); back?.focus(); return ok;
+}
+/* The button answers where it was pressed, then turns back. */
+function answer(button, words, ms = 2500) {
+  button.dataset.words ??= button.innerHTML;
+  button.innerHTML = ui.icon('check', 'sm') + words; ui.say(words);
+  clearTimeout(button.timer); button.timer = setTimeout(() => { button.innerHTML = button.dataset.words; }, ms);
+}
+const $ = (id) => document.getElementById(id);
+let rows = [];
+function draw(state) {
+  const old = state === 'old-browser';
+  rows = [DETAILS[0], ['Browser', old ? 'Chrome 109 on Windows 8.1' : DETAILS[1][1]], ['Window', '1280 by 800'], DETAILS[2], ['Signed in as', 'priya@pellrowe.example'], DETAILS[3], ['Last error', 'E-2291, bank feed timed out, today 9:14 am']];
+  $('rows').innerHTML = rows.map(([k, v], i) => `<div><dt>${k}</dt><dd class="ui-num">${old && i === 1 ? `<b>${v}</b>` : v}</dd></div>`).join('');
+  $('old').hidden = !old;
+  if (state === 'sent') sent();
+  if (state === 'copy-blocked') manual();
+}
+function manual() { $('raw').value = asText(rows); $('manual').hidden = false; }
+function sent() { $('sent').hidden = false; $('send').hidden = true; }
+$('copy').onclick = async () => {
+  if (ui.state !== 'copy-blocked' && await copyText(asText(rows))) return answer($('copy'), 'Copied. Paste it into your message');
+  manual(); $('raw').focus(); $('raw').select();
+};
+$('form').onsubmit = (e) => {
+  e.preventDefault(); const bad = !$('what').value.trim();
+  $('what-e').hidden = !bad; $('what').setAttribute('aria-invalid', bad); if (bad) return $('what').focus();
+  $('go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { $('go').removeAttribute('aria-busy'); ui.close('msg'); sent(); $('copy').focus(); }, 900);
+};
+$('what').oninput = () => { if ($('what').value.trim()) { $('what-e').hidden = true; $('what').removeAttribute('aria-invalid'); } };
+document.addEventListener('ui:state', () => draw(ui.state));
+</script>
+</body>
+</html>

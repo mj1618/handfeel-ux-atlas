@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .face { display: block; width: 100%; height: auto; } .face circle.bg { fill: color-mix(in oklab, var(--c3, var(--accent)) 0%, var(--surface)); stroke: currentColor; stroke-width: 2.6; } .face .f { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; } .face .e { fill: currentColor; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; }
+  .ask { padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .ask .face circle.bg { fill: var(--surface); } .ask legend, .ask h1 { width: 100%; margin-bottom: var(--sp-3); font-size: 28px; font-weight: 600; letter-spacing: -.015em; }
+  .faces { display: grid; grid-template-columns: repeat(5, minmax(0, 120px)); gap: 8px; margin-left: -12px; } .faces button { display: grid; gap: 8px; justify-items: center; padding: 12px 6px; border: 0; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; font-size: 16px; cursor: pointer; } .faces button:hover { background: var(--wash-2); } .faces .face { width: min(100%, 68px); }
+  .done { display: flex; align-items: center; gap: var(--sp-4); } .done .face { width: 68px; flex: none; color: var(--accent); } .done h1 { margin: 0; flex: 1; } .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; } .ask .tagset legend { margin: 0; padding: var(--sp-4) 0 10px; font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: var(--sp-12); margin-top: var(--sp-8); align-items: start; }
+  .bar { display: flex; align-items: center; gap: 4px; margin-bottom: var(--sp-3); } .bar h2 { flex: 1; font-size: 20px; }
+  .mon { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .mon .wd { padding-bottom: 4px; color: var(--text-muted); font-size: 13px; text-align: center; } .d { position: relative; display: grid; place-items: center; align-content: center; gap: 2px; min-width: 0; height: 62px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; } button.d { cursor: pointer; } .d .face { width: 34px; } .d .face circle.bg { stroke-width: 0; } .d .face, .key .face { color: var(--mt); } .d .face circle.bg, .key .face circle.bg, .px i { fill: var(--mc); } button.d:hover { background: var(--wash-1); } .d[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .d.none { color: var(--text-muted); } .d.none::before { content: ""; width: 34px; height: 34px; border: 1.5px dashed var(--line-press); border-radius: 50%; } .d.fut::before { border: 0; } .d.today > span { font-weight: 700; }
+  .m0 { --mc: color-mix(in oklab, var(--c2) 75%, var(--surface)); } .m1 { --mc: color-mix(in oklab, var(--c2) 35%, var(--surface)); } .m2 { --mc: var(--surface-2); } .m3 { --mc: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .m4 { --mc: color-mix(in oklab, var(--accent) 60%, var(--surface)); } :is(.m0, .m1, .m2, .m3, .m4) { --mt: var(--text); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: 13px; } .key li { display: flex; align-items: center; gap: 6px; } .key .face { width: 20px; } .key .face circle.bg { stroke-width: 0; }
+  .px { display: grid; grid-template-columns: auto repeat(12, minmax(0, 1fr)); gap: 3px; font-size: 12px; color: var(--text-muted); } .px > * { text-align: center; } .px i { display: block; height: 14px; border-radius: 3px; background: var(--mc, transparent); } .px i.gap { box-shadow: inset 0 0 0 1px var(--line); } .px b { padding-right: 4px; font-weight: 400; font-size: 11px; line-height: 14px; }
+  .side { display: grid; gap: var(--sp-8); } .pat { margin: var(--sp-3) 0 0; padding: 0; list-style: none; } .pat li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; } .pat b { display: block; font-size: 16px; font-weight: 600; } .pat span { color: var(--text-muted); } .hint { margin: 6px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .one { padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); } .one p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 860px) { .ask { margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-5) var(--sp-4); border-radius: 0; } main.wrap { padding-top: 0; } .ask legend, .ask h1 { font-size: 24px; } .faces { margin: 0 -8px; gap: 2px; } .faces button { font-size: 14px; padding: 10px 2px; } .faces .face { width: min(100%, 54px); } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-6); } .mon { gap: 1px; } .d { height: 58px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="ask" id="ask" aria-live="polite"></section>
+  <div class="cols"><section aria-label="Your days"><div class="bar"><h2 id="mt"></h2><span id="nav"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></span><span class="ui-segment" role="group" aria-label="Show" id="view"><button type="button" aria-pressed="true" data-value="month">Month</button><button type="button" aria-pressed="false" data-value="year">Year</button></span></div><div id="cal"></div><ul class="key" id="key"></ul></section>
+    <aside class="side"><section class="one" id="one" aria-live="polite" hidden></section><section id="pat"></section></aside></div>
+</main>
+<script>
+// One face for every mood: v runs from 0 (very bad) to 1 (very good).
+function facePaths(v) { const k = (v - .5) * 2, y = 43 - k * 3, c = y + k * 13, br = Math.max(0, -k); return { m: `M20 ${y.toFixed(1)}Q32 ${c.toFixed(1)} 44 ${y.toFixed(1)}`, b: `M17 ${(20 - br * 1).toFixed(1)}l9 ${(-br * 5).toFixed(1)}M47 ${(20 - br * 1).toFixed(1)}l-9 ${(-br * 5).toFixed(1)}`, o: br > .15 ? 1 : 0 }; }
+function face(v) { const p = facePaths(v); return `<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><circle class="e" cx="23" cy="27" r="3.2"/><circle class="e" cx="41" cy="27" r="3.2"/>${p.o ? `<path class="f" style="stroke-width:2.6" opacity="${p.o}" d="${p.b}"/>` : ''}<path class="f" d="${p.m}"/></svg>`; }
+const MOODS = ['Awful', 'Bad', 'Okay', 'Good', 'Great'];
+const TAGS = ['Slept well', 'Exercise', 'Time outside', 'Saw friends', 'Family', 'Busy at work', 'Alone', 'Unwell'];
+const D = ui.date, T = D.today(), iso = D.iso, fmt = o => new Intl.DateTimeFormat('en-AU', o);
+let log = {}, off = 0, view_ = 'month', sel = null;
+function seed(n) { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const o = {}; for (let i = n; i >= 1; i--) { const d = D.addDays(T, -i), wk = d.getDay() % 6 === 0; if (r() < .09) continue; const t = []; if (r() < .5) t.push(0); if (r() < .34) t.push(1); if (r() < (wk ? .6 : .25)) t.push(2); if (r() < (wk ? .5 : .12)) t.push(3); if (r() < .2) t.push(4); if (!wk && r() < .5) t.push(5); if (r() < .14) t.push(6); if (r() < .05) t.push(7); let v = 1.9 + r() * 1.3 + (t.includes(1) ? .8 : 0) + (t.includes(3) ? .7 : 0) + (t.includes(0) ? .3 : -.4) - (t.includes(5) ? .7 : 0) - (t.includes(7) ? 1.6 : 0); o[iso(d)] = { m: Math.max(0, Math.min(4, Math.round(v))), t }; } return o; }
+const NOTE = { '2026-12-25': 'Everybody came to lunch. Tired but happy.', '2026-12-17': 'Three deadlines on one day.' };
+function drawAsk() { const e = log[iso(T)], had = ask.contains(document.activeElement);
+  ask.innerHTML = e ? `<div class="done">${face(e.m / 4)}<h1>Today: ${MOODS[e.m].toLowerCase()}</h1><button class="ui-btn" type="button" data-change>Change</button></div><fieldset class="tagset"><legend>What was part of your day?</legend><div class="tags">${TAGS.map((t, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-tag="${i}" aria-pressed="${e.t.includes(i)}">${t}</button>`).join('')}</div></fieldset>` : `<h1 id="hq">How was your day?</h1><div class="faces" role="group" aria-labelledby="hq">${MOODS.map((m, i) => `<button type="button" data-m="${i}">${face(i / 4)}<span>${m}</span></button>`).join('')}</div>`;
+  if (had) (ask.querySelector('[data-tag]') || ask.querySelector('[data-m]')).focus({ preventScroll: true }); }
+ask.addEventListener('click', e => { const b = e.target.closest('button'), k = iso(T); if (!b) return; if (b.dataset.m) { log[k] = { m: +b.dataset.m, t: old || [] }; old = null; drawAsk(); draw(); ui.settle(ask); } else if ('change' in b.dataset) { old = log[k].t; delete log[k]; drawAsk(); draw(); } else { const i = +b.dataset.tag, t = log[k].t, n = t.indexOf(i); n < 0 ? t.push(i) : t.splice(n, 1); b.setAttribute('aria-pressed', n < 0); draw(); } }); let old = null;
+function draw() {
+  const y = view_ === 'year', base = D.addMonths(new Date(T.getFullYear(), T.getMonth(), 1), off); nav.hidden = y; next.disabled = off === 0; prev.disabled = off <= -11;
+  mt.textContent = y ? '2026' : fmt({ month: 'long', year: 'numeric' }).format(base);
+  if (y) { let h = '<b></b>' + 'JFMAMJJASOND'.split('').map(c => `<span>${c}</span>`).join(''); for (let d = 1; d <= 31; d++) { h += `<b>${d % 5 === 0 || d === 1 ? d : ''}</b>`; for (let m = 0; m < 12; m++) { const x = new Date(2026, m, d), ok = x.getMonth() === m && x <= T, e = ok && log[iso(x)]; h += `<i class="${e ? 'm' + e.m : ok ? 'gap' : ''}"${e ? ` title="${d} ${D.MONTHS[m].slice(0, 3)}: ${MOODS[e.m]}"` : ''}></i>`; } } const all = Object.values(log); cal.innerHTML = `<div class="px" role="img" aria-label="Every day of 2026 as a coloured square. ${all.filter(e => e.m > 2).length} good or great days of ${all.length}.">${h}</div>`; }
+  else { const lead = (base.getDay() + 6) % 7, n = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate(); let h = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w, i) => `<span class="wd"${i ? '' : ''}>${w}</span>`).join(''); for (let d = 1; d <= n; d++) { const x = D.addDays(base, d - 1), k = iso(x), e = log[k], st = d === 1 ? ` style="grid-column:${lead + 1}"` : '', td = k === iso(T) ? ' today' : ''; h += e ? `<button class="d m${e.m}${td}" type="button" data-k="${k}" aria-pressed="${sel === k}"${st} aria-label="${d} ${D.MONTHS[base.getMonth()]}: ${MOODS[e.m].toLowerCase()}">${face(e.m / 4)}<span>${d}</span></button>` : `<span class="d none${x > T ? ' fut' : ''}${td}"${st}><span>${d}</span></span>`; } cal.innerHTML = `<div class="mon">${h}</div>`; }
+  key.innerHTML = MOODS.map((m, i) => `<li class="m${i}">${face(i / 4)}${m}</li>`).join('');
+  const s = sel && log[sel]; one.hidden = !s || y; if (s) one.innerHTML = `<div class="bar" style="margin:0"><h2>${fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(D.fromIso(sel))}: ${MOODS[s.m].toLowerCase()}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x aria-label="Close this day">${ui.icon('x', 'sm')}</button></div><p>${s.t.length ? s.t.map(i => TAGS[i]).join(', ') : 'Nothing else noted.'}</p>${NOTE[sel] ? `<p>${NOTE[sel]}</p>` : ''}`;
+  patterns();
+}
+function patterns() { const from = iso(D.addDays(T, -90)), L = Object.entries(log).filter(([k]) => k >= from).map(x => x[1]);
+  if (L.length < 14) { pat.innerHTML = `<h2>What goes with good days</h2><p class="hint">Shows after 14 days. You have ${L.length}.</p><progress class="ui-progress" max="14" value="${L.length}" aria-label="Days logged" style="margin-top:12px;width:100%"></progress>`; return; }
+  const good = a => a.length ? Math.round(a.filter(e => e.m > 2).length / a.length * 10) : 0; const R = TAGS.map((t, i) => { const a = L.filter(e => e.t.includes(i)), b = L.filter(e => !e.t.includes(i)); return { t, n: a.length, a: good(a), b: good(b) }; }).filter(r => r.n >= 8 && Math.abs(r.a - r.b) >= 2).sort((x, y) => (y.a - y.b) - (x.a - x.b)).slice(0, 4);
+  pat.innerHTML = `<h2>What goes with good days</h2><ul class="pat">${R.map(r => `<li><b>${r.t}: ${r.a} in 10 are good</b><span>${r.b} in 10 without it</span></li>`).join('')}</ul><p class="hint">From the last 3 months. It shows what happens together, not why.</p>`; }
+cal.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sel = sel === b.dataset.k ? null : b.dataset.k; const k = b.dataset.k; draw(); cal.querySelector(`[data-k="${k}"]`).focus({ preventScroll: true }); if (sel && innerWidth <= 860) one.scrollIntoView({ block: 'nearest' }); });
+one.addEventListener('click', e => { if (e.target.closest('[data-x]')) { const k = sel; sel = null; draw(); cal.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); } });
+prev.onclick = () => { off--; sel = null; draw(); }; next.onclick = () => { off++; sel = null; draw(); }; view.addEventListener('ui:change', e => { view_ = e.detail.value; draw(); });
+function start() { log = seed(ui.state === 'first-week' ? 5 : 361); off = 0; sel = null; old = null; view_ = ui.state === 'year' ? 'year' : 'month'; view.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view_)); if (ui.state !== 'first-week') { log['2026-12-25'] = { m: 4, t: [4, 2] }; log['2026-12-17'] = { m: 1, t: [5] }; } if (ui.state === 'logged') { log[iso(T)] = { m: 3, t: [1, 2] }; sel = '2026-12-25'; } drawAsk(); draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

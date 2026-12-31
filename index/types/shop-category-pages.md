@@ -73,6 +73,6 @@ Entrances such as "Too hot at night" or "Guest room" stand beside the usual grou
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shop-category-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.json

@@ -3,7 +3,7 @@
 
 First say where the picture will go; then see only those that fit, as they will be cut.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Other libraries ask what the picture shows and let people find out later that it is too small, cut badly or no longer allowed. This one asks where it will go and for how long, then shows each picture as it will be cut. The closest things are filters for smallest size or for shape. It could fail if a team has no fixed places, if the place list is out of date, or if people only want to browse.

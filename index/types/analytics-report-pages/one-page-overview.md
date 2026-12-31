@@ -3,7 +3,7 @@
 
 Figures, one chart and four ranked lists. Press a row and the whole page follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and small teams who read the numbers themselves, without training

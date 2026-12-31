@@ -4,7 +4,7 @@
 Make a web page without code, and put it online.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder, page tree, site map, sitemap editor, site structure, pages panel, draft and published pages, reorder pages, hide page from menu, block inserter, block picker, add block, insert block, component picker, plus button between blocks.
+9 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder, page tree, site map, sitemap editor, site structure, pages panel, draft and published pages, reorder pages, hide page from menu, block inserter, block picker, add block, insert block, component picker, plus button between blocks, page structure, navigator, layers, layers panel, layer tree, list view, element tree, outline panel, document outline.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the site has many pages, and people ask what is online and where it is: **Page tree with publish state** (`page-tree`). One list shows order, menu and state. Every site builder needs it beside the editor.
 - If the pages exist, and people only change words and pictures: **Inline visual editing** (`inline-editing`). Nothing to learn, and the design cannot be broken.
 - If people add small parts in the middle of a page: **Block inserter** (`add-a-block`). The place is chosen first, and pictures show what each block is. Add it to any editor.
+- If parts sit inside columns and grids, and people cannot hit the one they mean: **Page structure tree (layers)** (`page-structure-tree`). Every part has a row, also hidden and nested ones. Add it beside any editor.
 - If designers want to place each part freely: **Drag-and-drop page builder** (`drag-and-drop-grid`). The only one with free placement. Plan for a second layout for phones.
 - If people get stuck on an empty page: **AI page generator** (`ai-page-draft`). It plans and writes the first version. Add it in front of another editor.
 - If pages are seen by many, or go live at a set time: **Publish checklist** (`publish-checklist`). It catches dead buttons and wrong dates. Add it to any editor.
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Publish checklist | Go live | A list of checks | Does not touch it | Very good | Low |
 | Block inserter | Add one part | The gap in the page | No | Good, a sheet from below | Medium |
 | Inline visual editing | Change words and pictures | The page itself | No | Very good | Medium |
+| Page structure tree (layers) | Find and move parts | A nested list of parts | No, it checks each move | Good, tree under the page | Medium |
 | Drag-and-drop page builder | Build and change | Parts on a grid | Yes, easily | Only the phone layout | Very high |
 | AI page generator | Start a page | A request and a draft | No | Good | Medium, plus running costs |
 | Side-by-side translation editor | Translate | Pairs of texts | Rarely, by long words | Good, one column | Medium |
@@ -58,17 +60,22 @@ Press the plus between two parts and pick a block by its picture. It lands right
 Press a text or picture on the finished page and change it right there. The design stays locked. Best for: Sites that a designer built and other people keep up to date: opening hours, prices of a sale, team pictures, a new sentence. Avoid when: People add and order whole parts of a page, or the same text appears on many pages.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/inline-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/inline-editing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/inline-editing.html)
 
-### 6. Drag-and-drop page builder (`drag-and-drop-grid`)
+### 6. Page structure tree (layers) (`page-structure-tree`)
+
+A nested list of every part of one page. Press a row to find that part, drag it to move it. Best for: Builders where parts sit inside parts: columns, grids, cards. It stands beside any editor as a second way to reach things. Avoid when: A page is a flat row of sections: then the plain list of a section builder says the same with less.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-structure-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/page-structure-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/page-structure-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/page-structure-tree.html)
+
+### 7. Drag-and-drop page builder (`drag-and-drop-grid`)
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones. Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages. Avoid when: Many people without an eye for layout edit the site, or most work is done on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/drag-and-drop-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/drag-and-drop-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/drag-and-drop-grid.html)
 
-### 7. AI page generator (`ai-page-draft`)
+### 8. AI page generator (`ai-page-draft`)
 
 Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up. Best for: The first version of a page, for people who stop at an empty one. Followed by one of the other editors. Avoid when: The page already exists and needs a small change, or every word has to be approved by a lawyer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/ai-page-draft.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/ai-page-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/ai-page-draft-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/ai-page-draft.html)
 
-### 8. Side-by-side translation editor (`translation-editor`)
+### 9. Side-by-side translation editor (`translation-editor`)
 
 Every text of the page in two columns: the original at the left, the translation at the right. Best for: Sites and shops in two or more languages, where a page changes after it was translated. Avoid when: The site has one language, or each country has its own pages with other content.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/translation-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/translation-editor.html)
@@ -86,6 +93,7 @@ Every text of the page in two columns: the original at the left, the translation
 - Generated text with dates, prices or quotes nobody gave. Mark the gap and ask.
 - Hidden and draft as one word. Say apart whether a page can be opened, and whether it is in the menu.
 - A new block that lands at the end of the page when people pressed plus in the middle.
+- A structure tree full of rows called Box and Column. Show the first words of the content, and let people name a box.
 
 ## Often used with it
 

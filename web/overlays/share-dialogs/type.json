@@ -3,7 +3,7 @@
   "name": "Sharing and access",
   "section": "overlays",
   "job": "Let the right people see or change something, and be sure nobody else can.",
-  "summary": "Invite people, choose who can open something, share a link, pass on a public page, or ask for access.",
+  "summary": "Invite people, choose who can open it, share a link or a dashboard, see what changed, or ask for access.",
   "usefulness": 68,
   "aka": [
     "share modal",
@@ -25,7 +25,15 @@
     "unique link per recipient",
     "tracked link",
     "inactive access",
-    "access expiry"
+    "access expiry",
+    "share dashboard dialog",
+    "publish dashboard",
+    "embed dashboard",
+    "public dashboard link",
+    "collaboration popover",
+    "who is here",
+    "shared item activity",
+    "recent changes popover"
   ],
   "tags": [
     "sharing",
@@ -33,7 +41,11 @@
     "roles",
     "guests",
     "links",
-    "privacy"
+    "privacy",
+    "dashboard",
+    "embed",
+    "presence",
+    "activity"
   ],
   "decide": [
     {
@@ -85,6 +97,16 @@
       "if": "Everybody may read it, like a help page or a job advert",
       "use": "publish-to-web",
       "because": "It shows the public page before it is public, and later edits stay private."
+    },
+    {
+      "if": "What you share is a dashboard or report with live figures",
+      "use": "share-a-dashboard",
+      "because": "People, link, embed and PDF differ in one thing that matters: whether figures stay new. It shows that, and lets you leave tiles out."
+    },
+    {
+      "if": "Several people work in it and ask what happened since they last looked",
+      "use": "people-and-recent-changes",
+      "because": "It answers who is here and what changed in one look, and leads to each place. Access is one press further."
     }
   ],
   "compare": {
@@ -187,6 +209,24 @@
         "Yes, unless a project lets them in",
         "The Share button",
         "Medium: needs last opened"
+      ],
+      "share-a-dashboard": [
+        "People, or anyone with the link",
+        "People yes, link no",
+        "By name, or only how often",
+        "Inside figures become public",
+        "Yes on People, no on link",
+        "The Share button",
+        "High: preview, embed, file"
+      ],
+      "people-and-recent-changes": [
+        "Shows who is in already",
+        "Yes, or a guest account",
+        "Yes, by name and time",
+        "People feel watched while reading",
+        "Yes, one level deeper",
+        "The faces in the page head",
+        "High: presence and change texts"
       ]
     }
   },
@@ -214,7 +254,9 @@
     "Marking outsiders only by their email address. A label Outside next to the name is seen, an address is not.",
     "Asking for a role before a person is chosen. Start with view and let the owner raise it.",
     "A row of ten brand icons in a share menu. Name three or four ways and put Copy first.",
-    "Writing Ana opened it when you only know that her link was used. Write Opened with Ana's link, or confirm the email address."
+    "Writing Ana opened it when you only know that her link was used. Write Opened with Ana's link, or confirm the email address.",
+    "Embedding a dashboard without saying that it makes the figures public.",
+    "A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place."
   ],
   "usedIn": [
     "file-managers",
@@ -230,7 +272,9 @@
     "multi-selects",
     "avatars",
     "dialogs",
-    "article-pages"
+    "article-pages",
+    "dashboards",
+    "change-history"
   ],
   "sources": [
     {
@@ -383,6 +427,46 @@
       "publisher": "Google",
       "howUsed": "The same idea for phone apps: permissions of unused apps are reset, and one switch exempts an app.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Public sharing",
+      "url": "https://www.metabase.com/docs/latest/embedding/public-links",
+      "publisher": "Metabase",
+      "howUsed": "A dashboard gets a public link or an iframe. Only administrators may make one.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dashboard subscriptions",
+      "url": "https://www.metabase.com/docs/latest/dashboards/subscriptions",
+      "publisher": "Metabase",
+      "howUsed": "Results of a dashboard also go out by email, to people without an account too.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Share dashboards and panels",
+      "url": "https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/",
+      "publisher": "Grafana",
+      "howUsed": "The ways to share: internal link, public link, snapshot, embed, PDF and picture.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Collaboration and sharing",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing",
+      "publisher": "Apple Human Interface Guidelines",
+      "howUsed": "The popover has three parts: the people, the app’s own part such as the latest updates, and a button to manage the shared file.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Find what’s changed in a file",
+      "url": "https://support.google.com/docs/answer/190843?hl=en",
+      "publisher": "Google Docs Editors Help",
+      "howUsed": "A dot marks that somebody changed the file since you last looked at it.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1664,6 +1748,250 @@
         "content",
         "crm",
         "analytics"
+      ]
+    },
+    {
+      "id": "share-a-dashboard",
+      "name": "Share a dashboard",
+      "usefulness": 48,
+      "origin": "sourced",
+      "idea": "Four tabs: people, public link, embed code, PDF. A picture shows what they will see.",
+      "bestFor": "Dashboards and reports with live figures that go to colleagues, clients, a website or a meeting",
+      "avoidWhen": "The thing shared is a document with nothing to leave out. Use the invite dialog or the share menu",
+      "tradeoffs": {
+        "gains": [
+          "All ways to share are in one place, with the question “does it stay up to date?” answered for each",
+          "Tiles with inside figures can be left out of the public version",
+          "The preview shows mistakes before anybody else sees them"
+        ],
+        "costs": [
+          "More to read than a plain share dialog",
+          "The preview has to be drawn for every setting",
+          "Public links on business figures need a rule from the administrator"
+        ]
+      },
+      "seenIn": [
+        "Grafana",
+        "Metabase"
+      ],
+      "spec": {
+        "anatomy": [
+          "Dialog, 860 px: title “Share ‘Website traffic’”, then the tabs People, Public link, Embed, PDF or picture",
+          "Left: the settings of the tab with one filled button (Invite, Copy, Copy code, Download)",
+          "Right, in every tab: “What they see”, a small picture of the dashboard, and one line on tiles, period and whether figures stay new",
+          "People: names, role, Invite, then who has access with a role menu, and a link that works only for them",
+          "Public link: a switch, the address with Copy, Period, Link ends, Tiles they see, how often it was opened, New address",
+          "Embed: Narrow, Medium or Wide, title on or off, the code",
+          "PDF or picture: file, page direction, tiles in the file"
+        ],
+        "flow": [
+          "Press Share: the People tab opens with the cursor in the field",
+          "Public link is off at first. The switch turns it on and shows the address and its settings",
+          "Untick a tile: it goes from the picture at once, and the rest moves up",
+          "Embed asks for the public link when it is off, with a button that turns it on right there",
+          "PDF or picture: Download makes a file with today’s figures",
+          "Turning the link off, a new address, a new role and removing somebody all have Undo"
+        ],
+        "behaviour": [
+          "The period of the page behind goes with the link: “Always the last 28 days”, or visitors may change it",
+          "Tiles marked as inside, here hours and cost, are left out of link, embed and file until somebody ticks them. A warning then says who sees them",
+          "People see all tiles, because they sign in",
+          "Embed and public link are one thing: the same address, tiles and end date. Off means both are off",
+          "A new address stops the old one, and with it every embedded copy. The message says so",
+          "The code holds width and height of the chosen size, with max-width 100%",
+          "A file does not change later and cannot be taken back. The tab says so beside the button",
+          "At least one tile has to stay"
+        ],
+        "states": [
+          "Default: People",
+          "Public link off: the picture is a lock and one sentence",
+          "Public link on",
+          "Hours made public: ticked, and seen in the picture",
+          "Embed, and Embed with the link off",
+          "PDF or picture",
+          "Not allowed: public links are switched off, who can switch them on, and what still works",
+          "Wrong address: “Use a full email address, such as name@company.example”"
+        ],
+        "keyboard": [
+          "Left and Right move between tabs",
+          "Enter takes the marked name, Backspace the last one off",
+          "Space turns the switch",
+          "Escape closes the dialog and goes back to Share"
+        ],
+        "phone": "A sheet from the bottom. The tabs stay on top, the settings follow, and the picture stands under them. Name, role and Invite take two lines.",
+        "a11y": [
+          "Tabs with the usual roles; each panel is named by its tab",
+          "The picture is hidden from screen readers. The line under it says the same and is announced when it changes",
+          "Focus starts in the name field on a computer and on the title on a phone",
+          "Outside is a word beside the name, not only a colour"
+        ],
+        "copy": [
+          "“Anyone with the link can view. No sign-in.”",
+          "“This link works only for these people”",
+          "“An embedded dashboard is public”",
+          "“The figures of today, 2:40 pm. A file does not change later”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same four tabs in a sheet; the file goes to the share sheet of the phone"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The PDF or picture arrives every Monday to people without an account"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The public link in full screen, with the period fixed"
+        }
+      ],
+      "alternatives": [
+        "people-and-roles",
+        "share-menu",
+        "publish-to-web",
+        "link-with-limits",
+        "report-library-pages/dashboards-list"
+      ],
+      "states": [
+        "default",
+        "link-off",
+        "link",
+        "hours-public",
+        "embed",
+        "embed-off",
+        "file",
+        "not-allowed",
+        "wrong-address"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
+        "projects",
+        "crm"
+      ]
+    },
+    {
+      "id": "people-and-recent-changes",
+      "name": "People and recent changes",
+      "usefulness": 44,
+      "origin": "sourced",
+      "idea": "Press the faces: who is here now, what changed since your last visit, who has access.",
+      "bestFor": "Documents, boards and plans that several people change on the same day",
+      "avoidWhen": "People seldom open the same thing, or need every change ever made. Link to a full history instead",
+      "tradeoffs": {
+        "gains": [
+          "Coming back takes one look: three changes, by whom and where",
+          "A press on a change leads to the place and shows what stood there before",
+          "It works after the sharing is done, when the share dialog has nothing more to say"
+        ],
+        "costs": [
+          "Changes must be written as sentences, not as saved versions",
+          "Needs to know when each person last looked",
+          "Some people do not want to be seen while reading"
+        ]
+      },
+      "seenIn": [
+        "Apple Notes and other apps with the Collaboration button",
+        "Google Docs (the mark on Last edit)"
+      ],
+      "spec": {
+        "anatomy": [
+          "In the page head, left of Share: the faces of those who are here with a dot, and the number of new changes",
+          "Panel, 380 px, under that button, in three parts",
+          "Here now: face, name, the part they are in, Go there",
+          "Changed since yesterday, 5:40 pm: who did what in one sentence, then time and part. Show earlier changes at the end",
+          "“7 people have access” and Copy link",
+          "One level deeper: who can open it, last seen, role menu, Add people",
+          "In the document: new passages have a pale background, headings show who is there"
+        ],
+        "flow": [
+          "Press the faces: the panel opens and the number stays until it is closed",
+          "Press a change: the panel closes, the page goes there, a frame marks the passage and the old text stands beside it, struck through",
+          "A bar at the bottom says “1 of 3. Malik, today, 2:31 pm” with arrows to the next change and a cross",
+          "Press Go there: the page goes to the part that person is in, marked for 2.5 seconds",
+          "Press “7 people have access” to change a role or remove somebody, with Undo. Back returns to the first level"
+        ],
+        "behaviour": [
+          "New means after you last closed the panel or left the document",
+          "Newest change first. Several small edits by one person in one place within ten minutes are one line",
+          "A change that comes in while the panel is open does not push the list. “1 more, show” appears in the heading of that part",
+          "Everything that was listed counts as seen when the panel closes. The passages stay marked until you leave",
+          "With nobody else here the button shows the last two visitors without a dot",
+          "Somebody who is removed also goes from Here now. Their changes stay",
+          "Only people who can edit may change access. Others see the list and whom to ask"
+        ],
+        "states": [
+          "Default: two here, three changes",
+          "Nobody here: “Only you”, and who was here last",
+          "Nothing new: when you last closed it, and earlier changes one press away",
+          "One change: the document with the frame and the bar",
+          "Access: the second level",
+          "View only: roles as words, no menus"
+        ],
+        "keyboard": [
+          "Enter on the faces opens the panel, Escape closes it",
+          "Tab goes through Go there and the changes; Enter opens a change",
+          "Enter on the arrows of the bar steps on, Escape ends it and goes back to the faces"
+        ],
+        "phone": "The panel is a sheet from the bottom. A press on a change closes it, so the passage is in view, and the bar at the bottom steps through the rest. Share keeps only its icon.",
+        "a11y": [
+          "The button is named in full: “People and changes: 2 here now, 3 new changes”",
+          "The panel is a dialog; focus starts on its title and goes back to the button",
+          "The old text is a real del element",
+          "A change that comes in is announced once"
+        ],
+        "copy": [
+          "“Malik raised Building and testing to $21,600.00”, not “Malik edited Price”",
+          "“Changed since yesterday, 5:40 pm” names the moment",
+          "“1 more, show”",
+          "“Only these people. Nobody else in the company can find it.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet from the bottom, then a bar that steps through the changes"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One message a day with the same sentences, each with a link to its place"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Malik changed the price” as a notification, nothing more"
+        }
+      ],
+      "alternatives": [
+        "change-history",
+        "sync-presence",
+        "people-and-roles",
+        "where-access-comes-from",
+        "notification-centres"
+      ],
+      "states": [
+        "default",
+        "nobody-here",
+        "nothing-new",
+        "one-change",
+        "access",
+        "view-only"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "projects",
+        "content",
+        "analytics",
+        "education"
       ]
     }
   ],

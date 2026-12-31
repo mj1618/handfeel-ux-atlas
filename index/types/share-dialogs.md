@@ -3,8 +3,8 @@
 
 Let the right people see or change something, and be sure nobody else can.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: share-dialogs/share-a-dashboard, share-dialogs/people-and-recent-changes.
+12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry, share dashboard dialog, publish dashboard, embed dashboard, public dashboard link, collaboration popover, who is here, shared item activity, recent changes popover.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If access also comes from folders, projects or teams: **Access by source** (`where-access-comes-from`). It shows every way in, so taking access away really works.
 - If lists of people grow for years and nobody cleans them up: **Access that pauses when unused** (`pauses-when-unused`). Access nobody uses pauses by itself. A wrong guess costs that person one press, so owners can leave it on.
 - If everybody may read it, like a help page or a job advert: **Publish to the web** (`publish-to-web`). It shows the public page before it is public, and later edits stay private.
+- If what you share is a dashboard or report with live figures: **Share a dashboard** (`share-a-dashboard`). People, link, embed and PDF differ in one thing that matters: whether figures stay new. It shows that, and lets you leave tiles out.
+- If several people work in it and ask what happened since they last looked: **People and recent changes** (`people-and-recent-changes`). It answers who is here and what changed in one look, and leads to each place. Access is one press further.
 
 ## Compare
 
@@ -30,8 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Share link with expiry and password | Whoever has the link | No | Times only, no names | The link is passed on | No, only everybody at once | The Share button | Medium |
 | Request access | People who ask, one by one | Yes | Yes, by name | Requests wait unanswered | No, only refuses a request | A page that will not open | Medium: both sides |
 | Access check in a message | The people you write to | Yes, or a guest account | Yes, by name | Access given in passing | Only right after sending | A message | High: needs live checks |
+| Share a dashboard | People, or anyone with the link | People yes, link no | By name, or only how often | Inside figures become public | Yes on People, no on link | The Share button | High: preview, embed, file |
 | Publish to the web | Everybody | No | Visits only | Private parts become public | No, only everybody at once | The Share or Publish button | High: a second version |
 | Separate link for each person | Whoever has a person's link | No | Whose link, not who | A link is passed on | Yes, one switch | The Share button | Medium |
+| People and recent changes | Shows who is in already | Yes, or a guest account | Yes, by name and time | People feel watched while reading | Yes, one level deeper | The faces in the page head | High: presence and change texts |
 | Access by source | Shows who is in already | Does not matter | Yes, by name | More detail than most need | Yes, closes every way in | Manage access | High: must work out rights |
 | Access that pauses when unused | People you name who use it | Yes, or a guest account | Yes, with the last day | Rare visitors get paused | Yes, unless a project lets them in | The Share button | Medium: needs last opened |
 
@@ -67,22 +71,32 @@ Somebody without access asks for it. The owner lets them in or says no. Best for
 Put a link in a message and see who cannot open it, before you send it. Best for: Products with messages, comments or email in them, where people share by sending a link. Avoid when: Your product does not know who gets the message, or everything is open to the whole team. In the test: It feels like ordinary mail that quietly notices a mistake before anybody else does.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/check-before-you-send.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/check-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/check-before-you-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/check-before-you-send.html)
 
-### 7. Publish to the web (`publish-to-web`)
+### 7. Share a dashboard (`share-a-dashboard`)
+
+Four tabs: people, public link, embed code, PDF. A picture shows what they will see. Best for: Dashboards and reports with live figures that go to colleagues, clients, a website or a meeting. Avoid when: The thing shared is a document with nothing to leave out. Use the invite dialog or the share menu.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-a-dashboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-a-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/share-a-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/share-a-dashboard.html)
+
+### 8. Publish to the web (`publish-to-web`)
 
 Make a public page from a private document, with a preview of what everybody will see. Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document. Avoid when: A few known people should read it. Use a link or an invitation. In the test: Reassuring: the page strangers get is on screen before anything is public.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/publish-to-web.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/publish-to-web.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/publish-to-web-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/publish-to-web.html)
 
-### 8. Separate link for each person (`link-per-person`)
+### 9. Separate link for each person (`link-per-person`)
 
 Everybody gets their own link. See whose was opened and switch off just one. Best for: Quotes, proposals, reports and applications that go to several people without an account. Avoid when: It goes to one person, or to a crowd. One link is enough then: link-with-limits. If you must prove who read it, let people sign in. In the test: Like a guest list. Whose copy was read is visible without a press, and one switch settles one person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-per-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-per-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/link-per-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/link-per-person.html)
 
-### 9. Access by source (`where-access-comes-from`)
+### 10. People and recent changes (`people-and-recent-changes`)
+
+Press the faces: who is here now, what changed since your last visit, who has access. Best for: Documents, boards and plans that several people change on the same day. Avoid when: People seldom open the same thing, or need every change ever made. Link to a full history instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-recent-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/people-and-recent-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/people-and-recent-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/people-and-recent-changes.html)
+
+### 11. Access by source (`where-access-comes-from`)
 
 Shows how each person gets in: added, through the project, or by working here. Best for: Files and records in folders, projects or teams, where people get access without being invited to the item. Avoid when: Access is only given person by person. A plain list says it all. In the test: The only one that ends the doubt. It says why somebody is in and what is left after each press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/where-access-comes-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/where-access-comes-from-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/where-access-comes-from.html)
 
-### 10. Access that pauses when unused (`pauses-when-unused`)
+### 12. Access that pauses when unused (`pauses-when-unused`)
 
 New idea, not seen in a product yet. Shows when each person last opened it. After 90 days without use, access pauses. Best for: Shared folders, projects, client spaces and reports that live for years and collect people. Avoid when: Access must end on a fixed day, as in a contract: use link-with-limits. Or people open it once a year and it has to work at once. In the test: The familiar list, but it tidies itself. The two headings answer who gets in without any thought.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/pauses-when-unused.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/pauses-when-unused.html)
@@ -101,6 +115,8 @@ New idea, not seen in a product yet. Shows when each person last opened it. Afte
 - Asking for a role before a person is chosen. Start with view and let the owner raise it.
 - A row of ten brand icons in a share menu. Name three or four ways and put Copy first.
 - Writing Ana opened it when you only know that her link was used. Write Opened with Ana's link, or confirm the email address.
+- Embedding a dashboard without saying that it makes the figures public.
+- A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place.
 
 ## Test results
 
@@ -142,6 +158,6 @@ Goals:
 
 ## Often used with it
 
-[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
+[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=share-dialogs. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.json

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About page in settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.frame { display: grid; grid-template-columns: 220px minmax(0, 640px); gap: var(--sp-12); max-width: 1000px; margin: 0 auto; padding: var(--sp-10) var(--sp-8); }
+.side p { margin: 0 0 var(--sp-3); padding-left: 10px; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0; }
+.now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-5) 0 var(--sp-6); }
+.now > div { flex: 1 1 220px; min-width: 0; } .now b { font-size: var(--fs-20); line-height: var(--lh-20); display: block; }
+.now p { margin: 2px 0 0; }
+section { margin-top: var(--sp-8); }
+.ui-dl--rows > div { align-items: center; min-height: 52px; }
+.legal .ui-list__row { width: 100%; }
+.crumb { display: none; }
+@media (max-width: 860px) {
+  .frame { display: block; padding: var(--sp-3) var(--sp-4) var(--sp-10); } .side { display: none; }
+  .crumb { display: inline-flex; margin-left: -10px; }
+  h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <aside class="side"><p class="ui-strong">Settings</p>
+    <nav aria-label="Settings"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#business"><span>Business</span></a></li>
+      <li><a class="ui-nav__item" href="#people"><span>People</span></a></li>
+      <li><a class="ui-nav__item" href="#invoices"><span>Invoices</span></a></li>
+      <li><a class="ui-nav__item" href="#billing"><span>Billing</span></a></li>
+      <li><a class="ui-nav__item" href="#about" aria-current="page"><span>About</span></a></li></ul></nav></aside>
+  <main>
+    <a class="ui-btn ui-btn--ghost crumb" href="#settings"><i data-ui-icon="chevron-left sm"></i>Settings</a>
+    <h1>About</h1>
+    <div class="now">
+      <div><b class="ui-num" id="ver">Harrow Books 8.42.1</b><p class="ui-muted" id="state" role="status">Up to date. Checked today at 9:02 am.</p></div>
+      <button class="ui-btn" id="check">Check for updates</button>
+    </div>
+
+    <div class="ui-heading ui-heading--rule"><h2>For support</h2><button class="ui-btn ui-btn--sm" id="copy"><i data-ui-icon="copy sm"></i>Copy all</button></div>
+    <dl class="ui-dl ui-dl--rows" id="facts"></dl>
+
+    <section class="legal">
+      <div class="ui-heading ui-heading--rule"><h2>Legal</h2></div>
+      <ul class="ui-list ui-list--flush" id="legal"></ul>
+    </section>
+    <p class="ui-small ui-muted">Harrow Software Pty Ltd, Melbourne</p>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="doc" aria-labelledby="doc-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="doc-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="doc-b"></div></dialog>
+
+<script>
+const APP = { name: 'Harrow Books', version: '8.42.1', released: '21 December 2026', build: '20261221.4', next: '8.43.0' };
+const DETAILS = [
+  ['Version', `${APP.name} ${APP.version}`],
+  ['Browser', 'Chrome 143 on macOS 26'],
+  ['Workspace ID', 'WS-40718'],
+  ['Time zone', 'Melbourne, GMT+11'],
+];
+const asText = (rows) => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+/* Copies, and says whether it worked: a browser can refuse. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the old way below */ }
+  const box = document.createElement('textarea');
+  box.value = text; box.className = 'ui-sr';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  const back = document.activeElement; box.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove(); back?.focus(); return ok;
+}
+/* The button answers where it was pressed, then turns back. */
+function answer(button, words, ms = 2500) {
+  button.dataset.words ??= button.innerHTML;
+  button.innerHTML = ui.icon('check', 'sm') + words; ui.say(words);
+  clearTimeout(button.timer); button.timer = setTimeout(() => { button.innerHTML = button.dataset.words; }, ms);
+}
+const $ = (id) => document.getElementById(id);
+const DOCS = [
+  ['Terms of service', 'Since 1 July 2026', ['You keep all rights to what you enter. We store it to run the service for you, and for nothing else.', 'You can cancel at any time. Your books stay readable for 90 days after that, and you can export them.']],
+  ['Privacy policy', 'Since 1 October 2026', ['We keep your name, your email address and what you enter in your books. It is stored in Sydney.', 'Ask privacy@harrowbooks.example for a copy of what we hold about you. You get it within 30 days.']],
+  ['Data processing agreement', 'Since 1 July 2026', ['For businesses that keep details of other people in Harrow Books. It counts as signed when you accept the terms.']],
+  ['Open source licences', '23 packages', ['Harrow Books is built with 23 open source packages. 12 use the MIT licence, 5 use Apache 2.0 and 6 use others.', 'Each package is listed with its authors and the full text of its licence.']],
+];
+$('legal').innerHTML = DOCS.map(([n, d], i) => `<li><button class="ui-list__row ui-list__row--link" data-doc="${i}"><span class="ui-list__main">${n}</span><span class="ui-list__end ui-muted ui-small">${d}${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('');
+$('legal').onclick = (e) => {
+  const b = e.target.closest('[data-doc]'); if (!b) return;
+  const [n, d, text] = DOCS[b.dataset.doc];
+  $('doc-t').textContent = n; $('doc-b').innerHTML = `<p class="ui-muted">${d}</p>${text.map((p) => `<p>${p}</p>`).join('')}`;
+  ui.open('doc', b);
+};
+let rows = [];
+function draw(state) {
+  const own = state === 'own-server';
+  rows = own ? [['App version', '8.42.1'], ['Server version', '8.39.0'], ['Server', 'books.pellrowe.example'], ...DETAILS.slice(1)] : DETAILS.slice(1);
+  if (state === 'update') ready();
+  if (own) { $('state').textContent = 'Your server is 3 versions behind. Ask Malik Osei to update it.'; $('check').hidden = true; }
+  $('facts').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd>${k === 'Workspace ID' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${v}" aria-label="Copy workspace ID"><i data-ui-icon="copy sm"></i></button>` : ''}</div>`).join('');
+}
+function ready() { $('state').textContent = 'Version 8.43.0 is ready. Reloading takes a few seconds.'; $('check').textContent = 'Reload to update'; $('check').classList.add('ui-btn--primary'); $('check').dataset.ready = '1'; }
+let found = false;
+$('check').onclick = () => {
+  const b = $('check'), update = b.dataset.ready; b.setAttribute('aria-busy', 'true');
+  if (!update) $('state').textContent = 'Checking for updates';
+  setTimeout(() => {
+    b.removeAttribute('aria-busy');
+    if (update) { APP.version = APP.next; DETAILS[0][1] = `${APP.name} ${APP.next}`; $('ver').textContent = DETAILS[0][1]; delete b.dataset.ready; found = true; b.classList.remove('ui-btn--primary'); b.textContent = 'Check for updates'; $('state').textContent = 'Up to date. Updated just now.'; }
+    else if (found) $('state').textContent = 'Up to date. Checked just now.';
+    else ready();
+  }, 900);
+};
+$('copy').onclick = async () => { const own = ui.state === 'own-server'; answer($('copy'), await copyText(asText(own ? rows : [DETAILS[0], ...rows])) ? 'Copied' : 'Not allowed by your browser'); };
+document.addEventListener('ui:state', () => draw(ui.state));
+</script>
+</body>
+</html>

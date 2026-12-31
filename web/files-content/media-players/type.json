@@ -3,7 +3,7 @@
   "name": "Audio and video players",
   "section": "files-content",
   "job": "Play sound or film, with controls, captions and a way back to where you stopped.",
-  "summary": "Video controls, captions, audio players, continue watching row and resume card.",
+  "summary": "Video controls, buttons over a picture, captions, audio players, continue watching row and resume card.",
   "usefulness": 47,
   "aka": [
     "video player",
@@ -24,7 +24,13 @@
     "resume shelf",
     "TV player controls",
     "podcast player",
-    "voice message player"
+    "voice message player",
+    "overlay controls",
+    "on-media controls",
+    "overlaid controls",
+    "floating controls",
+    "picture controls",
+    "auto-hide controls"
   ],
   "tags": [
     "video",
@@ -33,7 +39,10 @@
     "captions",
     "playback",
     "learning",
-    "media"
+    "media",
+    "picture",
+    "overlay",
+    "zoom"
   ],
   "decide": [
     {
@@ -50,6 +59,11 @@
       "if": "People watch on a phone, mostly from start to end",
       "use": "tap-controls",
       "because": "Big buttons in the middle, and nothing covers the picture in between."
+    },
+    {
+      "if": "It is a picture, a live view or a short silent clip and needs only a few buttons",
+      "use": "controls-over-the-picture",
+      "because": "No row and no time line: a few round buttons on the picture that fade."
     },
     {
       "if": "There is only sound: calls, podcasts, voice messages",
@@ -129,6 +143,13 @@
         "Goes on where you stopped",
         "Card fills the width",
         "Medium: store positions"
+      ],
+      "controls-over-the-picture": [
+        "Buttons on a picture",
+        "Corners only, then nothing",
+        "None: no time line",
+        "Shown on tap, swipe instead",
+        "Low; fading needs care"
       ]
     }
   },
@@ -167,7 +188,8 @@
     "menus",
     "dialogs",
     "toasts",
-    "loading"
+    "loading",
+    "file-viewers"
   ],
   "sources": [
     {
@@ -248,6 +270,14 @@
       "publisher": "Google",
       "howUsed": "A small player that goes on while people browse. Noted under smallVariations.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Overlaid controls",
+      "url": "https://developer.gnome.org/hig/patterns/controls/overlaid.html",
+      "publisher": "GNOME",
+      "howUsed": "Use them when fewer controls should show while nobody interacts; not where they hide what matters, such as image editing; show on pointer move or tap; attached to an edge or floating.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -939,6 +969,120 @@
         "education",
         "content",
         "hr"
+      ]
+    },
+    {
+      "id": "controls-over-the-picture",
+      "name": "Controls over a picture or video",
+      "usefulness": 41,
+      "idea": "A few round buttons float on the picture itself and fade when nobody uses them.",
+      "bestFor": "Pictures, slides, maps, live video and short silent clips that need two to six buttons and no time line.",
+      "avoidWhen": "People edit the picture or have to study all of it: buttons hide a part. Or there is a time line: use a control row.",
+      "tradeoffs": {
+        "gains": [
+          "The picture keeps all the room",
+          "The buttons are where the eyes already are",
+          "The same few buttons work for a photo, a clip or a live picture"
+        ],
+        "costs": [
+          "Hidden buttons are not found by everybody",
+          "They cover corners, where dates and logos often are",
+          "Fading needs care with keyboard, touch and screen readers"
+        ]
+      },
+      "seenIn": [
+        "GNOME (overlaid controls: shown on pointer move or tap, attached to an edge or floating)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The picture, whole, in a dark frame",
+          "Previous and next in the middle of the left and right edge",
+          "Position at the top left: “2 of 5”",
+          "A group at the bottom right: smaller, 100%, larger, full screen",
+          "Each group on its own dark round ground",
+          "A clip: pause and sound at the bottom left. A dark strip along the bottom when a name stands beside the buttons"
+        ],
+        "flow": [
+          "Move the pointer over the picture, tap it or press a key: the buttons are there",
+          "Press one, or use the picture: swipe or arrows for the next, double press to zoom, drag to move around in it",
+          "Stop: after 3 seconds they fade, and the pointer with them"
+        ],
+        "behaviour": [
+          "Three ways to show them. Fade: 3 seconds after the last movement, 0.6 seconds after the pointer has left. On tap: one tap shows, the next hides. Always there: for one to three buttons on a small picture",
+          "They never fade while the pointer is on one, while the keyboard focus is on one, or while a menu is open",
+          "If a button with the focus fades after a mouse press, the focus moves to the picture, so the keys go on working",
+          "A faded button cannot be pressed. A tap that brings the buttons back does nothing else",
+          "The ground behind the buttons is dark enough for any picture, 88% at least",
+          "Zoom from 100% to 400% in steps of 50. Dragging stops at the edge of the picture",
+          "At the first and last picture the arrow stays and is off, so nothing jumps",
+          "A clip starts without sound, goes round, and stands still for people who asked for less motion",
+          "Not over a picture that is being edited: the buttons would cover the result"
+        ],
+        "states": [
+          "default: buttons shown, second of five",
+          "hidden: only the picture",
+          "on-tap: hidden until tapped",
+          "zoomed: 200%, drag to move",
+          "last: next is off"
+        ],
+        "keyboard": [
+          "Left and Right: the picture before and after",
+          "Plus and minus: zoom. 0: all of it",
+          "F: full screen. Escape: back",
+          "Tab: goes through the buttons and keeps them shown"
+        ],
+        "phone": "Tap to show, tap again to hide. Buttons are 44 px. Smaller and larger go, because fingers pinch or press twice; the percentage stays.",
+        "a11y": [
+          "The picture can take the focus and has a name",
+          "The buttons come back on focus and stay",
+          "The new picture is announced with its place: “3 of 5”",
+          "Tab on the picture brings the buttons back and goes to the first one"
+        ],
+        "copy": [
+          "Name buttons by what they do: Next picture, Full screen",
+          "No words on the picture except the position"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Tap to show, swipe and pinch in place of buttons"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Any key of the remote shows them; arrows move, Back hides them"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "As on a phone, buttons near the thumbs"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Always there and larger, at most four"
+        }
+      ],
+      "alternatives": [
+        "tap-controls",
+        "video-controls-bar",
+        "file-viewers/picture-in-full",
+        "file-viewers/image-gallery-with-thumbnails"
+      ],
+      "states": [
+        "default",
+        "hidden",
+        "on-tap",
+        "zoomed",
+        "last"
+      ],
+      "height": 860,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

@@ -16,7 +16,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Sparkline `sparkline` | element | 68 | reviewed | `stat-tiles` | 0 of 5 | A tiny chart beside a figure or in a table cell, to show its course |
 | Period comparison chart `period-comparison-chart` | component | 66 | reviewed | `trend-charts` | 1 of 3 | This period drawn against the last one or the same time last year |
 | Pie and donut chart `pie-and-donut-chart` | component | 66 | built | `bar-share-charts` | 3 of 4 | Shares of one whole as slices |
-| Report page `report-page` | page | 66 | reviewed | `analytics-report-pages` | 1 of 5 | One report: settings on top, answer, chart, rows and totals |
+| Report page `report-page` | page | 66 | built | `analytics-report-pages` | 1 of 5 | One report: settings on top, answer, chart, rows and totals |
 | Attention cards and insights `attention-cards-and-insights` | section | 64 | reviewed | `attention-insights` | 7 of 7 | Tell people what to do next, and why, from their own data |
 | Stacked bar chart `stacked-bar-chart` | component | 64 | reviewed | `bar-share-charts` | 1 of 3 | Totals and what each is made of, side by side |
 | Bar list `bar-list` | component | 63 | reviewed | `bar-share-charts` | 1 of 3 | Ranked rows with the bar behind or under each name |
@@ -66,7 +66,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Funnels and retention page `funnels-and-retention-page` | page | 47 | built | `funnel-retention-charts` `analytics-screen` | 2 of 2 | Where people drop out, and who comes back |
 | Histogram `histogram` | component | 47 | built | `pattern-charts` | 1 of 4 | How often values fall in each range |
 | Phone dashboard `phone-dashboard` | screen | 47 | reviewed | `dashboards-on-phone` | 0 of 2 | Key figures in one column with room to press |
-| Report settings form `report-settings-form` | component | 47 | mapped |  | 0 of 3 | Choices to make before a report runs: dates, place, layout |
+| Report settings form `report-settings-form` | component | 47 | built | `analytics-report-pages` | 1 of 3 | Choices to make before a report runs: dates, place, layout |
 | Scatter plot `scatter-plot` | component | 47 | built | `pattern-charts` | 1 of 5 | See how two measures of many things relate |
 | Top N with others `top-n-with-others` | component | 47 | built | `bar-share-charts` | 1 of 3 | The largest few, with the rest summed as one bar |
 | Chart range slider `chart-range-slider` | element | 46 | reviewed | `trend-charts` | 1 of 2 | A small overview under the chart sets the part shown |
@@ -89,13 +89,13 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart builder `chart-builder` | screen | 42 | reviewed | `report-builders` | 0 of 7 | Pick data, chart type and looks |
 | Chart drill panel of records `chart-drill-panel-of-records` | section | 42 | built | `chart-controls` | 2 of 3 | The rows behind a point, without leaving the page |
 | Chart on a phone `chart-on-a-phone` | component | 42 | reviewed | `trend-charts-on-phone` | 0 of 3 | A chart sized and handled for a thumb |
-| Dashboards list `dashboards-list` | page | 42 | mapped |  | 0 of 3 | Find, star and file dashboards |
+| Dashboards list `dashboards-list` | page | 42 | built | `report-library-pages` | 1 of 3 | Find, star and file dashboards |
 | KPI scorecard `kpi-scorecard` | component | 42 | reviewed | `analytics-report-pages` | 1 of 3 | Measures in rows with goal, trend and light |
 | Range chart `range-chart` | component | 42 | built | `pattern-charts` | 0 of 3 | A band or bar from lowest to highest per day or item |
 | Running total chart `running-total-chart` | component | 42 | reviewed | `trend-charts-on-tv` | 0 of 3 | Adds up day by day against a plan or last year |
 | Satisfaction score chart `satisfaction-score-chart` | component | 42 | built | `bar-share-charts` | 1 of 3 | One score from promoters and critics, with its parts |
 | Selectable data tile `selectable-data-tile` | component | 42 | built | `chart-controls` | 1 of 1 | Number that also switches a chart line |
-| Share a dashboard `share-a-dashboard` | flow | 42 | mapped |  | 0 of 4 | Give view access, a link, a picture or an embed code |
+| Share a dashboard `share-a-dashboard` | flow | 42 | built | `share-dialogs` | 1 of 4 | Give view access, a link, a picture or an embed code |
 | What drove the change `what-drove-the-change` | section | 42 | built | `analytics-screen` | 1 of 3 | Splits a change into the parts that caused it |
 | Bubble chart `bubble-chart` | component | 40 | built | `pattern-charts` | 0 of 2 | Scatter plot with a third measure as size of the dot |
 | Chart scrubbing `chart-scrubbing` | element | 40 | reviewed | `trend-charts-on-phone` `two-finger-range-compare` | 0 of 3 | Slide a finger along the line to read each value |
@@ -103,7 +103,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Metric picker `metric-picker` | component | 40 | reviewed | `stat-tiles` | 1 of 3 | Choose which measure the chart shows |
 | Missing data on a chart `missing-data-on-a-chart` | element | 40 | built | `chart-parts` | 2 of 4 | Shows honestly where values are missing or not final |
 | Retention curve `retention-curve` | component | 40 | built | `funnel-retention-charts` | 1 of 2 | Share still active as time passes since the start |
-| Seller home page `seller-home-page` | page | 40 | mapped |  | 0 of 5 | A seller's or host's day: orders or arrivals, money and to-dos |
+| Seller home page `seller-home-page` | page | 40 | built | `app-home-pages` | 1 of 5 | A seller's or host's day: orders or arrivals, money and to-dos |
 | Shaded period on a chart `shaded-period-on-a-chart` | element | 40 | built | `chart-parts` | 1 of 3 | Marks a stretch of time that matters, such as a sale or an outage |
 | Threshold coloured line `threshold-coloured-line` | component | 40 | built | `chart-parts` | 1 of 2 | A line that changes colour where it goes past a limit |
 | Amount or share switch `amount-or-share-switch` | element | 39 | mapped |  | 0 of 2 | Show numbers or percent of the total |

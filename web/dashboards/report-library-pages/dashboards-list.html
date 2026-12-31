@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  body { background: var(--surface); } .ui-page { max-width: 1280px; margin: 0 auto; } h1:focus { outline: 0; }
+  .star { flex: none; color: var(--text-muted); } .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .bar .ui-control { width: 280px; } .bar__end { margin-left: auto; display: flex; gap: var(--sp-2); }
+  .which { margin-bottom: calc(var(--sp-2) * -1); }
+  /* the picture: the tiles of the dashboard, small */
+  .pic { display: block; width: 100%; background: var(--surface-2); border-radius: var(--r-sm); } .pic rect.t { fill: var(--surface); stroke: var(--line); stroke-width: .6; } .pic .n { fill: var(--text-muted); } .pic .b { fill: var(--c1); } .pic .l { fill: none; stroke: var(--c1); stroke-width: 1.6; stroke-linejoin: round; } .pic .r { fill: var(--line-press); }
+  /* rows */
+  .hold { position: relative; } .hold .ui-bulk { position: sticky; top: 0; z-index: 3; height: 40px; margin-bottom: -40px; } .hold thead th { height: 40px; }
+  .ui-table td { vertical-align: middle; } .ui-table tr[data-id] > td { padding-block: 7px; } tr.is-folder > td { background: var(--surface); height: 44px; } tr.is-in .item { padding-left: 28px; } tr.is-over > td { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .fold { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .fold small { color: var(--text-muted); font-size: var(--fs-13); } .fold .ui-icon:first-child { transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon:first-child { rotate: 90deg; } .fold .ui-icon { flex: none; color: var(--text-muted); }
+  .item { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .item .pic { flex: none; width: 72px; } .item__text { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; } .item__text a, .card a.nm { display: inline-block; color: inherit; font-weight: var(--fw-medium); text-decoration: none; padding: 2px 0; } .item__text a:hover, .card a.nm:hover { text-decoration: underline; text-underline-offset: 3px; } .item__text small, .card small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } mark { background: none; color: inherit; font-weight: var(--fw-strong); }
+  .t-check { width: 40px; } .t-who { width: 170px; } .t-day { width: 130px; } .t-end { width: 92px; } .ends { display: flex; justify-content: flex-end; } tr[draggable="true"] { cursor: default; } tr.is-held > td { background: var(--wash-2); }
+  .home { display: inline-flex; vertical-align: -3px; margin-left: 6px; color: var(--text-muted); }
+  /* cards */
+  .group { display: grid; gap: var(--sp-3); } .group + .group { margin-top: var(--sp-8); } .group > .fold { justify-self: start; width: auto; } .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--sp-6) var(--sp-5); }
+  .card { position: relative; display: grid; gap: var(--sp-2); align-content: start; min-width: 0; } .card .pic { border: 1px solid var(--line); border-radius: var(--r-md); box-sizing: border-box; } .card:hover .pic { border-color: var(--line-press); } .card__row { display: flex; align-items: flex-start; } .card__row > span { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; } .card a.nm::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .card a.nm:focus-visible { outline: 0; } .card a.nm:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; } .card .ui-btn { position: relative; z-index: 1; }
+  .nohit { display: grid; justify-items: start; gap: var(--sp-3); padding: var(--sp-8) 0; overflow-wrap: anywhere; } .nohit h2 { margin: 0; font-size: var(--fs-16); } .nohit p { margin: 0; }
+  /* one dashboard, opened */
+  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); } .tile { grid-column: span 3; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); min-width: 0; } .tile--n { grid-column: span 2; } .tile h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-medium); } .tile b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .tile svg { display: block; width: 100%; height: 160px; }  .tile .b { fill: var(--c1); } .tile .l { fill: none; stroke: var(--c1); stroke-width: 2; vector-effect: non-scaling-stroke; } .tile .r { fill: var(--line-press); }
+  @media (min-width: 861px) { .t-check .ui-check { opacity: 1; } }
+  @media (max-width: 1000px) { .t-open { display: none; } }
+  @media (max-width: 860px) { .t-who { width: 120px; } .ui-topbar .ui-truncate { padding-left: var(--sp-2); } }
+  @media (max-width: 640px) { #lib .ui-pagehead__title, #lib .ui-pagehead__actions { flex-basis: 100%; } #lib .ui-pagehead__actions > * { flex: 1; } .bar__end > .ui-btn { min-height: 42px; } .bar .ui-control { flex: 1 0 100%; width: auto; } .bar__end { margin: 0; width: 100%; } .bar__end > * { flex: 1; } .bar__end .ui-segment > button { flex: 1; min-height: 40px; } .hold .ui-bulk { height: auto; margin-bottom: 0; } .fold { min-height: 44px; } .tile, .tile--n { grid-column: 1 / -1; } .hold tbody tr.ui-row-x { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-3); } .card__row { flex-wrap: wrap; } .card__row > span { flex-basis: 100%; } .hold .ui-tablewrap thead { display: none; } .hold .ui-table, .hold tbody { display: block; } .hold tbody tr { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0; } .hold tbody td { display: block; border: 0; height: auto !important; padding: 0; background: none; } .hold tbody td.t-name, .hold tbody td.t-fold { flex: 1; min-width: 0; } .hold tbody td.t-end { width: auto; } .hold tbody td.t-check, .hold tbody td.t-who, .hold tbody td.t-day { display: none; } .hold .is-picking td.t-check { display: grid; place-items: center; width: 36px; } tr.is-in .item { padding-left: 0; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#lib">Skip to the dashboards</a>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#list"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Larkfield Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Orders</a><a class="ui-tab" href="#x" data-away>Products</a><a class="ui-tab" href="#x" data-away>Customers</a><a class="ui-tab" href="#x" data-away>Stock</a><a class="ui-tab" href="#x" data-away>Reports</a><a class="ui-tab" href="#list" aria-current="page">Dashboards</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4" aria-hidden="true">HF</span><span>Hana</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Larkfield Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="inbox"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="box"></i><span>Stock</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#list" data-ui-close aria-current="page"><i data-ui-icon="grid"></i><span>Dashboards</span></a></li></ul></div></dialog>
+
+<main class="ui-page" id="lib">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Dashboards</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="nf"><i data-ui-icon="folder-plus"></i>New folder</button><button class="ui-btn ui-btn--primary" type="button" id="nd"><i data-ui-icon="plus"></i>New dashboard</button></div></header>
+  <div class="ui-tabs which" role="group" aria-label="Which dashboards" id="which"></div>
+  <div class="bar" id="bar"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a dashboard" placeholder="Name, owner or tile" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button><kbd class="ui-kbd" aria-hidden="true">/</kbd></div><span class="ui-small ui-muted" id="n" role="status"></span>
+    <div class="bar__end"><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="sorts" data-ui-align="end"><i data-ui-icon="sort"></i><span data-ui-label>Name</span></button><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" value="list" aria-pressed="true"><i data-ui-icon="list sm"></i>List</button><button type="button" value="cards" aria-pressed="false"><i data-ui-icon="grid sm"></i>Cards</button></span></div></div>
+  <div class="hold"><div class="ui-bulk" id="bulk" hidden><b id="bulkn" role="status"></b><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" data-ui-menu="move" data-many>Move to folder</button><button type="button" class="ui-btn ui-btn--sm" id="bstar">Star</button><button type="button" class="ui-btn ui-btn--sm" id="bdel">Delete</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="bnone" aria-label="Select none"><i data-ui-icon="x sm"></i></button></div><div id="list"></div></div>
+</main>
+<main class="ui-page" id="one" hidden></main>
+
+<div class="ui-menu" id="sorts" popover aria-label="Sort by"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-sort="name"><i data-ui-icon="check"></i><span>Name</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="opened"><i data-ui-icon="check"></i><span>Last opened by you</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="changed"><i data-ui-icon="check"></i><span>Last changed</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Dashboard"></div>
+<div class="ui-menu ui-menu--sheet" id="fmore" popover aria-label="Folder"></div>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move to folder"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="ask"><form method="dialog" id="askform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="askin">Name</label><input class="ui-input" id="askin" autofocus autocomplete="off" aria-describedby="aske"><p class="ui-error" id="aske" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="askgo"></button></div></form></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ME = 'Hana Fujimoto', T0 = ui.date.today();
+/* tiles: n a figure, l a line, b bars, h ranked bars. The days are days ago. */
+const D = [
+  ['glance', 'Shop at a glance', '', ME, 0, 3, 1, 'n:Sales today:$9,860|n:Orders today:74|n:Parcels to send:23|l:Sales, last 28 days|h:Sales by shop'],
+  ['xmas', 'Christmas 2026', '', 'Priya Nair', 1, 1, 1, 'n:Sales since 1 December:$301,900|n:Last Christmas:$286,400|l:Sales by day|b:Orders by week|h:Best gifts'],
+  ['all', 'All shops this week', 'shops', 'Priya Nair', 0, 12, 1, 'n:Sales this week:$71,480|n:Week before:$64,920|b:Sales by day|h:Sales by shop'],
+  ['carlton', 'Carlton today', 'shops', 'Joel Adeyemi', 3, 40, 0, 'n:Sales today:$3,120|n:Orders:29|l:Sales by hour|h:Best sellers'],
+  ['geelong', 'Geelong today', 'shops', 'Joel Adeyemi', 9, 40, 0, 'n:Sales today:$2,210|n:Orders:18|l:Sales by hour|h:Best sellers'],
+  ['ballarat', 'Ballarat today', 'shops', 'Joel Adeyemi', 21, 40, 0, 'n:Sales today:$1,540|n:Orders:12|l:Sales by hour|h:Best sellers'],
+  ['hobart', 'Hobart today', 'shops', 'Joel Adeyemi', null, 6, 0, 'n:Sales today:$1,180|n:Orders:9|l:Sales by hour|h:Best sellers'],
+  ['web', 'Website visits and sales', 'online', ME, 0, 5, 1, 'n:Visits:118,595|n:Conversion rate:2.4%|l:Visits by day|h:Visits by source|b:Orders by week'],
+  ['checkout', 'Checkout problems', 'online', ME, 4, 14, 0, 'n:Payments refused:38|n:Baskets left:64%|b:Refused by day|h:Reason'],
+  ['delivery', 'Delivery times by state and carrier, with late and returned parcels', 'online', 'Tomas Ruiz', 13, 33, 0, 'n:Average days:3.2|n:Late parcels:17|h:Days by state|l:Late by day'],
+  ['mail', 'Newsletter results', 'online', 'Priya Nair', 27, 20, 0, 'n:Readers:12,480|n:Opened:41%|b:Sales by issue|l:New readers'],
+  ['cash', 'Cash this month', 'money', 'Mei Castellano', 6, 2, 0, 'n:In the bank:$48,210|n:Due out by Thursday:$18,640|l:Balance by day|b:In and out'],
+  ['bills', 'Bills to pay', 'money', 'Mei Castellano', 12, 9, 0, 'n:To pay:$22,380|n:Late:$1,240|h:By supplier'],
+  ['margin', 'Gross margin', 'money', 'Mei Castellano', 30, 25, 0, 'n:Margin:46.2%|n:Last month:45.1%|l:Margin by week|h:By product group'],
+  ['low', 'Low stock', 'stock', 'Tomas Ruiz', 2, 8, 0, 'n:To reorder:23|n:Out of stock:4|h:Days left'],
+  ['ware', 'Warehouse screen', 'stock', 'Tomas Ruiz', null, 61, 0, 'n:To pack:23|n:Packed today:51|b:Packed by hour']
+].map(([id, name, folder, owner, opened, changed, star, t]) => ({ id, name, folder, owner, opened, changed, star: !!star, tiles: t.split('|').map((x) => { const [kind, title, v] = x.split(':'); return { kind, title, v }; }) }));
+let F = [{ id: 'money', name: 'Money', lock: 'Mei Castellano' }, { id: 'online', name: 'Online' }, { id: 'shops', name: 'Shops' }, { id: 'stock', name: 'Stock' }];
+let items = [...D], view = 'list', which = 'all', sort = 'name', open = new Set(['shops', 'online']), picked = new Set(), startPage = 'glance', target = null, asking = null, backTo = 0;
+const get = (id) => items.find((d) => d.id === id), folder = (id) => F.find((f) => f.id === id), fixed = (d) => folder(d.folder)?.lock;
+const day = (n) => n == null ? 'Never' : n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ui.date.text(ui.date.addDays(T0, -n), false);
+
+/* ---- the picture is drawn from the tiles, so two dashboards look as different as they are ---- */
+const seed = (s) => { let a = [...s].reduce((x, c) => x * 31 + c.charCodeAt(0) >>> 0, 7); return () => (a = a * 1664525 + 1013904223 >>> 0) / 4294967296; };
+function marks(kind, key, x, y, w, h) {
+  const r = seed(key + kind); if (kind === 'l') return `<path class="l" d="M${Array.from({ length: 9 }, (_, i) => `${(x + w * i / 8).toFixed(1)} ${(y + h * (.85 - .75 * r() * (.4 + i / 13))).toFixed(1)}`).join('L')}"/>`;
+  if (kind === 'b') return Array.from({ length: 7 }, (_, i) => { const v = h * (.3 + .7 * r()); return `<rect class="b" x="${(x + w / 7 * i).toFixed(1)}" y="${(y + h - v).toFixed(1)}" width="${(w / 7 * .7).toFixed(1)}" height="${v.toFixed(1)}"/>`; }).join('');
+  let v = 1; return Array.from({ length: 5 }, (_, i) => { const s = `<rect class="${'b'}" x="${x}" y="${(y + h / 5 * i).toFixed(1)}" width="${(w * v).toFixed(1)}" height="${(h / 5 * .6).toFixed(1)}"/>`; v *= .6 + r() * .3; return s; }).join('');
+}
+function pic(d) {
+  const n = d.tiles.filter((t) => t.kind === 'n'), c = d.tiles.filter((t) => t.kind !== 'n'), w = (152 - 4 * (n.length - 1)) / n.length; let s = '';
+  n.forEach((t, i) => { const x = 4 + i * (w + 4); s += `<rect class="t" x="${x}" y="4" width="${w}" height="20" rx="1.5"/><rect class="r" x="${x + 5}" y="8" width="${w * .4}" height="2.4"/><rect class="n" x="${x + 5}" y="14" width="${Math.min(w * .62, 4 + t.v.length * 4)}" height="5"/>`; });
+  const h = c.length > 2 ? 32 : 68; c.forEach((t, i) => { const half = c.length > 1 && !(c.length === 3 && i === 2), W = half ? 74 : 152, x = half ? 4 + (i % 2) * 78 : 4, y = 28 + (i > 1 ? 36 : 0); s += `<rect class="t" x="${x}" y="${y}" width="${W}" height="${h}" rx="1.5"/><rect class="r" x="${x + 5}" y="${y + 4}" width="26" height="2.4"/>${marks(t.kind, d.id + t.title, x + 5, y + 10, W - 10, h - 14)}`; });
+  return `<svg class="pic" viewBox="0 0 160 100" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---- the list ---- */
+const query = () => $('q').value.trim();
+const inTab = (d) => which === 'all' || (which === 'starred' ? d.star : d.owner === ME);
+const hitTile = (d, q) => q && !ui.matches(`${d.name} ${d.owner} ${folder(d.folder)?.name ?? ''}`, q) ? d.tiles.find((t) => ui.matches(t.title, q)) ?? (ui.matches(`${d.name} ${d.owner} ${d.tiles.map((t) => t.title).join(' ')}`, q) ? d.tiles[0] : null) : null;
+const fits = (d, q) => !q || ui.matches(`${d.name} ${d.owner} ${folder(d.folder)?.name ?? ''} ${d.tiles.map((t) => t.title).join(' ')}`, q);
+const by = (a, b) => (sort === 'name' ? 0 : (a[sort] ?? 999) - (b[sort] ?? 999)) || a.name.localeCompare(b.name);
+const starBtn = (d) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon star" data-star="${d.id}" aria-pressed="${d.star}" aria-label="Star ${esc(d.name)}"><i data-ui-icon="star"></i></button>`;
+const moreBtn = (d) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${d.id}" aria-label="More for ${esc(d.name)}"><i data-ui-icon="more"></i></button>`;
+const home = (d) => d.id === startPage ? `<span class="home" role="img" aria-label="Your start page" data-ui-tip="Your start page">${ui.icon('home', 'sm')}</span>` : '';
+const second = (d, flat, q) => { const t = hitTile(d, q); return t ? `Tile: ${ui.mark(t.title, q)}` : `${flat ? `${esc(folder(d.folder)?.name ?? 'No folder')}, ` : ''}${d.tiles.length} tiles`; };
+function row(d, flat = false, q = '') {
+  return `<tr data-id="${d.id}" draggable="${!fixed(d)}" class="${!flat && d.folder ? 'is-in' : ''}" ${picked.has(d.id) ? 'aria-selected="true"' : ''}><td class="t-check">${fixed(d) ? '' : `<input class="ui-check" type="checkbox" data-pick="${d.id}" ${picked.has(d.id) ? 'checked' : ''} aria-label="Select ${esc(d.name)}">`}</td><td class="t-name"><div class="item">${pic(d)}<span class="item__text"><span><a href="#d=${d.id}" draggable="false">${ui.mark(d.name, q)}</a>${home(d)}</span><small>${second(d, flat, q)}</small></span></div></td><td class="t-who">${d.owner === ME ? 'You' : ui.mark(d.owner, q)}</td><td class="t-day">${day(d.changed)}</td><td class="t-day t-open">${day(d.opened)}</td><td class="t-end"><span class="ends">${starBtn(d)}${moreBtn(d)}</span></td></tr>`;
+}
+const card = (d, flat = false, q = '') => `<article class="card" data-id="${d.id}">${pic(d)}<div class="card__row"><span><span><a class="nm" href="#d=${d.id}">${ui.mark(d.name, q)}</a>${home(d)}</span><small>${second(d, flat, q)}, ${d.owner === ME ? 'yours' : esc(d.owner)}</small></span>${starBtn(d)}${moreBtn(d)}</div></article>`;
+const foldBtn = (f, n) => `<button type="button" class="fold" data-fold="${f.id}" aria-expanded="${open.has(f.id)}">${ui.icon('chevron-right', 'sm')}${ui.icon('folder')}<b>${esc(f.name)}</b><small>${n || 'Empty'}</small>${f.lock ? `<span class="home" role="img" aria-label="Only ${esc(f.lock)} can change it" data-ui-tip="Only ${esc(f.lock)} can change it">${ui.icon('lock', 'sm')}</span>` : ''}</button>`;
+function draw(focus) {
+  const q = query(), flat = !!q || which !== 'all', list = items.filter((d) => inTab(d) && fits(d, q)).sort(by), fs = [...F].sort((a, b) => a.name.localeCompare(b.name)), loose = list.filter((d) => !d.folder);
+  const tabs = [['all', 'All', items.length], ['starred', 'Starred', items.filter((d) => d.star).length], ['mine', 'Yours', items.filter((d) => d.owner === ME).length]];
+  $('which').innerHTML = tabs.map(([k, name, n]) => `<button type="button" class="ui-tab" data-which="${k}" aria-pressed="${which === k}" ${which === k ? 'aria-current="true"' : ''}>${name} <span class="ui-tab__n">${n}</span></button>`).join('');
+  $('n').textContent = q ? `${list.length} of ${items.filter(inTab).length}` : ''; $('bar').hidden = $('which').hidden = !items.length;
+  if (!items.length) { $('list').innerHTML = `<div class="ui-empty">${ui.art('box')}<h3>No dashboards yet</h3><p>A dashboard keeps the figures you look at together on one page. Start with one, folders can wait.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-start>Start from “Shop at a glance”</button></div></div>`; }
+  else if (!list.length) $('list').innerHTML = q ? `<div class="nohit"><h2>No dashboard for “${esc(q)}”</h2><p class="ui-muted">Looked in names, owners, folders and tiles${which === 'all' ? '' : `, only under ${which === 'mine' ? 'Yours' : 'Starred'}`}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-clear>Show all dashboards</button></div></div>` : `<div class="nohit"><h2>${which === 'starred' ? 'Nothing starred' : 'You have not made one yet'}</h2><p class="ui-muted">${which === 'starred' ? 'Press the star beside a dashboard to keep it here.' : 'New dashboards you make are listed here.'}</p><button class="ui-btn" type="button" data-clear>Show all dashboards</button></div>`;
+  else if (view === 'cards') $('list').innerHTML = flat ? `<div class="cards">${list.map((d) => card(d, true, q)).join('')}</div>` : (loose.length ? `<section class="group" aria-label="No folder"><div class="cards">${loose.map((d) => card(d)).join('')}</div></section>` : '') + fs.map((f) => { const l = list.filter((d) => d.folder === f.id); return `<section class="group" aria-label="${esc(f.name)}">${foldBtn(f, l.length)}${open.has(f.id) && l.length ? `<div class="cards">${l.map((d) => card(d)).join('')}</div>` : ''}</section>`; }).join('');
+  else $('list').innerHTML = `<div class="ui-tablewrap ${picked.size ? 'is-picking' : ''}"><table class="ui-table"><thead><tr><th class="t-check"><span class="ui-sr">Select</span></th><th>Dashboard</th><th class="t-who">Owner</th><th class="t-day">Changed</th><th class="t-day t-open">You opened it</th><th class="t-end"><span class="ui-sr">Star and more</span></th></tr></thead><tbody>${flat ? list.map((d) => row(d, true, q)).join('') : loose.map((d) => row(d)).join('') + fs.map((f) => { const l = list.filter((d) => d.folder === f.id); return `<tr class="is-folder" data-folder="${f.id}"><td class="t-check"></td><td colspan="4" class="t-fold">${foldBtn(f, l.length)}</td><td class="t-end"><span class="ends">${f.lock ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="fmore" data-ui-align="end" data-fm="${f.id}" aria-label="More for the folder ${esc(f.name)}"><i data-ui-icon="more"></i></button>`}</span></td></tr>${open.has(f.id) ? l.map((d) => row(d)).join('') : ''}`; }).join('')}</tbody></table></div>`;
+  $('bulk').hidden = !picked.size || view === 'cards'; $('bulkn').textContent = `${picked.size} selected`; $('bstar').textContent = [...picked].every((id) => get(id)?.star) ? 'Take off star' : 'Star';
+  if (focus) (document.querySelector(focus) ?? $('h')).focus({ preventScroll: true });
+}
+
+/* ---- changing things. Everything can be undone, so nothing asks first ---- */
+function change(text, fn, focus) { const was = items.map((d) => ({ ...d })), wf = F.map((f) => ({ ...f })), ws = startPage, wo = new Set(open); fn(); draw(focus); ui.toast(text, { action: 'Undo', onAction() { items = was; F = wf; startPage = ws; open = wo; draw('#h'); } }); }
+const names = (ids) => ids.length === 1 ? `“${get(ids[0]).name.length > 40 ? get(ids[0]).name.slice(0, 38) + '…' : get(ids[0]).name}”` : `${ids.length} dashboards`;
+function moveTo(ids, fid) { const f = folder(fid); if (f?.lock) return ui.toast(`Only ${f.lock} can add to ${f.name}`); ids = ids.filter((id) => !fixed(get(id)) && get(id).folder !== fid); if (!ids.length) return; change(`${names(ids)} ${ids.length > 1 ? 'are' : 'is'} now ${f ? `in ${f.name}` : 'without a folder'}`, () => { for (const id of ids) get(id).folder = fid; if (fid) open.add(fid); picked.clear(); }, `[data-more="${ids[0]}"]`); }
+function remove(ids) { change(`${names(ids)} ${ids.length > 1 ? 'are' : 'is'} deleted`, () => { items = items.filter((d) => !ids.includes(d.id)); picked.clear(); }, '#h'); }
+function ask(title, value, go, taken, fn, by) { asking = { fn, taken }; $('askt').textContent = title; $('askin').value = value; $('askgo').textContent = go; $('aske').hidden = true; $('askin').removeAttribute('aria-invalid'); ui.open('ask', by); $('askin').select(); }
+$('askform').addEventListener('submit', (e) => { const n = $('askin').value.trim(), no = !n ? 'Give it a name' : asking.taken(n) ? `There is already one called ${n}` : ''; if (no) { e.preventDefault(); $('aske').hidden = false; $('aske').lastElementChild.textContent = no; $('askin').setAttribute('aria-invalid', 'true'); return; } const f = asking.fn; setTimeout(() => f(n)); });
+const newFolder = (then, by) => ask('New folder', '', 'Make folder', (n) => F.some((f) => f.name.toLowerCase() === n.toLowerCase()), (n) => { const id = 'f' + Date.now(); F.push({ id, name: n }); open.add(id); if (then) moveTo(then, id); else { which = 'all'; $('q').value = ''; draw(`[data-fold="${id}"]`); ui.toast(`The folder “${n}” is empty. Drag dashboards on to it, or use Move to folder.`); } }, by);
+$('nf').onclick = () => newFolder(null, $('nf'));
+$('nd').onclick = () => ui.toast('This opens the dashboard builder. This demo is about the list.');
+
+/* ---- menus ---- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-more],[data-fm],[data-many],[data-to-folder]'); if (!b) return;
+  if (b.dataset.more) { const d = target = get(b.dataset.more), l = fixed(d); target.ids = null; $('more').innerHTML = `<div class="ui-menu__label">${esc(d.name)}</div><button class="ui-menu__item" data-do="open"><i data-ui-icon="external"></i><span>Open</span></button><button class="ui-menu__item" data-do="home" role="menuitemcheckbox" aria-checked="${startPage === d.id}"><i data-ui-icon="home"></i><span>${startPage === d.id ? 'Is your start page' : 'Make it your start page'}</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Make a copy</span></button>${l ? `<div class="ui-menu__sep"></div><div class="ui-menu__label">Only ${esc(l)} can move or change it</div>` : `<button class="ui-menu__item" data-ui-menu="move" data-to-folder><i data-ui-icon="folder"></i><span>Move to folder</span></button><button class="ui-menu__item" data-do="name"><i data-ui-icon="edit"></i><span>Rename</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button>`}`; }
+  else if (b.dataset.fm) { target = folder(b.dataset.fm); const n = items.filter((d) => d.folder === target.id).length; $('fmore').innerHTML = `<button class="ui-menu__item" data-fdo="name"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item ui-menu__item--danger" data-fdo="del"><i data-ui-icon="trash"></i><span>Delete folder${n ? ', keep the dashboards' : ''}</span></button>`; }
+  else fillMove(b.hasAttribute('data-many') ? [...picked] : [target.id]);
+}, true);
+let moving = [];
+function fillMove(ids) { moving = ids; const now = new Set(ids.map((id) => get(id).folder)), at = (id) => now.size === 1 && now.has(id); $('move').innerHTML = `<div class="ui-menu__label">Move to</div>` + [...F].sort((a, b) => a.name.localeCompare(b.name)).map((f) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${at(f.id)}" data-move="${f.id}" ${f.lock ? 'aria-disabled="true"' : ''}><i data-ui-icon="${f.lock ? 'lock' : 'check'}"></i><span>${esc(f.name)}${f.lock ? `<small class="ui-muted" style="display:block">Only ${esc(f.lock)} can add here</small>` : ''}</span></button>`).join('') + `<button class="ui-menu__item" role="menuitemradio" aria-checked="${at('')}" data-move=""><i data-ui-icon="check"></i><span>No folder</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-new><i data-ui-icon="folder-plus"></i><span>New folder</span></button>`; }
+$('move').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-new')) return newFolder(moving, $('nf')); if (b.getAttribute('aria-disabled') !== 'true') { ui.hide($('move')); ui.hide($('more')); moveTo(moving, b.dataset.move); } });
+$('more').addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do, d = target; if (!k) return;
+  if (k === 'open') location.hash = `d=${d.id}`; if (k === 'del') { ui.hide($('more')); remove([d.id]); }
+  if (k === 'home') { ui.hide($('more')); change(startPage === d.id ? 'You start on this list again' : `You start on “${d.name}” from now on`, () => { startPage = startPage === d.id ? null : d.id; }, `[data-more="${d.id}"]`); }
+  if (k === 'copy') { ui.hide($('more')); const id = 'c' + Date.now(), f = fixed(d) ? '' : d.folder; change(`The copy is yours${fixed(d) ? '. It has no folder yet' : ''}`, () => { items.push({ ...d, id, name: `${d.name}, copy`, owner: ME, opened: null, changed: 0, star: false, folder: f }); }, `[data-more="${id}"]`); }
+  if (k === 'name') ask('Rename dashboard', d.name, 'Rename', (n) => items.some((x) => x !== d && x.name.toLowerCase() === n.toLowerCase()), (n) => change('The name is changed', () => { get(d.id).name = n; }, `[data-more="${d.id}"]`), document.querySelector(`[data-more="${d.id}"]`)); });
+$('fmore').addEventListener('click', (e) => { const k = e.target.closest('[data-fdo]')?.dataset.fdo, f = target; if (!k) return; ui.hide($('fmore'));
+  if (k === 'name') ask('Rename folder', f.name, 'Rename', (n) => F.some((x) => x !== f && x.name.toLowerCase() === n.toLowerCase()), (n) => change('The folder has a new name', () => { folder(f.id).name = n; }, `[data-fold="${f.id}"]`), document.querySelector(`[data-fm="${f.id}"]`));
+  else { const n = items.filter((d) => d.folder === f.id).length; change(`The folder ${f.name} is gone${n ? `. Its ${n} dashboards have no folder now` : ''}`, () => { for (const d of items) if (d.folder === f.id) d.folder = ''; F = F.filter((x) => x.id !== f.id); }, '#h'); } });
+
+/* ---- the page ---- */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-star],[data-fold],[data-which],[data-clear],[data-away],[data-start],[data-back],a[href="#list"]'); if (!t) return; const x = t.dataset;
+  if ('away' in x) { e.preventDefault(); ui.toast(`${t.textContent.trim()} is another page. This demo is about dashboards.`); return; }
+  if (t.matches('a[href="#list"]')) { e.preventDefault(); if (location.hash.startsWith('#d=')) history.pushState(null, '', '#list'); route(); return; }
+  if (x.star) { const d = get(x.star); d.star = !d.star; for (const b of document.querySelectorAll(`[data-star="${d.id}"]`)) b.setAttribute('aria-pressed', d.star); const n = document.querySelector('[data-which="starred"] .ui-tab__n'); if (n) n.textContent = items.filter((i) => i.star).length; ui.say(d.star ? 'Starred' : 'Star taken off'); } // the row stays where it is
+  if (x.fold) { open.has(x.fold) ? open.delete(x.fold) : open.add(x.fold); draw(`[data-fold="${x.fold}"]`); }
+  if (x.which) { which = x.which; picked.clear(); draw(`[data-which="${which}"]`); }
+  if ('clear' in x) { which = 'all'; $('q').value = ''; draw('#q'); } if ('start' in x) { items = [{ ...D[0], name: 'Shop at a glance', owner: ME, opened: null, changed: 0 }]; F = []; draw('.item a'); }
+});
+$('q').addEventListener('input', () => draw()); $('q').addEventListener('keydown', (e) => { const l = document.querySelector('.item a, .card a.nm'); if (e.key === 'Enter' && query() && l) l.click(); if (e.key === 'ArrowDown' && l) { e.preventDefault(); l.focus(); } if (e.key === 'Escape' && query()) { $('q').value = ''; draw(); } });
+$('list').addEventListener('keydown', (e) => { if (!['ArrowDown', 'ArrowUp'].includes(e.key) || !e.target.matches('a, .fold')) return; const l = [...$('list').querySelectorAll('.item a, .card a.nm, .fold')], i = l.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1); e.preventDefault(); (l[i] ?? (i < 0 ? $('q') : e.target)).focus(); });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; picked.clear(); draw(); });
+$('sorts').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (b) { sort = b.dataset.sort; draw(); } });
+$('list').addEventListener('change', (e) => { const id = e.target.dataset.pick; if (!id) return; e.target.checked ? picked.add(id) : picked.delete(id); draw(`[data-pick="${id}"]`); });
+$('bstar').onclick = () => { const on = $('bstar').textContent === 'Star', ids = [...picked]; change(on ? `${names(ids)} starred` : `Star taken off ${names(ids)}`, () => { for (const id of ids) get(id).star = on; picked.clear(); }, '#h'); };
+$('bdel').onclick = () => remove([...picked]); $('bnone').onclick = () => { picked.clear(); draw('#h'); };
+
+/* drag a row, or all selected rows, on to a folder */
+let held = null; const over = (r) => { for (const x of document.querySelectorAll('.is-over')) if (x !== r) x.classList.remove('is-over'); r?.classList.add('is-over'); };
+$('list').addEventListener('dragstart', (e) => { const r = e.target.closest?.('tr[data-id]'); if (!r) return; held = picked.has(r.dataset.id) ? [...picked] : [r.dataset.id]; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', names(held)); setTimeout(() => r.classList.add('is-held')); });
+$('list').addEventListener('dragover', (e) => { if (!held) return; const r = e.target.closest('tr'), fid = r?.dataset.folder ?? get(r?.dataset.id)?.folder; const f = fid && folder(fid); if (!f || f.lock) return over(null); e.preventDefault(); over(document.querySelector(`tr[data-folder="${fid}"]`)); });
+$('list').addEventListener('drop', (e) => { const r = document.querySelector('.is-over'); if (!held || !r) return; e.preventDefault(); const ids = held; held = null; moveTo(ids, r.dataset.folder); });
+document.addEventListener('dragend', () => { held = null; over(null); document.querySelector('.is-held')?.classList.remove('is-held'); });
+
+/* ---- one dashboard ---- */
+function route() {
+  const d = get(location.hash.match(/^#d=(.+)/)?.[1]), was = !$('one').hidden; if (d && !was) backTo = scrollY; $('lib').hidden = !!d; $('one').hidden = !d;
+  if (!d) { draw(); if (was) { scrollTo(0, backTo); (document.querySelector(`#list a[href="#d=${route.last}"]`) ?? $('h')).focus({ preventScroll: true }); } return; }
+  route.last = d.id; d.opened = 0; $('one').innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#list">Dashboards</a></li>${d.folder ? `<li><a href="#list">${esc(folder(d.folder).name)}</a></li>` : ''}</ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(d.name)}</h1>${starBtn(d)}</div><p class="ui-pagehead__lead">${d.owner === ME ? 'Yours' : `Made by ${esc(d.owner)}`}, figures from today, 6:00 am</p></header><div class="tiles">${d.tiles.map((t) => `<section class="tile tile--${t.kind}"><h2>${esc(t.title)}</h2>${t.v ? `<b>${esc(t.v)}</b>` : `<svg viewBox="0 0 400 160" preserveAspectRatio="none" role="img" aria-label="Chart of ${esc(t.title.toLowerCase())}">${marks(t.kind, d.id + t.title, 0, 6, 400, 148)}</svg>`}</section>`).join('')}</div>`; scrollTo(0, 0); $('one').querySelector('h1').focus();
+}
+addEventListener('popstate', route);
+
+const st = ui.state; if (st === 'cards') { view = 'cards'; for (const b of $('view').children) b.setAttribute('aria-pressed', b.value === 'cards'); }
+if (st === 'starred') which = 'starred'; if (st === 'searched') $('q').value = 'refused'; if (st === 'no-match') $('q').value = 'payroll'; if (st === 'selected') picked = new Set(['geelong', 'ballarat', 'checkout']); if (st === 'empty') { items = []; F = []; }
+draw(); if (location.hash.startsWith('#d=')) route();
+if (st === 'move-menu') addEventListener('load', () => { const b = document.querySelector('[data-more="checkout"]'); b.click(); setTimeout(() => $('more').querySelector('[data-to-folder]').click(), 80); });
+</script>
+</body>
+</html>

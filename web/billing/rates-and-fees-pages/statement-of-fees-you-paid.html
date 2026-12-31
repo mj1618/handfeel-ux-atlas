@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement of the fees you paid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+.month { display: flex; align-items: center; gap: var(--sp-1); margin-left: -8px; } .month h1 { font-size: var(--fs-16); margin: 0; min-width: 0; }
+.sum { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; font-weight: var(--fw-strong); margin: var(--sp-3) 0 0; font-variant-numeric: tabular-nums; }
+.sub { margin: var(--sp-1) 0 var(--sp-6); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; font-weight: var(--fw-regular); }
+thead th { color: var(--text-muted); font-size: var(--fs-13); border-bottom: 2px solid var(--text); padding-block: 6px; } .n { text-align: right; padding-left: var(--sp-5); white-space: nowrap; }
+tbody .n:last-child { font-weight: var(--fw-strong); }
+.open { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 24px; border-radius: var(--r-sm); } .open svg { flex: none; color: var(--text-muted); } .open[aria-expanded=true] svg { transform: rotate(90deg); } .open:hover span { text-decoration: underline; }
+.under td { padding: 0 0 var(--sp-3) 22px; } .under ul { list-style: none; margin: 0; padding: 0; } .under li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 6px 0; font-size: var(--fs-13); }
+tr.has > * { border-bottom-color: transparent; }
+.free { margin-top: var(--sp-6); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .open { min-height: 44px; } th, td { padding: 6px 0; } thead .rate, tbody .rate { display: none; } .sum { font-size: 36px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="month"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><h1 id="when"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+  <div aria-live="polite"><p class="sum" id="sum"></p><p class="ui-muted sub" id="sub"></p></div>
+  <table id="table"><thead><tr><th scope="col">Fee</th><th scope="col" class="n">Times</th><th scope="col" class="n rate">Rate</th><th scope="col" class="n">Paid</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="ui-muted free" id="free"></p>
+  <button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Download for your accountant</button>
+</main>
+<script>
+/* One price list for every option: [name, when it is charged, Starter, Business, Plus]. The account shown is Business. */
+const FEES = [
+  ['Account', [
+    ['Monthly fee', 'Taken on the 1st', '$0', '$12', '$35'],
+    ['Extra user', 'Each month, from the fourth person', '$5', '$4', 'Free'],
+    ['Paper statement', 'Each time one is posted', '$2.50', '$2.50', 'Free'],
+    ['Closing the account', '', 'Free', 'Free', 'Free']]],
+  ['Getting paid', [
+    ['Card in person', 'Tap, chip or phone', '1.6%', '1.4%', '1.2%'],
+    ['Card online, Australian', '', '1.9% + 30c', '1.7% + 30c', '1.5% + 30c'],
+    ['Card online, from abroad', '', '3.5% + 30c', '3.2% + 30c', '2.9% + 30c'],
+    ['Bank transfer to you', '', 'Free', 'Free', 'Free'],
+    ['Disputed card payment', 'Given back if you win', '$25', '$25', '$25']]],
+  ['Sending money', [
+    ['Bank transfer in Australia', 'Arrives the next business day', 'Free', 'Free', 'Free'],
+    ['Transfer in one minute', '', '$1', '50c', 'Free'],
+    ['Transfer abroad', 'Lowest fee on each transfer: $3', '0.9%', '0.6%', '0.4%'],
+    ['Direct debit that bounces', 'When there is not enough in the account', '$10', '$10', '$10']]],
+  ['Cards and cash', [
+    ['Paying by card in Australia', '', 'Free', 'Free', 'Free'],
+    ['Paying in another currency', 'Added to the card rate of the day', '2%', '1%', 'Free'],
+    ['Cash withdrawal in Australia', 'The machine may charge its own fee', '$2', '$2', 'Free'],
+    ['Cash withdrawal abroad', 'The machine may charge its own fee', '$5', '$4', '$4'],
+    ['Cash paid in', 'At any post office', '1%', '1%', '1%'],
+    ['New card', 'Lost, stolen or damaged', '$10', 'Free', 'Free']]],
+];
+const $ = (id) => document.getElementById(id);
+const price = (name) => FEES.flatMap((g) => g[1]).find((r) => r[0] === name)[3];
+/* [fee, times, paid, the largest: [day, what for, fee]] */
+const MONTHS = [
+  { name: 'September 2026', none: true, rows: [], free: '' },
+  { name: 'October 2026', rows: [['Card in person', 38, 61.74, [['23 Oct', 'Bellbird Primary School, $1,430.00', 20.02], ['8 Oct', 'Okafor and Daughters, $612.00', 8.57]]], ['Monthly fee', 1, 12, [['1 Oct', 'Business account', 12]]], ['Card online, Australian', 6, 9.41, [['14 Oct', 'Invoice INV-1987, $205.00', 3.79]]]], free: '34 bank transfers and 21 card payments' },
+  { name: 'November 2026', rows: [['Card in person', 42, 68.18, [['19 Nov', 'Bellbird Primary School, $1,780.00', 24.92], ['5 Nov', 'Margaux Oyelaran, $940.00', 13.16], ['27 Nov', 'Harbour Bakery, $412.50', 5.78]]], ['Card online, Australian', 9, 21.13, [['12 Nov', 'Invoice INV-2011, $480.00', 8.46], ['25 Nov', 'Invoice INV-2023, $240.00', 4.38]]], ['Monthly fee', 1, 12, [['1 Nov', 'Business account', 12]]], ['Direct debit that bounces', 1, 10, [['16 Nov', 'Metro Van Leasing, $389.00', 10]]], ['Transfer abroad', 1, 5.4, [['20 Nov', 'Lindqvist Lighting, $900.00', 5.4]]], ['Transfer in one minute', 3, 1.5, [['4 Nov', 'Malik Osei, $220.00', 0.5]]]], free: '41 bank transfers and 27 card payments' },
+  { name: 'December 2026', soFar: true, rows: [['Card in person', 31, 47.32, [['15 Dec', 'Bellbird Primary School, $1,100.00', 15.4]]], ['Monthly fee', 1, 12, [['1 Dec', 'Business account', 12]]], ['Card online, Australian', 4, 7.96, [['9 Dec', 'Invoice INV-2038, $210.00', 3.87]]]], free: '29 bank transfers and 18 card payments' },
+];
+let at = 2;
+const total = (m) => m.rows.reduce((n, r) => n + Math.round(r[2] * 100), 0) / 100;
+function draw(open) {
+  const m = MONTHS[at], sum = total(m), last = at ? total(MONTHS[at - 1]) : 0;
+  $('when').textContent = `Fees in ${m.name}`; $('prev').disabled = at === 0; $('next').disabled = at === MONTHS.length - 1;
+  $('sum').textContent = m.none ? 'No fees' : ui.money(sum);
+  $('sub').textContent = m.none ? 'Your account opened on 28 September. The first month is free.' : m.soFar ? `Until today, 28 December. All of November was ${ui.money(last)}.` : last ? `${ui.money(Math.abs(sum - last))} ${sum > last ? 'more' : 'less'} than in ${MONTHS[at - 1].name.split(' ')[0]}` : 'Your first full month';
+  $('table').hidden = $('csv').hidden = $('free').hidden = !!m.none;
+  $('rows').innerHTML = m.rows.map(([name, times, paid, top], i) => `<tr${i === open ? ' class="has"' : ''}><th scope="row"><button class="open" data-i="${i}" aria-expanded="${i === open}" aria-controls="u${i}">${ui.icon('chevron-right', 'sm')}<span>${name}</span></button></th><td class="n ui-num">${times}</td><td class="n ui-num rate">${price(name)}</td><td class="n ui-num">${ui.money(paid)}</td></tr><tr class="under" id="u${i}"${i === open ? '' : ' hidden'}><td colspan="4"><ul>${top.map(([d, what, fee]) => `<li><span class="ui-muted">${d}</span><span>${what}</span><span class="ui-num">${ui.money(fee)}</span></li>`).join('')}${times > top.length ? `<li><span></span><span class="ui-muted">${times - top.length} ${times - top.length === 1 ? 'other' : 'others'}</span><span class="ui-num ui-muted">${ui.money(paid - top.reduce((n, t) => n + t[2], 0))}</span></li>` : ''}</ul></td></tr>`).join('');
+  $('free').textContent = `Free: ${m.free}.`;
+}
+$('rows').onclick = (e) => { const b = e.target.closest('.open'); if (!b) return; const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.closest('tr').classList.toggle('has', on); $(`u${b.dataset.i}`).hidden = !on; };
+$('prev').onclick = () => { at -= 1; draw(); if (!at) $('next').focus(); };
+$('next').onclick = () => { at += 1; draw(); if (at === MONTHS.length - 1) $('prev').focus(); };
+$('csv').onclick = () => {
+  const m = MONTHS[at], a = document.createElement('a'), name = `fees-${m.name.toLowerCase().replace(' ', '-')}.csv`;
+  a.href = URL.createObjectURL(new Blob([['Fee,Times,Rate,Paid', ...m.rows.map((r) => `"${r[0]}",${r[1]},"${price(r[0])}",${r[2].toFixed(2)}`)].join('\n')], { type: 'text/csv' })); a.download = name; a.click(); ui.toast(`Downloaded ${name}`);
+};
+document.addEventListener('ui:state', () => { at = { 'no-fees': 0, 'this-month': 3 }[ui.state] ?? 2; draw(ui.state === 'row-open' ? 0 : -1); });
+</script>
+</body>
+</html>

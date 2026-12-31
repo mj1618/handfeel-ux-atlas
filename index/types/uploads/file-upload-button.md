@@ -3,7 +3,7 @@
 
 Press "Choose file"; the file and its actions take the button's place.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.

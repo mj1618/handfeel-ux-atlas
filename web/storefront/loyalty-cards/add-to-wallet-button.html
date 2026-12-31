@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add to wallet button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { max-width: 1160px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } figure { margin: 0; display: grid; gap: 10px; grid-template-rows: auto 1fr; } figcaption { font-size: var(--fs-13); color: var(--text-muted); }
+.box { display: grid; align-content: space-between; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; } .box h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+.wb { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 18px; border: 1px solid var(--strong); border-radius: 24px; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); cursor: pointer; } .wb:hover { background: color-mix(in oklab, var(--strong) 88%, var(--on-strong)); } .wb.is-in { background: var(--surface); color: var(--text); border-color: var(--line-press); } .wbs { display: grid; gap: 10px; }
+.mail { padding: 0; align-content: start; } .mail__head { padding: 14px 24px; border-bottom: 1px solid var(--line); } .mail__in { display: grid; gap: 16px; padding: 0 24px 24px; } .tick { color: var(--good); display: block; } .tick .ui-icon { width: 32px; height: 32px; }
+.pass h3 { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .pass .qr { width: 148px; }
+@media (max-width: 860px) { main { padding: 20px 16px 40px; } .forms { grid-template-columns: minmax(0, 440px); justify-content: center; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Add to wallet button</h1>
+  <div class="top"><span class="ui-small ui-muted" id="dev-l">Opened on</span><span class="ui-segment" role="group" aria-labelledby="dev-l" id="dev"><button type="button" data-value="iphone" aria-pressed="true">iPhone</button><button type="button" data-value="android" aria-pressed="false">Android</button><button type="button" data-value="other" aria-pressed="false">Computer</button></span></div>
+  <div class="forms" id="forms"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t">Add to your wallet?</h2></div>
+  <div class="ui-dialog__body" id="sheet-in"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes" autofocus>Add</button></div>
+</dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+const PASS = { card: ['Loyalty card', 'Northside Market', '1,240 points', 'Priya Raghunathan'], order: ['Ticket', 'Knife skills class', 'Sat 16 Jan, 10 am', 'Northside Market, upstairs. 2 people'], mail: ['Parking pass', 'Northside Market car park', '1 to 31 January', 'Any bay on level 2'] };
+let dev = 'iphone', inside = {}, cur = '';
+const NAME = { iphone: 'iPhone', android: 'Android' };
+const one = (id, d, long) => inside[id] ? `<button class="wb is-in" type="button" data-open="${id}">${icon('check')}In your wallet. Open</button>` : `<button class="wb" type="button" data-add="${id}">${icon('wallet')}Add to ${long ? `${NAME[d]} wallet` : 'wallet'}</button>`;
+const buttons = (id) => dev === 'other' ? (inside[id] ? one(id) : `<div class="wbs">${one(id, 'iphone', true)}${one(id, 'android', true)}</div>`) : one(id, dev);
+const draw = () => { $('#forms').innerHTML = `
+  <figure><figcaption>On the card or ticket itself</figcaption><div class="box"><div class="pass"><span class="pass__top"><b>Northside Market</b><small>1,240 points</small></span><span class="code">${qr('Code of the loyalty card')}</span><span>Priya Raghunathan</span></div>${buttons('card')}</div></figure>
+  <figure><figcaption>Right after buying</figcaption><div class="box"><div class="ui-stack"><span class="tick">${icon('check-circle')}</span><h2>You are booked</h2><dl class="ui-dl ui-dl--rows"><div><dt>Class</dt><dd>Knife skills</dd></div><div><dt>When</dt><dd>Sat 16 Jan, 10 am</dd></div><div><dt>Tickets</dt><dd>2</dd></div></dl></div><div class="wbs">${ui.state === 'by-itself' && inside.order ? `<p class="ui-small" role="status">Added to your wallet by itself. <button class="ui-link" type="button" data-out="order">Take it out</button></p>` : ''}${buttons('order')}<button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-pdf>Download PDF</button></div></div></figure>
+  <figure><figcaption>In the email</figcaption><div class="box mail"><div class="mail__head ui-two ui-two--wrap"><span>Your parking pass for January</span><small>parking@northside.example</small></div><div class="mail__in"><p>Hello Priya, your pass is ready. Hold it to the reader at the gate, on level 1 or 2.</p>${one('mail', dev === 'other' ? 'iphone' : dev, dev === 'other')}${dev === 'other' && !inside.mail ? one('mail', 'android', true) : ''}<p class="ui-small ui-muted">No wallet on your phone? <button class="ui-link" type="button" data-web style="min-height:24px">Open the pass in the browser</button></p></div></div></figure>`; };
+const again = (sel) => { draw(); $(sel)?.focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { add, open, out } = b.dataset;
+  if (add || open) { cur = add || open; const p = PASS[cur]; $('#sheet-t').textContent = open ? 'In your wallet' : 'Add to your wallet?'; $('#yes').hidden = !!open; $('#sheet .ui-dialog__foot [data-ui-close]').textContent = open ? 'Close' : 'Cancel'; $('#sheet-in').innerHTML = `<div class="pass"><span class="pass__top"><span>${p[0]}</span><small>${p[2]}</small></span><h3>${p[1]}</h3><span>${p[3]}</span><span class="code">${qr(`Code of ${p[1]}`)}</span></div>`; ui.open('sheet', b); }
+  if (out) { delete inside[out]; again(`[data-add="${out}"]`); ui.toast('Taken out of your wallet', { action: 'Undo', onAction() { inside[out] = true; draw(); } }); }
+  if ('pdf' in b.dataset) ui.toast('tickets-16-jan.pdf downloaded'); if ('web' in b.dataset) ui.toast('Opens the same pass as a web page with its code'); });
+$('#yes').addEventListener('click', () => { const y = $('#yes'); y.setAttribute('aria-busy', 'true'); setTimeout(() => { y.removeAttribute('aria-busy'); if (!$('#sheet').open) return; inside[cur] = true; ui.close('sheet'); again(`[data-open="${cur}"]`); ui.say('Added to your wallet'); }, 700); });
+$('#dev').addEventListener('ui:change', (e) => { dev = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; inside = s === 'added' ? { card: 1, order: 1, mail: 1 } : s === 'by-itself' ? { order: 1 } : {}; dev = s === 'both' ? 'other' : 'iphone'; $$('#dev button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === dev)); draw(); if (s === 'confirm') queueMicrotask(() => $('[data-add="card"]').click()); });
+</script>
+</body>
+</html>

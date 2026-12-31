@@ -85,3 +85,4 @@ One column: form, then the pictures two by two. After Make it scrolls to them. A
 - [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md): Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- Alternative to [Compare several versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/compare-versions.md) in App builders by prompt: One request gives three working versions side by side. Choose one and add parts of the others.

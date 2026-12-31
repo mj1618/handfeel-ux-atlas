@@ -106,7 +106,7 @@ One column. The video runs edge to edge under the bar and stays there while you 
 - [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
 - Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.
-- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- Alternative to [Course page with open curriculum](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/course-page-with-curriculum.md) in Course sales pages: Every week and lesson is listed with its length. Price and join button stay beside it.
 
 ## Tested by agents, not by people
 

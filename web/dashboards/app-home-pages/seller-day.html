@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller home page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; } h1:focus { outline: 0; }
+  .ui-main { min-height: 100dvh; } .ui-page { max-width: 1160px; } .ui-sidebar .ui-count { margin-left: auto; } .me { flex: 1; min-width: 0; }
+  .head { display: grid; gap: 4px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; } .head p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+  .jump { display: none; } #help { scroll-margin-top: 16px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); min-height: 36px; } .bar h2, .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar h2 small, .side h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 4px; } .part + .part { margin-top: var(--sp-8); }
+  .rows { list-style: none; margin: 0; padding: 0; } .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-4); min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); box-sizing: border-box; } .row__t { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; } .row__t a { color: inherit; font-weight: var(--fw-medium); text-decoration: none; justify-self: start; padding: 2px 0; } .row__t a:hover { text-decoration: underline; text-underline-offset: 3px; } .row__t small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row__t small.late { color: var(--bad); }
+  .row__e { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .row.is-done .row__t a { font-weight: var(--fw-regular); color: var(--text-muted); } .row__e .ok { display: inline-flex; align-items: center; gap: 4px; }
+  .soon { margin-top: var(--sp-5); } .soon summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); list-style: none; } .soon summary::-webkit-details-marker { display: none; } .soon summary .ui-icon { transition: rotate var(--dur-1); } .soon[open] summary .ui-icon { rotate: 90deg; } .soon summary small { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .more { margin-top: var(--sp-3); }
+  .help { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .help > li { display: grid; gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .help p { margin: 0; } .help b { font-weight: var(--fw-medium); } .help small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; display: block; } .help .soonest { color: var(--warn); font-weight: var(--fw-medium); } .help .ui-row { flex-wrap: wrap; } .help form { display: grid; gap: var(--sp-2); }
+  .cash { display: grid; gap: 2px; margin: var(--sp-2) 0 var(--sp-3); } .cash b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .cash span { color: var(--text-muted); font-size: var(--fs-13); } .side .ui-dl { font-size: var(--fs-14); }
+  .keep { display: grid; gap: var(--sp-4); margin: var(--sp-3) 0 0; padding: 0; list-style: none; } .keep li { display: grid; gap: 4px; } .keep div { display: flex; justify-content: space-between; gap: var(--sp-3); } .keep b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .keep small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .keep small.near { color: var(--warn); font-weight: var(--fw-medium); }
+  .meter { position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--text-muted); } .meter.near i { background: var(--warn); } .meter::after { content: ""; position: absolute; left: var(--goal); top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+  .ui-tabbar > a { position: relative; } .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 10px); }
+  @media (max-width: 1080px) { .jump { display: inline-flex; min-height: 24px; align-items: center; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 860px) { html { --bar-bottom: 72px; } .ui-page { padding-bottom: 96px; } .ui-topbar .ui-truncate { padding-left: var(--sp-2); } }
+  @media (max-width: 640px) { .bar .ui-btn--primary { width: 100%; } .soon summary { min-height: 44px; } .row__t a { min-height: 24px; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#h">Skip to the page</a>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <button class="ui-switcher" data-ui-menu="biz"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">B</span><span class="ui-switcher__text"><b data-biz></b><small class="ui-muted" data-kind></small></span><i data-ui-icon="up-down sm"></i></button>
+    <nav aria-label="Main" data-nav></nav>
+    <div class="ui-sidebar__end"><span class="ui-person me"><span class="ui-avatar ui-avatar--4" aria-hidden="true">TH</span><span class="ui-two"><span>Tamsin Hale</span><small>Owner</small></span></span></div>
+  </aside>
+  <main class="ui-main"><div class="ui-topbar"><button class="ui-switcher" data-ui-menu="biz" aria-label="Change business" style="width:auto"><span class="ui-switcher__text"><b data-biz></b></span><i data-ui-icon="up-down sm"></i></button></div>
+    <div class="ui-page"><header class="head"><h1 id="h" tabindex="-1">Monday 28 December</h1><p id="line" role="status"></p></header>
+      <div class="cols" id="cols"><div id="today"></div><div class="side" id="side"></div></div></div></main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabbar"></nav>
+<div class="ui-menu" id="biz" popover><button class="ui-menu__item" role="menuitemradio" data-pick="shop"><i data-ui-icon="check"></i><span>Brightwell Print<small class="ui-muted" style="display:block">Online shop</small></span></button><button class="ui-menu__item" role="menuitemradio" data-pick="host"><i data-ui-icon="check"></i><span>Brightwell Stays<small class="ui-muted" style="display:block">4 holiday flats</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title" data-biz></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><nav aria-label="All pages" data-nav></nav></div></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money, st = ui.state;
+/* A row goes through its steps one press at a time. The words after a step say what is true now. */
+const SHIP = [['Print label', 'Label printed'], ['Mark as sent', 'Sent']], IN = [['Send door code', 'Door code sent'], ['Mark as arrived', 'Arrived']], OUT = [['Mark as left', 'Left']];
+const o = (id, who, what, late = '') => ({ id, who, what, late, at: 0 });
+const SHOP = {
+  name: 'Brightwell Print', kind: 'Online shop', nav: [['Home', 'home'], ['Orders', 'inbox'], ['Messages', 'chat'], ['Products', 'tag'], ['Customers', 'users'], ['Payouts', 'bank'], ['Reviews', 'star']],
+  parts: [{ id: 'send', title: 'Send today', note: 'Courier at 3:00 pm', steps: SHIP, all: [(n) => `Print ${n === 1 ? 'the label' : `${n} labels`}`, (n) => `Mark ${n} as sent`], rows: [
+    o('#4183', 'Margaux Oyelaran', '2 posters A2, framed', 'Late, promised for Wed 23 Dec'), o('#4190', 'Bellbird Primary School', '40 certificates'), o('#4191', 'Dev Raman', '1 wall calendar 2027'), o('#4192', 'Harbour Dental Group', '250 appointment cards'), o('#4194', 'Ailsa McKinnon', '3 sets of greeting cards'), o('#4195', 'Maximiliana Featherstone-Papadopoulos', '1 poster A1 in a tube, with a gift message')] }],
+  soon: ['Tomorrow and Wednesday', '5 orders', [['Tue 29 Dec', 'Oliver Tran, 100 flyers'], ['Tue 29 Dec', 'Riverside Accounting, 500 envelopes'], ['Tue 29 Dec', 'Hana Sato, 2 posters A3'], ['Wed 30 Dec', 'Corner Books, 60 bookmarks'], ['Wed 30 Dec', 'Priyanka Venkataraghavan, 1 photo book']]],
+  help: [{ id: 'm', who: 'Rosa Quill', ask: 'Has my order left yet? I need it on Thursday.', small: 'Order #4176, sent on Wed 23 Dec', due: 'Answer by 1:20 pm', reply: 'Hello Rosa, it left on Wednesday and should be with you tomorrow.' },
+    { id: 'r', title: 'Tom Halloran wants to return a calendar', small: 'Order #4150, $38.00. “Two pages are printed twice.”', acts: [['Accept return', 'Return accepted. He gets a label by email'], ['Offer a new one', 'Offer sent. He can choose']] },
+    { id: 's', title: 'Black frame A3 is out of stock', small: '2 paid orders wait for it', acts: [['Order 20 more', 'Ordered. They arrive on Mon 4 Jan']] }],
+  cash: { next: 1284.5, when: 'Goes to your bank tomorrow', dl: [['Sales today', '$412.50'], ['Last Monday, same time', '$386.00'], ['Held for a return', '$38.00']] },
+  keep: [['Sent on time', '96%', 'At least 95%', 96, 95, '3 of 74 were late. One more and you are below'], ['Answered within 24 hours', '98%', 'At least 90%', 98, 90], ['Cancelled by you', '0.5%', 'At most 2%', 12.5, 50]],
+  line: (n, l) => n ? `<b>${n} ${n === 1 ? 'order' : 'orders'}</b> to send by 3:00 pm${l ? `, <span class="late">${l} late</span>` : ''}. ${st === 'payout-failed' ? '<span class="late">A payout came back.</span>' : `${money(1284.5)} arrives tomorrow.`}` : 'Everything for today is sent. The next orders are due tomorrow.'
+};
+const HOST = {
+  name: 'Brightwell Stays', kind: '4 holiday flats', nav: [['Home', 'home'], ['Bookings', 'inbox'], ['Messages', 'chat'], ['Calendar', 'calendar'], ['Places', 'building'], ['Payouts', 'bank'], ['Reviews', 'star']],
+  parts: [{ id: 'out', title: 'Leaving today', note: 'Until 10:00 am', steps: OUT, rows: [o('Harbour flat', 'Joel Adeyemi', '2 guests, stayed 3 nights. Cleaning at 10:30 am'), o('Garden flat', 'Clara Voss', '4 guests, stayed 5 nights. Cleaning at 12:00 pm')] },
+    { id: 'in', title: 'Arriving today', note: 'From 3:00 pm', steps: IN, all: [(n) => `Send ${n === 1 ? 'the door code' : `${n} door codes`}`], rows: [o('Harbour flat', 'Maximiliana Featherstone-Papadopoulos', '2 guests, 4 nights, until Fri 1 Jan'), o('Garden flat', 'Daniel Okafor', '3 guests, 2 nights, until Wed 30 Dec. Brings a dog')] }],
+  soon: ['Staying now and tomorrow', '2 bookings', [['Until Thu 31 Dec', 'Studio, Grace Whitlock, 1 guest'], ['Arrives tomorrow', 'Loft, Tomas Lindqvist, 2 guests']]],
+  help: [{ id: 'm', who: 'Daniel Okafor', ask: 'Our train is early. Can we come at 1:00 pm?', small: 'Garden flat, today. Cleaning ends at 2:00 pm', due: 'Answer by 11:00 am', reply: 'Hello Daniel, the flat is ready at 2:00 pm. You can leave your bags from 1:00 pm.' },
+    { id: 'b', title: 'Anna Kowal asks to book the Loft', small: 'Fri 8 to Sun 10 January, 2 guests, $420.00. Her dates are free', due: 'Answer by 4:00 pm', acts: [['Accept', 'Booked. Anna has been told'], ['Say no', 'Declined. Her dates stay free']] }],
+  cash: { next: 842, when: 'Goes to your bank tomorrow, for 2 stays', dl: [['Stays this month', '$5,960.00'], ['December last year', '$5,410.00'], ['Booked for January', '$3,280.00']] },
+  keep: [['Rating from guests', '4.8', 'At least 4.7', 90, 85, '61 reviews. The last three gave 5, 5 and 3'], ['Answered within 24 hours', '97%', 'At least 90%', 97, 90], ['Cancelled by you', '0%', 'At most 1%', 0, 50]],
+  line: () => { const out = left(HOST.parts[0]).length, inn = left(HOST.parts[1]).length; return out || inn ? `${[out && `<b>${out}</b> leaving`, inn && `<b>${inn}</b> arriving`].filter(Boolean).join(', ')} today. ${money(842)} arrives tomorrow.` : 'Everybody has left or arrived. One arrival tomorrow.'; }
+};
+let B = st === 'host' ? HOST : SHOP, all = false, soon = false, typed = {};
+const left = (p) => p.rows.filter((r) => r.at < p.steps.length);
+if (st === 'many') { const N = ['Acacia Florist', 'Eastside Dental', 'Fairview School', 'Greenhill Bakery', 'Iris Fenwick', 'Kwame Boateng', 'Lena Hartog', 'Marcus Webb', 'Noor Haddad', 'Pilar Ortega', 'Quentin Ashby', 'Ruth Adler'], W = ['100 flyers', '1 poster A2', '2 sets of greeting cards', '1 wall calendar 2027', '250 business cards']; for (let i = 0; i < 28; i++) SHOP.parts[0].rows.push(o(`#${4196 + i}`, N[i % 12], W[i % 5])); }
+if (st === 'all-done') { for (const r of SHOP.parts[0].rows) r.at = 2; SHOP.help = []; }
+if (st === 'payout-failed') SHOP.help.unshift({ id: 'p', bad: true, title: `Your payout of ${money(1284.5)} came back`, small: 'The bank did not accept the account on Thu 24 Dec. The money is safe with us.', acts: [['Check bank account', '']] });
+const fresh = st === 'first-day';
+
+const row = (p, r) => { const done = r.at >= p.steps.length, b = p.steps[r.at], was = r.at ? p.steps[r.at - 1][1] : ''; return `<li class="row${done ? ' is-done' : ''}"><span class="row__t"><a href="#x" data-away="${esc(r.who)}">${esc(r.who)}</a>${r.late && !done ? `<small class="late">${esc(r.late)}</small>` : ''}<small>${esc(r.id)}, ${esc(r.what)}</small></span><span class="row__e">${done || was ? `<span class="ok">${ui.icon('check', 'sm')}${was}</span>` : ''}${done ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back="${p.id}|${r.id}">Undo<span class="ui-sr">, ${esc(r.who)}</span></button>` : `<button class="ui-btn ui-btn--sm" type="button" data-step="${p.id}|${r.id}">${b[0]}<span class="ui-sr">, ${esc(r.who)}</span></button>`}</span></li>`; };
+function part(p) {
+  const l = left(p), low = Math.min(...l.map((r) => r.at)), same = l.filter((r) => r.at === low), word = l.length && p.all?.[low]?.(same.length), show = all ? p.rows : p.rows.slice(0, 10);
+  return `<section class="part" aria-labelledby="h-${p.id}"><div class="bar"><h2 id="h-${p.id}">${p.title} <small>${l.length ? `${l.length}, ${p.note.charAt(0).toLowerCase() + p.note.slice(1)}` : 'All done'}</small></h2>${word && same.length > 1 ? `<button class="ui-btn ui-btn--primary" type="button" data-all="${p.id}|${low}">${word}</button>` : ''}</div><ul class="rows">${show.map((r) => row(p, r)).join('')}</ul>${show.length < p.rows.length ? `<button class="ui-btn more" type="button" data-more>Show all ${p.rows.length}</button>` : ''}</section>`;
+}
+const helpItem = (h) => h.said ? `<li><p class="row__e" style="font-size:inherit"><span class="ok">${ui.icon('check', 'sm')}${esc(h.said)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unhelp="${h.id}">Undo</button></p></li>`
+  : `<li>${h.ask ? `<p><b>${esc(h.who)}:</b> ${esc(h.ask)}</p>` : `<p><b class="${h.bad ? 'late' : ''}">${esc(h.title)}</b></p>`}<small>${h.due ? `<span class="soonest">${h.due}</span>. ` : ''}${esc(h.small)}</small>${h.ask ? (h.open ? `<form data-answer="${h.id}"><label class="ui-sr" for="a-${h.id}">Answer to ${esc(h.who)}</label><textarea class="ui-textarea" id="a-${h.id}" rows="3">${esc(typed[h.id] ?? h.reply)}</textarea><div class="ui-row"><button class="ui-btn ui-btn--sm">Send answer</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-shut="${h.id}">Cancel</button></div></form>` : `<div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-reply="${h.id}">Answer</button></div>`) : `<div class="ui-row">${h.acts.map(([t], i) => `<button class="ui-btn ui-btn--sm" type="button" data-act="${h.id}|${i}">${t}</button>`).join('')}</div>`}</li>`;
+
+function head() { const p = B.parts[0], n = B.help.filter((h) => !h.said).length; $('line').innerHTML = fresh ? 'Your shop is open. Orders appear here as they come in.' : B.line(left(p).length, left(p).filter((r) => r.late).length) + (n ? ` <a class="ui-link jump" href="#help">${n} ${n === 1 ? 'thing needs' : 'things need'} your help</a>` : ''); }
+function drawToday() {
+  if (fresh) { $('today').innerHTML = `<div class="ui-empty">${ui.art('box')}<h3>No orders yet</h3><p>Each order to send stands here with its label button, the most urgent on top.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="https://brightwellprint.example"><i data-ui-icon="link"></i>Copy the link to your shop</button><button class="ui-btn" type="button" data-away="A test order">Place a test order</button></div></div>`; return; }
+  $('today').innerHTML = B.parts.map(part).join('') + `<details class="soon" ${soon ? 'open' : ''}><summary>${ui.icon('chevron-right', 'sm')}${B.soon[0]} <small>${B.soon[1]}</small></summary><ul class="rows">${B.soon[2].map(([d, t]) => `<li class="row" style="min-height:44px"><span>${esc(t)}</span><small class="ui-muted">${d}</small></li>`).join('')}</ul></details>`;
+  $('today').querySelector('.soon').addEventListener('toggle', (e) => { soon = e.target.open; });
+}
+function drawHelp() { const n = fresh ? 0 : B.help.filter((h) => !h.said).length, el = $('help'); head(); el.innerHTML = `<h2 id="hh">Needs your help <small>${n || ''}</small></h2>${B.help.length && !fresh ? `<ul class="help">${B.help.map(helpItem).join('')}</ul>` : '<p class="ui-muted" style="margin:8px 0 0">Nobody is waiting for you.</p>'}`; }
+function draw() {
+  for (const el of document.querySelectorAll('[data-biz]')) el.textContent = B.name; for (const el of document.querySelectorAll('[data-kind]')) el.textContent = B.kind; for (const b of $('biz').children) b.setAttribute('aria-checked', (b.dataset.pick === 'host') === (B === HOST));
+  const c = B.cash; $('side').innerHTML = `<section id="help" aria-labelledby="hh"></section><section aria-labelledby="hm"><h2 id="hm">Money</h2>${fresh ? '<p class="ui-muted" style="margin:8px 0 0">Your first payout comes 2 days after your first sale.</p>' : `<div class="cash"><b>${st === 'payout-failed' && B === SHOP ? '$0.00' : money(c.next)}</b><span>${st === 'payout-failed' && B === SHOP ? 'Payouts wait until your bank account is right' : c.when}</span></div><dl class="ui-dl">${c.dl.map(([k, v]) => `<dt>${k}</dt><dd class="ui-num">${v}</dd>`).join('')}</dl>`}</section><section aria-labelledby="hk"><h2 id="hk">Standards to keep <small>${fresh ? '' : 'Last 90 days'}</small></h2>${fresh ? '<p class="ui-muted" style="margin:8px 0 0">Send on time and answer within 24 hours. The figures start after 10 orders.</p>' : `<ul class="keep">${B.keep.map(([k, v, goal, now, at, near]) => `<li><div><span>${k}</span><b>${v}</b></div><span class="meter ${near && B === SHOP ? 'near' : ''}" style="--goal:${at}%" aria-hidden="true"><i style="width:${now}%"></i></span><small>${goal}</small>${near ? `<small class="${B === SHOP ? 'near' : ''}">${near}</small>` : ''}</li>`).join('')}</ul>`}</section>`;
+  head(); drawToday(); drawHelp(); nav();
+}
+function nav() {
+  const n = fresh ? 0 : B.parts.reduce((s, p) => s + left(p).length, 0), m = fresh ? 0 : B.help.filter((h) => h.ask && !h.said).length, count = (i) => (i === 1 ? n : i === 2 ? m : 0), badge = (i) => count(i) ? `<span class="ui-count">${count(i)}</span>` : '';
+  for (const el of document.querySelectorAll('[data-nav]')) el.innerHTML = `<ul class="ui-nav">${B.nav.map(([t, ic], i) => `<li><a class="ui-nav__item" href="#x" ${i ? `data-away="${t}"` : 'aria-current="page" data-home'}>${ui.icon(ic)}<span>${t}</span>${badge(i)}</a></li>`).join('')}</ul>`;
+  $('tabbar').innerHTML = B.nav.slice(0, 3).map(([t, ic], i) => `<a href="#x" ${i ? `data-away="${t}"` : 'aria-current="page" data-home'}>${ui.icon(ic)}<span>${t}</span>${badge(i)}</a>`).join('') + `<button type="button" data-ui-dialog="nav">${ui.icon('menu')}<span>Menu</span></button>`;
+}
+
+const focus = (s) => (document.querySelector(s) ?? $('h')).focus({ preventScroll: true }), at = (s) => { const [p, id] = s.split('|'), q = B.parts.find((x) => x.id === p); return [q, q.rows.find((r) => r.id === id)]; };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-step],[data-back],[data-all],[data-more],[data-reply],[data-shut],[data-act],[data-unhelp],[data-away],[data-home],[data-pick]'); if (!t) return; const d = t.dataset, help = (id) => B.help.find((h) => h.id === id);
+  if ('away' in d) { e.preventDefault(); ui.toast(`${d.away} opens on another page. This demo is the home page.`); }
+  if ('home' in d) { e.preventDefault(); ui.close('nav'); scrollTo(0, 0); $('h').focus(); }
+  if (d.pick) { B = d.pick === 'host' ? HOST : SHOP; all = soon = false; draw(); ui.say(B.name); }
+  if (d.step) { const [p, r] = at(d.step); r.at++; const last = r.at >= p.steps.length; head(); drawToday(); nav(); focus(last ? `[data-back="${d.step}"]` : `[data-step="${d.step}"]`); ui.settle(document.activeElement); ui.say(`${r.who}: ${p.steps[r.at - 1][1]}`); }
+  if (d.back) { const [, r] = at(d.back); r.at--; head(); drawToday(); nav(); focus(`[data-step="${d.back}"]`); }
+  if (d.all) { const [id, low] = d.all.split('|'), p = B.parts.find((x) => x.id === id), l = p.rows.filter((r) => r.at === +low), biz = B; l.forEach((r) => r.at++); head(); drawToday(); nav(); focus(`[data-all^="${id}"]`); ui.settle($('today'));
+    ui.toast(`${p.steps[low][1]}: ${l.length}`, { kind: 'good', action: 'Undo', onAction() { l.forEach((r) => { r.at = +low; }); if (B === biz) { head(); drawToday(); nav(); } } }); }
+  if ('more' in d) { all = true; drawToday(); $('today').querySelectorAll('.row button')[10]?.focus(); }
+  if (d.reply) { help(d.reply).open = true; drawHelp(); const a = $(`a-${d.reply}`); a.focus(); a.setSelectionRange(a.value.length, a.value.length); }
+  if (d.shut) { typed[d.shut] = $(`a-${d.shut}`).value; help(d.shut).open = false; drawHelp(); focus(`[data-reply="${d.shut}"]`); }
+  if (d.act) { const [id, i] = d.act.split('|'), a = help(id).acts[i]; if (!a[1]) ui.toast('The bank account opens on another page. This demo is the home page.'); else { help(id).said = a[1]; drawHelp(); nav(); focus(`[data-unhelp="${id}"]`); ui.say(a[1]); } }
+  if (d.unhelp) { const h = help(d.unhelp); delete h.said; drawHelp(); nav(); focus(h.ask ? `#a-${h.id}` : `[data-act^="${h.id}"]`); }
+});
+$('side').addEventListener('input', (e) => { if (e.target.matches('textarea')) typed[e.target.id.slice(2)] = e.target.value; });
+$('side').addEventListener('submit', (e) => { const id = e.target.dataset.answer; if (!id) return; e.preventDefault(); const a = $(`a-${id}`); if (!a.value.trim()) { a.focus(); return; } const h = B.help.find((x) => x.id === id); h.said = `Answered ${h.who}`; drawHelp(); nav(); focus(`[data-unhelp="${id}"]`); ui.say(h.said); });
+$('side').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.matches('textarea')) e.target.form.requestSubmit(); });
+draw();
+</script>
+</body>
+</html>

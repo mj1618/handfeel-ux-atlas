@@ -3,7 +3,7 @@
 
 When the last good backup was made and tried out, and every earlier one to restore.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that keeps a company’s data and lets its owner get a copy back.
@@ -80,3 +80,4 @@ Rows become cards with date and Restore on top, the reason and the trial below. 
 - [Point-in-time restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/point-in-time-restore.md): Choose the minute before it went wrong, check it beside the live one, then switch.
 - [Restore selected records](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/restore-selected-records.md): Compares a backup with now. Tick the records that should come back.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [Automatic photo backup](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/automatic-photo-backup.md): One switch sends new photos from the phone by itself, and shows how many are left.

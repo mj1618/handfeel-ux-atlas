@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip coupons to your card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { max-width: 1160px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; } .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.cp { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; } .cp__what { display: grid; gap: 4px; align-content: start; padding: 20px 20px 16px; } .cp__val { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); } .cp__what b { font-weight: var(--fw-medium); }
+.cp__do { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 12px 20px; border-top: 2px dashed var(--line-press); } .cp.is-on { border-color: var(--accent); background: var(--wash-accent); } .soon { color: var(--warn); font-weight: var(--fw-medium); }
+.bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); margin-top: 4px; }
+.till { display: grid; gap: 20px; } .till .bars { height: 104px; } .list { display: grid; } .list li { display: flex; gap: 12px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); } .list li:first-child { border-top: 0; } .list li > span:first-child { min-width: 0; }
+@media (max-width: 640px) { main { padding: 20px 16px; } .bar { margin-inline: -16px; border-radius: 0; border-width: 1px 0 0; padding: 12px 16px; box-shadow: none; } .bar .ui-btn { min-height: 48px; } .cp { grid-template: auto / minmax(0, 1fr) auto; } .cp__what { padding: 14px 16px; } .cp__val { font-size: var(--fs-24); line-height: 30px; } .cp__do { flex-direction: column; justify-content: center; border-top: 0; border-left: 2px dashed var(--line-press); padding: 12px; width: 124px; text-align: center; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ui-spread"><h1 class="ui-title">Coupons</h1><span class="ui-segment" role="group" aria-label="Show" id="seg"><button type="button" data-value="all" aria-pressed="true">All</button><button type="button" data-value="on" aria-pressed="false" id="seg-on">Clipped</button></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="bar" data-ui-foot><p id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use"><i data-ui-icon="barcode"></i>Show my card</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="till" aria-labelledby="till-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="till-t">Scan this at the till</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="till" id="till-in"></div></div>
+</dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* Code 128: digits in pairs, everything else letter by letter. A real barcode, so a scanner reads it. */
+const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+const bars = (text) => { const t = text.replace(/ /g, ''), v = /^(\d\d)+$/.test(t) ? [105, ...t.match(/../g).map(Number)] : [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, n, i) => s + n * (i || 1), 0) % 103, 106); let x = 0, d = ''; [...v.map((n) => C128[n]).join('')].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v40h-${n}z`; x += +n; }); return `<svg class="bars" viewBox="0 0 ${x} 40" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+const NUM = '6034 2291 7745 0183', day = (s) => ui.date.fromIso(s), today = ui.date.today();
+const ALL = [
+  { id: 'shop', val: '$5 off', what: 'Your whole shop', rule: 'Spend $60 or more', end: '2026-12-31', saves: 5 },
+  { id: 'coffee', val: '$2 off', what: 'Ground coffee, 500 g', rule: 'Buy 2', end: '2027-01-03', saves: 2, miss: 'You had 1, it needs 2' },
+  { id: 'bread', val: '20% off', what: 'Fresh bread and rolls', rule: 'As many as you like', end: '2026-12-29', saves: 1.5 },
+  { id: 'wash', val: '$3 off', what: 'Laundry liquid, 2 L', rule: 'Once', end: '2027-01-10', saves: 3, miss: 'Not in this shop' },
+  { id: 'berries', val: '30% off', what: 'Frozen berries', rule: 'Up to 3 packs', end: '2027-01-17', saves: 2.4 },
+  { id: 'yog', val: 'Free', what: 'Natural yoghurt, 1 kg', rule: 'With any muesli', end: '2027-01-05', saves: 6, miss: 'No muesli in this shop' },
+  { id: 'dog', val: '$4 off', what: 'Dry dog food, 8 kg', rule: 'Once', end: '2027-01-24', saves: 4, miss: 'Not in this shop' },
+  { id: 'hair', val: '2 for 1', what: 'Shampoo and conditioner', rule: 'Mix as you like', end: '2027-01-31', saves: 7, miss: 'You had 1, it needs 2' }];
+let on = new Set(), used = new Set(), view = 'all';
+const left = (iso) => Math.round((day(iso) - today) / 864e5), ends = (iso) => { const n = left(iso); return n === 0 ? '<span class="soon">Ends today</span>' : n === 1 ? '<span class="soon">Ends tomorrow</span>' : `Ends ${day(iso).getDate()} ${ui.date.MONTHS[day(iso).getMonth()].slice(0, 3)}`; };
+const count = () => { const n = on.size; $('#sum').innerHTML = n ? `<b>${n} clipped</b> <span class="ui-muted">on your card</span>` : '<span class="ui-muted">Clip what you want. It comes off at the till.</span>'; $('#seg-on').textContent = n ? `Clipped ${n}` : 'Clipped'; };
+const btn = (c) => { const a = on.has(c.id); return `${icon(a ? 'check' : 'scissors', 'sm')}${a ? 'Clipped' : 'Clip'}`; };
+const draw = () => { const seen = ALL.filter((c) => !used.has(c.id) && (view === 'all' || on.has(c.id))); $('#grid').innerHTML = seen.length ? seen.map((c) => `<article class="cp ${on.has(c.id) ? 'is-on' : ''}"><div class="cp__what"><span class="cp__val">${c.val}</span><b>${c.what}</b><span class="ui-small ui-muted">${c.rule}</span></div><div class="cp__do"><span class="ui-small ui-muted">${ends(c.end)}</span><button class="ui-btn ${on.has(c.id) ? 'ui-btn--toggle' : ''}" type="button" data-id="${c.id}" aria-pressed="${on.has(c.id)}" aria-label="Clip ${c.val} ${c.what}">${btn(c)}</button></div></article>`).join('') : `<div class="ui-empty" style="grid-column:1/-1">${view === 'on' ? '<h3>Nothing clipped yet</h3><p>Coupons you clip wait here until you use them.</p><div class="ui-empty__actions"><button class="ui-btn" data-all>See all coupons</button></div>' : `${ui.art('done')}<h3>No coupons right now</h3><p>New ones come every Wednesday.</p>`}</div>`; count(); };
+$('#grid').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) { view = 'all'; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); draw(); $('#seg button').focus(); return; } const b = e.target.closest('[data-id]'); if (!b) return; const c = ALL.find((x) => x.id === b.dataset.id); on.has(c.id) ? on.delete(c.id) : on.add(c.id); const a = on.has(c.id); b.innerHTML = btn(c); b.classList.toggle('ui-btn--toggle', a); b.setAttribute('aria-pressed', a); b.closest('.cp').classList.toggle('is-on', a); count(); });
+$('#seg').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+const line = (c, end) => `<li><span class="ui-two ui-two--wrap"><span>${c.what}</span><small>${end[0]}</small></span><b class="ui-num">${end[1]}</b></li>`;
+const till = (done) => { const mine = ALL.filter((c) => on.has(c.id)); if (!done) { $('#till-t').textContent = 'Scan this at the till'; $('#till-in').innerHTML = `<div class="code">${bars(NUM)}<span class="n">${NUM}</span></div>${mine.length ? `<div><h3 class="ui-strong">Comes off by itself</h3><ul class="list">${mine.map((c) => line(c, [c.rule, c.val])).join('')}</ul></div>` : '<p class="ui-muted">You collect points. No coupons are clipped.</p>'}<button class="ui-btn ui-btn--link" type="button" data-pay>Demo: pay for this shop</button>`; return; }
+  const yes = mine.filter((c) => !c.miss), no = mine.filter((c) => c.miss), sum = yes.reduce((s, c) => s + c.saves, 0); $('#till-t').textContent = yes.length ? `You saved ${money(sum)}` : 'No coupon fitted this shop';
+  $('#till-in').innerHTML = `${yes.length ? `<ul class="list">${yes.map((c) => line(c, [c.val, `\u2212${money(c.saves)}`])).join('')}</ul>` : ''}${no.length ? `<div><h3 class="ui-strong">Still on your card</h3><ul class="list">${no.map((c) => line(c, [c.miss, c.val])).join('')}</ul></div>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Done</button>`; yes.forEach((c) => { used.add(c.id); on.delete(c.id); }); draw(); };
+$('#use').addEventListener('click', () => { till(false); ui.open('till'); });
+$('#till-in').addEventListener('click', (e) => { if (e.target.closest('[data-pay]')) { till(true); $('#till-in .ui-btn').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; on = new Set(s === 'none-clipped' || s === 'empty' ? [] : ['shop', 'coffee', 'berries']); used = new Set(s === 'empty' ? ALL.map((c) => c.id) : []); view = 'all'; draw(); if (s === 'till' || s === 'used') queueMicrotask(() => { till(s === 'used'); ui.open('till'); }); });
+</script>
+</body>
+</html>

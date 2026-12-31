@@ -90,7 +90,7 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - watch: Choose a row, then turn the crown to move it, tap to set it down.
 - tv: Press and hold on a tile, move it with the arrows, press again.
 - terminal: J and K move the marked line down and up.
-- Equivalent to [Transfer list](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- Equivalent to [Drag-and-drop product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/drag-and-drop-product-grid.md) in Collection editors: The page as shoppers see it. Drag products to where they should stand.
 
 ## Also consider
 

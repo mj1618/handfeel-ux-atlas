@@ -83,6 +83,7 @@ Answers go below the text at full width, 44 px high. The count sits in a bar at 
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Symptom checklist by urgency](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/when-to-get-help-first.md) in Health topic pages: Tick what you have in red, amber and green lists, and one answer says where to go.
 
 ## Tested by agents, not by people
 

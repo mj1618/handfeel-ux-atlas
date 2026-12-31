@@ -3,7 +3,7 @@
 
 Each report is a card with a small picture of its result, from your own data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Choosing from reports you do not know yet: analytics, templates, a new team
@@ -87,6 +87,7 @@ One card in a row, so about two pictures on a screen. The chips scroll sideways 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
 - [Report templates by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- Alternative to [Dashboards list with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/dashboards-list.md): All dashboards with a small picture. Star the ones you use, file the rest in folders.
 
 ## Tested by agents, not by people
 

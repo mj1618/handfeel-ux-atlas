@@ -90,7 +90,7 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 - Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
-- Alternative to [Log histogram with drill-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/log-histogram.md) in Logs, errors and traces: Bars show lines per minute. Drag over the peak to read just those, and what was new.
+- Alternative to [Cycle calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-calendar.md) in Food, mood and health diaries: A month with past, expected and fertile days as bands; press a day to note how you feel.
 
 ## Tested by agents, not by people
 

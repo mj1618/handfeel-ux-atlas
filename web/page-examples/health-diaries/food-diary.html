@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food diary for a day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .day { display: flex; align-items: center; gap: 4px; margin-left: -8px; } .day h1 { min-width: 0; padding: 0 4px; }
+  .cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-16); margin-top: var(--sp-6); align-items: start; }
+  .left { position: sticky; top: 24px; } .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0; font-size: 20px; } .big b { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .eaten { margin: 6px 0 12px; color: var(--text-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; width: calc(var(--v) * 1%); border-radius: inherit; background: var(--accent); transition: width var(--dur-3) var(--ease-out); }
+  .nut { display: grid; gap: 14px; margin: var(--sp-8) 0 0; padding: 0; list-style: none; } .nut li > div:first-child { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 15px; } .nut span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; } .nut .bar { height: 5px; } .nut .bar i { background: var(--text-muted); }
+  .meal { padding: 0 0 var(--sp-6); } .meal header { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line-press); } .meal h2 { flex: 1; } .meal header b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meal ul { margin: 0; padding: 0; list-style: none; } .food { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 52px; padding: 7px 8px; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; } .food:hover { background: var(--wash-1); } .food > span:first-child { flex: 1; min-width: 0; } .food small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .food .ui-num { font-variant-numeric: tabular-nums; }
+  .add { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 6px 0 0; }
+  .res { max-height: 380px; margin: 0 -8px; overflow: auto; } .form { display: grid; gap: var(--sp-4); } .amt { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: end; } .sum { margin: 0; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .sum small { color: var(--text-muted); font-size: 15px; font-weight: 400; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-3); } .left { position: static; } .big b { font-size: 52px; } .nut { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: var(--sp-4); } .nut li > div:first-child { display: grid; gap: 0; font-size: 14px; } .nut span:last-child { font-size: 13px; } .nut .of { display: none; } .day { justify-content: space-between; } .food { padding-inline: 0; } .food:hover { background: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="day"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><h1 id="date" aria-live="polite"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next day"><i data-ui-icon="chevron-right"></i></button></div>
+  <div class="cols"><section class="left" aria-label="Today against your target" id="left"></section><div id="meals"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="find-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-control" style="margin-bottom:12px"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="res" aria-label="Search foods" placeholder="Search foods" autocomplete="off" autofocus></div><div class="ui-listbox res" id="res" role="listbox" aria-label="Foods"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="edit"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form method="dialog" id="ef" novalidate><div class="ui-dialog__body form"><div class="amt"><div class="ui-field"><label class="ui-label" for="eq">How much</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="eq" type="number" min="0.5" max="2000" step="0.5" inputmode="decimal" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="eu">Unit</label><span class="ui-select"><select id="eu"></select></span></div></div><p class="sum" id="es" aria-live="polite"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Remove</button><button class="ui-btn ui-btn--primary" value="save" id="save">Save</button></div></form></dialog>
+<script>
+// name, second line, then per 100 g: calories, protein, carbs, fat, fibre; amounts as [name, grams]; the first amount is the usual one.
+const FOODS = [
+  ['Porridge, made with milk', 'Rolled oats', 95, 4.3, 13, 2.8, 1.5, [['bowl', 250], ['g', 1]]], ['Banana', 'Medium', 89, 1.1, 20, .3, 2.6, [['banana', 120], ['g', 1]]], ['Flat white, full cream milk', 'Regular', 52, 2.9, 4, 2.7, 0, [['cup', 230], ['large cup', 340], ['ml', 1]]],
+  ['Greek yoghurt, plain', 'Full fat', 121, 8, 4, 8.2, 0, [['small tub', 170], ['tablespoon', 25], ['g', 1]]], ['Muesli, toasted', 'Hazel & Rye', 445, 10, 58, 17, 8, [['half cup', 55], ['g', 1]]], ['Eggs, scrambled', 'With butter', 160, 10.5, 1.4, 12.5, 0, [['serve of 2 eggs', 130], ['g', 1]]],
+  ['Sourdough bread', 'White', 250, 8.5, 48, 1.6, 2.8, [['slice', 45], ['g', 1]]], ['Bread, wholemeal', 'Sliced', 240, 10, 39, 3.2, 6.5, [['slice', 36], ['g', 1]]], ['Bread roll, white', '', 265, 9, 49, 3, 2.6, [['roll', 60], ['g', 1]]], ['Butter', 'Salted', 730, .7, .7, 81, 0, [['teaspoon', 5], ['g', 1]]], ['Peanut butter', 'Crunchy', 610, 25, 14, 50, 7, [['tablespoon', 20], ['g', 1]]], ['Avocado', 'Raw', 165, 1.9, 1.5, 16, 5.5, [['half', 75], ['g', 1]]],
+  ['Chicken salad with lemon dressing', 'Home-made', 118, 11, 4, 6.4, 1.8, [['bowl', 350], ['g', 1]]], ['Tuna sandwich, wholemeal', '', 215, 13, 22, 8, 3.4, [['sandwich', 190], ['g', 1]]], ['Pumpkin soup', 'Home-made', 48, 1.2, 6.5, 1.9, 1.3, [['bowl', 350], ['g', 1]]], ['Chicken breast, grilled', 'No skin', 157, 30, 0, 3.6, 0, [['fillet', 140], ['g', 1]]], ['Chicken thigh, roast', 'With skin', 232, 23, 0, 15.5, 0, [['thigh', 95], ['g', 1]]], ['Chicken noodle soup', 'Tinned', 32, 1.9, 4, .9, .3, [['half tin', 205], ['g', 1]]],
+  ['Brown rice, cooked', '', 150, 3.2, 31, 1.1, 1.5, [['cup', 180], ['g', 1]]], ['Spaghetti bolognese', 'Home-made', 135, 7.5, 15, 4.6, 1.6, [['plate', 380], ['g', 1]]], ['Salmon, baked', '', 206, 22, 0, 13, 0, [['fillet', 150], ['g', 1]]], ['Broccoli, steamed', '', 35, 3.2, 1.8, .4, 3.8, [['cup', 150], ['g', 1]]], ['Lentil curry', 'Home-made', 112, 5.4, 14, 3.6, 4.2, [['bowl', 320], ['g', 1]]],
+  ['Apple', 'Medium, with skin', 54, .3, 12, .2, 2.3, [['apple', 160], ['g', 1]]], ['Almonds', 'Raw', 605, 20, 5, 52, 11, [['handful', 30], ['g', 1]]], ['Dark chocolate, 70%', '', 580, 8, 36, 42, 11, [['square', 10], ['g', 1]]], ['Muesli bar, nut and honey', 'Hazel & Rye', 430, 9, 52, 19, 6, [['bar', 35], ['g', 1]]], ['Red wine', '', 85, .1, .4, 0, 0, [['glass', 150], ['ml', 1]]]
+].map(([n, d, cal, p, c, f, fi, u], id) => ({ id, n, d, cal, p, c, f, fi, u }));
+const foodBy = n => FOODS.find(f => f.n.startsWith(n)), calOf = (f, q, u) => Math.round(f.cal * q * f.u[u][1] / 100), qty = q => String(+(+q).toFixed(2));
+const plural = (q, w) => w === 'g' || w === 'ml' ? w : +q <= 1 ? w : w === 'half' ? 'halves' : w === 'half cup' ? 'half cups' : w.startsWith('serve of') ? w.replace('serve', 'serves') : w === 'sandwich' ? 'sandwiches' : w === 'handful' ? 'handfuls' : w + 's';
+const amount = (q, f, u) => `${qty(q)} ${plural(q, f.u[u][0])}`;
+const TARGET = { cal: 2050, p: 95, c: 230, f: 70, fi: 30 }, MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+const I = (n, q = 1, u = 0) => ({ f: foodBy(n), q, u });
+const plan = {
+  0: { Breakfast: [I('Porridge'), I('Banana'), I('Flat white')], Lunch: [I('Chicken salad'), I('Sourdough', 2), I('Butter', 2)], Dinner: [], Snacks: [I('Apple'), I('Almonds')] },
+  '-1': { Breakfast: [I('Eggs'), I('Sourdough', 2), I('Flat white')], Lunch: [I('Pumpkin soup'), I('Bread roll')], Dinner: [I('Salmon'), I('Brown rice'), I('Broccoli')], Snacks: [I('Greek yoghurt'), I('Dark choc', 3)] },
+  '-2': { Breakfast: [I('Muesli, toasted'), I('Greek yoghurt'), I('Flat white')], Lunch: [I('Tuna sandwich')], Dinner: [I('Spaghetti'), I('Red wine')], Snacks: [I('Banana'), I('Muesli bar')] } };
+let days, off = 0, target = '', cur = null;
+const day = () => days[off] ||= { Breakfast: [], Lunch: [], Dinner: [], Snacks: [] }, num = n => Math.round(n).toLocaleString('en-AU');
+const sum = (list, k) => list.reduce((s, i) => s + i.f[k] * i.q * i.f.u[i.u][1] / 100, 0), all = () => MEALS.flatMap(m => day()[m]);
+function draw() {
+  const d = ui.date.addDays(ui.date.today(), off); date.textContent = off === 0 ? 'Today' : off === -1 ? 'Yesterday' : ui.date.DAYS ? new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).format(d) : ui.date.text(d);
+  next.disabled = off === 0;
+  const items = all(), eaten = MEALS.reduce((s, m) => s + mealCal(m), 0), l = TARGET.cal - eaten;
+  left.innerHTML = `<p class="big"><b>${num(Math.abs(l))}</b> ${l >= 0 ? 'calories left' : 'calories over'}</p><p class="eaten">${num(eaten)} eaten of ${num(TARGET.cal)}</p><div class="bar" style="--v:${Math.min(100, eaten / TARGET.cal * 100)}"><i></i></div><ul class="nut">${[['p', 'Protein'], ['c', 'Carbs'], ['f', 'Fat'], ['fi', 'Fibre']].map(([k, n]) => { const v = sum(items, k); return `<li><div><span>${n}</span><span>${Math.round(v)}<span class="of"> of ${TARGET[k]}</span> g</span></div><div class="bar" style="--v:${Math.min(100, v / TARGET[k] * 100)}"><i></i></div></li>`; }).join('')}</ul>`;
+  meals.innerHTML = MEALS.map(m => { const L = day()[m], y = (days[off - 1] || {})[m] || []; return `<section class="meal" aria-label="${m}"><header><h2>${m}</h2>${L.length ? `<b>${num(mealCal(m))}</b>` : ''}</header><ul>${L.map((i, n) => `<li><button class="food" type="button" data-m="${m}" data-n="${n}"><span>${ui.escape(i.f.n)}<small>${amount(i.q, i.f, i.u)}</small></span><span class="ui-num">${num(calOf(i.f, i.q, i.u))}</span></button></li>`).join('')}</ul><div class="add"><button class="ui-btn ui-btn--ghost" type="button" data-add="${m}" aria-label="Add food to ${m.toLowerCase()}">${ui.icon('plus')}Add food</button>${!L.length && y.length ? `<button class="ui-btn ui-btn--ghost" type="button" data-copy="${m}">${ui.icon('copy')}Same as ${off === 0 ? 'yesterday' : 'the day before'}, ${num(y.reduce((s, i) => s + calOf(i.f, i.q, i.u), 0))}</button>` : ''}</div></section>`; }).join('');
+}
+const mealCal = m => day()[m].reduce((s, i) => s + calOf(i.f, i.q, i.u), 0);
+const order = ['Chicken breast', 'Brown rice', 'Broccoli', 'Salmon', 'Greek yoghurt', 'Flat white', 'Dark choc', 'Lentil'];
+function list() {
+  const t = q.value.trim(), hit = t ? FOODS.filter(f => ui.matches(f.n + ' ' + f.d, t)).sort((a, b) => b.n.toLowerCase().startsWith(t.toLowerCase()) - a.n.toLowerCase().startsWith(t.toLowerCase())) : order.map(foodBy);
+  res.innerHTML = hit.length ? `${t ? '' : '<div class="ui-listbox__label">Eaten lately</div>'}${hit.map(f => `<div class="ui-option" role="option" data-id="${f.id}"><span class="ui-two"><span>${ui.mark(f.n, t)}</span><small>${amount(1, f, 0)}</small></span><span class="ui-option__end">${num(calOf(f, 1, 0))}</span></div>`).join('')}` : `<p class="ui-muted" style="padding:12px 8px;margin:0">No food called “${ui.escape(t)}”. Try a shorter word.</p>`;
+  nav.refresh();
+}
+const nav = ui.listbox(q, res, { first: true, pick(o) { const it = { f: FOODS[o.dataset.id], q: 1, u: 0 }; if (!o.dataset.id) return; ui.close('find'); openEdit(it, target, -1); } });
+q.addEventListener('input', list);
+function openEdit(it, m, n) { cur = { it: { ...it }, m, n }; document.getElementById('edit-t').textContent = it.f.n; eu.innerHTML = it.f.u.map((u, i) => `<option value="${i}">${u[0]}${u[1] > 1 ? `, ${u[1]} g` : ''}</option>`).join(''); eu.value = it.u; eq.value = it.q; eq.step = it.f.u[it.u][1] === 1 ? 10 : .5; del.hidden = n < 0; save.textContent = n < 0 ? 'Add to ' + m.toLowerCase() : 'Save'; tot(); ui.open('edit'); }
+function tot() { const v = +eq.value; es.innerHTML = v > 0 ? `${num(calOf(cur.it.f, v, +eu.value))} <small>calories</small>` : '<small>Put in an amount above 0</small>'; save.disabled = !(v > 0); }
+eq.addEventListener('input', tot); eu.addEventListener('change', () => { const g = eq.value * cur.it.f.u[cur.it.u][1], u = cur.it.f.u[eu.value][1]; cur.it.u = +eu.value; eq.step = u === 1 ? 10 : .5; eq.value = u === 1 ? Math.round(g) : Math.max(.5, Math.round(g / u * 2) / 2); tot(); });
+edit.addEventListener('close', () => { if (edit.returnValue !== 'save') return; edit.returnValue = ''; const { it, m, n } = cur, v = { f: it.f, q: +eq.value, u: +eu.value }; if (n < 0) day()[m].push(v); else day()[m][n] = v; draw(); refocus(m, n < 0 ? day()[m].length - 1 : n); });
+const refocus = (m, n) => (document.querySelector(`.food[data-m="${m}"][data-n="${n}"]`) || document.querySelector(`[data-add="${m}"]`))?.focus({ preventScroll: true });
+del.onclick = () => { const { m, n } = cur, d = off, [x] = day()[m].splice(n, 1); edit.returnValue = ''; ui.close('edit'); draw(); refocus(m, Math.min(n, day()[m].length - 1)); ui.toast(`${x.f.n} removed`, { action: 'Undo', onAction() { days[d][m].splice(n, 0, x); draw(); } }); };
+meals.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.add) { target = b.dataset.add; document.getElementById('find-t').textContent = 'Add to ' + target.toLowerCase(); q.value = ''; list(); ui.open('find'); }
+  else if (b.dataset.copy) { const m = b.dataset.copy, d = off; day()[m] = days[off - 1][m].map(i => ({ ...i })); draw(); refocus(m, 0); ui.toast(`${m} copied`, { action: 'Undo', onAction() { days[d][m] = []; draw(); } }); }
+  else openEdit(day()[b.dataset.m][b.dataset.n], b.dataset.m, +b.dataset.n); });
+prev.onclick = () => { off--; draw(); }; next.onclick = () => { if (off < 0) off++; draw(); };
+function start() { days = Object.fromEntries(Object.entries(plan).map(([k, d]) => [k, Object.fromEntries(MEALS.map(m => [m, d[m].map(i => ({ ...i }))]))])); off = 0; if (ui.state === 'empty') days[0] = Object.fromEntries(MEALS.map(m => [m, []])); if (ui.state === 'over') { days[0].Dinner = [I('Spaghetti', 1.5), I('Red wine', 2)]; days[0].Snacks.push(I('Dark choc', 4)); } draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

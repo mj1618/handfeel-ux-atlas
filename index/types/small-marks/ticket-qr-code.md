@@ -83,3 +83,4 @@ The home of this one. The card has the full width; large is the whole screen in 
 - [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
 - [Expiring QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/expiring-qr-code.md): A code that works for 30 seconds, renews itself, then asks for a new one.
 - [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.
+- Alternative to [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.

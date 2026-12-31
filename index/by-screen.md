@@ -34,6 +34,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
 - status-pages (uptime page; incident page): timelines, status-labels
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, uploads, stat-tiles
+- health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 
 ## Settings
@@ -43,12 +44,13 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, confirmations
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, footers, confirmations
+- about-and-version (system information; about this device): help-blocks, menus, dialogs
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, confirmations
 
 ## Dashboards
 
 - dashboards (overview page; home page): stat-tiles, trend-charts, bar-share-charts, date-ranges, attention-insights, setup-checklists, usage-limits, campaigns
-- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists
+- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists, stat-tiles
 - dashboard-designs (admin dashboard design; dark mode dashboard): stat-tiles, trend-charts, bar-share-charts, attention-insights, landing-page-designs
 - section-landing-pages (hub page; navigation page): sidebars, navbars, wayfinding, page-headers, launchers
 - analytics-report-pages (metrics page; reports page): date-ranges, stat-tiles, trend-charts, bar-share-charts, table-filters, data-tables, attention-insights, report-builders
@@ -69,11 +71,13 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
 - download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs
 - portfolio-pages (work samples; project gallery): card-grids, file-viewers, footers
+- course-catalogues (school programme; course catalogue by level): group-bookings, quizzes
+- course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
 
 ## Messaging
 
-- mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering, calendars
+- mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering, calendars, message-composers
 - marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts, subscription-changes
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
@@ -100,6 +104,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Plans and billing
 
 - billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, address-fields, confirmations, inline-messages
+- rates-and-fees-pages (tariffs; fee schedule): plan-pickers, price-setup, checkers-calculators
 
 ## Storefront
 
@@ -119,6 +124,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - rewards-referrals (Loyalty points and referrals; refer a friend): discounts, usage-limits, share-dialogs
 - buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
+- gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
 
 ## CRM and support
 

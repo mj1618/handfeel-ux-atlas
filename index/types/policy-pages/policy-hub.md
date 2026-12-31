@@ -89,6 +89,7 @@ Search, country and reader one below the other, readers as a select. Each row be
 - [Simple results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
 - Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md): Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 - Alternative to [Accessibility statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/accessibility-statement.md): What works, what does not yet and what to do instead, and how to tell you.
+- Alternative to [About page in settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/about-page-in-settings.md) in About and version pages: A page in the settings: version on top, facts for support, then legal documents.
 
 ## Tested by agents, not by people
 

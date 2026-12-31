@@ -83,6 +83,7 @@ A list instead of bars: On now, Coming up, Always on, Ended, each with dates and
 - tablet: The same time line. Drag with a finger after a short hold.
 - tv: On the wall of the team: this week and what starts next. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/calendars-on-tv/)
 - watch: Only "Knitwear clearance starts tomorrow" as a message.
+- Equivalent to [Scheduled collection versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/scheduled-collection-versions.md) in Collection editors: Seasons on a time line. Each version has its own products and dates.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
   "name": "Storage, backups and deletion",
   "section": "settings",
   "job": "See what takes space, get an earlier state back, or remove all of it for good.",
-  "summary": "Storage use and clean-up, backups and restore, and deleting a whole workspace.",
+  "summary": "Storage use and clean-up, automatic photo backup, backups and restore, and deleting a whole workspace.",
   "usefulness": 49,
   "aka": [
     "storage settings",
@@ -21,12 +21,20 @@
     "delete workspace",
     "purge data",
     "delete all records",
-    "wipe account"
+    "wipe account",
+    "camera upload",
+    "auto upload",
+    "camera roll backup",
+    "photo sync",
+    "photo backup",
+    "free up phone space"
   ],
   "tags": [
     "admin",
     "storage",
-    "backup"
+    "backup",
+    "photos",
+    "phone"
   ],
   "decide": [
     {
@@ -43,6 +51,11 @@
       "if": "Admins look after deep shared folders and ask where it went",
       "use": "folder-size-map",
       "because": "The big and old ones stand out at once, at every level."
+    },
+    {
+      "if": "People take photos with their phone that must not get lost",
+      "use": "automatic-photo-backup",
+      "because": "One switch, and it runs by itself. Wi-Fi only and only the camera folder at the start."
     },
     {
       "if": "You keep copies and somebody may need one back",
@@ -130,6 +143,14 @@
         "Everyone",
         "Good",
         "High: every system"
+      ],
+      "automatic-photo-backup": [
+        "Are my photos safe?",
+        "One photo",
+        "Yes, copies stay",
+        "No",
+        "Best: made for it",
+        "High: work in the background"
       ]
     }
   },
@@ -153,7 +174,8 @@
     "Backups on the same storage that is full.",
     "Deleting at once. Most regrets come within a week.",
     "Saying “everything is deleted” while backups still hold it. Give both dates.",
-    "Bringing back an order without its customer."
+    "Bringing back an order without its customer.",
+    "Counting a photo as backed up when it was sent, not when it arrived. People then delete the only copy."
   ],
   "usedIn": [
     "settings-pages",
@@ -165,7 +187,8 @@
     "privacy-choices",
     "confirmations",
     "billing-pages",
-    "action-panels"
+    "action-panels",
+    "uploads"
   ],
   "sources": [
     {
@@ -256,6 +279,30 @@
       "product": "GitHub",
       "howUsed": "Take a copy first, read the warning, type the name. Billing ends with it. Basis for the confirmation in delete-workspace-data.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Back up photos and videos",
+      "url": "https://support.google.com/photos/answer/6193313?hl=en&co=GENIE.Platform%3DAndroid",
+      "publisher": "Google",
+      "howUsed": "One switch for backup; progress is the number of items that remain; mobile data is optional; the status says complete, paused or off.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Free up space on your device",
+      "url": "https://support.google.com/photos/answer/6128843?hl=en",
+      "publisher": "Google",
+      "howUsed": "Deletes only safely backed-up photos, shows how much will be freed, and may keep those under 30 days old.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to use camera and mobile device uploads",
+      "url": "https://help.dropbox.com/create-upload/camera-uploads-overview",
+      "publisher": "Dropbox",
+      "howUsed": "Choose what to back up and whether mobile data may be used; admins can turn it off for a team.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -468,6 +515,126 @@
         "point-in-time-restore",
         "restore-selected-records",
         "change-history/restore-previous-version"
+      ]
+    },
+    {
+      "id": "automatic-photo-backup",
+      "name": "Automatic photo backup",
+      "usefulness": 46,
+      "idea": "One switch sends new photos from the phone by itself, and shows how many are left.",
+      "bestFor": "Phone apps in which people take photos that must not get lost: field work, deliveries, personal photos.",
+      "avoidWhen": "Only a few photos matter: let people attach those. Or photos may be private and nobody asked: never switch it on for them.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to remember it",
+          "Lost or broken phones lose nothing",
+          "Frees space on the phone safely, because it knows what has arrived"
+        ],
+        "costs": [
+          "Private pictures may go up by accident",
+          "Uses battery, data and storage",
+          "Phones limit work in the background, so it can lag behind",
+          "“Backed up” must be true for every photo"
+        ]
+      },
+      "seenIn": [
+        "Google Photos (one switch, items left, mobile data, free up space)",
+        "Dropbox camera uploads (choose what, and whether to use mobile data)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Box on top: Back up new photos with one large switch, and from which phone to which folder",
+          "In the same box: “312 photos left”, 936 of 1,248 with a bar, about how long, the photos going up now with a sign on each, Pause",
+          "When: Only on Wi-Fi, Only while charging",
+          "What: the folders of the phone with their number, Camera ticked",
+          "Space on this phone: how much can go, and Free up 2.8 GB"
+        ],
+        "flow": [
+          "Switch it on. The phone asks once for access to the photos",
+          "It starts at once with the newest. The app can be closed",
+          "Change when and what: the figure on top follows at once",
+          "When something stops it, the box says what it waits for, with one way to go on now",
+          "When all are up: “All photos are backed up”, with the time of the last one",
+          "Free up space: a question with the amount, then the photos leave the phone"
+        ],
+        "behaviour": [
+          "Off until somebody switches it on",
+          "Newest first, so today’s photos are safe first. Videos last, and only on Wi-Fi",
+          "Wi-Fi only is on at the start. Use mobile data this time covers only what waits now",
+          "Only Camera is ticked at the start. Screenshots and chat pictures are often private",
+          "A photo counts as backed up when the server has confirmed it, not when it was sent",
+          "An exact copy is not sent twice",
+          "Free up space takes only confirmed photos older than 30 days",
+          "Deleting on the phone does not delete the backup, and the page says so when it matters",
+          "Switching off keeps what is already there",
+          "Reasons for waiting, in this order: storage full, no connection, Wi-Fi, charger, paused. Only the first is shown"
+        ],
+        "states": [
+          "default: 312 left, going up",
+          "off: the switch, when and what",
+          "waiting-for-wi-fi: how many wait, Use mobile data this time",
+          "all-done: nothing left, last photo at 2:41 pm",
+          "storage-full: new photos are only on this phone, Free up space",
+          "paused: Go on",
+          "nothing ticked: tick at least one folder"
+        ],
+        "keyboard": [
+          "Tab: switch, Pause, then every setting in order",
+          "Space: turns a switch or tick",
+          "Escape: closes the question about freeing space and keeps the photos"
+        ],
+        "phone": "This is a phone page first: one column, the whole top box is the switch, four small photos in place of six, and the question comes up from the bottom.",
+        "a11y": [
+          "The large switch is named Back up new photos",
+          "The bar has a name and a value; the end is announced, not every photo",
+          "The small photos are hidden from screen readers, because the figures say the same"
+        ],
+        "copy": [
+          "Count what is left, not only what is done: “312 photos left”",
+          "Say what it waits for: “312 photos wait for Wi-Fi”",
+          "“New photos are only on this phone until there is space.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page, and a quiet line in the notification area while it runs"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page in one column"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A small program that watches a folder or a plugged-in camera"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Nothing: photos of the watch go through the phone"
+        }
+      ],
+      "alternatives": [
+        "uploads/background-upload-queue",
+        "backup-list-and-restore",
+        "suggested-clean-up",
+        "uploads/upload-from-phone-by-qr-code"
+      ],
+      "states": [
+        "default",
+        "off",
+        "waiting-for-wi-fi",
+        "all-done",
+        "storage-full"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

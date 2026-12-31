@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture description (alt text)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 36px 24px; display: grid; gap: 40px; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .pic { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-md); object-fit: cover; background: var(--surface-2); }
+  .side { display: grid; gap: 16px; min-width: 0; } .side .ui-textarea { min-height: 88px; field-sizing: content; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta { display: flex; justify-content: space-between; gap: 12px; } .meta .ui-num { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  /* What is read out, word by word */
+  .hear { border-radius: var(--r-md); background: var(--surface-2); padding: 12px 16px; } .hear p { margin: 0; } .hear .q { margin-top: 2px; line-height: 22px; overflow-wrap: anywhere; } .hear .q span.is-now { background: var(--primary); color: var(--on-primary); border-radius: 3px; box-shadow: 0 0 0 2px var(--primary); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 32px; } .grid > section { min-width: 0; }
+  .grid .pic { aspect-ratio: 16 / 9; margin-bottom: 12px; } .grid .ui-textarea { min-height: 66px; field-sizing: content; }
+  .note { display: flex; gap: 6px; } .note svg { flex: none; margin-top: 2px; }
+  .check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  @media (max-width: 720px) { .stage { padding: 20px 16px; gap: 32px; } .one { grid-template-columns: minmax(0, 1fr); gap: 16px; } .one .pic { aspect-ratio: 16 / 10; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<h1 class="ui-sr">Picture description (alt text)</h1>
+<section class="one" aria-label="Photo of the drawer">
+  <img class="pic" id="pic" alt="">
+  <div class="side">
+    <div class="ui-field"><label class="ui-label" for="alt">Description <span class="ui-label__hint">Alt text</span></label>
+      <textarea class="ui-textarea" id="alt" rows="3" aria-describedby="alt-h alt-w alt-n"></textarea>
+      <div class="meta"><p class="ui-help" id="alt-h">For people who cannot see the picture. One or two sentences.</p><span class="ui-num" id="alt-n"></span></div>
+      <p class="ui-help note" id="alt-w" aria-live="polite" hidden></p></div>
+    <div class="acts"><button class="ui-btn" type="button" id="suggest"><i data-ui-icon="sparkle"></i>Suggest</button><button class="ui-btn" type="button" id="listen"></button></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="deco"><span class="ui-choice__text"><span>Only decoration</span><span class="ui-small ui-muted">Screen readers skip it</span></span></label>
+    <div class="hear"><p class="ui-small ui-muted">A screen reader says</p><p class="q" id="hear"></p></div>
+  </div>
+</section>
+<div class="grid">
+  <section><p class="cap">Missing, when the page is published</p><img class="pic" data-pic="scratch" alt=""><div class="ui-field"><label class="ui-label" for="a1">Description</label><textarea class="ui-textarea" id="a1" rows="2" aria-invalid="true" aria-describedby="a1e"></textarea><p class="ui-error" id="a1e"><i data-ui-icon="alert sm"></i><span>Say what it shows, or tick Only decoration</span></p></div><label class="ui-choice" style="margin-top:8px"><input class="ui-check" type="checkbox" id="d1"><span>Only decoration</span></label></section>
+  <section><p class="cap">Suggested, not checked yet</p><img class="pic" data-pic="room" alt=""><div class="ui-field"><label class="ui-label" for="a2">Description</label><textarea class="ui-textarea" id="a2" rows="2" aria-describedby="a2h">A desk with a computer beside a window, a blue office chair and a plant.</textarea><p class="ui-help" id="a2h">Written by software. Is it right?</p></div><div class="check" id="chk"><button class="ui-btn ui-btn--sm" type="button" id="right">Yes, use it</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="clear">Clear</button></div></section>
+  <section><p class="cap">Only decoration</p><img class="pic" data-pic="chair" alt=""><div class="ui-field"><label class="ui-label" for="a3">Description</label><textarea class="ui-textarea" id="a3" rows="2" disabled></textarea></div><label class="ui-choice" style="margin-top:8px"><input class="ui-check" type="checkbox" id="d3" checked><span>Only decoration</span></label></section>
+</div>
+</main>
+<script>
+/* The drawn photos of the repair, the same as in the photo list with captions. A photo keeps its colours in every theme. */
+const uri = (w, h, body) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`);
+const floor = (wall, ground, line = 150) => `<path fill="${wall}" d="M0 0h320v240H0z"/><path fill="${ground}" d="M0 ${line}h320v${240 - line}H0z"/><path fill="#00000014" d="M0 ${line}h320v5H0z"/>`;
+const SCENES = {
+  drawer: `${floor('#e3ded4', '#b9a68e', 196)}<path fill="#a8794b" d="M40 34h240v172H40z"/><path fill="#c39463" d="M50 44h220v44H50zM50 146h220v50H50z"/><path fill="#5c3f24" d="M50 94h220v46H50z"/><path fill="#d2a472" d="M58 108l214-6 10 44-216 12z"/><rect x="136" y="62" width="48" height="8" rx="4" fill="#48525a"/><rect x="136" y="166" width="48" height="8" rx="4" fill="#48525a"/><circle cx="148" cy="130" r="4" fill="#5c3f24"/><circle cx="194" cy="127" r="4" fill="#5c3f24"/><rect x="190" y="131" width="48" height="8" rx="4" fill="#48525a" transform="rotate(62 194 131)"/>`,
+  scratch: `<path fill="#c39463" d="M0 0h320v240H0z"/><path fill="none" stroke="#a97b4c" stroke-width="3" d="M-10 40q90-18 170 0t180-6M-10 88q110 18 200-4t150 8M-10 150q80-20 170 2t180-10M-10 204q120 16 190-6t160 4"/><path fill="none" stroke="#b5854f" stroke-width="7" d="M-10 64q120 14 200-6t150 2M-10 120q90-10 180 8t170-6M-10 180q110 10 190-8t160 4"/><path fill="none" stroke="#f0dcbb" stroke-width="6" stroke-linecap="round" d="M84 158q60-44 142-66"/><path fill="none" stroke="#7a5228" stroke-width="2.5" stroke-linecap="round" d="M86 162q60-44 140-65M112 158q36-24 66-36"/><path fill="#e9edf0" d="M250 168h70v72h-88z"/><path fill="#cbd3d8" d="M258 178h62v4h-64zM254 192h66v4h-67zM250 206h70v4h-71z"/>`,
+  room: `${floor('#dfe6e4', '#b99c7d', 158)}<path fill="#fff" d="M22 24h98v84H22z"/><path fill="#aed0df" d="M27 29h42v74H27zM73 29h42v74H73z"/><path fill="#84b191" d="M27 88q20-18 42-4v19H27zM73 90q22-16 42-2v15H73z"/><path fill="#7a4d6a" d="M150 30h34v44h-34z"/><path fill="#e8b45e" d="M192 30h34v44h-34z"/><path fill="#b07e4d" d="M120 118h152v10H120z"/><path fill="#8d6238" d="M128 128h8v66h-8zM256 128h8v66h-8z"/><path fill="#c39463" d="M212 128h44v34h-44z"/><path fill="#2a3036" d="M166 82h54v34h-54z"/><path fill="#8fc0cf" d="M169 85h48v28h-48z"/><path fill="#2a3036" d="M190 116h6v3h-6z"/><path fill="#35607a" d="M56 108q18-6 34 0l4 46H52z"/><path fill="#2c5067" d="M48 150h54q4 10-4 12H52q-8-2-4-12z"/><path fill="#30373d" d="M72 162h6v26h-6zM52 194l23-10 24 10-2 4-22-8-21 8z"/><path fill="#6b8e5a" d="M294 128q-18-24 0-52 18 28 0 52zM298 128q-2-26 20-34 2 24-20 34z"/><path fill="#d8cdbb" d="M280 126h34l-5 34h-24z"/>`,
+  chair: `<path fill="#ebe7df" d="M0 0h320v240H0z"/><ellipse cx="160" cy="214" rx="84" ry="10" fill="#0000001f"/><path fill="#c8574a" d="M116 34q44-14 88 0l8 92H108z"/><path fill="#a94438" d="M98 122h124q10 22-8 28H106q-18-6-8-28z"/><path fill="#30373d" d="M153 150h14v34h-14zM104 204l56-24 56 24-4 7-52-19-52 19zM86 92h12v40H86zM222 92h12v40h-12z"/><g fill="#20262b"><circle cx="106" cy="212" r="7"/><circle cx="214" cy="212" r="7"/><circle cx="160" cy="204" r="7"/></g>`
+};
+const $ = (id) => document.getElementById(id), src = (k) => uri(320, 240, SCENES[k]);
+for (const i of document.querySelectorAll('[data-pic]')) i.src = src(i.dataset.pic); $('pic').src = src('drawer');
+const box = $('alt'), deco = $('deco'), hear = $('hear'), GOOD = 'Desk with its middle drawer pulled out. The metal handle hangs from one screw.', DRAFT = 'A wooden chest of drawers with one drawer open and a loose handle.';
+let draft = false, talk = null, busy = 0;
+/* Advice, never an error: a file name, a lead-in, a very long text */
+const advice = (t) => /\.(jpe?g|png|heic|webp)$|^(img|dsc)[-_ ]?\d+/i.test(t) ? 'This is a file name. Say what the picture shows.' : /^(an? |the )?(image|picture|photo|photograph) (of|showing)\b/i.test(t) ? '“Picture of” is said anyway. Start with what it shows.' : t.length > 250 ? 'Long to listen to. Put the detail in the text beside the picture.' : draft ? 'Written by software. Check it before you publish.' : '';
+const said = () => deco.checked ? '' : box.value.trim();
+function paint() { const t = said(), a = !deco.checked && advice(t); box.disabled = deco.checked; $('suggest').disabled = deco.checked; $('listen').disabled = deco.checked;
+  $('alt-n').textContent = t ? `${t.length} characters` : ''; $('alt-w').hidden = !a; const html = a ? `${ui.icon(draft && /software/.test(a) ? 'sparkle' : 'info', 'sm')}<span>${a}</span>` : ''; if ($('alt-w').innerHTML !== html) $('alt-w').innerHTML = html;
+  const words = deco.checked ? ['Nothing. It goes on with the text.'] : `Image. ${t || 'No description.'}`.split(/\s+/); hear.innerHTML = words.map((w) => `<span>${ui.escape(w)}</span>`).join(' '); hear.classList.toggle('ui-muted', !t); button(); }
+function button() { const on = !!talk, b = $('listen'), k = on ? 'Stop' : 'Listen'; if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = `${ui.icon(on ? 'stop' : 'play')}${k}`; } }
+function hush() { if (!talk) return; clearInterval(talk); talk = null; window.speechSynthesis?.cancel(); for (const s of hear.children) s.classList.remove('is-now'); button(); }
+/* The browser's own voice reads; the words light up at the pace of speech, also where there is no voice */
+function speak() { const all = [...hear.children]; let i = -1; const step = () => { all[i]?.classList.remove('is-now'); if (++i >= all.length) return hush(); all[i].classList.add('is-now'); };
+  try { const u = new SpeechSynthesisUtterance(hear.textContent); u.lang = 'en-AU'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no voice: the marking still runs */ } talk = setInterval(step, 330); step(); button(); }
+$('listen').onclick = () => talk ? hush() : speak();
+box.addEventListener('input', () => { hush(); draft = false; paint(); });
+deco.addEventListener('change', () => { hush(); paint(); ui.say(deco.checked ? 'Screen readers skip this picture. Your text is kept.' : 'Description is on'); });
+$('suggest').onclick = () => { const b = $('suggest'); if (b.getAttribute('aria-busy') === 'true') return; hush(); const old = box.value; b.setAttribute('aria-busy', 'true'); const run = ++busy;
+  setTimeout(() => { b.removeAttribute('aria-busy'); if (run !== busy || deco.checked) return; if (box.value !== old) { ui.toast('You kept typing, so your words stay'); return; } ui.write(box, DRAFT); draft = true; paint(); box.focus(); box.setSelectionRange(DRAFT.length, DRAFT.length); if (old.trim() && old !== DRAFT) ui.toast('Your text was replaced', { action: 'Undo', onAction() { ui.write(box, old); draft = false; paint(); box.focus(); } }); }, 900); };
+const first = () => { const bad = !$('d1').checked && !$('a1').value.trim(); $('a1').disabled = $('d1').checked; $('a1e').hidden = !bad; $('a1').setAttribute('aria-invalid', bad); }; $('a1').addEventListener('input', first); $('d1').addEventListener('change', first);
+const settle = (t) => { $('a2h').textContent = t; $('chk').hidden = true; $('a2').focus(); };
+$('right').onclick = () => settle('Checked by you'); $('clear').onclick = () => { ui.write($('a2'), ''); settle('Write what matters here'); }; $('a2').addEventListener('input', () => { if (!$('chk').hidden && document.activeElement === $('a2')) { $('a2h').textContent = 'Checked by you'; $('chk').hidden = true; } });
+$('d3').addEventListener('change', () => { $('a3').disabled = $('d3').checked; });
+document.addEventListener('ui:state', () => { hush(); const s = ui.state; deco.checked = s === 'decoration'; draft = s === 'suggested'; box.value = { empty: '', suggested: DRAFT, 'file-name': 'IMG_2046.jpg' }[s] ?? GOOD; paint(); });
+box.value = GOOD; paint(); addEventListener('pagehide', hush);
+</script>
+</body>
+</html>

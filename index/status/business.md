@@ -125,7 +125,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Company news for staff `company-news-for-staff` | page | 42 | built | `staff-news` | 3 of 3 | Posts to all staff |
 | Pass a chat or ticket to a colleague `conversation-transfer` | component | 42 | built | `support-inboxes` | 1 of 4 | Hands an open customer talk to another person or team with a note on what is known |
 | Handoff to a person `handoff-to-a-person` | component | 42 | reviewed | `chat-widgets` | 1 of 1 | The bot passes the talk on with a summary |
-| Health topic page `health-topic-page` | page | 42 | mapped |  | 0 of 0 | Symptoms, treatment and causes |
+| Health topic page `health-topic-page` | page | 42 | built | `health-topic-pages` | 5 of 5 | Symptoms, treatment and causes |
 | Patient banner `patient-banner` | component | 42 | built | `patient-records` | 1 of 3 | Fixed strip with name, age, record number, allergies and alerts so nobody treats the wrong person |
 | Property card `property-card` | component | 42 | built | `listing-detail-pages` | 1 of 1 | One home in a list: photo, price, rooms, place |
 | Sales orders `sales-orders` | page | 42 | built | `order-entry` | 1 of 1 | Agreed orders before the bill |
@@ -137,8 +137,8 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | AI scribe review `ai-scribe-review` | flow | 41 | built | `health-screen` | 1 of 3 | Listen to the visit, draft the note, clinician checks against the transcript |
 | Candidates list `candidates-list` | page | 41 | built | `hiring` | 1 of 1 | People who applied, by stage |
 | Expense policy rules `expense-policy-rules` | screen | 41 | reviewed | `bills-expenses` | 1 of 1 | Caps, needed receipts and approvers by category |
-| Fixed asset register `fixed-asset-register` | screen | 41 | mapped |  | 0 of 0 | Owned assets with cost, depreciation and book value |
-| Food diary `food-diary` | screen | 41 | mapped |  | 0 of 6 | Meals with nutrients against daily target |
+| Fixed asset register `fixed-asset-register` | screen | 41 | built | `asset-registers` | 2 of 2 | Owned assets with cost, depreciation and book value |
+| Food diary `food-diary` | screen | 41 | built | `health-diaries` | 2 of 8 | Meals with nutrients against daily target |
 | HR dashboard `hr-dashboard` | screen | 41 | built | `hr-screen` | 2 of 2 | Heads, leave, hiring |
 | Interview scorecard `interview-scorecard` | screen | 41 | built | `hiring` | 1 of 1 | Rate a candidate by skill with evidence |
 | Leave balance `leave-balance` | screen | 41 | reviewed | `leave` | 2 of 5 | Days earned, taken, planned |
@@ -147,20 +147,20 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Patient search and match `patient-search-and-match` | screen | 41 | built | `patient-records` | 2 of 5 | Find the right patient by name, birth date or number and avoid making a double |
 | POS keypad amount `pos-keypad-amount` | component | 41 | reviewed | `point-of-sale` | 0 of 0 | Type a price not in the list |
 | Property search form `property-search-form` | component | 41 | built | `listing-detail-pages` | 1 of 4 | Area, type, price and rooms |
-| Rates and fees page `rates-and-fees-page` | page | 41 | mapped |  | 0 of 0 | What things cost by kind |
+| Rates and fees page `rates-and-fees-page` | page | 41 | built | `rates-and-fees-pages` | 6 of 6 | What things cost by kind |
 | Reply time countdown (SLA) `reply-time-countdown-sla` | component | 41 | built | `countdowns` | 1 of 4 | Time left before a promise is missed |
 | Service marketplace `service-marketplace` | page | 41 | reviewed | `directory-pages` | 0 of 0 | Services by kind, place and price |
 | Spending breakdown `spending-breakdown` | component | 41 | reviewed | `transaction-history-pages` | 1 of 7 | Where the money went in a period |
 | Tax rates and codes `tax-rates-and-codes` | screen | 41 | reviewed | `rates-zones` | 0 of 0 | Rates, groups and when each applies |
 | Waiting room board `waiting-room-board` | screen | 41 | reviewed | `team-schedulers` `booking-screen` | 2 of 5 | Who has arrived, where they are and how long they have waited |
 | Won or lost reason `won-or-lost-reason` | component | 41 | reviewed | `pipelines` | 1 of 1 | Why a deal ended |
-| Asset register `asset-register` | screen | 40 | mapped |  | 0 of 0 | Things owned, where and with whom |
+| Asset register `asset-register` | screen | 40 | built | `asset-registers` | 4 of 4 | Things owned, where and with whom |
 | Book a viewing `book-a-viewing` | flow | 40 | reviewed | `listing-detail-pages` | 1 of 3 | Choose a time to visit |
 | Clinical questionnaire `clinical-questionnaire` | flow | 40 | built | `patient-records` | 2 of 4 | Validated questions with automatic score and what it means |
 | Consent form or waiver `consent-form` | flow | 40 | built | `patient-forms` | 2 of 3 | Read and sign an agreement |
 | Email signature settings `email-signature` | component | 40 | built | `mail-rules` | 2 of 8 | The text and logo under my mails |
 | Marketing plan calendar `marketing-plan-calendar` | screen | 40 | built | `campaigns` | 1 of 1 | Campaigns as bars with money |
-| Mood tracker `mood-tracker` | component | 40 | mapped |  | 0 of 4 | Log mood daily and see patterns |
+| Mood tracker `mood-tracker` | component | 40 | built | `health-diaries` | 2 of 5 | Log mood daily and see patterns |
 | Approve a payment in the app `payment-approval-in-app` | screen | 40 | built | `company-cards` | 2 of 2 | Approve or refuse an online purchase |
 | Pop-up builder `pop-up-builder` | screen | 40 | built | `journey-builders` | 2 of 4 | Shape, when, who |
 | Price list editor `price-list-editor` | screen | 40 | built | `price-lists` | 5 of 5 | Prices by customer group, amount and date |
@@ -183,7 +183,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Vaccination record and schedule `vaccination-record-and-schedule` | component | 39 | mapped |  | 0 of 6 | Vaccines by age with given, due and overdue |
 | Allergy list `allergy-list` | component | 38 | mapped |  | 0 of 0 | Substances, reactions and severity; says so when none are known |
 | Bank rules editor `bank-rules-editor` | screen | 38 | mapped |  | 0 of 0 | Conditions that match or post bank lines on their own |
-| Cycle tracker `cycle-tracker` | screen | 38 | mapped |  | 0 of 5 | Past and expected days, symptoms and fertile days in a calendar or ring |
+| Cycle tracker `cycle-tracker` | screen | 38 | built | `health-diaries` | 2 of 7 | Past and expected days, symptoms and fertile days in a calendar or ring |
 | Document expiry list `document-expiry-tracker` | screen | 38 | built | `hr-screen` | 1 of 4 | Licences and papers that run out, before they do |
 | Failed payments chase `failed-payment-recovery` | screen | 38 | reviewed | `billing-pages` | 1 of 3 | Retry, text, block |
 | Instant reply to an enquiry `instant-reply-to-enquiry` | component | 38 | mapped |  | 0 of 3 | Sends a first answer by itself when somebody asks, and says who will follow and when |
@@ -201,7 +201,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Customer health score `customer-health-score` | screen | 37 | mapped |  | 0 of 2 | Mix of use, tickets and mood as one mark |
 | Phone dialler `dialler` | screen | 37 | reviewed | `help-desk-screen` | 1 of 6 | Call a number from the browser or phone |
 | Floor plan viewer `floor-plan-viewer` | component | 37 | mapped |  | 0 of 2 | Tap a room to see photo and size |
-| Food search and add `food-search-and-add` | flow | 37 | mapped |  | 0 of 3 | Find food, choose amount and meal |
+| Food search and add `food-search-and-add` | flow | 37 | built | `health-diaries` | 1 of 4 | Find food, choose amount and meal |
 | Good, better, best quote `good-better-best-quote` | screen | 37 | reviewed | `quotes` | 1 of 1 | Three priced options to choose on the spot |
 | Interview scheduling `interview-scheduling` | flow | 37 | mapped |  | 0 of 0 | Finds a time and tells all |
 | Job offer letter `job-offer-letter` | screen | 37 | mapped |  | 0 of 0 | Pay, start date and signing |

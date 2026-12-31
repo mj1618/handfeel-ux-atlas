@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My coupons by end date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { max-width: 720px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 24px; } .group { display: grid; } .group > h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); padding-bottom: 8px; } .group.is-soon > h2 { color: var(--warn); }
+.row { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .row .val { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .past .row { grid-template-columns: 108px minmax(0, 1fr); } .past .val { font-weight: var(--fw-regular); color: var(--text-muted); }
+.till { display: grid; gap: 16px; text-align: center; } .till .big { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); } .till .bars { height: 112px; } .till .n { font-family: var(--font-mono); font-size: var(--fs-20); line-height: 28px; } .left { font-variant-numeric: tabular-nums; } .is-low { color: var(--bad); font-weight: var(--fw-strong); }
+.done { display: grid; justify-items: center; gap: 8px; padding: 16px 0; } .done .ui-icon { width: 40px; height: 40px; color: var(--good); } .add { display: flex; gap: 8px; align-items: start; } .add .ui-field { flex: 1; min-width: 0; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .row .ui-two { grid-column: 1; } .row .ui-btn { grid-column: 2; grid-row: 1 / span 2; } .past .row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ui-spread"><h1 class="ui-title">My coupons</h1><button class="ui-btn" type="button" id="open-add" aria-expanded="false" aria-controls="add"><i data-ui-icon="plus"></i>Add a code</button></div>
+  <form class="add" id="add" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Coupon code</label><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" placeholder="THANKS10"><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--lg" style="margin-top:26px">Add</button></form>
+  <div id="live" style="display:contents"></div>
+  <details class="ui-accordion past" id="past"><summary>Used and ended</summary><div id="old"></div></details>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="use" aria-labelledby="use-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="use-t">Use this coupon</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="till" id="use-in"></div></div>
+</dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* Code 128: digits in pairs, everything else letter by letter. A real barcode, so a scanner reads it. */
+const C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+const bars = (text) => { const t = text.replace(/ /g, ''), v = /^(\d\d)+$/.test(t) ? [105, ...t.match(/../g).map(Number)] : [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, n, i) => s + n * (i || 1), 0) % 103, 106); let x = 0, d = ''; [...v.map((n) => C128[n]).join('')].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v40h-${n}z`; x += +n; }); return `<svg class="bars" viewBox="0 0 ${x} 40" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+const day = (s) => ui.date.fromIso(s), today = ui.date.today(), nice = (s) => `${day(s).getDate()} ${ui.date.MONTHS[day(s).getMonth()].slice(0, 3)}`, MIN = 15;
+const SEED = [
+  { id: 'yog', val: 'Free', what: 'Natural yoghurt, 1 kg', rule: 'With any muesli', end: '2027-01-05', code: 'NM-5520-18' },
+  { id: 'bread', val: '20% off', what: 'Fresh bread and rolls', rule: 'As many as you like', end: '2026-12-29', code: 'NM-2047-61' },
+  { id: 'bday', val: '$10 off', what: 'Your whole shop', rule: 'For your birthday. Spend $50 or more', end: '2027-01-31', code: 'NM-7716-04' },
+  { id: 'shop', val: '$5 off', what: 'Your whole shop', rule: 'Spend $60 or more', end: '2026-12-31', code: 'NM-3391-27' },
+  { id: 'wash', val: '$3 off', what: 'Laundry liquid, 2 L', rule: 'Once', end: '2027-01-10', code: 'NM-8802-45' }];
+const OLD = [{ val: '$2 off', what: 'Ground coffee, 500 g', end: 'Used on 19 Dec, saved $2.00' }, { val: '10% off', what: 'Garden and outdoor', end: 'Ended 30 Nov' }];
+let mine = [], old = [], cur = null, until = 0, tick = 0;
+const left = (iso) => Math.round((day(iso) - today) / 864e5), words = (iso) => { const n = left(iso); return n === 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : n < 7 ? `${n} days left, ends ${nice(iso)}` : `Ends ${nice(iso)}`; };
+const row = (c) => `<div class="row"><span class="val">${c.val}</span><span class="ui-two ui-two--wrap"><span>${esc(c.what)}</span><small>${esc(c.rule)}. ${words(c.end)}</small></span><button class="ui-btn" type="button" data-use="${c.id}" aria-label="Use ${c.val} ${esc(c.what)}">${c.until > Date.now() ? 'Show code' : 'Use'}</button></div>`;
+const draw = () => { mine.sort((a, b) => a.end.localeCompare(b.end)); const g = [['Ends this week', mine.filter((c) => left(c.end) < 7), left(mine[0]?.end || '2027-12-31') < 2], ['Ends in January', mine.filter((c) => left(c.end) >= 7)]];
+  $('#live').innerHTML = mine.length ? g.filter((x) => x[1].length).map(([t, r, soon]) => `<section class="group"><h2>${t}</h2>${r.map(row).join('')}</section>`).join('') : `<div class="ui-empty">${ui.art('done')}<h3>No coupons right now</h3><p>New ones come by email, and after every fifth shop.</p></div>`;
+  $('#old').innerHTML = old.map((c) => `<div class="row"><span class="val">${c.val}</span><span class="ui-two ui-two--wrap"><span>${esc(c.what)}</span><small>${c.end}</small></span></div>`).join(''); };
+const head = (c) => `<div><p class="big">${c.val}</p><p>${esc(c.what)}</p><p class="ui-small ui-muted">${esc(c.rule)}</p></div>`;
+const clock = () => { const s = Math.max(0, Math.round((until - Date.now()) / 1000)), o = $('.left', $('#use-in')); if (!o) return; o.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; o.classList.toggle('is-low', s < 60); if (s === 0) step('over'); };
+const step = (n) => { clearInterval(tick); const c = cur, o = $('#use-in');
+  if (n === 'ask') o.innerHTML = `${head(c)}<p>The code works once, for ${MIN} minutes. Open it when you are at the till.</p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-go>Show the code now</button><button class="ui-btn ui-btn--lg ui-btn--block" data-ui-close>Not yet</button>`;
+  if (n === 'code') { until = c.until ||= Date.now() + MIN * 6e4; o.innerHTML = `${head(c)}<div class="code">${bars(c.code)}<b class="n">${c.code}</b></div><p>Works for <span class="left" role="timer"></span></p><button class="ui-btn ui-btn--link" data-scan>Demo: the till reads it</button>`; clock(); tick = setInterval(clock, 1000); }
+  if (n === 'over') { c.until = 0; o.innerHTML = `${head(c)}<p><b>This code has run out.</b> The coupon was not used, so you can get a new code.</p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-go>Show a new code</button>`; }
+  if (n === 'done') { mine = mine.filter((x) => x !== c); old.unshift({ ...c, end: 'Used today' }); draw(); o.innerHTML = `<div class="done" role="status">${icon('check-circle')}<b class="ui-title">${c.val} used</b><p class="ui-muted">${esc(c.what)}</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-ui-close>Done</button>`; }
+  $('.ui-btn', o)?.focus(); };
+const open = (id, n) => { cur = mine.find((c) => c.id === id); step(n || (cur.until > Date.now() ? 'code' : 'ask')); ui.open('use'); };
+$('#live').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) open(b.dataset.use); });
+$('#use-in').addEventListener('click', (e) => { if (e.target.closest('[data-go]')) { step('code'); ui.settle($('#use-in')); } if (e.target.closest('[data-scan]')) step('done'); });
+$('#use').addEventListener('close', () => { clearInterval(tick); draw(); });
+$('#open-add').addEventListener('click', (e) => { const f = $('#add'); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); if (!f.hidden) $('#code').focus(); });
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#code').value.trim().toUpperCase(), bad = !v ? 'Write the code from your coupon' : mine.some((c) => c.id === 'thanks') && v === 'THANKS10' ? 'You already have this coupon' : v === 'SUMMER25' ? 'This coupon ended on 30 November' : v !== 'THANKS10' ? 'We do not know this code. Look for O and 0' : ''; $('#code-e').hidden = !bad; $('#code-e span').textContent = bad; $('#code').setAttribute('aria-invalid', !!bad); if (bad) return $('#code').focus(); mine.push({ id: 'thanks', val: '10% off', what: 'Your next shop', rule: 'No minimum', end: '2027-01-15', code: 'NM-1010-88' }); e.target.reset(); $('#add').hidden = true; $('#open-add').setAttribute('aria-expanded', 'false'); draw(); $('#open-add').focus(); ui.toast('10% off your next shop added', { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state; mine = s === 'empty' ? [] : SEED.map((c) => ({ ...c })); old = OLD.map((c) => ({ ...c })); draw(); if (['code', 'ran-out', 'used'].includes(s)) queueMicrotask(() => open('bread', { code: 'code', 'ran-out': 'over', used: 'done' }[s])); });
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Map marker `map-marker` | component | 47 | built | `map-parts` | 2 of 6 | Marks a place |
 | Editor tool palette `editor-tool-palette` | component | 46 | reviewed | `toolbars` | 2 of 6 | Column or bar of tools where one is active |
 | Infinite canvas `infinite-canvas` | component | 45 | built | `canvas-editors` | 1 of 7 | A surface without edges to pan and zoom over |
-| Automatic photo backup `automatic-photo-backup` | flow | 44 | mapped |  | 0 of 4 | Sends new photos from the phone to the cloud by itself, with what, when and how far |
+| Automatic photo backup `automatic-photo-backup` | flow | 44 | built | `storage-and-backups` | 1 of 5 | Sends new photos from the phone to the cloud by itself, with what, when and how far |
 | Camera capture `camera-capture` | screen | 44 | built | `picture-fields` | 4 of 6 | Live view, shutter, then keep or take again |
 | Canvas workspace `canvas-workspace` | component | 44 | built | `canvas-editors` | 1 of 4 | The surface where the work is drawn, with edges, empty space and what is chosen |
 | Directions planner `directions-planner` | screen | 44 | reviewed | `maps` `team-schedulers` | 2 of 12 | From, to, way of travel and choices |
@@ -25,7 +25,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Place search box `place-search-box` | component | 42 | reviewed | `address-fields` | 1 of 3 | Suggests addresses and places |
 | Print preview and options `print-preview` | screen | 42 | reviewed | `printed-documents` | 1 of 5 | See the pages before paper is used |
 | Smart guides `smart-guides` | component | 42 | built | `canvas-editors` | 1 of 4 | Lines and gaps that appear when things line up while dragging |
-| Stock media search `stock-media-search` | component | 42 | mapped |  | 0 of 3 | Find licensed photos, video or sounds from inside the editor |
+| Stock media search `stock-media-search` | component | 42 | built | `media-library-pages` | 1 of 4 | Find licensed photos, video or sounds from inside the editor |
 | Font picker `font-picker` | component | 41 | mapped |  | 0 of 7 | Find a font by name, look or use |
 | Screenshot markup `screenshot-markup` | component | 41 | built | `image-editors` | 1 of 2 | Arrows, boxes, numbers and blur on a picture |
 | Turn-by-turn navigation `turn-by-turn-navigation` | screen | 41 | mapped |  | 0 of 6 | The next turn, large, and when you arrive |

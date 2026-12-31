@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a start date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by all options of this type */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 32px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 36px 72px; }
+  .lead { max-width: 60ch; margin-top: var(--sp-2); font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:hover { color: var(--text); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; } .back:hover { color: var(--text); }
+  .receipt > * + * { margin-top: var(--sp-3); } .receipt__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+  .part { margin-top: 48px; } .part > h2 { margin-bottom: 16px; }
+  .teach { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; max-width: 600px; } .teach .ui-avatar { width: 56px; height: 56px; font-size: 18px; } .teach p { margin-top: 4px; line-height: 22px; }
+  .says { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; } .says p { font-size: var(--fs-16); line-height: 24px; } .says footer { margin-top: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .asks { max-width: 640px; }
+  .dock { position: sticky; bottom: 0; z-index: 5; display: none; border-top: 1px solid var(--line); background: var(--surface); } .dock > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; } .dock p { line-height: 20px; } .dock small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .join { display: grid; gap: 20px; } .join fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .join legend { padding: 0 0 8px; font-weight: var(--fw-medium); } .few { color: var(--warn); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .part { margin-top: 36px; } .dock { display: block; } }
+  /* This option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; margin-top: 32px; align-items: start; } .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; } .hd label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .grp { display: grid; grid-template-columns: 24px 88px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 72px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .grp + .grp { margin-top: 8px; } .grp:hover { background: var(--wash-1); } .grp:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .grp .date { font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); } .grp .date small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .grp .what b { display: block; font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 24px; } .grp .what span, .grp .left { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .grp .left .few { color: var(--warn); }
+  .side { position: sticky; top: 24px; } .side h2 { margin-bottom: 8px; } .dates { margin-bottom: 20px; } .dates li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding-block: 8px; border-top: 1px solid var(--line); line-height: 20px; font-variant-numeric: tabular-nums; } .dates li:first-child { border: 0; } .dates span { color: var(--text-muted); } .off { color: var(--text-muted); } .side .fine { margin-top: 12px; }
+  .none { margin-top: 16px; } .none form { display: grid; gap: 16px; max-width: 400px; padding-top: 12px; } .none .ui-btn { justify-self: start; }
+  .dock button { white-space: normal; }
+  @media (max-width: 860px) { .cols { display: block; margin-top: 24px; } .grp { grid-template-columns: 24px 72px minmax(0, 1fr); padding: 12px; } .grp .left { grid-column: 3; } .side { position: static; margin-top: 32px; } .side .ui-btn, .side .fine { display: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Kestrel Lane College</b><a href="tel:+61355500142">03 5550 0142</a></div></header>
+<main class="wrap page"><h1>Excel for monthly reports, live</h1><p class="lead">Six weeks, one hour a week with your teacher, at most 16 people. $290.</p>
+  <div class="cols"><section aria-labelledby="c"><div class="hd"><h2 id="c">Choose your group</h2><label>Times in<span class="ui-select ui-select--sm"><select id="zone"><option value="0">Melbourne</option><option value="-100">Brisbane</option><option value="-300">Perth</option></select></span></label></div><div role="radiogroup" aria-labelledby="c" id="groups"></div>
+    <div class="none"><button class="ui-btn" type="button" data-ui-toggle="other" aria-expanded="false">None of these suit me</button><form id="other" hidden><div class="ui-field"><label class="ui-label" for="best">Which day and time would?</label><input class="ui-input" id="best"></div><div class="ui-field"><label class="ui-label" for="best-mail">Email</label><input class="ui-input" id="best-mail" type="email" autocomplete="email"></div><button class="ui-btn">Tell me when there is one</button></form></div></section>
+    <aside class="side" aria-live="polite"><h2 id="d"></h2><ol class="dates" id="dates"></ol><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-ui-dialog="join" id="go"></button><p class="fine">Miss a week and you can watch it, or come to another group.</p></aside></div>
+  <section class="part"><h2>Your teachers</h2><div class="says"><div class="teach"><span class="ui-avatar ui-avatar--2" aria-hidden="true">DW</span><div><h3>Dana Whitlock</h3><p>14 years of monthly figures for a chain of 30 shops.</p></div></div><div class="teach"><span class="ui-avatar ui-avatar--4" aria-hidden="true">IF</span><div><h3>Ines Falkner</h3><p>Bookkeeper to 60 small firms. Patient with beginners.</p></div></div></div></section>
+  <section class="part"><h2>Questions</h2><div id="asks"></div></section></main>
+<div class="dock" data-ui-foot><div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-ui-dialog="join" id="go2"></button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const short = (d) => d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3), long = (d) => DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()];
+const clock = (n) => { const h = Math.floor(n / 100), m = n % 100; return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
+const span = (a, b) => ((a < 1200) === (b < 1200) ? clock(a).replace(/ [ap]m/, '') : clock(a)) + ' to ' + clock(b);
+const mail = (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim());
+function wrong(input, text) {
+  const id = input.id + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); note?.remove(); return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; input.closest('.ui-field').append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+/* Name and email, checked on leaving the field and on sending */
+function guard(form, done) {
+  const rules = [['[name=who]', (v) => v.trim() ? '' : 'Write your name'], ['[name=mail]', (v) => mail(v) ? '' : 'Write an email address such as name@company.example']];
+  form.noValidate = true;
+  for (const [s, r] of rules) { const i = $(s, form); i.addEventListener('change', () => { if (i.value.trim()) wrong(i, r(i.value)); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !r(i.value)) wrong(i, ''); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = rules.filter(([s, r]) => !wrong($(s, form), r($(s, form).value))); if (bad.length) { $(bad[0][0], form).focus(); return; }
+    const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(form.elements.who.value.trim(), form.elements.mail.value.trim()); }, 500); });
+}
+/* The course: six weeks, two lessons and one live hour each. Lesson: [name, minutes, what you do in it] */
+const PRICE = 290, WEEKS = [
+  ['Clean up the list', [['Dates, names and doubles', 18, 'Turn “dec 3”, “03/12” and “3-12-26” into one kind of date, and take out what is there twice.'], ['A table that grows by itself', 16, 'New rows join in, with their formulas, without anybody copying them down.']]],
+  ['Add up by shop and month', [['One total for one shop', 21, 'SUMIFS, from an empty cell to a figure you can defend.'], ['This year beside last year', 19, 'The difference in dollars and in per cent, with the sign the right way round.']]],
+  ['Pivot tables', [['Your first pivot table', 24, '214 rows become a table of three lines in under a minute.'], ['Shares and running totals', 22, 'Which product brings in most, and since when.']]],
+  ['Charts people understand', [['Which chart for which question', 17, 'Bars, lines, or no chart at all.'], ['One chart, one message', 15, 'Write the heading as a sentence and take the rest away.']]],
+  ['One page for your manager', [['Put it on one page', 20, 'Answer first, then the figures, and it still prints on A4.'], ['Figures that explain themselves', 14, 'Beside every figure, what it is compared with.']]],
+  ['Next month in five minutes', [['Paste, refresh, send', 23, 'Swap the list and watch the whole report change.'], ['Checks that catch mistakes', 18, 'A red cell when the total does not match the till.']]],
+];
+/* Live groups: [id, day, from in Melbourne, first date, places left, teacher, day without class] */
+const GROUPS = [['tue', 1800, '2027-02-02', 3, 'Dana Whitlock'], ['thu', 1230, '2027-02-04', 12, 'Dana Whitlock'], ['sat', 1000, '2027-02-06', 0, 'Ines Falkner'], ['mon', 2000, '2027-02-15', 16, 'Ines Falkner', '2027-03-08'], ['wed', 700, '2027-02-17', 9, 'Dana Whitlock']].map(([id, from, day, left, teacher, off]) => {
+  const start = ui.date.fromIso(day), dates = []; for (let d = start; dates.length < 6; d = ui.date.addDays(d, 7)) if (ui.date.iso(d) !== off) dates.push(d); return { id, from, start, left, teacher, off: off && ui.date.fromIso(off), dates }; });
+const GROUP = Object.fromEntries(GROUPS.map((g) => [g.id, g]));
+const spots = (g) => g.left === 0 ? 'Full' : g.left <= 4 ? `<span class="few">${g.left} places left</span>` : g.left + ' places left';
+const plural = (g) => DAYS[g.start.getDay()] + 's';
+const hourOf = (g) => window.zoneTime?.(g) ?? clock(g.from);
+let chosen = 'tue';
+/* Joining is the same everywhere: a group, a name, an email, and the invoice comes by email */
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="join"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Join Excel for monthly reports</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="join-in"></div></dialog>');
+$('#join').addEventListener('ui:open', () => {
+  const only = window.oneGroup;
+  $('#join-in').innerHTML = `<form class="join">${only ? `<p>${plural(GROUP[chosen])} at ${hourOf(GROUP[chosen])}, from ${short(GROUP[chosen].start)}</p>` : `<fieldset><legend>Live hour, once a week</legend><div class="ui-choices ui-choices--list">${GROUPS.filter((g) => g.left).map((g) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="${g.id}"${g.id === chosen ? ' checked' : ''}><span class="ui-choice__text"><span>${plural(g)} at ${clock(g.from)}</span><span class="ui-small ui-muted">From ${short(g.start)}, ${spots(g)}</span></span></label>`).join('')}</div></fieldset>`}
+    <div class="ui-field"><label class="ui-label" for="who">Your name</label><input class="ui-input" id="who" name="who" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" name="mail" type="email" autocomplete="email"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">${GROUP[chosen].left ? 'Join for ' + cash(PRICE) : 'Join the waiting list'}</button><p class="fine">${GROUP[chosen].left ? 'We email an invoice, to pay within 7 days. Full refund until ' + short(ui.date.addDays(GROUP[chosen].start, 13)) + '.' : 'You pay nothing until a place is yours.'}</p></form>`;
+  const f = $('#join-in form'); f.addEventListener('change', (e) => { if (e.target.name !== 'g') return; chosen = e.target.value; $('.fine', f).textContent = 'We email an invoice, to pay within 7 days. Full refund until ' + short(ui.date.addDays(GROUP[chosen].start, 13)) + '.'; });
+  guard(f, (who, to) => { const g = GROUP[chosen]; $('#join-in').innerHTML = `<div class="receipt"><span class="receipt__mark">${ui.icon('check')}</span><h2 tabindex="-1">${g.left ? 'You have a place' : 'You are on the list'}, ${esc(who)}</h2><p>${g.left ? `First live hour: ${long(g.start)}, ${hourOf(g)}. The link and the invoice go to ${esc(to)}.` : `If a place opens on ${plural(g)}, we write to ${esc(to)} and hold it for two days.`}</p><button class="ui-btn ui-btn--lg" data-ui-close>Done</button></div>`; $('.receipt h2').focus(); });
+});
+const TEACHER = '<div class="teach"><span class="ui-avatar ui-avatar--2" aria-hidden="true">DW</span><div><h3>Dana Whitlock</h3><p>Ran the monthly figures for a chain of 30 shops for 14 years. Has taught this course 22 times.</p></div></div>';
+const SAYS = [['Our report took me a day. Now it takes 20 minutes, and my boss reads it.', 'Renata Kowalczyk, office manager'], ['I was afraid of pivot tables for ten years. It was week three, and then it was over.', 'Joel Abernathy, shop owner']];
+const says = () => SAYS.map(([t, w]) => `<blockquote><p>“${t}”</p><footer>${w}</footer></blockquote>`).join('');
+const asks = '<div class="ui-accordion asks"><details><summary>What if I miss a live hour?</summary><p>It is recorded. You can also come to another group that week.</p></details><details><summary>Which Excel do I need?</summary><p>Excel 2019 or newer, on Windows or Mac. The free version in the browser works for weeks 1 to 4.</p></details><details><summary>Can I get my money back?</summary><p>Yes, all of it, until the end of week 2. One email is enough.</p></details></div>';
+
+/* This option */
+window.oneGroup = true; window.zoneTime = (g) => here(g) + (zone.value === '0' ? '' : ' in ' + zone.selectedOptions[0].text); const zone = $('#zone'), here = (g) => clock(g.from + +zone.value - ((g.from + +zone.value) % 100 > 59 ? 40 : 0));
+$('#groups').innerHTML = GROUPS.map((g) => `<label class="grp"><input class="ui-radio" type="radio" name="grp" value="${g.id}"><span class="date"><small>From</small>${short(g.start)}</span><span class="what"><b>${plural(g)}, <span class="at" style="font:inherit;color:inherit"></span></b><span>With ${g.teacher}</span></span><span class="left">${spots(g)}</span></label>`).join('');
+function draw() {
+  const g = GROUP[chosen], word = g.left ? 'Join ' + plural(g) + ' for ' + cash(PRICE) : 'Join the ' + DAYS[g.start.getDay()] + ' waiting list';
+  $$('.grp').forEach((l) => { const x = GROUP[$('input', l).value]; $('input', l).checked = x === g; $('.at', l).textContent = here(x); });
+  $('#d').textContent = 'Your six ' + plural(g); $('#go').textContent = $('#go2').textContent = word;
+  const all = [...g.dates.map((d, i) => [d, `<span>Week ${i + 1}</span>${long(d).replace(/^\w+ /, '')}, ${here(g)}`]), ...(g.off ? [[g.off, `<span></span><i class="off" style="font-style:normal">No class on ${long(g.off).replace(/^\w+ /, '')}, public holiday</i>`]] : [])].sort((a, b) => a[0] - b[0]);
+  $('#dates').innerHTML = all.map((a) => '<li>' + a[1] + '</li>').join('');
+}
+$('#groups').onchange = (e) => { chosen = e.target.value; draw(); }; zone.onchange = draw;
+$('#other').noValidate = true; $('#other').onsubmit = (e) => { e.preventDefault(); const a = wrong($('#best'), $('#best').value.trim() ? '' : 'Write a day and a time, such as Friday morning'), b = wrong($('#best-mail'), mail($('#best-mail').value) ? '' : 'Write an email address such as name@company.example'); if (!a || !b) { $(a ? '#best-mail' : '#best').focus(); return; } $('.none').innerHTML = '<p tabindex="-1">Thank you. We open a group when six people ask for the same time, and write to you then.</p>'; $('.none p').focus(); };
+$('#asks').innerHTML = asks; document.documentElement.style.setProperty('--bar-bottom', matchMedia('(max-width: 860px)').matches ? '72px' : '0px');
+document.addEventListener('ui:state', () => { chosen = { full: 'sat', holiday: 'mon' }[ui.state] ?? 'tue'; draw(); }); draw();
+</script>
+</body>
+</html>

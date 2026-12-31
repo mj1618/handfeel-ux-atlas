@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting for approval banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .rec { max-width: 960px; margin-inline: auto; width: 100%; }
+  /* The banner: who, since when, by when, and the two things the sender can do */
+  .wait { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-2); outline: none; }
+  .wait__main { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); }
+  .wait h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; }
+  .wait__say { min-width: 0; } .wait__say p { color: var(--text-muted); line-height: 20px; text-wrap: pretty; } .wait__say p b { color: var(--text); font-weight: var(--fw-medium); }
+  .wait__acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .dot { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); } .dot.is-yes { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+  .wait.is-late { border-color: var(--warn); } .wait.is-late .dot { color: var(--warn); }
+  .wait__more { padding: 0 var(--sp-5) var(--sp-4) calc(var(--sp-5) + 40px + var(--sp-4)); } .wait__more .ui-timeline { margin: 0; }
+  .wait__foot { padding: 0 var(--sp-5) 10px calc(var(--sp-5) + 40px + var(--sp-4) - 10px); }
+  .quote { margin-top: 8px !important; color: var(--text) !important; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); }
+  .lines { width: 100%; } .totals { margin-left: auto; width: min(100%, 320px); }
+  .lock { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .each { display: none; } @media (max-width: 640px) { .each { display: inline; } }
+  @media (max-width: 760px) { .wait__main { grid-template-columns: 32px minmax(0, 1fr); padding: var(--sp-4); gap: 4px 12px; align-items: start; } .dot { width: 32px; height: 32px; } .wait__acts { grid-column: 1 / -1; margin-top: 12px; justify-content: stretch; } .wait__acts .ui-btn { flex: 1 1 130px; min-height: 44px; } .wait__more { padding: 0 var(--sp-4) var(--sp-4); } .wait__foot { padding: 0 var(--sp-2) 8px; } .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page rec">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Purchase requests</a></li><li aria-current="page">318</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>10 office chairs</h1><span id="mark"></span></div>
+    <div class="ui-pagehead__actions" id="top"></div>
+  </header>
+  <section class="wait" id="wait" tabindex="-1" aria-labelledby="w-t"></section>
+  <form class="ui-stack" id="form" onsubmit="return false">
+    <p class="lock" id="lock"></p>
+    <div class="facts">
+      <div class="ui-field"><label class="ui-label" for="sup">Supplier</label><input class="ui-input" id="sup" value="Corliss Office Furniture"></div>
+      <div class="ui-field"><label class="ui-label" for="by">Needed by</label><input class="ui-input" id="by" value="Mon 11 Jan 2027"></div>
+      <div class="ui-field"><label class="ui-label" for="bud">Budget</label><input class="ui-input" id="bud" value="Second floor"></div>
+    </div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow lines"><thead><tr><th>Item</th><th class="is-num">Quantity</th><th class="is-num">Price</th><th class="is-num">Total</th></tr></thead>
+      <tbody><tr><td data-m="title">Task chair, black</td><td class="is-num" data-m="meta"><span id="qty">10</span><span class="each"> at 349.00 each</span></td><td class="is-num">349.00</td><td class="is-num" data-m="end" id="sum">3,490.00</td></tr></tbody></table></div>
+    <dl class="ui-totals totals"><div class="ui-totals__sum"><dt>Total AUD</dt><dd id="tot">3,490.00</dd></div></dl>
+  </form>
+</main>
+<script>
+/* The same request in every option of this type: 10 office chairs, asked for by Marcus Bell */
+const $ = (id) => document.getElementById(id), I = ui.icon;
+let S, open = false;
+const line = (cls, what, when) => `<li class="${cls}">${cls === 'is-now' ? `<b>${what}</b>` : `<span>${what}</span>`}<time>${when}</time></li>`;
+const btn = (act, text, kind = '') => `<button type="button" class="ui-btn ${kind}" data-act="${act}">${text}</button>`;
+const steps = () => S.two
+  ? [line('is-done', 'You sent it', 'Today, 9:12 am'), line('is-done', 'Dana Brooks approved', 'Today, 11:20 am'), line('is-now', 'Helen Marchetti decides, over $3,000.00', S.reminded ? 'Reminded today, 2:06 pm' : 'Has it since 11:20 am'), line('is-next', 'The order goes to Corliss', 'At 5:00 pm on the day she approves')]
+  : [line('is-done', 'You sent it', S.late ? 'Mon 21 Dec, 9:12 am' : 'Today, 9:12 am'), ...(S.late ? [line('is-done', 'You reminded her', 'Wed 23 Dec, 10:00 am')] : []), line('is-now', 'Helen Marchetti decides', S.reminded ? 'Reminded today, 2:06 pm' : S.late ? 'Not opened yet' : 'Opened it today, 10:40 am'), line('is-next', 'The order goes to Corliss', 'At 5:00 pm on the day she approves')];
+const VIEWS = {
+  wait: () => ({ icon: 'clock', late: S.late, title: S.late ? 'Waiting for Helen Marchetti for 7 days' : 'Waiting for Helen Marchetti to approve',
+    text: S.late ? 'Needed by today, or the chairs come after the move. <b>She is away until 4 January.</b>' : S.two ? 'With her since 11:20 am today. Dana Brooks has approved. Needed by Monday 4 January.' : 'Sent today at 9:12 am. Needed by Monday 4 January.',
+    acts: (S.late ? btn('pass', 'Ask Dana Brooks instead', 'ui-btn--primary') : S.reminded ? `<button type="button" class="ui-btn ui-btn--done" aria-disabled="true">${I('check')}Reminded</button>` : btn('remind', `Remind Helen`)) + btn('back', 'Withdraw', 'ui-btn--ghost'), more: true }),
+  asked: () => ({ icon: 'chat', title: 'Helen Marchetti asks for a change', text: 'Sent back to you today at 1:30 pm. Nobody is waiting on her now.<span class="quote" style="display:block">“Nine are enough, Priya keeps hers. Then it is fine.”</span>', acts: btn('nine', 'Change to 9 and send again', 'ui-btn--primary') + btn('edit', 'Edit it myself') }),
+  yes: () => ({ icon: 'check', yes: true, title: S.mine ? 'You approved this' : 'Approved by Helen Marchetti', text: 'Today at 2:15 pm. The order goes to Corliss at 5:00 pm.', acts: '' }),
+  hers: () => ({ icon: 'clock', title: 'Marcus Bell is waiting for your approval', text: 'Sent today at 9:12 am. Needed by Monday 4 January. If you approve, the order goes out at 5:00 pm.', acts: btn('ok', 'Approve $3,490.00', 'ui-btn--primary') + btn('no', 'Ask for a change'), more: false }) };
+function draw(focus) {
+  const box = $('wait'), draft = S.at === 'draft', v = !draft && VIEWS[S.at]();
+  box.hidden = draft; const free = draft || S.at === 'asked', q = S.nine ? 9 : 10, m = ui.money(q * 349, '');
+  for (const i of document.querySelectorAll('#form input')) i.readOnly = !free;
+  document.querySelector('h1').textContent = `${q} office chairs`; $('qty').textContent = q; $('sum').textContent = $('tot').textContent = m;
+  $('mark').innerHTML = `<span class="ui-status ${{ wait: 'ui-status--part', hers: 'ui-status--part', yes: 'ui-status--done' }[S.at] || ''}">${{ wait: 'Waiting for approval', hers: 'Waiting for you', yes: 'Approved', asked: 'Change asked for', draft: 'Draft' }[S.at]}</span>`;
+  $('top').innerHTML = draft ? btn('send', 'Send for approval', 'ui-btn--primary') : '';
+  $('lock').innerHTML = free ? '' : `${I('lock', 'sm')}<span>${{ wait: 'Locked while it waits. Withdraw it to change something.', hers: 'Marcus cannot change it while it is with you.', yes: 'Locked, because the approval covers exactly this.' }[S.at]}</span>`; $('lock').hidden = free;
+  if (!draft) { box.className = `wait${v.late ? ' is-late' : ''}`;
+    box.innerHTML = `<div class="wait__main"><span class="dot${v.yes ? ' is-yes' : ''}">${I(v.icon)}</span><div class="wait__say"><h2 id="w-t">${v.title}</h2><p>${v.text}</p></div>${v.acts ? `<div class="wait__acts">${v.acts}</div>` : ''}</div>${v.more ? `<div class="wait__foot"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-act="more" aria-expanded="${open}" aria-controls="steps">${open ? 'Hide steps' : 'Show all steps'}${I(open ? 'chevron-up' : 'chevron-down', 'sm')}</button></div><div class="wait__more" id="steps"${open ? '' : ' hidden'}><ol class="ui-timeline">${steps().join('')}</ol></div>` : ''}`; }
+  if (focus) { const el = focus === true ? (draft ? $('top').querySelector('button') : box) : box.querySelector(`[data-act="${focus}"]`) || box; el.focus(); if (focus === true) ui.settle(draft ? $('top') : box); }
+}
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; const was = { ...S };
+  const undo = (say) => ui.toast(say, { action: 'Undo', onAction() { S = was; draw(true); } });
+  if (act === 'more') { open = !open; draw('more'); }
+  if (act === 'remind') { S.reminded = true; draw(true); ui.toast('Helen got an email and a message. You can remind her again tomorrow.'); }
+  if (act === 'back') { S = { at: 'draft', nine: S.nine }; draw(true); undo('Withdrawn. Helen no longer sees it.'); }
+  if (act === 'pass') { S = { at: 'wait', dana: true }; draw(true); }
+  if (act === 'send') { S = { at: 'wait', nine: S.nine }; draw(true); ui.say('Sent to Helen Marchetti'); }
+  if (act === 'nine') { S = { at: 'wait', nine: true, again: true }; draw(true); ui.say('Changed to 9 and sent to Helen again'); }
+  if (act === 'edit') { $('sup').focus(); ui.toast('You can change every field now'); }
+  if (act === 'ok') { S = { at: 'yes', mine: true }; draw(true); undo('Approved. Marcus has been told.'); }
+  if (act === 'no') { S = { at: 'asked' }; draw(true); undo('Sent back to Marcus'); } });
+/* Asked Dana instead: the same banner with her name */
+const wait = VIEWS.wait; VIEWS.wait = () => { const v = wait(); if (S.dana) { v.title = 'Waiting for Dana Brooks to approve'; v.text = 'With her since just now, in place of Helen Marchetti. Needed by today.'; v.acts = btn('back', 'Withdraw', 'ui-btn--ghost'); v.more = false; } if (S.again) v.text = 'Sent again just now, with 9 chairs. Needed by Monday 4 January.'; return v; };
+const START = { default: { at: 'wait' }, steps: { at: 'wait', two: true }, 'no-answer': { at: 'wait', late: true }, 'change-asked': { at: 'asked' }, approved: { at: 'yes' }, 'approver-sees': { at: 'hers' } };
+document.addEventListener('ui:state', () => { S = { ...(START[ui.state] || START.default) }; open = ui.state === 'steps'; draw(); });
+S = { at: 'wait' }; draw();
+</script>
+</body>
+</html>

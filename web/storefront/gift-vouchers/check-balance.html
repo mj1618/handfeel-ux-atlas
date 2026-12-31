@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check gift card balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 440px; margin-inline: auto; padding: 48px 16px; display: grid; gap: 24px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } form { display: grid; gap: 20px; } .num { font-variant-numeric: tabular-nums; letter-spacing: .02em; } .pin { max-width: 160px; }
+.view { position: relative; display: grid; place-items: center; gap: 12px; padding: 24px 20px; border-radius: var(--r-lg); background: oklch(.3 .015 250); color: oklch(1 0 0); } .frame { width: 88%; aspect-ratio: 1.9; border: 2px solid oklch(1 0 0); border-radius: 12px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.left { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .res { display: grid; gap: 24px; } .acts { display: grid; gap: 10px; } .uses li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .uses li > span:first-child { min-width: 0; }
+@media (max-width: 640px) { main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const CARDS = { 6035114800297731: { pin: '4826', left: 64.5, of: 100, until: '14 January 2029', uses: [['Lunch, 9 Dec', -23.5], ['Apron, online, 2 Nov', -12], ['Card bought, 14 Jan 2026', 100]] }, 6035114800290008: { pin: '1111', left: 0, of: 50, until: '3 March 2028', uses: [['Dinner, 20 Nov', -50], ['Card bought, 3 Mar 2025', 50]] } };
+let tries = 0, timer = 0;
+const flat = (s) => s.replace(/\D/g, ''), group = (s) => flat(s).slice(0, 16).replace(/(.{4})(?=.)/g, '$1 ');
+const ask = (num = '', focus) => { clearTimeout(timer); $('#main').innerHTML = `<h1>Check your gift card</h1><form id="f" novalidate>
+  <div class="ui-field"><label class="ui-label" for="num">Card number</label><div class="ui-control ui-control--xl"><input class="ui-input num" id="num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" value="${num}" aria-describedby="num-h num-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-scan aria-label="Scan the card with the camera">${icon('barcode')}</button></div><p class="ui-help" id="num-h">16 digits on the back, or in your email</p><p class="ui-error" id="num-e" hidden>${icon('alert', 'sm')}<span></span></p></div>
+  <div class="ui-field"><label class="ui-label" for="pin">PIN</label><input class="ui-input ui-input--xl num pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-describedby="pin-h pin-e"><p class="ui-help" id="pin-h">4 digits under the silver strip</p><p class="ui-error" id="pin-e" hidden>${icon('alert', 'sm')}<span></span></p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Check balance</button></form>`; if (focus) $(`#${focus}`).focus(); };
+const err = (id, t) => { $(`#${id}-e`).hidden = !t; $(`#${id}-e span`).textContent = t; $(`#${id}`).setAttribute('aria-invalid', !!t); return !!t; };
+const result = (num) => { const c = CARDS[flat(num)], zero = !c.left; $('#main').innerHTML = `<div class="res"><div role="status"><h1 tabindex="-1" class="ui-muted" style="font-size:var(--fs-16);font-weight:400">Left on card ending ${flat(num).slice(-4)}</h1><p class="left">${money(c.left)}</p><p class="ui-muted">${zero ? 'This card is used up.' : `Use it by ${c.until}`}</p></div><div class="acts">${zero ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-again>Check another card</button>' : '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-use>Use it now</button><button class="ui-btn ui-btn--xl ui-btn--block" data-add>Save to my account</button>'}</div><section><h2 class="ui-strong">Last used</h2><ul class="uses">${c.uses.map(([t, n]) => `<li><span>${t}</span><span class="ui-num">${n < 0 ? money(n) : `+${money(n)}`}</span></li>`).join('')}</ul></section>${zero ? '' : '<div><button class="ui-btn ui-btn--link" data-again>Check another card</button></div>'}</div>`; $('h1').focus(); };
+const stop = () => { $('#main').innerHTML = `<div class="ui-stack"><h1 tabindex="-1">Too many tries</h1><p>To protect the card, wait 15 minutes. Or call 1800 555 014 with the card in your hand.</p><div><button class="ui-btn" data-again>Back</button></div></div>`; $('h1').focus(); };
+const scan = () => { $('#main').innerHTML = `<h1>Scan your gift card</h1><div class="view" role="status"><span class="frame">6035 1148 0029 7731</span><span>Hold the back of the card in the frame</span></div><button class="ui-btn ui-btn--lg" data-type>Type the number instead</button>`; $('[data-type]').focus(); timer = setTimeout(() => { ask('6035 1148 0029 7731', 'pin'); ui.say('Number read. Now type the PIN'); }, 1800); };
+$('#main').addEventListener('input', (e) => { if (e.target.id === 'num' && e.inputType !== 'historyUndo') { const i = e.target, at = flat(i.value.slice(0, i.selectionStart)).length, v = group(i.value); if (v !== i.value) { ui.write(i, v); let p = 0, k = 0; while (k < at && p < v.length) { if (v[p] !== ' ') k++; p++; } i.setSelectionRange(p, p); } } if (e.target.getAttribute('aria-invalid') === 'true') err(e.target.id, ''); });
+$('#main').addEventListener('submit', (e) => { e.preventDefault(); const n = flat($('#num').value), p = $('#pin').value.trim(); const a = err('num', n.length === 16 ? '' : n.length ? `The number has 16 digits. You typed ${n.length}` : 'Write the 16 digits'), b = err('pin', /^\d{4}$/.test(p) ? '' : 'Write the 4 digits'); if (a || b) return $(a ? '#num' : '#pin').focus();
+  $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { if (!$('#go')) return; $('#go').removeAttribute('aria-busy'); if (CARDS[n]?.pin === p) { tries = 0; return result(n); } if (++tries >= 5) { tries = 0; return stop(); } err('pin', `Number and PIN do not go together. ${5 - tries} ${tries === 4 ? 'try' : 'tries'} left`); $('#pin').select(); }, 500); });
+$('#main').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('scan' in d) scan(); if ('type' in d) ask('', 'num'); if ('again' in d) ask('', 'num'); if ('use' in d) ui.toast('Your next order starts with $64.50 off'); if ('add' in d) { const b = e.target.closest('button'); b.className = 'ui-btn ui-btn--done ui-btn--xl ui-btn--block'; b.innerHTML = `${icon('check')}Saved to your account`; b.setAttribute('aria-disabled', 'true'); delete b.dataset.add; } });
+document.addEventListener('ui:state', () => { const s = ui.state; ask('6035 1148 0029 7731'); $('#pin').value = s === 'wrong-pin' ? '4286' : '4826'; if (s === 'wrong-pin') { tries = 1; err('pin', 'Number and PIN do not go together. 4 tries left'); } if (s === 'balance') result('6035114800297731'); if (s === 'used-up') result('6035114800290008'); if (s === 'scan') scan(); if (s === 'blocked') stop(); });
+</script>
+</body>
+</html>

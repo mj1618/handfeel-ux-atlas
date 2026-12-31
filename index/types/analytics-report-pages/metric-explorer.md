@@ -3,7 +3,7 @@
 
 Pick a measure, a split and limits at the side. One large chart answers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketers and analysts who bring their own questions
@@ -89,8 +89,8 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 - [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
 - [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
 - Alternative to [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Report settings form](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/settings-then-report.md): Choose dates, limits, columns and layout in a form. The report runs when you press Run.
 - Alternative to [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
-- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
 
 ## Tested by agents, not by people
 

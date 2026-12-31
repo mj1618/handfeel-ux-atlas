@@ -87,7 +87,7 @@ Each product is a card: name, For sale on the right, the places in one line belo
 - [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
 - Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- Alternative to [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md) in Asset registers: A list of everything you own with who has it and where. Press one to hand it over.
 
 ## Tested by agents, not by people
 

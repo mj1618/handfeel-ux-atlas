@@ -3,7 +3,7 @@
 
 Folders at the left, their reports in the middle, the chosen report at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers, analysts and managers who go through several reports in one sitting
@@ -91,6 +91,7 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 - [Reports by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-gallery-with-previews.md): Each report is a card with a small picture of its result, from your own data.
 - Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-table-with-owners.md): A sortable table shows who owns each report, who reads it and when it is sent.
+- Alternative to [Dashboards list with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/dashboards-list.md): All dashboards with a small picture. Star the ones you use, file the rest in folders.
 
 ## Tested by agents, not by people
 

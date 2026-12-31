@@ -3,7 +3,7 @@
   "name": "Approvals",
   "section": "projects",
   "job": "Let someone say yes, no or ask a question, and know what happens next.",
-  "summary": "Request page, inbox, changes since last time, pinned comments, amount limits, conditions, defaults and whole plans.",
+  "summary": "Request page, waiting banner, inbox, changes since last time, pinned comments, limits, conditions, defaults, plans.",
   "usefulness": 62,
   "aka": [
     "approval workflow",
@@ -20,7 +20,13 @@
     "recurring approvals",
     "approve by exception",
     "variance review",
-    "access review"
+    "access review",
+    "pending approval banner",
+    "waiting for sign-off",
+    "awaiting approval",
+    "pending approval",
+    "remind approver",
+    "withdraw request"
   ],
   "tags": [
     "approve",
@@ -34,13 +40,21 @@
     "deadline",
     "recurring",
     "diff",
-    "supplier bill"
+    "supplier bill",
+    "banner",
+    "locked",
+    "reminder"
   ],
   "decide": [
     {
       "if": "One request needs one careful answer",
       "use": "yes-no-or-ask",
       "because": "The proof, the answer and the questions are on one page. Start here."
+    },
+    {
+      "if": "The person who asked opens the record and wants to know where it is stuck",
+      "use": "waiting-for-approval-banner",
+      "because": "It names who has it and since when, and explains the locked fields. Combine it with any option here."
     },
     {
       "if": "The same person gets several requests a day",
@@ -151,6 +165,14 @@
         "Slow rise over many months",
         "Good, one card at a time",
         "High: keeps and compares every yes"
+      ],
+      "waiting-for-approval-banner": [
+        "A record that is waiting",
+        "The person who asked",
+        "None: one look",
+        "Nobody reminds, so it waits",
+        "Very good, on top",
+        "Low"
       ]
     }
   },
@@ -194,7 +216,8 @@
     "permissions",
     "change-history",
     "status-labels",
-    "toasts"
+    "toasts",
+    "banners"
   ],
   "sources": [
     {
@@ -681,6 +704,132 @@
         "hr",
         "projects",
         "commerce",
+        "content"
+      ]
+    },
+    {
+      "id": "waiting-for-approval-banner",
+      "name": "Waiting for approval banner",
+      "usefulness": 56,
+      "idea": "A box on top of the record says who must approve and since when, with Remind and Withdraw.",
+      "bestFor": "The person who asked, and everybody else who opens a record that is waiting: orders, bills, quotes, contracts, leave.",
+      "avoidWhen": "The reader is the one who decides and has many requests: give them an inbox. Or nothing is locked and nobody waits.",
+      "tradeoffs": {
+        "gains": [
+          "Answers “where is it stuck?” without asking anybody",
+          "Explains why the fields are locked, beside the fields",
+          "Remind and Withdraw are where people look for them",
+          "The same box later says approved, or what must change"
+        ],
+        "costs": [
+          "Only seen by people who open the record",
+          "Takes the best place on the page for as long as it waits",
+          "A name in public can feel like blame: state the fact, not the delay"
+        ]
+      },
+      "seenIn": [
+        "Google Drive (a banner on the file while an approval is open)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title of the record with its state beside it: “10 office chairs”, Waiting for approval",
+          "The box across the full width, under the title and above the fields: clock sign, “Waiting for Helen Marchetti to approve”, below it when it was sent and by when it is needed",
+          "At its right: Remind Helen, and Withdraw as a quiet button",
+          "Show all steps: sent, who has approved, who decides now, what happens after",
+          "One line above the fields: “Locked while it waits. Withdraw it to change something.”",
+          "The record itself, readable, its fields locked"
+        ],
+        "flow": [
+          "Marcus opens his request and reads who has it and since when",
+          "Remind Helen: she gets an email and a message, the button turns into Reminded",
+          "Show all steps opens the way of the request inside the box",
+          "Withdraw: the box goes, the fields open, the state is Draft and Send for approval appears. Undo for 6 seconds",
+          "She asks for a change: the box holds her words, with Change to 9 and send again, and Edit it myself",
+          "She approves: the box says who, when and what happens next, without buttons"
+        ],
+        "behaviour": [
+          "One reminder a day. After that the button says Reminded until the next day",
+          "Time as “sent today at 9:12 am” on the first day, and “for 7 days” in the title once it is late",
+          "Late means: past the needed-by day, or 5 working days without an answer. Only then the box gets the warning colour",
+          "If the approver is away, say until when and offer the deputy as the main button",
+          "Several approvers in turn: the title names only the one who has it now. The others are in the steps",
+          "Any one of a group may approve: “Waiting for one of 3 people in Finance”",
+          "Everybody who can open the record sees the box. Only the sender and administrators see Remind and Withdraw",
+          "The approver sees the same box with Approve and Ask for a change in place of Remind and Withdraw",
+          "The approved box stays until the next step has happened, then becomes a line in the history"
+        ],
+        "states": [
+          "default: waiting, sent today",
+          "steps: two approvers in turn, one has said yes",
+          "no-answer: 7 days, approver away, Ask Dana Brooks instead",
+          "change-asked: her words and two ways to go on",
+          "approved: who, when, what follows",
+          "approver-sees: the same box for the person who decides",
+          "withdrawn: no box, a draft again"
+        ],
+        "keyboard": [
+          "Tab: Remind, Withdraw, Show all steps, then the record",
+          "Enter: presses the button. After it the focus is on the box, which reads out its new title",
+          "No single-letter keys"
+        ],
+        "phone": "The box stands first under the title. Its two buttons share a row below the words, 44 px high, and the steps open under them.",
+        "a11y": [
+          "The box is a region named by its title",
+          "After a press the focus moves to the box, so the new state is heard",
+          "Locked fields are read-only, not disabled, so they can be read and copied",
+          "Late is said in words, never only by colour"
+        ],
+        "copy": [
+          "Name the person, not the department: “Waiting for Helen Marchetti”",
+          "“Withdraw”, not “Cancel”: cancel could mean the order",
+          "“Sent today at 9:12 am. Needed by Monday 4 January.”",
+          "Never “pending”: say who has to do what"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same box under the title, buttons in one row"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "“Still waiting for Helen, 3 days” to the sender once, with Remind as the one button"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Helen approved the chairs” as a notification, nothing while it waits"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A line that changes in place: Waiting for Helen, then Approved 2:15 pm"
+        }
+      ],
+      "alternatives": [
+        "yes-no-or-ask",
+        "status-trackers/who-has-it-now",
+        "silence-means",
+        "approvals-inbox"
+      ],
+      "states": [
+        "default",
+        "steps",
+        "no-answer",
+        "change-asked",
+        "approved",
+        "approver-sees"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "commerce",
+        "hr",
+        "projects",
         "content"
       ]
     },

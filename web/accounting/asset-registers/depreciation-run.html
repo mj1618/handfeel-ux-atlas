@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depreciation run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-tag] { cursor: pointer; } tr[data-tag]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .wraps { white-space: normal; }
+  .part { display: grid; gap: var(--sp-3); } .part > h2, .part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { max-width: 880px; margin-inline: auto; }
+  .sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-4); } .sum p { margin: 0; } .sum .n { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .diff { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .diff li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .diff li > .ui-two { flex: 1 1 260px; }
+  .fold { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0; min-height: 28px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; text-align: left; } .fold .ui-icon { transition: rotate var(--dur-2); color: var(--text-muted); flex: none; } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  tr.sub td:first-child { padding-left: 36px; color: var(--text-muted); } tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); }
+  .cut { overflow-wrap: anywhere; white-space: normal; }
+  .done-h { display: flex; gap: var(--sp-3); align-items: center; } .done-h h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .done-h .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .sum .ui-btn--primary { width: 100%; } .wide { display: none; } .fold { min-height: 44px; } .ui-table td, .ui-table th { padding-inline: 0 var(--sp-2); } .ui-table :last-child { padding-right: 0; } tr.sub td:first-child { padding-left: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Run depreciation</h1></div></header>
+  <div id="run" class="ui-stack ui-stack--lg">
+    <div class="sum"><div><p class="ui-muted" id="what"></p><p class="n" id="n"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="post"></button></div>
+    <section class="part" id="d-sec"><h2 id="d-t"></h2><ul class="diff" id="diff"></ul></section>
+    <section class="part"><h2>By class</h2><table class="ui-table ui-table--compact"><thead><tr><th>Class</th><th class="is-num wide">Book value before</th><th class="is-num" id="col"></th><th class="is-num">Book value after</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></section>
+  </div>
+  <div id="posted" class="ui-stack ui-stack--lg" hidden>
+    <div class="done-h"><i data-ui-icon="check-circle"></i><h2 id="p-t" tabindex="-1"></h2></div>
+    <section class="part"><h2>What was booked</h2><table class="ui-table ui-table--compact"><thead><tr><th>Account</th><th class="is-num">Debit</th><th class="is-num">Credit</th></tr></thead><tbody id="journal"></tbody></table></section>
+    <div class="ui-row ui-row--wrap" id="p-act"></div>
+  </div>
+  <div id="nothing" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to run</h3><p>December is done. The next run is for January, from 1 January 2027.</p></div></div>
+</main>
+<script>
+/* one business, the same in every option of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const PEOPLE = { hw: ['Hana Whitlock', 'Sales', 'Brisbane office', 1], os: ['Omar Siddiqui', 'Design', 'Brisbane office', 2], pr: ['Priya Raghunathan', 'Accounts', 'Brisbane office', 5], sw: ['Sam Whitford', 'Office manager', 'Brisbane office', 3],
+  tb: ['Tom Beckett', 'Driver', 'Warehouse', 4], go: ['Grace Oduya', 'Warehouse lead', 'Warehouse', 6], lm: ['Leo Marchetti', 'Sales', 'Sydney office', 2], av: ['Anneliese van der Westhuizen-Carmichael', 'Customer support', 'Sydney office', 5], id: ['Ines Duarte', 'Marketing', 'Sydney office', 1], jk: ['Jonah Kerr', 'Customer support', 'Sydney office', 3] };
+const PLACES = ['Brisbane office', 'Sydney office', 'Warehouse'], B = PLACES[0], Y = PLACES[1], W = PLACES[2];
+/* tag, name, kind, place, person, since, cost, bought, life in years (0: too small to depreciate), state, due back */
+const ASSETS = [
+  ['MS-0101', 'Delivery van, long wheelbase', 'Vehicles', W, 'tb', '2023-07-03', 52400, '2023-07-03', 8], ['MS-0102', 'Delivery van, tail lift', 'Vehicles', W, 'go', '2025-02-10', 61900, '2025-02-10', 8], ['MS-0103', 'Sales car, hybrid', 'Vehicles', Y, 'lm', '2024-05-20', 38750, '2024-05-20', 8],
+  ['MS-0111', 'Electric forklift, 2.5 t', 'Machinery', W, '', '2021-03-15', 34800, '2021-03-15', 10], ['MS-0113', 'Conveyor, packing line 2', 'Machinery', W, '', '2022-09-05', 18420, '2022-09-05', 10], ['MS-0114', 'Floor scale, 1,500 kg', 'Machinery', W, '', '2016-10-10', 2380, '2016-10-10', 10],
+  ['MS-0121', 'Laptop, 14 inch', 'Computers', B, 'hw', '2024-02-05', 2149, '2024-02-05', 4], ['MS-0122', 'Laptop, 16 inch', 'Computers', B, 'os', '2025-08-18', 3899, '2025-08-18', 4], ['MS-0123', 'Laptop, 14 inch', 'Computers', B, 'pr', '2022-12-12', 1980, '2022-12-12', 4], ['MS-0124', 'Laptop, 14 inch', 'Computers', Y, 'lm', '2024-07-01', 2149, '2024-07-01', 4],
+  ['MS-0125', 'Laptop, 14 inch', 'Computers', Y, 'av', '2025-03-03', 2210, '2025-03-03', 4], ['MS-0126', 'Laptop, 16 inch', 'Computers', Y, 'id', '2026-04-13', 3899, '2026-04-13', 4], ['MS-0127', 'Laptop, 14 inch', 'Computers', B, '', '2026-11-20', 2149, '2024-02-05', 4], ['MS-0128', 'Laptop, 14 inch', 'Computers', B, 'sw', '2026-07-06', 2290, '2026-07-06', 4], ['MS-0129', 'Laptop, 14 inch', 'Computers', Y, '', '2026-12-15', 2149, '2024-07-01', 4, 'repair'],
+  ['MS-0131', 'Colour printer, A3', 'Office equipment', B, '', '2023-11-06', 6480, '2023-11-06', 5], ['MS-0132', 'Meeting room screen, 75 inch', 'Office equipment', Y, '', '2024-09-02', 3290, '2024-09-02', 5], ['MS-0133', 'Boardroom screen, 85 inch, with camera bar, wall mount and wireless sharing', 'Office equipment', B, '', '2025-10-06', 5120, '2025-10-06', 5], ['MS-0134', 'Network server', 'Office equipment', B, '', '2022-04-04', 7900, '2022-04-04', 5],
+  ['MS-0141', 'Standing desks, set of 12', 'Furniture', B, '', '2022-06-20', 10680, '2022-06-20', 10], ['MS-0142', 'Warehouse shelving, aisles A to D', 'Furniture', W, '', '2020-08-17', 27300, '2020-08-17', 10], ['MS-0143', 'Boardroom table and 10 chairs', 'Furniture', Y, '', '2024-06-03', 6240, '2024-06-03', 10],
+  ['MS-0201', 'Phone', 'Phones and tablets', B, 'hw', '2024-02-05', 849, '2024-02-05', 0], ['MS-0202', 'Phone', 'Phones and tablets', W, 'tb', '2025-05-12', 699, '2025-05-12', 0], ['MS-0203', 'Phone', 'Phones and tablets', Y, 'lm', '2024-05-20', 849, '2024-05-20', 0], ['MS-0205', 'Phone', 'Phones and tablets', B, '', '2026-10-02', 699, '2025-05-12', 0], ['MS-0211', 'Tablet, 11 inch', 'Phones and tablets', W, 'go', '2025-02-10', 780, '2025-02-10', 0], ['MS-0212', 'Tablet, 11 inch', 'Phones and tablets', Y, 'id', '2026-04-13', 780, '2026-04-13', 0],
+  ['MS-0221', 'Camera kit', 'Shared equipment', B, 'os', '2026-12-14', 960, '2025-01-20', 0, '', '2026-12-22'], ['MS-0222', 'Projector, portable', 'Shared equipment', Y, 'id', '2026-12-21', 890, '2024-10-14', 0, '', '2026-12-28'], ['MS-0223', 'Label printer, portable', 'Shared equipment', W, '', '2026-12-02', 420, '2025-06-16', 0], ['MS-0224', 'Tool kit', 'Shared equipment', W, 'tb', '2026-12-18', 385, '2023-03-06', 0, '', '2027-01-04'], ['MS-0225', 'Trade show stand', 'Shared equipment', Y, 'lm', '2026-12-10', 980, '2024-08-05', 0, '', '2027-01-29'], ['MS-0226', 'Speakerphone', 'Shared equipment', B, '', '2026-11-27', 310, '2025-09-01', 0],
+  ['MS-0227', 'Barcode scanner', 'Shared equipment', W, '', '2026-09-30', 450, '2024-03-11', 0, 'missing'], ['MS-0228', 'Barcode scanner', 'Shared equipment', W, '', '2026-12-23', 450, '2024-03-11', 0],
+  ['MS-0231', 'Monitor, 27 inch', 'Office equipment', B, 'hw', '2024-02-05', 520, '2024-02-05', 0], ['MS-0232', 'Monitor, 27 inch', 'Office equipment', B, 'pr', '2023-01-16', 495, '2023-01-16', 0], ['MS-0241', 'Access card, all doors', 'Keys and cards', B, 'hw', '2024-02-05', 25, '2024-02-05', 0]
+].map(([tag, name, kind, place, who, since, cost, bought, life, state = '', due = '']) => ({ tag, name, kind, place, who, since, cost, bought, life, state, due }));
+const TODAY = '2026-12-28', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}${year ? ' ' + y : ''}`; };
+const nameOf = id => PEOPLE[id][0], byTag = t => ASSETS.find(a => a.tag === t);
+const face = id => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[id][3]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('')}</span>`;
+const who = id => `<span class="ui-person">${face(id)}<span class="wraps">${E(nameOf(id))}</span></span>`;
+const things = n => n === 1 ? '1 thing' : n + ' things';
+const personBox = (id, label, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-combo id="${id}-box"><div class="ui-control"><input class="ui-input" id="${id}" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(PEOPLE).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${E(p[0])}"><span class="ui-two"><span>${E(p[0])}</span><small>${p[1]}, ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a person from the list</span></p>${hint}</div>`;
+/* straight line, by month, from the month after the purchase; the last month takes the rest */
+const cents = n => Math.round(n * 100) / 100, ym = s => Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1;
+const monthly = a => cents(a.cost / (a.life * 12));
+const depTo = (a, end) => { const n = Math.max(0, Math.min(a.life * 12, end - ym(a.bought))); return n === a.life * 12 ? a.cost : cents(monthly(a) * n); };
+const bookAt = (a, end) => cents(a.cost - depTo(a, end));
+const sum = (list, f) => cents(list.reduce((s, a) => s + f(a), 0)), m2 = n => ui.money(n, '');
+const DEC = ym('2026-12'), KINDS = ['Vehicles', 'Machinery', 'Computers', 'Office equipment', 'Furniture'];
+const FIXED = [...ASSETS.filter(a => a.life), { tag: 'MS-0112', name: 'Pallet wrapper', kind: 'Machinery', cost: 8640, bought: '2026-12-14', life: 10, isNew: true }];
+let from = DEC - 1, early = false, unfold = new Set();
+const upto = (a, end) => a.isNew && early ? cents(monthly(a) * Math.max(0, end - ym(a.bought) + 1)) : depTo(a, end);
+const now = a => cents(upto(a, DEC) - upto(a, from)), before = a => cents(a.cost - upto(a, from)), after = a => cents(a.cost - upto(a, DEC));
+const months = () => DEC - from, label = () => months() === 1 ? 'December' : 'November and December';
+function draw() {
+  const total = sum(FIXED, now);
+  $('#what').textContent = months() === 1 ? 'December 2026, for ' + FIXED.filter(a => now(a)).length + ' assets' : 'November and December 2026. November was not run'; $('#n').textContent = ui.money(total); $('#post').textContent = months() === 1 ? 'Post December' : 'Post both months'; $('#col').textContent = months() === 1 ? 'December' : 'Two months';
+  $('#d-t').textContent = months() === 1 ? 'Different from November' : 'Different from October';
+  $('#diff').innerHTML = `<li><span class="ui-two ui-two--wrap"><span>Pallet wrapper is new</span><small>Bought 14 December for $8,640.00</small></span><span class="ui-segment" role="group" aria-label="Pallet wrapper: first month" id="first"><button type="button" aria-pressed="${early}" data-value="dec">Start now</button><button type="button" aria-pressed="${!early}" data-value="jan">Start in January</button></span></li><li><span class="ui-two ui-two--wrap"><span>Laptop MS-0123 has its last month</span><small>Its book value is then zero. It stays in the register while Priya uses it</small></span><span class="ui-num">${ui.money(cents(1980 - depTo(byTag('MS-0123'), DEC - 1)))}</span></li>`;
+  table();
+}
+function table() {
+  $('#rows').innerHTML = KINDS.map(k => { const l = FIXED.filter(a => a.kind === k), on = unfold.has(k); return `<tr><td><button class="fold" data-k="${k}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}${k}</button></td><td class="is-num wide">${m2(sum(l, before))}</td><td class="is-num">${m2(sum(l, now))}</td><td class="is-num">${m2(sum(l, after))}</td></tr>` + (on ? l.map(a => `<tr class="sub"><td class="cut">${E(a.name)} <span class="ui-small">${a.tag}</span></td><td class="is-num wide">${m2(before(a))}</td><td class="is-num">${now(a) ? m2(now(a)) : '<span class="ui-muted">0.00</span>'}</td><td class="is-num">${m2(after(a))}</td></tr>`).join('') : ''); }).join('');
+  $('#foot').innerHTML = `<tr><td>Total</td><td class="is-num wide">${m2(sum(FIXED, before))}</td><td class="is-num">${m2(sum(FIXED, now))}</td><td class="is-num">${m2(sum(FIXED, after))}</td></tr>`;
+}
+function posted(locked) {
+  const total = sum(FIXED, now); $('#run').hidden = true; $('#posted').hidden = false; $('#p-t').textContent = `${label()} posted: ${ui.money(total)}`;
+  $('#journal').innerHTML = `<tr><td>Depreciation expense</td><td class="is-num">${m2(total)}</td><td></td></tr>` + KINDS.map(k => `<tr><td class="cut">${k}, accumulated depreciation</td><td></td><td class="is-num">${m2(sum(FIXED.filter(a => a.kind === k), now))}</td></tr>`).join('');
+  $('#p-act').innerHTML = locked ? '<p class="ui-muted" style="margin:0">December is closed, so this cannot be undone. Priya Raghunathan can open the month again.</p>' : `<button class="ui-btn" id="undo">Undo this run</button><span class="ui-muted ui-small">Possible until December is closed</span>`;
+}
+$('#diff').addEventListener('ui:change', e => { early = e.detail.value === 'dec'; const b = $(`#first [data-value="${e.detail.value}"]`); draw(); $(`#first [data-value="${e.detail.value}"]`).focus(); });
+$('#rows').addEventListener('click', e => { const b = e.target.closest('.fold'); if (!b) return; const k = b.dataset.k; unfold.has(k) ? unfold.delete(k) : unfold.add(k); table(); $(`[data-k="${k}"]`).focus(); });
+$('#post').addEventListener('click', e => { const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); posted(); ui.settle($('#posted')); $('#p-t').focus(); scrollTo(0, 0); }, 700); });
+$('#p-act').addEventListener('click', e => { if (e.target.id !== 'undo') return; $('#posted').hidden = true; $('#run').hidden = false; draw(); ui.settle($('#run')); $('#post').focus(); ui.toast(`${label()} is no longer posted`); });
+function start() { const s = ui.state; from = s === 'two-months-behind' ? DEC - 2 : DEC - 1; unfold = new Set(s === 'every-asset' ? KINDS : []); $('#run').hidden = $('#posted').hidden = $('#nothing').hidden = true; draw(); if (s === 'posted' || s === 'month-closed') posted(s === 'month-closed'); else $(s === 'nothing-to-run' ? '#nothing' : '#run').hidden = false; }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); draw();
+</script>
+</body>
+</html>

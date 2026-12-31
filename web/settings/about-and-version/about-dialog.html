@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; display: grid; place-items: center; background: var(--bg); }
+#about { width: min(400px, calc(100vw - 32px)); }
+#about .ui-dialog__head { border: 0; min-height: 52px; }
+.who { display: grid; justify-items: center; text-align: center; gap: var(--sp-1); padding-bottom: var(--sp-5); }
+.mark { width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); font-size: var(--fs-32); font-weight: var(--fw-strong); margin-bottom: var(--sp-3); }
+.version { font-size: var(--fs-16); }
+.state { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; }
+.acts { display: grid; gap: var(--sp-2); width: 100%; margin-top: var(--sp-4); }
+.rows { border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--sp-2)); padding: var(--sp-2) 0; }
+.rows .ui-list__row { width: 100%; border-radius: var(--r-md); padding-inline: var(--sp-2); }
+.pane { min-height: 330px; }
+.pane h3 { font-size: var(--fs-14); margin: var(--sp-4) 0 var(--sp-1); } .pane h3:first-child { margin-top: 0; }
+.pane p { margin: 0; } .pane li { margin-bottom: var(--sp-2); } .pane ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<button class="ui-btn ui-btn--lg" id="again" data-ui-dialog="about">About Harrow Books</button>
+
+<dialog class="ui-dialog" id="about" aria-labelledby="ttl">
+  <div class="ui-dialog__head">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back" hidden><i data-ui-icon="arrow-left"></i></button>
+    <h2 class="ui-dialog__title" id="ttl"><span class="ui-sr">About Harrow Books</span></h2>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button>
+  </div>
+  <div class="ui-dialog__body">
+    <div id="main">
+      <div class="who">
+        <span class="mark" aria-hidden="true">H</span>
+        <b class="ui-title">Harrow Books</b>
+        <span class="version ui-num">Version 8.42.1</span>
+        <span class="state ui-small ui-muted" id="state"></span>
+        <div class="acts">
+          <button class="ui-btn ui-btn--primary ui-btn--lg" id="reload" hidden>Reload to update</button>
+          <button class="ui-btn ui-btn--lg" id="copy" autofocus><i data-ui-icon="copy"></i>Copy version details</button>
+        </div>
+      </div>
+      <div class="rows" id="rows">
+        <button class="ui-btn ui-btn--ghost ui-list__row" data-pane="news"><span class="ui-list__main">What is new</span><i data-ui-icon="chevron-right sm"></i></button>
+        <button class="ui-btn ui-btn--ghost ui-list__row" data-pane="licences"><span class="ui-list__main">Open source licences</span><i data-ui-icon="chevron-right sm"></i></button>
+        <button class="ui-btn ui-btn--ghost ui-list__row" data-pane="legal"><span class="ui-list__main">Terms and privacy</span><i data-ui-icon="chevron-right sm"></i></button>
+      </div>
+    </div>
+    <div class="pane" id="pane" tabindex="-1" hidden></div>
+  </div>
+</dialog>
+
+<script>
+const APP = { name: 'Harrow Books', version: '8.42.1', released: '21 December 2026', build: '20261221.4', next: '8.43.0' };
+const DETAILS = [
+  ['Version', `${APP.name} ${APP.version}`],
+  ['Browser', 'Chrome 143 on macOS 26'],
+  ['Workspace ID', 'WS-40718'],
+  ['Time zone', 'Melbourne, GMT+11'],
+];
+const asText = (rows) => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+/* Copies, and says whether it worked: a browser can refuse. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the old way below */ }
+  const box = document.createElement('textarea');
+  box.value = text; box.className = 'ui-sr';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  const back = document.activeElement; box.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove(); back?.focus(); return ok;
+}
+/* The button answers where it was pressed, then turns back. */
+function answer(button, words, ms = 2500) {
+  button.dataset.words ??= button.innerHTML;
+  button.innerHTML = ui.icon('check', 'sm') + words; ui.say(words);
+  clearTimeout(button.timer); button.timer = setTimeout(() => { button.innerHTML = button.dataset.words; }, ms);
+}
+const $ = (id) => document.getElementById(id);
+const PANES = {
+  news: ['What is new', `<p class="ui-small ui-muted">Version 8.42.1, 21 December 2026</p><br><ul><li>Send one reminder for several late invoices</li><li>Attach a photo of a receipt from your phone</li><li>Fixed: totals were cut off on printed quotes</li></ul>`],
+  licences: ['Open source licences', `<p>Harrow Books is built with 23 open source packages. Thank you to the people who write them.</p><h3>MIT</h3><p class="ui-muted">date-grid, soft-table, tiny-router and 9 more</p><h3>Apache 2.0</h3><p class="ui-muted">pdf-writer, sheet-reader and 3 more</p><h3>BSD and font licences</h3><p class="ui-muted">text-diff, Marlow Sans and 4 more</p>`],
+  legal: ['Terms and privacy', `<h3>Terms of service</h3><p class="ui-muted">In force since 1 July 2026</p><h3>Privacy policy</h3><p class="ui-muted">In force since 1 October 2026</p><h3>Harrow Software Pty Ltd</h3><p class="ui-muted">ABN 00 000 000 000<br>12 Example Street, Fitzroy VIC 3065<br>legal@harrowbooks.example</p>`],
+};
+const STATE = {
+  default: ['', 'You have the newest version'],
+  update: ['', 'Version 8.43.0 is ready'],
+  offline: ['cloud', 'You are offline, so we cannot check for updates'],
+};
+let from = null;
+function show(key, by) {
+  const open = PANES[key];
+  $('main').hidden = !!open; $('pane').hidden = !open; $('back').hidden = !open;
+  $('ttl').innerHTML = open ? open[0] : '<span class="ui-sr">About Harrow Books</span>';
+  if (open) { from = by; $('pane').innerHTML = open[1]; $('pane').focus(); } else from?.focus();
+}
+function draw(state) {
+  const [icon, words] = STATE[state] || STATE.default;
+  $('state').innerHTML = (icon ? ui.icon(state === 'offline' ? 'offline' : icon, 'sm') : '') + words;
+  $('state').classList.toggle('ui-muted', state !== 'update');
+  $('reload').hidden = state !== 'update';
+  if (state === 'licences') show('licences'); else show('');
+}
+$('rows').onclick = (e) => { const b = e.target.closest('[data-pane]'); if (b) show(b.dataset.pane, b); };
+$('back').onclick = () => show('');
+$('about').addEventListener('close', () => show(''));
+$('copy').onclick = async () => answer($('copy'), await copyText(asText(DETAILS)) ? 'Copied with browser and workspace' : 'Your browser did not allow copying');
+$('reload').onclick = () => { $('reload').setAttribute('aria-busy', 'true'); setTimeout(() => { $('reload').removeAttribute('aria-busy'); document.querySelector('.version').textContent = 'Version 8.43.0'; draw('default'); $('copy').focus(); DETAILS[0][1] = 'Harrow Books 8.43.0'; }, 1200); };
+document.addEventListener('ui:state', () => { draw(ui.state); queueMicrotask(() => { if (!$('about').open) ui.open('about', $('again')); }); });
+</script>
+</body>
+</html>

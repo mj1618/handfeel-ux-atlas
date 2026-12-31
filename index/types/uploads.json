@@ -3,7 +3,7 @@
  "name": "File uploads",
  "section": "files-content",
  "job": "Let someone add files, see that they arrived, and fix the ones that did not.",
- "summary": "Upload button, dropzone, details per file, QR code, checklist, bulk sorting, image slots, full page, queue.",
+ "summary": "Button, dropzone, document scanner, details per file, QR code, checklist, bulk sorting, image slots, full page, queue.",
  "usefulness": 75,
  "aka": [
   "file upload",
@@ -41,7 +41,14 @@
   "edit details before saving",
   "tag files on upload",
   "apply to all files",
-  "batch upload form"
+  "batch upload form",
+  "document scanner",
+  "scan paper",
+  "scan to PDF",
+  "page edge detection",
+  "capture document",
+  "scan and split documents",
+  "receipt scanner"
  ],
  "tags": [
   "files",
@@ -52,7 +59,9 @@
   "forms",
   "phone",
   "camera",
-  "metadata"
+  "metadata",
+  "scanner",
+  "pdf"
  ],
  "decide": [
   {
@@ -69,6 +78,11 @@
    "if": "The form is on a computer, but the photos or papers are on the phone",
    "use": "upload-from-phone-by-qr-code",
    "because": "Nobody has to mail files to themselves. Add it beside Choose files, not instead."
+  },
+  {
+   "if": "The papers exist only on paper, with several pages each",
+   "use": "scan-a-document",
+   "because": "It straightens every page and makes one PDF, instead of five slanted photos."
   },
   {
    "if": "Every file needs a name, a type or a date before it is saved",
@@ -182,6 +196,14 @@
     "A row of fields each",
     "Try again, or save the rest",
     "Good, a card per file"
+   ],
+   "scan-a-document": [
+    "One to about twenty pages",
+    "Camera, or existing photos",
+    "The person",
+    "Camera and a page list",
+    "Marks the page, still keeps it",
+    "Best: made for it"
    ]
   }
  },
@@ -213,7 +235,8 @@
   "A double press on a remove button that takes the next file as well.",
   "Placing files automatically without showing where and why. Name the place, and say what was read on the page.",
   "Guessing when two places are possible. Ask one question, with the page beside it.",
-  "Asking for ten details per file. People then type anything. Ask for what is needed to find the file again."
+  "Asking for ten details per file. People then type anything. Ask for what is needed to find the file again.",
+  "A scanner that refuses the page because it cannot find the edges. Keep the photo and let people drag the corners."
  ],
  "usedIn": [
   "product-editors",
@@ -429,6 +452,22 @@
    "publisher": "Adobe",
    "howUsed": "One form that sets the same details on several chosen files.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Scan documents with Google Drive",
+   "url": "https://support.google.com/drive/answer/3145835?hl=en&co=GENIE.Platform%3DAndroid",
+   "publisher": "Google",
+   "howUsed": "A line outlines the document; manual or automatic capture; crop and rotate, filter, add, retake and delete pages; PDF or JPG with a suggested title.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to scan documents on your iPhone or iPad",
+   "url": "https://support.apple.com/en-us/108963",
+   "publisher": "Apple",
+   "howUsed": "Automatic capture when the page is in view, or the shutter button; drag the corners to fit the page, then keep the scan and add more.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1307,11 +1346,11 @@
      "as": "alternative"
     },
     {
-     "ref": "signature-requests/bulk-send-for-signature",
+     "ref": "uploads/scan-a-document",
      "as": "alternative"
     },
     {
-     "ref": "course-builders/bulk-upload-lessons",
+     "ref": "signature-requests/bulk-send-for-signature",
      "as": "alternative"
     }
    ],
@@ -1459,6 +1498,140 @@
     661
    ],
    "previewPhone": "web/files-content/uploads/previews/image-slots-with-crop-phone.jpg"
+  },
+  {
+   "id": "scan-a-document",
+   "name": "Document scanner",
+   "usefulness": 54,
+   "idea": "The camera finds the edges of the paper, straightens each page and makes one PDF.",
+   "bestFor": "Papers that exist only on paper and have more than one page: contracts, certificates, delivery notes, receipts.",
+   "avoidWhen": "A single photo is enough, or people already have the file. On a computer without a good camera, send them to the phone.",
+   "tradeoffs": {
+    "gains": [
+     "Flat, readable pages instead of slanted photos",
+     "Many pages end up in one file with a name",
+     "Automatic mode leaves both hands free for the paper"
+    ],
+    "costs": [
+     "Finding edges fails on pale tables and in poor light",
+     "Needs the camera to be allowed",
+     "Text recognition and cleaning cost time or a library",
+     "Useless on most desktop computers"
+    ]
+   },
+   "seenIn": [
+    "Google Drive on Android (outline, manual or automatic capture, crop, filter, add page)",
+    "Apple Notes (automatic scan, drag the corners, keep adding pages)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The camera picture, with a coloured outline on the page it has found and one line of advice",
+     "Above it the switch Automatic. Below it: Photos (choose existing ones), a large round button, the number of pages",
+     "Beside it, on a phone below it: file name with .pdf, the straightened pages in order, each with a menu",
+     "At the foot: Clean, Colour, Black and white for all pages, and Save as PDF"
+    ],
+    "flow": [
+     "Lay the paper on the table. The outline settles on its edges and the line says Page found",
+     "Press the round button. With Automatic on it fires by itself after the page has been still for about 1.4 seconds, and a ring shows how long",
+     "A short flash, and the straightened page appears at the end of the list. The camera waits for the next page",
+     "Press a page to correct its four corners on the photo. The small page changes while you drag",
+     "Menu of a page: Adjust edges, Turn right, Scan this page again, Start a new file here, Delete page",
+     "Name the file and save. All pages become one PDF, or one for each group"
+    ],
+    "behaviour": [
+     "The page is found in the live picture about 5 times a second. The outline shows only when four edges are certain",
+     "Automatic is the usual start in products and is remembered. This demo starts with it off, so nothing happens before you press",
+     "No page found: the round button still works and keeps the whole photo",
+     "A page with uncertain edges is kept and marked “Check the edges”, instead of stopping the person",
+     "Start a new file here splits a pile into several files, each with its own name. The first page of a file offers Join to the file before",
+     "The photo is kept until saving, so corners and look can be changed without a new photo",
+     "Look applies to all pages. Clean takes the shadow away and is chosen at the start",
+     "The suggested name comes from the largest line on page 1",
+     "Words are recognised after saving, so the PDF can be searched",
+     "Deleted pages come back with Undo"
+    ],
+    "states": [
+     "default: one page scanned, the next one found",
+     "empty: no pages, and where to lay the paper",
+     "not-found: Move closer until the whole page is in view",
+     "adjust-edges: four corners to drag",
+     "two-files: a pile split in two",
+     "saved: names, pages and size",
+     "camera-blocked: how to allow it, or choose photos"
+    ],
+    "keyboard": [
+     "Tab: Automatic, Photos, round button, file name, pages, look, save",
+     "Enter or Space on the round button: takes the page",
+     "On a corner: arrow keys move it 1 px, with Shift 10 px",
+     "Escape while adjusting: puts the corners back"
+    ],
+    "phone": "This is a phone tool first. The camera fills the width, pages stand under it in rows of three, and look and save stay at the bottom of the screen.",
+    "a11y": [
+     "The line of advice is a live region: Page found, Move closer, Hold still",
+     "The number of pages is said after each one",
+     "Each corner is a button with a name and works with the arrow keys",
+     "“Check the edges” is written, not only coloured"
+    ],
+    "copy": [
+     "Say what to do: “Move closer until the whole page is in view”",
+     "“Lay the paper on a dark table, in good light.”",
+     "“Save 2 PDFs” when there are two"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The home of this option. The phone’s own scanner can be used where the system offers one"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "uploads/upload-from-phone-by-qr-code",
+     "how": "The computer shows a code, the phone scans the pages, the PDF arrives in the form"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Camera on the left, pages on the right"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "A camera above a marked area; the page is taken as soon as the hand is gone"
+    }
+   ],
+   "alternatives": [
+    "picture-fields/take-a-photo",
+    "upload-from-phone-by-qr-code",
+    "identity-checks/id-photo-capture",
+    "bulk-upload-sorted-into-checklist"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "not-found",
+    "adjust-edges",
+    "two-files",
+    "saved",
+    "camera-blocked"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "accounting",
+    "hr",
+    "support",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/uploads/scan-a-document.html",
+   "preview": "web/files-content/uploads/previews/scan-a-document.jpg",
+   "previewSize": [
+    948,
+    699
+   ],
+   "previewPhone": "web/files-content/uploads/previews/scan-a-document-phone.jpg"
   },
   {
    "id": "full-page-drop-target",

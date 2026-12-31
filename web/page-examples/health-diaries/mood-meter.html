@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood meter: find the word</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: var(--sp-5); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; }
+  .plot { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; } .ax { color: var(--text-muted); font-size: 13px; } .ax--y { writing-mode: vertical-rl; rotate: 180deg; display: flex; justify-content: space-between; } .ax--x { grid-column: 2; display: flex; justify-content: space-between; }
+  .field { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .quad { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; min-height: 250px; padding: 8px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--q) 17%, var(--surface)); } .q0 { --q: var(--bad); } .q1 { --q: var(--c3); } .q2 { --q: var(--c1); } .q3 { --q: var(--good); }
+  .w { min-width: 0; min-height: 44px; padding: 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 500 15px/1.2 var(--font-ui); cursor: pointer; } .w:hover { background: color-mix(in oklab, var(--q) 22%, transparent); } .w[aria-checked="true"] { background: var(--strong); color: var(--on-strong); font-weight: 600; }
+  .side { display: grid; gap: var(--sp-4); } .side h2 { font-size: 26px; letter-spacing: -.01em; } .side p { margin: 0; font-size: 16px; line-height: 1.5; } .side .none { color: var(--text-muted); }
+  .back, .gate { display: none; }
+  .dots { position: absolute; inset: 0; pointer-events: none; } .dots i { position: absolute; left: var(--x); top: var(--y); width: 18px; height: 18px; margin: -9px; border: 2px solid var(--surface); border-radius: 50%; background: var(--text); } .is-week .w { visibility: hidden; } .is-week .quad::before { content: attr(data-n); position: absolute; left: 14px; top: 10px; font-size: 15px; font-weight: 600; } .weeklist { margin: 0; padding: 0; list-style: none; } .weeklist li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; } .weeklist span { color: var(--text-muted); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .quad { min-height: 0; } .plot { grid-template-columns: minmax(0, 1fr); } .ax { display: none; }
+    .field:not(.is-week) { grid-template-columns: 1fr; } .field:not(.is-week)[data-open] .quad:not(.is-open) { display: none; } .field:not(.is-week)[data-open] .quad { grid-auto-rows: 58px; } .w { font-size: 16px; } .field:not([data-open]):not(.is-week) .w { display: none; } .field:not([data-open]):not(.is-week) { grid-template-columns: 1fr 1fr; } .field:not([data-open]) .gate { display: grid; place-content: center; gap: 4px; grid-column: 1 / -1; min-height: 150px; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 600 18px/1.25 var(--font-ui); cursor: pointer; } .gate small { font-size: 14px; font-weight: 400; } .is-week .gate { display: none !important; } .is-week .quad { min-height: 150px; } .back { display: inline-flex; justify-self: start; } .field:not([data-open]) ~ .back, .is-week ~ .back { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1 id="q">Which word fits how you feel?</h1><span class="ui-segment" role="group" aria-label="Show" id="view"><button type="button" aria-pressed="true" data-value="now">Now</button><button type="button" aria-pressed="false" data-value="week">Last 2 weeks</button></span></div>
+  <div class="cols"><div class="plot"><div class="ax ax--y" aria-hidden="true"><span>Low energy</span><span>High energy</span></div><div style="display:grid;gap:8px"><div class="field" id="field" role="radiogroup" aria-labelledby="q"></div><button class="ui-btn back" type="button" id="back"><i data-ui-icon="arrow-left sm"></i>All feelings</button></div><div class="ax ax--x" aria-hidden="true"><span>Unpleasant</span><span>Pleasant</span></div></div>
+  <section class="side" id="side" aria-live="polite"></section></div>
+</main>
+<script>
+const Q = [
+  { n: 'Tense', s: 'High energy, unpleasant', w: [['Furious', 'So angry it is hard to think'], ['Panicked', 'Sudden, strong fear'], ['Stressed', 'Too much to do, too little time'], ['Angry', 'Something is unfair or in your way'], ['Anxious', 'Worried about what may happen'], ['Nervous', 'Unsure how something will go'], ['Annoyed', 'Bothered by something small'], ['Restless', 'You cannot settle'], ['Uneasy', 'Something does not feel right']] },
+  { n: 'Lively', s: 'High energy, pleasant', w: [['Surprised', 'Something you did not expect'], ['Excited', 'Looking forward to something'], ['Thrilled', 'Very happy about what happened'], ['Curious', 'You want to know more'], ['Hopeful', 'It may turn out well'], ['Proud', 'Pleased with what you did'], ['Amused', 'Something made you smile'], ['Cheerful', 'Light and in a good mood'], ['Happy', 'Things are good']] },
+  { n: 'Low', s: 'Low energy, unpleasant', w: [['Disappointed', 'It was less than you hoped'], ['Lonely', 'You miss being with people'], ['Bored', 'Nothing holds your interest'], ['Sad', 'You lost or miss something'], ['Guilty', 'You did something you regret'], ['Tired', 'You need rest'], ['Hopeless', 'It seems nothing will help'], ['Drained', 'Nothing left to give'], ['Numb', 'You feel very little']] },
+  { n: 'Calm', s: 'Low energy, pleasant', w: [['Fine', 'Nothing special, and that is good'], ['Content', 'Happy with how things are'], ['Grateful', 'Glad about what you have'], ['Relaxed', 'No pressure right now'], ['Safe', 'Nothing to worry about'], ['Loved', 'Somebody cares about you'], ['Rested', 'You slept or paused enough'], ['Calm', 'Quiet inside'], ['Peaceful', 'Still, and at ease']] }];
+const W = Q.flatMap((k, qi) => k.w.map(([w, d], i) => ({ w, d, qi, x: (qi % 2) * 3 + i % 3, y: (qi > 1) * 3 + (i / 3 | 0) })));
+const WEEK = ['Stressed', 'Tired', 'Content', 'Hopeful', 'Annoyed', 'Stressed', 'Relaxed', 'Happy', 'Anxious', 'Grateful', 'Tired', 'Proud'];
+let sel = null, view_ = 'now', saved = false;
+field.innerHTML = Q.map((k, i) => `<div class="quad q${i}" data-n="${k.n}"><button class="gate" type="button" data-q="${i}">${k.n}<small>${k.s}</small></button>${k.w.map(([w]) => `<button class="w" type="button" role="radio" aria-checked="false" tabindex="-1" data-w="${w}">${w}</button>`).join('')}</div>`).join('') + '<div class="dots" id="dots"></div>';
+const btn = w => field.querySelector(`[data-w="${w}"]`);
+function draw() {
+  const wk = view_ === 'week'; field.classList.toggle('is-week', wk); q.textContent = wk ? 'Mostly on edge or tired' : 'Which word fits how you feel?';
+  field.querySelectorAll('.w').forEach(b => { b.setAttribute('aria-checked', !wk && b.dataset.w === sel?.w); b.tabIndex = (sel ? b.dataset.w === sel.w : b.dataset.w === 'Furious') ? 0 : -1; });
+  const seen = {}; dots.innerHTML = wk ? WEEK.map(n => { const p = W.find(o => o.w === n), k = seen[n] = (seen[n] || 0) + 1; return `<i style="--x:${((p.x + .5) / 6 * 100 + (k - 1) * 4).toFixed(1)}%;--y:${((p.y + .5) / 6 * 100 + (k - 1) * 4).toFixed(1)}%"></i>`; }).join('') : '';
+  if (wk) { const c = Q.map((k, i) => [k.n, WEEK.filter(n => W.find(o => o.w === n).qi === i).length]).sort((a, b) => b[1] - a[1]); q.textContent = '7 of 12 check-ins felt unpleasant'.replace('7', WEEK.filter(n => W.find(o => o.w === n).qi % 2 === 0).length); side.innerHTML = `<ul class="weeklist">${c.map(([n, k]) => `<li>${n}<span>${k} ${k === 1 ? 'time' : 'times'}</span></li>`).join('')}</ul><p class="none" style="font-size:14px">One dot is one check-in, on the place of its word.</p>`; }
+  else side.innerHTML = !sel ? `<p class="none">${innerWidth > 860 ? 'Go right for pleasant and up for more energy. Then press the closest word.' : field.dataset.open ? 'Press the closest word.' : 'Choose the part that fits. The words come next.'}</p>` : saved ? `<h2>${sel.w}, saved</h2><p>Monday 28 December, 6:10 pm</p><div><button class="ui-btn" type="button" data-again>Change it</button></div>` : `<h2>${sel.w}</h2><p>${sel.d}.</p><div class="ui-field"><label class="ui-label" for="why">Why? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" placeholder="Talk with my manager"></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-save>Save</button>`;
+}
+function choose(w, f) { sel = W.find(o => o.w === w); saved = false; draw(); if (f) btn(w).focus({ preventScroll: true }); }
+const openQ = i => { if (i == null) delete field.dataset.open; else field.dataset.open = i; [...field.querySelectorAll('.quad')].forEach((e, k) => e.classList.toggle('is-open', k === i)); };
+field.addEventListener('click', e => { const g = e.target.closest('.gate'), b = e.target.closest('.w'); if (g) { openQ(+g.dataset.q); draw(); field.querySelector('.is-open .w').focus({ preventScroll: true }); ui.settle(field); } else if (b) { choose(b.dataset.w); if (innerWidth <= 860) side.scrollIntoView({ block: 'nearest' }); } });
+back.onclick = () => { const i = field.dataset.open; openQ(null); sel = null; draw(); field.querySelector(`.gate[data-q="${i}"]`).focus({ preventScroll: true }); };
+field.addEventListener('keydown', e => { const m = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m || !e.target.matches('.w')) return; e.preventDefault(); const c = W.find(o => o.w === e.target.dataset.w), n = W.find(o => o.x === c.x + m[0] && o.y === c.y + m[1]); if (n && btn(n.w).offsetParent) choose(n.w, true); });
+side.addEventListener('click', e => { if (e.target.closest('[data-save]')) { saved = true; draw(); side.querySelector('[data-again]').focus(); ui.say('Saved'); } else if (e.target.closest('[data-again]')) { saved = false; draw(); if (innerWidth <= 860) openQ(sel.qi); btn(sel.w).focus({ preventScroll: true }); } });
+side.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'why') e.preventDefault(), side.querySelector('[data-save]').click(); });
+view.addEventListener('ui:change', e => { view_ = e.detail.value; draw(); });
+addEventListener('resize', () => { if (!sel && view_ === 'now') draw(); });
+function start() { sel = null; saved = false; openQ(null); view_ = ui.state === 'two-weeks' ? 'week' : 'now'; view.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view_)); if (ui.state === 'chosen') { sel = W.find(o => o.w === 'Hopeful'); openQ(1); } draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

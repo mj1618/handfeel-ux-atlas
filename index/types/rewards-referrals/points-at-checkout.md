@@ -83,3 +83,4 @@ Points, card and Pay in one column, the order below. Amounts in two columns. The
 - [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
 - [Gift card manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Pay part with a gift card](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/pay-part-with-gift-card.md) in Gift cards and vouchers: Tick the gift card at checkout, and choose another way to pay for the rest.

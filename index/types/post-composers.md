@@ -4,13 +4,14 @@
 Write once for many readers, see how it will look, and send it at the right time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms.
+9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: create post, status update, compose post, social media composer, social media scheduler, social media calendar, content calendar, announcement, broadcast message, broadcast list, thread composer, sms composer, text blast, bulk sms, start a topic, new topic, new thread, ask a question, ask the community, similar topics, duplicate question check, forum post form, question form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If people post short news into a feed inside your product: **Create post box above a feed** (`create-post-box`). It sits where they read, and grows only when somebody starts to write.
 - If the picture is the post: **Full-screen photo post** (`photo-post-in-steps`). Choosing, cropping and captioning each get the whole screen.
+- If readers ask questions, and many were answered before: **New topic form with similar topics** (`start-a-topic`). Topics like it appear while the title is typed, and each kind asks for what helpers need.
 - If the text is longer than one post may be: **Thread composer** (`thread-composer`). All parts are seen and counted together and go out as one.
 - If the same news goes to several networks: **Cross-post composer with previews** (`cross-post-composer`). One text, changed only where a network needs it, with a preview of each.
 - If a group has to know something, and you have to know they do: **Announcement with read receipts** (`announcement-with-read-receipts`). It shows who has not read it and reminds only them.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Create post box above a feed | Followers in one feed | Words | At once | The post itself | Very good, full screen | Low to medium |
 | Announcement with read receipts | A known group | A title | At once or later | Number of readers | Very good | Medium |
+| New topic form with similar topics | Members who may help | A title | At once | Topics like it, and yours | Good, list under the title | Medium: a good search |
 | Cross-post composer with previews | Followers on several networks | One text, or a product | At once or later | One preview per network | Fair, previews are long | High: every network differs |
 | Social media calendar | Followers on several networks | A day | At its day and time | The week or month | Fair, a day list | High |
 | Full-screen photo post | Followers in one feed | Pictures | At once | Each picture, cropped | Made for it | Medium |
@@ -43,32 +45,37 @@ One line above the feed that opens into a text field with photo, link and poll. 
 Only a few can write, everybody reads, and you see who has not read it yet. Best for: Staff, schools, clubs, tenants: a known group that has to know something. Avoid when: You want a conversation, or the readers are strangers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/announcement-with-read-receipts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/announcement-with-read-receipts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/announcement-with-read-receipts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/announcement-with-read-receipts.html)
 
-### 3. Cross-post composer with previews (`cross-post-composer`)
+### 3. New topic form with similar topics (`start-a-topic`)
+
+As you type the title, topics like it appear with their answers. The form asks what each board needs. Best for: Customer communities, forums, question pages and help desks, where the same things get asked again and again. Avoid when: The place is new and holds few topics, or posts are news and not questions. Then a plain post box is lighter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/start-a-topic.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/start-a-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/start-a-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/start-a-topic.html)
+
+### 4. Cross-post composer with previews (`cross-post-composer`)
 
 Write once for all networks, change it for one where needed, and see each result. Best for: Anybody who posts the same news on two or more networks. Avoid when: You post in your own product only.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/cross-post-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/cross-post-composer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/cross-post-composer.html)
 
-### 4. Social media calendar (`social-media-calendar`)
+### 5. Social media calendar (`social-media-calendar`)
 
 Weeks or months of posts, one row per network; drag a post to another day. Best for: Teams and agencies that plan several networks together, weeks ahead. Avoid when: One person posts now and then on one network: the queue asks less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/social-media-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/social-media-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/social-media-calendar.html)
 
-### 5. Full-screen photo post (`photo-post-in-steps`)
+### 6. Full-screen photo post (`photo-post-in-steps`)
 
 Pictures first: choose, crop, then write the caption, one step per screen. Best for: Shops, food, travel and portfolios, where the picture says most of it. Phones above all. Avoid when: Most posts are words, or people post from a desk many times a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/photo-post-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/photo-post-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/photo-post-in-steps.html)
 
-### 6. SMS composer (`sms-composer`)
+### 7. SMS composer (`sms-composer`)
 
 Counts letters, parts and price while you write a text to many people. Best for: Reminders, closures and offers that must be read soon, by people who agreed to texts. Avoid when: It is long, needs pictures or is not urgent: send an email.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/sms-composer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/sms-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/sms-composer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/sms-composer.html)
 
-### 7. Thread composer (`thread-composer`)
+### 8. Thread composer (`thread-composer`)
 
 Write several short posts under each other and send them as one thread. Best for: Networks and feeds with a low letter limit, and people who explain things in steps. Avoid when: Your product has no limit: a long post is easier to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/thread-composer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/thread-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/thread-composer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/thread-composer.html)
 
-### 8. Post queue with fixed times (`post-queue`)
+### 9. Post queue with fixed times (`post-queue`)
 
 Set the times once; every new post takes the next free one. Best for: One person who writes several posts at a time and wants them spread out. Avoid when: Most posts belong to a certain day, such as events and launches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/previews/post-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/post-composers/post-queue.html)
@@ -89,9 +96,10 @@ Set the times once; every new post takes the next free one. Best for: One person
 - One curly quote that turns a text message into two or three. Find it and offer to replace it.
 - Texts at night, or without a way to stop them.
 - Pictures without a description, because the field is hidden behind a menu.
+- Similar topics that cannot be brought back once closed, or that push the field away while somebody types.
 
 ## Often used with it
 
-[Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md)
+[Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Social posts and likes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Subscriber lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=post-composers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.json

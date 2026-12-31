@@ -12,7 +12,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Task detail `task-page` | page | 69 | reviewed | `task-lists` `projects-screen` | 3 of 3 | One piece of work: text, people, dates, steps, files and talk |
 | Agenda list `agenda-list` | component | 68 | reviewed | `calendars` | 2 of 4 | Coming events or tasks in order under day headings |
 | Event form `event-form` | component | 68 | reviewed | `event-editors` | 3 of 3 | Put an event in the calendar with time, place, people and repeat, and change it later |
-| Approval step `approval-flow` | flow | 66 | reviewed | `approvals` | 0 of 0 | Someone must say yes first, with a reason if not |
+| Approval step `approval-flow` | flow | 66 | built | `approvals` | 0 of 0 | Someone must say yes first, with a reason if not |
 | Project home page `project-home` | page | 66 | reviewed | `project-home-pages` | 6 of 6 | What it is for, how it goes and where everything is |
 | Quick add task `quick-add-task` | component | 65 | reviewed | `task-lists` | 2 of 4 | One line that becomes a task with date, person and label |
 | Booking confirmation `booking-confirmation` | page | 64 | reviewed | `order-confirmation-pages` | 2 of 3 | When, where, how to get there and how to change it |

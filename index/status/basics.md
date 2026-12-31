@@ -183,7 +183,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Delivery area check `delivery-area-check` | component | 45 | reviewed | `address-fields` | 1 of 5 | Type a postcode to see if a service reaches you |
 | Business or tax number field `tax-number-field` | component | 45 | built | `id-number-fields` | 2 of 4 | Type a company number and see whose it is |
 | Date tile `date-tile` | element | 44 | built | `small-marks` | 1 of 4 | A date shown large like a calendar leaf |
-| Document scanner `document-scanner` | flow | 44 | mapped |  | 0 of 6 | Finds the edges, takes several pages, makes one file |
+| Document scanner `document-scanner` | flow | 44 | built | `uploads` | 1 of 7 | Finds the edges, takes several pages, makes one file |
 | Edit mode button `edit-mode-button` | element | 44 | built | `single-job-buttons` | 2 of 2 | Switches a page or list between reading and changing |
 | Full-screen button `expand-button` | element | 44 | built | `single-job-buttons` | 1 of 6 | Makes one part fill the screen and back |
 | Icon in a tile `icon-tile` | element | 44 | built | `small-marks` | 1 of 3 | An icon on a coloured shape, to tell kinds apart |

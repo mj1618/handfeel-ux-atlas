@@ -93,6 +93,7 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
 - Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
 - Alternative to [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
+- Alternative to [Recovery day by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/recovery-day-by-day.md) in Health topic pages: Put in the date it happened, and read what is normal today and what to do.
 
 ## Tested by agents, not by people
 

@@ -85,3 +85,4 @@ The menu comes up from the bottom, full width, rows of 44px. Leave out the keybo
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.
+- Alternative to [Version line in the help menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version/version-in-help-menu.md) in About and version pages: The version is the last line of the help menu. Press it to copy.

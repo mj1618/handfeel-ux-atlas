@@ -3,7 +3,7 @@
 
 Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large libraries where many people look for pictures that others have uploaded and labelled
@@ -111,6 +111,7 @@ The column becomes a sheet from the bottom, opened with Filters beside the searc
 - [Choose by placement and size](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/choose-by-placement.md): First say where the picture will go; then see only those that fit, as they will be cut.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- Alternative to [Stock photo search in the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/stock-media-search.md): Search free and licensed photos, videos and sounds beside your text, and put one in.
 
 ## Tested by agents, not by people
 

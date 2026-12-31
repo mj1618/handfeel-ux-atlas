@@ -3,8 +3,8 @@
 
 Let someone write and format text, from a short field to a long page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/embed-from-elsewhere.
-12 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/block-toolbar, text-editors/embed-from-elsewhere.
+13 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load, block toolbar, element toolbar, quick edit toolbar, contextual toolbar, block controls.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If office staff write documents of several pages: **Document editor with toolbar** (`document-editor`). It works like the word processor they already know.
 - If pages mix text with tables, pictures and notes, and get rearranged: **Block editor** (`block-editor`). Every part can be moved or turned into something else.
 - If mostly running text on a clean page, such as posts and news: **Floating toolbar on selection** (`selection-toolbar`). Tools appear only when words are selected.
+- If pages hold text, lists, pictures and notes, and the writers are not experts: **Block toolbar** (`block-toolbar`). Press a part and only the tools that fit it appear. Nothing is hidden behind a key.
 - If writers wait for a price, a date or a name, and texts go out with "TK" or "[name]" in them: **Placeholder check before publishing** (`placeholder-check`). A gap is marked while writing, counted, and named before the text is published.
 - If many people write the same kind of document, and parts get forgotten: **Guided template editor** (`guided-template`). Questions show what belongs where, and empty parts are counted.
 - If the writers are developers, or the text is kept as plain files: **Markdown editor with preview** (`markdown-with-preview`). Fast without a mouse, and changes compare line by line.
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Image with size, caption and alt text | On and above the picture | Any: it is one tool | High: drag an edge | Drag, or Move up and down | Good, full width only | Medium: handles and descriptions |
 | Table with row and column handles | On the edges of the table | Up to about ten columns | Medium: handles must be noticed | Drag a row or column | Fair, wide tables scroll | High: cells, paste, handles |
 | Floating toolbar on selection | Hidden until words are selected | One to ten screens | Medium: tools show on selection | Cut and paste | Works, bar at the bottom | Medium: placing the toolbar |
+| Block toolbar | Above the chosen part | One to ten screens | High: press a part, see tools | Good: two buttons, or keys | Good, bar at the bottom | High: a toolbar per kind |
 | Placeholder check before publishing | In one bar, plus Fill in later | One to ten screens | High: gaps are coloured and counted | Cut and paste | Good, gap count at the bottom | Medium: marks and a check |
 | Embed a video, map or page | Above the embed | Any: it is one tool | High: paste an address | Move up and down | Good, full width only | High: asking other sites |
 | Guided template editor | Beside the part being written | Five to ten short parts | Best: it asks questions | No: the template sets the order | Good, one part after another | Medium: plus making templates |
@@ -76,27 +78,32 @@ Choose the size on a small grid, then press or drag a handle on a row or column.
 A clean page with no toolbar. Select words and a small one appears above them. Best for: Posts, news, announcements and simple pages where the page should look as it will be published. Avoid when: People format a lot, or rarely write here: they look for buttons and find none. Take toolbars/appears-at-the-selection when you only add the small bar to a page that people read, mark or comment on; this one when you need the whole writing page. In the test: The calmest page of the ordinary editors. For a selected word the tools are right there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/selection-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/selection-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/selection-toolbar.html)
 
-### 8. Placeholder check before publishing (`placeholder-check`)
+### 8. Block toolbar (`block-toolbar`)
+
+Press any part of the page and its own tools appear above it: change, move, format, more. Best for: Pages made of different parts, such as text, lists, pictures and notes, where people often change one part and move on. Avoid when: The text is mostly plain paragraphs: then a toolbar on selection is quieter. Or it is a short field, where one fixed bar does.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-toolbar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/block-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/block-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/block-toolbar.html)
+
+### 9. Placeholder check before publishing (`placeholder-check`)
 
 Mark what is still missing while you write. Publish then names every gap that is left. Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else. Avoid when: Short texts written in one go, or texts that are full of square brackets, such as code and legal quotes. In the test: An ordinary editor that remembers what you still owe it. Pressing Publish feels safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/placeholder-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/placeholder-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/placeholder-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/placeholder-check.html)
 
-### 9. Embed a video, map or page (`embed-from-elsewhere`)
+### 10. Embed a video, map or page (`embed-from-elsewhere`)
 
 Paste an address, and it becomes a player, a map, a card or a plain link. Best for: Posts, help pages and wikis that show videos, maps, forms or documents kept on another site. Avoid when: The file is yours. Then upload it, so it does not vanish or follow your readers. If only the address matters, use text-editors/add-a-link.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/embed-from-elsewhere.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/embed-from-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/embed-from-elsewhere-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/embed-from-elsewhere.html)
 
-### 10. Guided template editor (`guided-template`)
+### 11. Guided template editor (`guided-template`)
 
 The headings are there; each asks a question, and your answer becomes the text. Best for: Documents many people write in the same shape: help articles, job ads, briefs, incident reports, procedures. Avoid when: Every text is different, or the writer knows the form by heart. In the test: You answer questions, and suddenly the article is there. What is missing is always in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/guided-template.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/guided-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/guided-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/guided-template.html)
 
-### 11. Markdown editor with preview (`markdown-with-preview`)
+### 12. Markdown editor with preview (`markdown-with-preview`)
 
 Type plain text with symbols such as ## on the left, and see the page on the right. Best for: Developers and technical writers, and text that is stored in files and compared line by line. Avoid when: Anybody else writes here now and then. Symbols look like mistakes to them. In the test: Fewest presses of all, for those who know the symbols. The page beside it removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/markdown-with-preview.html)
 
-### 12. Distraction-free editor (`distraction-free-editor`)
+### 13. Distraction-free editor (`distraction-free-editor`)
 
 All buttons fade away while you type, and only the current paragraph stays dark. Best for: Long texts written in long sittings: articles, reports, chapters, course material. Avoid when: The text is short, or layout, tables and pictures are most of the work. In the test: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/distraction-free-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/distraction-free-editor.html)
@@ -117,6 +124,7 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 - A press on a link that leaves the page while someone is writing. In an editor it only puts the cursor there.
 - Loading videos and maps from other sites before the reader asked. The other site then follows every visit, and the page gets slow.
 - A description written by a computer that goes out unread. Mark it, and count it only after somebody checked it.
+- A toolbar above a part that covers the line you read before you typed. Take it away while people type.
 
 ## Test results
 

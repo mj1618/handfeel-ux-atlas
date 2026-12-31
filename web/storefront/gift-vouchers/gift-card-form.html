@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift card form with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the gift card */
+.gc { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 24px; aspect-ratio: 1.586; min-height: min-content; padding: 6%; border-radius: 16px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: var(--gi, oklch(1 0 0)); min-width: 0; }
+.gc[data-look="lemon"] { background: oklch(.88 .11 95); --gi: oklch(.26 .04 90); } .gc[data-look="leaf"] { background: color-mix(in oklab, var(--c6) 34%, oklch(.24 .03 150)); }
+.gc > svg.pic { position: absolute; right: -8%; bottom: -26%; width: 62%; height: auto; color: color-mix(in oklab, var(--gi, oklch(1 0 0)) 20%, transparent); pointer-events: none; } .gc > :not(svg) { position: relative; }
+.gc__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-weight: var(--fw-strong); } .gc__sum { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.gc__words { white-space: pre-line; overflow-wrap: anywhere; line-height: 20px; }
+/* this option */
+main { max-width: 1080px; margin-inline: auto; padding: 32px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: start; margin-top: 24px; } form { display: grid; gap: 24px; min-width: 0; } .look { position: sticky; top: 24px; display: grid; gap: 16px; }
+legend { font-weight: var(--fw-medium); padding: 0; margin-bottom: 8px; } .sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; } .opt { position: relative; } .opt input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .opt span { display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .opt input:checked + span:not(.gc) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.other { margin-top: 12px; max-width: 200px; } .looks { display: grid; grid-template-columns: repeat(3, minmax(0, 112px)); gap: 12px; } .looks .opt .gc { padding: 0; border: 0; border-radius: 10px; min-height: 0; } .looks .opt input:checked + .gc { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.pay { display: grid; gap: 8px; } .sent { max-width: 520px; margin: 24px auto; display: grid; gap: 20px; } .sent .ok { color: var(--good); } .sent .ok .ui-icon { width: 40px; height: 40px; }
+@media (max-width: 860px) { main { padding: 20px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .look { position: static; order: -1; } .look .gc { width: min(100%, 320px); margin-inline: auto; gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="buy"><h1>Give a Harbour Kitchen gift card</h1><div class="two">
+    <form id="f" novalidate>
+      <fieldset><legend>Amount</legend><div class="sums" id="sums"></div><div class="ui-field other" id="other" hidden><label class="ui-label" for="own">Your amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="numeric" aria-describedby="own-h"></div><p class="ui-help" id="own-h">$20 to $500</p><p class="ui-error" id="own-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount from $20 to $500</span></p></div></fieldset>
+      <fieldset><legend>Design</legend><div class="looks" id="looks"></div></fieldset>
+      <div class="ui-fields">
+        <div class="ui-field is-half"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" placeholder="Their name" autocomplete="off"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Who is it for?</span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="mail">Their email</label><input class="ui-input" id="mail" type="email" autocomplete="off"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write a full address, such as mei@lindqvist.example</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="words">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="words" maxlength="160" rows="3" aria-describedby="words-h"></textarea><p class="ui-help" id="words-h">160 letters left</p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="from">From</label><input class="ui-input" id="from" value="Daniel Okafor"></div>
+      </div>
+      <fieldset><legend>Send it</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="now" checked><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="day"><span>On a date</span></label></div><div class="ui-field other" id="day-f" hidden><label class="ui-label" for="day">Date</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2027-01-14" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">It arrives at 9 am.</p></div></fieldset>
+      <div class="pay"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pay"></button><p class="ui-small ui-muted">Valid for 3 years. Can be used in parts.</p></div>
+    </form>
+    <aside class="look" aria-label="Preview"><div class="gc" id="card"><div class="gc__top"><span>Harbour Kitchen</span><span id="p-to"></span></div><p class="gc__words" id="p-words"></p><div><p class="gc__sum" id="p-sum"></p><span id="p-from"></span></div></div></aside>
+  </div></div>
+  <div class="sent" id="sent" hidden></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* drawn for this demo */
+const PICS = { plate: '<circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="30"/><path d="M4 18v26a7 7 0 0 0 14 0V18M11 18v84M116 18c-8 6-9 30-4 40h4zv84"/>', lemon: '<circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="42"/><path d="M60 18v84M18 60h84M30 30l60 60M90 30L30 90"/>', leaf: '<path d="M14 106C6 50 46 10 108 12c4 60-34 100-94 94zM14 106L84 38M40 80V50M58 62V36M40 80h32M58 62h28"/>' };
+const pic = (k) => `<svg class="pic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICS[k]}</svg>`;
+const NAMES = { plate: 'Table', lemon: 'Lemon', leaf: 'Leaf' }; let sum = 100, look = 'plate';
+$('#sums').innerHTML = [50, 100, 150, 200, 0].map((n) => `<label class="opt"><input type="radio" name="sum" value="${n}" ${n === 100 ? 'checked' : ''}><span>${n ? `$${n}` : 'Other'}</span></label>`).join('');
+$('#looks').innerHTML = Object.keys(PICS).map((k) => `<label class="opt"><input type="radio" name="look" value="${k}" aria-label="${NAMES[k]}" ${k === look ? 'checked' : ''}><span class="gc" data-look="${k}">${pic(k)}</span></label>`).join('');
+const own = () => $('[name=sum]:checked').value === '0', later = () => $('[name=when]:checked').value === 'day', dollars = (n) => n % 1 ? money(n) : `$${n}`;
+const read = () => { sum = own() ? Number($('#own').value.replace(/[$,\s]/g, '')) || 0 : Number($('[name=sum]:checked').value); };
+/* The preview changes by text only, so no field is drawn again while somebody types. */
+const show = () => { read(); look = $('[name=look]:checked').value; $('#card').dataset.look = look; $('#card .pic')?.remove(); $('#card').insertAdjacentHTML('beforeend', pic(look)); $('#p-sum').textContent = sum ? dollars(sum) : '$'; $('#p-to').textContent = $('#to').value ? `For ${$('#to').value}` : ''; $('#p-words').textContent = $('#words').value || 'Your message stands here'; $('#p-from').textContent = $('#from').value ? `From ${$('#from').value}` : ''; $('#words-h').textContent = `${160 - $('#words').value.length} letters left`; $('#pay').textContent = sum ? `Pay ${dollars(sum)}` : 'Pay'; $('#other').hidden = !own(); $('#day-f').hidden = !later(); };
+const TEST = { to: () => $('#to').value.trim(), mail: () => /^\S+@\S+\.\S{2,}$/.test($('#mail').value.trim()), own: () => !own() || (sum >= 20 && sum <= 500) };
+const test = (id) => { read(); const ok = !!TEST[id](); $(`#${id}-e`).hidden = ok; $(`#${id}`).setAttribute('aria-invalid', !ok); return ok; };
+$('#f').addEventListener('input', (e) => { show(); if (e.target.getAttribute('aria-invalid') === 'true') test(e.target.id); if (e.target.name === 'sum' && e.target.value === '0') $('#own').focus(); });
+$('#f').addEventListener('focusout', (e) => { if (TEST[e.target.id] && e.target.value) test(e.target.id); });
+const fill = () => { $('#to').value = 'Mei Lindqvist'; $('#mail').value = 'mei@lindqvist.example'; $('#words').value = 'Happy birthday, Mei.\nDinner is on us. Take the table by the window.'; show(); };
+const done = (when) => { $('#buy').hidden = true; const s = $('#sent'); s.hidden = false; const c = $('#card').cloneNode(true); c.removeAttribute('id'); $$('[id]', c).forEach((x) => x.removeAttribute('id')); s.innerHTML = `<span class="ok">${icon('check-circle')}</span><div><h1 tabindex="-1">${when ? `Arrives ${when}, 9 am` : 'Sent'}</h1><p class="ui-muted">${when ? 'Goes to' : 'On its way to'} ${esc($('#mail').value)}. The receipt is in your own inbox.</p></div>`; s.append(c); s.insertAdjacentHTML('beforeend', `<div class="ui-row ui-row--wrap">${when ? '<button class="ui-btn ui-btn--lg" data-back>Change date or message</button>' : '<button class="ui-btn ui-btn--lg" data-more>Send again</button>'}<button class="ui-btn ui-btn--ghost ui-btn--lg" data-new>Buy another</button></div>`); $('h1', s).focus(); scrollTo(0, 0); };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const bad = ['own', 'to', 'mail'].filter((id) => !test(id)); if (bad.length) return $(`#${bad[0]}`).focus(); const v = $('#day-box').uiValue; if (later() && !v) return $('#day').focus(); done(later() ? ui.date.text(ui.date.fromIso(v)) : ''); });
+$('#sent').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('more' in d) return ui.toast('Sent again'); $('#sent').hidden = true; $('#buy').hidden = false; if ('new' in d) { $('#f').reset(); show(); } $('#to').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('#sent').hidden = true; $('#buy').hidden = false; fill(); if (s === 'date' || s === 'sent') { $('[value=day]').checked = true; show(); } if (s === 'errors') { $('#to').value = ''; $('#mail').value = 'mei@lindqvist'; $('[name=sum][value="0"]').checked = true; $('#own').value = '12'; show(); Object.keys(TEST).forEach(test); } if (s === 'sent') queueMicrotask(() => done('14 Jan')); });
+</script>
+</body>
+</html>

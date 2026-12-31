@@ -3,7 +3,7 @@
 
 Groups that are safe to remove, already ticked. One button frees the space.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want space, not a job: shared drives, media libraries, mail.
@@ -78,3 +78,4 @@ The button fills the width at the top. Look goes under its text.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 - [Storage by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
 - [Auto-delete settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
+- Alternative to [Automatic photo backup](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/automatic-photo-backup.md): One switch sends new photos from the phone by itself, and shows how many are left.

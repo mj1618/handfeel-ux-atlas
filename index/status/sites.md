@@ -164,7 +164,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Amenities section `amenities-section` | section | 42 | built | `services-pages` | 2 of 6 | What a place has: pool, parking, wifi |
 | App store badges `app-store-badge` | element | 42 | built | `quick-contact-marks` | 1 of 2 | Leads to the app in a store |
 | Conference website `conference-website` | page | 42 | built | `event-page-designs` `event-pages` | 1 of 2 | Programme, speakers, tickets and venue for several days |
-| Course sales page `course-sales-page` | page | 42 | mapped |  | 0 of 3 | What a course teaches, who teaches it, and joining |
+| Course sales page `course-sales-page` | page | 42 | built | `course-sales-pages` | 5 of 5 | What a course teaches, who teaches it, and joining |
 | Developer landing page `developers-landing-page` | page | 42 | built | `solution-pages` | 2 of 3 | Install command, code sample, docs and proof for developers |
 | Documents to download `downloads-list-section` | section | 42 | built | `file-lists` | 1 of 3 | Files to take, with type, size and date |
 | Explainer page (what is it) `explainer-page` | page | 42 | reviewed | `article-pages` | 1 of 2 | Explains one term or subject for people who come from a search |
@@ -176,7 +176,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Community page `community-page` | page | 41 | reviewed | `forum-home-pages` | 0 of 3 | Where users meet, who helps and how to join |
 | Ways to give page `donation-landing-page` | page | 41 | built | `ways-to-give` | 1 of 2 | All ways to support: money, time, goods, a will |
 | Enterprise page `enterprise-page` | page | 41 | built | `solution-pages` | 1 of 2 | What large firms need: safety, control, contracts, people |
-| Gift voucher page `gift-voucher-page` | page | 41 | mapped |  | 0 of 6 | Buy, send or print a voucher for a place or shop |
+| Gift voucher page `gift-voucher-page` | page | 41 | built | `gift-vouchers` | 4 of 6 | Buy, send or print a voucher for a place or shop |
 | Long sales page `long-sales-page` | page | 41 | reviewed | `landing-pages` | 1 of 3 | One long argued page that sells one thing, price near the end |
 | Marketplace website `marketplace-website` | page | 41 | mapped |  | 2 of 2 | Whole site where many sell: search, sellers, trust |
 | Partner programme page `partners-page` | page | 41 | built | `partner-pages` | 3 of 3 | Kinds of partner, what each side gets, and applying |
@@ -223,7 +223,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Résumé page `resume-page` | page | 38 | reviewed | `public-profile-pages` | 1 of 4 | A career on one page, readable and printable |
 | Rooms and rates section `rooms-section` | section | 38 | mapped |  | 0 of 3 | Kinds of room with picture, size, beds and price |
 | Scrollytelling `scrollytelling` | layout | 38 | reviewed | `feature-sections` `article-pages` | 1 of 6 | A story told while you scroll; the picture beside the text changes |
-| Classes and courses section `class-cards-section` | section | 37 | mapped |  | 0 of 3 | Kinds of training with level, length and teacher |
+| Classes and courses section `class-cards-section` | section | 37 | built | `course-catalogues` | 3 of 3 | Kinds of training with level, length and teacher |
 | Country and language page `country-selector-page` | page | 37 | reviewed | `language-region-pickers` | 1 of 4 | Choose where you are before the site opens |
 | FAQ editor `faq-editor` | page | 37 | mapped |  | 0 of 0 | Write and order questions and answers |
 | Fashion shop website `fashion-shop-website` | page | 37 | built | `shop-home-designs` | 1 of 2 | New things, looks, sizes |

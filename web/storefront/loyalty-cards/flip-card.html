@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership card that flips</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: none; } :where(fieldset) { border: 0; min-width: 0; }
+/* the card */
+.pass { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--tone); color: var(--ink, oklch(1 0 0)); text-align: left; min-width: 0; }
+.pass__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .pass__top b { font-size: var(--fs-16); line-height: var(--lh-16); }
+.pass small { font-size: var(--fs-13); } .pass .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; gap: 8px; justify-items: center; padding: 16px; border-radius: 10px; background: oklch(1 0 0); color: oklch(.2 0 0); min-width: 0; } .code .bars { width: 100%; height: 72px; display: block; } .code .qr { width: 132px; display: block; } .code b, .code .n { font-variant-numeric: tabular-nums; }
+/* this option */
+main { display: grid; justify-items: center; align-content: center; gap: 24px; min-height: 100dvh; padding: 32px 16px; } .scene { width: min(560px, 100%); perspective: 1600px; }
+.flip { display: grid; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; border-radius: 20px; transform-style: preserve-3d; transition: transform 480ms var(--ease-out); } .flip[aria-pressed="true"] { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; border-radius: 20px; padding: 28px; align-content: space-between; min-height: 348px; } .face--back { transform: rotateY(180deg); }
+.lv-member { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); } .lv-gold { --tone: oklch(.83 .09 86); --ink: oklch(.24 .04 80); } .lv-platinum { --tone: oklch(.32 .012 250); } .lv-ended { --tone: oklch(.42 .005 250); }
+.front { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; } .who { display: grid; gap: 2px; min-width: 0; } .who .big, .level { overflow-wrap: anywhere; } .level { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); } .face .code { padding: 12px; } .face .qr { width: 128px; }
+.facts { display: grid; gap: 0; } .facts > span { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid color-mix(in oklab, currentColor 28%, transparent); } .facts > span:first-child { border-top: 0; } .facts b { font-weight: var(--fw-medium); text-align: right; font-variant-numeric: tabular-nums; }
+.under { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@media (max-width: 640px) { .face { padding: 20px; min-height: 408px; } .front { grid-template-columns: minmax(0, 1fr); align-items: start; } .face .code { justify-self: center; } .face .qr { width: 160px; } }
+@media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Membership card</h1>
+  <div class="scene" id="scene"></div>
+  <div class="under" id="under"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+const NUM = '6034 2291 7745 0183', LEVELS = { member: ['Member', 'No end date', ['1 point per dollar', 'Member prices']], gold: ['Gold', 'Until 30 June 2027', ['2 points per dollar', 'Free delivery over $50']], platinum: ['Platinum', 'Until 30 June 2027', ['3 points per dollar', 'Free delivery, always']], ended: ['Gold', 'Ended 30 Nov 2026', ['Paused until you renew', 'Your 1,240 points stay']] };
+let level = 'gold', back = false;
+const row = (a, b) => `<span><small>${a}</small><b>${b}</b></span>`;
+const draw = () => { const [n, until, gets] = LEVELS[level], cls = `pass face lv-${level}`;
+  $('#scene').innerHTML = `<button class="flip" type="button" aria-pressed="${back}" aria-label="Membership card. Press to turn it over"><span class="${cls}" ${back ? 'aria-hidden="true"' : ''}><span class="pass__top"><b>Northside Market</b><small>${until}</small></span><span class="front"><span class="who"><span class="level">${n}${level === 'ended' ? ' ended' : ''}</span><span class="big">Priya Raghunathan</span><small>Member since 2021</small></span>${level === 'ended' ? '' : `<span class="code">${qr('Code for the till')}</span>`}</span></span>
+  <span class="${cls} face--back" ${back ? '' : 'aria-hidden="true"'}><span class="pass__top"><b>${n} membership</b><small>${until}</small></span><span class="facts">${row('Member number', NUM)}${row('Points', '1,240')}${row('You get', gets[0])}${row('And', gets[1])}${row('Help', '1800 555 014')}</span></span></button>`;
+  $('#under').innerHTML = level === 'ended' ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-renew>Renew for $49 a year</button><button class="ui-btn ui-btn--lg" data-flip>${icon('refresh')}Turn over</button>` : `<button class="ui-btn ui-btn--lg" data-flip>${icon('refresh')}<span>${back ? 'Show the code' : 'Show the details'}</span></button>`; };
+/* Only attributes change on a turn, so it can move and the focus stays. */
+const turn = () => { back = !back; const f = $('.flip'); f.setAttribute('aria-pressed', back); $$('.face', f).forEach((x, i) => i === (back ? 0 : 1) ? x.setAttribute('aria-hidden', 'true') : x.removeAttribute('aria-hidden')); const l = $('[data-flip] span'); if (l) l.textContent = back ? 'Show the code' : 'Show the details'; ui.say(back ? `Back of the card. Member number ${NUM}. ${LEVELS[level][2].join('. ')}` : 'Front of the card, with the code'); };
+document.addEventListener('click', (e) => { if (e.target.closest('.flip, [data-flip]')) turn(); if (e.target.closest('[data-renew]')) { level = 'gold'; back = false; draw(); $('.flip').focus(); ui.toast('Renewed until 30 November 2027', { kind: 'good' }); LEVELS.gold[1] = 'Until 30 Nov 2027'; draw(); $('.flip').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; level = { member: 'member', platinum: 'platinum', ended: 'ended' }[s] || 'gold'; back = s === 'back'; draw(); });
+</script>
+</body>
+</html>

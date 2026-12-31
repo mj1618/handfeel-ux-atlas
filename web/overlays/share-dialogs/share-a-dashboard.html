@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); } .back > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); } .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; } .back .ui-select { width: auto; }
+  .board { display: block; width: 100%; height: auto; font-family: var(--font-ui); } .board .t { fill: var(--surface); stroke: var(--line-press); } .board text { fill: var(--text); } .board .q { fill: var(--text-muted); } .board .c { fill: var(--c1); } .board .l { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; } .board .g { stroke: var(--line); }
+  #sh:focus { outline: 0; } #share { width: min(860px, 100vw); max-width: none; } #share .ui-dialog__body { padding-top: 0; } .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); padding-top: var(--sp-5); min-height: 430px; align-content: start; } .split > * { min-width: 0; }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; } .pane p { margin: 0; text-wrap: pretty; } .pane[hidden] { display: none; }
+  .add { display: flex; align-items: flex-start; gap: var(--sp-2); flex-wrap: wrap; } .add > .ui-combo { flex: 1 1 180px; min-width: 0; } .add > .ui-select { flex: none; width: 118px; } .add .ui-btn { flex: none; }
+  .has { list-style: none; margin: 0; padding: 0; } .has li { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; border-bottom: 1px solid var(--line); } .has li:last-child { border: 0; } .has .ui-two { flex: 1; min-width: 0; } .has .nm { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; white-space: normal; } .has .fixed { color: var(--text-muted); padding-inline: 12px; }
+  .switch { display: flex; align-items: flex-start; } .switch b { font-weight: var(--fw-medium); } .url { display: flex; gap: var(--sp-2); } .url .ui-input { flex: 1; min-width: 0; text-overflow: ellipsis; }
+  .leave { border: 0; margin: 0; padding: 0; min-width: 0; } .leave legend { padding: 0; margin-bottom: 4px; font-weight: var(--fw-medium); font-size: var(--fs-13); } .leave > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-4); } .leave .ui-choice { min-height: 32px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .ui-segment { display: flex; } .ui-segment > button { flex: 1; } .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); }
+  #code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .see { display: grid; gap: var(--sp-2); align-content: start; } .see h3 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .see p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .desk { display: grid; place-items: center; min-height: 232px; padding: 16px; box-sizing: border-box; border-radius: var(--r-md); background: var(--surface-2); } .desk > div { width: 100%; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); overflow: hidden; } .desk > .ui-paper { min-height: 0; padding: 0; box-sizing: border-box; }
+  .desk > .closed { display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-4); text-align: center; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .desk { min-height: 0; } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .two--link { grid-template-columns: minmax(0, 1fr); } .ui-segment > button { min-height: 44px; } .leave .ui-choice { min-height: 44px; } .add > .ui-combo { flex-basis: 100%; } .add > .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website, dashboard</span><h1>Website traffic</h1></div><div class="ui-row"><span class="ui-select"><select id="period" aria-label="Period"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="84">Last 12 weeks</option></select></span><button class="ui-btn ui-btn--primary" type="button" id="open" data-ui-dialog="share"><i data-ui-icon="users"></i>Share</button></div></header>
+  <div id="live"></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="share" aria-labelledby="sh">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh" tabindex="-1">Share “Website traffic”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="ui-tabs" role="tablist" aria-label="Ways to share" id="tabs"><button class="ui-tab" role="tab" data-value="people" aria-controls="p-people">People</button><button class="ui-tab" role="tab" data-value="link" aria-controls="p-link">Public link</button><button class="ui-tab" role="tab" data-value="embed" aria-controls="p-embed">Embed</button><button class="ui-tab" role="tab" data-value="file" aria-controls="p-file">PDF or picture</button></div>
+    <div class="split">
+      <div>
+        <section class="pane" id="p-people">
+          <form class="add" id="invite" novalidate><div class="ui-combo" id="names" data-ui-combo data-ui-multi data-ui-create="Invite {}"><div class="ui-control"><input class="ui-input" id="name" placeholder="Name, team or email" aria-label="Add people or teams" aria-describedby="name-e" autocapitalize="none"></div><div class="ui-listbox" role="listbox" aria-label="People and teams"></div></div><span class="ui-select"><select id="role" aria-label="What they may do"><option value="view">Can view</option><option value="edit">Can edit</option></select></span><button class="ui-btn ui-btn--primary ui-btn--lg">Invite</button><p class="ui-error" id="name-e" hidden style="flex-basis:100%"><i data-ui-icon="alert sm"></i><span></span></p></form>
+          <ul class="has" id="has" aria-label="Who has access"></ul>
+          <div class="meta"><span>This link works only for these people.</span><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://northfield.example/d/website-traffic"><i data-ui-icon="link"></i>Copy link</button></div>
+        </section>
+        <section class="pane" id="p-link">
+          <p class="ui-alert" id="noway" hidden><i data-ui-icon="lock"></i><span class="ui-alert__body">Public links are switched off at Northfield Studio. Malik Osei can switch them on. You can still invite people or send a PDF.</span></p>
+          <label class="ui-choice switch" id="onrow"><input class="ui-switch" type="checkbox" role="switch" id="on"><span class="ui-choice__text"><b>Anyone with the link can view</b><span class="ui-small ui-muted">No sign-in. They cannot change anything or see other dashboards.</span></span></label>
+          <div class="pane" id="linkset">
+            <div class="url"><input class="ui-input" id="url" readonly aria-label="Public link"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="copyurl"><i data-ui-icon="copy"></i>Copy</button></div>
+            <div class="two two--link"><div class="ui-field"><label class="ui-label" for="lock">Period</label><span class="ui-select"><select id="lock"><option value="fixed"></option><option value="free">Visitors may change it</option></select></span></div><div class="ui-field"><label class="ui-label" for="till">Link ends</label><span class="ui-select"><select id="till"><option value="">Never</option><option value="30">In 30 days, 27 Jan</option><option value="90">In 90 days, 28 Mar</option></select></span></div></div>
+            <fieldset class="leave"><legend>Tiles they see</legend><div data-tiles="pub"></div></fieldset>
+            <div class="meta"><span id="opened">Opened 14 times, last today at 9:12 am</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="fresh"><i data-ui-icon="refresh"></i>New address</button></div>
+          </div>
+        </section>
+        <section class="pane" id="p-embed">
+          <div class="pane" id="needlink"><p><b>An embedded dashboard is public.</b> The page it sits on shows it without a sign-in, so the public link has to be on.</p><button class="ui-btn ui-btn--primary" type="button" id="turnon" style="justify-self:start">Turn on the public link</button></div>
+          <div class="pane" id="embedset"><div class="ui-field"><span class="ui-label">Size</span><span class="ui-segment" role="group" aria-label="Size" id="size"><button type="button" value="400" aria-pressed="false">Narrow</button><button type="button" value="640" aria-pressed="true">Medium</button><button type="button" value="900" aria-pressed="false">Wide</button></span></div>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" id="head" checked><span>Show the title and the period</span></label>
+            <div class="ui-code"><pre tabindex="0" aria-label="Code to paste"><code id="code"></code></pre></div><button class="ui-btn ui-btn--primary" type="button" id="copycode" style="justify-self:start"><i data-ui-icon="copy"></i>Copy code</button><p class="ui-small ui-muted">It follows the public link: the same tiles, the same end date. Turn the link off and the embedded dashboard goes too.</p></div>
+        </section>
+        <section class="pane" id="p-file">
+          <div class="two"><div class="ui-field"><span class="ui-label">File</span><span class="ui-segment" role="group" aria-label="File" id="kind"><button type="button" value="pdf" aria-pressed="true">PDF</button><button type="button" value="png" aria-pressed="false">Picture</button></span></div><div class="ui-field"><span class="ui-label">Page</span><span class="ui-segment" role="group" aria-label="Page" id="turn"><button type="button" value="wide" aria-pressed="true">Sideways</button><button type="button" value="up" aria-pressed="false">Upright</button></span></div></div>
+          <fieldset class="leave"><legend>Tiles in the file</legend><div data-tiles="file"></div></fieldset>
+          <p class="ui-small ui-muted">The figures of today, 2:40 pm. A file does not change later, and you cannot take it back.</p>
+          <button class="ui-btn ui-btn--primary" type="button" id="get" style="justify-self:start"><i data-ui-icon="download"></i><span>Download PDF</span></button>
+        </section>
+      </div>
+      <aside class="see" aria-labelledby="seeh"><h3 id="seeh">What they see</h3><div class="desk" id="desk" aria-hidden="true"></div><p id="seep" role="status"></p></aside>
+    </div>
+  </div>
+</dialog>
+<div class="ui-menu" id="roles" popover aria-label="What this person may do"></div>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, HOME = 'northfield.example';
+const DATA = { 7: ['Last 7 days', '21 to 27 Dec 2026', ['4,310', '96', '$9,140'], 1], 28: ['Last 28 days', '30 Nov to 27 Dec 2026', ['18,240', '412', '$38,960'], 2], 84: ['Last 12 weeks', '5 Oct to 27 Dec 2026', ['51,900', '1,136', '$104,300'], 3] };
+const TILES = ['Visits', 'Orders', 'Sales', 'Visits by day', 'Where they come from', 'Our hours and cost'];
+const see = { pub: new Set([0, 1, 2, 3, 4]), file: new Set([0, 1, 2, 3, 4]) }; // the inside tile is left out until somebody ticks it
+let period = '28', isOn = false, may = true, address = 'k7Qm2xR9', tab = 'people', was = [];
+
+/* ---- the dashboard, drawn once and used behind the window, in the preview and in the file ---- */
+function board(W, { tiles = new Set([0, 1, 2, 3, 4, 5]), head = true } = {}) {
+  const d = DATA[period], g = 12, pad = 16, one = W < 520, figs = [0, 1, 2].filter((i) => tiles.has(i)), low = [3, 4, 5].filter((i) => tiles.has(i)); let y = pad, s = '';
+  const text = (x, yy, t, size, cls = '', more = '') => `<text x="${x}" y="${yy}" font-size="${size}" class="${cls}" ${more}>${t}</text>`;
+  if (head) { s += text(pad, y + 16, 'Website traffic', 18, '', 'font-weight="600"') + text(pad, y + 36, `${d[0]}, ${d[1]}`, 13, 'q'); y += 52; }
+  if (figs.length) { const w = (W - pad * 2 - g * (figs.length - 1)) / figs.length; figs.forEach((i, n) => { const x = pad + n * (w + g); s += `<rect class="t" x="${x}" y="${y}" width="${w}" height="68" rx="6"/>` + text(x + 12, y + 24, TILES[i], 13, 'q') + text(x + 12, y + 52, d[2][i], one ? 18 : 22, '', 'font-weight="600"'); }); y += 68 + g; }
+  const h = 172, cols = one || low.length < 2 ? 1 : 2; low.forEach((i, n) => {
+    const last = cols === 2 && n === low.length - 1 && low.length % 2, w = last || cols === 1 ? W - pad * 2 : (W - pad * 2 - g) / 2, x = pad + (cols === 2 && n % 2 ? w + g : 0), yy = y + Math.floor(n / cols) * (h + g), L = x + 14, B = yy + h - 16, wi = w - 28;
+    s += `<rect class="t" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6"/>` + text(L, yy + 24, TILES[i], 13, '', 'font-weight="600"');
+    if (i === 3) { const v = [52, 60, 48, 66, 71, 58, 64, 78, 70, 82, 88, 74, 61, 69].map((a, k) => a - ((k * (d[3] + 2)) % 5) * 4); s += `<path class="g" d="M${L} ${B}h${wi}M${L} ${B - 50}h${wi}M${L} ${B - 100}h${wi}"/><path class="l" d="M${v.map((a, k) => `${(L + wi * k / 13).toFixed(1)} ${B - a}`).join('L')}"/>`; }
+    if (i === 4) [['Search', 46], ['Direct', 27], ['Newsletter', 16], ['Social', 11]].forEach(([t, p], k) => { const Y = yy + 42 + k * 31, bw = wi - 128; s += text(L, Y + 14, t, 13) + `<rect class="c" x="${L + 84}" y="${Y + 2}" width="${(bw * p / 46).toFixed(1)}" height="16" rx="2"/>` + text(L + 92 + bw * p / 46, Y + 15, p + '%', 13); });
+    if (i === 5) [['Design', '38 h', '$5,700.00'], ['Building', '64 h', '$9,600.00'], ['Margin', '', '22%']].forEach((r, k) => { const Y = yy + 56 + k * 36; s += `<path class="g" d="M${L} ${Y + 12}h${wi}"/>` + text(L, Y, r[0], 13) + text(L + wi * .6, Y, r[1], 13, 'q', 'text-anchor="end"') + text(L + wi, Y, r[2], 13, '', 'text-anchor="end"'); });
+  });
+  y += Math.ceil(low.length / cols) * (h + g); if (!figs.length && !low.length) { s += text(W / 2, y + 40, 'No tiles chosen', 14, 'q', 'text-anchor="middle"'); y += 80; } const H = Math.round(y - g + pad);
+  return { svg: `<svg class="board" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dashboard: website traffic, ${d[0].toLowerCase()}">${s}</svg>`, H };
+}
+const behind = () => { $('live').innerHTML = board(Math.max(320, Math.min(912, $('live').clientWidth)), { head: false }).svg; };
+
+/* ---- what each way shows ---- */
+const names = (set) => { const out = TILES.filter((_, i) => !set.has(i)); return out.length ? `Without ${out.join(', ').toLowerCase().replace(/, ([^,]*)$/, ' and $1')}` : 'All 6 tiles'; };
+function look() {
+  const d = DATA[period][0].toLowerCase(), pub = { tiles: see.pub }; let html, say;
+  if (tab === 'people') { html = `<div>${board(640).svg}</div>`; say = 'All 6 tiles, always with the newest figures. They can choose another period.'; }
+  else if (tab === 'file') { const up = $('turn').querySelector('[aria-pressed="true"]').value === 'up'; html = `<div class="ui-paper" style="width:${up ? 62 : 100}%;aspect-ratio:${up ? '210/297' : '297/210'}">${board(up ? 480 : 760, { tiles: see.file }).svg}</div>`; say = `${names(see.file)}. The ${d}, as they are now.`; }
+  else if (!isOn) { html = `<div class="closed">${ui.icon('lock')}<span>${may ? 'The public link is off. Nobody outside can open this dashboard.' : 'No public link'}</span></div>`; say = ''; }
+  else if (tab === 'link') { html = `<div>${board(640, pub).svg}</div>`; say = `${names(see.pub)}. Newest figures, ${$('lock').value === 'free' ? 'and visitors choose the period' : `always the ${d}`}.`; }
+  else { const w = +$('size').querySelector('[aria-pressed="true"]').value, b = board(w, { ...pub, head: $('head').checked }); html = `<div style="width:${Math.round(22 + w / 12)}%">${b.svg}</div>`; say = `${w} by ${b.H} pixels. ${names(see.pub)}.`; const from = `https://${HOME}/embed/${address}${$('head').checked ? '' : '?title=off'}`; $('code').textContent = `<iframe src="${from}" width="${w}" height="${b.H}" title="Website traffic" loading="lazy" style="border:0;max-width:100%"></iframe>`; }
+  $('desk').innerHTML = html; $('seep').textContent = say;
+}
+function draw() {
+  $('on').checked = isOn; $('noway').hidden = may; $('onrow').hidden = !may; $('linkset').hidden = !isOn; $('needlink').hidden = isOn; $('embedset').hidden = !isOn; $('url').value = `${HOME}/p/${address}`; $('turnon').hidden = !may;
+  $('lock').options[0].textContent = `Always the ${DATA[period][0].toLowerCase()}`; look();
+}
+for (const box of document.querySelectorAll('[data-tiles]')) { const k = box.dataset.tiles; box.innerHTML = TILES.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}" ${see[k].has(i) ? 'checked' : ''}><span>${t}</span></label>`).join('');
+  box.addEventListener('change', (e) => { const i = +e.target.value; if (!e.target.checked && see[k].size === 1) { e.target.checked = true; ui.toast('At least one tile has to stay'); return; } e.target.checked ? see[k].add(i) : see[k].delete(i); look(); if (k === 'pub' && i === 5 && e.target.checked) ui.toast('Anyone with the link now sees your hours and cost', { kind: 'warn', replace: true }); }); }
+
+/* ---- the public link ---- */
+function turn(on) { isOn = on; draw(); if (!on) ui.toast('The public link is off. Embedded copies are empty too', { action: 'Undo', onAction() { isOn = true; draw(); } }); }
+$('on').onchange = () => { turn($('on').checked); if (isOn) ui.say('The public link is on'); }; $('turnon').onclick = () => { turn(true); $('size').querySelector('[aria-pressed="true"]').focus(); ui.settle($('embedset')); };
+$('fresh').onclick = () => { const old = address, had = $('opened').textContent; address = old === 'k7Qm2xR9' ? 'T4vc8Hbn' : 'k7Qm2xR9'; $('opened').textContent = 'New address, not opened yet'; draw(); ui.toast('The old address and embedded copies with it stop working', { action: 'Undo', onAction() { address = old; $('opened').textContent = had; draw(); } }); };
+async function copy(text, b, note) { try { await navigator.clipboard.writeText(text); } catch { if (b === $('copyurl')) { $('url').select(); } ui.toast('Your browser did not copy it. Press Ctrl or Command and C'); return; } const l = b.innerHTML; b.innerHTML = `${ui.icon('check')}Copied`; ui.say(note); setTimeout(() => { b.innerHTML = l; }, 1600); }
+$('copyurl').onclick = () => copy(`https://${HOME}/p/${address}`, $('copyurl'), 'Public link copied'); $('copycode').onclick = () => copy($('code').textContent, $('copycode'), 'Code copied');
+$('lock').onchange = $('head').onchange = look; $('till').onchange = () => ui.say($('till').value ? 'The link has an end date' : 'The link does not end');
+for (const id of ['size', 'turn']) $(id).addEventListener('ui:change', look); $('kind').addEventListener('ui:change', (e) => { $('get').lastElementChild.textContent = e.detail.value === 'pdf' ? 'Download PDF' : 'Download picture'; });
+$('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; look(); });
+$('period').onchange = () => { period = $('period').value; behind(); draw(); };
+
+/* ---- the file: the same drawing in the colours of paper, as a PNG or as a one-page PDF ---- */
+$('get').onclick = async () => {
+  const pdf = $('kind').querySelector('[aria-pressed="true"]').value === 'pdf', up = $('turn').querySelector('[aria-pressed="true"]').value === 'up', W = up ? 480 : 760, b = board(W, { tiles: see.file }), paper = Object.assign(document.createElement('div'), { className: 'ui-paper', hidden: true }); document.body.append(paper);
+  $('get').setAttribute('aria-busy', 'true'); try {
+    const c = getComputedStyle(paper), probe = document.createElement('i'); paper.append(probe); const col = (v) => { probe.style.color = `var(${v})`; const k = document.createElement('canvas').getContext('2d'); k.fillStyle = getComputedStyle(probe).color; k.fillRect(0, 0, 1, 1); const [r, g, a] = k.getImageData(0, 0, 1, 1).data; return `rgb(${r},${g},${a})`; };
+    const css = `.t{fill:${col('--surface')};stroke:${col('--border')}}text{fill:${col('--text')};font-family:system-ui,sans-serif}.q{fill:${col('--text-muted')}}.c{fill:${col('--c1')}}.l{fill:none;stroke:${col('--c1')};stroke-width:2}.g{stroke:${col('--border')};fill:none}`;
+    const k = 2.5, H = Math.max(b.H, Math.round(W * (up ? 297 / 210 : 210 / 297))), img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.svg.replace('<svg ', `<svg width="${W * k}" height="${b.H * k}" `).replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`)); await img.decode();
+    const cv = Object.assign(document.createElement('canvas'), { width: W * k, height: (pdf ? H : b.H) * k }), x = cv.getContext('2d'); x.fillStyle = col('--surface'); x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0);
+    let blob; if (!pdf) blob = await new Promise((r) => cv.toBlob(r, 'image/png')); else {
+      const jpg = Uint8Array.from(atob(cv.toDataURL('image/jpeg', .92).split(',')[1]), (ch) => ch.charCodeAt(0)), pw = up ? 595 : 842, ph = up ? 842 : 595, sc = Math.min(pw / cv.width, ph / cv.height), dw = cv.width * sc, dh = cv.height * sc, draw = `q ${dw} 0 0 ${dh} ${(pw - dw) / 2} ${ph - dh} cm /I Do Q`, enc = new TextEncoder(), out = [], at = []; let n = 0; const put = (v) => { const u = typeof v === 'string' ? enc.encode(v) : v; out.push(u); n += u.length; }, obj = (...v) => { at.push(n); put(`${at.length} 0 obj\n`); v.forEach(put); put('\nendobj\n'); };
+      put('%PDF-1.4\n'); obj('<</Type/Catalog/Pages 2 0 R>>'); obj('<</Type/Pages/Kids[3 0 R]/Count 1>>'); obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Contents 4 0 R/Resources<</XObject<</I 5 0 R>>>>>>`); obj(`<</Length ${draw.length}>>stream\n${draw}\nendstream`); obj(`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`, jpg, '\nendstream');
+      const x0 = n; put(`xref\n0 6\n0000000000 65535 f \n${at.map((a) => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x0}\n%%EOF`); blob = new Blob(out, { type: 'application/pdf' }); }
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `website-traffic-2026-12-28.${pdf ? 'pdf' : 'png'}` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); ui.toast(`${a.download}, ${Math.max(1, Math.round(blob.size / 1024))} KB, is in your downloads`);
+  } catch { ui.toast('The file could not be made. Try again', { kind: 'bad' }); } finally { paper.remove(); $('get').removeAttribute('aria-busy'); }
+};
+
+/* ---- people and teams ---- */
+const has = [{ name: 'Imogen Kerr', mail: `imogen@${HOME}`, role: 'owner', me: true }, { name: 'Malik Osei', mail: `malik@${HOME}`, role: 'edit' }, { name: 'Grace Whitlock', mail: 'grace@bellbird.example', role: 'view' }, { name: 'Sales team', mail: '8 people', role: 'view', team: true }];
+const others = [['Anna Kowal', `anna@${HOME}`], ['Daniel Okafor', `daniel@${HOME}`], ['Hana Sato', `hana@${HOME}`], ['Maximiliana Featherstone-Papadopoulos', `maximiliana@${HOME}`], ['Oliver Tran', 'oliver@bellbird.example'], ['Priya Raghunathan', `priya@${HOME}`], ['Design team', '5 people, a team'], ['Everyone at Northfield Studio', '64 people, a team']];
+const ROLE = { view: 'Can view', edit: 'Can edit', owner: 'Owner' }, initials = (n) => n.split(/[ @]/).slice(0, 2).map((w) => w[0].toUpperCase()).join(''), tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+function people() { $('has').innerHTML = has.map((p, i) => `<li>${p.team ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('users', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${tint(p.name)}" aria-hidden="true">${initials(p.name)}</span>`}<span class="ui-two ui-two--wrap"><span class="nm">${esc(p.name)}${p.me ? ' <span class="ui-muted">(you)</span>' : ''}${p.mail.includes('@') && !p.mail.endsWith('@' + HOME) ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${esc(p.sent ? 'Invited just now' : p.mail)}</small></span>${p.role === 'owner' ? '<span class="fixed">Owner</span>' : `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="roles" data-ui-align="end" data-who="${i}" aria-label="${esc(p.name)}: ${ROLE[p.role]}">${ROLE[p.role]}<i data-ui-icon="chevron-down sm"></i></button>`}</li>`).join('');
+  $('names').querySelector('.ui-listbox').innerHTML = others.filter(([n]) => !has.some((p) => p.name === n)).map(([n, m]) => `<div class="ui-option" role="option" data-value="${esc(n)}" data-label="${esc(n)}"><span class="ui-two"><span>${esc(n)}</span><small>${esc(m)}</small></span></div>`).join(''); $('names').uiRefresh?.(); }
+let who = 0; document.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (!b) return; who = +b.dataset.who; $('roles').innerHTML = ['view', 'edit'].map((r) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${has[who].role === r}" data-role="${r}"><i data-ui-icon="check"></i><span>${ROLE[r]}<small class="ui-muted" style="display:block">${r === 'view' ? 'Look, and choose the period' : 'Also change and add tiles'}</small></span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-role=""><i data-ui-icon="x"></i><span>Remove</span></button>'; }, true);
+$('roles').addEventListener('click', (e) => { const b = e.target.closest('[data-role]'); if (!b) return; ui.hide($('roles')); const p = has[who], old = p.role, at = who, r = b.dataset.role; if (r === old) return; if (r) p.role = r; else has.splice(at, 1); people(); ($('has').querySelectorAll('[data-who]')[Math.min(at - 1, has.length - 2)] ?? $('sh')).focus(); ui.toast(r ? `${p.name}: ${ROLE[r].toLowerCase()}` : `${p.name} can no longer open this${isOn ? ', except with the public link' : ''}`, { action: 'Undo', onAction() { if (r) p.role = old; else has.splice(at, 0, p); people(); } }); });
+const wrong = (t) => { $('name-e').hidden = !t; $('name-e').lastElementChild.textContent = t; t ? $('name').setAttribute('aria-invalid', 'true') : $('name').removeAttribute('aria-invalid'); };
+$('names').addEventListener('ui:change', () => { wrong(''); setTimeout(() => ui.hide($('names').querySelector('.ui-listbox'))); }); // a list left open would cover the button
+$('invite').addEventListener('submit', (e) => { e.preventDefault(); const typed = $('name').value.trim(), l = [...($('names').uiValue ?? [])].concat(typed ? [typed] : []); if (!l.length) { wrong('Add a name, a team or an email address first'); $('name').focus(); return; }
+  const bad = l.find((n) => !others.some((o) => o[0] === n) && !/^\S+@\S+\.\w{2,}$/.test(n)); if (bad) { wrong(`“${bad}” is nobody here. Use a full email address, such as name@company.example`); $('name').focus(); return; }
+  const add = l.map((n) => { const o = others.find((x) => x[0] === n); return { name: o?.[0] ?? n, mail: o?.[1] ?? n, role: $('role').value, team: /team$/.test(o?.[1] ?? ''), sent: true }; }).filter((p) => !has.some((h) => h.name === p.name)); has.push(...add); $('names').uiSet([]); $('name').value = ''; people(); $('name').focus(); ui.toast(`${add.length === 1 ? add[0].name : `${add.length} invitations`} invited`, { kind: 'good', action: 'Undo', onAction() { for (const p of add) has.splice(has.indexOf(p), 1); people(); } }); });
+
+/* ---- start ---- */
+const pick = (v) => { const t = $('tabs').querySelector(`[data-value="${v}"]`); t.click(); };
+addEventListener('DOMContentLoaded', () => { behind(); people(); const st = ui.state;
+  if (['link', 'embed', 'hours-public'].includes(st)) isOn = true; if (st === 'not-allowed') may = false; if (st === 'hours-public') { see.pub.add(5); document.querySelector('[data-tiles="pub"] [value="5"]').checked = true; }
+  setTimeout(() => { draw(); if (st !== 'closed') { ui.open('share', $('open')); pick({ 'link-off': 'link', link: 'link', 'hours-public': 'link', 'not-allowed': 'link', embed: 'embed', 'embed-off': 'embed', file: 'file' }[st] ?? 'people'); if (innerWidth > 640 && st === 'default') $('name').focus(); else $('sh').focus(); } if (st === 'wrong-address') { $('name').value = 'grace@bellbird'; $('invite').requestSubmit(); } }); });
+addEventListener('resize', behind);
+</script>
+</body>
+</html>

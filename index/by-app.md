@@ -15,13 +15,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, review-management, template-gallery-pages, automation-runs
+- Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
 - Parts: timelines, integrations, attention-insights, pipelines, change-history, automation-builders, campaigns, funnel-retention-charts
 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: notification-preferences, help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages
-- Parts: kanban, triage-queues, message-threads, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
+- Parts: kanban, text-editors, triage-queues, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
 
 ## Projects: tasks, boards, plans
 
@@ -55,13 +55,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, staff-booking-lists, local-business-pages, people-directories, patient-forms, health-screen, health-record-pages
-- Parts: hero-designs, working-hours, maps, rosters, patient-records, booking-extras, queues-check-in, quizzes
+- Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
+- Parts: working-hours, maps, rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, working-hours, content-moderation, campaigns, hiring, media-players, quizzes, course-builders
+- Parts: text-editors, share-dialogs, working-hours, content-moderation, campaigns, hiring, quizzes, course-builders
 
 ## Property: listings, tenants, viewings
 

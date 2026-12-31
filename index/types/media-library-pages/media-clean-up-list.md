@@ -3,7 +3,7 @@
 
 Not all files, only what is wrong with them, and each row has its fix in it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A library of some years, where one person has half an hour a week to look after it
@@ -94,6 +94,7 @@ The four numbers scroll sideways. Licences: picture and name, then what is wrong
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Picture description (alt text)](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/describe-the-picture.md) in Profile picture and photo fields: A text field beside the picture for people who cannot see it. Suggest one, or listen to it.
 - Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 
 ## Tested by agents, not by people

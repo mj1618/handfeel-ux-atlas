@@ -3,7 +3,7 @@
 
 Shows one new message with four large buttons, then the next.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox.

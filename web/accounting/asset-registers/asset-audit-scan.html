@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset audit by scanning</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-tag] { cursor: pointer; } tr[data-tag]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .wraps { white-space: normal; }
+  .part { display: grid; gap: var(--sp-3); } .part > h2, .part > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ui-page { max-width: 640px; margin-inline: auto; }
+  .top { display: flex; align-items: end; justify-content: space-between; gap: var(--sp-4); } .top p { margin: 0; } .n { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .n small { font-size: var(--fs-20); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .scan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); } .bar { display: grid; gap: var(--sp-3); }
+  .left { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .left li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .left .ui-two { flex: 1; min-width: 0; } .left .ui-btn, .left .ui-segment { flex: none; }
+  .hit { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .hit[hidden] { display: none; } .hit p { margin: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .bad { color: var(--bad); } #end .left li { flex-wrap: wrap; } #end .left .ui-two { flex: 1 1 220px; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="scan-v" class="ui-stack ui-stack--lg">
+    <header class="top"><div><h1 class="ui-muted" style="margin:0;font-size:var(--fs-14);font-weight:var(--fw-regular)">Asset check, <span id="where"></span></h1><p class="n" aria-live="polite"><span id="n"></span> <small id="of"></small></p></div><button class="ui-btn" id="finish">Finish</button></header>
+    <div class="bar"><progress class="ui-progress" id="p" aria-label="Found"></progress>
+      <form class="scan" id="f"><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input ui-input--xl" id="q" aria-label="Number on the label" placeholder="MS-0000" autocomplete="off"></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="cam">Scan</button></form></div>
+    <div class="hit" id="hit" role="status" hidden></div>
+    <section class="part" id="todo"><h2>Still to find</h2><ul class="left" id="left"></ul></section>
+    <details class="ui-accordion" id="found-d"><summary id="found-t" style="cursor:pointer;padding-block:var(--sp-3)"></summary><ul class="left" id="found"></ul></details>
+  </div>
+  <div id="end" class="ui-stack ui-stack--lg" hidden>
+    <header class="ui-stack ui-stack--sm"><h1 class="ui-title" id="end-t" tabindex="-1"></h1><p class="ui-muted" style="margin:0">Things you mark as missing show in red in the register until they turn up.</p></header>
+    <ul class="left" id="gone"></ul><div class="acts"><button class="ui-btn ui-btn--primary" id="save">Save the check</button><button class="ui-btn" id="again">Keep looking</button></div></div>
+  <div id="done" hidden><div class="ui-empty"><i data-ui-art="done"></i><h1 class="ui-title" id="done-t" tabindex="-1"></h1><p id="done-p"></p><div class="ui-empty__actions"><button class="ui-btn" id="next">Check another place</button></div></div></div>
+  <div id="pick" class="ui-stack ui-stack--lg" hidden><h1 class="ui-title">Which place do you check?</h1><ul class="ui-list ui-card" id="places"></ul></div>
+</main>
+<script>
+/* one business, the same in every option of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const PEOPLE = { hw: ['Hana Whitlock', 'Sales', 'Brisbane office', 1], os: ['Omar Siddiqui', 'Design', 'Brisbane office', 2], pr: ['Priya Raghunathan', 'Accounts', 'Brisbane office', 5], sw: ['Sam Whitford', 'Office manager', 'Brisbane office', 3],
+  tb: ['Tom Beckett', 'Driver', 'Warehouse', 4], go: ['Grace Oduya', 'Warehouse lead', 'Warehouse', 6], lm: ['Leo Marchetti', 'Sales', 'Sydney office', 2], av: ['Anneliese van der Westhuizen-Carmichael', 'Customer support', 'Sydney office', 5], id: ['Ines Duarte', 'Marketing', 'Sydney office', 1], jk: ['Jonah Kerr', 'Customer support', 'Sydney office', 3] };
+const PLACES = ['Brisbane office', 'Sydney office', 'Warehouse'], B = PLACES[0], Y = PLACES[1], W = PLACES[2];
+/* tag, name, kind, place, person, since, cost, bought, life in years (0: too small to depreciate), state, due back */
+const ASSETS = [
+  ['MS-0101', 'Delivery van, long wheelbase', 'Vehicles', W, 'tb', '2023-07-03', 52400, '2023-07-03', 8], ['MS-0102', 'Delivery van, tail lift', 'Vehicles', W, 'go', '2025-02-10', 61900, '2025-02-10', 8], ['MS-0103', 'Sales car, hybrid', 'Vehicles', Y, 'lm', '2024-05-20', 38750, '2024-05-20', 8],
+  ['MS-0111', 'Electric forklift, 2.5 t', 'Machinery', W, '', '2021-03-15', 34800, '2021-03-15', 10], ['MS-0113', 'Conveyor, packing line 2', 'Machinery', W, '', '2022-09-05', 18420, '2022-09-05', 10], ['MS-0114', 'Floor scale, 1,500 kg', 'Machinery', W, '', '2016-10-10', 2380, '2016-10-10', 10],
+  ['MS-0121', 'Laptop, 14 inch', 'Computers', B, 'hw', '2024-02-05', 2149, '2024-02-05', 4], ['MS-0122', 'Laptop, 16 inch', 'Computers', B, 'os', '2025-08-18', 3899, '2025-08-18', 4], ['MS-0123', 'Laptop, 14 inch', 'Computers', B, 'pr', '2022-12-12', 1980, '2022-12-12', 4], ['MS-0124', 'Laptop, 14 inch', 'Computers', Y, 'lm', '2024-07-01', 2149, '2024-07-01', 4],
+  ['MS-0125', 'Laptop, 14 inch', 'Computers', Y, 'av', '2025-03-03', 2210, '2025-03-03', 4], ['MS-0126', 'Laptop, 16 inch', 'Computers', Y, 'id', '2026-04-13', 3899, '2026-04-13', 4], ['MS-0127', 'Laptop, 14 inch', 'Computers', B, '', '2026-11-20', 2149, '2024-02-05', 4], ['MS-0128', 'Laptop, 14 inch', 'Computers', B, 'sw', '2026-07-06', 2290, '2026-07-06', 4], ['MS-0129', 'Laptop, 14 inch', 'Computers', Y, '', '2026-12-15', 2149, '2024-07-01', 4, 'repair'],
+  ['MS-0131', 'Colour printer, A3', 'Office equipment', B, '', '2023-11-06', 6480, '2023-11-06', 5], ['MS-0132', 'Meeting room screen, 75 inch', 'Office equipment', Y, '', '2024-09-02', 3290, '2024-09-02', 5], ['MS-0133', 'Boardroom screen, 85 inch, with camera bar, wall mount and wireless sharing', 'Office equipment', B, '', '2025-10-06', 5120, '2025-10-06', 5], ['MS-0134', 'Network server', 'Office equipment', B, '', '2022-04-04', 7900, '2022-04-04', 5],
+  ['MS-0141', 'Standing desks, set of 12', 'Furniture', B, '', '2022-06-20', 10680, '2022-06-20', 10], ['MS-0142', 'Warehouse shelving, aisles A to D', 'Furniture', W, '', '2020-08-17', 27300, '2020-08-17', 10], ['MS-0143', 'Boardroom table and 10 chairs', 'Furniture', Y, '', '2024-06-03', 6240, '2024-06-03', 10],
+  ['MS-0201', 'Phone', 'Phones and tablets', B, 'hw', '2024-02-05', 849, '2024-02-05', 0], ['MS-0202', 'Phone', 'Phones and tablets', W, 'tb', '2025-05-12', 699, '2025-05-12', 0], ['MS-0203', 'Phone', 'Phones and tablets', Y, 'lm', '2024-05-20', 849, '2024-05-20', 0], ['MS-0205', 'Phone', 'Phones and tablets', B, '', '2026-10-02', 699, '2025-05-12', 0], ['MS-0211', 'Tablet, 11 inch', 'Phones and tablets', W, 'go', '2025-02-10', 780, '2025-02-10', 0], ['MS-0212', 'Tablet, 11 inch', 'Phones and tablets', Y, 'id', '2026-04-13', 780, '2026-04-13', 0],
+  ['MS-0221', 'Camera kit', 'Shared equipment', B, 'os', '2026-12-14', 960, '2025-01-20', 0, '', '2026-12-22'], ['MS-0222', 'Projector, portable', 'Shared equipment', Y, 'id', '2026-12-21', 890, '2024-10-14', 0, '', '2026-12-28'], ['MS-0223', 'Label printer, portable', 'Shared equipment', W, '', '2026-12-02', 420, '2025-06-16', 0], ['MS-0224', 'Tool kit', 'Shared equipment', W, 'tb', '2026-12-18', 385, '2023-03-06', 0, '', '2027-01-04'], ['MS-0225', 'Trade show stand', 'Shared equipment', Y, 'lm', '2026-12-10', 980, '2024-08-05', 0, '', '2027-01-29'], ['MS-0226', 'Speakerphone', 'Shared equipment', B, '', '2026-11-27', 310, '2025-09-01', 0],
+  ['MS-0227', 'Barcode scanner', 'Shared equipment', W, '', '2026-09-30', 450, '2024-03-11', 0, 'missing'], ['MS-0228', 'Barcode scanner', 'Shared equipment', W, '', '2026-12-23', 450, '2024-03-11', 0],
+  ['MS-0231', 'Monitor, 27 inch', 'Office equipment', B, 'hw', '2024-02-05', 520, '2024-02-05', 0], ['MS-0232', 'Monitor, 27 inch', 'Office equipment', B, 'pr', '2023-01-16', 495, '2023-01-16', 0], ['MS-0241', 'Access card, all doors', 'Keys and cards', B, 'hw', '2024-02-05', 25, '2024-02-05', 0]
+].map(([tag, name, kind, place, who, since, cost, bought, life, state = '', due = '']) => ({ tag, name, kind, place, who, since, cost, bought, life, state, due }));
+const TODAY = '2026-12-28', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}${year ? ' ' + y : ''}`; };
+const nameOf = id => PEOPLE[id][0], byTag = t => ASSETS.find(a => a.tag === t);
+const face = id => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[id][3]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('')}</span>`;
+const who = id => `<span class="ui-person">${face(id)}<span class="wraps">${E(nameOf(id))}</span></span>`;
+const things = n => n === 1 ? '1 thing' : n + ' things';
+const personBox = (id, label, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-combo id="${id}-box"><div class="ui-control"><input class="ui-input" id="${id}" placeholder="Type a name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People">${Object.entries(PEOPLE).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${E(p[0])}"><span class="ui-two"><span>${E(p[0])}</span><small>${p[1]}, ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a person from the list</span></p>${hint}</div>`;
+let place = W, got = new Set(), gone = {}, extra = 0; const CHECKED = { [B]: 'Last checked 30 September', [Y]: 'Last checked 1 October', [W]: 'Last checked 30 September' };
+const list = () => ASSETS.filter(a => a.place === place), todo = () => list().filter(a => !got.has(a.tag));
+const sub = a => a.state === 'missing' ? `<span class="bad">Missing since ${day(a.since)}</span>` : a.who ? E(nameOf(a.who)) + ' has it' : 'In place';
+const view = id => ['scan-v', 'end', 'done', 'pick'].forEach(v => $('#' + v).hidden = v !== id);
+function draw() {
+  const l = list(), t = todo(); $('#where').textContent = place.toLowerCase().startsWith('w') ? 'warehouse' : place; $('#n').textContent = l.length - t.length; $('#of').textContent = `of ${l.length} found`; $('#p').max = l.length; $('#p').value = l.length - t.length;
+  $('#todo').hidden = !t.length; $('#left').innerHTML = t.map(a => `<li data-tag="${a.tag}"><span class="ui-two ui-two--wrap"><span>${E(a.name)}</span><small>${a.tag}. ${sub(a)}</small></span><button class="ui-btn ui-btn--sm" aria-label="${E(a.name)}, ${a.tag}, is here">It is here</button></li>`).join('');
+  $('#found-d').hidden = t.length === l.length; $('#found-t').textContent = `Found (${l.length - t.length})`; $('#found').innerHTML = l.filter(a => got.has(a.tag)).map(a => `<li data-tag="${a.tag}"><span class="ui-two ui-two--wrap"><span>${E(a.name)}</span><small>${a.tag}</small></span><button class="ui-btn ui-btn--sm ui-btn--ghost" aria-label="Undo ${E(a.name)}">Undo</button></li>`).join('');
+  $('#finish').classList.toggle('ui-btn--primary', !t.length); $('#cam').classList.toggle('ui-btn--primary', !!t.length);
+}
+const say = (html, acts = '') => { $('#hit').hidden = !html; $('#hit').innerHTML = html ? `<p>${html}</p>${acts && `<div class="acts">${acts}</div>`}` : ''; };
+function read(text) {
+  const raw = text.trim().toUpperCase(), tag = raw.replace(/^(MS)?-?0*(\d{1,4})$/, (_, p, n) => 'MS-' + n.padStart(4, '0')), a = byTag(tag); $('#q').value = ''; if (!raw) return;
+  if (!a) return say(`<b>${E(raw)} is not in the register.</b> Is there no label, or an old one?`, '<button class="ui-btn ui-btn--sm" data-k="note">Note it for later</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-k="skip">Skip</button>');
+  if (a.place !== place) return say(`<b>${E(a.name)} should be at the ${a.place.replace('Warehouse', 'warehouse')}.</b> ${a.who ? E(nameOf(a.who)) + ' has it.' : 'What should the register say?'}`, `<button class="ui-btn ui-btn--sm" data-k="move" data-t="${tag}">It is here for good</button><button class="ui-btn ui-btn--sm" data-k="skip">Only visiting</button>`);
+  if (got.has(tag)) return say(`<b>${E(a.name)}</b> was already found. Nothing changed.`);
+  const was = a.state === 'missing'; got.add(tag); draw(); say(`${ui.icon('check', 'sm')} <b>${E(a.name)}</b>, ${tag}${was ? '. It was missing: good that it turned up' : ''}`); navigator.vibrate?.(30);
+}
+$('#f').addEventListener('submit', e => { e.preventDefault(); read($('#q').value); });
+$('#cam').addEventListener('click', () => { if ($('#q').value.trim()) return read($('#q').value); extra++; read(extra === 2 ? 'MS-0226' : (todo()[0] || list()[0]).tag); }); /* stands in for the camera: reads the next label, the second time one from another place */
+$('#left').addEventListener('click', e => { if (e.target.closest('button')) { read(e.target.closest('li').dataset.tag); ui.settle($('#left')); ($('#left button') || $('#finish')).focus(); } });
+$('#found').addEventListener('click', e => { if (e.target.closest('button')) { got.delete(e.target.closest('li').dataset.tag); say(''); draw(); $('#found-t').focus(); } });
+$('#hit').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'move') { const a = byTag(b.dataset.t); a.place = place; got.add(a.tag); draw(); say(`${ui.icon('check', 'sm')} <b>${E(a.name)}</b> now belongs here`); } else say(b.dataset.k === 'note' ? 'Noted. It is in the summary at the end.' : ''); $('#q').focus(); });
+function end() { const t = todo(); if (!t.length) return finish(); t.forEach(a => gone[a.tag] ||= a.state === 'missing' ? 'missing' : 'later'); view('end'); $('#end-t').textContent = `${things(t.length)} not found`; $('#gone').innerHTML = t.map(a => `<li data-tag="${a.tag}"><span class="ui-two ui-two--wrap"><span>${E(a.name)}</span><small>${a.tag}. ${sub(a)}</small></span><span class="ui-segment" role="group" aria-label="${E(a.name)}"><button type="button" aria-pressed="${gone[a.tag] === 'later'}" data-value="later">Look later</button><button type="button" aria-pressed="${gone[a.tag] === 'missing'}" data-value="missing">Missing</button></span></li>`).join(''); ui.settle($('#end')); $('#end-t').focus(); }
+function finish() { const t = todo(), l = list(), miss = t.filter(a => gone[a.tag] === 'missing'); view('done'); $('#done-t').textContent = t.length ? `${l.length - t.length} of ${l.length} found` : `All ${l.length} found`; $('#done-p').textContent = (miss.length ? `${things(miss.length)} marked as missing. ` : '') + (t.length - miss.length ? `${things(t.length - miss.length)} to look for later. ` : '') + 'Checked today by Sam Whitford.'; ui.settle($('#done')); $('#done-t').focus(); }
+$('#gone').addEventListener('ui:change', e => { gone[e.target.closest('li').dataset.tag] = e.detail.value; });
+$('#finish').addEventListener('click', end); $('#save').addEventListener('click', finish); $('#again').addEventListener('click', () => { view('scan-v'); $('#q').focus(); }); $('#next').addEventListener('click', choose);
+function choose() { view('pick'); $('#places').innerHTML = PLACES.map(p => `<li><button class="ui-list__row" data-p="${p}" style="width:100%;border-width:0 0 1px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer"><span class="ui-two"><span>${p}</span><small>${CHECKED[p]}</small></span><span class="ui-list__end">${things(ASSETS.filter(a => a.place === p).length)}<i data-ui-icon="chevron-right sm"></i></span></button></li>`).join(''); }
+$('#places').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; place = b.dataset.p; got = new Set(); gone = {}; say(''); draw(); view('scan-v'); ui.settle($('#scan-v')); $('#q').focus(); });
+function start() { const s = ui.state; got = new Set(s === 'just-started' ? [] : ['MS-0101', 'MS-0111', 'MS-0113', 'MS-0114', 'MS-0142', 'MS-0202', 'MS-0211']); if (s === 'all-found') list().forEach(a => got.add(a.tag)); view('scan-v'); draw(); if (s === 'from-another-place') read('MS-0226'); if (s === 'unknown-label') read('MS-0888'); if (s === 'not-found') end(); if (s === 'finished') { todo().forEach(a => gone[a.tag] = a.state ? 'missing' : 'later'); finish(); } if (s === 'choose-place') choose(); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); got = new Set(['MS-0101', 'MS-0111', 'MS-0113', 'MS-0114', 'MS-0142', 'MS-0202', 'MS-0211']); draw();
+</script>
+</body>
+</html>

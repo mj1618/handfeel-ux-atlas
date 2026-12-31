@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update status with what is new</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.lead { margin: var(--sp-2) 0 var(--sp-5); font-size: var(--fs-16); line-height: var(--lh-16); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; min-height: 44px; }
+.keep { display: flex; gap: var(--sp-2); margin: var(--sp-4) 0 0; } .keep svg { flex: none; margin-top: 1px; }
+.new { margin-top: var(--sp-10); }
+.new ul { list-style: none; margin: 0; padding: 0; }
+.new li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .new li:last-child { border: 0; }
+.new li p { margin: 2px 0 0; }
+.ui-progress { width: 100%; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-8) var(--sp-4); } h1 { font-size: 24px; } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="ttl" tabindex="-1"></h1>
+  <p class="lead ui-muted" id="lead" role="status"></p>
+  <div class="acts" id="acts"></div>
+  <p class="keep ui-small ui-muted" id="keep"></p>
+  <section class="new" id="new" aria-labelledby="new-t"><div class="ui-heading ui-heading--rule"><h2 id="new-t"></h2></div><ul id="list"></ul></section>
+</main>
+
+<script>
+const APP = { name: 'Harrow Books', version: '8.42.1', released: '21 December 2026', build: '20261221.4', next: '8.43.0' };
+const DETAILS = [
+  ['Version', `${APP.name} ${APP.version}`],
+  ['Browser', 'Chrome 143 on macOS 26'],
+  ['Workspace ID', 'WS-40718'],
+  ['Time zone', 'Melbourne, GMT+11'],
+];
+const asText = (rows) => rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+/* Copies, and says whether it worked: a browser can refuse. */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the old way below */ }
+  const box = document.createElement('textarea');
+  box.value = text; box.className = 'ui-sr';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  const back = document.activeElement; box.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove(); back?.focus(); return ok;
+}
+/* The button answers where it was pressed, then turns back. */
+function answer(button, words, ms = 2500) {
+  button.dataset.words ??= button.innerHTML;
+  button.innerHTML = ui.icon('check', 'sm') + words; ui.say(words);
+  clearTimeout(button.timer); button.timer = setTimeout(() => { button.innerHTML = button.dataset.words; }, ms);
+}
+const $ = (id) => document.getElementById(id);
+const NEWS = {
+  '8.43.0': [['Match a deposit to several invoices', 'Tick the invoices one payment covers, and the rest works itself out.'], ['Quotes show when they were opened', 'You see the day and the time next to the quote.'], ['Fixed: GST on part refunds', 'It was one cent too high on some refunds. Past refunds are not changed.']],
+  '8.42.1': [['One reminder for several late invoices', 'Customers with more than one late invoice get a single email.'], ['Photos of receipts from your phone', 'Take a picture and it turns up under Bills.'], ['Fixed: long totals on printed quotes', 'Amounts over $100,000 were cut off.']],
+};
+const VIEW = {
+  default: { title: 'Version 8.43.0 is ready', lead: 'You have 8.42.1. Updating takes about 10 seconds.', acts: '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="update">Reload to update</button><button class="ui-btn ui-btn--lg" data-do="later">Tonight at 8 pm</button>', keep: ['check', 'Nothing is open that you could lose.'], news: '8.43.0', head: 'New in 8.43.0' },
+  unsaved: { title: 'Version 8.43.0 is ready', lead: 'You have 8.42.1. Updating takes about 10 seconds.', acts: '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="update">Save draft and reload</button><button class="ui-btn ui-btn--lg" data-do="later">Tonight at 8 pm</button>', keep: ['info', 'Invoice INV-2046 is open and not saved. It is saved as a draft first.'], news: '8.43.0', head: 'New in 8.43.0' },
+  later: { title: 'Updates tonight at 8 pm', lead: 'You have 8.42.1. Keep this window open, or it updates when you next open it.', acts: '<button class="ui-btn ui-btn--lg" data-do="update">Update now instead</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="undo">Cancel</button>', news: '8.43.0', head: 'New in 8.43.0' },
+  updating: { title: 'Updating to 8.43.0', lead: 'Keep this window open.', acts: '<progress class="ui-progress" max="100" value="60" aria-label="Updating"></progress>', news: '8.43.0', head: 'New in 8.43.0' },
+  'up-to-date': { title: 'You are up to date', lead: 'Version 8.42.1, released on 21 December.', acts: '<button class="ui-btn ui-btn--lg" data-do="check">Check again</button>', keep: ['', 'Checked today at 9:02 am.'], news: '8.42.1', head: 'New in 8.42.1' },
+  updated: { title: 'You now have 8.43.0', lead: 'Updated today at 9:16 am. Everything is where you left it.', acts: '<a class="ui-btn ui-btn--lg" href="#invoices">Back to invoices</a>', news: '8.43.0', head: 'New in 8.43.0' },
+  failed: { title: 'The update did not work', lead: 'You still have 8.42.1, and it keeps working. The connection was lost.', acts: '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="update">Try again</button>', keep: ['', 'Failing again and again? Tell support: error U-104.'], news: '8.43.0', head: 'New in 8.43.0' },
+};
+function draw(name) {
+  const v = VIEW[name] || VIEW.default;
+  $('ttl').textContent = v.title; $('lead').textContent = v.lead; $('acts').innerHTML = v.acts;
+  $('keep').hidden = !v.keep; if (v.keep) $('keep').innerHTML = (v.keep[0] ? ui.icon(v.keep[0], 'sm') : '') + `<span>${v.keep[1]}</span>`;
+  $('new-t').textContent = v.head; $('list').innerHTML = NEWS[v.news].map(([t, d]) => `<li><b>${t}</b><p class="ui-muted">${d}</p></li>`).join('');
+}
+let start = 'default';
+function go(name) { draw(name); $('ttl').focus(); ui.settle($('acts')); }
+$('acts').onclick = (e) => {
+  const act = e.target.closest('[data-do]')?.dataset.do;
+  if (act === 'later') go('later');
+  if (act === 'undo') go(start);
+  if (act === 'check') { const b = e.target.closest('button'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('keep').textContent = 'Checked just now.'; ui.say('You are up to date'); }, 900); }
+  if (act === 'update') {
+    go('updating'); const bar = $('acts').querySelector('progress'); bar.value = 5;
+    const t = setInterval(() => { bar.value += 12; if (bar.value >= 100) { clearInterval(t); go('updated'); } }, 160);
+  }
+};
+document.addEventListener('ui:state', () => { start = ui.state === 'unsaved' ? 'unsaved' : 'default'; draw(ui.state); });
+</script>
+</body>
+</html>

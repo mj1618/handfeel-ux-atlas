@@ -92,9 +92,9 @@ Each row is a card: time, name, then the open buttons side by side. Search and t
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
 - [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- Alternative to [Seller home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/seller-day.md) in App home pages: Today’s orders or arrivals with their next step, then who needs help, money and standards.
 - Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
-- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people
 

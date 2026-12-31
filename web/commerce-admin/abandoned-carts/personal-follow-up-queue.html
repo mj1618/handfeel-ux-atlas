@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal follow-up queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn products: one colour each, with a darker and a lighter part made from it */
+  .art { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: color-mix(in oklab, var(--c4) 7%, var(--surface-2)); }
+  .art .a { fill: var(--k); } .art .d { fill: color-mix(in oklab, var(--k) 76%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 62%, var(--surface)); }
+  .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 76%, var(--text)); stroke-width: 5; stroke-linecap: round; } .art .t { stroke-width: 1.6; }
+  .art .g { fill: color-mix(in oklab, var(--text) 13%, transparent); }
+  .k-sand { --k: color-mix(in oklab, var(--c4) 38%, var(--surface)); } .k-clay { --k: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .k-sage { --k: color-mix(in oklab, var(--c6) 48%, var(--surface)); }
+  .k-sea { --k: color-mix(in oklab, var(--c1) 58%, var(--surface)); } .k-plum { --k: color-mix(in oklab, var(--c5) 52%, var(--surface)); } .k-ink { --k: color-mix(in oklab, var(--c3) 52%, var(--text)); }
+  .k-chalk { --k: color-mix(in oklab, var(--c4) 9%, var(--surface)); } .k-oak { --k: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 66%, var(--surface)); }
+  .pic { flex: none; width: 48px; } .pic .art { border-radius: var(--r-sm); }
+  .things { margin: 0; padding: 0; list-style: none; } .things li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; } .things li > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .things small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  body { background: var(--surface); }
+  .ui-page { padding-bottom: 0; } .panes { display: grid; grid-template-columns: 320px minmax(0, 1fr); border-top: 1px solid var(--line); min-height: calc(100vh - 110px); }
+  .queue { border-right: 1px solid var(--line); padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; } .queue ul { margin: 0; padding: 0; list-style: none; } .queue p { margin: var(--sp-4) var(--sp-3) var(--sp-1); }
+  .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; padding: var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .who:hover { background: var(--wash-1); } .who[aria-current="true"] { background: var(--wash-accent); } .who b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .who small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); } .is-done .who { color: var(--text-muted); }
+  .desk { padding: var(--sp-6) 0 var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+  .desk h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .desk h2 + p { margin: var(--sp-1) 0 0; font-size: var(--fs-16); }
+  .work { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .write { display: grid; gap: var(--sp-4); } .write textarea { min-height: 148px; }
+  .sum { display: flex; justify-content: space-between; padding: var(--sp-3) 0; border-top: 1px solid var(--line); font-weight: var(--fw-strong); } .goods h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); }
+  .tel { margin: 0; font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .say { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); } .how { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  #back { display: none; }
+  @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); min-height: 0; } .queue { border: 0; padding-inline: 0; } .desk { display: none; padding: var(--sp-3) 0 var(--sp-8); } .is-one .desk { display: grid; } .is-one .queue, .is-one .ui-pagehead { display: none; } .is-one .panes { border: 0; } #back { display: inline-flex; justify-self: start; margin-left: -8px; } .who { padding-inline: 0; } .who[aria-current="true"] { background: none; } .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } #go { width: 100%; } .queue p { margin-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1" tabindex="-1"></h1></div></header>
+  <div class="panes">
+    <nav class="queue" aria-label="Carts to follow up"><ul id="todo"></ul><p class="ui-small ui-muted" id="done-t" hidden>Done today</p><ul id="did" class="is-done"></ul></nav>
+    <section class="desk" id="desk" aria-labelledby="name">
+      <button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left"></i>All carts</button>
+      <div><h2 id="name" tabindex="-1"></h2><p id="why"></p></div>
+      <div class="work">
+        <div class="write" id="write">
+          <span class="ui-segment" role="group" aria-label="How to reach them" id="how"><button data-value="text" aria-pressed="true">Text</button><button data-value="email" aria-pressed="false">Email</button><button data-value="call" aria-pressed="false">Call</button></span>
+          <div class="ui-stack" id="msg"><div class="ui-field"><label class="ui-label" for="body" id="body-l"></label><textarea class="ui-textarea" id="body" rows="6"></textarea></div>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" id="free"><span id="free-t"></span></label>
+            <div><button class="ui-btn ui-btn--primary" id="go"></button></div></div>
+          <div class="ui-stack" id="call" hidden><p class="tel" id="tel"></p><ul class="say" id="say"></ul><p class="ui-strong" style="margin:var(--sp-3) 0 0" id="how-l">How did it go?</p><div class="how" role="group" aria-labelledby="how-l"><button class="ui-btn" data-end="Will order. Cart link sent by text">Will order</button><button class="ui-btn" data-end="No answer. Comes back tomorrow at 10 am">No answer</button><button class="ui-btn" data-end="Does not want it">Not interested</button></div></div>
+        </div>
+        <div class="goods" id="goods"></div>
+      </div>
+    </section>
+    <section class="desk" id="end" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3>Every large cart has had an answer</h3><p id="end-t"></p></div></section>
+  </div>
+</main>
+<script>
+/* A homeware shop. name, picture, colour, kind, price, sold in 30 days, in stock, days since it was added, label */
+const P = [
+  ['Stoneware mug, sage', 'mug', 'sage', 'Tableware', 24, 148, 86, 210, 'summer'], ['Linen throw, sand', 'throw', 'sand', 'Textiles', 89, 96, 41, 300, ''],
+  ['Water jug, sea', 'jug', 'sea', 'Tableware', 58, 91, 23, 34, 'summer'], ['Serving bowl, chalk', 'bowl', 'chalk', 'Tableware', 64, 84, 37, 150, 'summer'],
+  ['Oak serving board', 'board', 'oak', 'Tableware', 72, 77, 18, 400, 'summer'], ['Dinner plate, clay', 'plate', 'clay', 'Tableware', 32, 73, 120, 95, 'summer'],
+  ['Beach basket, oak', 'basket', 'oak', 'Storage', 79, 66, 12, 21, 'summer'], ['Tumbler, sea, set of 4', 'glass', 'sea', 'Tableware', 46, 61, 54, 28, 'summer'],
+  ['Citronella candle', 'candle', 'chalk', 'Candles', 29, 58, 0, 40, 'summer'], ['Cushion, plum', 'cushion', 'plum', 'Textiles', 49, 52, 33, 260, ''],
+  ['Table lamp, clay', 'lamp', 'clay', 'Lighting', 139, 47, 9, 180, ''], ['Bud vase, sage', 'vase', 'sage', 'Decoration', 34, 45, 48, 60, 'summer'],
+  ['Teapot, ink', 'teapot', 'ink', 'Tableware', 82, 39, 15, 330, ''], ['Beach towel, sea stripe', 'towel', 'sea', 'Textiles', 55, 38, 62, 16, 'summer'],
+  ['Pasta bowl, sage', 'bowl', 'sage', 'Tableware', 36, 36, 71, 88, 'summer'], ['Side plate, chalk', 'plate', 'chalk', 'Tableware', 22, 35, 140, 95, ''],
+  ['Cushion, sand', 'cushion', 'sand', 'Textiles', 49, 33, 29, 260, ''], ['Espresso cup, ink', 'mug', 'ink', 'Tableware', 18, 31, 64, 210, ''],
+  ['Tall vase, clay', 'vase', 'clay', 'Decoration', 76, 29, 11, 75, ''], ['Hand towel, plum', 'towel', 'plum', 'Textiles', 26, 27, 80, 120, ''],
+  ['Fig candle', 'candle', 'plum', 'Candles', 38, 26, 44, 190, ''], ['Picnic basket with lid and carrying handle, large', 'basket', 'sand', 'Storage', 119, 24, 6, 12, 'summer'],
+  ['Milk jug, chalk', 'jug', 'chalk', 'Tableware', 28, 22, 39, 150, ''], ['Wool throw, ink', 'throw', 'ink', 'Textiles', 159, 21, 17, 240, 'autumn'],
+  ['Bedside lamp, sage', 'lamp', 'sage', 'Lighting', 98, 19, 0, 180, ''], ['Tumbler, plum, set of 4', 'glass', 'plum', 'Tableware', 46, 18, 32, 28, 'summer'],
+  ['Teapot, clay', 'teapot', 'clay', 'Tableware', 82, 17, 13, 330, 'autumn'], ['Bread board, oak', 'board', 'oak', 'Tableware', 48, 16, 26, 400, ''],
+  ['Wool cushion, clay', 'cushion', 'clay', 'Textiles', 69, 14, 22, 45, 'autumn'], ['Soup bowl, clay', 'bowl', 'clay', 'Tableware', 34, 13, 90, 45, 'autumn'],
+  ['Cedar candle', 'candle', 'oak', 'Candles', 38, 12, 57, 45, 'autumn'], ['Storage basket, plum', 'basket', 'plum', 'Storage', 64, 11, 19, 110, ''],
+].map(([name, pic, k, kind, price, sold, stock, days, label], i) => ({ id: 'p' + i, name, pic, k, kind, price, sold, stock, days, label }));
+const G = (rx, y = 84) => `<ellipse class="g" cx="50" cy="${y}" rx="${rx}" ry="3.5"/>`;
+const PIC = {
+  mug: G(24) + '<path class="s" d="M66 45h5a9 9 0 0 1 9 9v2a10 10 0 0 1-10 10h-4"/><path class="a" d="M29 36h38v38a9 9 0 0 1-9 9H38a9 9 0 0 1-9-9z"/><ellipse class="d" cx="48" cy="36" rx="19" ry="4.5"/>',
+  bowl: G(20) + '<path class="a" d="M16 44h68c0 24-14 39-34 39S16 68 16 44z"/><ellipse class="d" cx="50" cy="44" rx="34" ry="7"/>',
+  plate: '<circle class="g" cx="51" cy="53" r="35"/><circle class="a" cx="50" cy="50" r="35"/><circle class="l" cx="50" cy="50" r="24"/>',
+  jug: G(22) + '<path class="s" d="M66 34c14-3 18 6 15 16-2 8-7 12-14 14"/><path class="a" d="M32 24l-5-6h36l3 8c0 14 4 20 4 34 0 16-6 23-21 23S28 76 28 60c0-14 4-20 4-36z"/><path class="d" d="M27 18h36l1.500 4H30.500z"/>',
+  vase: G(17) + '<path class="a" d="M42 20h16l-2 17c12 5 17 14 17 24 0 14-8 22-23 22s-23-8-23-22c0-10 5-19 17-24z"/><ellipse class="d" cx="50" cy="20" rx="8" ry="2.500"/>',
+  glass: G(17) + '<path class="l" d="M30 26h40l-5 57H35z"/><path class="a" d="M31.700 45h36.600L65 83H35z"/><ellipse class="d" cx="50" cy="45" rx="18.300" ry="3"/>',
+  cushion: G(30, 82) + '<path class="a" d="M20 24c18 5 42 5 60 0-4 18-4 38 0 56-18-4-42-4-60 0 4-18 4-38 0-56z"/><path class="s t" d="M27 32c14 3 32 3 46 0-3 14-3 28 0 41-14-3-32-3-46 0 3-13 3-27 0-41z"/>',
+  throw: G(32) + '<rect class="d" x="18" y="64" width="64" height="19" rx="9"/><rect class="a" x="18" y="48" width="64" height="19" rx="9"/><rect class="l" x="18" y="32" width="64" height="19" rx="9"/><path class="s t" d="M66 33v17M71 33v17M66 49v17M71 49v17"/>',
+  candle: G(20) + '<path class="s t" d="M50 42v-8"/><path class="l" d="M50 16c6 8 7 11 7 14a7 7 0 0 1-14 0c0-3 1-6 7-14z"/><rect class="a" x="31" y="42" width="38" height="41" rx="5"/><rect class="l" x="37" y="54" width="26" height="16" rx="2"/>',
+  basket: G(28) + '<path class="s" d="M30 46c0-32 40-32 40 0"/><path class="a" d="M18 44h64l-7 34a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z"/><path class="s t" d="M21 55h58M23 66h54M36 45l3 37M50 45v37M64 45l-3 37"/>',
+  lamp: G(17) + '<path class="s" d="M50 54v26"/><rect class="d" x="35" y="78" width="30" height="5" rx="2.500"/><path class="a" d="M35 18h30l12 37H23z"/>',
+  board: G(24, 87) + '<path class="a" d="M43 14h14v14h8a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V35a7 7 0 0 1 7-7h8z"/><circle class="d" cx="50" cy="21" r="2.600"/><path class="s t" d="M38 40v36M50 36v44M61 42v32"/>',
+  teapot: G(24) + '<path class="s" d="M27 48c-14-2-16 20 3 21"/><path class="a" d="M70 66c9-2 8-18 17-21l-4-3c-9 2-9 8-16 9z"/><path class="a" d="M50 36c18 0 26 11 26 25 0 12-7 22-26 22s-26-10-26-22c0-14 8-25 26-25z"/><path class="d" d="M35 39c4-6 26-6 30 0-6 3-24 3-30 0z"/><circle class="d" cx="50" cy="30" r="4"/>',
+  towel: '<path class="s" d="M18 20h64"/><path class="a" d="M28 20h44v62H28z"/><path class="l" d="M28 56h44v5H28zM28 65h44v5H28z"/><path class="d" d="M28 20h44v4H28z"/>',
+};
+const art = (p) => `<svg class="art k-${p.k}" viewBox="0 0 100 100" aria-hidden="true">${PIC[p.pic]}</svg>`;
+const esc = ui.escape, $ = (id) => document.getElementById(id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+/* Carts left behind, the same in every option. It is Mon 28 Dec, 10:20 am.
+   customer, email, phone, town, things [product, number], minutes since they left, where they stopped, reason, state */
+const CARTS = [
+  ['Priya Raghunathan', 'priya.r@lakeside.example', '0491 570 156', 'Broome WA', [[10, 2], [1, 1], [9, 2]], 185, 'Delivery', 'delivery', 'new', 38],
+  ['Tom Beckett', 'tom@beckettjoinery.example', '0491 570 006', 'Geelong VIC', [[0, 6], [5, 6]], 42, 'Payment', 'card', 'new'],
+  ['Amelia Hartono', 'amelia.hartono@post.example', '0491 570 157', 'Brunswick VIC', [[1, 1], [2, 1], [0, 2]], 65, 'Payment', 'none', 'new'],
+  ['Office at Bellbird Primary School', 'office@bellbirdprimary.example', '0491 570 110', 'Ballarat VIC', [[17, 24], [15, 12]], 1210, 'Payment', 'card', 'new'],
+  ['Joel Marsh', 'joel.marsh@post.example', '', 'Derby WA', [[3, 1]], 260, 'Delivery', 'delivery', 'new', 34],
+  ['Sinead O’Rourke', 'sinead@orourke.example', '0491 570 158', 'Hobart TAS', [[23, 1], [20, 2]], 340, 'Payment', 'code', 'new'],
+  ['Wen Zhao', 'wen.zhao@post.example', '', 'Kununurra WA', [[11, 2], [8, 1]], 520, 'Delivery', 'delivery', 'new', 34],
+  ['Dimitra Papadopoulos-Whitfield', 'dimitra.papadopoulos-whitfield@longmail.example', '0491 570 159', 'Adelaide SA', [[12, 1], [22, 1], [17, 4]], 610, 'Delivery', 'none', 'new'],
+  ['Marcus Lindqvist', 'marcus@lindqvist.example', '', 'Perth WA', [[21, 1], [13, 2]], 730, 'Payment', 'soldout', 'new'],
+  ['Farah Aziz', 'farah.aziz@post.example', '', 'Parramatta NSW', [[18, 1]], 1320, 'Payment', 'code', 'new'],
+  ['Ruby Nakamura', 'ruby.n@post.example', '', 'Fitzroy VIC', [[24, 1], [16, 2]], 1500, 'Payment', 'soldout', 'sent'],
+  ['Callum Reid', 'callum.reid@post.example', '', 'Cairns QLD', [[4, 1], [27, 1]], 1610, 'Delivery', 'none', 'sent'],
+  ['Hannah Vogel', 'hannah@vogel.example', '', 'Broome WA', [[6, 1]], 1700, 'Delivery', 'delivery', 'sent', 29],
+  ['Luca Ferrante', 'luca.f@post.example', '', 'Newcastle NSW', [[7, 3], [25, 1]], 2900, 'Payment', 'none', 'sent'],
+  ['Grace Oduya', 'grace.oduya@post.example', '', 'Darwin NT', [[10, 1], [20, 1]], 3100, 'Payment', 'none', 'won'],
+  ['Ben Alcott', 'ben@alcott.example', '', 'Bendigo VIC', [[0, 4], [12, 1]], 4400, 'Delivery', 'none', 'won'],
+  ['Noor Rahimi', 'noor.rahimi@post.example', '', 'Sunshine VIC', [[1, 2]], 5900, 'Payment', 'card', 'won'],
+  ['No name yet', '', '', 'Sydney NSW', [[9, 2]], 95, 'Contact details', 'none', 'cant'],
+  ['Ivy Prentice', 'ivy.prentice@post.example', '', 'Albury NSW', [[19, 4]], 890, 'Delivery', 'none', 'cant'],
+].map(([name, email, phone, town, items, mins, stop, why, state, post], i) => ({ id: 'c' + i, n: 7340 - i, name, email, phone, town, items, mins, stop, why, state, post: post || 0, total: items.reduce((s, [p, q]) => s + P[p].price * q, 0) }));
+const cart = (id) => CARTS.find((c) => c.id === id), first = (c) => c.name.startsWith('Office') ? 'there' : c.name.split(' ')[0];
+const ago = (m) => m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2880 ? 'Yesterday' : `${Math.floor(m / 1440)} days ago`;
+const count = (c) => c.items.reduce((s, x) => s + x[1], 0);
+const brief = (c) => P[c.items[0][0]].name + (c.items.length > 1 ? ` and ${c.items.length - 1} more` : '');
+const things = (c) => `<ul class="things">${c.items.map(([p, q]) => `<li><span class="pic">${art(P[p])}</span><span>${esc(P[p].name)}${q > 1 ? `<small>${q} at ${ui.money(P[p].price)}</small>` : ''}</span><span class="ui-num">${ui.money(P[p].price * q)}</span></li>`).join('')}</ul>`;
+/* Carts over $150 with a phone number, dearest first. Smaller ones get the automatic emails. */
+const Q = CARTS.filter((c) => c.state === 'new' && c.phone).sort((a, b) => b.total - a.total), DONE = {};
+let now = null, way = 'text', plain = '';
+const REASON = {
+  delivery: (c) => [`Left when delivery to ${c.town} came to ${ui.money(c.post)}.`, `I saw that delivery to ${c.town.slice(0, -3)} came out high.`, `Delivery to ${c.town} was ${ui.money(c.post)}: ask if that was it`],
+  card: () => ['Tried to pay twice. The bank declined the card.', 'It looks like the card did not go through. That is usually the bank, and you can also pay by bank transfer.', 'The bank declined the card twice: offer an invoice or a bank transfer'],
+  code: () => ['Typed the code WELCOME10, which had run out.', 'I saw that a discount code did not work for you.', 'The code WELCOME10 had run out: ask where they saw it'],
+  none: (c) => [`Stopped at ${c.stop.toLowerCase()} without a problem that we can see.`, 'Is there anything you would like to know before you order?', 'No problem that we can see: ask what they still want to know'],
+};
+const FREE = 'I can send it to you with free delivery if you order this week.';
+const letter = (c) => `Hello${first(c) === 'there' ? '' : ' ' + first(c)}, this is Mia from Fernhill Home. ${REASON[c.why](c)[1]}\n\nYour cart is still here: fernhill.example/cart/${c.n}`;
+const left = () => Q.filter((c) => !DONE[c.id]);
+function list() {
+  const l = left(), row = (c) => `<li><button class="who" data-id="${c.id}" aria-current="${c === now}"><b>${esc(c.name)}</b><span class="ui-num">${ui.money(c.total)}</span><small>${DONE[c.id] ? esc(DONE[c.id]) : ago(c.mins)}</small></button></li>`;
+  $('todo').innerHTML = l.map(row).join(''); $('did').innerHTML = Q.filter((c) => DONE[c.id]).map(row).join(''); $('done-t').hidden = l.length === Q.length;
+  $('h1').textContent = l.length ? `${many(l.length, 'large cart')} to follow up` : 'Nothing left to follow up';
+}
+function open(c, focus) {
+  now = c; list(); $('desk').hidden = !c; $('end').hidden = !!c;
+  if (!c) { $('end-t').textContent = `${Q.length} people heard from you today. New carts over $150 show up here.`; $('page').classList.remove('is-one'); if (focus) $('h1').focus(); return; }
+  $('name').textContent = c.name; $('why').textContent = REASON[c.why](c)[0];
+  $('goods').innerHTML = `<h3>In the cart, ${ago(c.mins)}</h3>${things(c)}<div class="sum"><span>Total</span><span class="ui-num">${ui.money(c.total)}</span></div>`;
+  plain = letter(c); $('body').value = plain; $('free').checked = false; $('free-t').textContent = `Offer free delivery. Costs you about ${ui.money(c.post || 12)}`;
+  $('tel').textContent = c.phone; $('say').innerHTML = [REASON[c.why](c)[2], `The cart is worth ${ui.money(c.total)}`, 'You may offer free delivery'].map((x) => `<li>${esc(x)}</li>`).join('');
+  $('write').hidden = !!DONE[c.id]; reach(way); if (focus) $('name').focus({ preventScroll: true });
+}
+function reach(v) {
+  way = v; const c = now; if (!c) return; $('msg').hidden = v === 'call'; $('call').hidden = v !== 'call'; [...$('how').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  $('body-l').textContent = v === 'text' ? `To ${c.phone}` : `To ${c.email}`; $('go').textContent = v === 'text' ? 'Send text' : 'Send email';
+}
+$('how').addEventListener('ui:change', (e) => reach(e.detail.value));
+/* The offer is one sentence that comes and goes. What the person has typed stays. */
+$('free').onchange = () => { const t = $('body').value; $('body').value = $('free').checked ? t.trimEnd() + '\n\n' + FREE : t.replace('\n\n' + FREE, '').replace(FREE, ''); };
+function finish(words) {
+  const c = now, box = innerWidth <= 860; DONE[c.id] = words; open(left()[0] || null, true); ui.settle($('desk')); if (box) scrollTo(0, 0);
+  ui.toast(`${c.name}: ${words.split('. ')[0].toLowerCase()}`, { action: 'Undo', ms: 10000, onAction() { delete DONE[c.id]; open(c, true); if (box) $('page').classList.add('is-one'); } });
+}
+$('go').onclick = () => { if (!$('body').value.trim()) { $('body').focus(); ui.toast('Write something first', { kind: 'warn' }); return; } finish(way === 'text' ? 'Text sent at 10:20 am' : 'Email sent at 10:20 am'); };
+$('call').addEventListener('click', (e) => { const b = e.target.closest('[data-end]'); if (b) finish(b.dataset.end); });
+document.querySelector('.queue').addEventListener('click', (e) => { const b = e.target.closest('.who'); if (!b) return; $('page').classList.add('is-one'); open(cart(b.dataset.id), true); if (innerWidth <= 860) scrollTo(0, 0); });
+$('back').onclick = () => { $('page').classList.remove('is-one'); document.querySelector('.who[aria-current="true"]')?.focus(); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; for (const k in DONE) delete DONE[k]; way = s === 'call' ? 'call' : 'text';
+  if (s === 'some-done' || s === 'all-done') Q.slice(0, s === 'all-done' ? 99 : 2).forEach((c, i) => { DONE[c.id] = i ? 'Will order. Cart link sent by text' : 'Text sent at 9:42 am'; });
+  $('page').classList.toggle('is-one', s === 'call' || s === 'declined-card'); open(s === 'declined-card' ? Q.find((c) => c.why === 'card') : left()[0] || null);
+});
+</script>
+</body>
+</html>

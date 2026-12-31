@@ -3,7 +3,7 @@
 
 Every report is a line of text under a heading such as Sales or Money.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounting, shop, HR and booking products with a fixed set of 20 to 80 reports

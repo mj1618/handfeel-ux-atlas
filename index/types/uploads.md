@@ -3,8 +3,8 @@
 
 Let someone add files, see that they arrived, and fix the ones that did not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: uploads/details-for-each-file.
-9 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload, upload from phone, QR code upload, mobile upload, send photos from phone to computer, continue on phone, bulk upload to checklist, smart matching, auto-categorise documents, document classification, match files to requests, upload with metadata, bulk upload details, file metadata, edit details before saving, tag files on upload, apply to all files, batch upload form.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: uploads/details-for-each-file, uploads/scan-a-document.
+10 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload, upload from phone, QR code upload, mobile upload, send photos from phone to computer, continue on phone, bulk upload to checklist, smart matching, auto-categorise documents, document classification, match files to requests, upload with metadata, bulk upload details, file metadata, edit details before saving, tag files on upload, apply to all files, batch upload form, document scanner, scan paper, scan to PDF, page edge detection, capture document, scan and split documents, receipt scanner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a form needs one file, or two or three: **File upload button** (`file-upload-button`). It takes one line and works the same everywhere.
 - If people add several files to one record: **Dropzone with file list** (`dropzone-with-file-list`). They can drop them together, and each file reports for itself.
 - If the form is on a computer, but the photos or papers are on the phone: **Upload from phone by QR code** (`upload-from-phone-by-qr-code`). Nobody has to mail files to themselves. Add it beside Choose files, not instead.
+- If the papers exist only on paper, with several pages each: **Document scanner** (`scan-a-document`). It straightens every page and makes one PDF, instead of five slanted photos.
 - If every file needs a name, a type or a date before it is saved: **Upload many files with details** (`details-for-each-file`). One table for all, one value for many, and the gaps are counted.
 - If you need a few specific papers and somebody checks them: **Document checklist** (`document-checklist`). It shows what is missing and sends back only the wrong one.
 - If you need five or more papers, and people have them in one folder: **Bulk upload sorted into a checklist** (`bulk-upload-sorted-into-checklist`). One drop fills most of the list. Needs software that reads the first page.
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Document checklist | One at a time, per item | Button or drop, per item | You: a fixed list | A row per document | Sent back with a reason | Good, camera first |
 | Bulk upload sorted into a checklist | The whole pile at once | Drop anywhere, button, paste | You: a fixed list | A row per document | One question, or Move | Good, choose several at once |
 | Image slots with crop | Fixed places, about five | Press or drop on a place | You: named places | Large | Sentence under the place | Good, sheet instead of dragging |
+| Document scanner | One to about twenty pages | Camera, or existing photos | The person | Camera and a page list | Marks the page, still keeps it | Best: made for it |
 | Full-page drop target | Any, usually under fifty | Drop anywhere, button, paste | The person | None until dragging | Reason and retry in its row | Only the button is left |
 | Background upload queue | Dozens to thousands | Button, files or folder | The person | A corner of every page | Retries alone, then lists it | Bar at the bottom |
 
@@ -70,12 +72,17 @@ Drop all papers at once; each goes to its place on the list, and a doubtful one 
 Named places show which photos you need; crop, swap or replace each in place. Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape. Avoid when: Files of any kind, or an open number of photos without roles. In the test: You see the shop page fill up. Swap, crop and replace feel direct, and Undo makes them safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/image-slots-with-crop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/image-slots-with-crop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/image-slots-with-crop.html)
 
-### 8. Full-page drop target (`full-page-drop-target`)
+### 8. Document scanner (`scan-a-document`)
+
+The camera finds the edges of the paper, straightens each page and makes one PDF. Best for: Papers that exist only on paper and have more than one page: contracts, certificates, delivery notes, receipts. Avoid when: A single photo is enough, or people already have the file. On a computer without a good camera, send them to the phone.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/scan-a-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/scan-a-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/scan-a-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/scan-a-document.html)
+
+### 9. Full-page drop target (`full-page-drop-target`)
 
 Drag files anywhere over the page; a frame and one line say where they will go. Best for: File lists, folders, boards and chats: pages that are about one place. Avoid when: A page has several fields that take files, or most people are on phones. In the test: With a mouse the fastest way in: let go anywhere. On a phone it is a list with an upload button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/full-page-drop-target.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/full-page-drop-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/full-page-drop-target.html)
 
-### 9. Background upload queue (`background-upload-queue`)
+### 10. Background upload queue (`background-upload-queue`)
 
 Uploads run in a small corner panel while you keep working on other pages. Best for: Dozens to thousands of files, or large ones such as video, that take minutes. Avoid when: One or two files that belong to a form: show them in the form. In the test: You forget about it, which is the point. Problems wait in the panel while the rest goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/previews/background-upload-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/uploads/background-upload-queue.html)
@@ -101,6 +108,7 @@ Uploads run in a small corner panel while you keep working on other pages. Best 
 - Placing files automatically without showing where and why. Name the place, and say what was read on the page.
 - Guessing when two places are possible. Ask one question, with the page beside it.
 - Asking for ten details per file. People then type anything. Ask for what is needed to find the file again.
+- A scanner that refuses the page because it cannot find the edges. Keep the photo and let people drag the corners.
 
 ## Test results
 
