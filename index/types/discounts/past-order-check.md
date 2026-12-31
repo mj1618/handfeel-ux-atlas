@@ -3,7 +3,7 @@
 
 Move a slider and see what the discount would have cost on your own past orders.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Discount forms show the rule, and simulators such as VTEX and Antavo test one made-up basket. Neither says what an offer costs over a month. This runs it over real past orders before it starts. Closest: testing a rule on past records in rule builders, and what-if runs in retail planning suites. It fails if people read it as a forecast, so it never adds expected sales and only says how many more orders are needed.

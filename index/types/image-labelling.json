@@ -3,7 +3,7 @@
  "name": "Marking places on a picture",
  "section": "files-content",
  "job": "Put marks on a picture and say what each one is.",
- "summary": "Hotspots, clickable areas, bounding boxes, checked suggestions, hotkeys, A or B and a drawing field, side by side.",
+ "summary": "Hotspots, clickable areas, boxes, exact outlines, checked suggestions, hotkeys, A or B and a drawing field.",
  "usefulness": 33,
  "aka": [
   "image annotation",
@@ -25,14 +25,25 @@
   "draw on image",
   "markup input",
   "ink input",
-  "pairwise comparison"
+  "pairwise comparison",
+  "polygon annotation",
+  "segmentation mask",
+  "semantic segmentation",
+  "instance segmentation",
+  "brush mask",
+  "key points",
+  "keypoint annotation",
+  "landmarks",
+  "pose annotation",
+  "polygon tool"
  ],
  "tags": [
   "pictures",
   "annotation",
   "machine learning",
   "drawing",
-  "keyboard"
+  "keyboard",
+  "segmentation"
  ],
  "decide": [
   {
@@ -69,6 +80,11 @@
    "if": "A form asks for something that is hard to say in words",
    "use": "drawing-field",
    "because": "A circle on a picture says where, faster than a sentence."
+  },
+  {
+   "if": "The exact shape counts, or how a thing stands, and not only where it is",
+   "use": "exact-outline",
+   "because": "Points follow hard edges, the brush soft ones, and key points mark corners or joints."
   }
  ],
  "compare": {
@@ -136,6 +152,14 @@
     "Not made for it",
     "Very good",
     "Low"
+   ],
+   "exact-outline": [
+    "Outlines, painted areas, named points",
+    "10 to 30 presses",
+    "Ten minutes",
+    "Dozens a day",
+    "Possible, comes closer by itself",
+    "High"
    ]
   }
  },
@@ -143,11 +167,10 @@
   "Dots with numbers, plus signs or small pictures",
   "Circles and points besides rectangles and outlines",
   "Zoom and move for large pictures: wheel or two fingers, and a key that fits the picture again",
-  "A brush that paints a thing pixel by pixel instead of an outline",
   "Colours and thickness for the pen",
-  "A magnifier beside the finger on a phone",
   "Two people label the same picture, and only what differs goes to a third",
-  "Text instead of pictures: drag over words and press the key of the kind"
+  "Text instead of pictures: drag over words and press the key of the kind",
+  "An outline that a model draws after one press, and people only correct"
  ],
  "pitfalls": [
   "Storing marks in pixels of the screen. Store them as a share of the picture, or they move when it is shown at another size.",
@@ -159,7 +182,8 @@
   "No rules for doubtful cases, so that ten people label in ten ways. Keep a short line for each kind one press away.",
   "No way to say Not sure: people then guess, and nobody finds out.",
   "Offering suggestions as if they were right. People then press Yes without looking, so start with the doubtful ones.",
-  "A drawing as the only way to answer. Offer words too, for people who cannot draw or see the picture."
+  "A drawing as the only way to answer. Offer words too, for people who cannot draw or see the picture.",
+  "Outlines drawn where a box would do. They cost ten times as much, so decide per kind before starting."
  ],
  "usedIn": [
   "media-library-pages",
@@ -171,7 +195,9 @@
   "image-editors",
   "uploads",
   "comments",
-  "file-viewers"
+  "file-viewers",
+  "selection-tools",
+  "shape-editing"
  ],
  "sources": [
   {
@@ -275,6 +301,22 @@
    "url": "https://www.jotform.com/widgets/draw-on-image",
    "publisher": "Jotform",
    "howUsed": "A form shows a picture and people draw on it, such as where it hurts. Used for drawing-field.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Semantic Segmentation with Polygons",
+   "url": "https://labelstud.io/templates/image_polygons",
+   "publisher": "Label Studio",
+   "howUsed": "Outlines by points as their own kind of task, beside masks and key points.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Image Keypoint Labeling",
+   "url": "https://labelstud.io/templates/image_keypoints",
+   "publisher": "Label Studio",
+   "howUsed": "Named points on a thing instead of its outline.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -639,6 +681,10 @@
      "as": "alternative"
     },
     {
+     "ref": "image-labelling/exact-outline",
+     "as": "equivalent"
+    },
+    {
      "ref": "model-results/object-detection-boxes",
      "as": "alternative"
     }
@@ -757,6 +803,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "image-labelling/exact-outline",
+     "as": "alternative"
+    },
     {
      "ref": "model-results/object-detection-boxes",
      "as": "alternative"
@@ -1007,6 +1057,122 @@
     700
    ],
    "previewPhone": "web/files-content/image-labelling/previews/image-map-areas-phone.jpg"
+  },
+  {
+   "id": "exact-outline",
+   "name": "Exact outline: points, brush, key points",
+   "usefulness": 27,
+   "idea": "Mark the exact shape of a thing by points, paint it with a brush, or press its named corners.",
+   "bestFor": "Teaching a model the exact shape of things, measuring areas, cutting things out",
+   "avoidWhen": "Knowing roughly where a thing is will do: a box is ten times quicker",
+   "tradeoffs": {
+    "gains": [
+     "The shape is right to the pixel, not only the place",
+     "Three tools for three kinds of things, in one screen",
+     "Mistakes are repaired point by point"
+    ],
+    "costs": [
+     "Takes ten times as long as a box",
+     "Hard on a phone without coming closer",
+     "People draw the same edge differently"
+    ]
+   },
+   "seenIn": [
+    "Label Studio",
+    "CVAT",
+    "Supervisely",
+    "Roboflow"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The picture with all shapes, each with a line in its colour and a tag with its kind",
+     "Tools: Points, Brush, Key points",
+     "Points: an outline with a round handle on each corner",
+     "Brush: Paint or Erase, and a size",
+     "Key points: a list of names with ticks, the next one is marked, Cannot see it",
+     "The kinds as buttons with a colour and a number key",
+     "Undo, Save and next, and how many of 200 are done"
+    ],
+    "flow": [
+     "Press along the edge. Press the first point again, or Enter, to close",
+     "Drag a point to correct it, press the line to add one",
+     "For soft or ragged things paint with the brush and erase what is too much",
+     "For key points press the places in the order of the list, or say that one cannot be seen",
+     "Choose the kind, then Save and next"
+    ],
+    "behaviour": [
+     "While a point is dragged, a round glass beside it shows the place larger",
+     "On a phone the view comes closer to the chosen shape, Whole photo goes back",
+     "A closed outline needs three points",
+     "Marks are stored as a share of the picture",
+     "The brush adds to the chosen shape, or starts a new one",
+     "The last kind stays chosen"
+    ],
+    "states": [
+     "Default: an armchair with its outline chosen",
+     "Empty: nothing marked",
+     "An open line",
+     "Painted with the brush",
+     "Key points, four of six placed",
+     "Close up"
+    ],
+    "keyboard": [
+     "1 to 6: kind. P, B, K: tool. E: erase. [ and ]: size of the brush",
+     "Enter: close the outline. Backspace: last point away. Delete: remove the chosen point",
+     "Arrow keys and Space on the picture: place points without a mouse. Z: come closer",
+     "S: save and next. Ctrl or Command and Z: undo"
+    ],
+    "phone": "The picture runs edge to edge and comes closer to the chosen shape. Points have a large area to press, tools and kinds are below.",
+    "a11y": [
+     "Every point is a button that says which one it is",
+     "All of it can be done with arrow keys, Space and Enter",
+     "The kind stands in words on the shape"
+    ],
+    "copy": [
+     "“Drag a point to correct the edge. Press the line to add a point.”",
+     "“Cannot see it”",
+     "“Photo 13 saved, 2 shapes”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Comes closer to the shape, glass beside the finger"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "image-labelling/bounding-boxes",
+     "how": "Boxes first, outlines only where they are needed"
+    }
+   ],
+   "alternatives": [
+    "image-labelling/bounding-boxes",
+    "image-labelling/check-suggested-boxes",
+    "image-editors/select-one-thing-in-a-photo"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "open-line",
+    "brush",
+    "key-points",
+    "close-up"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/image-labelling/exact-outline.html",
+   "preview": "web/files-content/image-labelling/previews/exact-outline.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/files-content/image-labelling/previews/exact-outline-phone.jpg"
   },
   {
    "id": "pick-the-better-one",

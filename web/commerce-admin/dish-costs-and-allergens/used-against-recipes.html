@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used against what the recipes say</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+.wrap { max-width: 1120px; }
+.sum { display: flex; flex-wrap: wrap; gap: 12px 40px; } .sum div { display: grid; } .sum dt { font-size: var(--fs-13); color: var(--text-muted); } .sum dd { font-size: var(--fs-20); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.tb { border-top: 1px solid var(--line-press); } .tb > li { border-bottom: 1px solid var(--line); }
+.r, .cap { display: grid; grid-template-columns: 20px minmax(0, 1.3fr) minmax(0, 1fr) 100px 100px 100px 92px; gap: 2px 16px; align-items: center; width: 100%; } .cap { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 8px; } .cap span:nth-child(n+4) { text-align: right; }
+.r { padding: 12px 0; min-height: 56px; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } .r:hover .nm { text-decoration: underline; text-underline-offset: 3px; } .r > .ui-icon { transition: rotate var(--dur-2); } .r[aria-expanded=true] > .ui-icon { rotate: 90deg; } .r .nm { font-weight: var(--fw-medium); } .r .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .r .n b { font-weight: var(--fw-strong); } .r .k { display: none; }
+.br { position: relative; height: 14px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .br i { position: absolute; inset-block: 0; left: 0; background: var(--line-field); } .br i + i { background: var(--bad); } .br i.un { background: repeating-linear-gradient(135deg, var(--text-muted) 0 2px, transparent 2px 5px); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--line-field); } .key .b { background: var(--bad); }
+.x { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; padding: 4px 0 24px 36px; } .x > * { min-width: 0; } .x h3 { font-size: var(--fs-14); line-height: var(--lh-14); margin-bottom: 6px; } .x .ui-totals { width: 100%; } .ln { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; align-items: center; } .ln > :last-child { font-variant-numeric: tabular-nums; white-space: nowrap; } .ln.s { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .ln .ui-control { width: 124px; } .ln span:first-child { min-width: 0; }
+.do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .do .ui-control { width: 124px; }
+@media (max-width: 860px) { .cap { display: none; } .r { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; } .r .br { grid-column: 2 / -1; grid-row: 2; } .r .say, .r .used { grid-row: 3; font-size: var(--fs-13); color: var(--text-muted); } .r .say { grid-column: 2; text-align: left; } .r .used { grid-column: 3; } .r .gap { display: none; } .r .pct { display: none; } .r .cost { grid-column: 3; grid-row: 1; } .r .k { display: inline; } .x { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="mute">21 to 27 December. The dearest gap is on top.</p></div></header>
+<dl class="sum" id="sum"></dl>
+<div><div class="cap" aria-hidden="true"><span></span><span>Ingredient</span><span></span><span>Recipes say</span><span>Really used</span><span>Gap</span><span>Costs</span></div><ul class="tb" id="tb"></ul></div>
+<div id="rest"></div>
+<p class="key" aria-hidden="true"><span><i></i>What the recipes say</span><span><i class="b"></i>Used on top of that</span></p>
+</main>
+<script>
+/* ==== One kitchen, the same in every option. Prices are before tax. ==== */
+const $ = (id) => document.getElementById(id), esc = ui.escape, gbp = (n) => ui.money(n, '£'), pct = (n) => `${(n * 100).toFixed(1)}%`;
+const TARGET = 0.3; // the kitchen's own goal: at most 30% of the price goes on ingredients
+const ALLERGENS = [['gluten', 'Gluten'], ['milk', 'Milk'], ['eggs', 'Eggs'], ['fish', 'Fish'], ['crus', 'Crustaceans'], ['moll', 'Molluscs'], ['nuts', 'Tree nuts'], ['pea', 'Peanuts'], ['ses', 'Sesame'], ['soy', 'Soya'], ['mus', 'Mustard'], ['cel', 'Celery'], ['sul', 'Sulphites'], ['lup', 'Lupin']];
+const AL = Object.fromEntries(ALLERGENS);
+// id: name, price per unit, unit, usable share, contains, may contain
+const ING = Object.fromEntries([
+  ['salmon', 'Salmon fillet', 19.8, 'kg', 0.92, 'fish'], ['prawn', 'Raw prawns, shell on', 17.5, 'kg', 0.75, 'crus'], ['chicken', 'Chicken thigh, boneless', 7.2, 'kg', 0.9, ''], ['beef', 'Beef mince', 9.4, 'kg', 1, ''],
+  ['mussel', 'Mussels', 6.9, 'kg', 0.9, 'moll'], ['bun', 'Brioche bun', 0.42, 'each', 1, 'gluten milk eggs', 'nuts'], ['flat', 'Flatbread', 0.38, 'each', 1, 'gluten', 'milk'], ['linguine', 'Linguine', 2.3, 'kg', 1, 'gluten', 'mus'],
+  ['cream', 'Double cream', 4.6, 'litre', 1, 'milk'], ['butter', 'Butter', 8.2, 'kg', 1, 'milk'], ['parm', 'Parmesan', 18.9, 'kg', 0.95, 'milk'], ['pesto', 'Basil pesto', 14.5, 'kg', 1, 'milk nuts'], ['hummus', 'Hummus', 4.2, 'kg', 1, 'ses'],
+  ['mayo', 'Mayonnaise', 4.4, 'kg', 1, 'eggs mus'], ['potato', 'Potatoes', 1.1, 'kg', 0.8, ''], ['leaves', 'Salad leaves', 8.5, 'kg', 0.85, ''], ['tomato', 'Tomatoes', 3.2, 'kg', 0.95, ''], ['lemon', 'Lemon', 0.28, 'each', 1, ''],
+  ['rice', 'Jasmine rice', 2.4, 'kg', 1, ''], ['coco', 'Coconut milk', 3.1, 'litre', 1, ''], ['curry', 'Green curry paste', 11.8, 'kg', 1, 'crus fish'], ['satay', 'Peanut sauce', 7.9, 'kg', 1, 'pea soy gluten'], ['stock', 'Vegetable stock', 1.2, 'litre', 1, 'cel'],
+  ['wine', 'White wine', 6.2, 'litre', 1, 'sul'], ['choc', 'Dark chocolate', 11.5, 'kg', 1, 'soy', 'milk nuts'], ['egg', 'Egg', 0.26, 'each', 1, 'eggs'], ['almond', 'Ground almonds', 10.4, 'kg', 1, 'nuts'], ['sugar', 'Sugar', 1.3, 'kg', 1, ''], ['oil', 'Olive oil', 9.5, 'litre', 1, ''], ['garlic', 'Garlic', 6.4, 'kg', 0.85, ''],
+  ['sauce', 'Tomato sauce', 3.94, 'kg', 1, 'cel'],
+].map(([id, name, price, unit, use, has, may = '']) => [id, { id, name, price, unit, use, has: has.split(' ').filter(Boolean), may: may.split(' ').filter(Boolean) }]));
+// one portion of each dish: amounts in kg, litres or pieces, ready to use. "kitchen" is what the place adds: a shared fryer or board
+const DISHES = [
+  ['salmon', 'Salmon, crushed potatoes and lemon butter', 'Mains', 19.5, 46, { salmon: .18, potato: .22, butter: .03, lemon: .5, leaves: .02 }],
+  ['prawns', 'Prawn linguine', 'Mains', 15.5, 71, { prawn: .16, linguine: .12, sauce: .14, butter: .015, garlic: .006, oil: .012, lemon: .25 }],
+  ['burger', 'House burger and chips', 'Mains', 13.5, 118, { beef: .18, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['chburger', 'Grilled chicken burger and chips', 'Mains', 11.5, 64, { chicken: .19, bun: 1, potato: .28, mayo: .03, leaves: .015, tomato: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['curry', 'Green chicken curry with rice', 'Mains', 12, 83, { chicken: .21, curry: .05, coco: .2, rice: .1, leaves: .02, lemon: .25 }],
+  ['mussels', 'Mussels in white wine and cream', 'Mains', 14.5, 39, { mussel: .5, wine: .08, cream: .06, garlic: .006, butter: .01, flat: 1 }],
+  ['satay', 'Chicken satay salad', 'Mains', 11.5, 57, { chicken: .18, satay: .08, leaves: .08, tomato: .06, rice: .06, lemon: .25 }],
+  ['pesto', 'Basil pesto linguine', 'Mains', 12, 52, { linguine: .13, pesto: .09, parm: .02, tomato: .06, oil: .01 }],
+  ['soup', 'Slow-roasted tomato and celery soup with grilled flatbread and butter', 'Starters', 6.5, 44, { tomato: .3, stock: .2, cream: .03, flat: 1, butter: .015, garlic: .004 }],
+  ['hummus', 'Hummus, olive oil and flatbread', 'Starters', 6.5, 66, { hummus: .14, flat: 1, oil: .015, lemon: .25 }],
+  ['chips', 'Chips', 'Sides', 4, 142, { potato: .35, mayo: .04 }, { gluten: 'Shared fryer', fish: 'Shared fryer' }],
+  ['cake', 'Flourless chocolate and almond cake', 'Desserts', 7, 61, { choc: .06, almond: .05, egg: 1, butter: .04, sugar: .05, cream: .03 }],
+].map(([id, name, part, price, sold, uses, kitchen = {}]) => ({ id, name, part, price, sold, uses, kitchen }));
+const lineCost = (id, qty, price = ING[id].price) => qty / ING[id].use * price;
+const costOf = (dish, prices = {}) => Object.entries(dish.uses).reduce((s, [id, q]) => s + lineCost(id, q, prices[id]), 0);
+const share = (dish, prices, price = dish.price) => costOf(dish, prices) / price;
+const priceFor = (cost, t = TARGET) => Math.ceil(cost / t * 10 - 1e-9) / 10; // up to the next 10p
+const amount = (id, q) => ({ kg: `${Math.round(q * 1000)} g`, litre: `${Math.round(q * 1000)} ml` }[ING[id].unit] || `${q === .5 ? '½' : q === .25 ? '¼' : q}`);
+// why a dish is marked for an allergen: { sure: [names], may: [names] }
+const why = (dish, a, ings = ING) => { const ids = Object.keys(dish.uses); return { sure: ids.filter((i) => ings[i].has.includes(a)).map((i) => ings[i].name), may: [...ids.filter((i) => ings[i].may.includes(a)).map((i) => ings[i].name), ...(dish.kitchen[a] ? [dish.kitchen[a]] : [])], ids: ids.filter((i) => ings[i].has.includes(a)) }; };
+const mark = (dish, a, ings) => { const w = why(dish, a, ings); return w.sure.length ? 'yes' : w.may.length ? 'may' : 'no'; };
+const listed = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, low = (s) => s.toLowerCase();
+/* ==== This option ==== */
+const st = ui.state, OK = .03; // a gap of up to 3% is trimming and spills: no work for anybody
+const fmt = (id, q) => { const u = ING[id].unit, a = Math.abs(q); return u === 'each' ? `${Math.round(q)}` : `${a < 9.95 ? q.toFixed(2) : q.toFixed(1)} ${u === 'litre' ? 'l' : 'kg'}`; };
+/* what the recipes say: dishes sold times the amount in each, bones and peel included */
+const theory = (id) => DISHES.reduce((s, d) => s + (d.uses[id] ? d.uses[id] / ING[id].use * d.sold : 0), 0);
+/* what really left the store: first count + deliveries - last count. The first number says how far off the week was */
+const OFF = { prawn: 1.17, beef: 1.07, salmon: 1.045, chicken: 1.02, potato: 1.12, parm: 1.31, cream: 1.16, butter: 1.09, leaves: 1.14, wine: .88, mussel: 1.015, bun: 1.06, oil: 1.18, curry: 1.01, choc: 1.02, hummus: 1.02, satay: 1.01, pesto: 1.025, linguine: .99, flat: 1.02, tomato: 1.025, lemon: 1.02, sauce: 1.01, mayo: 1.02, coco: 1.01, rice: 1.02, stock: 1, egg: 1.02, almond: 1.01, sugar: 1.01, garlic: 1.02 };
+const WASTE = { salmon: .3, potato: 3, leaves: .5, cream: .4 };
+const L = Object.keys(OFF).map((id) => { const t = theory(id), f = st === 'all-close' ? 1 + (OFF[id] - 1) / 8 : OFF[id], used = t * f, whole = ING[id].unit === 'each', r = (n) => whole ? Math.round(n) : Math.round(n * 10) / 10, first = r(t * .35), got = r(t * 1.1), last = r(first + got - used); return { id, t, first, got, last, waste: 0 }; });
+const get = (id) => L.find((x) => x.id === id); if (st === 'not-counted') get('prawn').last = null; if (st === 'counted-wrong') get('beef').last = +(get('beef').last - 4).toFixed(1);
+const used = (x) => x.last === null ? NaN : x.first + x.got - x.last, gap = (x) => used(x) - x.waste - x.t, cost = (x) => gap(x) * ING[x.id].price;
+let open = st === 'all-close' ? null : { 'not-counted': 'prawn', 'counted-wrong': 'beef', 'less-than-the-recipe': 'wine' }[st] || 'prawn', rest = false;
+if (st === 'default') open = null;
+const signed = (n, s) => `${n < 0 ? '−' : '+'}${s}`, big = (x) => Number.isNaN(gap(x)) || (Math.abs(gap(x) / x.t) > OK && Math.abs(cost(x)) >= 1);
+function detail(x) { const i = ING[x.id], u = i.unit === 'litre' ? 'l' : i.unit === 'kg' ? 'kg' : '', g = gap(x), D2 = DISHES.filter((d) => d.uses[x.id]).map((d) => [d, d.uses[x.id] / i.use * d.sold]).sort((a, b) => b[1] - a[1]);
+  const tip = Number.isNaN(g) ? '' : g / x.t > OK ? `That is ${fmt(x.id, g / D2.reduce((s, [d]) => s + d.sold, 0) * 1000).replace(/ (kg|l)$/, '')}${u === 'kg' ? ' g' : u === 'l' ? ' ml' : ' per 1,000'} on each plate sold, if nothing was thrown away.` : g / x.t < -OK ? 'Less than the recipe: portions are too small, or a count is wrong.' : 'This is close enough. Trimming and spills make up that much.';
+  return `<div class="x" id="x-${x.id}"><div><h3>Really used</h3><p class="ln"><span>Counted on Sun 20 Dec</span><span>${fmt(x.id, x.first)}</span></p><p class="ln"><span>Delivered</span><span>+ ${fmt(x.id, x.got)}</span></p><div class="ln"><label for="c-${x.id}">Counted on Sun 27 Dec</label><div class="ui-control"><input class="ui-input ui-input--num" id="c-${x.id}" data-c="${x.id}" inputmode="decimal" value="${x.last ?? ''}" ${x.last === null ? 'placeholder="Not counted"' : ''}>${u ? `<span class="ui-control__affix">${u}</span>` : ''}</div></div><p class="ln s"><span>Used</span><span data-u>${Number.isNaN(g) ? '–' : fmt(x.id, used(x))}</span></p></div>
+  <div><h3>The recipes say</h3>${D2.slice(0, 4).map(([d, q]) => `<p class="ln"><span>${esc(d.name)} <span class="mute">× ${d.sold}</span></span><span>${fmt(x.id, q)}</span></p>`).join('')}${D2.length > 4 ? `<p class="ln"><span>${D2.length - 4} more dishes</span><span>${fmt(x.id, D2.slice(4).reduce((s, y) => s + y[1], 0))}</span></p>` : ''}<p class="ln s"><span>Together</span><span>${fmt(x.id, x.t)}</span></p></div>
+  <form class="do" data-w="${x.id}"><label for="w-${x.id}">Thrown away, and known</label><div class="ui-control"><input class="ui-input ui-input--num" id="w-${x.id}" inputmode="decimal" value="${x.waste || ''}" placeholder="0">${u ? `<span class="ui-control__affix">${u}</span>` : ''}</div><span class="mute" data-tip role="status">${tip}</span></form></div>`; }
+function row(x) { const g = gap(x), no = Number.isNaN(g), c = cost(x), hi = Math.max(x.t, no ? 0 : used(x)) * 1.02, on = open === x.id, far = !no && g / x.t > OK; return `<li><button class="r" type="button" data-r="${x.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span class="nm">${esc(ING[x.id].name)}</span><span class="br" aria-hidden="true"><i style="width:${(no ? .85 : Math.min(x.t, used(x) - x.waste) / hi) * 100}%" class="${no ? 'un' : ''}"></i>${!no && g > 0 ? `<i style="left:${x.t / hi * 100}%;width:${g / hi * 100}%"></i>` : ''}</span><span class="n say"><span class="k">Recipes </span>${fmt(x.id, x.t)}</span><span class="n used"><span class="k">Used </span>${no ? '–' : fmt(x.id, used(x))}</span><span class="n gap ${far ? 'bad' : ''}">${no ? 'Not counted' : `${signed(g, fmt(x.id, Math.abs(g)))}`}</span><span class="n cost">${no ? '<span class="mute">Not counted</span>' : `<b>${signed(c, gbp(Math.abs(c)))}</b>`}</span></button>${on ? detail(x) : ''}</li>`; }
+function draw(focus) { const S = [...L].sort((a, b) => (Number.isNaN(cost(b)) - Number.isNaN(cost(a))) || cost(b) - cost(a)), B = S.filter((x) => big(x) || x.id === open && !rest), R = S.filter((x) => !B.includes(x)), known = L.filter((x) => !Number.isNaN(gap(x))), t = known.reduce((s, x) => s + x.t * ING[x.id].price, 0), c = known.reduce((s, x) => s + cost(x), 0), waste = known.reduce((s, x) => s + x.waste * ING[x.id].price, 0), sales = DISHES.reduce((s, d) => s + d.price * d.sold, 0), none = L.length - known.length;
+  $('h').textContent = Math.abs(c) / t < .01 ? 'The kitchen used what the recipes say' : `${gbp(Math.abs(c))} ${c > 0 ? 'more' : 'less'} was used than the recipes say${waste ? ', apart from known waste' : ''}`;
+  $('sum').innerHTML = `<div><dt>Recipes say</dt><dd>${gbp(t)}</dd></div><div><dt>Really used</dt><dd>${gbp(t + c + waste)}</dd></div>${waste ? `<div><dt>Known waste</dt><dd>${gbp(waste)}</dd></div>` : ''}<div><dt>Share of sales</dt><dd>${pct((t + c + waste) / sales)} <span class="small mute" style="font-weight:var(--fw-regular)">${pct(t / sales)} by recipe</span></dd></div>${none ? `<div><dt>Not counted</dt><dd>${none} ingredient</dd></div>` : ''}`;
+  $('tb').innerHTML = B.map(row).join('') || '<li style="padding:20px 0">No gap is large enough to look into.</li>';
+  $('rest').innerHTML = R.length ? `<button class="ui-btn" type="button" id="more" aria-expanded="${rest}">${rest ? 'Hide' : 'Show'} ${R.length} that fit, within ${OK * 100}% or £1</button>${rest ? `<ul class="tb" style="margin-top:12px">${R.map(row).join('')}</ul>` : ''}` : '';
+  if (focus) document.querySelector(focus)?.focus(); }
+document.querySelector('main').addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (r) { open = open === r.dataset.r ? null : r.dataset.r; draw(`[data-r=${r.dataset.r}]`); } if (e.target.closest('#more')) { rest = !rest; draw('#more'); } });
+const read = (i) => { const v = i.value.trim().replace(',', '.'); if (!v) return null; const n = parseFloat(v); return n >= 0 ? n : undefined; };
+function put(e) { const id = e.target.dataset.c || e.target.closest('[data-w]')?.dataset.w; if (!id) return; const x = get(id), key = e.target.dataset.c ? 'last' : 'waste', n = read(e.target), was = x[key]; if (n === undefined || (key === 'last' && n > x.first + x.got)) { e.target.setAttribute('aria-invalid', 'true'); document.querySelector('[data-tip]').textContent = n === undefined ? 'Type a number.' : 'That is more than you had and were sent.'; return; } const v = key === 'waste' ? n || 0 : n; if (v === was) return; x[key] = v; const name = e.target.id; draw(); requestAnimationFrame(() => { if (document.activeElement === document.body) $(name)?.focus(); }); ui.toast(`${ING[id].name}: the gap is now ${Number.isNaN(cost(x)) ? 'not known' : gbp(Math.abs(cost(x)))}`, { action: 'Undo', onAction() { x[key] = was; draw(); } }); }
+document.querySelector('main').addEventListener('change', put); document.querySelector('main').addEventListener('submit', (e) => { e.preventDefault(); });
+document.querySelector('main').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-c], [data-w] input')) { e.preventDefault(); put({ target: e.target }); } });
+if (st === 'row-open') open = 'prawn'; draw();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Start a server, see whether it and its work run well, and act when they do not.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history.
+10 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history, network map, network topology, network topology diagram, network diagram, LAN map, switches and routers, cable map, link status, root cause.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work runs in the background and people ask why an email or an export has not come: **Queues of background jobs** (`queue-of-jobs`). It counts the work that waits, not the load, and failed jobs can be run again.
 - If you run many virtual machines on your own host and start and stop them often: **Virtual machines with start and stop** (`list-of-virtual-machines`). Every machine has its button in the row, and the host shows what is still free.
 - If you want to know how reliable one web address is, as seen from outside: **Uptime monitor of one address** (`one-address-over-time`). It says how long it is up, how fast it answers from each region, and what came back each time it failed.
+- If many devices drop out at once and you ask which one is the cause: **Network map with devices and cables** (`network-map`). The cables show that one dead switch cuts off all the others behind it.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Queues of background jobs | Is work piling up? | The queue that falls behind | 5 to 30 queues | Add workers, run again | Some | Medium: counts, tries, workers |
 | Ready-made sizes | What fits my purpose? | Four purposes | One | Create for $36 a month | None | Low, but sizes must be right |
 | Virtual machines with start and stop | What runs, what is free? | Memory left on the host | Up to about 50 per host | Start, stop, keep state | Some | High: every action takes time |
+| Network map with devices and cables | Which device cuts off the others? | The dead device | Up to about 60 per site | Restart its power | Some | High: cables read from devices |
 | Machine by the hour | What will this job cost me? | The most it can cost | 1 to 8 | Start now | Some | High: free machines, timed stop |
 
 ## Options
@@ -75,7 +77,12 @@ Choose what the server will run, such as a website or a shop. Size and software 
 A table of machines, each with Start or Stop. Above it, what they take from the host together. Best for: Test machines, small offices and hosting teams with their own host. Avoid when: The question is whether a service runs well: use status cards or the server page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/list-of-virtual-machines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/list-of-virtual-machines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/list-of-virtual-machines.html)
 
-### 9. Machine by the hour (`machine-by-the-hour`)
+### 9. Network map with devices and cables (`network-map`)
+
+Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off. Best for: IT teams that look after offices, shops or depots with their own switches, Wi-Fi and tills. Avoid when: Everything runs in a cloud and nobody touches a cable, or you want to see which program needs which: that is a service map.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/network-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/network-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/network-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/network-map.html)
+
+### 10. Machine by the hour (`machine-by-the-hour`)
 
 Choose the kind of machine and the hours. See the most it can cost and when it stops by itself. Best for: Graphics cards and large machines for training, video, exports and tests. Avoid when: The machine serves customers and must never stop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/machine-by-the-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/machine-by-the-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/machine-by-the-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/machine-by-the-hour.html)
@@ -91,9 +98,10 @@ Choose the kind of machine and the hours. See the most it can cost and when it s
 - Averages for speed. The slowest requests are the ones people complain about.
 - Red for everything unusual. Red means failing now, amber means it soon will be.
 - A chart that does not show releases. Most trouble starts with a change.
+- Marking everything behind a dead switch as dead. Nobody knows its state, and the cause is lost among the red.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md), [Runbooks and incident reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Software catalogues and service maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-catalogues.md), [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md), [Runbooks and incident reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/incident-response.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=servers-and-services. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.json

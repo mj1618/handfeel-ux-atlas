@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straighten leaning lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } .defs { position: absolute; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ed__top > div { flex: 1; min-width: 0; } .ed__top h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .ed__top p { margin: 0; overflow-wrap: anywhere; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; place-items: center; align-content: center; min-height: 500px; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .ed__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .ed__foot p { flex: 1 1 200px; margin: 0; min-width: 0; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 859px) { body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; } .stage { min-height: 0; padding: 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot p { flex-basis: 100%; } .ed__foot .ui-btn { flex: 1; } }
+  .cam { position: relative; width: min(100%, 648px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: repeating-conic-gradient(var(--line) 0 25%, var(--surface) 0 50%) 0 0 / 20px 20px; }
+  .out, .in { position: absolute; left: 0; top: 0; width: 1200px; height: 900px; transform-origin: 0 0; } .out { overflow: hidden; } .in svg { position: absolute; left: -700px; top: -900px; width: 2600px; height: 2400px; overflow: visible; }
+  .grid { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px 0 / 12.5% 100%, linear-gradient(var(--grid) 1px, transparent 1px) 0 -1px / 100% 16.667%; --grid: color-mix(in oklab, var(--surface) 62%, transparent); } .grid[hidden] { display: none; }
+  .quad { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .quad path { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; } .quad path:nth-child(2) { stroke: var(--surface); stroke-width: 5; } .quad .rest { fill: var(--scrim); fill-rule: evenodd; stroke: none; }
+  .pt { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; } .pt::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-shadow: 0 0 0 1px var(--surface); } .pt:focus-visible { outline: 0; } .pt:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; } .pt.is-on::after { background: var(--accent); }
+  .under { width: min(100%, 648px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin-top: 12px; } .under p { margin: 0; flex: 1 1 200px; }
+  .side p { margin: 0; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; } .sliders { display: grid; gap: 20px; } .sliders .ui-label { display: flex; justify-content: space-between; } .side .ui-alert { margin-top: 12px; }
+  [data-pane][hidden] { display: none; }
+  @media (max-width: 859px) { .stage { position: sticky; top: 0; z-index: 4; padding: 0 0 8px; } .cam { border-radius: 0; } .under { padding: 0 16px; margin-top: 8px; } .under p { flex-basis: 100%; } .ed__foot p { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><div><h1>Straighten</h1><p class="ui-small ui-muted" id="file">shop-front.jpg, 4,000 × 3,000 pixels</p></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo">
+    <div class="cam" id="cam"><div class="out" id="out" role="img" aria-label="Lamp shop in a brick building"><div class="in" id="in"></div></div><div class="grid" id="grid"></div><div id="corners"></div></div>
+    <div class="under"><p class="ui-small ui-muted" id="hint" aria-live="polite"></p><button class="ui-btn ui-btn--toggle" id="showgrid" type="button" aria-pressed="false">Grid</button><button class="ui-btn ui-btn--toggle" id="before" type="button" aria-pressed="false">Before</button></div>
+  </section>
+  <section class="side" aria-label="Tools">
+    <span class="ui-segment" role="group" aria-label="Way to straighten" id="mode"><button type="button" data-value="auto">Automatic</button><button type="button" data-value="sliders">Sliders</button><button type="button" data-value="corners">Corners</button></span>
+    <div data-pane="auto"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What to straighten" id="auto"></div></div>
+    <div data-pane="sliders" class="sliders"></div>
+    <div data-pane="corners"><p>Put the four points on something that is a rectangle in real life: a wall, a window, a picture frame.</p><div class="ui-alert ui-alert--warn" id="odd" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>These points do not fit any rectangle. Move the filled point back to a corner.</p></div></div></div>
+    <div id="edges"><h2 id="el">Empty corners</h2><span class="ui-segment" role="group" aria-labelledby="el" id="fill"><button type="button" data-value="cut">Cut off</button><button type="button" data-value="keep">Keep</button></span><p class="ui-small ui-muted" id="lost" style="margin-top:8px"></p><div class="ui-alert ui-alert--warn" id="far" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>Stretched far. The top gets soft and looks too tall. A photo from further away works better.</p></div></div></div>
+  </section>
+  <footer class="ed__foot"><p class="ui-small ui-muted" id="note">The original is kept, so you can come back and change this.</p><button class="ui-btn" id="reset" type="button">Start again</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save photo</button></footer>
+</main>
+<script>
+/* A drawn photo. It keeps its colours in every theme. */
+const tone = (v) => `rgb(${v})`;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), fmt = (n) => Math.round(n).toLocaleString('en');
+/** Undo and redo for the whole edit. `get` returns the state, `set` puts one back and draws it. */
+const steps = { past: [], next: [], get: null, set: null, start: '',
+  begin(get, set) { this.get = () => JSON.stringify(get()); this.set = (s) => { set(JSON.parse(s)); this.show(); }; this.last = this.start = this.get(); this.show(); },
+  mark() { const now = this.get(); if (now === this.last) return; this.past.push(this.last); this.next = []; this.last = now; this.show(); },
+  go(from, to, word) { if (!from.length) return; to.push(this.last); this.last = from.pop(); this.set(this.last); ui.say(word); },
+  undo() { this.go(this.past, this.next, 'Undone'); }, redo() { this.go(this.next, this.past, 'Done again'); },
+  reset() { if (this.last === this.start) return; this.past.push(this.last); this.next = []; this.last = this.start; this.set(this.last); },
+  show() { for (const [id, off] of [['undo', !this.past.length], ['redo', !this.next.length], ['reset', this.last === this.start]]) { const b = document.getElementById(id); if (b) { const had = document.activeElement === b; b.disabled = off; if (off && had) $('.stage [tabindex="0"], .stage button')?.focus(); } } } };
+$('#undo')?.addEventListener('click', () => steps.undo()); $('#redo')?.addEventListener('click', () => steps.redo()); $('#reset')?.addEventListener('click', () => { steps.reset(); ui.toast('Back to the original', { action: 'Undo', onAction: () => steps.undo() }); });
+addEventListener('keydown', (e) => { if (e.target.matches('textarea, input:not([type=range]):not([type=radio]):not([type=checkbox])')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); steps.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); steps.undo(); } });
+/** Drag with mouse, pen or finger. `move` gets the way from the start, in pixels of the screen. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const go = start(e); if (go === false) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY;
+  const m = (ev) => move(ev.clientX - x, ev.clientY - y, ev), u = (ev) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(ev); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+const K = { sky: [198, 214, 224], sky2: [232, 236, 234], brick: [168, 96, 74], brick2: [146, 80, 62], stone: [226, 216, 198], stone2: [196, 184, 164], glass: [64, 84, 98], glass2: [112, 138, 150], lit: [250, 222, 160], shop: [38, 70, 74], shop2: [28, 52, 56], cloth: [244, 238, 226], red: [184, 62, 48], left: [212, 196, 164], left2: [188, 170, 138], right: [146, 158, 156], right2: [120, 132, 132], path: [190, 186, 178], road: [112, 112, 114], ink: [34, 36, 38], leaf: [78, 124, 82] }, f = (k) => `fill="${tone(K[k])}"`, box = (x, y, w, h, k) => `<path d="M${x} ${y}h${w}v${h}h${-w}z" ${f(k)}/>`;
+const windowAt = (x, y, w = 150, h = 160) => box(x - 12, y - 12, w + 24, h + 24, 'stone') + box(x, y, w, h, 'glass') + `<path d="M${x} ${y + h}L${x + w} ${y + 20}V${y}H${x}z" ${f('glass2')} opacity=".55"/>` + box(x + w / 2 - 4, y, 8, h, 'stone') + box(x, y + h * .4, w, 7, 'stone') + box(x - 22, y + h + 10, w + 44, 14, 'stone2');
+const hang = (x, k, z = 1) => `<g transform="translate(${x} 652) scale(${z})"><path d="M-2-10h4v40h-4z" ${f('ink')}/><path d="M-16 28h32l22 40h-76z" ${f(k)}/><path d="M-38 68h76v5h-76z" ${f('lit')}/></g>`;
+const facade = `<svg viewBox="-700 -900 2600 2400" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop offset=".2" stop-color="${tone(K.sky)}"/><stop offset=".62" stop-color="${tone(K.sky2)}"/></linearGradient><linearGradient id="fall" x2="1" y2=".4"><stop offset="0" stop-color="${tone([255, 246, 224])}" stop-opacity=".22"/><stop offset="1" stop-color="${tone([30, 26, 30])}" stop-opacity=".2"/></linearGradient><pattern id="bricks" width="60" height="28" patternUnits="userSpaceOnUse"><path d="M0 .8h60M0 14.8h60M15 0v14M45 14v14" stroke="${tone(K.brick2)}" stroke-width="1.6"/></pattern></defs>
+<path d="M-700-900h2600v2400h-2600z" fill="url(#sky)"/>${box(-700, 170, 830, 640, 'left')}${box(-700, 150, 830, 26, 'left2')}${[-600, -380, -160].map((x) => windowAt(x, 260, 130, 170) + windowAt(x, 540, 130, 170)).join('')}${box(1070, 220, 830, 590, 'right')}${box(1070, 200, 830, 26, 'right2')}${[1150, 1370, 1590].map((x) => windowAt(x, 300, 130, 150) + windowAt(x, 560, 130, 150)).join('')}
+${box(130, 60, 940, 750, 'brick')}<path d="M130 60h940v750H130z" fill="url(#bricks)"/>${box(112, 40, 976, 22, 'stone')}${box(122, 62, 956, 12, 'stone2')}${[215, 525, 835].map((x) => windowAt(x, 120) + windowAt(x, 330)).join('')}
+${box(150, 530, 900, 280, 'shop')}${box(150, 530, 900, 10, 'stone')}<text x="600" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="42" letter-spacing="3" ${f('cloth')}>Lamps and shades</text>
+${box(190, 646, 560, 134, 'lit')}<path d="M190 646h560v134H190z" ${f('glass')} opacity=".18"/>${hang(260, 'red')}${hang(370, 'shop', .8)}${hang(478, 'leaf')}${hang(584, 'left2', .85)}${hang(690, 'red', .9)}${box(380, 646, 8, 134, 'shop2')}${box(565, 646, 8, 134, 'shop2')}<path d="M170 606h600l22 48H148z" ${f('cloth')}/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${170 + i * 100} 606h50l${3 - i * .5} 48h-54z" ${f('red')}/>`).join('')}
+${box(822, 620, 176, 190, 'shop2')}${box(842, 640, 136, 150, 'glass')}<path d="M842 760L978 664V640H842z" ${f('glass2')} opacity=".5"/>${box(826, 706, 8, 34, 'lit')}<path d="M130 60h940v750H130z" fill="url(#fall)"/>
+${box(-700, 806, 2600, 70, 'path')}${box(-700, 874, 2600, 10, 'stone2')}${box(-700, 884, 2600, 700, 'road')}${box(1006, 762, 50, 50, 'stone2')}<path d="M1031 766q-50-40-26-90 14 34 26 44 6-50 34-60 4 70-34 106z" ${f('leaf')}/></svg>`;
+$('#in').innerHTML = facade;
+/* Matrices, three by three, in units of the photo (1200 by 900). */
+const mul = (a, b) => [0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c])), move = (x, y) => [1, 0, x, 0, 1, y, 0, 0, 1], grow = (k) => [k, 0, 0, 0, k, 0, 0, 0, 1];
+const inv = ([a, b, c, d, e, g, h, i, j]) => { const A = e * j - g * i, B = g * h - d * j, C = d * i - e * h, D = a * A + b * B + c * C; return [A, c * i - b * j, b * g - c * e, B, a * j - c * h, c * d - a * g, C, b * h - a * i, a * e - b * d].map((n) => n / D); };
+const at = (m, [x, y]) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; };
+const css = (m) => `matrix3d(${[m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, m[8]].map((n) => +n.toFixed(9)).join()})`;
+const TILT = .0009, TURN = .00066;
+/** Tilts the picture upright (v), turns it to the front (h), and rotates it (r), around its middle. */
+const upright = ({ v, h, r }) => { const a = r * Math.PI / 180, R = [Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a), 0, 0, 0, 1]; return mul(move(600, 450), mul(mul([1, 0, 0, 0, 1, 0, h / 100 * TURN, v / 100 * TILT, 1], R), move(-600, -450))); };
+const SHOTS = { below: { v: 46, h: -12, r: 1.6 }, side: { v: 14, h: -62, r: -.8 } }; let shot = 'below';
+const STAND = mul(move(600, 470), mul(grow(.84), move(-600, -450)));
+const frame = [[0, 0], [1200, 0], [1200, 900], [0, 900]], WALL = [[130, 62], [1070, 62], [1070, 806], [130, 806]], wallIn = () => WALL.map((p) => at(mul(inv(upright(SHOTS[shot])), STAND), p).map((n) => Math.round(n)));
+const area = (p) => Math.abs(p.reduce((s, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return s + x * b - a * y; }, 0)) / 2;
+const inside = (p, [x, y]) => p.every(([a, b], i) => { const [c, d] = p[(i + 1) % 4]; return (c - a) * (y - b) - (d - b) * (x - a) >= -1; });
+/** The part that is kept: the largest 4 by 3 without an empty corner, or everything with them. */
+function crop(m, keep) { const q = frame.map((p) => at(m, p)); if (keep) { const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), w = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) * 4 / 3); return [(Math.max(...xs) + Math.min(...xs) - w) / 2, (Math.max(...ys) + Math.min(...ys) - w * .75) / 2, w]; }
+  let best = [0, 0, 10]; const fits = (cx, cy, w) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([i, j]) => inside(q, [cx + i * w / 2, cy + j * w * .375])); for (let cx = 300; cx <= 900; cx += 25) for (let cy = 150; cy <= 750; cy += 25) { if (!fits(cx, cy, best[2] + 1)) continue; let lo = best[2], hi = 2400; for (let i = 0; i < 12; i++) { const w = (lo + hi) / 2; fits(cx, cy, w) ? lo = w : hi = w; } best = [cx - lo / 2, cy - lo * .375, lo]; } return best; }
+/** Four points that are a rectangle in real life say how the camera was held. */
+function fromCorners(q) { const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q.map(([x, y]) => [x - 600, y - 450]); const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], line = (a, b, c, d) => cross([a, b, 1], [c, d, 1]); const l = cross(cross(line(x0, y0, x1, y1), line(x3, y3, x2, y2)), cross(line(x0, y0, x3, y3), line(x1, y1, x2, y2))); const g = [l[0] / l[2], l[1] / l[2]]; let best = null;
+  for (let r = -15; r <= 15; r += .1) { const a = r * Math.PI / 180, o = { r: +r.toFixed(1), h: (g[0] * Math.cos(a) - g[1] * Math.sin(a)) / TURN * 100, v: (g[0] * Math.sin(a) + g[1] * Math.cos(a)) / TILT * 100 }, p = q.map((c) => at(upright(o), c)), off = Math.abs(p[0][0] - p[3][0]) + Math.abs(p[1][0] - p[2][0]) + Math.abs(p[0][1] - p[1][1]) + Math.abs(p[3][1] - p[2][1]); if (!best || off < best.off) best = { ...o, off }; }
+  const convex = q.every((_, i) => { const [a, b] = q[i], [c, d] = q[(i + 1) % 4], [e, g2] = q[(i + 2) % 4]; return (c - a) * (g2 - d) - (d - b) * (e - c) > 0; }); const ok = convex && best.off < 60 && Math.abs(best.v) < 101 && Math.abs(best.h) < 101; return { ok, v: Math.round(best.v), h: Math.round(best.h), r: best.r }; }
+const AUTO = [['off', 'Off', 'As the camera saw it'], ['level', 'Level', 'Only turns the photo'], ['walls', 'Upright walls', 'Walls stop leaning back'], ['front', 'Upright and from the front', 'As if you stood right in front']];
+const found = (k) => { const o = SHOTS[shot]; return { off: { v: 0, h: 0, r: 0 }, level: { v: 0, h: 0, r: o.r }, walls: { v: o.v, h: 0, r: o.r }, front: { ...o } }[k]; };
+const SLIDE = [['v', 'Vertical', 100, 1], ['h', 'Horizontal', 100, 1], ['r', 'Turn', 15, .1]];
+$('#auto').innerHTML = AUTO.map(([id, n, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="auto" value="${id}"><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+$('.sliders').innerHTML = SLIDE.map(([k, n, m, st]) => `<div class="ui-field"><label class="ui-label" for="s-${k}"><span>${n}</span><output class="ui-label__hint ui-num" id="o-${k}"></output></label><input class="ui-range" type="range" id="s-${k}" data-k="${k}" min="${-m}" max="${m}" step="${st}"></div>`).join('');
+$('#corners').innerHTML = `<svg class="quad" viewBox="0 0 1200 900" aria-hidden="true"><path class="rest"/><path/><path/></svg>${['Top left', 'Top right', 'Bottom right', 'Bottom left'].map((n, i) => `<button class="pt" type="button" data-i="${i}" aria-label="${n} corner. Arrow keys move it"></button>`).join('')}`;
+const START = () => ({ mode: 'auto', v: 0, h: 0, r: 0, q: wallIn(), placing: false, fill: 'cut' }); let s = START(), before = false, grid = false, bad = -1, shown = null, raf = 0;
+const same = (a, b) => ['v', 'h', 'r'].every((k) => Math.abs(a[k] - b[k]) < .06), moved = () => s.v || s.h || s.r;
+function camera(c) { const w = $('#cam').clientWidth, m = upright(c), k = crop(m, s.fill === 'keep'); shown = { ...c }; $('#out').style.transform = css(mul(grow(w / k[2]), mul(move(-k[0], -k[1]), m))); $('#in').style.transform = css(mul(inv(upright(SHOTS[shot])), STAND)); return k; }
+function go(to, slow) { cancelAnimationFrame(raf); if (!slow || !shown || matchMedia('(prefers-reduced-motion: reduce)').matches) return camera(to); const from = shown, t0 = performance.now(); const step = (t) => { const p = clamp((t - t0) / 320, 0, 1), e = 1 - (1 - p) ** 3; camera(Object.fromEntries(['v', 'h', 'r'].map((k) => [k, from[k] + (to[k] - from[k]) * e]))); if (p < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+const sign = (n, d = 0) => (Math.abs(n) < .05 ? '0' : `${n > 0 ? '+' : '−'}${Math.abs(n).toFixed(d)}`);
+function draw(slow) { const placing = s.mode === 'corners' && s.placing, plain = before || placing; go(plain ? { v: 0, h: 0, r: 0 } : s, slow);
+  $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.mode)); $$('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== s.mode; }); $$('#auto input').forEach((i) => { i.checked = same(found(i.value), s); }); for (const [k, , , st] of SLIDE) { const i = $(`#s-${k}`); i.value = s[k]; $(`#o-${k}`).textContent = sign(s[k], st < 1 ? 1 : 0) + (k === 'r' ? '°' : ''); }
+  $('#corners').hidden = !placing || before; if (placing) { const d = `M${s.q.map((p) => p.join(' ')).join('L')}z`; $$('.quad path').forEach((p, i) => p.setAttribute('d', i ? d : `M0 0h1200v900H0z${d}`)); $$('.pt').forEach((b, i) => { b.style.left = `${s.q[i][0] / 12}%`; b.style.top = `${s.q[i][1] / 9}%`; b.classList.toggle('is-on', i === bad); }); } $('#odd').hidden = bad < 0 || !placing;
+  const g = grid || (s.mode === 'sliders' && !before); $('#grid').hidden = !g || placing; $('#showgrid').setAttribute('aria-pressed', !$('#grid').hidden); $('#showgrid').hidden = placing; $('#before').hidden = placing || !moved(); $('#before').setAttribute('aria-pressed', before);
+  $('#edges').hidden = placing || !moved(); $$('#fill button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.fill)); if (moved()) { const m = upright(s), k = crop(m), im = inv(m), left = area([[k[0], k[1]], [k[0] + k[2], k[1]], [k[0] + k[2], k[1] + k[2] * .75], [k[0], k[1] + k[2] * .75]].map((p) => at(im, p))) / 1080000; $('#lost').textContent = s.fill === 'cut' ? `${Math.round((1 - left) * 100)}% of the photo is cut off at the edges.` : 'The corners stay see-through. Saved as PNG.'; } $('#far').hidden = !(Math.abs(s.v) > 84 || Math.abs(s.h) > 92);
+  $('#hint').textContent = before ? 'Before' : placing ? 'Drag the points on to the corners of the wall.' : !moved() ? 'The walls lean back, because the photo was taken from below.' : same(s, SHOTS[shot]) ? 'Walls are upright and the sign is level.' : same(s, found('walls')) ? 'Walls are upright. Seen a little from the side.' : 'Turn until a wall runs along the grid.'; if (shot === 'side' && !moved() && !placing) $('#hint').textContent = 'Taken from the side: the far end looks smaller.'; }
+const saved = (on) => { const b = $('#save'), placing = s.mode === 'corners' && s.placing; b.innerHTML = placing ? 'Straighten' : on ? `${ui.icon('check')}Saved` : 'Save photo'; b.classList.toggle('ui-btn--done', on); b.classList.toggle('ui-btn--primary', !on); on ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); $('#note').textContent = on ? 'Saved. The original is still kept.' : 'The original is kept, so you can come back and change this.'; };
+const change = (slow) => { draw(slow); steps.mark(); saved(false); };
+$('#mode').addEventListener('ui:change', (e) => { s.mode = e.target.dataset.value; s.placing = s.mode === 'corners'; before = false; bad = -1; change(true); });
+$('#auto').onchange = (e) => { Object.assign(s, found(e.target.value)); before = false; change(true); };
+$('.sliders').addEventListener('input', (e) => { s[e.target.dataset.k] = +e.target.value; before = false; draw(); }); $('.sliders').addEventListener('change', () => change()); $('.sliders').addEventListener('dblclick', (e) => { const k = e.target.dataset.k; if (k) { s[k] = 0; change(true); } });
+$('#fill').addEventListener('ui:change', (e) => { s.fill = e.target.dataset.value; change(); }); $('#showgrid').onclick = () => { grid = $('#grid').hidden; if (!grid && s.mode === 'sliders') { $('#grid').hidden = true; $('#showgrid').setAttribute('aria-pressed', false); return; } draw(); }; $('#before').onclick = () => { before = !before; draw(true); };
+/** A point jumps on to a found corner when it comes close. */
+const snap = (p) => { const t = wallIn().find((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 16); return t ?? p; }; const put = (i, x, y) => { s.q[i] = [clamp(Math.round(x), 0, 1200), clamp(Math.round(y), 0, 900)]; bad = -1; draw(); };
+$$('.pt').forEach((b, i) => { let o; dragging(b, () => { o = [...s.q[i]]; b.focus({ preventScroll: true }); }, (dx, dy) => { const k = 1200 / $('#cam').clientWidth; put(i, ...snap([o[0] + dx * k, o[1] + dy * k])); }, () => { bad = -1; change(); }); b.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Enter') { e.preventDefault(); $('#save').click(); return; } if (!d) return; e.preventDefault(); const n = e.shiftKey ? 20 : 2; put(i, s.q[i][0] + d[0] * n, s.q[i][1] + d[1] * n); steps.mark(); saved(false); }); });
+/** Which point is wrong: the one that is furthest from where the other three want it. */
+const wrong = () => { const w = wallIn(); return s.q.map((p, i) => [Math.hypot(p[0] - w[i][0], p[1] - w[i][1]), i]).sort((a, b) => b[0] - a[0])[0][1]; };
+$('#save').onclick = () => { if ($('#save').ariaDisabled === 'true') return; if (s.mode === 'corners' && s.placing) { const c = fromCorners(s.q); if (!c.ok) { bad = wrong(); draw(); ui.say('These points do not fit any rectangle'); $$('.pt')[bad].focus(); return; } s.v = c.v; s.h = c.h; s.r = c.r; s.placing = false; change(true); ui.settle($('.ed__foot')); ui.say('Straightened'); return; } saved(true); ui.say('Saved'); };
+addEventListener('resize', () => draw());
+steps.begin(() => s, (x) => { s = x; before = false; bad = -1; saved(false); draw(true); });
+document.addEventListener('ui:state', () => { const st = ui.state; shot = st === 'from-the-side' ? 'side' : 'below'; before = false; grid = false; bad = -1; s = START(); if (st === 'default' || st === 'from-the-side' || st === 'points-that-do-not-fit') { s.mode = 'corners'; s.placing = true; } if (st === 'sliders') { s.mode = 'sliders'; Object.assign(s, { v: 28, h: 0, r: 1.6 }); } if (st === 'straightened' || st === 'saved') { Object.assign(s, SHOTS.below); if (st === 'straightened') grid = true; } if (st === 'corners-kept') { Object.assign(s, SHOTS.below); s.fill = 'keep'; } if (st === 'too-far') { s.mode = 'sliders'; Object.assign(s, { v: 100, h: -12, r: 1.6 }); }
+  if (st === 'points-that-do-not-fit') s.q[1] = [640, 360]; draw(); steps.mark(); saved(st === 'saved'); if (st === 'points-that-do-not-fit') { bad = 1; draw(); } });
+draw(); saved(false);
+</script>
+</body>
+</html>

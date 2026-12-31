@@ -3,7 +3,7 @@
 
 One room fills the screen: what to do, by when, and one button. The next rooms stand below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The phone in the cleaner's pocket or on the trolley
@@ -80,3 +80,4 @@ It is made for the phone: number, button and wishes fit without scrolling. On a 
 
 - [Rooms per cleaner (assignment board)](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/rooms-per-cleaner.md): A column per cleaner with rooms and minutes. Drag a room over, or share out all at once.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Cleaning between guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/cleaning-between-guests.md) in Hosting a holiday rental: Today’s homes by the hour the next guests come, each with a list by room and photos as proof.

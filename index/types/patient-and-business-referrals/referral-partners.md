@@ -3,7 +3,7 @@
 
 A line per partner with two bars: what we sent to the left, what they sent to the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who live from recommendations and want to look after the right people.

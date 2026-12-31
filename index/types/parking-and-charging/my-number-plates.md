@@ -3,7 +3,7 @@
 
 The cars of a household in a list; one is used for parking, and paying for the wrong one is caught.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any parking, toll or charging app where people have more than one car.
@@ -84,3 +84,4 @@ Name and details go below the plate. Question and form come up as sheets.
 - [Zone, plate and time form](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/zone-plate-and-time.md): Zone number, number plate, and six times that each say when they end and what they cost.
 - [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
 - [Start and stop parking](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/start-and-stop.md): Press start when you park and stop when you leave. You pay for the minutes between.
+- Alternative to [Parking permit for residents and visitors](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/resident-permit.md): Type your address to see your zone, send two papers, pay, then add visitors by plate and day.

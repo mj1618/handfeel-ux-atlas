@@ -3,7 +3,7 @@
 
 Every open deal is a dot in its stage. The higher it stands, the longer it has not moved.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales teams with 20 to 200 open deals who go through the pipeline together.
@@ -81,3 +81,4 @@ Five narrow columns with short stage names. Dots are only looked at: press a sta
 - [Deal ageing by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-person.md): One bar for each salesperson, cut by age. The oldest money is red and stands at the left.
 - [Sales cycle by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/sales-cycle-by-stage.md): How many days from first contact to won, as one bar cut into stages, against the quarter before.
 - Alternative to [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md) in Heat maps, scatter plots, histograms and risk matrix: Each finished item is a dot by its end day and the days it took, with a line that most stay under.
+- Alternative to [Cumulative flow diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/cumulative-flow.md): Stacked areas of all cases by step. A band that gets wider is where work piles up.

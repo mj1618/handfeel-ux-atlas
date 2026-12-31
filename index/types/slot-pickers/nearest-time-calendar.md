@@ -3,7 +3,7 @@
 
 Set the time that suits you; every day shows its free time closest to it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Other calendars mark days that have any free time, so people who need 5:30 open day after day. Filters for morning or evening come closest, but still list times day by day. Here the hour comes first and each day answers with one time. It fails if people miss the slider, or if days are so full that every answer is far off.

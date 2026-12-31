@@ -3,7 +3,7 @@
 
 Bands as wide as their amounts run from start to end; press a name to follow it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Where orders, visitors, money or energy come from and end up, over two to four stages
@@ -82,3 +82,4 @@ Drawn from top to bottom at full width. Names stand above and below the nodes in
 - [Bump chart and ribbon chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md) in Line charts and trends: Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.
 - Alternative to [User flow diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/user-flow-diagram.md) in Customer paths and attribution: Bands as wide as the number of visits run from page to page; press a page to follow it.
 - Alternative to [Venn diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/what-groups-share.md): Two or three circles overlap; press an area to see who is in both, in all, or only in one.
+- Alternative to [From-to table](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/from-to-table.md): The same places down and across with a number in each cell; press one to see both directions.

@@ -3,7 +3,7 @@
   "name": "Second factor and extra checks",
   "section": "auth",
   "job": "Prove it is really you, with something besides a password.",
-  "summary": "A code, your phone, fingerprint or face, an ID card, recovery codes, risky actions, set-up, company rules.",
+  "summary": "A code, your phone, fingerprint or face, an ID card, recovery codes, risky actions, known places, set-up, company rules.",
   "usefulness": 78,
   "aka": [
     "2FA",
@@ -46,7 +46,15 @@
     "must change password",
     "change password at first sign-in",
     "grace period",
-    "device compliance"
+    "device compliance",
+    "known locations",
+    "known places",
+    "trusted locations",
+    "location-based protection",
+    "stolen device protection",
+    "familiar locations",
+    "geofenced payments",
+    "security delay"
   ],
   "tags": [
     "security",
@@ -101,6 +109,11 @@
       "if": "A company decides that its people need a second step, an own password or an up-to-date device",
       "use": "required-by-your-company",
       "because": "It says who asks and by which day, and lets people work until then."
+    },
+    {
+      "if": "A stolen phone with its PIN is the danger, and most people pay from the same two places",
+      "use": "away-from-known-places",
+      "because": "It stays quiet at home and at work, and a thief elsewhere meets a second proof or an hour."
     }
   ],
   "compare": {
@@ -184,6 +197,14 @@
         "As good as the method",
         "Phone at home on last day",
         "Good: app on same phone"
+      ],
+      "away-from-known-places": [
+        "Large payments made elsewhere",
+        "Pick a proof, or wait",
+        "Two saved places, location on",
+        "Very good against stolen phones",
+        "Travelling, or location is off",
+        "Best, it knows the place"
       ]
     }
   },
@@ -197,7 +218,8 @@
     "Choosing one of three numbers on the phone, or typing the two digits, which is harder to guess",
     "How long a check counts: 5 minutes, 10 minutes, 2 hours",
     "Which device check comes first: fingerprint, face, PIN or a security key, see extra-checks/face-or-finger",
-    "Eight, ten or sixteen recovery codes"
+    "Eight, ten or sixteen recovery codes",
+    "Known places as circles on a map, as addresses or as saved Wi-Fi networks"
   ],
   "pitfalls": [
     "Six separate inputs. Paste, autofill, screen readers and Backspace all break. Use one input and draw the places.",
@@ -218,7 +240,8 @@
     "Signing in with a recovery code and saying nothing about the phone. Next time costs another code.",
     "Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first.",
     "“Hold your card near the phone” without a picture of where. The reader is a small spot, and people give up after two tries.",
-    "A demand with no day and no name behind it. People take it for a trick, or press Later for months."
+    "A demand with no day and no name behind it. People take it for a trick, or press Later for months.",
+    "A place-based check that a thief can switch off on the spot. Changing it needs the same proof or the same wait."
   ],
   "usedIn": [
     "sign-in",
@@ -235,7 +258,8 @@
     "settings-pages",
     "identity-checks",
     "security-settings",
-    "device-access-rules"
+    "device-access-rules",
+    "send-money"
   ],
   "sources": [
     {
@@ -357,6 +381,22 @@
       "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
       "publisher": "GitHub",
       "howUsed": "The company sets the rule, and members see it when they come in.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Known Locations",
+      "url": "https://monzo.com/help/account-security/knownlocations",
+      "publisher": "Monzo",
+      "howUsed": "Up to 5 places, payments over a daily allowance, choose at least two of places, trusted contacts and secret QR codes; one is asked.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "About Stolen Device Protection for iPhone",
+      "url": "https://support.apple.com/en-us/120340",
+      "publisher": "Apple",
+      "howUsed": "Away from familiar places: no passcode instead of the face, and for some changes an hour’s wait and a second check.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1474,6 +1514,123 @@
       "height": 760,
       "width": "full",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "away-from-known-places",
+      "name": "Extra check away from known places",
+      "usefulness": 24,
+      "idea": "At home and at work you pay as usual. Anywhere else a large payment needs more proof, or an hour.",
+      "bestFor": "Banking and wallets on a phone that can be stolen together with its PIN.",
+      "avoidWhen": "People travel for a living, or only use a desk computer. Then ask before every risky step.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing extra on most days",
+          "Stops a thief who knows the PIN",
+          "The hour gives time to notice"
+        ],
+        "costs": [
+          "Needs the location, which some refuse",
+          "Annoys people on holiday",
+          "Someone at home is not stopped"
+        ]
+      },
+      "seenIn": [
+        "Monzo (up to 5 known locations, one of three extra checks)",
+        "Apple (Stolen Device Protection: an hour’s wait away from familiar places)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Payment: to whom, amount, one line that says where you are and what will be asked, Pay",
+          "Map with each known place as a circle with its name, and a dot You",
+          "More proof: ask a trusted person, scan a secret code, wait one hour",
+          "Known places: name, address and how far around, Remove, Add a place, 2 of 5"
+        ],
+        "flow": [
+          "Turn it on: add Home and Work on the map, choose how far around, choose at least one more way.",
+          "At a known place: Pay, fingerprint, done.",
+          "Elsewhere and over $1,000 a day: Pay leads to three ways. One is enough.",
+          "Wait one hour: a clock runs, email and phone are told, then confirm once more."
+        ],
+        "behaviour": [
+          "Asked only above the daily amount without check. It counts all payments of the day.",
+          "The line under the amount changes while the amount is typed, before anybody presses Pay.",
+          "A place is a circle of 200 m, 500 m or 1 km. At most 5.",
+          "Location off, not exact enough or older than 2 minutes counts as away. Say so.",
+          "After the hour the payment waits 6 more hours for the second fingerprint, then it is dropped. It never goes out by itself.",
+          "Coming home during the hour ends it: confirm and pay.",
+          "Adding or removing a place, raising the amount or switching this off counts as risky: away from known places it takes an hour too.",
+          "The place is compared on the phone. The bank only gets yes or no.",
+          "A saved Wi-Fi network can count as a place where the location is poor."
+        ],
+        "states": [
+          "default: away, large amount",
+          "at-home: nothing extra",
+          "small-payment: away, under the amount",
+          "choose-a-proof: three ways",
+          "place-not-known: location off",
+          "one-hour: the clock",
+          "hour-over: confirm again",
+          "known-places: the list",
+          "add-a-place: press the map"
+        ],
+        "keyboard": [
+          "Tab: amount, Pay, map controls",
+          "Enter in the amount: nothing is paid",
+          "A place can be added by address alone, without the map"
+        ],
+        "phone": "Payment on top, the map below it. The three ways are rows across the whole width.",
+        "a11y": [
+          "The map has one name that lists the places and says where you are",
+          "The line under the amount is text beside the button, not only colour on the map",
+          "The clock is not read out each second"
+        ],
+        "copy": [
+          "“You are away from your known places”, never “Suspicious location”",
+          "Say what is asked before the press",
+          "“If it was not you, stop it there.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The main place for it: the phone knows where it is"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "No location: the check moves to the phone"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“$2,400 goes out at 3:14 pm. Stop?”"
+        }
+      ],
+      "alternatives": [
+        "just-before-it-matters",
+        "approve-on-your-phone",
+        "send-money/scam-check-before-paying",
+        "account-recovery/people-who-vouch-for-you"
+      ],
+      "states": [
+        "default",
+        "at-home",
+        "small-payment",
+        "choose-a-proof",
+        "place-not-known",
+        "one-hour",
+        "hour-over",
+        "known-places",
+        "add-a-place"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "banking",
         "any"
       ]
     }

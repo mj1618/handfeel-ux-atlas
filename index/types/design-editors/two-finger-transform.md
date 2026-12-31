@@ -3,7 +3,7 @@
 
 Put two fingers on a thing: spread to size it, twist to turn it, slide to move it, all at once.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, tablets and wall screens: stickers, photos and text on a page.
@@ -80,3 +80,4 @@ This is the phone form. The help and the buttons stand below the page, near the 
 
 - [Selection box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/selection-box-with-handles.md): A box around the chosen thing: drag a corner to size it, the round grip to turn it.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- Alternative to [Point it turns around (pivot point)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/point-it-turns-around.md): Drag the small cross, or choose one of nine places, and the shape turns and grows around it.

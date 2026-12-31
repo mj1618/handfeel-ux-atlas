@@ -3,7 +3,7 @@
  "name": "Price lists",
  "section": "commerce-admin",
  "job": "Set prices by customer group, amount and date.",
- "summary": "One list per group, a grid of all groups, rules in order, a worksheet for price increases, and a price check.",
+ "summary": "One list per group, a grid, rules in order, a worksheet for increases, a price check, and following other sellers.",
  "usefulness": 40,
  "aka": [
   "price book",
@@ -16,7 +16,14 @@
   "price tiers",
   "B2B catalog",
   "price rules",
-  "price increase"
+  "price increase",
+  "repricing",
+  "repricing rules",
+  "competitor price monitoring",
+  "competitor price watch",
+  "auto price",
+  "dynamic pricing",
+  "price matching"
  ],
  "tags": [
   "wholesale",
@@ -51,6 +58,11 @@
    "if": "Sales and support get asked why a customer pays this price",
    "use": "price-check",
    "because": "It answers with one figure and shows the prices it beat."
+  },
+  {
+   "if": "Others sell the same goods, and customers compare",
+   "use": "follow-other-sellers-within-limits",
+   "because": "You see their prices beside yours, and a floor keeps the rule from going too low."
   }
  ],
  "compare": {
@@ -102,6 +114,14 @@
     "One at a time",
     "Best: says why",
     "Best"
+   ],
+   "follow-other-sellers-within-limits": [
+    "Prices of other sellers",
+    "No",
+    "Looks every morning",
+    "Hundreds that others sell too",
+    "Good: reason beside each",
+    "Good, long"
    ]
   }
  },
@@ -124,7 +144,8 @@
   "Lists that end without a follow-up, so customers fall back to the standard price overnight.",
   "Rules that can never be used because one above them fits first.",
   "A larger order that costs more per case than a smaller one.",
-  "Showing cost prices to staff who should not see them."
+  "Showing cost prices to staff who should not see them.",
+  "Following another seller without a floor. Two such rules pull each other down to nothing."
  ],
  "usedIn": [
   "shop-orders-screen"
@@ -199,6 +220,22 @@
    "product": "Infor LN",
    "publisher": "Infor LN",
    "howUsed": "Item, business partner, amount and date go in, the price comes out. Basis of the price check.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Automate Pricing",
+   "url": "https://sell.amazon.com/tools/automate-pricing",
+   "publisher": "Amazon",
+   "howUsed": "Rules against the lowest price with a minimum and an optional maximum, in five steps.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dynamic pricing software",
+   "url": "https://prisync.com/dynamic-pricing/",
+   "publisher": "Prisync",
+   "howUsed": "Rules on tracked competitor prices, and what happens when a competitor is sold out.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -556,6 +593,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "price-lists/follow-other-sellers-within-limits",
+     "as": "alternative"
+    },
+    {
      "ref": "seller-onboarding/main-settings-with-region-exceptions",
      "as": "alternative"
     }
@@ -668,7 +709,12 @@
     "commerce",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "price-lists/follow-other-sellers-within-limits",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/price-lists/price-increase-worksheet.html",
    "preview": "web/commerce-admin/price-lists/previews/price-increase-worksheet.jpg",
    "previewSize": [
@@ -778,7 +824,12 @@
     "accounting",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "price-lists/follow-other-sellers-within-limits",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/price-lists/price-check.html",
    "preview": "web/commerce-admin/price-lists/previews/price-check.jpg",
    "previewSize": [
@@ -786,6 +837,118 @@
     760
    ],
    "previewPhone": "web/commerce-admin/price-lists/previews/price-check-phone.jpg"
+  },
+  {
+   "id": "follow-other-sellers-within-limits",
+   "name": "Follow other sellers within your limits",
+   "usefulness": 32,
+   "idea": "Prices of other sellers beside yours, a rule such as 1% below the cheapest, and a floor it never passes.",
+   "bestFor": "Shops and wholesalers that sell the same goods as others and are compared by price",
+   "avoidWhen": "Your goods are your own, or customers have agreed prices",
+   "tradeoffs": {
+    "gains": [
+     "A whole range is compared in one look",
+     "The floor protects what you keep",
+     "Changes can wait for a yes or go by themselves"
+    ],
+    "costs": [
+     "Pulls prices down when everybody does it",
+     "Wrong matches give wrong prices",
+     "Needs fresh prices from others"
+    ]
+   },
+   "seenIn": [
+    "Amazon (Automate Pricing: rule against the lowest price, with a minimum and an optional maximum)",
+    "Prisync (competitor prices with rule sets)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "When the prices were looked up",
+     "The rule in one row: follow whom, how many percent below, how much over cost to keep, and whether new prices wait or go by themselves",
+     "A table: product, price of each other seller, your price now, new price with the difference, why",
+     "The price that is followed is bold",
+     "A tick for each change, and one for all",
+     "A button with the number of changes",
+     "A sentence on how many stop at the limit"
+    ],
+    "flow": [
+     "Set whom you follow and by how much",
+     "Set what you want to keep over cost",
+     "Read the new prices and the reason beside each",
+     "Untick what should stay",
+     "Press Change 9 prices, or let them go by themselves every morning"
+    ],
+    "behaviour": [
+     "New price = followed price less the percentage, rounded to 5 cents, but never below cost plus your share",
+     "A seller who is sold out or does not have it does not count",
+     "Prices older than 3 days do not count, and nothing changes",
+     "Prices go up as well, when the cheapest is dearer than you",
+     "A product nobody else sells stays",
+     "By itself: every morning at 6:00 am, only ticked products",
+     "Changes count for new orders, with Undo for 10 seconds"
+    ],
+    "states": [
+     "Default: 9 changes wait, 2 stop at the limit",
+     "higher-limit: 4 stop at the limit",
+     "by-themselves: the rule is on",
+     "old-prices: 6 days old, nothing changes",
+     "nothing-to-change: all prices are right"
+    ],
+    "keyboard": [
+     "Tab: through the rule, then the ticks",
+     "Space: ticks a row",
+     "Enter on the button: changes the prices"
+    ],
+    "phone": "The rule stands in two columns. Each product is a block: name and new price on top, the other sellers side by side, the reason under them.",
+    "a11y": [
+     "A real table with product names as row heads",
+     "The followed price is bold and named in the reason",
+     "Ticks carry the product name"
+    ],
+    "copy": [
+     "“1% below Cupline”",
+     "“Stops at your limit. Cupline is at $96.50”",
+     "“Change 9 prices”, not “Apply”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks with the new price at the right, and the same button"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Every morning: how many prices changed, and which stopped at the limit"
+    }
+   ],
+   "alternatives": [
+    "price-increase-worksheet",
+    "price-rules",
+    "price-check"
+   ],
+   "states": [
+    "default",
+    "higher-limit",
+    "by-themselves",
+    "old-prices",
+    "nothing-to-change"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/price-lists/follow-other-sellers-within-limits.html",
+   "preview": "web/commerce-admin/price-lists/previews/follow-other-sellers-within-limits.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/commerce-admin/price-lists/previews/follow-other-sellers-within-limits-phone.jpg"
   }
  ],
  "created": "2026-12-31",

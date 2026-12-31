@@ -3,7 +3,7 @@
 
 One sentence to say and buttons for the answer, which decide what comes next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New agents, surveys, emergency lines and calls with sentences required by rules.
@@ -75,3 +75,4 @@ The sentence and answers first, the list of answers below the note.
 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Agent assist panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/agent-assist-panel.md): While the customer talks, one answer at a time appears with its source.
+- Alternative to [Do not call again](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/do-not-call-again.md): One press marks the person and all their numbers, and gives you the sentence to say.

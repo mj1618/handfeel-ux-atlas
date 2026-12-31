@@ -3,7 +3,7 @@
 
 A grid: dishes down the side, 14 allergens across, a mark where a dish contains one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The sheet behind the counter, training, and visits by the food inspector

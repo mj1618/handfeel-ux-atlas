@@ -3,7 +3,7 @@
 
 Read about the event on the left; date, price and button stay in a box on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Paid or limited events on one date: talks, classes, concerts, fairs, one-day conferences

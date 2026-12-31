@@ -4,7 +4,7 @@
 Set prices by customer group, amount and date.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: price book, price list editor, customer group pricing, wholesale pricing, trade prices, quantity breaks, volume discount, price tiers, B2B catalog, price rules, price increase.
+6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: price book, price list editor, customer group pricing, wholesale pricing, trade prices, quantity breaks, volume discount, price tiers, B2B catalog, price rules, price increase, repricing, repricing rules, competitor price monitoring, competitor price watch, auto price, dynamic pricing, price matching.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If prices follow from who, what, how many and when, over thousands of products: **Price rules in order** (`price-rules`). Ten rules replace ten thousand prices, and the order says who wins.
 - If costs went up and many prices have to change on one day: **Price update worksheet** (`price-increase-worksheet`). You see old, new and what you keep before anything changes.
 - If sales and support get asked why a customer pays this price: **Price check** (`price-check`). It answers with one figure and shows the prices it beat.
+- If others sell the same goods, and customers compare: **Follow other sellers within your limits** (`follow-other-sellers-within-limits`). You see their prices beside yours, and a floor keeps the rule from going too low.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Price rules in order | Conditions | Yes, per rule | Yes, per rule | Thousands | Harder with many rules | Good |
 | Price update worksheet | Prices today | No | Yes, one start day | Any, by category | Best: old beside new | Good, long |
 | Price check | One customer | Yes, shows the next step | Yes, any day | One at a time | Best: says why | Best |
+| Follow other sellers within your limits | Prices of other sellers | No | Looks every morning | Hundreds that others sell too | Good: reason beside each | Good, long |
 
 ## Options
 
@@ -52,6 +54,11 @@ Raise many prices by a percentage, check old and new side by side, set the start
 Pick customer, product, cases and date; see the price and why it is that one. Best for: Sales, support and anybody who sets prices and wants to know if it worked. Avoid when: There is only one price per product.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/previews/price-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/previews/price-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/price-check.html)
 
+### 6. Follow other sellers within your limits (`follow-other-sellers-within-limits`)
+
+Prices of other sellers beside yours, a rule such as 1% below the cheapest, and a floor it never passes. Best for: Shops and wholesalers that sell the same goods as others and are compared by price. Avoid when: Your goods are your own, or customers have agreed prices.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/follow-other-sellers-within-limits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/previews/follow-other-sellers-within-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/previews/follow-other-sellers-within-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/price-lists/follow-other-sellers-within-limits.html)
+
 ## Pitfalls
 
 - Not saying which price wins when two fit. Choose one rule, lowest price or first in order, and show it.
@@ -63,6 +70,7 @@ Pick customer, product, cases and date; see the price and why it is that one. Be
 - Rules that can never be used because one above them fits first.
 - A larger order that costs more per case than a smaller one.
 - Showing cost prices to staff who should not see them.
+- Following another seller without a floor. Two such rules pull each other down to nothing.
 
 ## Often used with it
 

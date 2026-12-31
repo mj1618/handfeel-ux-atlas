@@ -3,7 +3,7 @@
 
 Products are rows, customer groups are columns; type prices like in a spreadsheet.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to eight groups whose prices are set together, by somebody who does it often.

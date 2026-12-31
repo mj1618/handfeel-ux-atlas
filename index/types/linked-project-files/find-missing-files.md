@@ -3,7 +3,7 @@
 
 When you open a project, show one folder and all missing files are looked for there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects that move between disks, computers and people.
@@ -79,3 +79,4 @@ The same list. Folders come up from the bottom. Buttons stand under each other, 
 
 - [Linked files panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/linked-files-panel.md): All outside files in a list beside the page: missing first, then changed, with Update beside each.
 - [Replace or keep both dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/name-conflict-dialog.md) in Duplicate and replaced files: A dialog shows both files with date and size: replace, keep both or skip.
+- Alternative to [Missing add-ons: what will not work](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/missing-add-ons.md): On opening, says which effects are missing, where they are used, and offers to get, replace or keep.

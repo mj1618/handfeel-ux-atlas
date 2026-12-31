@@ -3,7 +3,7 @@
 
 Students down, goals across, a sign for each level. Press one to see the work.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses with clear goals: maths, languages, trades, early years
@@ -79,3 +79,4 @@ No grid. Choose one goal, then three lists: still learning, not tried, reached. 
 - [Teacher dashboard: who needs help](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/teacher-dashboard.md): Only the students who need something, each with the reason and a Help button.
 - [Gradebook table](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/gradebook-table.md) in Education screens: Students down the side, assignments across the top. Type a mark, press Enter, go down.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
+- Alternative to [What is still missing for the degree (degree audit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/what-is-missing-for-the-degree.md): The credits still missing in one figure, then each requirement with the courses that would fill it.

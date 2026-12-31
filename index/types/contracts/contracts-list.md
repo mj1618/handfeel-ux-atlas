@@ -84,3 +84,4 @@ Each row becomes a card: name and purpose, amount on the right, the next date be
 - [Contract timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md): Contracts as bars on a calendar, with a mark on the last day to give notice.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Contract lifecycle board](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/board-from-draft-to-renewal.md): Contracts in columns from Draft to To renew; each card names who holds it up and for how long.
+- Alternative to [Agreed prices per supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/agreed-prices.md) in Working with suppliers: What was agreed per item, until when, what it cost before, and which bill asked for more.

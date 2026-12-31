@@ -3,7 +3,7 @@
 
 Press a total and it opens into flights, nights, taxes and fees that add up to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, holiday homes and packages, where a total holds nights, cleaning and fees.

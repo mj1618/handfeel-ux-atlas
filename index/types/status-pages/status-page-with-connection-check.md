@@ -3,7 +3,7 @@
 
 Tests your connection and puts it beside the service status: is it you or them?.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local.
@@ -84,6 +84,7 @@ One column. The box with trouble comes first, then the other. Buttons take the f
 - [Overall status with component list](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Trouble at a connected service](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/trouble-at-a-connected-service.md): Says that the trouble is at a payment, mail or data provider: a mark on that connection and what still works.
 - Alternative to [Uptime check set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/watch-an-address.md) in Alerts and monitoring: Type an address and test it at once, then choose how often it is checked and who is told.
 
 ## Tested by agents, not by people

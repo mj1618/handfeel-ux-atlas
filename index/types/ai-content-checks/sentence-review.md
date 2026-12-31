@@ -3,7 +3,7 @@
 
 Go through the doubtful sentences one by one and turn them into questions for the writer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors and teachers who will talk to the writer in any case.
@@ -77,3 +77,4 @@ The panel is fixed at the bottom and the text scrolls so that the current senten
 - [AI text detector](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/ai-text-detector.md): Paste a text. One line says how it reads, and the parts that sound like AI are marked.
 - [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Similarity report (passages found in other texts)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/passages-found-elsewhere.md): Marks each passage that also stands in another text, with that text beside it.

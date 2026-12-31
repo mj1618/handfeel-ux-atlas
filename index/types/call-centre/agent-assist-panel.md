@@ -3,7 +3,7 @@
 
 While the customer talks, one answer at a time appears with its source.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support with many products and rules, when calls are turned into text and articles are kept up to date.
@@ -81,3 +81,4 @@ One column: the hint on top, search and earlier hints below, what is said at the
 - [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
 - [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - [Guided call script](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/guided-call-script.md): One sentence to say and buttons for the answer, which decide what comes next.
+- Alternative to [Call quality scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/score-a-call.md): A team leader listens, marks set questions at the moment they happened, and the agent can answer.

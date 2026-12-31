@@ -4,7 +4,7 @@
 Find goods that run out of date or must not be used yet, and decide what happens to them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: expiry dashboard, expired goods list, use by list, expiry tracking, best before dates, short-dated stock, quarantine stock, blocked stock, quality hold, stock on hold, batch hold, reduced to clear.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: expiry dashboard, expired goods list, use by list, expiry tracking, best before dates, short-dated stock, quarantine stock, blocked stock, quality hold, stock on hold, batch hold, reduced to clear, lot trace tree, lot genealogy, traceability, traceability tree, lot tracking, batch trace, product recall, where used.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff check the shelves every morning: **Date check round by shelf** (`date-check-round`). One product, one number, one button. It also finds what the system does not know.
 - If doubtful goods are carried to their own place: **Quarantine area with bays** (`quarantine-area`). Bays on the screen match bays in the room, so goods are found again.
 - If a supplier calls about a bad batch: **Block a batch everywhere** (`block-a-batch`). All places stop at once, and you see which one has not confirmed.
+- If a bad lot may have gone into other products, and buyers must be told: **Where a lot came from and went** (`where-a-lot-went`). It follows the lot both ways and ends in a list to call.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Expiring stock list | What runs out? | Shop or stock manager | The date | Good, rows become cards | Low |
 | Stock on hold: release, rework or destroy | What happens to doubtful goods? | Quality or shop manager | A reason | Good, list then detail | Medium |
 | Markdown planner for expiring stock | Will it sell in time? | Buyer or shop manager | The sales rate | Good, rows are long | High: needs a forecast |
+| Where a lot came from and went | Who got it? | Quality manager in a recall | A lot number | Good, steps as a list | High: lots noted at each step |
 | Date check round by shelf | What is really on the shelf? | Shop staff | The shelf | Best, made for it | Medium |
 | Quarantine area with bays | Where are the locked goods? | Warehouse staff | The room | Good, buttons not drag | Medium |
 | Block a batch everywhere | Where is this batch? | Whoever takes the call | A batch number | Very good | High: every place must answer |
@@ -44,17 +46,22 @@ Held goods with the reason and who decides. Split the amount between four outcom
 Choose a price and see how many packs would still be left on the last day. Best for: Food and other dated goods where throwing away costs more than a lower price. Avoid when: There are no sales figures, or prices may not be changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/markdown-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/markdown-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/markdown-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/markdown-planner.html)
 
-### 4. Date check round by shelf (`date-check-round`)
+### 4. Where a lot came from and went (`where-a-lot-went`)
+
+A tree from one lot number: what went into it on the left, who got it on the right. Best for: Food, cosmetics, medicine and parts, where a bad lot was used in other products. Avoid when: Goods are only bought and sold: blocking the batch and writing to its buyers is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/where-a-lot-went.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/where-a-lot-went-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/where-a-lot-went.html)
+
+### 5. Date check round by shelf (`date-check-round`)
 
 One product at a time, shelf by shelf: find the date, count, do what the button says. Best for: Staff who walk along the shelves every morning with a phone or scanner. Avoid when: Goods are only in a warehouse that already picks by date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/date-check-round.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/date-check-round.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/date-check-round-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/date-check-round.html)
 
-### 5. Quarantine area with bays (`quarantine-area`)
+### 6. Quarantine area with bays (`quarantine-area`)
 
 A locked place with numbered bays. Drag goods in to stop their sale, move them out to end it. Best for: Shops and warehouses with a real cage, shelf or fridge for doubtful goods. Avoid when: Held goods stay where they are and only the system blocks them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/quarantine-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/quarantine-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/quarantine-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/quarantine-area.html)
 
-### 6. Block a batch everywhere (`block-a-batch`)
+### 7. Block a batch everywhere (`block-a-batch`)
 
 Type a batch number, see every place it is in, and stop its sale in all of them at once. Best for: A supplier recall or a bad batch: speed and completeness matter. Avoid when: One damaged box: put just that on hold.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/block-a-batch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/block-a-batch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/previews/block-a-batch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/expiring-and-blocked-stock/block-a-batch.html)
@@ -70,6 +77,7 @@ Type a batch number, see every place it is in, and stop its sale in all of them 
 - A forecast shown as a fact, or a made-up one for a new product.
 - Only the date, no days left. People then count on their fingers.
 - Marking down without printing or changing the shelf label.
+- Telling only those who bought the jar, not those who bought the dish made with it.
 
 ## Often used with it
 

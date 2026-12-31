@@ -3,7 +3,7 @@
 
 Says until when, what still works, and opens by itself when it is over.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Planned work and long overload of the whole service
@@ -92,7 +92,7 @@ One column, the status box directly under the text with its button at full width
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
 - Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
 - Alternative to [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- Alternative to [Incident timeline page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
+- Alternative to [Update required to go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/update-required.md): Your app is too old: it says why and what is safe, then has one button. Milder: a date, or only reading.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "Expiring and blocked stock",
   "section": "commerce-admin",
   "job": "Find goods that run out of date or must not be used yet, and decide what happens to them.",
-  "summary": "Expiry list, markdowns, date checks, stock on hold, a quarantine area and blocking a batch.",
+  "summary": "Expiry list, markdowns, date checks, stock on hold, a quarantine area, blocking a batch and tracing a lot.",
   "usefulness": 26,
   "aka": [
     "expiry dashboard",
@@ -17,7 +17,15 @@
     "quality hold",
     "stock on hold",
     "batch hold",
-    "reduced to clear"
+    "reduced to clear",
+    "lot trace tree",
+    "lot genealogy",
+    "traceability",
+    "traceability tree",
+    "lot tracking",
+    "batch trace",
+    "product recall",
+    "where used"
   ],
   "tags": [
     "inventory",
@@ -57,6 +65,11 @@
       "if": "A supplier calls about a bad batch",
       "use": "block-a-batch",
       "because": "All places stop at once, and you see which one has not confirmed."
+    },
+    {
+      "if": "A bad lot may have gone into other products, and buyers must be told",
+      "use": "where-a-lot-went",
+      "because": "It follows the lot both ways and ends in a list to call."
     }
   ],
   "compare": {
@@ -109,6 +122,13 @@
         "A batch number",
         "Very good",
         "High: every place must answer"
+      ],
+      "where-a-lot-went": [
+        "Who got it?",
+        "Quality manager in a recall",
+        "A lot number",
+        "Good, steps as a list",
+        "High: lots noted at each step"
       ]
     }
   },
@@ -119,7 +139,8 @@
     "Given to a food bank as its own button",
     "A photo on the hold",
     "Automatic hold for everything from one supplier",
-    "Colour dots beside the days, never instead of them"
+    "Colour dots beside the days, never instead of them",
+    "A map of flows instead of a tree, when many lots meet"
   ],
   "pitfalls": [
     "Goods past the date still count as stock, so nobody orders and customers buy what is not there.",
@@ -130,7 +151,8 @@
     "\"Blocked\" on the screen while one shop is offline and still sells.",
     "A forecast shown as a fact, or a made-up one for a new product.",
     "Only the date, no days left. People then count on their fingers.",
-    "Marking down without printing or changing the shelf label."
+    "Marking down without printing or changing the shelf label.",
+    "Telling only those who bought the jar, not those who bought the dish made with it."
   ],
   "usedIn": [
     "logistics-screen",
@@ -197,6 +219,24 @@
       "publisher": "RELEX",
       "product": "RELEX",
       "howUsed": "Expected leftover comes from stock, forecast and end date; a planner accepts or changes the suggested price. Basis for the planner.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Trace item-tracked items",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items",
+      "product": "Dynamics 365 Business Central",
+      "publisher": "Microsoft",
+      "howUsed": "Tracing from origin to usage and from usage to origin, starting from a lot number.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Lot numbers",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/lots.html",
+      "product": "Odoo Inventory",
+      "publisher": "Odoo",
+      "howUsed": "Lots on receipts and deliveries as the ground for a traceability report.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -788,6 +828,118 @@
         "all-confirmed"
       ],
       "height": 880,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "where-a-lot-went",
+      "name": "Where a lot came from and went",
+      "usefulness": 23,
+      "idea": "A tree from one lot number: what went into it on the left, who got it on the right.",
+      "bestFor": "Food, cosmetics, medicine and parts, where a bad lot was used in other products",
+      "avoidWhen": "Goods are only bought and sold: blocking the batch and writing to its buyers is enough",
+      "tradeoffs": {
+        "gains": [
+          "Finds the lots that were made from the bad one",
+          "One ingredient leads to everything it is in",
+          "The people to tell are one press away"
+        ],
+        "costs": [
+          "Only as good as the lot numbers noted at each step",
+          "Large trees need the list instead of the picture"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Dynamics 365 Business Central (item tracing, from origin to usage and back)",
+        "SYSPRO (recall with traceable parent items, sold and delivered)",
+        "Odoo (traceability report for lots)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Product and lot number as title, with delivery or cooking day",
+          "A field for another lot number",
+          "Three figures: still with us, with customers, customers to tell",
+          "Two tabs: Tree and Who to tell",
+          "Tree: ingredients left, the lot in the middle, what it went into right. Boxes at customers have a red edge",
+          "List: customer, what they got, when, phone, a tick for told",
+          "Buttons: email all who have an address, copy the list"
+        ],
+        "flow": [
+          "Type or scan the lot number",
+          "Follow the lines to the right: own products, customers, places",
+          "Press another lot to put it in the middle",
+          "Open Who to tell",
+          "Email everybody with an address, then call the rest and tick them"
+        ],
+        "behaviour": [
+          "The amounts of one step add up to the amount of the box before it. What is missing gets its own red box",
+          "The tree goes three steps down and all the way up",
+          "A customer who got two of the lots stands in the list once, with both",
+          "Trade customers stand first, because they sell it on",
+          "Ticked people leave the list “Not told yet”. Undo brings them back",
+          "The list goes with the lot in the middle, with everything made from it"
+        ],
+        "states": [
+          "Default: a jar that went into a dish of the shop",
+          "one-ingredient: from one ingredient to two products",
+          "who-to-tell: the list",
+          "some-told: only the calls are left",
+          "jars-missing: 3 jars not accounted for",
+          "not-found: what a number looks like"
+        ],
+        "keyboard": [
+          "Enter in the field: traces",
+          "Tab: from lot to lot in the tree",
+          "Enter: puts that lot in the middle",
+          "Arrow keys: between the two tabs"
+        ],
+        "phone": "The tree becomes a list with steps to the right: first where it went, then where it came from.",
+        "a11y": [
+          "The tree is nested lists, so the steps are read out",
+          "A lot is a button named “Trace lot L7118, Chilli noodles”",
+          "After tracing, the focus goes to the title"
+        ],
+        "copy": [
+          "“Came from” and “Went to”, not “backward” and “forward trace”",
+          "“58 jars, sold to 41 customers”",
+          "“3 jars, not accounted for”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Scan the lot, read the steps as a list, call from the list"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The list with a box to tick, for calls from the shop floor"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To the buyers: product, lot number, what to do, and the money back"
+        }
+      ],
+      "alternatives": [
+        "expiring-and-blocked-stock/block-a-batch",
+        "stock-control/stock-history",
+        "production-orders"
+      ],
+      "states": [
+        "default",
+        "one-ingredient",
+        "who-to-tell",
+        "some-told",
+        "jars-missing",
+        "not-found"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "commerce",

@@ -3,7 +3,7 @@
 
 Your tool stands beside every website, follows the page you are on, and keeps what you typed.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs that go over several websites: comparing suppliers, collecting contacts, research, answering from a script.

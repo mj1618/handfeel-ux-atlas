@@ -3,7 +3,7 @@
 
 A locked place with numbered bays. Drag goods in to stop their sale, move them out to end it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and warehouses with a real cage, shelf or fridge for doubtful goods.

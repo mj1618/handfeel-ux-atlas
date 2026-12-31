@@ -3,7 +3,7 @@
 
 Boxes from source to report, joined by lines. Press one to light up all it touches.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before a change to a table, and when a figure looks wrong and people ask where it comes from.

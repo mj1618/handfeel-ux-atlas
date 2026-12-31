@@ -3,8 +3,8 @@
 
 Find out whose side a problem is on and when it will work again, or tell people about it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-pages/one-dot-in-the-footer, status-pages/write-an-update, status-pages/known-problems.
-10 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: system status, status page, uptime page, incident page, service health, outage page, health dashboard, is it down, maintenance page, status page editor, post an incident update, incident updates, manage incidents, incident templates, incident communication, known issues, known problems, known bugs, known issues list, workarounds, bug list, fixed in version, status mark, system status mark, site status, all systems normal, all systems operational, status badge, status dot, status in the footer, status indicator.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: status-pages/one-dot-in-the-footer, status-pages/trouble-at-a-connected-service, status-pages/write-an-update, status-pages/known-problems.
+11 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: system status, status page, uptime page, incident page, service health, outage page, health dashboard, is it down, maintenance page, status page editor, post an incident update, incident updates, manage incidents, incident templates, incident communication, known issues, known problems, known bugs, known issues list, workarounds, bug list, fixed in version, status mark, system status mark, site status, all systems normal, all systems operational, status badge, status dot, status in the footer, status indicator, provider outage, third-party outage, upstream status, upstream problem, external services status, third-party dependency status, linked service is down, provider down, dependency status, payment provider down, vendor outage.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your own team has to tell people what is going on, in a hurry: **Write a status update (editor)** (`write-an-update`). The stage brings a ready text, and the preview shows what customers will read before 312 emails go out.
 - If small faults stay for weeks and support answers the same question every day: **Known problems with a way around** (`known-problems`). People find the way around themselves, and see which version mends it. Not tested yet.
 - If you have a status page, and people should find it and often not need it: **Status mark in the footer** (`one-dot-in-the-footer`). One dot on every page answers most of the question.
+- If a payment, mail or data provider fails and people think that it is you: **Trouble at a connected service** (`trouble-at-a-connected-service`). It marks the one broken connection, and says what still works and what is sent later by itself. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Overall status with component list | The first line | One line in the box | List of last problems | In words, per service | Nothing | Set states, write updates |
 | Status mark in the footer | Three words, on every page | No, one press away | No | One line for all | A status page to lead to | None, it follows the page |
 | Incident timeline page | The title, for one problem | Yes, beside the updates | One line, opens to five | In words | A person writing | Highest: news every 30 minutes |
+| Trouble at a connected service | “At Paylane, not at Harrow” | Yes, with a way around | One line per provider | Not by region | Checks of every provider | Low: checks set it, you confirm |
 | Write a status update (editor) | Not for readers: the team writes it | Part of the ready texts | No | Named in the text | Your own team, signed in | It cuts it to two minutes |
 | Uptime history page | One line on top | One line on top | Best: every day | One line for all | Daily measurements | None, fills itself |
 | Known problems with a way around | Not the question: for small faults | Best: steps for each fault | List of what was mended | Not by region | A person writing, versions | None: for between incidents |
@@ -52,37 +54,42 @@ One dot and a few words in the footer or help menu say whether everything works,
 One problem fills the page: the latest news, what still works, and every update by time. Best for: The hours in which something is broken, and the link in every email, banner and support answer about it. Avoid when: Nothing is wrong, or nobody can write an update at least every half hour. In the test: Made for the hour something is broken: news on the left, what to tell buyers on the right.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/incident-timeline-page.html)
 
-### 4. Write a status update (editor) (`write-an-update`)
+### 4. Trouble at a connected service (`trouble-at-a-connected-service`)
+
+Says that the trouble is at a payment, mail or data provider: a mark on that connection and what still works. Best for: Products that lean on others for payments, emails, maps or data, shown inside the product to signed-in people. Avoid when: The trouble is your own, or nobody can tell yet and you have not looked at your side. Never blame a provider on a guess.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/trouble-at-a-connected-service.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/trouble-at-a-connected-service.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/trouble-at-a-connected-service-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/trouble-at-a-connected-service.html)
+
+### 5. Write a status update (editor) (`write-an-update`)
 
 For the team: choose the stage, adapt the ready text, and see the page as readers will. Best for: Whoever is on duty while something is broken, often not the person who repairs it. Avoid when: The state is set by checks alone and nobody writes. Then there is nothing to edit, but also no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/write-an-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/write-an-update-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/write-an-update.html)
 
-### 5. Uptime history page (`uptime-history-page`)
+### 6. Uptime history page (`uptime-history-page`)
 
 Each service has a row of 90 daily bars; press a day to read what went wrong. Best for: Buyers, auditors and customers with a contract who want to know how reliable you are. Avoid when: It is the first page people reach during a problem, or you have measured for less than about a month. In the test: On a computer the record needs no press: two red bars and the total lost time. Today is a box on top.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/uptime-history-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/uptime-history-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/uptime-history-page.html)
 
-### 6. Known problems with a way around (`known-problems`)
+### 7. Known problems with a way around (`known-problems`)
 
 A list of small faults: who meets each one, what to do until then, and which version mends it. Best for: Software with versions, where some faults stay for weeks and customers can work around them. Avoid when: Something is down now. That needs an incident page with news every half hour.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/known-problems.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/known-problems.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/known-problems-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/known-problems.html)
 
-### 7. Status page with connection check (`status-page-with-connection-check`)
+### 8. Status page with connection check (`status-page-with-connection-check`)
 
 Tests your connection and puts it beside the service status: is it you or them?. Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local. Avoid when: Nearly all trouble is on your own side, or you cannot say what to do when a check fails. In the test: Says "It is us, not you" and shows the proof for both sides. Nothing else answers that question.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/status-page-with-connection-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/status-page-with-connection-check.html)
 
-### 8. Personal service status (`personal-service-status`)
+### 9. Personal service status (`personal-service-status`)
 
 Signed in, it says whether you are affected, and shows only the services you use. Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken. Avoid when: Visitors have no account, or you cannot tell which customers a problem touches. In the test: Speaks about your own shop: how many payments failed, and which buyers to write to.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/personal-service-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/personal-service-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/personal-service-status.html)
 
-### 9. Service status by region (`service-by-region-grid`)
+### 10. Service status by region (`service-by-region-grid`)
 
 A table with services down and regions across; only cells with trouble have colour. Best for: Services that run separately in 3 to 10 regions, sites or data centres. Avoid when: Problems nearly always hit every region at once, or most visitors come on a phone. In the test: Two coloured cells among ticks: where it is broken needs no reading. The rest is one press deeper.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/service-by-region-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/service-by-region-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/service-by-region-grid.html)
 
-### 10. Planned maintenance calendar (`planned-maintenance-calendar`)
+### 11. Planned maintenance calendar (`planned-maintenance-calendar`)
 
 Coming work in a month calendar, with what stops, how long, and Add to calendar. Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones. Avoid when: You have planned work less than about once a month, or can do it without stopping anything. In the test: Best for the night of the sale, but a roundabout place to learn why paying fails now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/planned-maintenance-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/previews/planned-maintenance-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/status-pages/planned-maintenance-calendar.html)
@@ -103,6 +110,7 @@ Coming work in a month calendar, with what stops, how long, and Add to calendar.
 - Redrawing the whole page at every check or press. It folds up the update somebody is reading. Change only the part that is new.
 - A list of known problems that nobody tidies. Move an entry to Mended on the day the version comes out, and say who already has it.
 - A mark in the footer that stays green because it asks the servers that are down. Show “Status not known” when no answer comes.
+- Blaming a provider before you have checked your own side. Say “we do not know yet” and by when you will.
 
 ## Test results
 

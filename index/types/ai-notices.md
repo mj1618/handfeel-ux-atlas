@@ -4,7 +4,7 @@
 Say how far an AI answer can be trusted, why it failed and what it will not do.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: AI caveat, AI can make mistakes, AI disclosure, AI transparency notice, AI error state, model overloaded, rate limit message, fallback model, confidence score, certainty, uncertain words, token alternatives, capability notice, guardrail message, policy block, incognito chat, temporary chat, automated decision, explanation of a decision, explainability panel, right to explanation, adverse action notice, why was I declined.
+10 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: AI caveat, AI can make mistakes, AI disclosure, AI transparency notice, AI error state, model overloaded, rate limit message, fallback model, confidence score, certainty, uncertain words, token alternatives, capability notice, guardrail message, policy block, incognito chat, temporary chat, automated decision, explanation of a decision, explainability panel, right to explanation, adverse action notice, why was I declined, context compaction divider, conversation compacted, context summarised, memory shortened, memory compressed, chat summary marker, the AI forgot.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the AI must say no: rules, rights, risky advice: **AI refusal message** (`ai-refusal-message`). A bare no ends the work. This one says why and offers what is possible, or a person.
 - If people ask about private things, or on a shared account: **Private AI chat** (`private-ai-chat`). They know before the first word that nothing is kept, and see it all the time.
 - If a computer decided about a person: a loan, a price, a job, an account: **Automatic decision explained** (`decision-explained`). They learn the reasons, what would change them, and how to reach a person.
+- If chats or agent runs get so long that early messages are summed up: **Line where the AI shortened its memory** (`memory-shortened-here`). People see from where the AI only knows a summary, and put a lost fact back.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI refusal message | What it will not do | After such a question | Take the way on, ask a person | Read | Medium: a way on per rule |
 | What this AI can and cannot do | What it is for, and not | Before the first question | Press a line to try it | Read once | Small |
 | Private AI chat | Nothing is kept | The whole chat | Switch on, keep, leave | Seen all the time | Medium: must be true everywhere |
+| Line where the AI shortened its memory | From here up, only a summary | After the chat was full | Read it, put facts back | Read when something is forgotten | Medium: summary and lost facts |
 | Uncertain words marked in the text | Which words are doubtful | In the text | Choose another reading | Read, it is in the way | Large: needs odds per word |
 
 ## Options
@@ -75,7 +77,12 @@ Two lists before the first question: what it does well, to try at once, and what
 Switched on before you start: the page looks different, and the chat is not saved or remembered. Best for: General assistants, shared accounts, personal questions at work. Avoid when: Records must be kept by law, or you cannot promise it for every part of the system.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/private-ai-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/private-ai-chat.html)
 
-### 9. Uncertain words marked in the text (`uncertain-words-marked`)
+### 9. Line where the AI shortened its memory (`memory-shortened-here`)
+
+A line in the chat: above it the AI knows only a summary. Open it to put a lost fact back. Best for: Long chats and long runs of an agent, where early instructions still matter. Avoid when: Chats are short. Then the limit is never reached.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/memory-shortened-here.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/memory-shortened-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/memory-shortened-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/memory-shortened-here.html)
+
+### 10. Uncertain words marked in the text (`uncertain-words-marked`)
 
 Doubtful words are shaded in the text. Press one to choose another reading or type it. Best for: Transcripts, scans turned into text, translations, notes from calls. Avoid when: The doubt is about facts, not words; then use a confidence label.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/uncertain-words-marked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/uncertain-words-marked.html)
@@ -98,9 +105,10 @@ Doubtful words are shaded in the text. Press one to choose another reading or ty
 - Turning an ordinary chat into a private one after it has started. What was said is already saved.
 - A decision without its reasons: “You do not meet our criteria”. Name the facts, the limit and what would change it.
 - “Ask a person” that leads to the same computer. A named person has to look, with a day for the answer.
+- Shortening the memory in silence. People repeat themselves and think the AI is broken.
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Controls for AI agents](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md), [AI video and music makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [AI mode and model controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Controls for AI agents](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md), [AI video and music makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-notices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.json

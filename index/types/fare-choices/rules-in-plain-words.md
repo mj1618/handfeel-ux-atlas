@@ -3,7 +3,7 @@
 
 Can I change, cancel, not turn up? A short answer with its cost, before and after you leave.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The fare step, the booking page and help pages of airlines, railways, coaches and hotels.
@@ -82,3 +82,4 @@ No table: each question is a block with “Before you leave” and “After you 
 
 - [Fare comparison columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-comparison-columns.md): Light, Standard and Flex side by side, with the same rows in each. Choose a column.
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Hold the price while you decide](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/hold-the-price.md): Keep today’s price for a day free, or for 3 or 7 days for a small fee, and buy later.

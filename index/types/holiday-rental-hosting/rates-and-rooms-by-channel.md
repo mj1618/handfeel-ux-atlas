@@ -3,7 +3,7 @@
 
 Kinds of room down, days across: rooms left on top, below it the price on each website.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small hotels, hostels and guest houses that sell the same rooms on several websites.

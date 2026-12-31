@@ -3,7 +3,7 @@
 
 Says that applications are closed, and shows the day they open again, large.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses, grants, schools, calls for papers and job rounds that come back
@@ -77,4 +77,5 @@ The same order. The calendar button fills the width; the phone number calls.
 - [Waiting list: leave your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/waiting-list-email.md): One email field instead of the form. You get a number, or a message when it opens.
 - [Removed content page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/page-gone.md) in Error and no-access pages: Says what was here, who removed it, when and why, and opens what replaced it.
 - [Add to calendar button](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/add-to-calendar.md) in Event pages: One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Branch closing: where to go instead](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/branch-closing-where-to-go.md): The last day and the reason, then for each thing you did there the nearest place that still does it.
 - Alternative to [Late application by request](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/late-application-request.md): Closed, but you can ask. If they say yes, the form opens for you alone until a new date.

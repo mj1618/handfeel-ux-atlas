@@ -3,8 +3,8 @@
 
 Sign in and get to today’s work, or back to what you had open.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: app-home-pages/greeting-and-agenda, app-home-pages/seller-day, app-home-pages/developer-start-page, app-home-pages/choose-what-opens-first, app-home-pages/new-tab-page.
-13 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: home after sign-in, start page, welcome page, workspace home, my work page, launchpad, app home, logged-in homepage, personal home, recents page, app launcher, getting started page, activity feed home, drafts, unfinished work page, welcome banner, greeting header, good morning page, daily agenda, today page, seller home page, seller dashboard, host dashboard, merchant home page, shop owner home, start page setting, landing page, default landing page, home screen choice, default view, default page, open last page, edit home layout, developer home, developer dashboard, developer portal home, API dashboard, first call page, new tab page, browser start page, speed dial page, most visited tiles, top sites, private window start page, incognito page, browser home page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: app-home-pages/greeting-and-agenda, app-home-pages/seller-day, app-home-pages/developer-start-page, app-home-pages/what-fits-this-moment, app-home-pages/choose-what-opens-first, app-home-pages/new-tab-page.
+14 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: home after sign-in, start page, welcome page, workspace home, my work page, launchpad, app home, logged-in homepage, personal home, recents page, app launcher, getting started page, activity feed home, drafts, unfinished work page, welcome banner, greeting header, good morning page, daily agenda, today page, seller home page, seller dashboard, host dashboard, merchant home page, shop owner home, start page setting, landing page, default landing page, home screen choice, default view, default page, open last page, edit home layout, developer home, developer dashboard, developer portal home, API dashboard, first call page, new tab page, browser start page, speed dial page, most visited tiles, top sites, private window start page, incognito page, browser home page, at a glance, smartspace, suggestion strip, personal suggestions, suggestions bar, contextual card, next up card, time to leave, proactive suggestions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come back to the same files, projects or records for days: **Recent and starred** (`recent-and-starred`). The last thing is one large button, on a phone without scrolling. A late task costs one press more than on a page with tasks.
 - If people are given tasks with dates: **My work today** (`my-work-today`). One list in the order of the day answers "what now?", and most tasks are ticked off on the page. It needs due dates that are kept.
 - If the day is shaped by meetings, and people start it on this page: **Greeting with today’s agenda** (`greeting-and-agenda`). It says how full the day is, until when they are free and who waits, before any list. With few meetings, take My work today.
+- If people open the app on the way, and need another thing each time: **What fits this moment** (`what-fits-this-moment`). The ticket, the room or tomorrow’s first meeting is on top without a search. When nothing fits, it is gone.
 - If there is no single reason to come, and roles differ: **Widget home** (`widget-home`). Late tasks, changes and recent things are all in sight without scrolling on a computer. On a phone it is a long page.
 - If the account is new and does not work yet: **Set-up guide as home** (`set-up-guide-as-home`). The next step is open and says what to do. Hand over to another layout as soon as it is done, because on a phone daily work is far below the steps.
 - If there are thousands of records and people know the name: **Search-first home** (`search-first-home`). People type at once and pick, without a press. It is a weak place to see what is late or what others changed.
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | App launcher tiles | Fair: three links at the end | Good: counts lead to the thing | Only that a question waits | Strong: shows what exists | One count per app | Good: large targets, no bottom bar | Not shown |
 | Team activity feed | Fair: at the side | Fair: at the side | Best: answered on the page | Weak: only the projects followed | Changes written as sentences | Fair: own work far below | Not shown |
 | Start page for developers | Not shown, search or menu | Errors first, with the repair | Only versions that end | Best: key, example, live answer | Calls logged with their errors | Fair: to look, not to code | Not shown |
+| What fits this moment | Fair: a list below | Fair: only if it fits now | Not shown | Weak: nothing to know yet | Calendar and, better, the place | Best: made for it | Not shown |
 | Start page setting | Best with “last page” | As good as the chosen page | As good as the chosen page | Good: page for the role | One page for each role | Strong: its own choice there | As good as the chosen page |
 | New tab page | Good: sites used most | Not shown | Not shown | Weak: only the search field | Only this browser, no server | Strong: large tiles in reach | Not shown |
 
@@ -98,12 +100,17 @@ Shows what your colleagues changed since your last visit, by project. Best for: 
 First your key and one example to run. Once it works: errors to repair and recent calls. Best for: Products with an interface for programmers: payments, messages, data, shops. Avoid when: Few customers connect anything: a page in the settings with keys is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/developer-start-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/developer-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/developer-start-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/developer-start-page.html)
 
-### 12. Start page setting (`choose-what-opens-first`)
+### 12. What fits this moment (`what-fits-this-moment`)
+
+One line on top changes with the hour and the place: train, meeting, pass, tomorrow. Best for: Phones first: travel, calendar, events and work apps that people open on the way. Avoid when: You know neither the calendar nor the place, or people sit at one desk all day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/what-fits-this-moment.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/what-fits-this-moment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/what-fits-this-moment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/what-fits-this-moment.html)
+
+### 13. Start page setting (`choose-what-opens-first`)
 
 Choose which page opens after sign-in: the one for your role, the last one, or always the same. Best for: Products with several main areas, where people in sales, accounts and projects each live in another one. Avoid when: There is one obvious first page, or fewer than four pages to choose from.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/choose-what-opens-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/choose-what-opens-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/choose-what-opens-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/choose-what-opens-first.html)
 
-### 13. New tab page (`new-tab-page`)
+### 14. New tab page (`new-tab-page`)
 
 Opens with every new tab: one search field, the sites you use most and your own links. Best for: Browsers, extensions, and a company’s start page on work computers. Avoid when: It is the home of one product. People expect their work there, not the web.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/new-tab-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/new-tab-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/previews/new-tab-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/app-home-pages/new-tab-page.html)
@@ -127,6 +134,7 @@ Opens with every new tab: one search field, the sites you use most and your own 
 - A chosen start page that no longer exists ends in an error after sign-in. Open the page for the role and say why.
 - A page for developers that opens with empty charts. Until the first call works, show the key, one example and nothing else.
 - A new tab page that loads news first. People open a tab to go somewhere, dozens of times a day.
+- A clever line that is always there, also when it has nothing to say. People stop reading it within a week.
 
 ## Test results
 

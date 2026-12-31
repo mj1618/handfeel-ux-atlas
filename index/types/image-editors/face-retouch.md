@@ -3,7 +3,7 @@
 
 Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team pages, profile photos, school and wedding photographers

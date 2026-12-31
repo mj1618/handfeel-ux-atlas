@@ -3,8 +3,8 @@
 
 Add a product with its pictures, price and versions, keep it right, and stop selling it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-editors/missing-before-it-goes-live, product-editors/stop-selling-a-product.
-9 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: product form, add product, edit product, new item, variant editor, variant matrix, SKU matrix, size and colour grid, listing editor, create listing, item editor, catalogue editor, product options, duplicate product, quick add product, product from photo, discontinue product, retire product, phase out, end of life, last time buy, product obsolescence, product data completeness, completeness score, PIM score, catalogue health, missing attributes, channel readiness.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-editors/kit-from-parts, product-editors/missing-before-it-goes-live, product-editors/stop-selling-a-product.
+10 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: product form, add product, edit product, new item, variant editor, variant matrix, SKU matrix, size and colour grid, listing editor, create listing, item editor, catalogue editor, product options, duplicate product, quick add product, product from photo, discontinue product, retire product, phase out, end of life, last time buy, product obsolescence, product data completeness, completeness score, PIM score, catalogue health, missing attributes, channel readiness, kit builder, bundle, product bundle, composite item, gift set, bill of materials for a kit, set of products.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the new product is almost the same as one you have: next season, another flavour or pack size: **Duplicate and edit the differences** (`copy-and-change`). People fill in only what must differ, and the old name is found where it was left in the new text.
 - If products are sold in several places and some fields are still empty: **Product completeness by channel** (`missing-before-it-goes-live`). It goes over all products, and the missing fields are filled in the list itself.
 - If a product ends, while there is still stock, a set or an order that uses it: **Discontinue a product** (`stop-selling-a-product`). Everything that still uses it is on one page, with what shoppers see instead.
+- If several products are sold together under one price: **Kit made from parts** (`kit-from-parts`). You add parts and numbers, and stock and cost follow from them.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick add product | A name and a price | Seconds | None | Unfinished drafts | Small form over the list | Low |
 | Product editor with live preview | The shop page | Minutes | Few | Preview differs from shop | Two tabs | High: a true preview |
 | Step-by-step product form | The category | Several minutes | Some, in one step | Wrong category | One step per screen | High: fields per category |
+| Kit made from parts | Products you already have | A minute or two | None | One part missing stops it | Good, result under the list | Medium: stock from the parts |
 | Product from photo | A photo | Under a minute | One | Wrong but believable details | Best place for it | High: image recognition |
 | Duplicate and edit the differences | A similar product | A minute or two | Copied, then thinned out | Meaning that no word shows | Good, old value above | Medium |
 | Product completeness by channel | All products at once | Seconds per gap | Not shown | Filled in without care | Good, gaps only | Medium: rules per channel |
@@ -60,22 +62,27 @@ The form on the left, the shop page on the right. It changes while you type. Bes
 Choose the category first. It decides which details the next steps ask for. Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps. Avoid when: The same people add products every day, or every product needs the same few fields. In the test: Patient and safe, but slow. Nobody can forget a detail, and the fee is clear before anything is sent.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/category-first-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/category-first-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/category-first-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/category-first-steps.html)
 
-### 6. Product from photo (`photo-first`)
+### 6. Kit made from parts (`kit-from-parts`)
+
+Add products and how many of each; the scarcest part says how many kits you can sell. Best for: Gift sets, starter packs, tool kits and hampers put together when they are ordered. Avoid when: Kits that are packed in advance and have their own stock.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/kit-from-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/kit-from-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/kit-from-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/kit-from-parts.html)
+
+### 7. Product from photo (`photo-first`)
 
 Drop photos in. Each becomes a filled-in draft that you correct and put on sale. Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway. Avoid when: A supplier already sends exact data, or a wrong detail is dangerous: medicine, parts, food. In the test: Correcting instead of writing. It says what it does not know, which makes the rest easier to believe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/photo-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/photo-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/photo-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/photo-first.html)
 
-### 7. Duplicate and edit the differences (`copy-and-change`)
+### 8. Duplicate and edit the differences (`copy-and-change`)
 
 New idea, not seen in a product yet. Copy a similar product, then see what must differ and what still fits the old one. Best for: Ranges: the same shirt with long sleeves, next season, another flavour or pack size. Avoid when: Only the colour or size differs. Then it is a version of the same product, not a new one. In the test: Like a colleague reading over your shoulder. For a close relative it is quick; for a different thing it is work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/copy-and-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/copy-and-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/copy-and-change.html)
 
-### 8. Product completeness by channel (`missing-before-it-goes-live`)
+### 9. Product completeness by channel (`missing-before-it-goes-live`)
 
 A table shows what each product still lacks for each sales channel; fill it in right there. Best for: Shops with many products that also sell in a store, on a marketplace or through resellers. Avoid when: You sell in one place and have a few dozen products. A checklist in the product editor is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/missing-before-it-goes-live.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/missing-before-it-goes-live.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/missing-before-it-goes-live-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/missing-before-it-goes-live.html)
 
-### 9. Discontinue a product (`stop-selling-a-product`)
+### 10. Discontinue a product (`stop-selling-a-product`)
 
 Choose when it ends and what replaces it, and settle everything that still uses it. Best for: Shops and wholesalers that end products while stock, orders or sets still depend on them. Avoid when: Nothing was ever sold and nothing is in stock. Then Archive in the menu of the product is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/stop-selling-a-product.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/stop-selling-a-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/previews/stop-selling-a-product-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/product-editors/stop-selling-a-product.html)
@@ -95,6 +102,7 @@ Choose when it ends and what replaces it, and settle everything that still uses 
 - Dragging as the only way to order pictures.
 - One score for all channels. 80% says nothing: name what is missing, and for which channel.
 - Hiding a product at once while a set, a purchase order or a discount still uses it.
+- Typing a stock number for a kit. It has to come from the parts.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 A list of what people can book, each with length, price and a switch, beside what customers see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, clinics, consultants, trades and studios that offer more than one kind of appointment.
@@ -92,3 +92,4 @@ Two views with a switch on top: Services and What patients see. In the list, len
 - [Services section with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - Alternative to [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/cancellation-policy-editor.md) in Booking payment, extras and rules: Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
+- Alternative to [Session template with slots by visit type](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/slots-by-visit-type.md): Say what each part of a half day is for: which visit, from when it opens, and how many extra people.

@@ -3,7 +3,7 @@
 
 A searchable list of all figures: meaning, formula and who looks after each one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with more than about ten figures and more than one report

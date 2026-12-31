@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare a 3D print (slicer)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.app { height: 100%; min-height: 640px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 348px; background: var(--surface); }
+.left { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--bg); min-width: 0; } .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 12px 16px; min-height: 36px; }
+.view { position: relative; min-height: 0; min-width: 0; } .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } .view canvas:active { cursor: grabbing; }
+.lay { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 10px 20px 16px; } .lay output { grid-column: 1 / -1; font-variant-numeric: tabular-nums; } .lay output b { font-weight: 600; } .lay .ui-range { grid-column: 1 / -1; }
+.side { border-left: 1px solid var(--line); min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .scroll { overflow: auto; padding: 20px; display: grid; gap: 22px; align-content: start; } .foot { border-top: 1px solid var(--line); padding: 14px 20px; }
+.side h2 { font-size: var(--fs-16); line-height: 24px; } .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.ms { list-style: none; margin: 0 -8px; padding: 0; } .ms button.m { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; line-height: 20px; } .ms button.m:hover { background: var(--wash-1); } .ms button.m[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-medium); } .ms button.m:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .ms small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; } .ms .no { grid-column: 1 / -1; color: var(--bad); font-size: var(--fs-13); font-weight: 400; }
+.warn { display: grid; gap: 10px; } .warn .ui-row { flex-wrap: wrap; } .set { display: grid; gap: 16px; } .set .ui-label { display: flex; justify-content: space-between; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.time { font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .parts { width: 100%; border-collapse: collapse; } .parts td, .parts th { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; } .parts th { text-align: left; } .parts tr:first-child th, .parts tr:first-child td { font-size: var(--fs-13); color: var(--text-muted); padding-top: 0; } .parts label { display: flex; gap: 10px; align-items: center; cursor: pointer; } .parts i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+@media (max-width: 860px) { .app { height: auto; grid-template: auto auto / minmax(0, 1fr); } .left { grid-template-rows: auto 340px auto; } .side { border: 0; border-top: 1px solid var(--line); display: block; } .scroll { padding: 16px 16px 96px; overflow: visible; } .foot { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--surface); padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="left" aria-label="Plate"><div class="bar"><span class="ui-segment" role="group" aria-label="Step" id="step"><button type="button" aria-pressed="true" data-value="prepare">Prepare</button><button type="button" aria-pressed="false" data-value="preview">Preview</button></span><div class="ui-row" id="acts"><button class="ui-btn ui-btn--icon" type="button" data-do="turn" data-ui-tip="Turn 45°"><i data-ui-icon="refresh"></i></button><button class="ui-btn ui-btn--icon" type="button" data-do="copy" data-ui-tip="Copy"><i data-ui-icon="copy"></i></button><button class="ui-btn ui-btn--icon" type="button" data-do="gone" data-ui-tip="Remove"><i data-ui-icon="trash"></i></button><button class="ui-btn" type="button" data-do="tidy">Arrange all</button></div></div>
+    <div class="view" id="view"><canvas id="cv" role="img" aria-label="Print plate with the models"></canvas></div>
+    <div class="lay" id="lay" hidden><output id="layt"></output><input class="ui-range" type="range" id="layer" min="1" aria-label="Layer"></div></section>
+  <aside class="side" aria-label="Print">
+    <div class="scroll" id="prep">
+      <section><div class="hd"><h2>Models</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="add"><i data-ui-icon="plus sm"></i>Add</button></div><ul class="ms" id="ms"></ul></section>
+      <div class="warn" id="warn"></div>
+      <section><div class="hd"><h2>Print settings</h2><span class="ui-segment" role="group" aria-label="How many settings" id="level"><button type="button" aria-pressed="true" data-value="few">Simple</button><button type="button" aria-pressed="false" data-value="all">All</button></span></div>
+        <div class="set"><div class="ui-field"><label class="ui-label" for="mat">Material</label><span class="ui-select"><select id="mat"><option value="pla">PLA, clay red</option><option value="petg">PETG, clay red</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="q">Quality</label><span class="ui-select"><select id="q"><option value="0.3">Fast, 0.3 mm layers</option><option value="0.2">Normal, 0.2 mm layers</option><option value="0.1">Fine, 0.1 mm layers</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="fill"><span>Filling</span><span class="ui-num" id="fillv"></span></label><input class="ui-range" type="range" id="fill" min="0" max="100" step="5"></div>
+          <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sup"><span class="ui-choice__text"><span>Supports</span><span class="ui-small ui-muted">Under parts that hang in the air</span></span></label>
+          <div class="set" id="more" hidden><div class="ui-field"><label class="ui-label" for="walls">Walls</label><span class="ui-select"><select id="walls"><option value="2">2 lines, 0.9 mm</option><option value="3">3 lines, 1.4 mm</option><option value="4">4 lines, 1.8 mm</option></select></span></div><div class="two"><div class="ui-field"><label class="ui-label" for="t1">Nozzle</label><div class="ui-control"><input class="ui-input ui-input--num" id="t1" inputmode="numeric"><span class="ui-control__affix">°C</span></div></div><div class="ui-field"><label class="ui-label" for="t2">Plate</label><div class="ui-control"><input class="ui-input ui-input--num" id="t2" inputmode="numeric"><span class="ui-control__affix">°C</span></div></div></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="brim"><span class="ui-choice__text"><span>Wider first layer (brim)</span><span class="ui-small ui-muted">Holds small feet on the plate</span></span></label></div></div></section>
+    </div>
+    <div class="scroll" id="prev" hidden></div>
+    <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go"></button></div>
+  </aside>
+</main>
+<div class="ui-menu" id="add" popover aria-label="Add a model"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Print on Workshop printer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="ask-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" type="button" id="start">Start printing</button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), cv = $('cv'), cx = cv.getContext('2d'), PLATE = 180, box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  const ring = [[0, 0], [26, 0], [26, 20], [18, 20], [18, 16], [22, 16], [22, 4], [4, 4], [4, 16], [8, 16], [8, 20], [0, 20]];
+  /* Each model says what a cut at height z looks like. hang: where it starts in the air */
+  const M = {
+    stand: { n: 'Phone stand', w: 70, d: 72, h: 90, cut: (z) => (z < 6 ? [box(0, 0, 70, 72)] : [box(0, 24 - (z - 6) * .24, 70, 9), ...(z < 15 ? [box(0, 64, 70, 8)] : [])]) },
+    hook: { n: 'Headphone hook', w: 30, d: 60, h: 80, cut: (z) => [z >= 50 && z < 58 ? box(0, 0, 30, 60) : box(0, 0, 30, 7), ...(z >= 58 && z < 70 ? [box(0, 53, 30, 7)] : [])], hang: { z: 50, at: [0, 7, 30, 53] }, flat: 'hookflat' },
+    hookflat: { n: 'Headphone hook', w: 80, d: 60, h: 30, cut: () => [[[0, 0], [80, 0], [80, 7], [58, 7], [58, 53], [70, 53], [70, 60], [50, 60], [50, 7], [0, 7]]] },
+    clip: { n: 'Cable clip', w: 26, d: 20, h: 12, cut: () => [ring] } };
+  const MAT = { pla: [1.24, 215, 60, 1], petg: [1.27, 240, 85, 1.25] }, NAMES = { wall: 'Walls', fill: 'Filling', sup: 'Supports', brim: 'Brim' };
+  let s, seq = 0, sliced = null, busy = false, pal = {};
+  const cur = () => s.items.find((i) => i.id === s.on), turnP = ([x, y], it) => { const m = M[it.k], a = it.r * Math.PI / 180, u = x - m.w / 2, v = y - m.d / 2; return [it.x + u * Math.cos(a) - v * Math.sin(a), it.y + u * Math.sin(a) + v * Math.cos(a)]; };
+  const ground = (it) => { const m = M[it.k]; return box(0, 0, m.w, m.d).map((p) => turnP(p, it)); }, ext = (it) => { const g = ground(it), xs = g.map((p) => p[0]), ys = g.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+  const off = (it) => { const e = ext(it); return e[0] < 0 || e[1] < 0 || e[2] > PLATE || e[3] > PLATE; }, meets = (a, b) => { const p = ground(a), q = ground(b); return [p, q].every((g) => g.every((c, i) => { const n = g[(i + 1) % 4], ax = [n[1] - c[1], c[0] - n[0]], sp = (o) => { const v = o.map((r) => r[0] * ax[0] + r[1] * ax[1]); return [Math.min(...v), Math.max(...v)]; }, [l, h] = sp(p), [k, j] = sp(q); return h > k && j > l; })); };
+  const wrong = (it) => (off(it) ? 'Hangs over the edge of the plate' : s.items.some((o) => o !== it && meets(o, it)) ? 'Touches another model' : ''), hangs = () => s.items.filter((i) => M[i.k].hang), z2 = () => Math.max(0, ...s.items.map((i) => M[i.k].h));
+  const area = (p) => Math.abs(p.reduce((a, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return a + x * v - u * y; }, 0)) / 2, rim = (p) => p.reduce((a, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return a + Math.hypot(u - x, v - y); }, 0);
+  const strips = (m) => { const [x, y, w, y2] = m.hang.at, o = []; for (let i = x + 1; i < x + w; i += 5) o.push(box(i, y + 1, 1, y2 - y - 1)); return o; };
+  /* Time and weight from the cuts, so every setting changes them */
+  function slice() {
+    const vol = { wall: 0, fill: 0, sup: 0, brim: 0 }, lh = +s.q, mat = MAT[s.mat], ww = s.walls * .45;
+    for (const it of s.items) { const m = M[it.k]; for (let z = .5; z < m.h; z++) { for (const p of m.cut(z)) { const a = area(p), w = Math.min(a, rim(p) * ww); vol.wall += w; vol.fill += (a - w) * (z < 1 || z > m.h - 1 ? 1 : s.fill / 100); } } if (m.hang && s.sup) vol.sup += strips(m).reduce((a, p) => a + area(p), 0) * m.hang.z * .7; if (s.brim) vol.brim += rim(m.cut(0)[0]) * 5 * .2; }
+    const speed = { 0.1: 3.2, 0.2: 7, 0.3: 10 }[s.q], layers = Math.round(z2() / lh), out = { layers, lh, rows: [], g: 0, sec: layers * 3 }; for (const k in vol) if (vol[k]) { const g = vol[k] / 1000 * mat[0], sec = vol[k] / speed * mat[3] * (k === 'wall' ? 1.5 : 1); out.rows.push([k, sec, g]); out.g += g; out.sec += sec; } return out;
+  }
+  const rest = (p) => p.layers * 3;
+  const time = (t) => { const m = Math.max(1, Math.round(t / 60)), h = Math.floor(m / 60); return h ? `${h} h ${m % 60} min` : `${m} min`; };
+  /* ---- drawing: slices from the plate up, seen from above and turned by the pointer ---- */
+  let K = 1, OX = 0, OY = 0; const sp = Math.sin(.62), cp = Math.cos(.62);
+  const pro = (x, y, z) => { const a = s.yaw, u = x - PLATE / 2, v = y - PLATE / 2; return [OX + (u * Math.cos(a) - v * Math.sin(a)) * K, OY + (u * Math.sin(a) + v * Math.cos(a)) * sp * K - z * cp * K]; }, deep = (x, y) => (x - PLATE / 2) * Math.sin(s.yaw) + (y - PLATE / 2) * Math.cos(s.yaw);
+  const path = (ps) => { cx.beginPath(); ps.forEach((p, i) => (i ? cx.lineTo(...p) : cx.moveTo(...p))); cx.closePath(); };
+  function prism(ps, z, dz, col, line) { /* sides that face us, far ones first, then the top */
+    const n = ps.length, turn = ps.reduce((a, [x, y], i) => { const [u, v] = ps[(i + 1) % n]; return a + x * v - u * y; }, 0) > 0 ? 1 : -1;
+    ps.map((a, i) => [a, ps[(i + 1) % n]]).filter(([a, b]) => { const nx = (b[1] - a[1]) * turn, ny = (a[0] - b[0]) * turn; return nx * Math.sin(s.yaw) + ny * Math.cos(s.yaw) > 0; }).sort((p, q) => deep((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2) - deep((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2)).forEach(([a, b]) => {
+      const nx = (b[1] - a[1]) * turn, ny = (a[0] - b[0]) * turn, l = Math.hypot(nx, ny), side = (nx * Math.cos(s.yaw) - ny * Math.sin(s.yaw)) / l; path([pro(...a, z), pro(...b, z), pro(...b, z + dz), pro(...a, z + dz)]); cx.fillStyle = cx.strokeStyle = col(-.12 - .07 * side); cx.fill(); cx.lineWidth = .6; cx.stroke(); });
+    path(ps.map((p) => pro(...p, z + dz))); cx.fillStyle = col(0); cx.fill(); if (line) { cx.strokeStyle = line; cx.lineWidth = 1; cx.stroke(); }
+  }
+  const tone = (L, C, H) => (d) => `oklch(${(L + d).toFixed(3)} ${C} ${H})`, CLAY = tone(.68, .115, 45), RED = tone(.62, .2, 25), GREY = tone(.8, .012, 60), SUP = tone(.84, .07, 235);
+  function colours() { const g = getComputedStyle(document.documentElement); ['surface', 'border', 'text', 'accent', 'text-muted', 'bad'].forEach((k) => { pal[k] = g.getPropertyValue('--' + k).trim(); }); }
+  function draw() {
+    if (!s) return; const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio); if (!r.width) return; if (cv.width !== Math.round(r.width * dpr)) cv.width = Math.round(r.width * dpr); if (cv.height !== Math.round(r.height * dpr)) cv.height = Math.round(r.height * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, r.width, r.height);
+    K = Math.min(r.width / 232, r.height / 232); OX = r.width / 2; OY = r.height / 2 + 34 * K; const prev = s.step === 'preview' && sliced, top = prev ? s.layer * sliced.lh : 1e9;
+    path(box(0, 0, PLATE, PLATE).map((p) => pro(...p, 0))); cx.fillStyle = pal.surface; cx.fill(); cx.strokeStyle = pal['text-muted']; cx.lineWidth = 1.5; cx.stroke(); cx.lineWidth = 1; cx.strokeStyle = pal.border; for (let i = 20; i < PLATE; i += 20) { cx.beginPath(); cx.moveTo(...pro(i, 0, 0)); cx.lineTo(...pro(i, PLATE, 0)); cx.moveTo(...pro(0, i, 0)); cx.lineTo(...pro(PLATE, i, 0)); cx.stroke(); }
+    [...s.items].sort((a, b) => deep(a.x, a.y) - deep(b.x, b.y)).forEach((it) => {
+      const m = M[it.k], bad = !prev && wrong(it), col = bad ? RED : prev ? GREY : CLAY, on = !prev && it.id === s.on, h = Math.min(m.h, top), dz = 1, T = (p) => p.map((q) => turnP(q, it));
+      if (on) { path(ground(it).map(([x, y]) => pro(x, y, 0))); cx.strokeStyle = pal.accent; cx.lineWidth = 3; cx.setLineDash([6, 4]); cx.stroke(); cx.setLineDash([]); }
+      if (s.brim && prev && s.show.brim) { const e = box(-5, -5, m.w + 10, m.d + 10); prism(T(e), 0, .3, tone(.86, .1, 95)); }
+      for (let z = 0; z < h; z += dz) {
+        const t = Math.min(dz, h - z), last = z + dz >= h, ps = m.cut(z + .01).map(T).sort((a, b) => deep(...a[0]) - deep(...b[0])), sup = m.hang && s.sup && (!prev || s.show.sup) && z < m.hang.z ? strips(m).map(T).sort((a, b) => deep(...a[0]) - deep(...b[0])) : [];
+        const air = m.hang && !s.sup && z >= m.hang.z && z < m.hang.z + 2; if (!prev || s.show.wall || last) ps.forEach((p) => prism(p, z, t, air ? RED : col, last || !m.cut(z + dz + .01).length ? (on ? pal.accent : pal['text-muted']) : null)); sup.forEach((p) => prism(p, z, t, SUP));
+        if (prev && last && top < m.h + .01) ps.forEach((p) => { /* the layer being looked at: walls outside, filling inside */
+          cx.save(); path(p.map((q) => pro(...q, h))); cx.fillStyle = pal.surface; cx.fill(); cx.clip(); if (s.show.fill) { cx.strokeStyle = pal.fill; cx.lineWidth = 1.3; const gap = s.fill ? Math.max(1.4, 4 / (s.fill / 20)) : 1e9, e = p.reduce((a, q) => [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[0]), Math.max(a[3], q[1])], [999, 999, -999, -999]), odd = s.layer % 2; for (let i = -(e[3] - e[1]); i < e[2] - e[0] + (e[3] - e[1]); i += gap) { cx.beginPath(); const H = e[3] - e[1]; cx.moveTo(...pro(e[0] + i, odd ? e[1] : e[3], h)); cx.lineTo(...pro(e[0] + i + H, odd ? e[3] : e[1], h)); cx.stroke(); } } if (s.show.wall) { path(p.map((q) => pro(...q, h))); cx.strokeStyle = pal.wall; cx.lineWidth = 2 * s.walls * .45 * K; cx.stroke(); } cx.restore(); });
+      } });
+  }
+  /* ---- panels ---- */
+  function panel() {
+    const prev = s.step === 'preview', n = s.items.length, bad = s.items.some(wrong), air = hangs(); $('step').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.step)); $('prep').hidden = prev; $('prev').hidden = $('lay').hidden = !prev; $('acts').style.visibility = prev ? 'hidden' : ''; $('acts').querySelectorAll('.ui-btn--icon').forEach((b) => { b.disabled = !cur(); }); $('acts').lastElementChild.disabled = !n;
+    $('ms').innerHTML = s.items.map((i) => { const m = M[i.k], w = wrong(i); return `<li><button class="m" type="button" data-id="${i.id}" aria-pressed="${i.id === s.on}"><span>${m.n}</span><small>${m.w} × ${m.d} × ${m.h} mm</small>${w ? `<span class="no">${w}</span>` : ''}</button></li>`; }).join('') || '<li class="ui-muted" style="padding:8px">Nothing on the plate yet. Add a model.</li>';
+    $('warn').hidden = !air.length || s.sup; const w = air.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Part of the ${M[air[0].k].n.toLowerCase()} hangs in the air</p><p>It would sag, 46 mm without anything below.</p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" type="button" data-do="flat">Lay it flat</button><button class="ui-btn ui-btn--sm" type="button" data-do="hold">Add supports</button></div></div></div>` : ''; if ($('warn').innerHTML !== w) $('warn').innerHTML = w;
+    $('more').hidden = s.level === 'few'; ['mat', 'q', 'walls'].forEach((k) => { $(k).value = s[k]; }); $('fill').value = s.fill; $('fillv').textContent = s.fill + '%'; $('sup').checked = s.sup; $('brim').checked = s.brim;
+    const g = $('go'); g.disabled = busy || !n || bad; g.textContent = prev ? 'Print' : 'Slice'; $('step').lastElementChild.disabled = !n || bad;
+    if (prev && sliced) { const p = sliced, C = { wall: 'var(--c1)', fill: 'var(--c2)', sup: SUP(0), brim: tone(.86, .1, 95)(0) }; $('prev').innerHTML = `<section><p class="ui-muted">Printing takes</p><p class="time">${time(p.sec)}</p><p>${Math.round(p.g)} g of ${s.mat.toUpperCase()}, about ${ui.money(p.g * .032)}</p>${p.g > s.spool ? `<div class="ui-alert ui-alert--warn" style="margin-top:12px">${ui.icon('alert')}<div class="ui-alert__body"><p>Only ${s.spool} g are left on the spool.</p></div></div>` : ''}</section><table class="parts"><tr><th>Show</th><td>Time</td><td>Weight</td></tr>${p.rows.map(([k, t, w2]) => `<tr><th scope="row"><label><input class="ui-check" type="checkbox" data-part="${k}"${s.show[k] ? ' checked' : ''}><i style="--c:${C[k]}"></i>${NAMES[k]}</label></th><td>${time(t)}</td><td>${w2 < 1 ? '&lt; 1' : Math.round(w2)} g</td></tr>`).join('')}<tr><th scope="row" style="padding-left:52px">Moves between</th><td>${time(rest(p))}</td><td></td></tr></table>${hangs().length && !s.sup ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>Layer ${Math.round(50 / p.lh) + 1} starts in the air.</p></div><button class="ui-btn ui-btn--sm" type="button" data-do="air">Show</button></div>` : ''}`; layer(); }
+  }
+  function layer() { $('layer').max = sliced.layers; $('layer').value = s.layer; $('layt').innerHTML = `<b>Layer ${s.layer}</b> of ${sliced.layers}, ${(s.layer * sliced.lh).toFixed(1)} mm high`; }
+  const all = () => { panel(); draw(); }, change = () => { sliced = null; all(); };
+  function make(then) { busy = true; const g = $('go'); g.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; g.removeAttribute('aria-busy'); sliced = slice(); s.layer = Math.round(sliced.layers * .55); s.step = 'preview'; all(); ui.say(`Printing takes ${time(sliced.sec)}`); then?.(); }, 700); }
+  const room = (k) => { for (let y = 40; y < 160; y += 10) for (let x = 40; x < 160; x += 10) { const it = { id: ++seq, k, x, y, r: 0 }; if (!off(it) && !s.items.some((o) => meets(o, it))) return it; } return { id: ++seq, k, x: 90, y: 90, r: 0 }; };
+  function arrange() { const list = [...s.items].sort((a, b) => M[b.k].w * M[b.k].d - M[a.k].w * M[a.k].d); s.items = []; let x = 12, y = 12, row = 0; list.forEach((it) => { const m = M[it.k]; if (x + m.w > PLATE - 12) { x = 12; y += row + 10; row = 0; } s.items.push({ ...it, r: 0, x: x + m.w / 2, y: y + m.d / 2 }); x += m.w + 10; row = Math.max(row, m.d); }); }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-do]')?.dataset.do, m = e.target.closest('.m'), add = e.target.closest('[data-add]')?.dataset.add, it = cur(); if (m) { s.on = +m.dataset.id; all(); $('ms').querySelector(`[data-id="${s.on}"]`).focus(); }
+    if (add) { const n = room(add); s.items.push(n); s.on = n.id; change(); } if (!a) return; const was = structuredClone(s.items), undo = (t) => ui.toast(t, { action: 'Undo', onAction() { s.items = was; change(); } });
+    if (a === 'turn' && it) it.r = (it.r + 45) % 360; if (a === 'copy' && it) { const n = room(it.k); s.items.push(n); s.on = n.id; } if (a === 'gone' && it) { s.items = s.items.filter((i) => i !== it); s.on = null; undo(`${M[it.k].n} removed`); } if (a === 'tidy') { arrange(); undo('Arranged'); } if (a === 'hold') { s.sup = true; ui.say('Supports added'); } if (a === 'air') { s.layer = Math.round(50 / sliced.lh) + 1; layer(); draw(); return; }
+    if (a === 'flat') { hangs().forEach((h) => { h.k = M[h.k].flat; h.r = 0; }); if (s.items.some(wrong)) arrange(); undo('Laid on its flat side'); } change(); if (a === 'flat' || a === 'hold') $('go').focus(); });
+  $('ms').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key], b = e.target.closest('.m'); if (!b) return; if (e.key === 'Delete' || e.key === 'Backspace') { s.on = +b.dataset.id; $('acts').querySelector('[data-do=gone]').click(); return; } if (!d) return; e.preventDefault(); s.on = +b.dataset.id; const it = cur(); it.x += d[0]; it.y += d[1]; change(); $('ms').querySelector(`[data-id="${s.on}"]`).focus(); });
+  $('step').addEventListener('ui:change', (e) => { if (e.detail.value === 'prepare') { s.step = 'prepare'; all(); } else if (sliced) { s.step = 'preview'; all(); } else { panel(); make(); } }); $('level').addEventListener('ui:change', (e) => { s.level = e.detail.value; panel(); });
+  $('prep').addEventListener('input', (e) => { const k = e.target.id; if (!(k in s)) return; s[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (k === 'mat') temps(); change(); }); $('layer').oninput = (e) => { s.layer = +e.target.value; layer(); draw(); };
+  $('prev').addEventListener('change', (e) => { const k = e.target.dataset.part; if (k) { s.show[k] = e.target.checked; draw(); } });
+  const temps = () => { $('t1').value = MAT[s.mat][1]; $('t2').value = MAT[s.mat][2]; };
+  $('go').onclick = () => { if (busy) return; if (s.step === 'prepare') return make(); const short = sliced.g > s.spool; $('ask-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Time</dt><dd class="ui-num">${time(sliced.sec)}</dd></div><div><dt>Material</dt><dd>${Math.round(sliced.g)} g, ${s.spool} g on the spool</dd></div></dl>${short ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>Not enough for the whole print. It will stop and wait for a new spool.</p></div></div>` : ''}<label class="ui-choice"><input class="ui-check" type="checkbox" id="clean"><span>The plate is empty and clean</span></label>`; ui.open('ask'); };
+  $('start').onclick = () => { const c = $('clean'); if (!c.checked) { c.setAttribute('aria-invalid', 'true'); c.focus(); ui.say('Check the plate first'); return; } ui.close('ask'); ui.toast(`Printing. Ready in ${time(sliced.sec)}`, { kind: 'good' }); };
+  /* Drag a model over the plate, drag the empty part to look from another side */
+  let drag = null; const back = (e) => { const r = cv.getBoundingClientRect(), u = (e.clientX - r.left - OX) / K, v = (e.clientY - r.top - OY) / K / sp, a = -s.yaw; return [u * Math.cos(a) - v * Math.sin(a) + PLATE / 2, u * Math.sin(a) + v * Math.cos(a) + PLATE / 2]; };
+  const hit = (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return [...s.items].sort((a, b) => deep(b.x, b.y) - deep(a.x, a.y)).find((it) => { const m = M[it.k]; for (let z = 0; z <= m.h; z += 3) for (const p of m.cut(Math.min(z, m.h - .1))) { path(p.map((q) => pro(...turnP(q, it), z))); if (cx.isPointInPath(x * Math.min(2, devicePixelRatio), y * Math.min(2, devicePixelRatio))) return true; } return false; }); };
+  cv.onpointerdown = (e) => { cv.setPointerCapture(e.pointerId); const it = s.step === 'prepare' && hit(e); if (it) { s.on = it.id; const [x, y] = back(e); drag = { it, dx: it.x - x, dy: it.y - y }; all(); } else drag = { x: e.clientX, yaw: s.yaw }; };
+  cv.onpointermove = (e) => { if (!drag) return; if (drag.it) { const [x, y] = back(e); drag.it.x = Math.max(-20, Math.min(200, Math.round(x + drag.dx))); drag.it.y = Math.max(-20, Math.min(200, Math.round(y + drag.dy))); drag.moved = true; draw(); } else { s.yaw = drag.yaw - (e.clientX - drag.x) * .008; draw(); } };
+  cv.onpointerup = cv.onpointercancel = () => { const m = drag?.moved; drag = null; if (m) change(); };
+  $('add').innerHTML = ['stand', 'hook', 'clip'].map((k) => `<button class="ui-menu__item" type="button" data-add="${k}"><span>${M[k].n}</span></button>`).join('');
+  new ResizeObserver(draw).observe($('view')); window.hf?.on?.('theme', () => { setup(); draw(); });
+  function setup() { colours(); const g = getComputedStyle(document.documentElement); pal.wall = g.getPropertyValue('--c1').trim(); pal.fill = g.getPropertyValue('--c2').trim(); }
+  document.addEventListener('ui:state', () => {
+    const k = ui.state; document.querySelectorAll('dialog[open]').forEach((d) => d.close()); ui.toast.clear(); seq = 0; sliced = null; busy = false; setup();
+    const it = (m, x, y, r = 0) => ({ id: ++seq, k: m, x, y, r }); s = { step: 'prepare', level: 'few', items: [it('stand', 52, 62), it('hook', 126, 58), it('clip', 52, 134), it('clip', 92, 134)], on: 2, mat: 'pla', q: '0.2', fill: 15, sup: false, walls: '2', brim: false, spool: 212, yaw: .55, layer: 1, show: { wall: true, fill: true, sup: true, brim: true } };
+    if (k === 'supports' || k === 'layers') s.sup = true; if (k === 'laid-flat') { s.items = [it('stand', 48, 58), it('hookflat', 132, 58), it('clip', 48, 134), it('clip', 92, 134)]; s.on = 6; } if (k === 'over-the-edge') { s.items[1].x = 176; } if (k === 'all-settings') s.level = 'all'; if (k === 'empty') { s.items = []; s.on = null; } if (k === 'spool-too-short') { s.spool = 40; s.sup = true; }
+    $('level').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.level)); temps(); if (k === 'layers' || k === 'spool-too-short') { sliced = slice(); s.step = 'preview'; s.layer = Math.round(sliced.layers * (k === 'layers' ? .38 : 1)); } all(); if (k === 'all-settings') $('go').closest('.side').querySelector('.scroll').scrollTop = 9999; });
+}
+</script>
+</body>
+</html>

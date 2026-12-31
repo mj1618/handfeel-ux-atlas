@@ -3,7 +3,7 @@
 
 One block per question, in the order of the form, each with a chart and who skipped it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first view of any form or survey with closed questions

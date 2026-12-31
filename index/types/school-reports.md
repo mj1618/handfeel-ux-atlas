@@ -4,7 +4,7 @@
 See how a pupil, a class or the whole school is doing, and who needs help now.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: school admin dashboard, student performance report, report card, grade report, mastery grid, standards mastery grid, parent portal, early warning system, fee collection report, class progress.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: school admin dashboard, student performance report, report card, grade report, mastery grid, standards mastery grid, parent portal, early warning system, fee collection report, class progress, degree audit, degree progress, graduation requirements, what-if audit, credit check, student portfolio, e-portfolio, learning portfolio, showcase portfolio.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody asks if a student is getting better or worse: **Results chart by subject and over time** (`results-over-time`). The line and the class average answer it before a figure is read.
 - If the course is built from goals, not from tests: **Class progress grid** (`class-progress-grid`). A weak column says what to teach again, a weak row says to whom.
 - If parents have an app or a portal: **Parent dashboard** (`parent-dashboard`). What they must do comes first, then how the child is doing in words.
+- If students collect credits towards a degree or certificate: **What is still missing for the degree (degree audit)** (`what-is-missing-for-the-degree`). It counts every course against the rules and names what would fill the gaps.
+- If progress shows in the work itself, such as drawing, writing or projects: **Portfolio of student work** (`portfolio-of-student-work`). Early and late work side by side says more than two marks.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Results chart by subject and over time | Teacher, parent talk | Better or worse | One student, all tests | Look, compare, change student | Good: bars, then a line |
 | Class progress grid | Teacher of one subject | Which goal is weak | One class, all goals | Open work, set level, group | One goal at a time |
 | Parent dashboard | Parents | What do I have to do | One child, right now | Sign, pay, reply | Made for it |
+| What is still missing for the degree (degree audit) | Student and advisor | What is missing, until when | One student, whole degree | Plan courses, try another subject | Good: one column |
+| Portfolio of student work | Student, parents, teacher | What got better, seen in work | One student, chosen works | Choose, say why, comment | Good: works stay side by side |
 
 ## Options
 
@@ -59,6 +63,16 @@ Students down, goals across, a sign for each level. Press one to see the work. B
 First what the parent has to do, then how the child is doing, in words. Best for: Parent apps and portals, opened for a minute in the evening. Avoid when: The school has no online forms, payments or messages yet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/parent-dashboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/parent-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/parent-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/parent-dashboard.html)
 
+### 7. What is still missing for the degree (degree audit) (`what-is-missing-for-the-degree`)
+
+The credits still missing in one figure, then each requirement with the courses that would fill it. Best for: Universities, training with credits, any certificate with a list of requirements. Avoid when: Everybody takes the same courses in the same order. A timetable is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/what-is-missing-for-the-degree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/what-is-missing-for-the-degree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/what-is-missing-for-the-degree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/what-is-missing-for-the-degree.html)
+
+### 8. Portfolio of student work (`portfolio-of-student-work`)
+
+Works the student chose, early beside late, with why they chose them and what the teacher says. Best for: Art, writing, projects, primary school, and talks between parents and teachers. Avoid when: You need marks to compare. Use the report card.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/portfolio-of-student-work.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/portfolio-of-student-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/previews/portfolio-of-student-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/school-reports/portfolio-of-student-work.html)
+
 ## Pitfalls
 
 - Showing 94% attendance without the nine nobody has heard from. The average hides the ones who matter.
@@ -74,6 +88,6 @@ First what the parent has to do, then how the child is doing, in words. Best for
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=school-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.json

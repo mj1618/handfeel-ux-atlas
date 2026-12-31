@@ -4,7 +4,7 @@
 Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: contact centre, call center software, agent desktop, call centre desktop, softphone, agent workspace, agent state, ready or not ready, presence, after-call work, ACW, wrap-up, disposition code, agent assist, real-time assist, next best answer, agent scripting, call script, call transfer, forward a call, blind transfer, cold transfer, warm transfer, attended transfer, consult transfer, quick connects, after-hours call routing, business hours for calls, out of hours calls, call routing by time of day, auto attendant, closed message, holiday greeting, night mode.
+9 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: contact centre, call center software, agent desktop, call centre desktop, softphone, agent workspace, agent state, ready or not ready, presence, after-call work, ACW, wrap-up, disposition code, agent assist, real-time assist, next best answer, agent scripting, call script, call transfer, forward a call, blind transfer, cold transfer, warm transfer, attended transfer, consult transfer, quick connects, after-hours call routing, business hours for calls, out of hours calls, call routing by time of day, auto attendant, closed message, holiday greeting, night mode, call scoring, call quality scorecard, QA scorecard, quality monitoring, agent evaluation form, call evaluation, do not call list, DNC, do not contact, call opt-out, suppression list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If every call needs a result, a note or a promise on record: **After-call work with countdown** (`after-call-wrap-up`). The result takes one press, the note is drafted, and a countdown keeps the queue moving.
 - If agents are new, or some sentences must be said exactly: **Guided call script** (`guided-call-script`). It shows one sentence and its possible answers, and writes the record as you go.
 - If calls come in when nobody is there: **Calls outside opening hours** (`calls-when-closed`). The week shows every hour and where its calls go, and you can try any time before a caller does.
+- If you want calls to get better, with the same measure for everybody: **Call quality scorecard** (`score-a-call`). Each mark is tied to its moment, so people hear what is meant and can answer.
+- If you phone people from a list: **Do not call again** (`do-not-call-again`). A no is kept in one press, for all their numbers and every later list.
 
 ## Compare
 
@@ -26,7 +28,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Warm transfer | During a call | Who hears you now | 3 | Both colleagues | Caller waits too long | High: two lines at once |
 | Agent assist panel | During a call | The answer to say | 0, it appears | Agent, with a hint | A wrong answer said aloud | High: live transcript, good articles |
 | After-call work with countdown | After a call | Time left and result | 2 | The countdown | Notes missing | Low to medium |
+| Call quality scorecard | Days after a call | Recording, questions, score | 1 per question | The team leader | People feel spied on | Medium: recordings, times |
 | Calls outside opening hours | Before anybody calls | Open now, then the week | 2 to close early | The owner, in advance | Callers reach nobody | Medium: hours and rules |
+| Do not call again | During a call | The sentence to say | 2 | The person called | Somebody is called again | Low, but in every list |
 | Guided call script | During a call | The sentence to say | 1 per answer | The script | Sounds like reading | Medium: writing the script |
 
 ## Options
@@ -56,12 +60,22 @@ While the customer talks, one answer at a time appears with its source. Best for
 Pick how the call ended and check the note before the next call comes. Best for: Teams that report why people call or promise a follow-up. Avoid when: Calls are rare: write the note on the customer’s page without a clock.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/after-call-wrap-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/after-call-wrap-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/after-call-wrap-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/after-call-wrap-up.html)
 
-### 6. Calls outside opening hours (`calls-when-closed`)
+### 6. Call quality scorecard (`score-a-call`)
+
+A team leader listens, marks set questions at the moment they happened, and the agent can answer. Best for: Teams of about five agents or more that want the same measure for everybody, and calls that are recorded. Avoid when: Calls are not recorded, or the score is only used to punish. People then learn the form, not the job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/score-a-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/score-a-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/score-a-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/score-a-call.html)
+
+### 7. Calls outside opening hours (`calls-when-closed`)
 
 A week plan shows when calls ring the team and where they go when closed, with a switch for today. Best for: Any business with a phone number and opening hours: service firms, practices, shops, help lines. Avoid when: Somebody answers around the clock. Then plan shifts instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/calls-when-closed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/calls-when-closed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/calls-when-closed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/calls-when-closed.html)
 
-### 7. Guided call script (`guided-call-script`)
+### 8. Do not call again (`do-not-call-again`)
+
+One press marks the person and all their numbers, and gives you the sentence to say. Best for: Anybody who phones people from a list: sales, renewals, surveys, fundraising, debt. Avoid when: You only take calls. Then a mark on the contact is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/do-not-call-again.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/do-not-call-again.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/do-not-call-again-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/do-not-call-again.html)
+
+### 9. Guided call script (`guided-call-script`)
 
 One sentence to say and buttons for the answer, which decide what comes next. Best for: New agents, surveys, emergency lines and calls with sentences required by rules. Avoid when: Experienced people with open conversations: the script slows them down.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/guided-call-script.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/guided-call-script.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/previews/guided-call-script-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/call-centre/guided-call-script.html)
@@ -81,6 +95,9 @@ One sentence to say and buttons for the answer, which decide what comes next. Be
 - Using red for every status but Available. Red is for the one that needs something.
 - A closed message with a fixed date in it. Fill in the next opening by itself, or it is wrong after the holiday.
 - A switch by hand that nobody turns back. Let it end by itself and say when.
+- A score without the moment it is about. Nobody can learn from "60".
+- Blocking only the number that was dialled. The next list has the work number.
+- A block that starts when the list is loaded again tomorrow.
 
 ## Often used with it
 

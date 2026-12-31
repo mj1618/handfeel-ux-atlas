@@ -3,7 +3,7 @@
  "name": "Bills, receipts and expense claims",
  "section": "accounting",
  "job": "Get bills and receipts into the books, checked, approved and paid, with little typing.",
- "summary": "Read bills, claim receipts, ask for trips, report expenses, match orders, see what you owe, and pay it, also by file.",
+ "summary": "Read bills, claim receipts and allowances, chase missing ones, ask for trips, match orders, see and pay what you owe.",
  "usefulness": 63,
  "aka": [
   "accounts payable",
@@ -51,7 +51,16 @@
   "dual approval",
   "two to sign",
   "maker-checker",
-  "four eyes"
+  "four eyes",
+  "daily allowance",
+  "per diem calculator",
+  "travel allowance",
+  "meal allowance",
+  "receipt reminder",
+  "chase receipts",
+  "missing receipt declaration",
+  "missing receipt affidavit",
+  "unmatched card payments"
  ],
  "tags": [
   "bills",
@@ -114,6 +123,16 @@
    "if": "Another program makes a file with many payments, such as wages",
    "use": "payment-file-two-approve",
    "because": "It finds the bad lines, checks count and total, and waits for two people."
+  },
+  {
+   "if": "Travellers get a fixed sum a day in place of paying back meals",
+   "use": "daily-allowance",
+   "because": "Place, days and given meals are enough. The sum is worked out day by day, without receipts."
+  },
+  {
+   "if": "The bookkeeper is still waiting for receipts at the end of the month",
+   "use": "chase-missing-receipts",
+   "because": "It shows who owes which, and the reminder itself can be answered with a photo."
   }
  ],
  "compare": {
@@ -205,6 +224,22 @@
     "Hundreds of payments, safely",
     "Good for approving",
     "High: bank formats, codes"
+   ],
+   "daily-allowance": [
+    "Any employee",
+    "A trip that is over",
+    "None: place, days, ticks",
+    "Meals without any receipts",
+    "Good, day by day",
+    "Medium: rates, rules, places"
+   ],
+   "chase-missing-receipts": [
+    "Bookkeeper",
+    "Card purchases without a receipt",
+    "None",
+    "Getting the last receipts in",
+    "Good: list, then person",
+    "High: messages, matching, card feed"
    ]
   }
  },
@@ -219,7 +254,9 @@
   "Bills to pay as a table with ticks, or as a calendar of due dates",
   "Trip costs as fields for each kind, or one sum with a note",
   "A travel desk that books after the yes",
-  "One, two or three people to release, by amount"
+  "One, two or three people to release, by amount",
+  "Meals taken off as a share of the day or as fixed sums",
+  "Reminders by text message, email or team chat"
  ],
  "pitfalls": [
   "Showing read values as certain. Mark what is doubtful and say why.",
@@ -235,7 +272,9 @@
   "Automatic approval that nobody reviews. Send a list, and let rules end.",
   "An age table that counts disputed bills like forgotten ones. Say which are on hold, or people pay them by mistake.",
   "A travel rule that only says no. Ask for the reason and let the one who decides see it.",
-  "A payment file corrected on screen without a trace. Show approvers every line that differs from the file."
+  "A payment file corrected on screen without a trace. Show approvers every line that differs from the file.",
+  "An allowance as one sum without its days. Show each day, its rule and what a given meal took off.",
+  "A reminder that only links to a sign-in. Let people answer it with the photo."
  ],
  "usedIn": [
   "accounting-screen",
@@ -450,6 +489,30 @@
    "product": "",
    "publisher": "Wikipedia",
    "howUsed": "At least two people for each transaction: one makes it, another confirms. Basis for keeping sender and approvers apart.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deduct provided meals from your per diem",
+   "url": "https://www.gsa.gov/travel/per-diem-rates/mie-breakdowns",
+   "publisher": "U.S. General Services Administration",
+   "howUsed": "75% on the first and last day, and provided meals taken off",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Enable per diem expenses",
+   "url": "https://help.expensify.com/articles/expensify-classic/workspaces/Enable-per-diem-expenses",
+   "publisher": "Expensify",
+   "howUsed": "Rates per destination, imported as a table",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Receipt scanning app",
+   "url": "https://use.expensify.com/receipt-scanning-app",
+   "publisher": "Expensify",
+   "howUsed": "A receipt sent as a photo by text message, or forwarded by email",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -994,7 +1057,7 @@
      "as": "alternative"
     },
     {
-     "ref": "expense-logs/mileage-from-a-map-route",
+     "ref": "bills-expenses/daily-allowance",
      "as": "alternative"
     }
    ],
@@ -1263,8 +1326,8 @@
      "as": "alternative"
     },
     {
-     "ref": "correct-transactions/questions-for-the-owner",
-     "as": "alternative"
+     "ref": "bills-expenses/chase-missing-receipts",
+     "as": "equivalent"
     }
    ],
    "path": "web/accounting/bills-expenses/card-receipt-matching.html",
@@ -1396,7 +1459,12 @@
     "accounting",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bills-expenses/daily-allowance",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/bills-expenses/ask-before-a-trip.html",
    "preview": "web/accounting/bills-expenses/previews/ask-before-a-trip.jpg",
    "previewSize": [
@@ -1531,6 +1599,229 @@
     800
    ],
    "previewPhone": "web/accounting/bills-expenses/previews/three-way-match-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "daily-allowance",
+   "name": "Daily allowance (per diem) calculator",
+   "usefulness": 46,
+   "idea": "Give place, days and hours, tick the meals you were given, and see the sum for each day.",
+   "bestFor": "Companies and public bodies that pay travellers a fixed sum a day.",
+   "avoidWhen": "Meals are paid back by receipt. Mixing both in one trip leads to paying twice.",
+   "tradeoffs": {
+    "gains": [
+     "No receipts to keep, photograph or check",
+     "Each day says why it is that much",
+     "Given meals are not forgotten, because they are asked per day"
+    ],
+    "costs": [
+     "Rates and rules differ by country and change every year",
+     "Somebody has to keep the rate table",
+     "What was really spent stays unknown"
+    ]
+   },
+   "seenIn": [
+    "Expensify"
+   ],
+   "spec": {
+    "anatomy": [
+     "Trip in one row: where, left home (day and time), back home (day and time), \"More than one place\"",
+     "The sum in large figures with days and meals taken off, and \"Add to expense report\"",
+     "One row per day: day with its rule, place (only with more than one), meals given, rate of the day, what you get",
+     "Total, and a line on where the rates come from"
+    ],
+    "flow": [
+     "Choose the place, the days and the hours",
+     "The days appear by themselves",
+     "Tick each meal that was given: by the hotel, a customer or a conference",
+     "The row and the sum change at once",
+     "Add it to the expense report; \"Change it\" opens it again"
+    ],
+    "behaviour": [
+     "A full day has the rate of the place. The first and last day have 75% of it",
+     "A trip within one day counts from 8 hours away, with 75%; below that there is nothing, and the page says why",
+     "A given meal takes a fixed share off the full rate: breakfast 20%, lunch 30%, dinner 40%",
+     "A day never goes below zero: \"Meals cover it\"",
+     "With more than one place, each day has the rate of where the day ended",
+     "Changed days keep the ticks of the days that remain",
+     "Back before leaving: error at the day, no sum, no button"
+    ],
+    "states": [
+     "Default: four days, two meals given",
+     "Two places: a place per day",
+     "Day trip: under 8 hours, nothing",
+     "All meals given: nothing left to pay",
+     "Days wrong: error at the day",
+     "Added: in the report, locked"
+    ],
+    "keyboard": [
+     "Dates and times can be typed: 14 dec, 7am",
+     "Space ticks a meal, Tab goes along the day",
+     "After adding the focus is on the sum"
+    ],
+    "phone": "Trip fields stacked in pairs, sum and button next, then a block per day with three large ticks. The rate column is left out.",
+    "a11y": [
+     "The meals of a day are a group named with the day",
+     "The sum is a polite live region",
+     "The rule of a day is text, not a colour"
+    ],
+    "copy": [
+     "\"You get, without any receipts\"",
+     "\"Left at 7:00 am, 75%\"",
+     "\"A day trip counts from 8 hours away. Yours was 6 hours.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "After the trip one question per day: which meals were given?"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "\"Back from Adelaide?\" with the days from the calendar, answered with ticks"
+    }
+   ],
+   "alternatives": [
+    "bills-expenses/expense-report",
+    "bills-expenses/receipt-photo-claim",
+    "bills-expenses/ask-before-a-trip"
+   ],
+   "states": [
+    "default",
+    "two-places",
+    "day-trip",
+    "all-meals-given",
+    "days-wrong",
+    "added"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "hr",
+    "accounting",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/bills-expenses/daily-allowance.html",
+   "preview": "web/accounting/bills-expenses/previews/daily-allowance.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/accounting/bills-expenses/previews/daily-allowance-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "chase-missing-receipts",
+   "name": "Chase missing receipts",
+   "usefulness": 45,
+   "idea": "Who owes which receipts, one button to remind them all, and answers that come back as a photo.",
+   "bestFor": "Bookkeepers who close the month with many company cards.",
+   "avoidWhen": "Two people have a card. Then ask them, and let them use receipt matching.",
+   "tradeoffs": {
+    "gains": [
+     "One list per person in place of one per purchase",
+     "People answer where they read the message, without signing in",
+     "What follows is fixed and known, so nobody has to be the bad one"
+    ],
+    "costs": [
+     "Needs phone numbers and a number that receives photos",
+     "Pausing cards needs the bank and a clear rule",
+     "Looking in mailboxes needs each person’s consent"
+    ]
+   },
+   "seenIn": [
+    "Ramp",
+    "Expensify"
+   ],
+   "spec": {
+    "anatomy": [
+     "How many receipts are missing, from how many people, the sum, and when reminders go out",
+     "\"Remind all 4 now\"",
+     "People, the oldest first: name, last thing that happened, sum, number and age",
+     "One person: what happens next, found receipts or a signed note if there is one, purchases with their state, and the messages"
+    ],
+    "flow": [
+     "Remind everybody at once, or open one person",
+     "The person answers the message with a photo. It is read, finds its purchase and is ticked off",
+     "Receipts found in the mailbox are offered: \"Use both\"",
+     "A signed note is shown with its reason: accept it or ask again",
+     "When the last one is here, the person leaves the list"
+    ],
+    "behaviour": [
+     "Reminders go out by themselves on Mondays and Thursdays, at 9 in the morning",
+     "After 3 days a reminder, after 14 the manager is told, after 21 the card is paused. It works again as soon as all are here",
+     "Who has a note waiting for an answer is not reminded",
+     "Nobody is reminded twice on one day",
+     "A photo is matched by shop, date and amount; the answer says how many are left",
+     "A signed note names the purchase, the reason and the day, and counts: 1 of 3 this year",
+     "Reminders, notes and mailbox finds can be undone"
+    ],
+    "states": [
+     "Default: 5 people, 12 receipts",
+     "Answered with a photo: matched, 4 left",
+     "Found in the mailbox: two offered",
+     "Signed note: accept or ask again",
+     "Card paused: what brings it back",
+     "All here: nothing to do"
+    ],
+    "keyboard": [
+     "Tab goes through the people, Enter opens one",
+     "After accepting or reminding the focus is on the name of the person"
+    ],
+    "phone": "First the list, then one person over the full width with \"Everyone\" to go back. The focus goes along.",
+    "a11y": [
+     "The chosen person has aria-current",
+     "A photo has shop, day and total as text",
+     "The paused card is said in words as well as in red"
+    ],
+    "copy": [
+     "\"1 card purchase needs a receipt: Market Lane Flowers, 65.00. Answer here with a photo, or say that you lost it.\"",
+     "\"Thank you, that is Metro Cabs. 4 to go.\"",
+     "\"Next: the card is paused on Mon 4 Jan\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "bills-expenses/card-receipt-matching",
+     "how": "The other side: the card holder’s own list of purchases without a receipt"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "The reminder in the team chat, answered with a photo in the thread"
+    }
+   ],
+   "alternatives": [
+    "bills-expenses/card-receipt-matching",
+    "company-cards",
+    "getting-paid"
+   ],
+   "states": [
+    "default",
+    "answered-with-a-photo",
+    "found-in-mailbox",
+    "signed-note",
+    "card-paused",
+    "all-here"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/bills-expenses/chase-missing-receipts.html",
+   "preview": "web/accounting/bills-expenses/previews/chase-missing-receipts.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/accounting/bills-expenses/previews/chase-missing-receipts-phone.jpg"
   },
   {
    "id": "payment-file-two-approve",

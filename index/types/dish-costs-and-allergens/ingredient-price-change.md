@@ -3,7 +3,7 @@
 
 Enter the new price of one ingredient and see which dishes now cost too much.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Kitchens that buy at changing prices and enter invoices by hand

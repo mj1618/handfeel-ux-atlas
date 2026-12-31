@@ -3,7 +3,7 @@
 
 Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps that need a recent browser, a camera, a big screen or another feature that not everybody has.
@@ -78,3 +78,5 @@ The block and the page in one column, buttons full width. The banner wraps, its 
 - [Section error with retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [New version available prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
+- Alternative to [Update required to go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/update-required.md): Your app is too old: it says why and what is safe, then has one button. Milder: a date, or only reading.
+- Alternative to [Turn your phone or make the window larger](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/turn-your-phone.md): A drawing shows the turn, the page opens by itself once it fits, and you can go on anyway.

@@ -4,7 +4,7 @@
 Find out what a number means, how it was counted and how far you can trust it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: metric definitions, data dictionary, metric glossary, metrics catalogue, semantic layer, how this is calculated, about the data note, data sources note, methodology note, how we count, data provenance, source line, why do the numbers not match.
+8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: metric definitions, data dictionary, metric glossary, metrics catalogue, semantic layer, how this is calculated, about the data note, data sources note, methodology note, how we count, data provenance, source line, why do the numbers not match, benefit calculation breakdown, award breakdown, assessment explained, decision explained, calculation breakdown, why did my amount change.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a figure has an owner, rules and a history that people argue about: **Metric definition page** (`metric-page`). It has room for what counts, what does not, and when the rule changed.
 - If figures are published, audited or used by outsiders: **Methodology page** (`methodology-page`). A page to read and to link to, with rules and gaps in full.
 - If two reports show two numbers and somebody has to say which is right: **Why two figures differ** (`figure-difference`). It lists the reasons as amounts that add up, instead of a help page with possible causes.
+- If one person asks why they get or pay this amount: **How your amount was worked out** (`how-your-amount-was-worked-out`). It shows the rule with their own facts and the sum, and they can question one line.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Metric glossary | What do our words mean? | Its own page | No | All figures, briefly | Rows that open | Medium: an owner per figure |
 | Metric definition page | Who decides, what changed? | A page per figure | No | One figure in full | One column | High: every change is logged |
 | Methodology page | What are all the rules? | Its own page | No | Everything, to read | Contents as a menu | Medium: revise when rules change |
+| How your amount was worked out | Why do I get this amount? | A page per person | The change and its reason | Every line, with own facts | One column, lines open | High: rules in plain words |
 | Why two figures differ | Why do these two differ? | From either figure | No | Every reason with its amount | Bars under each row | High: each reason is computed |
 
 ## Options
@@ -61,7 +63,12 @@ One page per figure: its sum, what counts, who decides, and every change of the 
 “How we count”: one page to read, with all rules, sources and known gaps. Best for: Published figures, investor and board reports, official statistics. Avoid when: People only want to know what one figure means.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/methodology-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/methodology-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/methodology-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/methodology-page.html)
 
-### 7. Why two figures differ (`figure-difference`)
+### 7. How your amount was worked out (`how-your-amount-was-worked-out`)
+
+Your own amount, line by line: the rule, your facts and the sum, with a button to question a line. Best for: Benefits, grants, pay, bonuses, bills and any amount a rule gives to one person. Avoid when: The figure is the same for everybody: a definition is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/how-your-amount-was-worked-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/how-your-amount-was-worked-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/how-your-amount-was-worked-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/how-your-amount-was-worked-out.html)
+
+### 8. Why two figures differ (`figure-difference`)
 
 New idea, not seen in a product yet. Choose two figures that do not match and see every reason, with its amount. Best for: Shops, accounting and marketing, where the report, the bank and the analytics never show the same. Avoid when: The reasons cannot be computed. A list of possible causes belongs on the page “How we count”.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/figure-difference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/figure-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/previews/figure-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/where-figures-come-from/figure-difference.html)
@@ -77,9 +84,10 @@ New idea, not seen in a product yet. Choose two figures that do not match and se
 - An information sign beside every word on the page. Put it where people have asked.
 - Two figures with one name in two reports. Rename one of them; a note does not repair that.
 - A list of definitions that nobody looks after. Show who does, and when it was last checked.
+- An amount for one person with only the general rule beside it. Put their own facts into the sum.
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Subscription and sales figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Subscription and sales figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Data catalogues and dataset pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=where-figures-come-from. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.json

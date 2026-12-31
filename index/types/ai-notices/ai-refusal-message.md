@@ -3,7 +3,7 @@
 
 Says what it will not do and why in one sentence, then offers what works or a person.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants with rules about money, people, law, health or private data.

@@ -3,7 +3,7 @@
 
 Open a zip like a folder, look at the files, and take out only the ones you need.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared drives, client portals and mail where people send zips with many photos or papers

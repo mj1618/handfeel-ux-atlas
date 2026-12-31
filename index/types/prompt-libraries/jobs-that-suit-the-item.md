@@ -3,7 +3,7 @@
 
 Each item has a button with the AI job that suits its kind. The arrow beside it lists the others.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Inboxes, lists and record pages where the same few jobs come again and again: reply, summarise, describe, chase.
@@ -85,3 +85,4 @@ The button goes under the text of the item and takes the full width. The list co
 - [Team prompt library](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/team-prompt-library.md): A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 - [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
+- Alternative to [Ready prompt inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-button-in-a-page.md): The author puts a prompt in the document. One press starts a chat that knows the page.

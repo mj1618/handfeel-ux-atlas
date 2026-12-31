@@ -3,7 +3,7 @@
 
 Type the budget month by month like a spreadsheet; totals and profit follow at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who writes the yearly budget, and changes it when the year turns out differently
@@ -83,7 +83,6 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 - phone: One line at a time: a sheet with a field per month.
 - tablet: The grid with the names fixed at the left and a number pad.
 - desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Equivalent to [Savings buckets with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/savings-buckets.md) in Savings goals: One savings account split into named bars. Share out what has no goal yet, all at once.
 
 ## Also consider
 
@@ -91,5 +90,6 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 - [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- Alternative to [Driver-based model](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/results-from-drivers.md): Change a few causes, such as visitors or price, and every result follows. Press one to see its chain.
+- Alternative to [Headcount plan by start date](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/new-jobs-by-start-date.md): Each planned job is a bar from its first month. Move it, and team size and cost follow.
 - Alternative to [Line-by-line estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/line-by-line-estimate.md) in Job costing and estimates: Type item, quantity, unit cost and markup per line, grouped by trade or by room.
-- Alternative to [Media plan table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending/media-plan-table.md) in Advert plans, approval and spending: A row per channel with dates, reach and cost; the money left is worked out as you type.

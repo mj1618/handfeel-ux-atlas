@@ -3,7 +3,7 @@
 
 Pick a version from a list, see the record as it was, and restore all or some fields.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages, documents, products, templates and set-ups that are edited often.

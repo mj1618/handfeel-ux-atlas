@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse or void a posted entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 1040px; margin-inline: auto; width: 100%; } .hd { display: grid; gap: 4px; } .sub { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; } .mid { display: grid; place-items: center; color: var(--text-muted); }
+.en { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; align-content: start; min-width: 0; } .en.is-new { border: 2px dashed var(--primary); padding: 15px 19px; } .en.is-posted { border-style: solid; }
+.en header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; } .en table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .en th, .en td { padding: 8px 0; text-align: right; font-weight: var(--fw-regular); border-top: 1px solid var(--line); } .en td { width: 88px; padding-left: 8px; } .en th:first-child { text-align: left; overflow-wrap: anywhere; } .en thead th { border: 0; padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; } .set > * { min-width: 0; align-content: start; } .when { padding-left: 28px; } .when .ui-control { max-width: 240px; }
+.sum { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .sum th, .sum td { padding: 10px 0 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); } .sum th:first-child { text-align: left; padding-left: 0; } .sum thead th { color: var(--text-muted); font-size: var(--fs-13); padding-top: 0; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+@media (max-width: 760px) { .pair, .set { grid-template-columns: minmax(0, 1fr); } .mid { height: 36px; } .mid svg { rotate: 90deg; } .en { padding: 14px 16px; } .en.is-new { padding: 13px 15px; } .en td { width: 78px; } .foot .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="pg"></main>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, esc = ui.escape, M = (n) => ui.money(n), N = (n) => n ? ui.money(n, '') : '', long = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, mon = (d) => D.MONTHS[d.getMonth()], iso = (s) => D.fromIso(s);
+/* a line is [account, debit, credit]; the reversal is the same lines with the two columns swapped */
+const LIST = {
+  a: { id: 'JE-1184', next: 'JE-1241', day: '2026-11-24', what: 'Harbour Freight, bill 5521', by: 'Ruth Adeyemi', cost: ['Freight', 836], lines: [['Freight', 836, 0], ['GST on purchases', 83.6, 0], ['Accounts payable', 0, 919.6]], paper: 'The bill' },
+  b: { id: 'JE-1231', next: 'JE-1241', day: '2026-12-15', what: 'Dock Street Hardware, bill 774', by: 'Ruth Adeyemi', cost: ['Repairs', 412], lines: [['Repairs', 412, 0], ['GST on purchases', 41.2, 0], ['Accounts payable', 0, 453.2]], paper: 'The bill' },
+  c: { id: 'JE-1209', next: 'JE-1241', day: '2026-12-02', what: 'Northcote Legal, invoice INV-2049', by: 'Imogen Kerr', cost: ['Sales', -786.82], paid: ['15 December', 865.5], lines: [['Accounts receivable', 865.5, 0], ['Sales', 0, 786.82], ['GST on sales', 0, 78.68]], paper: 'The invoice' } };
+const LOCKED = iso('2026-11-30'), WHY = ['Entered twice', 'Wrong amount', 'Wrong customer or supplier', 'It never happened', 'Something else'];
+let e, same, day, why, note, again, posted;
+const early = () => !!day && (day <= LOCKED || day < iso(e.day)), mark = (on) => { $('#day-e').hidden = !on; if (on) $('#day').setAttribute('aria-invalid', 'true'); else if (day) $('#day').removeAttribute('aria-invalid'); };
+const locked = () => iso(e.day) <= LOCKED, when = () => same ? iso(e.day) : day;
+const box = (rev) => { const d = rev ? when() : iso(e.day); return `<header><h2 class="sub">${rev ? posted ? e.next : 'Reversal' : e.id}</h2><span class="ui-small ui-muted">${rev && !posted ? 'Not posted yet' : rev ? `Reverses ${e.id}` : posted ? `Reversed by ${e.next}` : 'Posted'}</span></header><p><b>${d ? `${long(d)} ${d.getFullYear()}` : 'Choose a day'}</b>${!rev && locked() ? `<span class="ui-muted">, ${mon(d)} is locked</span>` : ''}</p><table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>${e.lines.map(([a, x, y]) => `<tr><th scope="row">${a}</th><td>${N(rev ? y : x)}</td><td>${N(rev ? x : y)}</td></tr>`).join('')}</tbody></table>`; };
+const minus = (n) => n ? ui.money(n, '') : '0.00';
+function effect() { const d = when(), o = iso(e.day), [acc, n] = e.cost, one = d && d.getMonth() === o.getMonth(); return `<table class="sum"><caption class="ui-sr">What it does to ${acc}</caption><thead><tr><th>${acc}</th><th>${mon(o)}</th>${one || !d ? '' : `<th>${mon(d)}</th>`}<th>Together</th></tr></thead><tbody><tr><th scope="row">${e.id}</th><td>${minus(n)}</td>${one || !d ? '' : '<td></td>'}<td>${minus(n)}</td></tr><tr><th scope="row">Reversal</th><td>${one ? minus(-n) : ''}</td>${one || !d ? '' : `<td>${minus(-n)}</td>`}<td>${minus(-n)}</td></tr><tr><th scope="row"><b>Left</b></th><td><b>${one ? '0.00' : minus(n)}</b></td>${one || !d ? '' : `<td><b>${minus(-n)}</b></td>`}<td><b>0.00</b></td></tr></tbody></table>`; }
+function live() { $('#new').innerHTML = box(true); $('#eff').innerHTML = effect(); }
+function draw() {
+  const lk = locked(), pay = e.paid;
+  if (posted) { $('#pg').innerHTML = `<header class="hd"><h1 class="ui-title" id="h" tabindex="-1">${e.id} is reversed</h1><p class="ui-muted">${e.what}, ${M(e.lines.reduce((s, l) => s + l[1], 0))}. Reason: ${esc(note || why)}</p></header><div class="pair"><section class="en">${box(false)}</section><span class="mid">${ui.icon('link')}</span><section class="en">${box(true)}</section></div><p>Both entries stay in the books and point at each other. ${e.paper} is marked “Reversed”.</p><div class="foot">${again ? '<button class="ui-btn ui-btn--primary" id="copy">Open the corrected copy</button>' : ''}<button class="ui-btn" id="un">${ui.icon('undo')}Take the reversal back</button><span class="ui-small ui-muted">Possible until the end of today</span></div>`;
+    $('#un').onclick = () => { posted = false; draw(); $('#h').focus(); ui.say('The reversal is taken back'); }; if ($('#copy')) $('#copy').onclick = () => ui.toast('A draft with the same lines is open. Nothing is posted yet.'); return; }
+  $('#pg').innerHTML = `<header class="hd"><h1 class="ui-title" id="h" tabindex="-1">Reverse ${e.id}</h1><p class="ui-muted">${e.what}, posted by ${e.by}. The entry stays as it is; a second one takes it back.</p></header>
+  ${pay ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${M(pay[1])} was paid on this invoice on ${pay[0]}</p><p>Undo the match first. The payment is kept and can go on another invoice.</p></div><button class="ui-btn ui-btn--sm" id="cut">Undo the match</button></div>` : ''}
+  <div class="pair"><section class="en" aria-label="Posted entry">${box(false)}</section><span class="mid">${ui.icon('arrow-right')}</span><section class="en is-new" id="new" aria-label="Reversal" aria-live="polite"></section></div>
+  <form class="set" id="f" novalidate><div class="ui-stack"><fieldset class="ui-choices"><legend>Date of the reversal</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="same" ${same ? 'checked' : ''} ${lk ? 'disabled' : ''}><span class="ui-choice__text"><span>Same day, ${long(iso(e.day))}</span><span class="ui-small ui-muted">${lk ? `Not possible: ${mon(iso(e.day))} is locked. Ruth Adeyemi can open it.` : 'Also called void: as if it had never been posted'}</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="later" ${same ? '' : 'checked'}><span class="ui-choice__text"><span>A later day</span><span class="ui-small ui-muted">${mon(iso(e.day))} keeps its figures</span></span></label></fieldset>
+    <div class="when ui-field" id="wh" ${same ? 'hidden' : ''}><label class="ui-sr" for="day">Day of the reversal</label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="day" data-value="${day ? D.iso(day) : ''}" data-min="${lk ? '2026-12-01' : e.day}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div><p class="ui-error" id="day-e" hidden>${ui.icon('alert', 'sm')}<span>${lk ? `${mon(iso(e.day))} is locked. Choose 1 December or later.` : `Choose ${long(iso(e.day))} or later.`}</span></p></div></div>
+    <div class="ui-stack"><div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option>${WHY.map((w) => `<option ${w === why ? 'selected' : ''}>${w}</option>`).join('')}</select></span><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a reason. Whoever checks the books will ask for it.</span></p></div>
+    <div class="ui-field" id="nf" ${why === 'Something else' ? '' : 'hidden'}><label class="ui-label" for="note">What happened?</label><input class="ui-input" id="note" value="${esc(note)}" aria-describedby="note-e"><p class="ui-error" id="note-e" hidden>${ui.icon('alert', 'sm')}<span>Write a few words.</span></p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="again" ${again ? 'checked' : ''}><span>Then open a copy to correct</span></label></div></form>
+  <div id="eff"></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" type="submit" form="f" ${pay ? 'disabled' : ''}>Post reversal</button>${pay ? '<span class="ui-small ui-muted">Waits until the match is undone</span>' : ''}</div>`;
+  live();
+  if ($('#cut')) $('#cut').onclick = () => { e = { ...e, paid: null }; draw(); $('#h').focus(); ui.toast(`Match undone. ${M(865.5)} waits under “To match”.`); };
+  document.querySelectorAll('[name=d]').forEach((r) => { r.onchange = () => { same = r.value === 'same'; $('#wh').hidden = same; live(); }; });
+  $('#db').addEventListener('ui:change', (ev) => { day = ev.detail.bad || !ev.detail.value ? null : iso(ev.detail.value); live(); mark(early()); });
+  $('#why').onchange = () => { why = $('#why').value; $('#nf').hidden = why !== 'Something else'; bad('why', false); if (!$('#nf').hidden) $('#note').focus(); };
+  $('#note').oninput = () => { note = $('#note').value.trim(); bad('note', false); }; $('#again').onchange = () => { again = $('#again').checked; };
+  $('#f').onsubmit = (ev) => { ev.preventDefault(); if (e.paid) return; if (!same && (!day || early())) return $('#day').focus(); if (!why) return bad('why', true); if (why === 'Something else' && !note) return bad('note', true); if (why !== 'Something else') note = ''; posted = true; draw(); scrollTo(0, 0); $('#h').focus(); ui.settle($('#pg')); };
+}
+function bad(id, on) { $(`#${id}-e`).hidden = !on; if (on) { $('#' + id).setAttribute('aria-invalid', 'true'); $('#' + id).focus(); } else $('#' + id).removeAttribute('aria-invalid'); }
+document.addEventListener('ui:state', () => { const s = ui.state; e = LIST[s === 'open-month' ? 'b' : s === 'has-payment' ? 'c' : 'a']; same = !locked(); day = D.today(); why = s === 'no-reason' ? '' : s === 'has-payment' ? 'Wrong customer or supplier' : 'Entered twice'; note = ''; again = s === 'has-payment'; posted = s === 'reversed'; draw(); if (s === 'no-reason') bad('why', true); });
+</script>
+</body>
+</html>

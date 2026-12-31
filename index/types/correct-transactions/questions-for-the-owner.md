@@ -3,7 +3,7 @@
 
 The owner gets a link and answers what each payment was for, one at a time, on the phone.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and card holders who are not accountants and answer between two other things.

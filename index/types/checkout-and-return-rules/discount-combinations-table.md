@@ -3,7 +3,7 @@
 
 Tick which kinds of discount may be used together, and see what one order then pays.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that run several offers at once and want some of them to add up.

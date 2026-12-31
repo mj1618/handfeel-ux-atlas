@@ -3,7 +3,7 @@
 
 Press a name, and only what that person added stays strong. Press a part to see who made and changed it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. A whole board can be looked at person by person: the rest turns to pale paper but stays readable. Products found show the author only on single notes.

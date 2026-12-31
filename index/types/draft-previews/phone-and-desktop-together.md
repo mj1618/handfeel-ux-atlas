@@ -3,7 +3,7 @@
 
 The same draft on a phone and a desktop at once. Both scroll together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that write on a computer for readers on phones
@@ -75,3 +75,4 @@ The desktop page as a small picture on top, the phone page below it at 91%. They
 - [Responsive preview switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/responsive-preview.md): Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
 - [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
 - Alternative to [Device toolbar with screen sizes and slow line](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/device-toolbar.md) in Browser developer tools: See the page at any screen size and on a slow line; drag the edge or pick a device.
+- Alternative to [E-book preview on different readers](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/book-on-different-readers.md): See the same book on phone, e-reader and tablet, in any text size, with bad page breaks listed.

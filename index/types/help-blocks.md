@@ -4,7 +4,7 @@
 Find somebody or something that helps, right where people get stuck.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: need help, get help block, help block, contact block, support block, help menu, question mark menu, footer help, help card, help panel, contextual help, help sidebar, account manager card, your contact, contact support block, still need help, help button.
+7 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: need help, get help block, help block, contact block, support block, help menu, question mark menu, footer help, help card, help panel, contextual help, help sidebar, account manager card, your contact, contact support block, still need help, help button, guide panel, friendly guide, personal note, before you start, what you need, welcome note, intro panel, start page of a form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same two or three questions come up on a page: **Help for this page** (`help-for-this-page`). It opens with those answers, next to the fields they are about.
 - If each customer has one person who looks after them: **Your contact person** (`named-person`). A name and a face get the call that a general number does not.
 - If something can fail for reasons people cannot see or cure: **Help after an error** (`help-after-an-error`). Help comes by itself, with a reference, so nobody has to explain it again.
+- If people do this once, and need papers they do not have at hand: **Personal note before you start** (`personal-note-before-you-start`). It says how long it takes and what to fetch before the first field, not after the fifth.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Help for this page | A panel beside the page | Written answers, then support | Read three questions | Button yes, content changes | A side panel, when open | High: answers per page |
 | Your contact person | Account page, or page foot | One person you know | Nothing, just write | Yes, on the account page | A card | Medium: hours and stand-ins |
 | Help after an error | Under what failed | Support, who know the case | Try once more | No, only after failing | Nothing until needed | Medium: reference and hand-over |
+| Personal note before you start | Before the first field | Nobody: it answers in advance | Read about 60 words | At the start of long forms | A screen, then one line | Low: words, kept up to date |
 
 ## Options
 
@@ -59,6 +61,11 @@ The person who looks after you, with picture, hours and who stands in. Best for:
 When something fails twice, help appears there with a reference for the call. Best for: Steps that fail for reasons outside the page: bank checks, payments, imports, connections. Avoid when: Errors people can fix alone, such as a missing field: say how at the field.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-after-an-error.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-after-an-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/help-after-an-error-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/help-after-an-error.html)
 
+### 7. Personal note before you start (`personal-note-before-you-start`)
+
+A short note with a face says what is coming, how long it takes and what to have ready. Best for: Applications, claims, bank details and set-up that people do once and are unsure about. Avoid when: People do it every week, or the form has three fields. Then the note is only in the way.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/personal-note-before-you-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/personal-note-before-you-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/previews/personal-note-before-you-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-blocks/personal-note-before-you-start.html)
+
 ## Pitfalls
 
 - A phone number without hours. People call at 7 pm and think nobody works there.
@@ -71,9 +78,10 @@ When something fails twice, help appears there with a reference for the call. Be
 - A person who left the company still smiling on the contact card. Store the stand-in, not only the name.
 - A help link only in the tooltip of an icon, where phones never show it.
 - Showing "Contact us" only after three articles were read.
+- A note before the start that lists rules and laws. Say what to have ready and how long it takes, nothing else.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Coming back after a while](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Coming back after a while](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=help-blocks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.json

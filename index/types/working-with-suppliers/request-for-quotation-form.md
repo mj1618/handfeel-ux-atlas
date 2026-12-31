@@ -3,7 +3,7 @@
 
 List what you need, tick who to ask, choose two dates and send one request to all.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Purchases that two or more suppliers can deliver: packaging, print, parts, furniture, services.
@@ -85,3 +85,4 @@ One column: items, dates, files, suppliers. The bar with both buttons stays at t
 - [Purchase request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
 - [Ask several firms at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
 - [Quote reply page for suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-quote-reply.md): A link in the email opens the list. The supplier types prices and sends, with no account.
+- Alternative to [Send a job to a trade](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/send-a-job-to-a-trade.md): One repair, with photos and a price limit, goes to one approved trade. They say yes or no.

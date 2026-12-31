@@ -3,7 +3,7 @@
  "name": "Ride booking",
  "section": "calendar-booking",
  "job": "Get from here to there: by car with a driver, in somebody’s car, or on a shared bike.",
- "summary": "Taxi by goal, pin, price or time, shared or bargained; a seat in somebody’s car; bikes and scooters nearby.",
+ "summary": "Taxi by goal, pin, price or time, changed on the way or bargained; a seat in a car; bikes and scooters nearby.",
  "usefulness": 37,
  "aka": [
   "ride hailing",
@@ -53,7 +53,14 @@
   "city bikes",
   "rental scooter",
   "unlock a bike",
-  "geofenced parking"
+  "geofenced parking",
+  "change destination during a ride",
+  "edit destination during trip",
+  "change drop-off",
+  "trip edit",
+  "add a stop",
+  "switch payment during ride",
+  "mid-trip fare"
  ],
  "tags": [
   "taxi",
@@ -106,6 +113,11 @@
    "if": "The same people go the same way every day",
    "use": "seat-in-somebodys-car",
    "because": "They see who drives, ask once, and share the fuel."
+  },
+  {
+   "if": "The ride is under way and plans change",
+   "use": "change-the-ride-on-the-way",
+   "because": "Price and arrival are known before the driver hears of it."
   }
  ],
  "compare": {
@@ -181,6 +193,14 @@
     "Fixed, a share of fuel",
     "Good",
     "Medium: trust, answers"
+   ],
+   "change-the-ride-on-the-way": [
+    "What should change?",
+    "Old and new price, both arrivals",
+    "Already in the car",
+    "New fixed price to accept",
+    "Very good",
+    "High: new prices while driving"
    ]
   }
  },
@@ -217,7 +237,8 @@
   "maps",
   "status-trackers",
   "date-time-fields",
-  "parking-and-charging"
+  "parking-and-charging",
+  "payment-fields"
  ],
  "sources": [
   {
@@ -281,6 +302,22 @@
    "url": "https://www.hel.fi/en/urban-environment-and-traffic/cycling/electric-scooters",
    "publisher": "City of Helsinki",
    "howUsed": "Slower speed by position, and rules on where rented scooters may be parked.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How do I edit my destination?",
+   "url": "https://www.gojek.com/en-id/help/goride/bagaimana-cara-mengganti-tujuan-perjalanan-saya",
+   "publisher": "Gojek",
+   "howUsed": "Edit beside the drop-off, confirm, a higher fare, and a top-up first when the balance is too low.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Ireland upfront fare",
+   "url": "https://www.uber.com/ie/en/blog/ireland-upfront-fare/",
+   "publisher": "Uber",
+   "howUsed": "A change on the way shows a new fare that the rider has to accept; saying no keeps the first one.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1167,6 +1204,126 @@
     646
    ],
    "previewPhone": "web/calendar-booking/ride-booking/previews/shared-ride-phone.jpg"
+  },
+  {
+   "id": "change-the-ride-on-the-way",
+   "name": "Change the ride on the way",
+   "usefulness": 34,
+   "origin": "sourced",
+   "idea": "In the car: change where you go, add a stop or pay another way, and see price and arrival before you agree.",
+   "bestFor": "Taxi and ride apps, where plans change after the car has left.",
+   "avoidWhen": "The ride is a fixed transfer or shared with others who would lose time.",
+   "tradeoffs": {
+    "gains": [
+     "Now and new stand side by side: way, arrival and price",
+     "The driver is told only after you agree",
+     "Nobody has to explain an address from the back seat"
+    ],
+    "costs": [
+     "The price has to be worked out again while the car moves",
+     "Some changes are impossible, and that needs a reason and a way out",
+     "A balance can be too low for the longer way"
+    ]
+   },
+   "seenIn": [
+    "Uber",
+    "Gojek"
+   ],
+   "spec": {
+    "anatomy": [
+     "Map with the way already driven, the car and the way ahead",
+     "Panel: arrival time, then the parts of the ride: where to, stops, payment, each with Change",
+     "\"Add a stop on the way\" between the car and the destination",
+     "Place list with \"$4.10 more\" and the arrival for each place",
+     "Comparison: the way, the arrival and the price, now and new",
+     "Two buttons: \"Change the ride, $27.20\" and \"Keep the ride as it is\""
+    ],
+    "flow": [
+     "Press Change beside the destination and type or choose a place.",
+     "Read the new price and arrival. The old way is dotted on the map, the new one solid.",
+     "Press Change the ride. The driver gets it, and the panel says when she has it.",
+     "A stop and another way to pay work the same way."
+    ],
+    "behaviour": [
+     "Nothing is sent before the last press. \"Dana has not been told yet\" stands above the button.",
+     "The price is for the whole ride, not only for the extra part.",
+     "A stop includes a few minutes of waiting. After that each minute costs, and the page says how much.",
+     "If the balance is too low, only top-ups that are enough are offered, or another way to pay.",
+     "If the driver cannot go there, the reason is given and another car from the first destination is offered.",
+     "Taking a stop out again is one press and is priced the same way."
+    ],
+    "states": [
+     "Default: the ride under way",
+     "Where instead: the place list with prices",
+     "Compare: now and new side by side",
+     "Add a stop: a second place on the way",
+     "Changed: the driver has the new way",
+     "Balance too low: top up first or pay another way",
+     "Driver cannot: the reason and the next car"
+    ],
+    "keyboard": [
+     "Type in the place field, Enter takes the first place",
+     "Tab goes through the parts of the ride",
+     "Escape goes back one step without changing anything"
+    ],
+    "phone": "The map is a strip on top, the panel fills the rest. The button to agree stays at the bottom edge.",
+    "a11y": [
+     "The map is described in words, and everything in it stands in the panel too",
+     "The new price and arrival are read out when they change",
+     "Now and new are a real table with headings"
+    ],
+    "copy": [
+     "\"Change the ride, $27.20\": the button says the price",
+     "\"Dana has not been told yet\"",
+     "\"Keep the ride as it is\", not \"Cancel\", which could mean the ride"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice on the lock screen with the arrival time and a Change button"
+    },
+    {
+     "formFactor": "car screen",
+     "ref": "",
+     "how": "The driver sees only the new way and one line: new stop, 3 minutes"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Say the new place, hear price and arrival, then say yes"
+    }
+   ],
+   "alternatives": [
+    "where-to-first",
+    "status-trackers",
+    "address-fields"
+   ],
+   "states": [
+    "default",
+    "where-instead",
+    "compare",
+    "add-a-stop",
+    "changed",
+    "balance-too-low",
+    "driver-cannot"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "booking",
+    "logistics",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/ride-booking/change-the-ride-on-the-way.html",
+   "preview": "web/calendar-booking/ride-booking/previews/change-the-ride-on-the-way.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/calendar-booking/ride-booking/previews/change-the-ride-on-the-way-phone.jpg"
   },
   {
    "id": "name-your-price",

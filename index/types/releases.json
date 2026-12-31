@@ -3,7 +3,7 @@
  "name": "Releases, rollbacks and test versions",
  "section": "data-display",
  "job": "Put a version out, try it with a few people and go back if it fails.",
- "summary": "Deploy or publish, hold for approval, return to an earlier version, invite testers, and get in with a code.",
+ "summary": "Deploy or publish, approve, compare with the last version, go back, invite testers, and get in with a code.",
  "usefulness": 36,
  "aka": [
   "deploy a project",
@@ -37,7 +37,17 @@
   "approve deploy",
   "deployment approval",
   "promote to production",
-  "required reviewers"
+  "required reviewers",
+  "release health",
+  "crash-free share",
+  "crash-free rate",
+  "crash-free sessions",
+  "crash rate chart",
+  "adoption by version",
+  "version adoption",
+  "release comparison",
+  "compare versions",
+  "canary analysis"
  ],
  "tags": [
   "releases",
@@ -86,6 +96,11 @@
    "if": "A mistake is costly, or the rules ask for a second person before anything goes live",
    "use": "held-until-approved",
    "because": "The version waits at a gate with its checks and names, and the last yes puts it live."
+  },
+  {
+   "if": "A version is out to some people and you must decide to go on, wait or stop",
+   "use": "new-version-against-the-last",
+   "because": "It sets the new version beside the last at the same age and says better, worse or too early."
   }
  ],
  "compare": {
@@ -161,6 +176,14 @@
     "Stop within 10 seconds, or back",
     "Very good, also in chat",
     "High: checks, rights, messages"
+   ],
+   "new-version-against-the-last": [
+    "Whoever put it out",
+    "Is it better or worse?",
+    "Read, press once",
+    "Stop, then back for everybody",
+    "Good, in one column",
+    "High: visits and crashes counted"
    ]
   }
  },
@@ -171,7 +194,8 @@
   "Codes of 6 or 8 characters, for one person or for many",
   "Rollout to a share of people: see experiments-rollouts/staged-rollout",
   "Terms or a promise of secrecy as a tick box before joining",
-  "A QR code beside the tester link"
+  "A QR code beside the tester link",
+  "Phones, tills or visits as what is counted"
  ],
  "pitfalls": [
   "A red log and nothing else when a build fails. Say the missing setting and let people add it there.",
@@ -185,7 +209,8 @@
   "A waiting list without a date. People ask support instead.",
   "Testers who cannot get back to the normal version.",
   "Counting invitations as testers. Show who really used it.",
-  "Asking for a yes without showing what is wrong with the version. People then press yes to everything."
+  "Asking for a yes without showing what is wrong with the version. People then press yes to everything.",
+  "Comparing five hours of the new version with the whole life of the old one. Take the same first hours of both."
  ],
  "usedIn": [
   "app-builders"
@@ -302,6 +327,30 @@
    "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops",
    "publisher": "Microsoft",
    "howUsed": "Checks that must be satisfied before a stage starts",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Release Health",
+   "url": "https://docs.sentry.io/product/releases/health/",
+   "publisher": "Sentry",
+   "howUsed": "Crash-free visits and users, adoption of each release, and what counts as a session. Basis for new-version-against-the-last.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Release app updates with staged rollouts",
+   "url": "https://support.google.com/googleplay/android-developer/answer/6346149",
+   "publisher": "Google Play Console Help",
+   "howUsed": "Raising the share, halting and resuming; people who already have a halted version keep it. Basis for the Stop button in new-version-against-the-last.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Release a version update in phases",
+   "url": "https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/",
+   "publisher": "Apple",
+   "howUsed": "A version given out over 7 days to a random share of people, with a pause.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -644,6 +693,10 @@
    "linkedFrom": [
     {
      "ref": "releases/held-until-approved",
+     "as": "alternative"
+    },
+    {
+     "ref": "releases/new-version-against-the-last",
      "as": "alternative"
     }
    ],
@@ -1219,7 +1272,12 @@
     "said-no",
     "own-release"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "releases/new-version-against-the-last",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/releases/held-until-approved.html",
    "preview": "web/data-display/releases/previews/held-until-approved.jpg",
    "previewSize": [
@@ -1227,6 +1285,134 @@
     655
    ],
    "previewPhone": "web/data-display/releases/previews/held-until-approved-phone.jpg"
+  },
+  {
+   "id": "new-version-against-the-last",
+   "name": "New version against the last one (release health)",
+   "usefulness": 28,
+   "idea": "Crashes, failed payments and new faults of the new version beside the last one, both at the same age.",
+   "bestFor": "Apps that go out to a share of people first, and where somebody has to say go on, wait or stop.",
+   "avoidWhen": "Only a few dozen people use the app a day. Read the error reports one by one instead.",
+   "tradeoffs": {
+    "gains": [
+     "The first line says better or worse, so nobody has to work it out",
+     "Both versions are measured over the same first hours, which is fair",
+     "The buttons that follow from the answer stand right under it",
+     "Shows which faults are really new"
+    ],
+    "costs": [
+     "Needs every visit counted, not only the crashes",
+     "Says nothing useful in the first half hour",
+     "An average hides trouble that only one kind of device has"
+    ]
+   },
+   "seenIn": [
+    "Sentry",
+    "Google Play Console"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A sentence as the heading: “4.18 is worse than 4.17”, “is better than” or “Too early to say”",
+     "One or two sentences: the figure that decided it, the age of both versions, and how far the new one has got",
+     "Up to three buttons. The one that fits the verdict is filled: Stop, Give it to 50%, or Tell me when it is clear",
+     "Side by side: a table with the new version, the older one at the same age, and the change in words. Rows: visits without a crash, payments that fail, time to open, new faults, tills counted",
+     "Compare with: a select with the last three versions",
+     "Line chart of visits without a crash since the version went out: the new one in the accent, the older one grey",
+     "Faults that are only in the new version, by how many people have them, each with Open",
+     "Who runs which version: a bar per version with its share, and its share of visits without a crash in its first 5 hours"
+    ],
+    "flow": [
+     "Read the heading",
+     "Look at the red words in the table for the reason",
+     "Open the first fault if you want to know the cause",
+     "Press Stop, Wait or Give it to 50%. The heading changes to what now happens, with Undo",
+     "After Stop the page offers the next step: put the tills that have it back to the version before"
+    ],
+    "behaviour": [
+     "An older version is always measured from its own first hour to the age of the new one, never over its whole life",
+     "The verdict takes the worst figure that matters, not the average of all. Faster opening does not make up for failed payments",
+     "Only what got worse has colour. Better and the same stay grey",
+     "Below 200 people the change column says “Not sure yet” and no verdict is given. The page names the hour when it will be clear",
+     "Stop means that nobody else gets the version. Those who have it keep it until they are put back, and the page says how many that is",
+     "Undo stays for 10 seconds",
+     "The chart need not start at 0, because the difference is in the last percent. It says its values on the axis",
+     "A fault counts as new only if no earlier version has it"
+    ],
+    "states": [
+     "Worse: Stop is the filled button, the reason comes first",
+     "Better: Give it to 50% is filled",
+     "Too early: no verdict, no chart, one button to be told",
+     "Stopped: how many still run it, and the way back",
+     "On its way to 50%: how long it takes, and Stop",
+     "Back on the old version: figures stay to look for the cause"
+    ],
+    "keyboard": [
+     "Tab: buttons, version to compare with, faults",
+     "Enter on a button: does it, the focus goes to the new heading",
+     "Arrow keys in the select: another version, the table and chart follow"
+    ],
+    "phone": "One column: heading, buttons under each other, table, chart, faults, shares. The table keeps its four columns and the words wrap.",
+    "a11y": [
+     "The heading takes the focus after a press, so the new verdict is read out",
+     "The table has row and column headings",
+     "The chart has its values as a table for screen readers",
+     "Worse is said in words, not only in red"
+    ],
+    "copy": [
+     "“0.8 points worse”, not “-0.8%”",
+     "“2.5% of payments fail, 8 times as many”",
+     "“At the same age”: say it, or people think you compared 5 hours with 5 days",
+     "Name what is counted: tills, visits, customers"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column; a message opens it on the verdict"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "“4.18 is worse than 4.17” with Stop and Later"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "The verdict with the three figures and the same buttons, posted at 1, 5 and 24 hours"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The verdict and the line chart on the team’s wall for the first day"
+    }
+   ],
+   "alternatives": [
+    "version-list-roll-back",
+    "held-until-approved",
+    "experiments-rollouts/staged-rollout",
+    "error-tracking"
+   ],
+   "states": [
+    "default",
+    "better",
+    "too-early",
+    "stopped"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/releases/new-version-against-the-last.html",
+   "preview": "web/data-display/releases/previews/new-version-against-the-last.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/data-display/releases/previews/new-version-against-the-last-phone.jpg"
   }
  ],
  "created": "2026-12-31",

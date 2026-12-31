@@ -3,7 +3,7 @@
 
 The browser proposes named groups for your open tabs. Accept them with one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open tabs, windows, files or saved links that people never sort by themselves

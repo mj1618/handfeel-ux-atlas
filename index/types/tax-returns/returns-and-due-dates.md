@@ -3,7 +3,7 @@
 
 Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with several kinds of return, and as the first page of the tax part
@@ -82,4 +82,5 @@ The box on top with buttons that fill the width. In a row: date, name and status
 - [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [E-invoice status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/invoices-sent-to-the-tax-office.md): Every invoice with the answer of the tax office. Refused ones are on top, with the reason and a fix.
+- Alternative to [Tax to set aside (freelancer estimate)](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/set-aside-as-you-earn.md): Each payment that comes in is split: this is yours, this is for tax. The next due sum is beside it.
 - Alternative to [Payroll taxes due list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax/payroll-taxes-due.md) in Payroll tax and booking: Every tax and form in order of its date, late ones on top, each with its button.

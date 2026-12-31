@@ -3,7 +3,7 @@
  "name": "Change history and audit logs",
  "section": "data-display",
  "job": "Find out who changed what and when, see the old value, and go back if needed.",
- "summary": "History panel, field popover, audit log, own changes, versions, undo steps, import undo, corrections.",
+ "summary": "History panel, field popover, audit log, own changes, versions, undo steps, import undo, corrections, dated values.",
  "usefulness": 60,
  "aka": [
   "audit log",
@@ -30,7 +30,14 @@
   "undo stack",
   "step history",
   "undo tree",
-  "redo"
+  "redo",
+  "effective dating",
+  "effective dates",
+  "valid from valid to",
+  "as of date",
+  "bitemporal",
+  "date-effective records",
+  "future-dated changes"
  ],
  "tags": [
   "history",
@@ -41,7 +48,9 @@
   "diff",
   "compliance",
   "before and after",
-  "redo"
+  "redo",
+  "effective date",
+  "periods"
  ],
  "decide": [
   {
@@ -93,6 +102,11 @@
    "if": "People take many steps in an editor before they save",
    "use": "undo-list",
    "because": "They see each step by name and go back to any one with one press. Not tested yet."
+  },
+  {
+   "if": "Values change on a set day, such as a job, pay or a price, also in the future",
+   "use": "values-with-from-and-to-dates",
+   "because": "It shows what is true on any day. The others show when somebody typed it. It has not been tested yet."
   }
  ],
  "compare": {
@@ -184,6 +198,14 @@
     "Everything after a step",
     "Good, as a sheet",
     "Medium: name every act"
+   ],
+   "values-with-from-and-to-dates": [
+    "What was true on a day?",
+    "One record, also the future",
+    "In the record itself",
+    "Dates and values, by editing",
+    "Good, periods as blocks",
+    "High: dates everywhere"
    ]
   }
  },
@@ -240,7 +262,8 @@
   "permissions",
   "notification-centres",
   "switchers",
-  "editable-grids"
+  "editable-grids",
+  "date-ranges"
  ],
  "sources": [
   {
@@ -391,6 +414,22 @@
    "publisher": "darktable",
    "howUsed": "Press a point to return to it. Warns that later steps are thrown away after a new change, which is why undo-list sets them aside.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Effectivity",
+   "url": "https://martinfowler.com/eaaDev/Effectivity.html",
+   "publisher": "Martin Fowler",
+   "howUsed": "Add a time period to an object to show when it is effective. Basis for values-with-from-and-to-dates.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Temporal tables",
+   "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables",
+   "publisher": "Microsoft",
+   "howUsed": "Asking for data as it was at a point in time. Informed “Show the record on”.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -921,15 +960,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "change-history/values-with-from-and-to-dates",
+     "as": "alternative"
+    },
+    {
      "ref": "saving-changes/starts-on-a-day",
      "as": "alternative"
     },
     {
      "ref": "description-lists/last-confirmed",
-     "as": "alternative"
-    },
-    {
-     "ref": "saving-changes/ask-for-a-reason",
      "as": "alternative"
     }
    ],
@@ -940,6 +979,126 @@
     538
    ],
    "previewPhone": "web/data-display/change-history/previews/field-history-popover-phone.jpg"
+  },
+  {
+   "id": "values-with-from-and-to-dates",
+   "name": "Values with from and to dates",
+   "usefulness": 53,
+   "idea": "Each value has a first and a last day, so the record can be shown as it was on any date.",
+   "bestFor": "Jobs, pay, addresses, prices, contracts and licences that change on a set day",
+   "avoidWhen": "Only the value of today matters. A field history is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Future changes can be entered now",
+     "Shows what was true then, not who typed it",
+     "Gaps and overlaps are found"
+    ],
+    "costs": [
+     "Every change needs a date",
+     "Harder to explain than one field"
+    ]
+   },
+   "seenIn": [
+    "Workday",
+    "SAP SuccessFactors",
+    "Oracle HCM"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "On top: “Show the record on” with a date, and Today",
+     "Left: the facts with the value on that day, and when the next change comes",
+     "Right: the periods of the chosen fact as a strip over time",
+     "Below the strip a table: from, to, value",
+     "“Add a job” opens a small dialog"
+    ],
+    "flow": [
+     "Choose a date: every fact shows its value on that day",
+     "Press a fact: its periods open",
+     "Add a period with a first day: a sentence says what happens to the one before",
+     "Repair a gap or an overlap with one press"
+    ],
+    "behaviour": [
+     "The last day belongs to the period",
+     "“To” may stay empty: until something new comes",
+     "A new period ends the running one the day before",
+     "Only one value on one day. Two are an overlap and are shown",
+     "A gap is allowed, but it is said"
+    ],
+    "states": [
+     "Today",
+     "A past day",
+     "A gap between two periods",
+     "Two periods overlap",
+     "Adding a period",
+     "One value only",
+     "Before the first value"
+    ],
+    "keyboard": [
+     "Tab: date, facts, periods",
+     "Enter: open a fact",
+     "Escape: close the dialog"
+    ],
+    "phone": "The facts come first and the periods open below them. Each period is a block with its dates and its value.",
+    "a11y": [
+     "The strip is a picture with a sentence. The table has all of it",
+     "“Today” and “From 1 February” are words, not only a colour",
+     "Warnings name both periods and dates"
+    ],
+    "copy": [
+     "“Until 31 January 2027”, not “valid_to”",
+     "“No job from 1 to 14 March”",
+     "“Ends Warehouse assistant on 31 January”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Facts first, periods below as blocks"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desk"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None. Work for a desk"
+    }
+   ],
+   "alternatives": [
+    "field-history-popover",
+    "record-history-panel",
+    "timelines",
+    "date-ranges"
+   ],
+   "states": [
+    "default",
+    "past-day",
+    "gap",
+    "overlap",
+    "adding",
+    "one-value",
+    "before-start"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "hr",
+    "accounting",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/change-history/values-with-from-and-to-dates.html",
+   "preview": "web/data-display/change-history/previews/values-with-from-and-to-dates.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/change-history/previews/values-with-from-and-to-dates-phone.jpg"
   },
   {
    "id": "what-i-changed-today",
@@ -1733,11 +1892,11 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "date-time-text",
+  "docs-pages",
   "read-only-forms",
   "share-dialogs",
   "comments",
-  "content-freshness",
-  "dividers"
+  "content-freshness"
  ],
  "path": "web/data-display/change-history",
  "doc": "index/types/change-history.md",

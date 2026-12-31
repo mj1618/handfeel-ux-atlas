@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative flow chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.flow { --s0: color-mix(in oklab, var(--c1) 22%, var(--surface)); --s1: color-mix(in oklab, var(--c1) 40%, var(--surface)); --s2: color-mix(in oklab, var(--c1) 100%, var(--surface)); --s3: color-mix(in oklab, var(--c1) 30%, var(--surface)); --s4: color-mix(in oklab, var(--text) 11%, var(--surface)); display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-8); align-items: start; }
+.box { position: relative; padding: 0 0 28px 36px; } .plot { position: relative; height: 340px; cursor: crosshair; border-radius: var(--r-sm); touch-action: pan-y; }
+.plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; } .plot svg * { vector-effect: non-scaling-stroke; }
+.band { stroke: var(--surface); stroke-width: 1.5px; } .b0 { fill: var(--s0); } .b1 { fill: var(--s1); } .b2 { fill: var(--s2); } .b3 { fill: var(--s3); } .b4 { fill: var(--s4); }
+.ax { position: absolute; left: -36px; width: 28px; text-align: right; font-size: var(--fs-13); line-height: 16px; color: var(--text-muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; } .ln { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.dt { position: absolute; bottom: -26px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; transform: translateX(-50%); } .dt:first-of-type { transform: none; }
+.cur { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px solid var(--text); pointer-events: none; } .cur span { position: absolute; bottom: -27px; left: 0; transform: translateX(var(--sh, -50%)); padding: 0 6px; font-size: var(--fs-13); line-height: 22px; background: var(--strong); color: var(--on-strong); border-radius: var(--r-sm); white-space: nowrap; }
+.wait { position: absolute; height: 0; border-top: 2px solid var(--text); pointer-events: none; } .wait::before, .wait::after { content: ""; position: absolute; top: -7px; height: 12px; border-left: 2px solid var(--text); } .wait::before { left: 0; } .wait::after { right: 0; } .wait b { position: absolute; right: calc(100% + 8px); top: -12px; padding: 0 7px; line-height: 22px; font-size: var(--fs-13); font-weight: var(--fw-strong); white-space: nowrap; background: var(--strong); color: var(--on-strong); border-radius: var(--r-sm); }
+.st { list-style: none; padding: 0; } .st li { border-bottom: 1px solid var(--line); } .st__h { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); min-height: 20px; }
+.st button { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 56px; padding: var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .st button:hover { background: var(--wash-1); } .st button[aria-pressed="true"] { background: var(--wash-accent); } .st i { width: 14px; height: 14px; border-radius: 3px; } .st b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .st small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.k0 { background: var(--s0); } .k1 { background: var(--s1); } .k2 { background: var(--s2); } .k3 { background: var(--s3); } .k4 { background: var(--s4); }
+.old h2 { font-size: var(--fs-16); line-height: 24px; padding-bottom: var(--sp-2); }
+@media (max-width: 900px) { .flow { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .st { max-width: 560px; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 72px; } .fig { font-size: 30px; line-height: 38px; } .plot { height: 260px; } .dt:nth-of-type(even) { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Returns and repairs, 12 weeks</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="done" checked><span>Show finished cases</span></label></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default band-chosen open-only steady">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="flow">
+      <div class="box"><div class="plot" id="p" tabindex="0" role="slider" aria-label="Day" aria-valuemin="0" aria-valuemax="83"></div></div>
+      <div><p class="st__h"><span id="when"></span><span>Cases</span></p><ul class="st" id="st"></ul></div>
+    </div>
+    <section class="old" id="old"><h2 id="oh" tabindex="-1"></h2><ul class="rows" id="ol"></ul></section>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>Nothing to draw yet</h3><p>The chart starts when cases have moved through your steps for two weeks.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-again>Set up the steps</button></div></div></div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(520px,80%);height:40px"></span><span class="ui-skel" style="width:min(440px,95%)"></span><span class="ui-skel" style="height:340px"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Your cases still work. Nothing is lost.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, esc = ui.escape, many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], FROM = D.fromIso('2026-10-05'), N = 84;
+const at = (i) => D.addDays(FROM, i), day = (i, s) => at(i).getDate() + ' ' + (s ? MON[at(i).getMonth()].slice(0, 3) : MON[at(i).getMonth()]);
+const STEP = ['New', 'Being checked', 'Waiting for parts', 'Being packed', 'Finished'];
+/* Each case goes through the steps in turn, first come, first served. A step can only finish so many a day: that is where the queue comes from. */
+function run(steady) {
+  let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, cases = [], line = [[], [], [], []], out = [], T = ['Standing desk, motor stops', 'Office chair, gas lift', 'Desk lamp, no light', 'Filing cabinet, lock', 'Whiteboard, cracked corner', 'Monitor arm, loose joint'], C = ['Bellbird Primary School', 'Okafor and Daughters', 'Harrow Street Studio', 'Marlowe Dental', 'Thornbury Library', 'Calloway & Partners Chartered Accountants', 'Redfern Bakery', 'Ashgrove Clinic'];
+  let id = 2210, done = 0; const spare = [0, 0, 0, 0];
+  for (let d = -21; d < N; d++) { const w = at(d).getDay(), off = w === 0 || w === 6 || day(d) === '25 December';
+    if (d === 0) done = 0;
+    if (!off) { const cap = [5.4, 5.2, steady || d < 32 ? 5 : 3.35, 5.6];
+      for (let k = 3; k >= 0; k--) { spare[k] = Math.min(spare[k] % 1 + cap[k], 7); for (; spare[k] >= 1 && line[k].length && line[k][0].t[k] < d - (k === 2 ? 2 : k === 1 ? 1 : 0); spare[k]--) { const c = line[k].shift(); c.t[k + 1] = d; if (k < 3) line[k + 1].push(c); else if (d >= 0) done++; } }
+      for (let n = 4 + (rnd() < .5) + (rnd() < .25) - (rnd() < .2); n > 0; n--) { id += 1 + (rnd() * 3 | 0); const c = { id: '#' + id, what: T[rnd() * 6 | 0], who: C[rnd() * 8 | 0], t: [d] }; cases.push(c); line[0].push(c); } }
+    if (d >= 0) out.push([...line.map((l) => l.length), done]); }
+  return { days: out, line };
+}
+let R, sel, cur, all;
+const under = (d, k) => { let t = 0; for (let j = 4; j > k; j--) t += R.days[d][j]; return t; };   /* everything past step k on day d */
+/* How long the case that leaves step k on day d has been in it: the width of the band, read sideways. */
+const wait = (d, k) => { const y = under(d, k); let i = d; while (i > 0 && under(i, k) + R.days[i][k] > y) i--; const a = under(i, k) + R.days[i][k], b = i < d ? under(i + 1, k) + R.days[i + 1][k] : a; return { from: b > a ? i + (y - a) / (b - a) : i, days: 0, y }; };
+const days = (d, k) => { const w = wait(d, k); return under(0, k) + R.days[0][k] > w.y ? 0 : Math.max(1, Math.round(d - w.from)); };   /* 0: the case came in before the chart starts */
+const X = (i) => i / (N - 1) * 100;
+function draw() {
+  const solved = $('#done').checked, last = N - 1, low = solved ? 0 : 1, total = (d) => R.days[d].slice(0, 5 - low).reduce((a, b) => a + b, 0), step = solved ? 100 : 25, top = Math.ceil(Math.max(...R.days.map((_, d) => total(d))) / step) * step, Y = (v) => 100 - v / top * 100;
+  const grow = [0, 1, 2, 3].map((k) => R.days[last][k] - R.days[27][k]), worst = grow.indexOf(Math.max(...grow)), bad = grow[worst] > 12;
+  $('#ans').textContent = bad ? 'Work piles up in “' + STEP[worst] + '”' : 'Work flows: no step is filling up';
+  $('#sub').innerHTML = bad ? '<b>' + R.days[last][worst] + ' cases wait there now, ' + R.days[27][worst] + ' at the start of November.</b> A case stays ' + days(last, worst) + ' days instead of ' + days(27, worst) + '.' : 'As many cases leave each step as come in. ' + total(last) + (solved ? ' cases came in since 5 October.' : ' cases are open.');
+  const base = (d) => (solved ? 0 : R.days[d][4]), marks = Array.from({ length: top / step + 1 }, (_, i) => i * step);
+  const band = (k) => { const a = R.days.map((r, d) => X(d) + ',' + Y(under(d, k) + r[k] - base(d))), b = R.days.map((r, d) => X(d) + ',' + Y(under(d, k) - base(d))).reverse(); return '<polygon class="band b' + k + '" points="' + a.concat(b).join(' ') + '"/>'; };
+  let h = marks.map((v) => '<div class="ln" style="top:' + Y(v) + '%"></div><span class="ax" style="top:' + Y(v) + '%">' + v + '</span>').join('') + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + [4, 3, 2, 1, 0].filter((k) => solved || k < 4).map(band).join('') + '</svg>';
+  h += [0, 14, 28, 42, 56, 70].map((i) => '<small class="dt" style="left:' + X(i) + '%">' + day(i, true) + '</small>').join('');
+  if (sel < 4) { const w = wait(cur, sel), y = under(cur, sel) + Math.min(.5, R.days[cur][sel] / 2); if (solved && days(cur, sel) && cur - w.from > 1) h += '<div class="wait" style="left:' + X(w.from) + '%;width:' + (X(cur) - X(w.from)) + '%;top:' + Y(y) + '%"><b>' + many(days(cur, sel), 'day') + '</b></div>'; }
+  h += '<div class="cur" style="left:' + X(cur) + '%;--sh:' + (cur > 74 ? '-100%' : cur < 6 ? '0%' : '-50%') + '"><span>' + day(cur, true) + '</span></div>';
+  const p = $('#p'); p.innerHTML = h; p.setAttribute('aria-valuenow', cur); p.setAttribute('aria-valuetext', day(cur) + ': ' + STEP.map((s, k) => s + ' ' + R.days[cur][k]).join(', '));
+  $('#when').textContent = cur === last ? 'Yesterday, ' + day(cur) : D.DAYS[at(cur).getDay()] + ' ' + day(cur);
+  const rows = STEP.map((s, k) => '<li><button data-k="' + k + '" aria-pressed="' + (sel === k) + '"' + (k === 4 && !solved ? ' hidden' : '') + '><i class="k' + k + '"></i><span>' + s + '<br><small>' + (k < 4 ? (days(cur, k) ? 'A case stays ' + many(days(cur, k), 'day') : 'Too early to say how long') : 'Since 5 October') + '</small></span><b>' + R.days[cur][k] + '</b></button></li>').join('');
+  const f = document.activeElement?.dataset?.k; $('#st').innerHTML = rows; if (f) $('#st [data-k="' + f + '"]')?.focus();
+}
+function list() {
+  $('#old').hidden = sel > 3; if (sel > 3) return;
+  const L = R.line[sel], show = all ? L : L.slice(0, 4);
+  $('#oh').textContent = STEP[sel] + ': longest first';
+  $('#ol').innerHTML = show.map((c) => { const n = N - c.t[sel]; return '<li><span class="ui-two ui-two--wrap"><span>' + c.what + '</span><small>' + c.id + ', ' + esc(c.who) + '</small></span><b class="n">' + many(n, 'day') + '</b></li>'; }).join('') + (L.length > 4 ? '<li style="border:0"><button class="ui-btn ui-btn--ghost" id="more" style="flex:none;margin-left:-12px">' + (all ? 'Show 4' : 'Show all ' + L.length) + '</button></li>' : '') || '<li><span class="ui-muted">No case is here now.</span></li>';
+}
+const go = (d) => { d = Math.max(0, Math.min(N - 1, d)); if (d !== cur) { cur = d; draw(); } }, pick = (k) => { sel = k; all = false; draw(); list(); };
+const dayAt = (e) => { const r = $('#p').getBoundingClientRect(); return Math.round((e.clientX - r.left) / r.width * (N - 1)); };
+$('#p').addEventListener('pointermove', (e) => go(dayAt(e)));
+$('#p').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(N - 1); });
+$('#p').addEventListener('click', (e) => { go(dayAt(e)); const r = $('#p').getBoundingClientRect(), solved = $('#done').checked, top = parseFloat([...document.querySelectorAll('.ax')].at(-1).textContent), v = (1 - (e.clientY - r.top) / r.height) * top + (solved ? 0 : R.days[cur][4]); const k = [4, 3, 2, 1, 0].find((k) => v <= under(cur, k) + R.days[cur][k]); if (k != null) { pick(k); ui.say(STEP[k]); } });
+$('#p').addEventListener('keydown', (e) => { const t = { ArrowLeft: cur - 1, ArrowRight: cur + 1, PageDown: cur - 7, PageUp: cur + 7, Home: 0, End: N - 1 }[e.key]; if (t != null) { e.preventDefault(); go(t); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); pick(Math.max(0, Math.min($('#done').checked ? 4 : 3, sel + (e.key === 'ArrowUp' ? -1 : 1)))); ui.say(STEP[sel]); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) pick(+b.dataset.k); if (e.target.closest('#more')) { all = !all; list(); $('#more').focus(); } if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+$('#done').addEventListener('change', () => { if (!$('#done').checked && sel === 4) sel = 2; draw(); list(); });
+document.addEventListener('ui:state', () => { const s = ui.state; R = run(s === 'steady'); sel = s === 'band-chosen' ? 0 : 2; cur = N - 1; all = false; $('#done').checked = s !== 'open-only'; $('#done').closest('label').hidden = ['empty', 'loading', 'not-loaded'].includes(s); draw(); list(); });
+</script>
+</body>
+</html>

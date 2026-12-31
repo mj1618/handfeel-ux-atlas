@@ -3,7 +3,7 @@
 
 One dot and a few words in the footer or help menu say whether everything works, and lead to the status page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product that has a status page: the way to it, and often the whole answer

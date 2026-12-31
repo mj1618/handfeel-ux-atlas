@@ -3,7 +3,7 @@
 
 One asset with its value for each coming year. Switch the method and compare before you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deciding how a new machine, van or fit-out is written off, and showing an owner or auditor what is to come.

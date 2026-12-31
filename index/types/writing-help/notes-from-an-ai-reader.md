@@ -3,7 +3,7 @@
 
 Choose who reads your text. That reader leaves notes beside it and never changes a word.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Longer texts that should stay in your own voice: adverts, reports, stories, applications.

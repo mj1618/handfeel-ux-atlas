@@ -3,7 +3,7 @@
 
 See the payment and its invoice side by side, cut the link, and put the money where it belongs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A payment on the wrong invoice, a double entry, or an import that matched several wrongly.
@@ -79,3 +79,4 @@ List first, one match on its own page with a way back. The two boxes stand under
 - [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
 - [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md): See what a customer has paid ahead or still owes, and settle what is left.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Reverse or void a posted entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/reverse-a-posted-entry.md): The posted entry and its mirror image side by side. Choose the date and a reason, then post.

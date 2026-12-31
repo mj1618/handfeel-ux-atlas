@@ -3,8 +3,8 @@
 
 Set up a discount that does what you mean, and see what it costs.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: coupon editor, create discount, promo code, promotion rules, voucher manager, sale pricing, markdown, promotion planner, coupon generator, gift card admin, store credit, offer builder.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: discounts/cheaper-at-set-hours.
+8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: coupon editor, create discount, promo code, promotion rules, voucher manager, sale pricing, markdown, promotion planner, coupon generator, gift card admin, store credit, offer builder, happy hour, timed prices, time-based pricing, off-peak price, happy hour rules, daypart pricing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several offers can meet, and support asks why a code did not work: **Discount tester** (`discount-tester`). A test basket shows which offer counts and the reason for each that does not.
 - If a team plans more than about five promotions a month: **Promotion calendar** (`promotion-calendar`). Bars on one time line show gaps, and offers that meet on the same products.
 - If margins are thin, or nobody knows how large the discount should be: **Discount check on past orders** (`past-order-check`). It runs the discount over your own past orders and shows what you would have kept.
+- If the same products are cheaper at the same hours each week: **Cheaper at set hours (happy hour)** (`cheaper-at-set-hours`). You mark the hours once, and the till changes the prices and back.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bulk code generator | A number of codes | Money saved per code | No | Thousands of codes | Good for looking up | Medium: needs a background job |
 | Discount tester | A basket | For this basket | Best: says who wins | All that apply | Works, two parts | High: uses the real price engine |
 | Promotion calendar | The dates | Only where offers add up | By date and product | 5 to 30 offers | List instead of bars | High: dragging |
+| Cheaper at set hours (happy hour) | The hours of a week | Marks prices below cost | Not needed | One offer, many products | Good, lists instead of dragging | Medium: the till must know |
 | Discount check on past orders | Your past orders | Best: in total | No | One idea | Works, long page | High: needs costs and orders |
 
 ## Options
@@ -61,7 +63,12 @@ Fill a test basket and see which discounts count, and why the others do not. Bes
 All promotions as bars on a time line; days where two add up are marked. Best for: Teams that plan weeks ahead and run several offers at the same time. Avoid when: One or two offers a month. A list with dates does it. In the test: You see the trouble before you touch anything: two marked bars and one sentence.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/promotion-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/promotion-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/promotion-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/promotion-calendar.html)
 
-### 7. Discount check on past orders (`past-order-check`)
+### 7. Cheaper at set hours (happy hour) (`cheaper-at-set-hours`)
+
+Mark hours on a week and tick products; the till changes their prices by itself. Best for: Bars, cafes, gyms, courts and shops with quiet hours every week. Avoid when: One sale with a start and an end date: use the discount form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/cheaper-at-set-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/cheaper-at-set-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/cheaper-at-set-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/cheaper-at-set-hours.html)
+
+### 8. Discount check on past orders (`past-order-check`)
 
 New idea, not seen in a product yet. Move a slider and see what the discount would have cost on your own past orders. Best for: Choosing the size of a discount when margins are thin. Avoid when: New shops with few orders, or shops that do not enter what goods cost. In the test: One slider, one honest figure: keep $14,083 instead of $19,009.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/past-order-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/past-order-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/previews/past-order-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/discounts/past-order-check.html)
@@ -80,6 +87,7 @@ New idea, not seen in a product yet. Move a slider and see what the discount wou
 - Short codes that can be guessed, or characters that look the same, such as 0 and O.
 - Changing a gift card balance without keeping who, when and why.
 - Deleting old discounts. Orders still refer to them, so end them.
+- A happy hour that says nothing about bills opened before it ended.
 
 ## Test results
 
@@ -114,6 +122,6 @@ Goals:
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=discounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.json

@@ -3,7 +3,7 @@
 
 Every room as a tile on its floor, with its state in a word and when the next guests come.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception and head housekeeper, all day, up to about 150 rooms

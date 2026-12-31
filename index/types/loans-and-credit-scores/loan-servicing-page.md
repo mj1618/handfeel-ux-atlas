@@ -3,7 +3,7 @@
 
 What is left, the next payment and the rate, with Pay extra and what it would change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car, home, student and business loans with fixed payments
@@ -79,3 +79,5 @@ Figures under each other, two buttons side by side, rows with date and payment o
 - [Year-by-year projection](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 - [Loan offers side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md) in Insurance quotes and loan applications: All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Interest earned](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/interest-earned.md) in Savings goals: Interest so far this month, the rate for each part of the balance, and the next payment.
+- Alternative to [Debt payoff planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/which-debt-first.md): All debts in the order you pay them, and one debt-free month that moves as you add more.

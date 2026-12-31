@@ -3,7 +3,7 @@
 
 All terms on one page under their letter, with letters at the top to jump.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help pages, handbooks, reports and courses with 15 to 150 terms.

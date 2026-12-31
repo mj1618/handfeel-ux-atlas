@@ -3,7 +3,7 @@
 
 One article fills the screen. Swipe up for the next one, or change to the usual list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: News, magazines and daily picks read on a phone, where people have a minute and no particular article in mind.

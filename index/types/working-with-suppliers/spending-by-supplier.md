@@ -3,7 +3,7 @@
 
 Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and buyers with more than about five regular suppliers.
@@ -83,3 +83,4 @@ The figures scroll sideways. The chart comes under the suppliers, and pressing a
 - [Supplier scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-scorecard.md): On time, faulty and price by month. Press a figure to see the deliveries behind it.
 - [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md): Get bills and receipts into the books, checked, approved and paid, with little typing.
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
+- Alternative to [Agreed prices per supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/agreed-prices.md): What was agreed per item, until when, what it cost before, and which bill asked for more.

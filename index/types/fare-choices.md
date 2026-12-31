@@ -4,7 +4,7 @@
 Know what a ticket includes, and what the trip really costs, before you pay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: fare families, branded fares, fare class comparison, ticket class picker, light standard flex, ancillaries, add-ons step, baggage picker, baggage and extras, bag fees, carry-on size checker, all-in pricing, total price toggle, fee breakdown, nightly price breakdown, drip pricing, fare rules, ticket conditions, fare conditions, change and refund rules, fare details, can I cancel my flight, no-show rule.
+9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: fare families, branded fares, fare class comparison, ticket class picker, light standard flex, ancillaries, add-ons step, baggage picker, baggage and extras, bag fees, carry-on size checker, all-in pricing, total price toggle, fee breakdown, nightly price breakdown, drip pricing, fare rules, ticket conditions, fare conditions, change and refund rules, fare details, can I cancel my flight, no-show rule, fare lock, price freeze, hold my booking, hold a fare, hold my fare, price lock, reserve without paying.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the trip is booked, and packing begins: **Add bags after booking** (`add-bags-after-booking`). It shows today’s price beside the later ones.
 - If fees and bags differ so much that the cheapest fare is not the cheapest trip: **Total price switch** (`total-price-switch`). The list is sorted by what people will really pay.
 - If people see a total and wonder what is in it: **Price breakdown on press** (`price-breakdown`). The price itself opens its parts, night by night if they want.
+- If people like the price but have to ask somebody first: **Hold the price while you decide** (`hold-the-price`). A third answer beside buying and leaving. The price waits, and they come back.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Price breakdown on press | What is in this price? | Searching or paying | Press the price | No, all together | Same, one column |
 | Add bags after booking | What does a bag cost now? | After booking | Plus and minus | Yes, and each flight | Same, pay bar below |
 | Fare upgrade offer | Is the next fare cheaper? | After the extras | Keep or change | No | Two blocks, offer first |
+| Hold the price while you decide | Will this price wait for me? | Before paying | 24 hours, 3 or 7 days | No, whole booking | Same, buttons full width |
 | Cabin bag size check | Will my bag fit? | Any time | Type the size | One bag at a time | Fields, then the answer |
 
 ## Options
@@ -68,7 +70,12 @@ Today’s price for a bag, the later prices beside it, and plus and minus for ea
 Your fare with extras beside the next fare: what each costs, and what you would gain. Best for: After extras are chosen, when the next fare has them included. Avoid when: Nothing was added yet. An offer then is only an advert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-upgrade-offer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/fare-upgrade-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/fare-upgrade-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/fare-upgrade-offer.html)
 
-### 8. Cabin bag size check (`cabin-bag-size-check`)
+### 8. Hold the price while you decide (`hold-the-price`)
+
+Keep today’s price for a day free, or for 3 or 7 days for a small fee, and buy later. Best for: Trips that several people decide, or that wait for a holiday request or a visa. Avoid when: Prices hardly move, or free cancellation gives the same.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/hold-the-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/hold-the-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/hold-the-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/hold-the-price.html)
+
+### 9. Cabin bag size check (`cabin-bag-size-check`)
 
 Type the size of your bag and see it drawn over the limits, with a plain yes or no. Best for: Airlines and travel sites with strict cabin bag rules, and help pages about baggage. Avoid when: Bags are only weighed, or every bag is free.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/cabin-bag-size-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/cabin-bag-size-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/cabin-bag-size-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/cabin-bag-size-check.html)
@@ -86,9 +93,10 @@ Type the size of your bag and see it drawn over the limits, with a plain yes or 
 - Bag sizes only in text. People do not know if wheels and handles count: say that they do.
 - “Changes permitted, fees may apply”. Write the sum, for one person and for all.
 - Forgetting to say that a missed flight also cancels the way back. It is the rule that hurts most.
+- A hold without the exact end. Give the day and the hour, and say what happens if people do nothing.
 
 ## Often used with it
 
-[Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
+[Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Changed trips and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=fare-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.json

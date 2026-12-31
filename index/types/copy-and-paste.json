@@ -3,7 +3,7 @@
  "name": "Copy and paste",
  "section": "files-content",
  "job": "Bring in something you copied, now or earlier, in the form you want it.",
- "summary": "Paste without formatting, paste options, clipboard history, pinned clips, paste as, text to table.",
+ "summary": "Paste without formatting, paste options, history, pinned clips, preview of the copy, paste as, text to table.",
  "usefulness": 27,
  "aka": [
   "clipboard history",
@@ -21,7 +21,14 @@
   "convert text to table",
   "text to table",
   "table to text",
-  "advanced paste"
+  "advanced paste",
+  "clipboard overlay",
+  "clipboard preview",
+  "clipboard chip",
+  "copy confirmation",
+  "copied text preview",
+  "edit copied text",
+  "cut-paste preview chip"
  ],
  "tags": [
   "clipboard",
@@ -29,7 +36,10 @@
   "formatting",
   "table",
   "editor",
-  "keyboard"
+  "keyboard",
+  "copy",
+  "preview",
+  "phone"
  ],
  "decide": [
   {
@@ -66,6 +76,11 @@
    "if": "Several values go from one text into a form, again and again",
    "use": "paste-stack",
    "because": "Copy all, then paste field by field without going back."
+  },
+  {
+   "if": "People copy one thing, mostly on a phone, and often need only a part of it",
+   "use": "preview-of-what-you-copied",
+   "because": "The card shows what was taken, and shortening it is one press before it is pasted. Not tested yet."
   }
  ],
  "compare": {
@@ -133,6 +148,14 @@
     "Low: needs explaining",
     "Fair, with a button",
     "High: changes Ctrl+V"
+   ],
+   "preview-of-what-you-copied": [
+    "After copying",
+    "One thing, whole or a part",
+    "None, one to shorten",
+    "High: comes by itself",
+    "Very good",
+    "Medium"
    ]
   }
  },
@@ -258,6 +281,14 @@
    "product": "Google Sheets",
    "publisher": "Google Sheets",
    "howUsed": "The separator is found automatically and can be changed after pasting.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Copy and paste",
+   "url": "https://developer.android.com/develop/ui/views/touch-and-input/copy-paste",
+   "publisher": "Android Developers",
+   "howUsed": "From Android 13 the system confirms a copy and shows a preview; content marked as sensitive is kept out of it. Basis for preview-of-what-you-copied.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -597,7 +628,12 @@
     "any",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "copy-and-paste/preview-of-what-you-copied",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/copy-and-paste/clipboard-history.html",
    "preview": "web/files-content/copy-and-paste/previews/clipboard-history.jpg",
    "previewSize": [
@@ -715,6 +751,115 @@
     662
    ],
    "previewPhone": "web/files-content/copy-and-paste/previews/convert-text-to-table-phone.jpg"
+  },
+  {
+   "id": "preview-of-what-you-copied",
+   "name": "Preview of what you just copied",
+   "usefulness": 25,
+   "idea": "After copying, a small card shows what you took. Shorten, crop or send it before you paste.",
+   "bestFor": "Phones and tablets, and apps where people copy addresses, numbers and pictures all day.",
+   "avoidWhen": "People copy many things in a row and paste later. Use the clipboard history.",
+   "tradeoffs": {
+    "gains": [
+     "You see that the copy worked, and what is in it",
+     "Only the address or the number is one press",
+     "Can go straight to a person, without pasting"
+    ],
+    "costs": [
+     "Covers a corner for some seconds",
+     "Distracts people who copy with keys all day"
+    ]
+   },
+   "seenIn": [
+    "Android"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Card at the lower left: Copied, how much, close",
+     "The text in three lines, or the picture",
+     "Only the: phone number, address, email address, when the text has one",
+     "Edit or Crop, and Send to"
+    ],
+    "flow": [
+     "Copy as always, with the keys or a button",
+     "Glance at the card: right text or not",
+     "Press Only the address, or Edit to change it",
+     "Paste as always. The last thing the card showed comes in"
+    ],
+    "behaviour": [
+     "Goes by itself after eight seconds, and waits while the pointer or the focus is on it",
+     "A new copy replaces the card",
+     "Editing changes the copy, never the page it came from",
+     "The copy changes only with Copy this instead. Closing leaves it as it was",
+     "Passwords show as dots and cannot be edited or sent",
+     "Something copied in another program wins when you paste"
+    ],
+    "states": [
+     "Default: text with a number and an address",
+     "Shortened to the address",
+     "Picture",
+     "Cropping",
+     "Editing",
+     "Password: dots only",
+     "Nothing copied: no card"
+    ],
+    "keyboard": [
+     "Copying never moves the focus",
+     "Cmd or Ctrl + E: edit what was copied. Cmd or Ctrl + Enter: copy this instead",
+     "In the crop: Tab to a side, arrow keys move it, with Shift further",
+     "Esc on the card closes it"
+    ],
+    "phone": "The card takes the width at the foot. Editing opens as a sheet from below.",
+    "a11y": [
+     "“Copied” and the text are read out once; a password only as “Password copied”",
+     "Time runs only while nobody is on the card",
+     "Each side of the crop is a button with a name"
+    ],
+    "copy": [
+     "“Copied instead”, after a change",
+     "“Password. Not shown, and not kept.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A card at the foot, sheet for editing"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A card in the lower left corner"
+    }
+   ],
+   "alternatives": [
+    "copy-and-paste/clipboard-history",
+    "screenshot-tools/screenshot-thumbnail"
+   ],
+   "states": [
+    "default",
+    "shortened",
+    "picture",
+    "cropping",
+    "editing",
+    "password",
+    "nothing-copied"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/copy-and-paste/preview-of-what-you-copied.html",
+   "preview": "web/files-content/copy-and-paste/previews/preview-of-what-you-copied.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/files-content/copy-and-paste/previews/preview-of-what-you-copied-phone.jpg"
   },
   {
    "id": "paste-as",

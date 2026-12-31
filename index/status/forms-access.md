@@ -216,15 +216,15 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Passport and travel paper details `passport-details` | flow | 24 | built | `traveller-details` | 2 of 4 | Enter number, dates and nationality of a travel paper |
 | Apply to sell or teach `seller-application` | flow | 24 | reviewed | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |
 | Volunteer or pledge sign-up `volunteer-signup` | flow | 24 | built | `group-bookings` | 1 of 4 | Offer time, money or help to a cause |
-| Hide answers from reviewers `hide-answers-from-reviewers` | component | 23 | mapped |  | 0 of 4 | Mark form answers as hidden, pick the roles that may see them, and say if a decision reveals them |
-| Recovery phrase backup `seed-phrase-backup` | flow | 23 | mapped |  | 0 of 5 | Write down secret words and prove it was done |
+| Hide answers from reviewers `hide-answers-from-reviewers` | component | 23 | built | `form-responses` | 1 of 4 | Mark form answers as hidden, pick the roles that may see them, and say if a decision reveals them |
+| Recovery phrase backup `seed-phrase-backup` | flow | 23 | built | `account-recovery` | 1 of 5 | Write down secret words and prove it was done |
 | Administrator approval prompt `admin-elevation-prompt` | component | 22 | built | `setting-changes` | 1 of 4 | Ask an administrator to allow one change to the system |
 | Authenticator code list `authenticator-codes` | screen | 22 | mapped |  | 0 of 3 | Read the changing codes for many accounts |
 | Claim the account of someone who died `claim-account-after-death` | flow | 22 | mapped |  | 0 of 2 | A relative reports a death, proves the tie, and asks for the money or data in the account |
 | Digital identity wallet `digital-identity-wallet` | screen | 22 | built | `identity-checks` | 1 of 3 | Show only what is asked, by code |
 | Set a goal and reminder `goal-reminder-step` | flow | 22 | mapped |  | 0 of 3 | Choose how much and when, and be reminded |
 | Handwriting input `handwriting-input` | component | 22 | mapped |  | 0 of 2 | Write by hand and get typed text |
-| Extra check away from known places `known-places-check` | flow | 22 | mapped |  | 0 of 4 | Large payments need more proof unless you are at home or another saved place |
+| Extra check away from known places `known-places-check` | flow | 22 | built | `extra-checks` | 1 of 4 | Large payments need more proof unless you are at home or another saved place |
 | Best and worst question `best-worst-question` | component | 20 | mapped |  | 0 of 1 | Choose the most and least liked of a few |
 | Braille or screen reader route `braille-or-screen-reader-route` | layout | 20 | mapped |  | 0 of 0 | Page heard or felt in order |
 | Career interest test `career-interest-test` | flow | 20 | mapped |  | 0 of 3 | Like or dislike many tasks; shows your types and jobs that fit |

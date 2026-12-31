@@ -3,7 +3,7 @@
 
 A card beside the form with the ways to ask and how long each takes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or costly forms: applications, bank details, checkouts, set-up
@@ -79,3 +79,4 @@ The card moves behind one button under the title, "Need help? Chat takes 3 minut
 - [Help for this page](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-for-this-page.md): A panel opens beside the page with the questions people have there, then a person.
 - [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - Alternative to [Need help line](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-line-at-the-end.md): One or two sentences at the end of a page with phone, hours and email.
+- Alternative to [Personal note before you start](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/personal-note-before-you-start.md): A short note with a face says what is coming, how long it takes and what to have ready.

@@ -3,7 +3,7 @@
 
 From a topic you get a list of titles and points. Put it right, then make the slides.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks that matter: a pitch, a board meeting, a lesson

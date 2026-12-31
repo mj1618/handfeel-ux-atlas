@@ -3,7 +3,7 @@
 
 A saved report goes out by email every week or month, or only when a figure crosses a limit.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers, owners and outside bookkeepers who read the same figures and rarely sign in.

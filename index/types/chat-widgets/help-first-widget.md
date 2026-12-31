@@ -3,7 +3,7 @@
 
 Opens on a search and articles for this page. A person is one press below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops with thirty or more good articles and many repeated questions.

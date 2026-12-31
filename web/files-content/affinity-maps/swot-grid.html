@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWOT grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { box-sizing: border-box; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+html, body { height: 100%; } body { background: var(--bg); display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { flex: 1 1 140px; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar h1 small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 348px; } .main.is-lists { grid-template-columns: minmax(0, 1fr); }
+/* two by two: across is good or bad for us, down is inside or outside */
+.grid { min-width: 0; overflow: auto; padding: 12px 20px 20px 12px; display: grid; grid-template-columns: 24px repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(2, minmax(max-content, 1fr)); gap: 12px; }
+.ax { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; } .ax.is-side { writing-mode: vertical-rl; rotate: 180deg; }
+.box { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 12px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); }
+.box h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: var(--fw-strong); } .box .ask { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-bottom: 4px; } .box.is-over { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nt { position: relative; display: flex; align-items: stretch; border-radius: 4px; background: color-mix(in oklab, var(--c) 24%, var(--surface)); box-shadow: 0 1px 2px color-mix(in oklab, var(--text) 16%, transparent); } .nt:hover { background: color-mix(in oklab, var(--c) 32%, var(--surface)); }
+.nt > button:first-child { flex: 1; min-width: 0; min-height: 36px; padding: 8px 4px 8px 12px; border: 0; border-radius: 4px; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; overflow-wrap: anywhere; cursor: pointer; } .nt > button:first-child:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nt .used { align-self: center; flex: none; font-size: 12px; line-height: 16px; display: inline-flex; align-items: center; gap: 2px; } .nt.is-on { outline: 2px solid var(--accent); outline-offset: 1px; } .nt .ui-btn { align-self: center; flex: none; margin: 2px; } .nt.is-lift { opacity: .35; }
+.is-ghost { position: fixed !important; z-index: 50; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); }
+.box form { margin-top: auto; padding-top: 4px; } .box .ui-input { background: none; border-color: transparent; padding-inline: 12px; } .box .ui-input:hover { border-color: var(--line-press); } .box .ui-input:focus, .box.is-none .ui-input { border-color: var(--line-field); background: var(--surface); } .box .ui-input::placeholder { color: var(--text-muted); }
+/* what to do: one from inside with one from outside */
+.do { min-width: 0; overflow: auto; border-left: 1px solid var(--line); background: var(--surface); padding: 16px 20px 24px; } .do h2 { font-size: var(--fs-16); line-height: 24px; } .do > p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.join { margin: 12px 0 20px; padding: 12px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); display: grid; gap: 8px; } .join.is-full { border-style: solid; border-color: var(--accent); }
+.slot { display: flex; gap: 8px; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 4px; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; } .slot.is-open { border: 1px dashed var(--line-press); color: var(--text-muted); } .slot:not(.is-open) { background: color-mix(in oklab, var(--c) 24%, var(--surface)); } .join .how { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .join .ui-field { margin: 0; }
+.acts { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 8px; } .acts li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; } .acts .ui-btn { grid-column: 2; grid-row: 1 / span 3; } .acts b { font-weight: 600; line-height: 20px; overflow-wrap: anywhere; } .acts small { grid-column: 1; display: block; padding-left: 14px; position: relative; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .acts small::before { content: ''; position: absolute; left: 0; top: 5px; width: 8px; height: 8px; border-radius: 2px; background: color-mix(in oklab, var(--c) 70%, var(--surface)); }
+.open { margin-top: 16px; font-size: var(--fs-13); line-height: 20px; } .open button { text-align: left; }
+.edit { display: grid; gap: 12px; } .foot { display: none; }
+@media (max-width: 1000px) { .main { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (max-width: 760px) { html, body { height: auto; } .bar { padding: 10px 16px; } .main, .main.is-lists { display: block; } .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 16px; overflow: visible; } .ax { display: none; } .nt > button:first-child { min-height: 44px; padding-block: 12px; } .do { border: 0; border-top: 1px solid var(--line); padding: 20px 16px 96px; scroll-margin-top: 16px; }
+  .foot:not([hidden]) { display: flex; align-items: center; gap: 12px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5; padding: 8px 8px 8px 14px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); font-size: 14px; line-height: 20px; } .foot span { flex: 1; min-width: 0; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>SWOT: our invoicing app <small id="sum"></small></h1>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-side="bottom" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-side="bottom" data-ui-key="mod+shift+z"><i data-ui-icon="redo"></i></button>
+  <span class="ui-segment" role="group" aria-label="Show" id="view"><button aria-pressed="false" data-value="lists">Four lists</button><button aria-pressed="true" data-value="do">With actions</button></span></header>
+<main class="main" id="main">
+  <div class="grid" id="grid"><span></span><span class="ax">Good for us</span><span class="ax">Bad for us</span></div>
+  <section class="do" id="do" aria-labelledby="dh"><h2 id="dh">What to do</h2><p>Pick one note from inside and one from outside.</p>
+    <form class="join" id="join" autocomplete="off"><div class="slot" id="s0"></div><div class="slot" id="s1"></div><p class="how" id="how"></p><div class="ui-field" id="doF" hidden><label class="ui-label" for="act">So we will</label><textarea class="ui-textarea" id="act" rows="2" maxlength="140"></textarea></div><button class="ui-btn ui-btn--primary" id="addAct" hidden>Add action</button></form>
+    <h3 class="ui-strong" id="ah"></h3><ul class="acts" id="acts"></ul><div class="open" id="open"></div></section>
+</main>
+<div class="foot" id="foot" hidden><span id="footT"></span><button class="ui-btn ui-btn--primary" id="footB">Write action</button></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Note"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="ed"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change note</h2></div><form class="ui-dialog__body edit" id="edF"><div class="ui-field"><label class="ui-label" for="edT">Note</label><textarea class="ui-textarea" id="edT" rows="3" maxlength="120" autofocus></textarea></div><button class="ui-btn ui-btn--primary">Save</button></form></dialog>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const BOX = { S: ['Strengths', 'strength', 'What do we do better than others?', 6, 0], W: ['Weaknesses', 'weakness', 'Why do customers leave or complain?', 2, 0], O: ['Opportunities', 'opportunity', 'What is changing out there that could help us?', 1, 1], T: ['Threats', 'threat', 'What could take customers away from us?', 5, 1] };
+const HOW = { SO: 'Use the strength to take the opportunity', WO: 'Repair the weakness, or the opportunity goes past', ST: 'Use the strength against the threat', WT: 'Here it hurts most: make one of them smaller' };
+const FULL = { notes: [['s1', 'S', 'Quotes turn into invoices with one press'], ['s2', 'S', 'Bank payments find their own invoice'], ['s3', 'S', 'Accountants recommend us'], ['w1', 'W', 'No recurring invoices'], ['w2', 'W', 'Waited four days for an answer'], ['w3', 'W', 'Gave up importing our customers'], ['o1', 'O', 'From July, large companies only take electronic invoices'], ['o2', 'O', 'A rival closes its free plan in March'], ['t1', 'T', 'Banks give invoicing away with the account'], ['t2', 'T', 'Found a cheaper tool'], ['t3', 'T', 'Prices for card payments go up']], acts: [['a1', 's3', 'o1', 'Teach 50 accountants electronic invoices before July'], ['a2', 'w3', 'o2', 'Import customers from the rival’s file in one go']] };
+let S = { notes: [], acts: [] }, on = {}, past = [], future = [], serial = 1, acting = '';
+const copy = () => JSON.stringify(S), get = (id) => S.notes.find((n) => n[0] === id), side = (n) => BOX[n[1]][4], col = (n) => `--c:var(--c${BOX[n[1]][3]})`;
+const change = (fn, said) => { past.push(copy()); future = []; fn(); render(); if (said) ui.say(said); };
+const step = (a, b) => { if (!a.length) return; b.push(copy()); S = JSON.parse(a.pop()); render(); };
+const say = (text) => ui.toast(text, { action: 'Undo', onAction: () => step(past, future) });
+/* the four boxes are made once; only their lists are drawn again, so a field keeps its text */
+for (const row of [['S', 'W'], ['O', 'T']]) { $('#grid').insertAdjacentHTML('beforeend', `<span class="ax is-side">${row[0] === 'S' ? 'Inside, we can change it' : 'Outside, we cannot'}</span>` + row.map((k) => `<section class="box" data-box="${k}" style="--c:var(--c${BOX[k][3]})" aria-labelledby="h${k}"><h2 id="h${k}">${BOX[k][0]} <span class="ui-count"></span></h2><p class="ask">${BOX[k][2]}</p><ul></ul><form autocomplete="off"><input class="ui-input" maxlength="120" aria-label="Add: ${BOX[k][1]}" placeholder="Add ${/^o/.test(BOX[k][1]) ? 'an' : 'a'} ${BOX[k][1]}"></form></section>`).join('')); }
+$$('.box ul').forEach((u) => { u.style.cssText = 'display:grid;gap:6px'; });
+const render = () => {
+  for (const i of [0, 1]) if (on[i] && !(get(on[i]) && side(get(on[i])) === i)) delete on[i]; S.acts = S.acts.filter((a) => get(a[1]) && get(a[2]));
+  for (const b of $$('.box')) { const l = S.notes.filter((n) => n[1] === b.dataset.box); b.classList.toggle('is-none', !l.length); $('.ui-count', b).textContent = l.length;
+    $('ul', b).innerHTML = l.map((n) => { const u = S.acts.filter((a) => a.includes(n[0])).length; return `<li class="nt${on[side(n)] === n[0] ? ' is-on' : ''}"><button data-id="${n[0]}" aria-pressed="${on[side(n)] === n[0]}">${esc(n[2])}</button>${u ? `<span class="used" title="Used in ${u} action${u > 1 ? 's' : ''}">${ui.icon('check', 'sm')}<span class="ui-sr">Used in ${u} action${u > 1 ? 's' : ''}</span></span>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-more="${n[0]}" aria-label="More for ${esc(n[2])}">${ui.icon('more', 'sm')}</button></li>`; }).join(''); }
+  const none = $$('.box').filter((b) => b.matches('.is-none')).map((b) => BOX[b.dataset.box][0].toLowerCase()), free = S.notes.filter((n) => n[1] === 'T' && !S.acts.some((a) => a[2] === n[0]));
+  $('#sum').textContent = !S.notes.length ? 'Answer the question in each box' : none.length ? `Still empty: ${none.join(' and ')}` : `${S.notes.length} notes, ${S.acts.length} action${S.acts.length === 1 ? '' : 's'}`;
+  for (const i of [0, 1]) { const n = on[i] && get(on[i]), e = $('#s' + i); e.className = 'slot' + (n ? '' : ' is-open'); e.style.cssText = n ? col(n) : ''; e.textContent = n ? n[2] : i ? 'An opportunity or a threat' : 'A strength or a weakness'; }
+  const full = on[0] && on[1]; $('#join').classList.toggle('is-full', !!full); $('#how').hidden = !full; $('#how').textContent = full ? HOW[get(on[0])[1] + get(on[1])[1]] : ''; $('#doF').hidden = $('#addAct').hidden = !full;
+  $('#ah').textContent = S.acts.length ? `Actions (${S.acts.length})` : ''; $('#acts').hidden = !S.acts.length;
+  $('#acts').innerHTML = S.acts.map((a) => `<li><b>${esc(a[3])}</b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${a[0]}" aria-label="Delete action: ${esc(a[3])}">${ui.icon('x', 'sm')}</button>${[a[1], a[2]].map((i) => `<small style="${col(get(i))}">${esc(get(i)[2])}</small>`).join('')}</li>`).join('');
+  $('#open').innerHTML = free.length && S.acts.length ? `<p class="ui-muted">No answer yet to ${free.length === 1 ? 'this threat' : `these ${free.length} threats`}:</p><ul>${free.map((n) => `<li><button class="ui-link" style="padding-block:4px;text-align:left" data-pick="${n[0]}">${esc(n[2])}</button></li>`).join('')}</ul>` : '';
+  $('#undo').disabled = !past.length; $('#redo').disabled = !future.length; const lists = $('#do').hidden; $('#foot').hidden = lists || !(on[0] || on[1]); $('#footB').hidden = !full; $('#footT').textContent = full ? 'Two notes chosen' : on[0] ? 'Now an opportunity or a threat' : 'Now a strength or a weakness'; };
+const pick = (id, jump) => { const n = get(id), i = side(n); on[i] === id ? delete on[i] : on[i] = id; render(); if (on[0] && on[1]) { ui.say(HOW[get(on[0])[1] + get(on[1])[1]] + '. Write what you will do'); if (innerWidth > 760 && !$('#do').hidden) return $('#act').focus({ preventScroll: true }); } if (jump) $(`[data-id="${id}"]`).focus(); };
+$('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b && !$('#do').hidden) pick(b.dataset.id, true); else if (b) edit(b.dataset.id); });
+$('#open').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) { if (on[1] !== b.dataset.pick) pick(b.dataset.pick); $(`[data-id="${b.dataset.pick}"]`).scrollIntoView({ block: 'center' }); $(`[data-id="${b.dataset.pick}"]`).focus({ preventScroll: true }); } });
+$('#grid').addEventListener('submit', (e) => { e.preventDefault(); const f = $('input', e.target), v = f.value.trim(), k = e.target.closest('.box').dataset.box; if (!v) return; f.value = ''; change(() => S.notes.push(['n' + serial++, k, v]), `Added to ${BOX[k][0]}`); });
+const addAct = () => { const f = $('#act'), v = f.value.trim(); if (!v) return f.focus(); const two = [on[0], on[1]]; f.value = ''; on = {}; change(() => S.acts.unshift(['x' + serial++, ...two, v]), 'Action added'); if (innerWidth > 760) $(`[data-id="${two[1]}"]`).focus(); };
+$('#join').addEventListener('submit', (e) => { e.preventDefault(); addAct(); }); $('#act').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addAct(); } if (e.key === 'Escape') { const id = on[1]; on = {}; render(); $(`[data-id="${id}"]`).focus(); } });
+$('#acts').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) { change(() => { S.acts = S.acts.filter((a) => a[0] !== b.dataset.del); }); say('Action deleted'); $('#dh').tabIndex = -1; $('#dh').focus(); } });
+$('#footB').onclick = () => { $('#join').scrollIntoView({ block: 'center' }); $('#act').focus({ preventScroll: true }); };
+/* the menu of a note does all that dragging does */
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; acting = b.dataset.more; const n = get(acting); $('#more').innerHTML = `<button class="ui-menu__item" data-a="edit">${ui.icon('edit')}<span>Change text</span></button><div class="ui-menu__sep"></div><div class="ui-menu__label">Move to</div>` + Object.keys(BOX).filter((k) => k !== n[1]).map((k) => `<button class="ui-menu__item" data-a="${k}"><span>${BOX[k][0]}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del">${ui.icon('trash')}<span>Delete</span></button>`; }, true);
+const move = (id, k) => { const n = get(id), broke = BOX[k][4] !== side(n) && S.acts.some((a) => a.includes(id)); change(() => { get(id)[1] = k; if (broke) S.acts = S.acts.filter((a) => !a.includes(id)); }); say(`Moved to ${BOX[k][0].toLowerCase()}${broke ? '. Its action was taken away' : ''}`); $(`[data-id="${id}"]`).focus({ preventScroll: true }); };
+const edit = (id) => { acting = id; $('#edT').value = get(id)[2]; ui.open('ed'); };
+$('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide($('#more')); if (a === 'edit') return edit(acting); if (a === 'del') { const used = S.acts.some((x) => x.includes(acting)); change(() => { S.notes = S.notes.filter((n) => n[0] !== acting); }); return say(used ? 'Note and its action deleted' : 'Note deleted'); } move(acting, a); });
+$('#edF').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#edT').value.trim(); if (v && v !== get(acting)[2]) change(() => { get(acting)[2] = v; }); ui.close('ed'); });
+$('#undo').onclick = () => step(past, future); $('#redo').onclick = () => step(future, past);
+$('#view').addEventListener('ui:change', (e) => { lists(e.detail.value === 'lists'); }); const lists = (v) => { $('#do').hidden = v; $('#main').classList.toggle('is-lists', v); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'lists') === v)); on = {}; render(); };
+/* drag with a mouse or pen */
+$('#grid').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-id]'); if (!b || e.button || e.pointerType === 'touch') return; const el = b.closest('.nt'), id = b.dataset.id, r = el.getBoundingClientRect(), x = e.clientX, y = e.clientY; let g, over;
+  const mv = (ev) => { if (!g) { if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6) return; g = el.cloneNode(true); g.inert = true; g.classList.add('is-ghost'); g.style.cssText = `width:${r.width}px;${col(get(id))}`; document.body.append(g); el.classList.add('is-lift'); } g.style.left = r.left + ev.clientX - x + 'px'; g.style.top = r.top + ev.clientY - y + 'px'; const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.box'), n = t && t.dataset.box !== get(id)[1] ? t : null; if (n !== over) { over?.classList.remove('is-over'); over = n; over?.classList.add('is-over'); } };
+  const end = (ev) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', key, true); if (!g) return; g.remove(); el.classList.remove('is-lift'); const to = over; over?.classList.remove('is-over'); const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true)); if (ev.type === 'pointerup' && to) move(id, to.dataset.box); };
+  const key = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); end(ev); } }; addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', key, true); });
+document.addEventListener('ui:state', () => { const s = ui.state; past = []; future = []; on = {}; S = JSON.parse(JSON.stringify(FULL)); if (s === 'empty') S = { notes: [], acts: [] }; if (s === 'one-box-empty') { S.notes = S.notes.filter((n) => n[1] !== 'O'); S.acts = []; } if (s === 'two-notes-joined') on = { 0: 's2', 1: 't1' }; lists(s === 'four-lists'); if (s === 'two-notes-joined') { on = { 0: 's2', 1: 't1' }; render(); } });
+})();
+</script>
+</body>
+</html>

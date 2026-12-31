@@ -3,7 +3,7 @@
 
 One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, libraries, clinics and schools with shared rooms, where people walk past and need to know at once.

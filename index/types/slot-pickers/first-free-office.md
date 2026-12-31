@@ -3,7 +3,7 @@
 
 Choose the service, compare offices by distance and first free day, and see what to bring.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public offices, licence and passport desks, banks, labs, test centres and chains with several branches that do the same.

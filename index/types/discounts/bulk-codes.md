@@ -3,7 +3,7 @@
 
 Make hundreds of codes that work once each, then see who used which.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsletters, partners, printed cards and apologies, where a public code would be passed on.

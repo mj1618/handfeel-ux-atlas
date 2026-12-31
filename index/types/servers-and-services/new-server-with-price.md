@@ -3,7 +3,7 @@
 
 Region, size and system on one page. The price beside them changes with every choice.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting products and internal tools whose users know memory, disk and regions

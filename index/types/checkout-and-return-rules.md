@@ -4,7 +4,7 @@
 Set what checkout asks, what it adds, how much one may buy, which offers add up and what may come back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: checkout settings, checkout editor, customise checkout, return policy rules, return rules settings, return window settings, restocking fee settings, discount combination rules, discount stacking, combine discounts, stackable coupons, order limits, minimum order, maximum quantity, minimum order quantity, extra fees, order fees, bag fee, packaging fee, packing fee, small order fee, handling fee, service charge on an order, surcharge rules, extra charges.
+9 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: checkout settings, checkout editor, customise checkout, return policy rules, return rules settings, return window settings, restocking fee settings, discount combination rules, discount stacking, combine discounts, stackable coupons, order limits, minimum order, maximum quantity, minimum order quantity, extra fees, order fees, bag fee, packaging fee, packing fee, small order fee, handling fee, service charge on an order, surcharge rules, extra charges, convenience fee setting, pass on card fees, surcharge setting, absorb the fee, payment processing fee, who pays the transaction fee.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers and staff must understand every price at once: **Best single discount wins** (`best-single-discount`). One offer counts, and it is always the best one.
 - If there is a smallest order, sets, or a most per person: **Order limits** (`order-limits`). Impossible limits are caught, and a basket shows the effect.
 - If an order may cost more: a bag, packing, a small order, a bulky item: **Extra fees by rule** (`extra-fees-by-rule`). Each fee says when and where it applies, and a test order shows it on its own line.
+- If card or transfer fees cost you much, and you may pass them on: **Who pays the card fee** (`who-pays-the-card-fee`). Each way to pay has its own answer, and both sides see their sum.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | On-page checkout editor | Fields, payment, words, order | Press a part of the page | The checkout itself | No | On Publish |
 | Best single discount wins | Which offers go on top | Tick per offer | Savings at three order sizes | Yes, per offer | At once |
 | Extra fees by rule | Bag, packing, small order fee | List of fees, form for each | Lines on a test order, with reasons | Yes, per group and channel | At once, new orders |
+| Who pays the card fee | Who bears the payment fee | Choice per way to pay | Both sums in each row | Yes, per place | On Save, new orders |
 
 ## Options
 
@@ -73,6 +75,11 @@ Only the discount that saves the most counts; a table shows which one wins at th
 List each fee, when it applies and on which channel, and see it as its own line on a test order. Best for: Shops and restaurants that charge for bags, packing, small orders, bulky goods or wrapping. Avoid when: The cost can sit in the prices: every extra line is one more reason to leave.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/extra-fees-by-rule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/previews/extra-fees-by-rule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/previews/extra-fees-by-rule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/extra-fees-by-rule.html)
 
+### 9. Who pays the card fee (`who-pays-the-card-fee`)
+
+For each way to pay, choose who bears the fee: you, the customer or both. Both sums stand beside it. Best for: Rent, invoices, tickets, clubs and shops where card fees take a visible part. Avoid when: Fees are small beside the margin: then pay them and leave the page out.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/who-pays-the-card-fee.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/previews/who-pays-the-card-fee.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/previews/who-pays-the-card-fee-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/checkout-and-return-rules/who-pays-the-card-fee.html)
+
 ## Pitfalls
 
 - Changing the rule for orders that were already placed
@@ -81,9 +88,10 @@ List each fee, when it applies and on which channel, and see it as its own line 
 - A discount that vanishes at checkout without a word
 - Limits nobody can meet, such as sets of 6 with at most 5
 - A fee that first appears at the last step, or hides inside the delivery price. Give it its own line with a plain name, as early as the basket
+- Passing on more than the payment costs you, or a fee that the card or the law does not allow
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=checkout-and-return-rules. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.json

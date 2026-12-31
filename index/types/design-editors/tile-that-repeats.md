@@ -3,7 +3,7 @@
 
 Draw on one tile while its copies change around it. What crosses an edge comes in at the other side.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wrapping paper, fabric, wallpaper, page backgrounds and packaging.

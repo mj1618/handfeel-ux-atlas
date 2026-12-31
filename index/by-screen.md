@@ -31,7 +31,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering, design-editors
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, comboboxes, drawers
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
-- status-pages (uptime page; incident page): timelines, status-labels, alert-watch, footers
+- status-pages (uptime page; incident page): timelines, status-labels, integrations, alert-watch, footers
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus, dialogs
 - closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
@@ -135,7 +135,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
 - article-pages (Article and blog post; reading page): wayfinding, navbars, comments, pattern-charts, sharing-charts, maps, footers, share-dialogs
-- docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
+- docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs, date-time-fields, versions-suggestions, change-history
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
 - file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, model-and-plan-viewers, share-dialogs
@@ -156,7 +156,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
-- glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes
+- glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes, shared-lists, trees-reordering
 - embeds (Embedded content and consent; two-click embed): social-posts, proof-sections, integrations
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, post-composers, complaints-and-warranty
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
@@ -214,7 +214,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - faq-pages (frequently asked questions; FAQs): wayfinding, accordions, search-boxes, footers
 - help-centres (knowledge base; support portal): wayfinding, chat-widgets, search-boxes, multi-step-forms
-- customer-profiles (contact page; CRM record): timelines, description-lists, pipelines, comparisons, avatars, data-tables
+- customer-profiles (contact page; CRM record): timelines, description-lists, pipelines, comparisons, avatars, data-tables, ways-to-give
 - support-inboxes (help desk; ticket queue): list-and-detail, message-threads, message-composers, chat-widgets, data-tables, bulk-actions, saved-views, status-labels
 - feedback-forms (bug report form; suggestion box): ratings, surveys, proof-sections
 - quotes (Quotes and approvals by customers; proposal): line-items, pipelines, invoice-editors, getting-paid, change-history, comparisons, status-trackers, price-lists
@@ -231,7 +231,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - slot-pickers (Booking pages and time slots; scheduling page): working-hours, calendars, date-time-fields, multi-step-forms
 - booking-screen (appointment page; scheduling screen): slot-pickers, calendars, my-bookings-pages, working-hours, event-editors, multi-step-forms, payment-fields, kanban
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings, booking-forms
-- event-pages (ticket page; conference page): calendars, transactional-emails, gift-registries, group-bookings, address-fields, confirmations, menus
+- event-pages (ticket page; conference page): calendars, transactional-emails, gift-registries, group-bookings, address-fields, multi-step-forms, confirmations, menus
 - my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, integrations, confirmations, drawers
 - staff-booking-lists (Bookings list for staff; appointment requests): team-schedulers, calendars, working-hours, data-tables, table-filters, transactional-emails, confirmations
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
@@ -258,8 +258,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - accounting-screen (bookkeeping screen; bank reconciliation): dashboards, stat-tiles, bank-reconciliation, invoice-editors, getting-paid, trend-charts, bills-expenses, financial-reports
 - transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
-- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, alert-watch
-- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles
+- bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, alert-watch
+- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts
 
 ## AI
 

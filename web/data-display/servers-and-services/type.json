@@ -4,7 +4,7 @@
   "section": "data-display",
   "usefulness": 30,
   "job": "Start a server, see whether it and its work run well, and act when they do not.",
-  "summary": "Server page, status cards, service overview, uptime, job queues, virtual machines, and three ways to order one.",
+  "summary": "Server page, status cards, network map, service overview, uptime, job queues, virtual machines, and ordering one.",
   "aka": [
     "server details",
     "machine page",
@@ -41,7 +41,16 @@
     "ping monitor",
     "website monitor",
     "response time by region",
-    "outage history"
+    "outage history",
+    "network map",
+    "network topology",
+    "network topology diagram",
+    "network diagram",
+    "LAN map",
+    "switches and routers",
+    "cable map",
+    "link status",
+    "root cause"
   ],
   "tags": [
     "hosting",
@@ -49,7 +58,8 @@
     "cloud",
     "infrastructure",
     "devops",
-    "pricing"
+    "pricing",
+    "network"
   ],
   "decide": [
     {
@@ -96,6 +106,11 @@
       "if": "You want to know how reliable one web address is, as seen from outside",
       "use": "one-address-over-time",
       "because": "It says how long it is up, how fast it answers from each region, and what came back each time it failed."
+    },
+    {
+      "if": "Many devices drop out at once and you ask which one is the cause",
+      "use": "network-map",
+      "because": "The cables show that one dead switch cuts off all the others behind it."
     }
   ],
   "compare": {
@@ -179,6 +194,14 @@
         "Check now",
         "Little",
         "Medium: checks from several places"
+      ],
+      "network-map": [
+        "Which device cuts off the others?",
+        "The dead device",
+        "Up to about 60 per site",
+        "Restart its power",
+        "Some",
+        "High: cables read from devices"
       ]
     }
   },
@@ -200,7 +223,8 @@
     "Restart, stop and delete side by side. Delete belongs in the menu and asks for the name.",
     "Averages for speed. The slowest requests are the ones people complain about.",
     "Red for everything unusual. Red means failing now, amber means it soon will be.",
-    "A chart that does not show releases. Most trouble starts with a change."
+    "A chart that does not show releases. Most trouble starts with a change.",
+    "Marking everything behind a dead switch as dead. Nobody knows its state, and the cause is lost among the red."
   ],
   "usedIn": [
     "app-home-pages",
@@ -215,7 +239,8 @@
     "stat-tiles",
     "automation-runs",
     "bulk-actions",
-    "alert-watch"
+    "alert-watch",
+    "software-catalogues"
   ],
   "sources": [
     {
@@ -375,6 +400,30 @@
       "url": "https://github.com/louislam/uptime-kuma",
       "publisher": "Louis Lam and contributors",
       "howUsed": "Kinds of checks, and a page for each checked address",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Network Topology",
+      "url": "https://documentation.meraki.com/Switching/MS_-_Switches/Operate_and_Maintain/Monitoring_and_Reporting/Network_Topology",
+      "publisher": "Cisco Meraki",
+      "howUsed": "Devices by kind, state on the map, and speed and use on each cable. Basis for network-map.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Configuring a network map",
+      "url": "https://www.zabbix.com/documentation/current/en/manual/config/visualization/maps/map",
+      "publisher": "Zabbix",
+      "howUsed": "Devices, links that change colour with trouble, and maps by hand.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Network topology",
+      "url": "https://en.wikipedia.org/wiki/Network_topology",
+      "publisher": "Wikipedia",
+      "howUsed": "The usual shapes, the tree among them, and the difference between cables and logic.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1385,6 +1434,120 @@
         "one-region",
         "paused",
         "first-day"
+      ]
+    },
+    {
+      "id": "network-map",
+      "name": "Network map with devices and cables",
+      "usefulness": 26,
+      "idea": "Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off.",
+      "bestFor": "IT teams that look after offices, shops or depots with their own switches, Wi-Fi and tills.",
+      "avoidWhen": "Everything runs in a cloud and nobody touches a cable, or you want to see which program needs which: that is a service map.",
+      "tradeoffs": {
+        "gains": [
+          "One dead device is told apart from the many it cuts off",
+          "Shows what goes down with a device before you unplug it",
+          "Site, layer and cable are read off one drawing",
+          "A site without trouble folds to one line"
+        ],
+        "costs": [
+          "The cables have to be read from the devices, or drawn by hand and kept up",
+          "Above about 60 devices per site it needs folding or a search",
+          "Second cables and rings are harder to draw than a tree"
+        ]
+      },
+      "seenIn": [
+        "Cisco Meraki",
+        "Zabbix"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the cause: “Depot switch A is dead”, then how many it cuts off and how many work",
+          "The map, from left to right: Internet, routers, switches, devices. A grey band for each site with its name and “5 devices, all on” or “7 of 9 off”",
+          "A box per device: icon of its kind and its name",
+          "Lines for cables: thick for 1 Gbit, thin for slower, red and broken without a signal, dotted behind a dead device, amber when slower than it should be",
+          "A key under the map, only with the lines that are on it",
+          "Beside it, 264 px: the chosen device with its state in a sentence, what helps, what it hangs on, its port and cable, and what hangs on it"
+        ],
+        "flow": [
+          "The dead device is chosen when the page opens",
+          "Read what it cuts off",
+          "Press Restart its power: it takes about 40 seconds, then the lines behind it come back",
+          "Or press Send somebody",
+          "Press any other device to see its cable, and what goes down with it"
+        ],
+        "behaviour": [
+          "The device nearest to the internet that does not answer is the cause. Everything behind it is “cut off”, not “dead”, because nobody knows its state",
+          "Only the cause is red. What is cut off gets a dashed frame and grey words",
+          "The heading names one cause; a second one gets a line of its own under it",
+          "Pressing a device marks its way to the internet",
+          "The place of a device never changes by itself: sites in a fixed order, devices by port",
+          "Press the name of a site to fold it to one line",
+          "Cables and speeds are read from the devices every minute"
+        ],
+        "states": [
+          "One switch dead: six devices behind it cut off",
+          "A router dead: the whole site",
+          "All on: heading says so, with the time since the last trouble",
+          "A slow cable: amber line, the device still works, Test the cable",
+          "Sites folded",
+          "Starting again: a turning mark in the box"
+        ],
+        "keyboard": [
+          "Tab: sites and devices",
+          "Left and right: towards the internet and away from it",
+          "Up and down: the device before or after",
+          "Enter: chooses it, or folds a site"
+        ],
+        "phone": "The same tree standing up: each device is a row, moved in under what it hangs on, with the cable at its left. Sites without trouble are folded. The chosen device stands in a bar at the bottom with its state and buttons; cable details open there.",
+        "a11y": [
+          "Every device is a button with name and state, such as “Till 2, cut off”",
+          "The panel is announced when it changes",
+          "Lines are hidden from screen readers; the panel says in words what hangs on what",
+          "Dead, cut off and slow differ in line and frame as well as colour"
+        ],
+        "copy": [
+          "“Cut off by Depot switch A. It may be fine”, not “Down”",
+          "“Hangs on”, “plugged into port 2”: words that help somebody who stands in front of it",
+          "Give devices names people use, with the site in it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The upright tree with a bar for the chosen device"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The map on the wall of the IT room, only sites with trouble open"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "“Depot switch A is dead and cuts off 6 devices”, one message, not seven"
+        }
+      ],
+      "alternatives": [
+        "software-catalogues/service-map",
+        "status-cards",
+        "server-page",
+        "alert-watch"
+      ],
+      "states": [
+        "default",
+        "cut-off-device",
+        "router-dead",
+        "slow-cable",
+        "all-well",
+        "sites-folded"
+      ],
+      "height": 940,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

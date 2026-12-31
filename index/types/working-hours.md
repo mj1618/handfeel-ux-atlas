@@ -3,8 +3,8 @@
 
 Let a business say when it is open and when people can book.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: working-hours/bookable-services.
-8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: availability settings, business hours, working hours, store hours, weekly schedule, special hours, holiday closures, date overrides, booking rules, buffer time, minimum notice, staff shifts, rota, availability troubleshooter, services list, service menu setup, event types, appointment types, booking types, service duration and price.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: working-hours/bookable-services, working-hours/slots-by-visit-type.
+9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: availability settings, business hours, working hours, store hours, weekly schedule, special hours, holiday closures, date overrides, booking rules, buffer time, minimum notice, staff shifts, rota, availability troubleshooter, services list, service menu setup, event types, appointment types, booking types, service duration and price, clinic session template, clinic template, scheduling template, slot release, slots by appointment type, overbooking rule, protected slots, same-day slots.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If weeks are patchy, and half hours are exact enough: **Paintable availability grid** (`paint-the-week`). One stroke replaces many time fields.
 - If people ask why nobody can book a certain time: **Availability troubleshooter** (`why-not-this-time`). It names every rule that closes the time, and changes it on the spot.
 - If hours are already written on a website or a door: **Type or paste hours** (`typed-hours`). Paste one text instead of filling in twenty fields. Keep the form as a second way.
+- If parts of the day are kept for certain visits: **Session template with slots by visit type** (`slots-by-visit-type`). Urgent and first visits keep their place, and it opens by itself.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Booking rules with live preview | Rules beside real times | Not for this | By fixed steps | Same rules for all | Fair: rules, then times | High: needs the slot engine |
 | Paintable availability grid | A grid you draw on | One stroke | In a small form | One schedule at a time | Good, but hour steps only | High: dragging and keys |
 | Availability troubleshooter | One time and its reasons | Not for this | Yes | One person at a time | Good | High: a reason per rule |
+| Session template with slots by visit type | Parts of one half day | Not for this | In steps of 5 minutes | One person at a time | Good: day, then settings | High: types, opening, extra people |
 | Type or paste hours | One text | Six to ten characters | Yes | One schedule at a time | Good for pasting | Medium: reading the text |
 
 ## Options
@@ -68,7 +70,12 @@ Drag over a grid of the week to open hours, and drag over open hours to close th
 Press a time and see every rule that closes it, each with a control to change it. Best for: Products with many rules, people and rooms, and their support team. Avoid when: Opening hours are the only rule. The week already gives the answer. In the test: It answers in words: Nadia is there until three, and the room is taken. Then it lets one patient in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/why-not-this-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/why-not-this-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/why-not-this-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/why-not-this-time.html)
 
-### 8. Type or paste hours (`typed-hours`)
+### 8. Session template with slots by visit type (`slots-by-visit-type`)
+
+Say what each part of a half day is for: which visit, from when it opens, and how many extra people. Best for: Clinics and offices that must keep room for urgent and first visits. Avoid when: Every visit is the same length and may be booked at any time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/slots-by-visit-type.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/slots-by-visit-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/slots-by-visit-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/slots-by-visit-type.html)
+
+### 9. Type or paste hours (`typed-hours`)
 
 Write the hours in one text, as on a door sign, and check the week it makes. Best for: First set-up, when the hours already stand on a website, a map or a sign. Avoid when: People change one day now and then. A form is safer for that. In the test: Fast when you know what to write. The week beside the text shows how it was understood.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/typed-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/previews/typed-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/working-hours/typed-hours.html)

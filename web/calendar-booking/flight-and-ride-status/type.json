@@ -3,7 +3,7 @@
   "name": "Flight and ride status",
   "section": "calendar-booking",
   "job": "See where your flight or car is now, whether it is late, and what to do next.",
-  "summary": "Flight status, driver on the way, stops of a train, school bus, inbound plane, connections, shared trip, lock screen.",
+  "summary": "Flight status, bag tracking, driver, train stops, school bus, inbound plane, connections, shared trip, lock screen.",
   "usefulness": 35,
   "aka": [
     "flight tracker",
@@ -34,7 +34,14 @@
     "rider check-on",
     "child on the bus",
     "school bus route map",
-    "not riding today"
+    "not riding today",
+    "where is my bag",
+    "bag tracking",
+    "baggage tracking",
+    "luggage tracker",
+    "lost luggage",
+    "delayed baggage report",
+    "bag tag"
   ],
   "tags": [
     "flight",
@@ -89,6 +96,11 @@
       "if": "Frequent flyers want to know before the airline says so",
       "use": "inbound-plane-tracker",
       "because": "A late plane on its way in means a late flight out."
+    },
+    {
+      "if": "People gave a bag away and wonder if it comes along",
+      "use": "where-is-my-bag",
+      "because": "It follows the bag, scan by scan, and lets them report it before they stand at an empty belt."
     }
   ],
   "compare": {
@@ -155,6 +167,13 @@
         "Parent, twice a day",
         "0",
         "High: scans, position, drivers"
+      ],
+      "where-is-my-bag": [
+        "Did my bag come along?",
+        "Where it is, then belt",
+        "Traveller with checked bags",
+        "0, 1 per bag",
+        "High: scans from every airport"
       ]
     }
   },
@@ -166,7 +185,8 @@
     "Terminal map behind the gate",
     "Photo of the driver beside the number plate",
     "Tip and stars after the ride",
-    "Weather at the destination"
+    "Weather at the destination",
+    "The bag drawn, as a photo the traveller took, or only its tag number"
   ],
   "pitfalls": [
     "Showing only the new time. Keep the old one beside it, crossed out, or nobody knows how late it is.",
@@ -179,7 +199,8 @@
     "Counting down to landing when the person waiting needs the time to leave home.",
     "A shared link that goes on after arrival.",
     "Offering a new flight without saying what happens to the bag and what it costs.",
-    "Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call."
+    "Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call.",
+    "A scan that did not happen shown as “on its way”. Say which step is missing, and what happens next."
   ],
   "usedIn": [
     "my-bookings-pages",
@@ -274,6 +295,22 @@
       "url": "https://www.schools.nyc.gov/school-life/transportation/nyc-school-bus-app/ridership-tracking",
       "publisher": "New York City Public Schools",
       "howUsed": "Children scan a pass getting on and off, and caregivers see both in the app. Basis for child-on-the-school-bus.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Baggage tracking",
+      "url": "https://www.qantas.com/cn/en/travel-info/baggage/baggage-tracking.html",
+      "publisher": "Qantas",
+      "howUsed": "Track my bags sits in the trip, and a delayed bag is reported from the same place.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Southwest baggage tracking tool is officially launched in the app",
+      "url": "https://thepointsguy.com/news/southwest-baggage-tracker-tool/",
+      "publisher": "The Points Guy",
+      "howUsed": "Steps people get to see: tag printed, loaded, unloaded, for each bag.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1201,6 +1238,120 @@
         "not-on-the-bus",
         "wrong-stop",
         "no-signal"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "where-is-my-bag",
+      "name": "Where is my bag (bag tracking)",
+      "usefulness": 36,
+      "idea": "Each bag’s way from desk to belt with times. If a scan is missing, say where to bring it.",
+      "bestFor": "Airlines, airports and trip apps, most of all for trips with a change.",
+      "avoidWhen": "The airport does not scan bags at each step. Old news is worse than none.",
+      "tradeoffs": {
+        "gains": [
+          "Takes away the worry at the belt",
+          "A missing bag is known hours before landing",
+          "The report needs only an address, because the bag is known"
+        ],
+        "costs": [
+          "Needs scans from every airport and partner",
+          "Bad news arrives while people sit in the plane",
+          "One more thing to keep right when belts change"
+        ]
+      },
+      "seenIn": [
+        "Qantas (Track my bags)",
+        "Southwest Airlines (Track your checked baggage)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Traveller and trip in one small line",
+          "One button per bag: drawing, name, where it is in two or three words",
+          "Where the chosen bag is, as the title, and below it when and where to collect it",
+          "Steps from desk to belt with the time of each scan. Steps to come have “By” or “About” a time",
+          "Tag number and the time of the last news"
+        ],
+        "flow": [
+          "The first bag is open. Press the other to see its way",
+          "Each scan moves the title and the line one step on",
+          "On the belt: the number fills a large square, with I have it and My bag did not come",
+          "A missing scan: the title says it is not on the plane, when it comes, and Say where to bring it",
+          "The form asks for address and phone, both filled in. After sending, the page shows the report number and what happens next"
+        ],
+        "behaviour": [
+          "A bag that has trouble is chosen first",
+          "The step after the last scan has its latest time: “By 7:55 pm”",
+          "When the plane has left without the bag, the later steps give way to the new flight",
+          "The belt stands in the steps as soon as it is known",
+          "The report is filled in with what is known: tag, name, flights",
+          "A bag that was scanned to the end but did not come has no promise of a time, only when somebody calls"
+        ],
+        "states": [
+          "Default: on the second plane",
+          "Dropped off",
+          "Between flights",
+          "On the belt: number large",
+          "Missed the plane: one bag here, the other fine",
+          "Reported: number, address, what you may buy"
+        ],
+        "keyboard": [
+          "Tab: bags, then the buttons",
+          "Enter or space: choose a bag",
+          "In the form Enter sends, Escape closes"
+        ],
+        "phone": "The two bag buttons stay side by side without drawings. The form comes up from the bottom.",
+        "a11y": [
+          "Bag buttons have aria-pressed",
+          "The present step has aria-current",
+          "A new step is read out",
+          "Red is never alone: the words say what is wrong"
+        ],
+        "copy": [
+          "“It is not on the plane to Hobart”, not “Baggage irregularity”",
+          "“We bring it to you tomorrow by 11 am”",
+          "Name the bag as people do: blue suitcase"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page, and a notice for loaded, on the belt, and not loaded"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Belt number on the wrist after landing"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Hall screens show the belt for each flight"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Scan the bag tag at the bag desk to see the same steps"
+        }
+      ],
+      "alternatives": [
+        "flight-and-ride-status/flight-status-card",
+        "flight-and-ride-status/connection-and-rebooking",
+        "status-trackers"
+      ],
+      "states": [
+        "default",
+        "dropped-off",
+        "between-flights",
+        "on-the-belt",
+        "missed-the-plane",
+        "reported"
       ],
       "height": 760,
       "width": "full",

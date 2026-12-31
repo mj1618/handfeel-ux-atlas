@@ -3,8 +3,8 @@
 
 Let a visitor ask for help from any page and get an answer, now or later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: chat-widgets/speaks-first, chat-widgets/video-call-with-an-adviser.
-8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: live chat, support chat, chat bubble, messenger widget, help widget, chatbot, customer service chat, web messenger, contact widget, support widget, in-app support, beacon, chat popup, contact us button, ask a question, talk to support, proactive chat, proactive message, chat trigger, message trigger, chat nudge, chat greeting, automatic chat message, quick replies, video consultation in a shop, one-to-one video shopping, virtual shopping appointment, talk to an expert by video, live video shopping, video chat with a sales adviser, clienteling.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: chat-widgets/speaks-first, chat-widgets/visitors-on-the-site-now, chat-widgets/video-call-with-an-adviser.
+9 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: live chat, support chat, chat bubble, messenger widget, help widget, chatbot, customer service chat, web messenger, contact widget, support widget, in-app support, beacon, chat popup, contact us button, ask a question, talk to support, proactive chat, proactive message, chat trigger, message trigger, chat nudge, chat greeting, automatic chat message, quick replies, video consultation in a shop, one-to-one video shopping, virtual shopping appointment, talk to an expert by video, live video shopping, video chat with a sales adviser, clienteling, visitor list, visitor monitoring, live visitors, who is online on my site, website traffic list, start a chat with a visitor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If help means steps to do on the page itself: **Docked support panel** (`side-panel-chat`). The instructions stay beside the page and never cover it.
 - If people leave one page with a doubt you know, such as size or price: **Chat that speaks first** (`speaks-first`). One question that fits the page, once in a visit, with the answers ready. Add it to a chat button you already have.
 - If people want to see dear or complicated goods before they buy: **Video call with a shop adviser** (`video-call-with-an-adviser`). Somebody shows the thing, answers at once and puts it in the basket, without a trip to the shop.
+- If your team has time to help people before they ask: **Visitors on the site now** (`visitors-on-the-site-now`). It is the team's side of the chat: who is stuck where, and a hello that fits the page.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Leave a message when closed | A short form | No | A corner | Made for it: email, receipt | Almost full screen | Low |
 | Chat that speaks first | Pressing a ready question | Only for the rest | A small card, once | Ready answers stay in the chat | One line beside the button | Medium: a question per page |
 | Docked support panel | Writing a message | Yes, within minutes | Nothing, the page narrows | Count on Support, and email | Half sheet, folds to bar | High: the page must adapt |
+| Visitors on the site now | Your team: a list of visitors | Yes, watching the list | Nothing until you write | You see that they left | List, then one visitor | High: live data, consent |
 | Video call with a shop adviser | A call to a free adviser | Yes, one per shopper | The page, or a corner | Basket and goods stay listed | Picture on top, goods below | High: video, staff, basket link |
 
 ## Options
@@ -68,7 +70,12 @@ After some time on a page, the shop asks one question that fits it, with ready a
 Support opens as a column beside the page, so you follow steps while reading. Best for: Complex products where help means doing something on the page: accounting, admin, set-up. Avoid when: Simple public sites, short questions, or pages that cannot get narrower. In the test: Page and help side by side, and steps tick off as you do them. Much for a small question, good for a task.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/side-panel-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/side-panel-chat.html)
 
-### 8. Video call with a shop adviser (`video-call-with-an-adviser`)
+### 8. Visitors on the site now (`visitors-on-the-site-now`)
+
+For your team: who is on which page and for how long, with a hello ready to send. Best for: Shops and services with dear or complicated goods, and somebody at the desk who has time to say hello. Avoid when: Hundreds are on the site at once, or nobody is free. A question that comes by itself does that job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/visitors-on-the-site-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/visitors-on-the-site-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/visitors-on-the-site-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/visitors-on-the-site-now.html)
+
+### 9. Video call with a shop adviser (`video-call-with-an-adviser`)
 
 An adviser shows goods live to one shopper and puts them in the basket during the call. Best for: Goods that need explaining and cost enough: kitchens, furniture, jewellery, beauty, electronics, bikes. Avoid when: Baskets are small or nobody can be spared. A good film on the product page costs less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/video-call-with-an-adviser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/video-call-with-an-adviser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/previews/video-call-with-an-adviser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/chat-widgets/video-call-with-an-adviser.html)
@@ -87,6 +94,8 @@ An adviser shows goods live to one shopper and puts them in the basket during th
 - Overlooking an email address written in a message. Send the answer there, and change every line that says where it goes.
 - Switching the shopper’s camera on with the call. Start with it off and say so before the call.
 - Goods that turn up in the basket without a word. Say who added them and offer to take them out.
+- Telling visitors what you saw. "I see you looked at this three times" scares people away.
+- Two colleagues who greet the same visitor. Show who is talking to whom.
 
 ## Test results
 
@@ -117,6 +126,6 @@ Goals:
 
 ## Often used with it
 
-[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md)
+[Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chat-widgets. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.json

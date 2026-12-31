@@ -3,7 +3,7 @@
 
 Drag tables, rows and a stage into the room. Seats and the way between them are counted.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Halls, hotels and event planners who agree on the set-up of a dinner, a fair or a talk.
@@ -92,3 +92,4 @@ The figures, then the room across the full width, and the chosen table under it.
 - [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md): Choose a price and paint seats or whole rows with it. The income adds up beside it.
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md): Describe the event, see a guide price, send the request and wait for a yes.
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- Alternative to [Draw a hall with numbered rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/number-rows-and-seats.md): Drag out rows of seats, bend them, set how rows and seats are numbered, and be told of double numbers.

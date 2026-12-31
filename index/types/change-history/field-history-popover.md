@@ -3,7 +3,7 @@
 
 A clock button beside a value opens its earlier values, with "Use again".
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, dates and limits that change now and then and get questioned.
@@ -78,9 +78,9 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Values with from and to dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/values-with-from-and-to-dates.md): Each value has a first and a last day, so the record can be shown as it was on any date.
 - Alternative to [Change that starts on a day](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/starts-on-a-day.md) in Saving changes: Today’s value and the planned ones stand on a line of dates. Move or withdraw any of them.
 - Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
-- Alternative to [Ask for a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-for-a-reason.md) in Saving changes: Save asks why when a field matters: a short list and a note. The history keeps the answer.
 
 ## Tested by agents, not by people
 

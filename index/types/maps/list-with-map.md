@@ -3,7 +3,7 @@
 
 The same places as a list and as pins. Point at one and it lights up in the other.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, pick-up points, branches, customers or jobs near an address.

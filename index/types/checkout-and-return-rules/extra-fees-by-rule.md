@@ -3,7 +3,7 @@
 
 List each fee, when it applies and on which channel, and see it as its own line on a test order.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and restaurants that charge for bags, packing, small orders, bulky goods or wrapping
@@ -86,3 +86,4 @@ A switch on top shows Fees or Test order. In a row the amount stands beside the 
 - [Till, printer and card reader setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md): Get a till, its printer and its card reader working, and decide what it prints, asks and shows on its buttons.
 - [Rate tester](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.
 - [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md): Take an order for somebody else quickly and without mistakes.
+- Alternative to [Who pays the card fee](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/who-pays-the-card-fee.md): For each way to pay, choose who bears the fee: you, the customer or both. Both sums stand beside it.

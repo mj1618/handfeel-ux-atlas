@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide answers from reviewers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .demo { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .q { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) 188px; gap: 8px 16px; align-items: center; } .q:last-child { border-bottom: 1px solid var(--line); } .q b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .q small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .q .ui-select { width: 100%; }
+  .q .after { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); } .after .ui-choice { min-height: 28px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 var(--sp-4); }
+  .see { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); } .see__c { display: flex; flex-wrap: wrap; gap: 8px; } .sheet { background: var(--surface); border-radius: var(--r-md); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .sheet h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .sheet p { overflow-wrap: anywhere; line-height: 22px; }
+  .hid { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px 1px 6px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; } .who { display: flex; justify-content: space-between; gap: 12px; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .see { position: static; padding: var(--sp-4); } .see .ui-segment { width: 100%; } .see .ui-segment button { flex: 1; } .top .ui-btn { width: 100%; } }
+  .after > .ui-small { line-height: 28px; }
+  @media (max-width: 480px) { .after > .ui-small { flex: 1 1 100%; } .q { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Hide answers from reviewers</h1><p>Training grant 2027, 64 applications, 5 reviewers</p></div><button class="ui-btn ui-btn--primary" id="save">Save for all applications</button></header>
+  <div id="al"></div>
+  <div class="two">
+    <section aria-labelledby="ft"><h2 id="ft" tabindex="-1">Who may see hidden answers</h2><div class="roles" id="roles" role="group" aria-labelledby="ft"></div><h2>Questions in the form</h2><div id="qs" style="margin-top:8px"></div></section>
+    <section class="see" aria-labelledby="st"><h2 id="st">What they see</h2><div class="see__c"><span class="ui-segment" role="group" aria-label="Seen by" id="as"><button aria-pressed="true" data-value="rev">Reviewer</button><button aria-pressed="false" data-value="lead">Lead reviewer</button></span><span class="ui-segment" role="group" aria-label="When" id="wn"><button aria-pressed="true" data-value="before">Before decision</button><button aria-pressed="false" data-value="after">After</button></span></div><div class="sheet" id="sheet" aria-live="polite"></div></section>
+  </div>
+</main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), { icon, escape: h, toast } = ui;
+  const Q = [['name', 'Your name', 'Imogen Kowalczyk'], ['mail', 'Email', 'imogen.kowalczyk@mail.example'], ['school', 'School or university', 'Northfield Technical College'], ['course', 'Which course is the grant for?', 'Certificate in accounting, two evenings a week'], ['why', 'Why this course, and why now?', 'I keep the books for a bakery and have taught myself so far. At Northfield Technical College I got the best mark of my year, and my manager has offered me more hours when I finish.'], ['cost', 'What does it cost?', '$2,400, of which my employer pays $800'], ['cv', 'Your CV', 'Imogen_Kowalczyk_CV.pdf']];
+  /* how: all, word, out. open: seen after the decision */
+  let R, may, as, wn, cover, dirty, seen;
+  const hides = (k) => { const r = R[k]; return r.how !== 'all' && !may[as] && !(wn === 'after' && r.open); };
+  function rows() {
+    $('#roles').innerHTML = `<label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>Administrators, always</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="lead" ${may.lead ? 'checked' : ''}><span>Lead reviewers</span></label>`;
+    $('#qs').innerHTML = Q.map(([k, q]) => { const r = R[k]; return `<div class="q"><div><b id="l-${k}">${q}</b></div><span class="ui-select ui-select--sm"><select data-k="${k}" aria-labelledby="l-${k}"><option value="all">Everybody sees it</option><option value="word">Hide the answer</option><option value="out">Leave question out</option></select></span>${r.how === 'all' ? '' : `<div class="after" role="radiogroup" aria-label="${q}: after the decision"><span class="ui-small">After the decision</span><label class="ui-choice"><input class="ui-radio" type="radio" name="a-${k}" value="1" data-o="${k}" ${r.open ? 'checked' : ''}><span>Show it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="a-${k}" value="0" data-o="${k}" ${r.open ? '' : 'checked'}><span>Keep it hidden</span></label></div>`}</div>`; }).join(''); Q.forEach(([k]) => { $(`[data-k="${k}"]`).value = R[k].how; });
+  }
+  function see() {
+    const word = `<span class="hid">${icon('eye-off', 'sm')}Hidden</span>`, noName = hides('name'), noSchool = hides('school');
+    $('#sheet').innerHTML = `<p class="who"><span>${noName ? 'Application 27' : 'Imogen Kowalczyk'}</span><span class="ui-muted" style="font-weight:400">${wn === 'after' ? 'Accepted' : '27 of 64'}</span></p>` + Q.map(([k, q, a]) => { if (hides(k) && R[k].how === 'out') return ''; let t = h(a); if (k === 'why' && noSchool) t = t.replace('Northfield Technical College', cover ? word : '<mark>Northfield Technical College</mark>'); if (k === 'cv' && noName && !hides('cv')) t = '<span class="ui-row">' + icon('file', 'sm') + 'File 1.pdf</span>'; return `<div><h3>${q}</h3><p>${hides(k) ? word : t}</p></div>`; }).join('');
+    const n = Object.values(R).filter((r) => r.how !== 'all').length, leak = (R.school.how !== 'all' || R.name.how !== 'all') && !cover;
+    $('#al').innerHTML = seen && n ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">2 reviewers have already seen names</p><p>Malik Osei opened 9 applications and Rosa Delgado 4. Give those to somebody else, or accept that they know.</p></div><button class="ui-btn ui-btn--sm" id="give">Give 13 to others</button></div>`
+      : leak ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">11 people write their name or school in another answer</p><p>Hidden above, but still to be read in “Why this course”.</p></div><button class="ui-btn ui-btn--sm" id="cov">Cover them there too</button></div>`
+      : n ? '' : `<div class="ui-alert">${icon('eye')}<div class="ui-alert__body"><p>Nothing is hidden. Reviewers see names, schools and email addresses.</p></div><button class="ui-btn ui-btn--sm" id="usual">Hide name, email and school</button></div>`;
+    $('#save').disabled = !dirty;
+  }
+  const change = () => { dirty = true; see(); };
+  document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.k) { R[d.k].how = e.target.value; rows(); $(`[data-k="${d.k}"]`).focus(); change(); } if (d.o) { R[d.o].open = e.target.value === '1'; change(); } if (d.r) { may.lead = e.target.checked; change(); } });
+  $('#as').addEventListener('ui:change', (e) => { as = e.detail.value; see(); }); $('#wn').addEventListener('ui:change', (e) => { wn = e.detail.value; see(); });
+  document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+    if (id === 'cov') { cover = true; change(); $('#ft').focus(); toast('Covered in 11 answers. Check them once yourself.', { action: 'Undo', onAction() { cover = false; see(); } }); }
+    if (id === 'usual') { ['name', 'mail', 'school'].forEach((k) => { R[k].how = 'word'; }); rows(); change(); $('#ft').focus(); }
+    if (id === 'give') { seen = false; see(); $('#ft').focus(); toast('13 applications went to three other reviewers', { action: 'Undo', onAction() { seen = true; see(); } }); }
+    if (id === 'save') { dirty = false; see(); $('#ft').focus(); toast('Saved. Reviewers see the new form from now on.'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state, none = s === 'nothing-hidden'; R = Object.fromEntries(Q.map(([k]) => [k, { how: 'all', open: true }])); if (!none) { R.name.how = R.school.how = 'word'; R.mail = { how: 'out', open: false }; } may = { rev: false, lead: s === 'lead-reviewer' }; as = s === 'lead-reviewer' ? 'lead' : 'rev'; wn = s === 'after-the-decision' ? 'after' : 'before'; cover = ['after-the-decision', 'covered', 'lead-reviewer'].includes(s); seen = s === 'already-seen'; dirty = !none;
+    [['as', as], ['wn', wn]].forEach(([i, v]) => [...$(`#${i}`).children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v))); rows(); see(); });
+}
+</script>
+</body>
+</html>

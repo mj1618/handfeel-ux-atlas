@@ -3,7 +3,7 @@
 
 One score in a grid: weeks across, people or topics down. Press a low one to read why.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support teams that ask “How was our help?” after each conversation

@@ -3,7 +3,7 @@
   "name": "Layer effects and blending",
   "section": "files-content",
   "job": "Change how one layer of a picture looks or mixes with those below, and take it back at any time.",
-  "summary": "Shadows, glows and outlines, adjustment layers, and blend modes, all without touching the picture itself.",
+  "summary": "Shadows, glows, outlines, adjustment layers, masks and blend modes, all without touching the picture itself.",
   "usefulness": 25,
   "aka": [
     "layer styles",
@@ -18,7 +18,15 @@
     "transfer modes",
     "multiply screen overlay",
     "fx panel",
-    "non-destructive editing"
+    "non-destructive editing",
+    "layer mask",
+    "transparency mask",
+    "mask thumbnail",
+    "mask overlay",
+    "show mask",
+    "reveal and hide brush",
+    "clipping mask",
+    "masking"
   ],
   "tags": [
     "layers",
@@ -26,7 +34,9 @@
     "blend mode",
     "filter",
     "canvas",
-    "photo"
+    "photo",
+    "mask",
+    "brush"
   ],
   "decide": [
     {
@@ -58,6 +68,11 @@
       "if": "People do not know what Multiply does, or work with a finger",
       "use": "blend-mode-thumbnails",
       "because": "All results can be seen side by side, without pointing at each."
+    },
+    {
+      "if": "Only a part of a layer should show, or an adjustment should spare something",
+      "use": "layer-mask",
+      "because": "You paint it away and back, soft or hard, and the picture stays whole."
     }
   ],
   "compare": {
@@ -117,6 +132,14 @@
         "Press Normal",
         "Sixteen tiles",
         "Good, no names needed"
+      ],
+      "layer-mask": [
+        "Where a layer shows",
+        "Painting",
+        "Changes at once",
+        "Paint it back, or remove",
+        "A second picture per row",
+        "Needs a short try"
       ]
     }
   },
@@ -128,7 +151,8 @@
     "Saving your own look as a tile",
     "Bevel, texture and pattern as further effects",
     "Favourite blend modes at the top of the menu",
-    "A mask that limits an adjustment to a painted area"
+    "A mask made of a shape with points instead of paint",
+    "One mask for a group of layers"
   ],
   "pitfalls": [
     "A window that covers the very thing being changed. Open it beside the picture and let people drag it.",
@@ -138,7 +162,8 @@
     "No sign on the layer that something was done to it. Name the effects or the mode in its row.",
     "An adjustment that seems to do nothing, because it lies at the bottom or is hidden. Say so where its settings are.",
     "Sliders without a figure. People need to repeat the same shadow elsewhere.",
-    "Undo that goes back every pixel of a slider. One drag is one step."
+    "Undo that goes back every pixel of a slider. One drag is one step.",
+    "No sign whether the brush is on the picture or on the mask. Frame the small picture that is being painted."
   ],
   "usedIn": [
     "image-editors",
@@ -151,7 +176,8 @@
     "selection-tools",
     "drawing-tools",
     "colour-pickers",
-    "number-fields"
+    "number-fields",
+    "image-editors"
   ],
   "sources": [
     {
@@ -232,6 +258,14 @@
       "product": "BrandBird",
       "publisher": "BrandBird",
       "howUsed": "Ready-made shadows by strength, with finer settings behind them. Basis for the ready-made looks.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Add Layer Masks",
+      "url": "https://docs.gimp.org/3.0/en/gimp-layer-mask-add.html",
+      "publisher": "GIMP",
+      "howUsed": "The ways to start a mask: white, black, from the selection, inverted.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -814,6 +848,114 @@
         "normal"
       ],
       "newIdea": "Menus show one mode at a time, even with a preview, so people must remember the last ones, and a finger cannot hover. Tiles for ready-made filters are the closest thing in use; a search on 31 December 2026 found no editor that shows all blend modes of the own layer this way. It could fail when tiles are too small to tell apart, or slow on very large documents."
+    },
+    {
+      "id": "layer-mask",
+      "name": "Layer mask with a brush",
+      "usefulness": 29,
+      "idea": "Paint a part of a layer away and back again. Nothing is deleted, a small picture shows the mask.",
+      "bestFor": "Photo, banner and design editors where only a part of a layer should show",
+      "avoidWhen": "The thing should go for good, or a simple shape is enough: crop it",
+      "tradeoffs": {
+        "gains": [
+          "Nothing is lost, every place can come back",
+          "Soft edges and half strength are possible",
+          "Works on pictures and on adjustments alike"
+        ],
+        "costs": [
+          "Black hides and white shows: people have to learn it",
+          "Easy to paint on the picture instead of the mask",
+          "Needs a steady hand"
+        ]
+      },
+      "seenIn": [
+        "Adobe Photoshop",
+        "GIMP",
+        "Affinity Photo",
+        "Photopea",
+        "Procreate"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The picture with a ring as large as the brush",
+          "The stack of layers. A layer with a mask has a second small picture: white shows, black hides",
+          "Settings of the mask: Hide or Show, size, soft edge, strength",
+          "Hidden part in red, Invert, Mask off",
+          "Remove the mask. Without one: Add a mask, with four ways to start"
+        ],
+        "flow": [
+          "Choose the layer",
+          "Press Add a mask and what to start with: show everything, hide everything, the shape of a thing, a fade",
+          "Paint over what should go. Press X and paint it back",
+          "Look at the hidden part in red to find gaps",
+          "Switch the mask off to compare"
+        ],
+        "behaviour": [
+          "The brush only ever changes the mask, never the picture",
+          "Hide and Show swap with X, the size stays",
+          "Invert swaps shown and hidden for the whole mask and can be undone",
+          "A mask that is off keeps its small picture, paler, and its row says so",
+          "Removing the mask shows the whole layer again, with undo",
+          "One stroke is one step of undo"
+        ],
+        "states": [
+          "Default: black and white everywhere but on the bottle",
+          "No mask yet, with ways to start",
+          "Hidden part in red",
+          "Made from the shape of the bottle",
+          "Fading out to the right",
+          "Everything hidden, with a word on why nothing is seen",
+          "Mask off"
+        ],
+        "keyboard": [
+          "X: swap Hide and Show. [ and ]: size",
+          "Arrow keys on the picture move the brush, Space paints",
+          "Ctrl or Command and Z: undo"
+        ],
+        "phone": "Picture on top, painted with one finger. Hide and Show and the size are right under it, layers below.",
+        "a11y": [
+          "The small picture of the mask has a text",
+          "Hide and Show are words, not black and white squares",
+          "After painting with the keyboard it is read out what happened"
+        ],
+        "copy": [
+          "“Hidden part in red”",
+          "“Hide everything. Then paint back”",
+          "“Mask off”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two buttons Hide and Show, a finger as the brush"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "layer-effects/adjustment-layer",
+          "how": "A mask on an adjustment limits where it works"
+        }
+      ],
+      "alternatives": [
+        "layer-effects/adjustment-layer",
+        "image-editors/background-remover",
+        "image-editors/select-one-thing-in-a-photo"
+      ],
+      "states": [
+        "default",
+        "no-mask",
+        "hidden-part-in-red",
+        "bottle-shape",
+        "fade-out",
+        "all-hidden",
+        "mask-off"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
     }
   ],
   "created": "2026-12-31"

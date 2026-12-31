@@ -3,7 +3,7 @@
   "name": "Password reset and session timeout",
   "section": "auth",
   "job": "Get back in after forgetting your password or being signed out.",
-  "summary": "Reset by email link or code, find a user name, trusted contacts, session expired and timeout dialogs, PIN lock screen.",
+  "summary": "Reset by email or code, user name, trusted contacts, recovery phrase, session expired, timeout warning, PIN lock.",
   "usefulness": 80,
   "aka": [
     "forgot password",
@@ -35,7 +35,16 @@
     "emergency access",
     "account recovery contact",
     "lost phone and email",
-    "inactive account"
+    "inactive account",
+    "recovery phrase",
+    "seed phrase",
+    "seed phrase backup",
+    "secret recovery phrase",
+    "recovery words",
+    "12 words",
+    "mnemonic phrase",
+    "recovery key",
+    "wallet backup"
   ],
   "tags": [
     "account",
@@ -80,6 +89,11 @@
       "if": "Losing the account would hurt for years, and people may lose mailbox and phone together",
       "use": "people-who-vouch-for-you",
       "because": "Two people who know their voice can do what a mail cannot. Ask for it at a quiet moment, long before it is needed."
+    },
+    {
+      "if": "The data is locked so that even you cannot open it",
+      "use": "recovery-phrase",
+      "because": "No reset can exist. Words on paper, proven on the first day, are the way back."
     }
   ],
   "compare": {
@@ -147,6 +161,14 @@
         "Not kept, a fresh start",
         "Must be set up long before",
         "Good, codes read out loud"
+      ],
+      "recovery-phrase": [
+        "At sign-up, then new device",
+        "No, two short steps",
+        "Twelve words on paper",
+        "Not kept, but all data returns",
+        "Lost paper, lost account",
+        "Good, two columns"
       ]
     }
   },
@@ -159,7 +181,10 @@
     "A countdown in figures, in words, or as a thin bar",
     "On the lock screen, a PIN alone that finds the person, without choosing a name first",
     "With or without a picture beside the form",
-    "One trusted person or several, and a waiting time of a week or three months"
+    "One trusted person or several, and a waiting time of a week or three months",
+    "12 or 24 words",
+    "The secret split over three printed cards, of which any two open it",
+    "Proof by typing three words, choosing them from four, or putting all in order"
   ],
   "pitfalls": [
     "Saying \"No account with that email\" on the page. It tells strangers who your customers are. Say the same thing every time, and put the truth in the email itself.",
@@ -177,7 +202,9 @@
     "A timeout on a product that holds nothing private. It only teaches people to resent you.",
     "Showing a user name in answer to a name and a phone number. Anybody can look those up.",
     "Showing on the open page who somebody’s trusted people are. A stranger then knows whom to call.",
-    "A helper’s screen with only Approve. Ask first whether they really spoke to the person."
+    "A helper’s screen with only Approve. Ask first whether they really spoke to the person.",
+    "A Copy button beside a recovery phrase. It ends up in a notes app or an email.",
+    "A recovery phrase that is shown but never checked. The mistake is found years later."
   ],
   "usedIn": [
     "checkouts",
@@ -349,6 +376,46 @@
       "url": "https://support.apple.com/en-us/102631",
       "publisher": "Apple",
       "howUsed": "A person who may see certain data after a death, and what stays closed: payment details and passwords.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to secure your Secret Recovery Phrase and password",
+      "url": "https://support.metamask.io/start/user-guide-secret-recovery-phrase-password-and-private-keys/",
+      "publisher": "MetaMask",
+      "howUsed": "12 words made at set-up, restore on any device, cannot be recovered by the company.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to reveal your Secret Recovery Phrase",
+      "url": "https://support.metamask.io/configure/wallet/how-to-reveal-your-secret-recovery-phrase/",
+      "publisher": "MetaMask",
+      "howUsed": "Two questions, the password and a held button before the words are shown again.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "BIP39: mnemonic code",
+      "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039.mediawiki",
+      "publisher": "Bitcoin improvement proposals",
+      "howUsed": "12 words, list of 2,048, first four letters are enough, a checksum that finds most mistakes.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Recovery phrase",
+      "url": "https://proton.me/support/recovery-phrase",
+      "publisher": "Proton",
+      "howUsed": "12 words outside crypto: reset the password and unlock mail and files. Do not store them in the same account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "2of3",
+      "url": "https://ente.com/help/2of3/",
+      "publisher": "Ente",
+      "howUsed": "A secret split over three cards of which any two are enough.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1172,6 +1239,123 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "recovery-phrase",
+      "name": "Recovery phrase: write down and prove it",
+      "usefulness": 24,
+      "idea": "Twelve words, shown for you to write on paper. Type three of them to prove it.",
+      "bestFor": "Password vaults, encrypted files and mail, wallets: whatever you cannot open yourself.",
+      "avoidWhen": "You can reset the account for people. Then a link by email is kinder and safer.",
+      "tradeoffs": {
+        "gains": [
+          "Works on any device, with nobody’s help",
+          "Nobody at your company can open the account",
+          "Proven before it is needed"
+        ],
+        "costs": [
+          "Paper lost means everything lost",
+          "Whoever finds the paper gets in",
+          "Takes 3 minutes at a bad moment: the start"
+        ]
+      },
+      "seenIn": [
+        "MetaMask (12 words, hold to reveal)",
+        "Proton (12 words as a recovery option)",
+        "Ente"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Step 1: heading, one sentence on what the words open and that you do not have them",
+          "Twelve numbered boxes, 3 columns, words in 18 px",
+          "One warning: whoever has the words can open everything",
+          "I have written them down, Print, Cover",
+          "Step 2: three fields with their numbers (Word 3, Word 7, Word 11)",
+          "On a new device: twelve numbered fields, below them how many are right"
+        ],
+        "flow": [
+          "The words come up covered. Press Show the 12 words when nobody is looking.",
+          "Write them down, press I have written them down.",
+          "Type the three asked words from the paper. All right: Your paper works.",
+          "Later, on another device: type all twelve, press Open my vault, choose a new password."
+        ],
+        "behaviour": [
+          "Made on the device, from a fixed list of 2,048 words in which no two share their first four letters.",
+          "Shown until proven. After that only with password and passkey, and better: make new ones.",
+          "Covered after 2 minutes and whenever the window is left. No Copy button.",
+          "The three numbers are drawn anew each time the words are shown again.",
+          "A wrong word does not empty the other two. No limit of tries here.",
+          "Typing in: a word is completed from three or four letters, Space goes to the next box, pasting twelve words fills all.",
+          "A word that is not in the list is named at once, with the nearest one. Capital letters do not matter.",
+          "All words real but the check fails: say whether only the order is wrong.",
+          "Until the words are proven, a line in the account says so, and nothing large can be stored.",
+          "New words make the old paper useless at once. Every 6 months: do you still have the paper?"
+        ],
+        "states": [
+          "default: the twelve words",
+          "covered: before showing, and after 2 minutes",
+          "check: three empty fields",
+          "wrong-word: one of three is wrong",
+          "proven",
+          "type-them-in: on a new device",
+          "wrong-order: all right, two swapped",
+          "no-paper: what still can be done",
+          "back-in: choose a password"
+        ],
+        "keyboard": [
+          "Tab: words are text, so it goes to the buttons",
+          "Space or Enter in a box: next box",
+          "Backspace in an empty box: the box before",
+          "Enter in the last one: open"
+        ],
+        "phone": "Two columns that are read downwards, 1 to 6 and 7 to 12, as people write on paper. The three fields stand under each other.",
+        "a11y": [
+          "The words are an ordered list, read with their numbers",
+          "Covered words are not read out",
+          "Errors name the number of the word"
+        ],
+        "copy": [
+          "“We do not have them, so nobody here can help you later.”",
+          "“We never ask you for them.”",
+          "“Your paper works”, not “Backup complete”",
+          "Say without comfort: “Without the words, this vault stays closed.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, screenshots blocked, brightness unchanged"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Also as a page to print, without the name of the service on it"
+        }
+      ],
+      "alternatives": [
+        "extra-checks/recovery-codes",
+        "people-who-vouch-for-you",
+        "link-in-the-mail"
+      ],
+      "states": [
+        "default",
+        "covered",
+        "check",
+        "wrong-word",
+        "proven",
+        "type-them-in",
+        "wrong-order",
+        "no-paper",
+        "back-in"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "banking"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Your photos fill twelve months in one press; swap any month and put birthdays on their days.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photo print shops, clubs, schools and small businesses that give a calendar away each year
@@ -85,6 +85,7 @@ The page on top, months in a row that scrolls, then the tabs. The check and the 
 - phone: The usual place: photos from the camera roll, one month per screen, swipe.
 - tablet: Tray at the side, drag with a finger after a long press.
 - kiosk: In a photo shop: plug in the phone, twelve months fill, pay, collect.
+- Equivalent to [Photo book editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/photo-book.md): A pile of photos fills double pages by day. Then you swap, change layouts and add pages.
 
 ## Also consider
 

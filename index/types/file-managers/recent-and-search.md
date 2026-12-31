@@ -3,7 +3,7 @@
 
 One search field and the files you are likely to want now, whatever folder they are in.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: The first page of Files when most visits are to fetch one file: people know a word, a person or a day, but not the folder

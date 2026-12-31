@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a debit card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; box-shadow: none; }
+h1, h2, p { margin: 0; overflow-wrap: anywhere; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 920px; margin-inline: auto; width: 100%; } .cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; display: grid; gap: var(--sp-5); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; padding: 20px 22px; border-radius: 14px; font-variant-numeric: tabular-nums; background: var(--strong); color: var(--on-strong); transition: background var(--dur-2); }
+.plastic > div { display: flex; justify-content: space-between; gap: 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .nm { font-size: 18px; letter-spacing: .6px; overflow-wrap: anywhere; min-height: 27px; }
+.d-sea { background: var(--primary); color: var(--on-primary); } .d-paper { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.looks { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .look { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .look:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .look:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .look i { width: 40px; height: 26px; border-radius: 4px; background: var(--strong); } .look i.d-sea { background: var(--primary); } .look i.d-paper { background: var(--surface-2); }
+.addr { display: flex; justify-content: space-between; align-items: start; gap: var(--sp-3); } .end { font-size: var(--fs-13); color: var(--text-muted); }
+.act { display: grid; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .act .ui-row { align-items: start; } .act .ui-input { width: 130px; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .plastic { max-width: 300px; margin-inline: auto; } .go { width: 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="lead" style="margin-top:4px"></p></div>
+  <div class="cols"><section><div class="plastic" id="card" role="img"><div><b>Everyday card</b><span id="c-new"></span></div><div class="nm" id="c-name"></div><div><span>•••• <span id="c-no"></span></span><span>12/31</span></div></div><div id="under"></div></section>
+    <form id="f" novalidate>
+      <div class="ui-field"><span class="ui-label" id="look-l">Design</span><div class="looks" role="radiogroup" aria-labelledby="look-l" id="looks"></div></div>
+      <div class="ui-field"><label class="ui-label" for="nm">Name on the card <span class="ui-label__hint" id="left"></span></label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="nm-h nm-e"><p class="ui-help" id="nm-h">Your own name, or a short form of it.</p><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><span class="ui-label">Send it to</span><div class="addr" id="addr-r"><span id="addr-t"></span><button class="ui-btn ui-btn--sm" type="button" id="chg">Change</button></div>
+        <div id="addr-b" hidden><input class="ui-input" id="addr" autocomplete="street-address" aria-label="Address" aria-describedby="addr-e"><p class="ui-error" id="addr-e" hidden style="margin-top:6px"><i data-ui-icon="alert sm"></i><span>Write the street, number and postcode.</span></p></div></div>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Delivery" id="del"></div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--lg go" id="go"></button></div>
+    </form>
+    <section id="track" hidden></section></div>
+  <p class="end">Example data. Prices and times are invented.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, ic = (n, s) => ui.icon(n, s), D = ui.date;
+const day = n => { const d = D.addDays(D.today(), n); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const LOOK = [['ink', 'Black'], ['sea', 'Blue'], ['paper', 'White']], MAX = 21;
+let look = 'sea', name = 'Hannah Cole', to = '18 Alder Street, Preston 3072', fast = false, st = 'form', phone = false;
+$('#looks').innerHTML = LOOK.map(([k, n]) => `<label class="look"><input class="ui-sr" type="radio" name="look" value="${k}"><i class="d-${k}"></i>${n}</label>`).join('');
+$('#del').innerHTML = [['post', 'By post, free', `By ${day(8)}`], ['fast', 'Courier, $12.00', 'Tomorrow by 6 pm, needs a signature']].map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="${v}"><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('');
+const card = () => { $('#card').className = 'plastic d-' + look; $('#c-name').textContent = name; $('#c-no').textContent = st === 'form' ? '••••' : '3127'; $('#c-new').textContent = { form: '', on: 'Active' }[st] ?? 'Not active yet'; $('#card').setAttribute('aria-label', `${LOOK.find(l => l[0] === look)[1]} card with the name ${name || 'left empty'}`); };
+const small = () => { $('#left').textContent = `${Math.max(0, MAX - name.length)} letters left`; $('#go').textContent = fast ? 'Order card, $12.00' : 'Order card, free'; };
+const wrong = () => !name.trim() ? 'Write the name for the card.' : name.length > MAX ? `Only ${MAX} letters fit. Try ${name.trim().split(/\s+/).map((w, i, a) => i === a.length - 1 ? w : w[0]).join(' ').slice(0, MAX)}.` : /[^\p{L} .'’-]/u.test(name) ? 'Only letters, spaces, dots and hyphens can be printed.' : '';
+const nameBad = () => { const w = wrong(); $('#nm-e').hidden = !w; $('#nm-e span').textContent = w; $('#nm').setAttribute('aria-invalid', !!w); return w; };
+const addrBad = () => { const no = !/\d.*[a-z].*\d{4}/i.test($('#addr').value); $('#addr-e').hidden = !no; $('#addr').setAttribute('aria-invalid', no); return no; };
+const editAddr = on => { $('#addr-b').hidden = !on; $('#addr-r').hidden = on; $('#addr').value = to; $('#addr-t').textContent = to; };
+function track() {
+  const by = fast ? 1 : 8, late = st === 'late', on = st === 'on', sent = st !== 'ordered';
+  const steps = late ? [['Ordered', 'Friday 18 December', 1], ['Printed and posted', 'Saturday 19 December', 1], ['Should have arrived', 'Yesterday, Sunday 27 December', 0]] : [['Ordered', st === 'ordered' ? 'Today' : 'Monday 21 December', 1], ['Printed and posted', sent ? 'Tuesday 22 December' : fast ? 'Today by 4 pm' : `By ${day(1)}`, sent], [on ? 'Arrived' : `Arrives by ${sent ? day(1) : day(by)}`, on ? 'Today' : to, on], ['Active', on ? 'Today' : 'You switch it on here', on]];
+  let now = false; const list = steps.map(([a, b, ok]) => { const c = ok ? 'is-done' : now ? 'is-next' : 'is-now'; if (!ok) now = true; return `<li class="${c}">${c === 'is-now' ? `<b>${a}</b>` : `<span>${a}</span>`}<time>${esc(b)}</time></li>`; }).join('');
+  $('#track').innerHTML = `${late ? `<div class="ui-alert ui-alert--warn">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">It should be here by now</p><p>We can stop this card and send a new one by courier, free.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="again">Stop it and send a new one</button><button class="ui-btn" id="wait">Wait two more days</button></div>` : ''}<ol class="ui-timeline">${list}</ol>
+    ${on ? '<p>You can pay with it now. The PIN is the one you chose for your other card.</p>' : late ? '' : `<form class="act" id="act" novalidate><h2>Is the card here?</h2><div class="ui-field"><label class="ui-label" for="last">Last 4 digits on the card</label><div class="ui-row"><input class="ui-input" id="last" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="last-e"><button class="ui-btn ui-btn--lg">Activate card</button></div><p class="ui-error" id="last-e" hidden>${ic('alert', 'sm')}<span>That is not the card we sent. The digits are on the front.</span></p></div></form>`}`;
+  $('#under').innerHTML = late ? '' : phone ? `<button class="ui-btn ui-btn--done ui-btn--lg ui-btn--block" aria-disabled="true">${ic('check')}Ready on this phone</button>` : `<button class="ui-btn ${on ? '' : 'ui-btn--primary'} ui-btn--lg ui-btn--block" id="wallet">${ic('mobile')}Use it on this phone now</button>`;
+}
+function draw(move) {
+  const form = st === 'form'; $('#f').hidden = !form; $('#track').hidden = form; $('#under').hidden = form;
+  $('#h').textContent = { form: 'Order a debit card', ordered: 'Your card is ordered', sent: 'Your card is on its way', late: 'Has your card arrived?', on: 'Your card is active' }[st];
+  $('#lead').textContent = form ? 'An extra card for your Everyday account. The one ending 4471 keeps working.' : st === 'on' ? 'Everyday account, ending 3127.' : 'You can already pay with your phone. The plastic card works once you activate it.';
+  if (st === 'late') $('#lead').textContent = 'The card ending 3127 cannot be used until you activate it.';
+  card(); if (form) { small(); $(`[name=look][value=${look}]`).checked = true; $(`[name=d][value=${fast ? 'fast' : 'post'}]`).checked = true; } else track(); if (move) { ui.settle($('.cols')); $('#h').focus(); scrollTo(0, 0); }
+}
+$('#looks').onchange = e => { look = e.target.value; card(); }; $('#del').onchange = e => { fast = e.target.value === 'fast'; small(); };
+$('#nm').addEventListener('input', e => { name = e.target.value; if ($('#nm').getAttribute('aria-invalid') === 'true') nameBad(); card(); small(); }); $('#nm').addEventListener('change', () => setTimeout(nameBad, 250));
+$('#chg').onclick = () => { editAddr(true); $('#addr').focus(); $('#addr').select(); }; $('#addr').addEventListener('change', () => setTimeout(() => { if (!addrBad()) to = $('#addr').value.trim(); }, 250));
+$('#f').onsubmit = e => { e.preventDefault(); if (nameBad()) return $('#nm').focus(); if (!$('#addr-b').hidden) { if (addrBad()) return $('#addr').focus(); to = $('#addr').value.trim(); } $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); st = 'ordered'; draw(1); ui.say('Card ordered'); }, 600); };
+$('.cols').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'wallet') { phone = true; track(); $('#under button').focus(); ui.toast('Hold this phone to a card reader to pay', { kind: 'good' }); }
+  if (b.id === 'again') { st = 'ordered'; fast = true; draw(1); ui.toast('The first card is stopped. A new one comes tomorrow'); }
+  if (b.id === 'wait') { b.outerHTML = `<span class="ui-muted">We ask again on ${day(2)}</span>`; $('#h').focus(); } });
+$('.cols').addEventListener('submit', e => { if (e.target.id !== 'act') return; e.preventDefault(); const no = $('#last').value.trim() !== '3127'; $('#last-e').hidden = !no; $('#last').setAttribute('aria-invalid', no); if (no) return $('#last').focus(); st = 'on'; draw(1); ui.say('Card active'); });
+document.addEventListener('ui:state', () => { const s = ui.state; look = 'sea'; name = s === 'name-too-long' ? 'Hannah Rosalind Adeyemi-Cole' : 'Hannah Cole'; fast = false; phone = false; to = '18 Alder Street, Preston 3072'; st = { ordered: 'ordered', 'on-its-way': 'sent', 'not-arrived': 'late', activated: 'on' }[s] || 'form'; if (s === 'on-its-way' || s === 'activated') phone = true; $('#nm').value = name; $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); editAddr(s === 'address-wrong'); draw(); if (s === 'name-too-long') nameBad(); if (s === 'address-wrong') { $('#addr').value = 'Alder Street'; addrBad(); } });
+</script>
+</body>
+</html>

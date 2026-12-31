@@ -3,7 +3,7 @@
 
 Pick a part of the venue by price and view, then seats or a table in it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, stadiums, arenas, dinners with tables.
@@ -81,5 +81,5 @@ Plan with short names on top, the list below it. The seats of a wide area scroll
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
 - [Best seats together](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md): Say how many people and what you pay; get three groups of seats to choose from.
 - [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/ticket-levels-as-cards.md) in Ticket type and quantity pickers: Levels side by side. Each card says what it adds to the one before.
+- Alternative to [View from the seat before you choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/view-from-the-seat.md): Point at a seat and see the stage from there, with a warning when a pillar or a rail is in the way.
 - Alternative to [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md) in Venue hire, linked bookings and event tickets: Choose a price and paint seats or whole rows with it. The income adds up beside it.
-- Alternative to [Press an area to zoom to it](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md) in Pan and zoom: Press a room, on the plan or in the list, and it fills the view. One button leads back.

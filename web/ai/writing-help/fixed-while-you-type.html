@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autocorrect list and exceptions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .stage { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 36px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 48px; align-items: start; } .stage > * { min-width: 0; }
+  .list { display: grid; gap: 16px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .hint { color: var(--text-muted); line-height: 20px; }
+  .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .add .ui-field { flex: 1 1 140px; min-width: 0; } .add .ui-error { flex-basis: 100%; }
+  .words { border-top: 1px solid var(--line); } .words li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); } .words li.is-hit { background: var(--wash-accent); } .w { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .w:hover b { text-decoration: underline; text-underline-offset: 3px; } .w span { color: var(--text-muted); } .w b { font-weight: var(--fw-medium); } .w .ui-icon { color: var(--text-muted); }
+  .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .opts { width: 100%; border-collapse: collapse; } .opts th { padding: 0 8px 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); vertical-align: bottom; width: 88px; } .opts th:first-child { width: auto; text-align: left; padding-left: 0; } .opts td { padding: 10px 8px; border-top: 1px solid var(--line); text-align: center; } .opts td:first-child { padding-left: 0; text-align: left; line-height: 20px; } .opts small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  /* the writing field: the same as in the other options of this type */
+  .try { display: grid; gap: 8px; position: sticky; top: 24px; } .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; } .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; } .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__back { min-height: 250px; color: transparent; } .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: underline 2px dotted var(--accent); text-underline-offset: 5px; text-decoration-skip-ink: none; } .wf__back mark.is-on { background: var(--wash-accent); }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 6px 8px 6px 16px; border-top: 1px solid var(--line); } .wf__foot p { flex: 1 1 150px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .card { position: absolute; z-index: 4; box-sizing: border-box; width: 330px; max-width: calc(100% - 16px); padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .card p { margin-bottom: 12px; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .card div { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 28px; } .try { position: static; order: -1; } .wf__back { min-height: 170px; } }
+  @media (max-width: 640px) { .add > .ui-btn { flex: 1 1 100%; } .opts th { width: 60px; padding-inline: 4px; } .card { position: fixed; inset: auto 8px 8px !important; width: auto; max-width: none; } .card .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <section class="list" aria-labelledby="h">
+    <h1 id="h" tabindex="-1">Autocorrect</h1>
+    <div class="ui-tabs" role="tablist" aria-label="Autocorrect" id="tabs"><button class="ui-tab" role="tab" data-value="swap" aria-controls="pane">Replace <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="not" aria-controls="pane">Exceptions <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="opt" aria-controls="pane">Quotes and capitals</button></div>
+    <div id="pane" class="list"></div>
+  </section>
+  <section class="try" aria-label="Where it works">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf"><div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" autocapitalize="none" aria-describedby="foot"></textarea><div class="card" id="card" role="group" aria-label="Changed for you" hidden></div></div>
+      <div class="wf__foot"><p id="foot" role="status"></p><button type="button" class="ui-btn ui-btn--sm" id="clean">Clean up text</button></div></div>
+  </section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+{
+  /* The flat listing of the other options. The swaps are real: type in the field and they happen at the next space or full stop. */
+  const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, text = $('text'), back = $('back'), card = $('card');
+  const SWAPS = [['recieves', 'receives'], ['bulding', 'building'], ['teh', 'the'], ['adn', 'and'], ['seperate', 'separate'], ['bedrm', 'bedroom'], ['sqm', 'm²'], ['(c)', '©']], NOT = { word: ['IDs', 'TVs'], abbr: ['approx.', 'incl.', 'St.', 'no.'] };
+  const OPT = [['swap', 'Replace words from the list', 'teh becomes the'], ['quote', 'Curly quotes', ''], ['dash', 'Two hyphens to a dash', '-- becomes –'], ['two', 'Two capitals at the start', 'THe becomes The'], ['cap', 'Capital after a full stop', 'Not after your exceptions'], ['space', 'Two spaces to one', '']];
+  const Q = { en: ['“', '”', 'English “ ”'], de: ['„', '“', 'German „ “'], fr: ['«\u00a0', '\u00a0»', 'French « »'], no: ['"', '"', 'Straight " "'] };
+  const DRAFT = 'This flat is on the second floor of a quiet brick building. The living room receives sun for most of the day, and there is a balcony over the garden. It has approx. 74 m² ';
+  let swaps, not, typing, clean, style, tab, sel, hit, marks, now, was, byMe = false, said = '';
+  /* ---- the text ---- */
+  function paint() { const t = text.value; let at = 0, h = ''; for (const m of marks) { h += `${esc(t.slice(at, m.from))}<mark data-m="${m.from}" class="${now === m ? 'is-on' : ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; } back.innerHTML = `${h}${esc(t.slice(at))}\u200b`; }
+  function tell(t = '') { said = t; const f = t || (marks.length ? `${marks.length} ${marks.length === 1 ? 'word' : 'words'} changed for you` : 'Try it: type teh and a space'); if ($('foot').textContent !== f) $('foot').textContent = f; }
+  /* marks move with their words; one that was touched goes */
+  function move() { const a = was, b = text.value, most = Math.min(a.length, b.length); let s = 0, e = 0; while (s < most && a[s] === b[s]) s++; while (e < most - s && a.at(-1 - e) === b.at(-1 - e)) e++; const by = b.length - a.length; was = b; marks = marks.map((m) => (m.to <= s ? m : m.from >= a.length - e ? Object.assign(m, { from: m.from + by, to: m.to + by }) : null)).filter((m) => m && b.slice(m.from, m.to) === m.now); }
+  /* puts words in as if they were typed, so undo takes them out again */
+  function put(from, to, w, caret) { byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to); if (!document.execCommand(w ? 'insertText' : 'delete', false, w)) text.setRangeText(w, from, to, 'end'); byMe = false; move(); if (caret !== undefined) text.setSelectionRange(caret, caret); }
+  const cap = (a, b) => (/^\p{Lu}/u.test(a) && !/^\p{Lu}{2}/u.test(a) ? b.charAt(0).toUpperCase() + b.slice(1) : b), keep = (w) => not.word.some((x) => x.toLowerCase() === w.toLowerCase());
+  /* what a finished word turns into, or nothing; before = all text in front of it */
+  function fix(w, before, on) {
+    if (keep(w)) return; let r = w; const s = on.swap && swaps.find((x) => x.a.toLowerCase() === w.toLowerCase()); if (s) r = cap(w, s.b);
+    if (on.two && /^\p{Lu}{2}\p{Ll}{1,}$/u.test(r)) r = r[0] + r[1].toLowerCase() + r.slice(2);
+    if (on.cap && /^\p{Ll}/u.test(r)) { const m = before.match(/(\S+)\s+$/), last = m?.[1] || ''; if ((/[.!?][”"“»]?$/.test(last) && !not.abbr.some((x) => x.toLowerCase() === last.toLowerCase())) || !before.trim()) r = r.charAt(0).toUpperCase() + r.slice(1); }
+    return r === w ? undefined : r;
+  }
+  const add = (from, a, b, quiet) => { marks = marks.filter((m) => m.to <= from || m.from >= from + b.length).concat({ from, to: from + b.length, was: a, now: b, quiet }).sort((x, y) => x.from - y.from); };
+  function typed(e) {
+    if (!/^insert(Text|LineBreak|Paragraph)$/.test(e.inputType) || text.selectionStart !== text.selectionEnd) return; const at = text.selectionStart, t = text.value, c = t[at - 1];
+    if (c === '"' && typing.quote && style !== 'no') { const open = /(^|[\s([])$/.test(t.slice(0, at - 1)), q = Q[style][open ? 0 : 1]; put(at - 1, at, q); return; }
+    if (c === "'" && typing.quote && style !== 'no') return put(at - 1, at, '’'); if (c === '-' && t[at - 2] === '-' && typing.dash) return put(at - 2, at, '–');
+    if (c === ' ' && t[at - 2] === ' ' && typing.space && t[at] !== '\n') return put(at - 1, at, ''); if (!/[\s.,;:!?)]/.test(c)) return;
+    const head = t.slice(0, at - 1), whole = swaps.find((s) => /\W/.test(s.a) && t.slice(0, at).endsWith(s.a)), m = whole ? null : head.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}]+)*$/u), w = whole ? whole.a : m?.[0]; if (!w) return;
+    const from = (whole ? at : at - 1) - w.length, r = whole ? (typing.swap && !keep(w) ? whole.b : undefined) : fix(w, t.slice(0, from), typing); if (!r) return;
+    put(from, from + w.length, r, at + r.length - w.length); add(from, w, r); paint(); tell(`${w} became ${r}`);
+  }
+  text.addEventListener('input', (e) => { if (byMe) return; shut(); move(); if (e.inputType?.startsWith('history')) { /* undo leaves the old word selected: put the cursor behind it, so typing goes on */ const z = text.selectionEnd; if (text.selectionStart !== z) { const c = z + (/^[\s.,;:!?)]/.test(text.value.slice(z)) ? 1 : 0); text.setSelectionRange(c, c); } paint(); return tell(); } tell(); typed(e); paint(); });
+  function show(m, focus) { now = m; paint(); card.innerHTML = `<p>You typed <b>${esc(m.was)}</b></p><div><button type="button" class="ui-btn ui-btn--sm" data-c="back">Change back</button><button type="button" class="ui-btn ui-btn--sm" data-c="never">Never change ${esc(m.was)}</button></div>`; card.hidden = false; const r = back.querySelector(`mark[data-m="${m.from}"]`).getClientRects()[0], b = back.getBoundingClientRect(); card.style.top = `${r.bottom - b.top + 6}px`; card.style.left = `${Math.max(8, Math.min(r.left - b.left - 8, b.width - card.offsetWidth - 8))}px`; if (focus) card.querySelector('button').focus({ preventScroll: true }); }
+  function shut() { if (card.hidden) return; card.hidden = true; now = null; paint(); }
+  text.addEventListener('click', () => { const a = text.selectionStart, m = a === text.selectionEnd && marks.find((x) => a >= x.from && a <= x.to); m ? show(m) : shut(); });
+  text.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && e.altKey) { const m = [...marks].reverse().find((x) => x.from <= text.selectionStart) || marks[0]; if (m) { e.preventDefault(); show(m, true); } } });
+  card.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+  card.addEventListener('click', (e) => { const c = e.target.closest('[data-c]')?.dataset.c, m = now; if (!c) return; shut(); text.focus({ preventScroll: true }); put(m.from, m.to, m.was); marks = marks.filter((x) => x !== m); paint(); if (c === 'never') { if (!keep(m.was)) not.word.push(m.was); tell(`${m.was} is on the exceptions list`); drawTabs(); if (tab === 'not') draw(); } else tell(`Changed back to ${m.was}`); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); shut(); text.focus({ preventScroll: true }); } }); document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wf__text')) shut(); });
+  /* clean-up goes over the whole text, with its own set of ticks */
+  $('clean').onclick = () => { shut(); const t = text.value; let out = '', n = 0; const found = []; const push = (a, b, mark) => { if (mark) found.push([out.length, a, b]); out += b; if (a !== b) n++; };
+    for (const m of t.matchAll(/\(c\)|--| {2,}|"|'|[\p{L}\p{N}]+(?:[’'-]\p{L}+)*|[^]/gu)) { const x = m[0]; if (x === '--') push(x, clean.dash ? '–' : x); else if (/^ {2,}$/.test(x)) push(x, clean.space ? ' ' : x); else if (x === '"' || x === "'") push(x, !clean.quote || style === 'no' ? x : x === "'" ? '’' : Q[style][/(^|[\s([])$/.test(out) ? 0 : 1]); else if (/[\p{L}\p{N}]|^\(c\)$/u.test(x)) { const r = x === '(c)' ? (clean.swap && !keep(x) ? swaps.find((s) => s.a === x)?.b : undefined) : fix(x, out, clean); push(x, r ?? x, !!r); } else out += x; }
+    if (!n) return tell('Nothing to clean up'); const old = marks; put(0, t.length, out); marks = []; for (const [f, a, b] of found) add(f, a, b); for (const o of old) if (!marks.some((x) => x.was === o.was) && out.slice(o.from, o.to) === o.now) add(o.from, o.was, o.now); paint(); tell(`${n} ${n === 1 ? 'place' : 'places'} cleaned up`); };
+  /* ---- the lists ---- */
+  function drawTabs() { const n = $('tabs').querySelectorAll('.ui-tab__n'); n[0].textContent = swaps.length; n[1].textContent = not.word.length + not.abbr.length; $('tabs').querySelectorAll('[role=tab]').forEach((b) => { const on = b.dataset.value === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); }
+  const bin = (k, w) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${k}" data-w="${esc(w)}" aria-label="Remove ${esc(w)}">${icon('trash')}</button>`;
+  const notList = (k, t, hint, ph) => `<section class="list" style="gap:10px"><div><h2 class="h3">${t}</h2><p class="hint">${hint}</p></div><form class="add" data-k="${k}" novalidate><div class="ui-field"><label class="ui-sr" for="n-${k}">${t}</label><input class="ui-input" id="n-${k}" placeholder="${ph}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><button class="ui-btn ui-btn--lg">Add</button><p class="ui-error" role="alert" hidden></p></form><ul class="words">${not[k].map((w) => `<li${hit === w ? ' class="is-hit"' : ''}><b style="font-weight:var(--fw-medium);overflow-wrap:anywhere">${esc(w)}</b>${bin(k, w)}</li>`).join('')}</ul></section>`;
+  function draw() {
+    drawTabs(); const p = $('pane');
+    if (tab === 'swap') p.innerHTML = `<form class="add" data-k="swap" novalidate><div class="ui-field"><label class="ui-label" for="a">When I type</label><input class="ui-input" id="a" value="${esc(sel || '')}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="b">Write</label><input class="ui-input" id="b" value="${esc(sel ? swaps.find((s) => s.a === sel).b : '')}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><button class="ui-btn ui-btn--primary ui-btn--lg">${sel ? 'Save' : 'Add'}</button>${sel ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--lg" data-cancel>Cancel</button>' : ''}<p class="ui-error" role="alert" hidden></p></form>
+      ${swaps.length ? `<ul class="words" aria-label="Words that are replaced">${swaps.map((s) => `<li${hit === s.a || sel === s.a ? ' class="is-hit"' : ''}><button type="button" class="w" data-e="${esc(s.a)}" aria-label="Change: ${esc(s.a)} becomes ${esc(s.b)}"><span>${esc(s.a)}</span>${icon('arrow-right', 'sm')}<b>${esc(s.b)}</b></button>${bin('swap', s.a)}</li>`).join('')}</ul>` : '<p class="hint">Nothing is replaced yet. Add a slip you make often, or a short form such as sqm.</p>'}`;
+    if (tab === 'not') p.innerHTML = notList('word', 'Never change these words', 'Also not their capitals.', 'Such as IDs') + notList('abbr', 'No capital after these', 'Their full stop does not end a sentence.', 'Such as approx.');
+    if (tab === 'opt') p.innerHTML = `<div class="ui-field" style="max-width:240px"><label class="ui-label" for="style">Quotes</label><span class="ui-select"><select id="style">${Object.entries(Q).map(([k, q]) => `<option value="${k}"${k === style ? ' selected' : ''}>${q[2]}</option>`).join('')}</select></span></div><table class="opts"><thead><tr><th scope="col">What is fixed</th><th scope="col">While I type</th><th scope="col">On clean-up</th></tr></thead><tbody>${OPT.map(([k, t, ex]) => `<tr><td>${t}${ex ? `<small>${ex}</small>` : ''}</td>${[['typing', typing, 'while I type'], ['clean', clean, 'on clean-up']].map(([s, o, l]) => `<td><input class="ui-check" type="checkbox" data-o="${s}" data-k="${k}" aria-label="${t}, ${l}"${o[k] ? ' checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; sel = hit = ''; draw(); });
+  const bad = (f, i, t) => { const p = f.querySelector('.ui-error'); p.innerHTML = `${icon('alert', 'sm')}<span>${esc(t)}</span>`; p.hidden = false; i.setAttribute('aria-invalid', 'true'); i.focus(); };
+  $('pane').addEventListener('input', (e) => { const f = e.target.closest('form'); if (f) { f.querySelector('.ui-error').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  $('pane').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, k = f.dataset.k;
+    if (k === 'swap') { const A = $('a').value.trim(), Bv = $('b').value.trim(), old = swaps.find((s) => s.a.toLowerCase() === A.toLowerCase() && s.a !== sel); if (!A) return bad(f, $('a'), 'Type the word to replace'); if (!Bv) return bad(f, $('b'), 'Type what to write instead'); if (A === Bv) return bad(f, $('b'), 'Both are the same'); if (/\s/.test(A)) return bad(f, $('a'), 'One word only, without a space'); if (old) return bad(f, $('a'), `${old.a} becomes ${old.b} already. Press it in the list to change it.`); if (sel) Object.assign(swaps.find((s) => s.a === sel), { a: A, b: Bv }); else swaps.unshift({ a: A, b: Bv }); hit = A; sel = ''; draw(); $('a').focus(); ui.say(`${A} becomes ${Bv}`); }
+    else { const i = $(`n-${k}`); let v = i.value.trim(); if (!v) return bad(f, i, 'Type a word first'); if (k === 'abbr' && !v.endsWith('.')) v += '.'; if (not[k].some((x) => x.toLowerCase() === v.toLowerCase())) return bad(f, i, `${v} is on the list already`); not[k].unshift(v); hit = v; draw(); $(`n-${k}`).focus(); } });
+  $('pane').addEventListener('click', (e) => { const ed = e.target.closest('[data-e]'), d = e.target.closest('[data-del]'); if (e.target.closest('[data-cancel]')) { const s = sel; sel = ''; draw(); $('pane').querySelector(`[data-e="${CSS.escape(s)}"]`).focus(); } if (ed) { sel = ed.dataset.e; hit = ''; draw(); $('b').focus(); $('b').select(); }
+    if (d) { const k = d.dataset.del, l = k === 'swap' ? swaps : not[k], at = l.findIndex((x) => (x.a || x) === d.dataset.w), x = l.splice(at, 1)[0]; sel = hit = ''; draw(); ($('pane').querySelectorAll(`[data-del="${k}"]`)[Math.min(at, l.length - 1)] || $('h')).focus(); ui.toast(`${d.dataset.w} removed`, { action: 'Undo', onAction() { l.splice(at, 0, x); draw(); } }); } });
+  $('pane').addEventListener('change', (e) => { const o = e.target.dataset.o; if (o) (o === 'typing' ? typing : clean)[e.target.dataset.k] = e.target.checked; if (e.target.id === 'style') style = e.target.value; });
+  addEventListener('resize', () => { if (now) show(now); });
+  document.addEventListener('ui:state', () => { const s = ui.state, all = (v) => Object.fromEntries(OPT.map(([k]) => [k, v])); swaps = s === 'nothing-yet' ? [] : SWAPS.map(([a, b]) => ({ a, b })); not = { word: [...NOT.word], abbr: [...NOT.abbr] }; typing = { ...all(true), space: false }; clean = all(true); style = 'en'; sel = s === 'change-one' ? 'bedrm' : ''; hit = ''; tab = { exceptions: 'not', 'taken-back': 'not', 'quotes-and-capitals': 'opt' }[s] || 'swap'; card.hidden = true; now = null; marks = []; said = '';
+    const messy = s === 'before-clean-up'; text.value = messy ? 'THis flat is on the second floor of a quiet brick bulding.  the living room recieves sun for most of teh day -- and the "garden room" has approx. 12 sqm.' : s === 'nothing-yet' ? '' : s === 'taken-back' ? DRAFT.replace('receives', 'recieves') : DRAFT; was = text.value;
+    if (!messy && s !== 'nothing-yet') for (const [a, b] of [['bulding', 'building'], ['recieves', 'receives'], ['sqm', 'm²']]) { const i = text.value.indexOf(b); if (i >= 0) add(i, a, b); } if (s === 'taken-back') { not.word.unshift('recieves'); hit = 'recieves'; }
+    draw(); paint(); tell(s === 'taken-back' ? 'recieves is on the exceptions list' : messy ? 'Pasted, so nothing was changed yet' : ''); if (s === 'default') { const m = marks.find((x) => x.was === 'recieves'); if (innerWidth > 640) show(m); } });
+}
+</script>
+</body>
+</html>

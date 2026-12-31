@@ -3,7 +3,7 @@
 
 One note in the middle, the groups as big buttons below. Press one, the next note comes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sorting on a phone or alone, notes nobody wants to begin with, and coding answers by hand

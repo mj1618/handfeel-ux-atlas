@@ -3,7 +3,7 @@
 
 A list of every step since you opened the page. Press one to go back to it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors where people take many small steps before they save: rosters, budgets, layouts, images, page builders.

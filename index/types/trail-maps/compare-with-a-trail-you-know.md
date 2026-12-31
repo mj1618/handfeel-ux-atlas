@@ -3,7 +3,7 @@
 
 Name a trail you have walked. Every other one is drawn over it and says how much more it is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Finders give length, climb and a word such as “moderate”, and people have to guess what that means for their own legs. The closest things are tables of profiles and tools that lay several recorded tracks over each other. Both leave out the one measure a person already has: a trail they have walked. It fails when nobody has walked one yet, so without a choice it is a plain list on one scale.

@@ -3,7 +3,7 @@
  "name": "Checkout and return rules",
  "section": "commerce-admin",
  "job": "Set what checkout asks, what it adds, how much one may buy, which offers add up and what may come back.",
- "summary": "Settings for checkout fields, extra fees, returns, discount stacking and order limits, each with a live example.",
+ "summary": "Settings for checkout fields, fees, card costs, returns, discount stacking and order limits, each with a live example.",
  "usefulness": 35,
  "aka": [
   "checkout settings",
@@ -30,7 +30,13 @@
   "handling fee",
   "service charge on an order",
   "surcharge rules",
-  "extra charges"
+  "extra charges",
+  "convenience fee setting",
+  "pass on card fees",
+  "surcharge setting",
+  "absorb the fee",
+  "payment processing fee",
+  "who pays the transaction fee"
  ],
  "tags": [
   "shop admin",
@@ -83,6 +89,11 @@
    "if": "An order may cost more: a bag, packing, a small order, a bulky item",
    "use": "extra-fees-by-rule",
    "because": "Each fee says when and where it applies, and a test order shows it on its own line."
+  },
+  {
+   "if": "Card or transfer fees cost you much, and you may pass them on",
+   "use": "who-pays-the-card-fee",
+   "because": "Each way to pay has its own answer, and both sides see their sum."
   }
  ],
  "compare": {
@@ -149,6 +160,13 @@
     "Lines on a test order, with reasons",
     "Yes, per group and channel",
     "At once, new orders"
+   ],
+   "who-pays-the-card-fee": [
+    "Who bears the payment fee",
+    "Choice per way to pay",
+    "Both sums in each row",
+    "Yes, per place",
+    "On Save, new orders"
    ]
   }
  },
@@ -165,7 +183,8 @@
   "Leaving out what happens when two rules fit one product",
   "A discount that vanishes at checkout without a word",
   "Limits nobody can meet, such as sets of 6 with at most 5",
-  "A fee that first appears at the last step, or hides inside the delivery price. Give it its own line with a plain name, as early as the basket"
+  "A fee that first appears at the last step, or hides inside the delivery price. Give it its own line with a plain name, as early as the basket",
+  "Passing on more than the payment costs you, or a fee that the card or the law does not allow"
  ],
  "usedIn": [
   "settings-pages",
@@ -178,7 +197,8 @@
   "returns-refunds",
   "rates-zones",
   "till-setup",
-  "order-entry"
+  "order-entry",
+  "payouts"
  ],
  "sources": [
   {
@@ -226,6 +246,22 @@
    "url": "https://help.deliverect.com/en/articles/9479616-send-bag-fees-to-your-pos",
    "publisher": "Deliverect",
    "howUsed": "Bag fees as a separate line instead of hidden in the order.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up online payment fees",
+   "url": "https://support.doorloop.com/en/articles/10092071-set-up-online-payment-fees",
+   "publisher": "DoorLoop",
+   "howUsed": "One choice for each way to pay: the tenant or the business.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Credit card fees for merchants",
+   "url": "https://www.canada.ca/en/financial-consumer-agency/services/merchants/credit-fees-merchant.html",
+   "publisher": "Financial Consumer Agency of Canada",
+   "howUsed": "A surcharge may not be more than the real cost, is shown before paying, and there has to be another way to pay.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1053,7 +1089,12 @@
     "commerce",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "checkout-and-return-rules/who-pays-the-card-fee",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/checkout-and-return-rules/extra-fees-by-rule.html",
    "preview": "web/commerce-admin/checkout-and-return-rules/previews/extra-fees-by-rule.jpg",
    "previewSize": [
@@ -1061,6 +1102,119 @@
     760
    ],
    "previewPhone": "web/commerce-admin/checkout-and-return-rules/previews/extra-fees-by-rule-phone.jpg"
+  },
+  {
+   "id": "who-pays-the-card-fee",
+   "name": "Who pays the card fee",
+   "usefulness": 30,
+   "idea": "For each way to pay, choose who bears the fee: you, the customer or both. Both sums stand beside it.",
+   "bestFor": "Rent, invoices, tickets, clubs and shops where card fees take a visible part",
+   "avoidWhen": "Fees are small beside the margin: then pay them and leave the page out",
+   "tradeoffs": {
+    "gains": [
+     "One question for each way to pay",
+     "Shows what both sides pay before anything is saved",
+     "Says at once what may not be passed on"
+    ],
+    "costs": [
+     "A fee at checkout costs sales",
+     "Rules differ by country, card and payment service",
+     "Customers need one way to pay without a fee"
+    ]
+   },
+   "seenIn": [
+    "DoorLoop (online payment fees: my tenant or my business, for bank transfer and for card)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title as a question, and Save",
+     "A switch between places: Everywhere, Online, In the shop",
+     "A field with the example order",
+     "A row for each way to pay: name with its fee, a choice of We pay, Customer pays, Shared, then what the customer pays and what you get",
+     "Under Shared: the customer’s part as a percentage or in dollars",
+     "A line under a row when the choice is not allowed, with a button that puts it right",
+     "One sentence that names the ways to pay without a fee"
+    ],
+    "flow": [
+     "Type the size of a usual order",
+     "Choose for each way to pay who bears the fee",
+     "Read both sums in the same row",
+     "For Shared, type the customer’s part",
+     "Choose a place and switch on its own choice if it differs",
+     "Press Save"
+    ],
+    "behaviour": [
+     "When the customer pays, the fee is worked out on the larger sum, so you get exactly the order value: (order + fixed part) ÷ (1 − percentage)",
+     "The customer’s part is never more than the fee itself. A fixed sum is cut on small orders",
+     "Where passing on is not allowed, the row says so and Save waits",
+     "A place follows Everywhere until its switch is on. Switched off again, it follows again, with Undo",
+     "A warning when every way to pay costs the customer extra",
+     "Counts for new orders"
+    ],
+    "states": [
+     "Default: customer pays for credit cards, shared for pay in 30 days",
+     "we-pay-all: no fee for anybody",
+     "not-allowed: debit fee passed on, with the reason and the way back",
+     "fixed-sum: $2.00 on a $30.00 order, cut to the real fee",
+     "own-choice-in-the-shop: another choice for one place"
+    ],
+    "keyboard": [
+     "Tab: from row to row and through the three choices",
+     "Enter or Space: chooses",
+     "Tab from Shared goes to the customer’s part"
+    ],
+    "phone": "Each way to pay becomes a block: name, the three choices over the full width, both sums side by side.",
+    "a11y": [
+     "Each choice is a group named after the way to pay",
+     "The reason under a row and the sentence below are announced",
+     "“Not allowed” is said in words, not only in colour"
+    ],
+    "copy": [
+     "“We pay”, “Customer pays”, “Shared”, not “absorb” or “pass through”",
+     "“Customers pay no fee with debit card or bank transfer.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks below each other, both sums always visible"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "The other side of it: the fee stands beside each way to pay before one is chosen"
+    }
+   ],
+   "alternatives": [
+    "extra-fees-by-rule",
+    "checkouts",
+    "till-setup"
+   ],
+   "states": [
+    "default",
+    "we-pay-all",
+    "not-allowed",
+    "fixed-sum",
+    "own-choice-in-the-shop"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/checkout-and-return-rules/who-pays-the-card-fee.html",
+   "preview": "web/commerce-admin/checkout-and-return-rules/previews/who-pays-the-card-fee.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/commerce-admin/checkout-and-return-rules/previews/who-pays-the-card-fee-phone.jpg"
   }
  ],
  "created": "2026-12-31",

@@ -3,7 +3,7 @@
 
 The top bar picks an area, the sidebar shows the pages of that area.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Large suites whose areas are used by different people: selling, stock, money

@@ -3,7 +3,7 @@
 
 Write how it works in a few sentences; the app draws it and asks what is missing.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who know the process and would never open a drawing tool.

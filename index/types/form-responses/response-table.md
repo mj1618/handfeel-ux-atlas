@@ -3,7 +3,7 @@
 
 One row per person and one column per question, to sort, filter and export.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding particular people, checking odd answers and taking the data to a spreadsheet
@@ -81,3 +81,4 @@ Each row is a card: name, company, score, date and two lines of the comment. Sor
 - [Single response with next and previous](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/single-response.md): One person’s whole form, as they filled it in, with arrows to the next person.
 - [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
 - Alternative to [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.
+- Alternative to [Hide answers from reviewers](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/answers-hidden-from-reviewers.md): Mark answers such as name or school as hidden, and see the form as a reviewer sees it.

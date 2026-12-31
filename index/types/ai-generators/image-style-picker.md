@@ -3,7 +3,7 @@
 
 Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are not designers: shops, posts, invitations

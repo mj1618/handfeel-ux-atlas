@@ -3,8 +3,8 @@
 
 Get back in after forgetting your password or being signed out.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: account-recovery/find-my-user-name, account-recovery/people-who-vouch-for-you.
-7 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user, forgot username, forgotten user name, find my account, recover username, which email did I use, sign-in help, masked email hint, recovery contact, trusted contacts, trusted person, legacy contact, social recovery, emergency access, account recovery contact, lost phone and email, inactive account.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: account-recovery/find-my-user-name, account-recovery/people-who-vouch-for-you, account-recovery/recovery-phrase.
+8 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user, forgot username, forgotten user name, find my account, recover username, which email did I use, sign-in help, masked email hint, recovery contact, trusted contacts, trusted person, legacy contact, social recovery, emergency access, account recovery contact, lost phone and email, inactive account, recovery phrase, seed phrase, seed phrase backup, secret recovery phrase, recovery words, 12 words, mnemonic phrase, recovery key, wallet backup.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people take turns at one till or counter: **Screen lock with PIN** (`quick-lock`). Four digits are quick enough that people really lock, and everybody works under their own name.
 - If people sign in with a user name or number, or do not know which email they used: **Find your user name** (`find-my-user-name`). A password reset does not help them. Send the names to the address or phone, and show none on the page before that is proven.
 - If losing the account would hurt for years, and people may lose mailbox and phone together: **Trusted recovery contacts** (`people-who-vouch-for-you`). Two people who know their voice can do what a mail cannot. Ask for it at a quiet moment, long before it is needed.
+- If the data is locked so that even you cannot open it: **Recovery phrase: write down and prove it** (`recovery-phrase`). No reset can exist. Words on paper, proven on the first day, are the way back.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Find your user name | You press Forgot user name | For the email; not by text | Access to email or phone | Not kept, nothing open yet | No help without either | Very good, code is offered |
 | Screen lock with PIN | Lock button, or 2 quiet minutes | It is hidden, not closed | Four digits or a fingerprint | Everybody keeps their own | PINs get shared | Fair, made for shared screens |
 | Trusted recovery contacts | Email and phone are lost too | Yes, and you call people | Codes from two people | Not kept, a fresh start | Must be set up long before | Good, codes read out loud |
+| Recovery phrase: write down and prove it | At sign-up, then new device | No, two short steps | Twelve words on paper | Not kept, but all data returns | Lost paper, lost account | Good, two columns |
 
 ## Options
 
@@ -66,6 +68,11 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 When password, email and phone are gone, two people you chose read you a code to get back in. Best for: Accounts that matter for years: mail, photos, money, a shop run by one person. Avoid when: Company accounts, where an administrator can let people back in, and accounts nobody would miss.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/people-who-vouch-for-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/people-who-vouch-for-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/people-who-vouch-for-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/people-who-vouch-for-you.html)
 
+### 8. Recovery phrase: write down and prove it (`recovery-phrase`)
+
+Twelve words, shown for you to write on paper. Type three of them to prove it. Best for: Password vaults, encrypted files and mail, wallets: whatever you cannot open yourself. Avoid when: You can reset the account for people. Then a link by email is kinder and safer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/recovery-phrase.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/recovery-phrase.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/recovery-phrase-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/recovery-phrase.html)
+
 ## Pitfalls
 
 - Saying "No account with that email" on the page. It tells strangers who your customers are. Say the same thing every time, and put the truth in the email itself.
@@ -84,6 +91,8 @@ When password, email and phone are gone, two people you chose read you a code to
 - Showing a user name in answer to a name and a phone number. Anybody can look those up.
 - Showing on the open page who somebody’s trusted people are. A stranger then knows whom to call.
 - A helper’s screen with only Approve. Ask first whether they really spoke to the person.
+- A Copy button beside a recovery phrase. It ends up in a notes app or an email.
+- A recovery phrase that is shown but never checked. The mistake is found years later.
 
 ## Test results
 

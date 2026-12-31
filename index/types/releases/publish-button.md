@@ -3,7 +3,7 @@
 
 One button in the corner. Press it to see what is not live yet, and put it live.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, content tools, forms, shops and documents that others can see.

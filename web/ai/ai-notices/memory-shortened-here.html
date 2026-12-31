@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line where the AI shortened its memory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100dvh; } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 56px; padding: 8px 24px; border-bottom: 1px solid var(--line); } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .in { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px; min-width: 0; box-sizing: border-box; } .talk { display: flex; flex-direction: column; gap: 18px; min-width: 0; } .turn { display: grid; gap: 4px; min-width: 0; } .said { justify-self: end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); line-height: 22px; } .reply { line-height: 22px; max-width: 66ch; } .reply + .btns { margin-top: 4px; }
+  .cut { display: grid; gap: 14px; margin: 10px 0; } .rule { display: grid; grid-template-columns: minmax(16px, 1fr) auto minmax(16px, 1fr); align-items: center; gap: 12px; } .rule::before, .rule::after { content: ""; border-top: 1px dashed var(--text-muted); } .rule .ui-btn { height: auto; min-height: 32px; padding-block: 5px; white-space: normal; text-align: center; } .cut.is-busy .rule > span { display: inline-flex; align-items: center; gap: 8px; }
+  .mem { display: grid; gap: 14px; padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .mem h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .mem li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); line-height: 20px; } .mem li > .ui-icon { color: var(--text-muted); align-self: start; } .mem .is-back { background: var(--wash-accent); } .mem form { display: flex; gap: 8px; align-items: end; } .mem form .ui-field { flex: 1; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; } .dock { position: sticky; bottom: 0; padding-top: 8px; padding-bottom: 16px; background: var(--surface); } .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; } .box textarea { width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; box-sizing: border-box; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  html { --bar-bottom: 84px; }
+  @media (max-width: 640px) { .bar, .in { padding-inline: 16px; } .mem { padding: 14px; } .mem form { flex-wrap: wrap; } .mem form .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><header class="bar"><h1>Offer for Ashgrove Primary School</h1><p class="fine" id="room"></p></header>
+  <div class="in talk" id="talk" role="log" aria-label="Chat"></div>
+  <form class="in dock" id="f" data-ui-foot><div class="box"><textarea id="q" rows="1" aria-label="Your question" placeholder="Ask a question"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* Marlowe Office Supply, as in the other options: a long chat about one offer. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon;
+  const OLD = [['me', 'Ashgrove Primary School wants 60 office chairs. Which model fits a staff room?'], ['ai', 'The Tarn chair. It stacks, and 85 are in stock.'], ['me', 'They need them on 18 January, before school starts. And the lift is broken, so everything goes up the stairs.'], ['ai', 'Noted: 18 January, and carrying up the stairs. That needs two people for about two hours.'], ['me', 'Give them 12% off, but do not write the discount in the offer. The principal will say it herself.'], ['ai', 'The price is $89.76 a chair with 12% off, $5,385.60 together. I leave the discount out of the text.']];
+  const FACTS = [['60 Tarn chairs for Ashgrove Primary School', 1], ['$89.76 a chair, $5,385.60 together', 1], ['Delivery on 18 January', 1], ['The lift is broken, everything goes up the stairs', 0, 'stairs'], ['Do not write the 12% discount in the offer', 0, 'discount']];
+  let F, open, after, busy, n, added, twice, timer, first;
+  const turn = ([who, t, more]) => `<div class="turn">${who === 'me' ? `<p class="said">${esc(t)}</p>` : `<p class="reply">${esc(t)}</p>`}${more ? `<div class="btns"><button type="button" class="ui-btn ui-btn--sm ui-btn--wrap" data-back="${more}">Put it back: ${esc(F[more][0].charAt(0).toLowerCase() + F[more][0].slice(1))}</button></div>` : ''}</div>`;
+  function line() {
+    if (busy) return `<div class="cut is-busy" id="cut"><div class="rule"><span class="fine" role="status"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>The chat is full. Making a summary of the first ${n} messages</span></div></div>`;
+    const kept = F.map((f, i) => [f, i]).filter(([f]) => f[1]), lost = F.map((f, i) => [f, i]).filter(([f]) => !f[1]);
+    return `<div class="cut" id="cut"><div class="rule"><button type="button" class="ui-btn ui-btn--sm" id="see" aria-expanded="${open}" aria-controls="mem">${I('archive', 'sm')}<span>Memory shortened here. Above, the AI knows only a summary</span>${I(open ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>
+    <section class="mem" id="mem"${open ? '' : ' hidden'} aria-label="What the AI kept"><p class="fine">2:10 pm. The chat was full, so ${n} messages became ${kept.length} notes. You can still read all of them.</p>
+      <div><h2>It still knows</h2><ul>${kept.map(([f, i]) => `<li${f[3] ? ' class="is-back"' : ''}>${I('check')}<span>${esc(f[0])}</span>${f[3] ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-off="${i}" aria-label="Take out again: ${esc(f[0])}">Take out</button>` : '<span></span>'}</li>`).join('')}</ul></div>
+      ${lost.length ? `<div><h2>Left out</h2><ul>${lost.map(([f, i]) => `<li>${I('minus')}<span>${esc(f[0])}</span><button type="button" class="ui-btn ui-btn--sm" data-back="${i}" aria-label="Put back: ${esc(f[0])}">Put back</button></li>`).join('')}</ul></div>` : ''}
+      <form id="add"><div class="ui-field"><label class="ui-label" for="own">Something else it must know</label><input class="ui-input" id="own" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Add</button></form></section></div>`;
+  }
+  const room = () => { const p = busy ? 97 : Math.min(96, 28 + F.filter((f) => f[1]).length * 2 + after.length * 3); $('room').textContent = `${p}% of the chat is used`; };
+  function draw() { $('talk').innerHTML = (first ? `<div class="cut"><div class="rule"><span class="fine">Shortened a first time at 11:32 am</span></div></div>` : '') + OLD.map(turn).join('') + line() + after.map(turn).join(''); room(); }
+  function back(i, on) { F[i][1] = on ? 1 : 0; F[i][3] = on; draw(); room(); if (on) ui.say(`The AI knows it again: ${F[i][0]}`); }
+  $('talk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'see') { open = !open; draw(); $('see').focus(); return; } const d = b.dataset;
+    if (d.back) { const i = +d.back, asked = !b.closest('#mem'); back(i, true); if (asked) { after.at(-1).length = 2; after.push(['ai', answer(after.at(-2)[1])]); draw(); $('talk').lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); $('q').focus({ preventScroll: true }); } else ($('mem').querySelector('[data-back]') || $('own')).focus(); }
+    if (d.off) { back(+d.off, false); $('mem').querySelector(`[data-back="${d.off}"]`)?.focus(); } });
+  $('talk').addEventListener('submit', (e) => { e.preventDefault(); const v = $('own').value.trim(); if (!v) return $('own').focus(); F.push([v, 1, '', true]); draw(); $('own').focus(); ui.say('Added to what the AI knows'); });
+  const know = (k) => F.find((f) => f[2] === k)[1];
+  /* the answer uses only what is in the notes */
+  function answer(q) {
+    const own = F.find((f) => f[3] && !f[2] && q.toLowerCase().split(/\W+/).some((w) => w.length > 2 && !/^(the|and|they|have|when|what|does|that|for|you)$/.test(w) && f[0].toLowerCase().includes(w))); if (own) return `You told me: ${own[0]}`;
+    if (/stair|lift|carry|floor|people|how many (men|helpers)/i.test(q)) return know('stairs') ? 'Two people for about two hours: the lift is broken, so all 60 chairs go up the stairs.' : ['I do not know this any more. It was said before the line, and my summary leaves it out.', 3];
+    if (/discount|12|cheaper|per ?cent|%/i.test(q)) return know('discount') ? 'There are 12% off, and the offer does not mention them. The principal will say it herself.' : ['I do not know this any more. It was said before the line, and my summary leaves it out.', 4];
+    if (/when|day|date|deliver/i.test(q)) return 'On 18 January, before school starts.'; if (/much|price|cost|total/i.test(q)) return '$89.76 a chair, $5,385.60 for all 60.';
+    if (/offer|write|letter|email|text/i.test(q)) return `Dear Ms Harlan, we offer you 60 Tarn chairs at $89.76 each, $5,385.60 together. We deliver on 18 January${know('stairs') ? ' and carry them up the stairs' : ''}.${know('discount') ? '' : ' This price is 12% below our list price.'}`;
+    return 'I know the chairs, the price and the day. If it was said above the line, open the line and put it back.';
+  }
+  function ask(q) { const a = answer(q); after.push(['me', q], Array.isArray(a) ? ['ai', ...a] : ['ai', a]); draw(); $('talk').lastElementChild.scrollIntoView({ block: 'end', behavior: 'smooth' }); ui.say(after.at(-1)[1]); }
+  $('f').onsubmit = (e) => { e.preventDefault(); const v = $('q').value.trim(); if (!v || busy) return $('q').focus(); $('q').value = ''; ask(v); $('q').focus(); }; $('q').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('f').requestSubmit(); } };
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); F = FACTS.map((f) => [f[0], f[1], f[2] || '', false]); n = 48; open = s === 'default' || s === 'put-back'; busy = s === 'shortening'; first = s === 'shortened-twice'; after = busy ? [] : [['me', 'Now write the offer.'], ['ai', 'Dear Ms Harlan, we offer you 60 Tarn chairs at $89.76 each, $5,385.60 together. We deliver on 18 January. This price is 12% below our list price.']];
+    if (s === 'put-back') { F[4][1] = 1; F[4][3] = true; } if (s === 'fact-lost') after.push(['me', 'How many people do we need to carry them in?'], ['ai', ...answer('people')]); draw(); if (busy) timer = setTimeout(() => { busy = false; draw(); ui.say('Memory shortened. The AI knows a summary of the messages above.'); }, 6000);
+    addEventListener('load', () => $('cut').scrollIntoView({ block: open ? 'start' : 'center' }), { once: true }); $('cut').scrollIntoView({ block: 'center' }); });
+}
+</script>
+</body>
+</html>

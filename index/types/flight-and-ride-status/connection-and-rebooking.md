@@ -3,7 +3,7 @@
 
 Says whether you make the next flight. If not, choose a new one with one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, rail and trip apps with changes on the way.
@@ -85,3 +85,4 @@ The same order in one column. The bar stays, and the button has the full width b
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Flight status card](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/flight-status-card.md): On time or late, gate, boarding time and seat, then the day of the flight on one line.
 - [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
+- Alternative to [Where is my bag (bag tracking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/where-is-my-bag.md): Each bag’s way from desk to belt with times. If a scan is missing, say where to bring it.

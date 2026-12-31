@@ -3,7 +3,7 @@
 
 Held goods with the reason and who decides. Split the amount between four outcomes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Damaged, doubtful or complained-about goods that somebody has to judge.

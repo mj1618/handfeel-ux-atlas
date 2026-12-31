@@ -3,7 +3,7 @@
 
 A lock and a date. Money goes in any time and comes out only on that day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who spend what they can reach: tax money, gifts, rent in advance

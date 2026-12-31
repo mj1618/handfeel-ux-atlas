@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleed and crop marks for print</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.app { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 356px; background: var(--surface); }
+.stage { background: var(--bg); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; position: sticky; top: 0; height: 100vh; min-height: 560px; max-height: 900px; } .stage__top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.sheet { min-height: 0; min-width: 0; display: grid; place-items: center; padding: 0 20px; } .sheet svg { width: 100%; height: 100%; display: block; } .sheet text { font-family: var(--font-ui); font-weight: 800; letter-spacing: -.02em; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; padding: 14px 20px; font-size: var(--fs-13); line-height: 20px; min-height: 28px; align-items: center; } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 20px; height: 0; border-top: 2px solid var(--text); } .key i.b { height: 12px; border: 0; background: var(--cutoff); } .key i.s { border-top: 2px dashed var(--info); } .stage { --cutoff: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+.off { display: flex; gap: 12px; align-items: center; flex: 0 1 420px; } .off label { white-space: nowrap; } .off output { min-width: 48px; font-variant-numeric: tabular-nums; }
+.side { border-left: 1px solid var(--line); padding: 24px; display: grid; gap: 22px; align-content: start; min-width: 0; } .side h1 { font-size: var(--fs-20); line-height: 28px; } .grp { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; } .grp legend { padding: 0 0 8px; font-weight: var(--fw-medium); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.flaws { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .flaws li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 10px; } .flaws li > svg { color: var(--warn); } .flaws .good > svg { color: var(--good); } .flaws p b { font-weight: 600; } .flaws small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .flaws .ui-row { grid-column: 2; margin-top: 4px; }
+.side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; margin-bottom: 10px; } .sum { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); margin: 0 -24px -24px; padding: 14px 24px 20px; display: grid; gap: 10px; }
+.pulse { fill: none; stroke: var(--bad); stroke-width: .9; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .stage { position: static; height: 480px; min-height: 0; } .stage__top { padding: 12px 16px; } .side { border: 0; border-top: 1px solid var(--line); padding: 20px 16px 96px; } .side { padding-bottom: 150px; } .sum { position: fixed; z-index: 4; inset: auto 0 0; margin: 0; padding: 10px 16px 12px; background: var(--surface); border-top: 1px solid var(--line); } }
+@media (max-width: 640px) { .off { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="Sheet"><div class="stage__top"><span class="ui-segment" role="group" aria-label="Page" id="page"><button type="button" aria-pressed="true" data-value="front">Front</button><button type="button" aria-pressed="false" data-value="back">Back</button></span><span class="ui-segment" role="group" aria-label="Show" id="view"><button type="button" aria-pressed="true" data-value="sheet">Sheet with marks</button><button type="button" aria-pressed="false" data-value="cut">After cutting</button></span></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="key" id="key"></div></section>
+  <form class="side" id="form"><h1>PDF for the printer</h1>
+    <div class="ui-field"><label class="ui-label" for="who">Settings</label><span class="ui-select"><select id="who"><option value="std">Flyers and cards, 3 mm bleed</option><option value="mag">Magazine advert, 5 mm bleed</option><option value="none">Office printer, no bleed</option><option value="own">My own</option></select></span></div>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="bleed">Bleed</label><div class="ui-control"><input class="ui-input ui-input--num" id="bleed" inputmode="decimal" autocomplete="off" aria-describedby="err"><span class="ui-control__affix">mm</span></div></div><div class="ui-field"><label class="ui-label" for="safe">Keep text inside</label><div class="ui-control"><input class="ui-input ui-input--num" id="safe" inputmode="decimal" autocomplete="off" aria-describedby="err"><span class="ui-control__affix">mm</span></div></div><p class="ui-error" id="err" role="alert" style="grid-column:1/-1" hidden></p></div>
+    <fieldset class="grp"><legend>Marks outside the page</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="crop"><span>Crop marks</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="reg"><span>Registration marks</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="bars"><span>Colour bars</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="info"><span>File name and date</span></label></fieldset>
+    <section aria-label="Check"><h2 id="chk" role="status"></h2><ul class="flaws" id="flaws"></ul></section>
+    <div class="sum" data-ui-foot><p class="ui-small ui-muted" id="fig"></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit" id="go">Save PDF</button></div>
+  </form>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), W = 148, H = 210;
+  const INK = { wall: 'oklch(0.93 0.028 85)', floor: 'oklch(0.84 0.045 72)', seat: 'oklch(0.57 0.115 45)', deep: 'oklch(0.48 0.105 42)', wood: 'oklch(0.4 0.05 55)', brass: 'oklch(0.66 0.09 82)', shade: 'oklch(0.98 0.03 95)', text: 'oklch(0.29 0.04 45)', badge: 'oklch(0.36 0.065 160)', pale: 'oklch(0.98 0.01 90)', paper: 'oklch(0.995 0 0)', line: 'oklch(0.2 0 0)' };
+  const CHAIR = `<path d="M98 290l-18 92M302 290l18 92" stroke="${INK.wood}" stroke-width="16" stroke-linecap="round"/><rect x="66" y="26" width="268" height="260" rx="84" fill="${INK.deep}"/><path d="M200 60v130M140 78v112M260 78v112" stroke="${INK.seat}" stroke-width="5" stroke-linecap="round"/><rect x="62" y="262" width="276" height="52" rx="20" fill="${INK.deep}"/><rect x="84" y="196" width="232" height="82" rx="32" fill="${INK.seat}"/><rect x="26" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/><rect x="296" y="150" width="78" height="160" rx="36" fill="${INK.seat}"/>`, LAMP = `<path d="M100 130v410" stroke="${INK.brass}" stroke-width="10"/><ellipse cx="100" cy="544" rx="58" ry="12" fill="${INK.wood}"/><path d="M58 14h84l46 132H12z" fill="${INK.shade}" stroke="${INK.brass}" stroke-width="6" stroke-linejoin="round"/>`;
+  /* Each part knows its edges, how far it goes past the cut (ext) or how near it comes from inside (gap) */
+  const START = () => ({
+    front: { bg: { name: 'Background', ext: 5, edges: 'top, left and right', dpi: 0 }, photo: { name: 'Photo of the room', ext: 0, edges: 'left, right and at the bottom', dpi: 326, y: 92 }, near: { name: '“30% off”', gap: 1.5, what: 'the right edge' } },
+    back: { bg: { name: 'Background', ext: 5, edges: 'every side', dpi: 0 }, photo: { name: 'Colour strip', ext: 1, edges: 'left, right and at the top', dpi: 0, y: 0 }, near: { name: 'The address', gap: 2, what: 'the lower edge' } } });
+  let s, D;
+  const mm = (n) => String(+n.toFixed(1)), num = (t) => { const n = parseFloat(String(t).replace(',', '.')); return n >= 0 ? n : NaN; };
+  const room = (x, y, w, h) => { const k = w / 148; return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 148 118" preserveAspectRatio="xMidYMid slice"><path fill="oklch(0.87 0.03 220)" d="M0 0h148v84H0z"/><path fill="${INK.floor}" d="M0 84h148v34H0z"/><path fill="${INK.shade}" d="M12 10h34v42H12z"/><path fill="oklch(0.79 0.045 225)" d="M15 13h13v36H15zM30 13h13v36H30z"/><g transform="translate(96 18) scale(.155)">${LAMP}</g><g transform="translate(36 20) scale(.21)">${CHAIR}</g></svg>`; };
+  function art(pg) {
+    const d = D[pg], e = d.bg.ext, p = d.photo, x = p.ext, n = d.near, bg = `<rect x="${-e}" y="${-e}" width="${W + 2 * e}" height="${H + 2 * e}" fill="${INK.wall}"/>`;
+    if (pg === 'front') return `${bg}${room(-x, p.y - x * .5, W + 2 * x, H - p.y + 1.5 * x)}<g fill="${INK.text}"><text x="12" y="38" font-size="25">January</text><text x="12" y="61" font-size="25">sale</text><text x="12" y="75" font-size="6.6" style="font-weight:600;letter-spacing:0">Up to 30% off chairs and lamps</text></g><g transform="translate(${W - n.gap - 18} 52)"><circle r="18" fill="${INK.badge}"/><g fill="${INK.pale}" text-anchor="middle"><text y="2" font-size="13">30%</text><text y="10" font-size="7">off</text></g></g>`;
+    return `${bg}<rect x="${-x}" y="${-x}" width="${W + 2 * x}" height="${46 + x}" fill="${INK.badge}"/><g fill="${INK.pale}"><text x="12" y="30" font-size="15">Two weeks only</text></g><g fill="${INK.text}"><text x="12" y="70" font-size="9">2 to 16 January 2027</text><g font-size="6" style="font-weight:500;letter-spacing:0"><text x="12" y="82" style="font-weight:500">Every chair and lamp in the shop,</text><text x="12" y="91" style="font-weight:500">while we have them.</text></g><g transform="translate(50 100) scale(.2)">${CHAIR}</g><text x="12" y="${H - n.gap - 1.2}" font-size="6">Harrow Street, 214 Smith Street, Fitzroy</text></g>`;
+  }
+  /* What is wrong on a page with these settings */
+  function flaws(pg) { const d = D[pg], out = []; for (const k of ['bg', 'photo']) if (d[k].ext < s.bleed) out.push({ pg, k, kind: 'reach', miss: s.bleed - d[k].ext }); if (d.near.gap < s.safe) out.push({ pg, k: 'near', kind: 'near' }); return out; }
+  const all = () => [...flaws('front'), ...flaws('back')];
+  function draw() {
+    const b = s.bleed, cut = s.view === 'cut', m = !cut && (s.crop || s.reg || s.bars || s.info) ? 11 : cut ? 5 : 3, X = -b - m, Y = -b - m, w = W + 2 * (b + m), h = H + 2 * (b + m), mk = `stroke="${INK.line}" stroke-width=".35" fill="none"`, f = flaws(s.page), o = s.off; let g = '';
+    if (cut) { /* The knife is off to the upper left: the paper beyond the print shows as a white line */
+      const dx = o, dy = o; g = `<g transform="translate(${-dx} ${-dy})"><defs><clipPath id="c"><rect x="${dx}" y="${dy}" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#c)"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="${INK.paper}"/><g clip-path="url(#b)">${art(s.page)}</g></g></g><rect width="${W}" height="${H}" fill="none" stroke="var(--line-field)" stroke-width=".25"/>`;
+      if (o) f.filter((x) => x.kind === 'reach' && D[s.page][x.k].ext < o).forEach((x) => { const e = o - D[s.page][x.k].ext, y0 = x.k === 'photo' && s.page === 'front' ? D.front.photo.y : 0, y1 = x.k === 'photo' && s.page === 'back' ? 46 : H; g += `<ellipse class="pulse" cx="${W - e / 2}" cy="${(y0 + y1) / 2}" rx="5" ry="${Math.min(16, (y1 - y0) / 2)}"/>`; });
+    } else {
+      g = `<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="${INK.paper}" stroke="var(--line-field)" stroke-width=".3"/><g clip-path="url(#b)">${art(s.page)}</g>`;
+      if (b) g += `<path fill-rule="evenodd" fill="var(--cutoff)" fill-opacity=".5" d="M${-b} ${-b}h${W + 2 * b}v${H + 2 * b}h${-W - 2 * b}zM0 0v${H}h${W}V0z"/>`; g += `<rect width="${W}" height="${H}" fill="none" stroke="${INK.line}" stroke-width=".45"/>`;
+      if (s.safe) g += `<rect x="${s.safe}" y="${s.safe}" width="${W - 2 * s.safe}" height="${H - 2 * s.safe}" fill="none" stroke="var(--info)" stroke-width=".45" stroke-dasharray="2 1.6"/>`;
+      if (s.crop) g += [0, W].flatMap((x) => [0, H].map((y) => { const a = x ? 1 : -1, c = y ? 1 : -1; return `<path ${mk} d="M${x + a * (b + 2)} ${y}h${a * 7}M${x} ${y + c * (b + 2)}v${c * 7}"/>`; })).join('');
+      if (s.reg) g += [[W / 2, -b - 5.5], [W / 2, H + b + 5.5], [-b - 5.5, H / 2], [W + b + 5.5, H / 2]].map(([x, y]) => `<g transform="translate(${x} ${y})" ${mk}><circle r="2.2"/><path d="M-3.600 0h7.200M0-3.600v7.200"/></g>`).join('');
+      if (s.bars) g += ['oklch(0.72 0.14 225)', 'oklch(0.6 0.24 0)', 'oklch(0.92 0.18 105)', 'oklch(0.2 0 0)', 'oklch(0.5 0 0)', 'oklch(0.8 0 0)'].map((c, i) => `<rect x="${W - 46 + i * 5}" y="${-b - 8}" width="5" height="5" fill="${c}"/>`).join('');
+      if (s.info) g += `<text x="0" y="${H + b + 6.6}" font-size="3" fill="${INK.line}" style="font-weight:500;letter-spacing:0">january-sale-flyer, ${s.page}, 28 Dec 2026</text>`;
+      f.forEach((x) => { const d = D[s.page][x.k]; if (x.kind === 'near') g += s.page === 'front' ? `<ellipse class="pulse" cx="${W - d.gap - 2}" cy="52" rx="5" ry="13"/>` : `<rect class="pulse" x="9" y="${H - d.gap - 9}" width="130" height="11" rx="3"/>`; else { const y0 = x.k === 'photo' && s.page === 'front' ? D.front.photo.y : -b, y1 = x.k === 'photo' && s.page === 'back' ? 46 : H + b; g += `<rect class="pulse" x="${W + d.ext - .4}" y="${y0}" width="${b - d.ext + .8}" height="${y1 - y0}" rx="1"/><rect class="pulse" x="${-b - .4}" y="${y0}" width="${b - d.ext + .8}" height="${y1 - y0}" rx="1"/>`; } });
+    }
+    $('sheet').innerHTML = `<svg viewBox="${X} ${Y} ${w} ${h}" role="img" aria-label="${s.page === 'front' ? 'Front' : 'Back'} of the flyer, ${cut ? `cut ${mm(o)} mm off` : `with ${mm(b)} mm bleed`}"><defs><clipPath id="b"><rect x="${-b}" y="${-b}" width="${W + 2 * b}" height="${H + 2 * b}"/></clipPath></defs>${g}</svg>`;
+    if (cut !== $('key').cut) { $('key').cut = cut; $('key').innerHTML = cut ? `<div class="off"><label for="offr">Cut is off by</label><input class="ui-range" type="range" id="offr" min="0" max="2" step="0.5" value="${o}"><output id="offv"></output></div>` : '<span><i></i>Cut</span><span><i class="b"></i>Cut away</span><span><i class="s"></i>Keep text inside</span>'; }
+    if (cut) $('offv').textContent = o ? `${mm(o)} mm` : 'Exact';
+  }
+  function list() {
+    const f = all(), cur = f.map((x) => x.pg + x.k + x.miss).join(); $('chk').textContent = f.length ? `${f.length} ${f.length === 1 ? 'thing' : 'things'} to look at` : 'Ready to print';
+    if ($('flaws').cur !== cur || !f.length) { $('flaws').cur = cur; $('flaws').innerHTML = f.map((x) => { const d = D[x.pg][x.k]; return `<li>${ui.icon('alert')}<p><b>${x.kind === 'near' ? `${d.name} is ${mm(d.gap)} mm from ${d.what}` : `${d.name} does not reach the bleed`}</b><small>${x.pg === 'front' ? 'Front' : 'Back'}. ${x.kind === 'near' ? 'A cut that is a little off could go through it.' : `${mm(x.miss)} mm short ${d.edges === 'every side' ? 'on every side' : d.edges}. A white line could show.`}</small></p><div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-fix="${x.pg}-${x.k}">${x.kind === 'near' ? 'Move inside' : 'Make it reach'}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-show="${x.pg}-${x.k}">Show</button></div></li>`; }).join('') || `<li class="good">${ui.icon('check-circle')}<p>${s.bleed ? `Everything at the edge goes ${mm(s.bleed)} mm past the cut.` : 'Without bleed, most printers leave a white edge.'}${D.front.photo.now ? `<small>The photo is a little larger now, ${D.front.photo.now} dpi.</small>` : ''}</p></li>`; }
+    const m = s.crop || s.reg || s.bars || s.info ? 11 : 0; $('fig').innerHTML = `Flyer ${W} × ${H} mm, sheet <span class="ui-num">${mm(W + 2 * (s.bleed + m))} × ${mm(H + 2 * (s.bleed + m))} mm</span>, 2 pages`;
+  }
+  function form() { $('bleed').value = mm(s.bleed); $('safe').value = mm(s.safe); ['crop', 'reg', 'bars', 'info'].forEach((k) => { $(k).checked = s[k]; }); who(); }
+  const PRE = { std: { bleed: 3, safe: 4, crop: true, reg: false, bars: false, info: false }, mag: { bleed: 5, safe: 10, crop: true, reg: true, bars: true, info: true }, none: { bleed: 0, safe: 5, crop: false, reg: false, bars: false, info: false } };
+  function who() { $('who').value = Object.keys(PRE).find((k) => Object.entries(PRE[k]).every(([a, b]) => s[a] === b)) || 'own'; }
+  const press = (q, v) => $(q).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  function read(id, max, what) { const n = num($(id).value), bad = !(n <= max); $(id).setAttribute('aria-invalid', bad); if (!bad) s[id] = n; return bad ? `${what} can be 0 to ${max} mm.` : ''; }
+  $('form').addEventListener('input', (e) => { if (e.target.id === 'bleed' || e.target.id === 'safe') { const t = read('bleed', 10, 'Bleed') || read('safe', 20, 'The distance'); $('err').hidden = !t; $('err').textContent = t; if (t) return; } else if (e.target.type === 'checkbox') s[e.target.id] = e.target.checked; else return; who(); draw(); list(); });
+  $('who').onchange = (e) => { if (PRE[e.target.value]) Object.assign(s, PRE[e.target.value]); $('err').hidden = true; ['bleed', 'safe'].forEach((k) => $(k).removeAttribute('aria-invalid')); form(); draw(); list(); };
+  $('page').addEventListener('ui:change', (e) => { s.page = e.detail.value; draw(); }); $('view').addEventListener('ui:change', (e) => { s.view = e.detail.value; draw(); });
+  $('key').addEventListener('input', (e) => { s.off = +e.target.value; draw(); });
+  $('flaws').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const [pg, k] = (b.dataset.fix || b.dataset.show).split('-'), d = D[pg][k]; s.page = pg; press('page', pg);
+    if (b.dataset.show) { s.view = 'sheet'; press('view', 'sheet'); draw(); $('sheet').scrollIntoView({ block: 'nearest' }); return; }
+    const was = structuredClone(D); if (k === 'near') d.gap = s.safe; else { d.ext = s.bleed; if (d.dpi) d.now = Math.round(d.dpi * W / (W + 2 * s.bleed)); } draw(); list(); ($('flaws').querySelector('button') || $('go')).focus();
+    ui.toast(k === 'near' ? `${d.name} moved inside` : `${d.name} reaches the bleed now`, { kind: 'good', action: 'Undo', onAction() { D = was; draw(); list(); } });
+  });
+  $('form').onsubmit = (e) => { e.preventDefault(); const f = all(); if (!$('err').hidden) return $('bleed').focus(); if ($('go').ariaBusy === 'true') return; $('go').ariaBusy = 'true'; setTimeout(() => { $('go').ariaBusy = null; ui.toast(`january-sale-flyer-print.pdf saved${f.length ? `, with ${f.length} ${f.length === 1 ? 'thing' : 'things'} to look at` : ''}`, { kind: f.length ? 'warn' : 'good' }); }, 900); };
+  document.addEventListener('ui:state', () => { const k = ui.state; D = START(); s = { page: 'front', view: 'sheet', off: 1, ...PRE.std }; if (k === 'after-cutting') s.view = 'cut'; if (k === 'magazine') Object.assign(s, PRE.mag); if (k === 'back') s.page = 'back'; if (k === 'no-bleed') Object.assign(s, PRE.none); if (k === 'ready') { for (const p of ['front', 'back']) { D[p].photo.ext = 3; D[p].near.gap = 4; } D.front.photo.now = 313; }
+    ui.toast.clear(); $('err').hidden = true; $('flaws').cur = null; press('page', s.page); press('view', s.view); form(); draw(); list(); });
+}
+</script>
+</body>
+</html>

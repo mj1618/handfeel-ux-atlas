@@ -3,7 +3,7 @@
 
 Set length, climb and needs. The trails that fit stay in the list and on the map.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A region, park or app with dozens to thousands of trails.
@@ -81,3 +81,4 @@ Filters first, then the map at 270 px, then the list. One trail puts the map on 
 - [Trail collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-collections.md): Pick a theme such as “With a pram”, and get a few trails somebody has chosen.
 - [Compare with a trail you know](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/compare-with-a-trail-you-know.md): Name a trail you have walked. Every other one is drawn over it and says how much more it is.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Trail page with today’s conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-page-with-conditions.md): The whole page of one trail: open or not, the ground section by section, reports from walkers, the way there.

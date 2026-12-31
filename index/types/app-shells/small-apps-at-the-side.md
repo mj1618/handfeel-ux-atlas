@@ -3,7 +3,7 @@
 
 A strip of icons opens a calendar, tasks or notes beside the page, and it stays while you move on.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools people have open all day, who otherwise keep a second tab for their calendar or list.
@@ -87,3 +87,4 @@ No room for a strip. A button Apps in the top bar opens a list of the same apps;
 - [Browser extension side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/browser-side-panel.md): Your tool stands beside every website, follows the page you are on, and keeps what you typed.
 - [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/ongoing-activity-bar.md): A slim bar keeps a call, timer or upload in reach on every page.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- Alternative to [Mini apps inside your app](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/mini-apps-from-others.md): Small apps by other companies open over your page, under a bar of yours that always closes them.

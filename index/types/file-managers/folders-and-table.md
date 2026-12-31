@@ -3,7 +3,7 @@
 
 Folders on the left, the files of the open folder in a table on the right.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing

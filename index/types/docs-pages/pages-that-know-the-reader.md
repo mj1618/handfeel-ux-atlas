@@ -3,7 +3,7 @@
 
 Signed-in readers see only what their plan and version have, with their own key in the examples.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several plans, versions or roles, whose readers are usually signed in.

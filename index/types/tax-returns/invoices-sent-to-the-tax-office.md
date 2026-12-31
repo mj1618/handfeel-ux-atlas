@@ -3,7 +3,7 @@
 
 Every invoice with the answer of the tax office. Refused ones are on top, with the reason and a fix.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries where each invoice is reported or cleared by the tax office or goes through an official network

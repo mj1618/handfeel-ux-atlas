@@ -3,7 +3,7 @@
 
 A menu at the title sends the page to the reader’s own assistant, or copies it as plain text.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Docs for developers and other readers who already work with an assistant.

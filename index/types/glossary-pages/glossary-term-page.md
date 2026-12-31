@@ -3,7 +3,7 @@
 
 One term fills a page: its meaning, an example with figures and what it is not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public glossaries people reach from a web search, and terms that need explaining.

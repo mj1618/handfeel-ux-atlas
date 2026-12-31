@@ -3,7 +3,7 @@
 
 Drawn screens in a phone frame that you press through; places that work light up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Testing a new flow with five people, or showing it to a client before it is built

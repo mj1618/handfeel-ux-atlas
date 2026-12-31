@@ -3,7 +3,7 @@
 
 The share kept for each promise as a large figure, a line of 12 weeks, and the cases that were late.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support, repairs and shipping teams that promise a time and report on it.
@@ -82,3 +82,4 @@ The three figures stay side by side. The line keeps all 12 weeks; every second o
 - [SLA by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/sla-by-team.md): Teams down the side, promises across. Each cell says the share in time and how many were late.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md) in Heat maps, scatter plots, histograms and risk matrix: Each finished item is a dot by its end day and the days it took, with a line that most stay under.
+- Alternative to [Cumulative flow diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/cumulative-flow.md): Stacked areas of all cases by step. A band that gets wider is where work piles up.

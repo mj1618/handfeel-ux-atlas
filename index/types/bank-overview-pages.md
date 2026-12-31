@@ -3,8 +3,8 @@
 
 See how much money there is, what came in or went out, and what is coming.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain, bank-overview-pages/spread-against-target, bank-overview-pages/prices-you-follow, bank-overview-pages/shares-earned-over-time.
-10 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation, stock watchlist, watch list, quotes list, market watch, ticker list, price watchlist, price alert, portfolio allocation, asset allocation chart, allocation vs target, holdings breakdown, rebalancing, portfolio drift, diversification report, sector breakdown, treemap of holdings, vesting schedule, option vesting, equity vesting, employee shares, stock options, RSU, cliff, share grant.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/who-paid-what, bank-overview-pages/holdings-with-gain, bank-overview-pages/spread-against-target, bank-overview-pages/prices-you-follow, bank-overview-pages/shares-earned-over-time.
+11 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation, stock watchlist, watch list, quotes list, market watch, ticker list, price watchlist, price alert, portfolio allocation, asset allocation chart, allocation vs target, holdings breakdown, rebalancing, portfolio drift, diversification report, sector breakdown, treemap of holdings, vesting schedule, option vesting, equity vesting, employee shares, stock options, RSU, cliff, share grant, joint account, shared account, couples account, who paid what, shared expenses, split costs.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people follow prices of things they do not own yet, such as shares, funds or gold: **Price watchlist** (`prices-you-follow`). A list of their own, in their own groups, with today's change and one message when a price is reached.
 - If people want to know if too much money is in one kind, country or sector: **Portfolio allocation against target** (`spread-against-target`). It shows the mix beside the one they wanted, and marks what has drifted too far.
 - If staff earn company shares or options by staying: **Vesting schedule (shares earned by staying)** (`shares-earned-over-time`). Earned, next and lost on leaving are three different figures, and only this shows them apart.
+- If two people share one account and want it to be fair: **Joint account: who paid what** (`who-paid-what`). Every payment says who made it and whom it was for, and one figure says how far apart they are.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Single account feed | One balance, newest payments | In sight at once | Bills to come, as one sum | Weak: a long menu | Balances and payments | Best: made for it |
 | Cash flow overview | The lowest day ahead | Two presses to search | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
 | Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
+| Joint account: who paid what | How far apart you are | In sight, with who paid | No: says who put in what | Not here: one shared account | Two owners, payments per card | Good: the difference comes first |
 | Investments with gain and share | Worth now, and the gain | Not here | No: says how it did | Good: grouped by account | Holdings, purchases, daily prices | Good: names, worth and gain |
 | Net worth overview | One total and its history | Two presses, after scrolling | No: only inside an account | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
 | Portfolio allocation against target | What is off target | Not here | No: says how it is spread | Good: all in one mix | Holdings, their make-up, a target | Good: a bar per part |
@@ -62,27 +64,32 @@ Shows the lowest day in the next six weeks, and what comes in and goes out each 
 One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview. In the test: The only page that answers a purchase in plain words, and says what comes right after.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/safe-to-spend-overview.html)
 
-### 6. Investments with gain and share (`holdings-with-gain`)
+### 6. Joint account: who paid what (`who-paid-what`)
+
+Each payment shows who made it. The top says what each put in and how far apart you are. Best for: Couples and flatmates with one shared account. Avoid when: Friends split a single dinner. Then split the bill, without an account.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/who-paid-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/who-paid-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/who-paid-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/who-paid-what.html)
+
+### 7. Investments with gain and share (`holdings-with-gain`)
 
 Every fund and share with what you paid, what it is worth, its gain and its share of the whole. Best for: Banks, brokers and money apps whose customers hold a handful to a hundred funds, shares or deposits. Avoid when: People only save in accounts, or trade by the minute. The first need the accounts list, the second live prices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/holdings-with-gain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/holdings-with-gain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/holdings-with-gain.html)
 
-### 7. Net worth overview (`net-worth-overview`)
+### 8. Net worth overview (`net-worth-overview`)
 
 Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today. In the test: Good to look at once a month. For daily money it shows the wrong figure first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/net-worth-overview.html)
 
-### 8. Portfolio allocation against target (`spread-against-target`)
+### 9. Portfolio allocation against target (`spread-against-target`)
 
 The mix by kind, country, sector or currency, beside the mix you wanted, with drift marked. Best for: People who set themselves a mix, such as 70% shares and 30% bonds, and look a few times a year if it still holds. Avoid when: People ask how one fund did. That is the list with gain. With one or two funds there is no mix to look at.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/spread-against-target.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/spread-against-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/spread-against-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/spread-against-target.html)
 
-### 9. Price watchlist (`prices-you-follow`)
+### 10. Price watchlist (`prices-you-follow`)
 
 Shares, funds and gold you follow, in your own groups, with price, today's change and a small line. Best for: People who look at prices every day and wait for the right one before they buy or sell. Avoid when: The question is how their own money did: then what was paid counts, not today's move.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/prices-you-follow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/prices-you-follow.html)
 
-### 10. Vesting schedule (shares earned by staying) (`shares-earned-over-time`)
+### 11. Vesting schedule (shares earned by staying) (`shares-earned-over-time`)
 
 How many company shares you have earned, the next date, and what you would lose by leaving. Best for: Staff of companies that pay partly in shares or options, in a share plan, payroll or bank app. Avoid when: The shares are already yours to sell. Then they are ordinary holdings with a gain.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/shares-earned-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/shares-earned-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/shares-earned-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/shares-earned-over-time.html)
@@ -105,6 +112,7 @@ How many company shares you have earned, the next date, and what you would lose 
 - An old price that looks like today’s. Put its day on the holding.
 - A mix without the wanted mix beside it. “49.9% shares” says nothing until the target stands next to it.
 - Counting shares that are not earned yet as wealth. Keep them out of every total.
+- A joint account that only says who tapped the card. Say what is for both and what is not, or people add it up in their heads.
 
 ## Test results
 
@@ -135,6 +143,6 @@ Goals:
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=bank-overview-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.json

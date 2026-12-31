@@ -3,7 +3,7 @@
 
 Each late order shows the reminders sent, the answers, and what happens next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that share the chasing, or need proof of when they asked.

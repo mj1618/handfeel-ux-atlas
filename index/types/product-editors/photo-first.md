@@ -3,7 +3,7 @@
 
 Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway.

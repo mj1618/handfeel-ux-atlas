@@ -3,7 +3,7 @@
  "name": "Form and survey responses",
  "section": "dashboards",
  "job": "Read what people answered, all together or one by one, see what needs a reply and who is still missing.",
- "summary": "Summary by question, one response, table, two groups, teams, themes, inbox, scores by week, who is missing.",
+ "summary": "Summary by question, one response, table, groups, teams, themes, inbox, scores by week, who is missing, blind review.",
  "usefulness": 58,
  "aka": [
   "survey results",
@@ -34,7 +34,15 @@
   "employee survey results",
   "scores by department",
   "survey heatmap",
-  "engagement results"
+  "engagement results",
+  "blind review",
+  "anonymous review",
+  "conceal responses",
+  "concealed fields",
+  "hidden fields for reviewers",
+  "anonymous application review",
+  "blind hiring",
+  "redact answers"
  ],
  "tags": [
   "survey",
@@ -48,7 +56,10 @@
   "heat map",
   "teams",
   "engagement",
-  "anonymous"
+  "anonymous",
+  "blind review",
+  "reviewers",
+  "privacy"
  ],
  "decide": [
   {
@@ -95,6 +106,11 @@
    "if": "A survey went to many teams, and you ask where it is worst",
    "use": "heat-map-by-team",
    "because": "All teams and all questions stand in one grid, coloured by the distance from the company. Small teams stay hidden."
+  },
+  {
+   "if": "Several people judge applications, and names or schools must not count",
+   "use": "answers-hidden-from-reviewers",
+   "because": "You choose per question who sees it, and look at the form through a reviewer’s eyes before they start."
   }
  ],
  "compare": {
@@ -178,6 +194,14 @@
     "Plan something with the team",
     "A team on each answer",
     "Good, one team at a time"
+   ],
+   "answers-hidden-from-reviewers": [
+    "Who may see which answer?",
+    "20 to thousands of applications",
+    "Shown, names in it covered",
+    "Give it to the reviewers",
+    "A choice per question, before reviews",
+    "Good, preview under the questions"
    ]
   }
  },
@@ -207,7 +231,8 @@
   "A reply box on an answer from somebody who said no to contact",
   "Judging a colleague by three ratings, or by a week in which everybody got the same broken topic",
   "One reminder text for all. Somebody who is half done thinks it is not meant for them",
-  "Only the small team is hidden, and its answers can be worked out from the total. Hide the next smallest too, or put them together."
+  "Only the small team is hidden, and its answers can be worked out from the total. Hide the next smallest too, or put them together.",
+  "Hiding the name in its field while the essay, the file name and the email subject still show it."
  ],
  "usedIn": [
   "analytics-report-pages",
@@ -227,7 +252,9 @@
   "time-tracking",
   "pattern-charts",
   "surveys",
-  "goals-pages"
+  "goals-pages",
+  "permissions",
+  "hiring"
  ],
  "sources": [
   {
@@ -331,6 +358,14 @@
    "url": "https://support.cultureamp.com/en/articles/7048386-confidentiality-protections-in-reporting",
    "publisher": "Culture Amp",
    "howUsed": "A least number of answers for a group, a separate one for comments, and hiding the next smallest group so that nothing can be worked out. Informed heat-map-by-team.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Conceal responses",
+   "url": "https://submittable.help/en/articles/5345017-conceal-responses",
+   "publisher": "Submittable",
+   "howUsed": "Fields marked as concealed, the word Concealed in place of the answer, a setting to leave the question out, roles that may see it, and hiding that goes on after the decision. Basis for the whole option.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -578,6 +613,10 @@
     {
      "ref": "form-responses/compare-groups",
      "as": "alternative"
+    },
+    {
+     "ref": "form-responses/answers-hidden-from-reviewers",
+     "as": "alternative"
     }
    ],
    "path": "web/dashboards/form-responses/response-table.html",
@@ -689,7 +728,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "form-responses/answers-hidden-from-reviewers",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/form-responses/single-response.html",
    "preview": "web/dashboards/form-responses/previews/single-response.jpg",
    "previewSize": [
@@ -1437,6 +1481,124 @@
     922
    ],
    "previewPhone": "web/dashboards/form-responses/previews/compare-groups-phone.jpg"
+  },
+  {
+   "id": "answers-hidden-from-reviewers",
+   "name": "Hide answers from reviewers",
+   "usefulness": 38,
+   "idea": "Mark answers such as name or school as hidden, and see the form as a reviewer sees it.",
+   "bestFor": "Grants, prizes, scholarships, hiring and papers, where who somebody is must not count",
+   "avoidWhen": "One person reads and decides, or the answers are about the person, as in an interview",
+   "tradeoffs": {
+    "gains": [
+     "Reviewers judge the answer, not the name",
+     "What each role sees can be checked before anybody starts",
+     "The decision can open the names again by itself"
+    ],
+    "costs": [
+     "People write their name in the long answers too",
+     "Files can give it away: covers, headers, file names",
+     "Set too late, it does not help: some have already read"
+    ]
+   },
+   "seenIn": [
+    "Submittable"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, which form, how many applications and reviewers, and Save for all applications",
+     "Who may see hidden answers: administrators always, lead reviewers if ticked",
+     "Questions in the order of the form, each with a choice: Everybody sees it, Hide the answer, Leave question out",
+     "Under a hidden one: After the decision, Show it or Keep it hidden",
+     "Beside it What they see: one real application, with Reviewer or Lead reviewer, and Before decision or After"
+    ],
+    "flow": [
+     "Choose Hide the answer at name and school: the preview shows the word Hidden in their place at once",
+     "Choose Leave question out for the email: the question is gone too",
+     "Read the preview: the long answer still names the school. Press Cover them there too",
+     "Switch to After: the name is back, the email is not",
+     "Save. It counts for all applications, also those that are already in"
+    ],
+    "behaviour": [
+     "Hide the answer keeps the question, so reviewers know that it was answered. Leave question out removes both",
+     "With the name hidden, applications are called by number everywhere: list, comments, emails, export",
+     "File names are replaced (File 1.pdf). The files themselves are not changed, and the page says so where files are asked for",
+     "The search for names and schools in other answers finds exact words. A person checks the hits",
+     "Opening after the decision happens for each application when it is accepted or declined, not on a date",
+     "Changing it after reviews have begun shows who has already seen what, and offers to give those applications to others",
+     "Reviewers see that something is hidden, not what the rule is for others"
+    ],
+    "states": [
+     "Default: name and school hidden, email left out, one answer gives the school away",
+     "Covered: the word Hidden also inside the long answer",
+     "After the decision: name and school open, email still away",
+     "Lead reviewer: may see everything",
+     "Already seen: two reviewers opened names before",
+     "Nothing hidden: one press for name, email and school"
+    ],
+    "keyboard": [
+     "Tab from question to question, arrows change the choice",
+     "The two switches above the preview work with arrows or Enter"
+    ],
+    "phone": "Questions first, each choice as wide as the screen. The preview follows under them.",
+    "a11y": [
+     "Hidden is a word with a picture, never a blurred or black bar alone",
+     "Each choice is named by its question",
+     "The preview tells screen readers when it changes"
+    ],
+    "copy": [
+     "“Hidden”, not “Redacted” or “***”",
+     "“Leave question out” and “Hide the answer” say the difference",
+     "Name the person who has seen it, and how many: “Malik Osei opened 9 applications”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Set on a computer; on a phone reviewers read application 27 with the word Hidden"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Reviewers read with the hidden parts covered, one application a page"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A print for the jury with numbers instead of names"
+    }
+   ],
+   "alternatives": [
+    "single-response",
+    "permissions",
+    "hiring/application-review-queue",
+    "response-table"
+   ],
+   "states": [
+    "default",
+    "covered",
+    "after-the-decision",
+    "lead-reviewer",
+    "already-seen",
+    "nothing-hidden"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "hr",
+    "education",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/form-responses/answers-hidden-from-reviewers.html",
+   "preview": "web/dashboards/form-responses/previews/answers-hidden-from-reviewers.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/dashboards/form-responses/previews/answers-hidden-from-reviewers-phone.jpg"
   }
  ],
  "created": "2026-12-28",

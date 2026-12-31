@@ -3,7 +3,7 @@
 
 Shows the last thing you had open, then what you starred, then everything recent.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Files, projects, reports and records that people return to for days or weeks

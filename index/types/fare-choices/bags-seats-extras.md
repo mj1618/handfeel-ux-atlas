@@ -3,7 +3,7 @@
 
 People down the side, flights across the top. Choose a bag, seat or meal in each cell.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookings for several people, or flights with different needs.

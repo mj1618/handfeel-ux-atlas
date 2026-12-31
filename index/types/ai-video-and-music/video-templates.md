@@ -79,5 +79,5 @@ Two columns of samples. After choosing: preview, small templates, then the form.
 
 - [Text to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/text-to-video.md): Describe a clip in one box. Then say what to change, and each change is a new version.
 - [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md): Plan a film as a row of scenes. Change one, and only that scene is made again.
-- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation or calendar from ready parts, without being a designer.
+- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.
 - [Landing page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs.md): Give a landing page a look that fits the business behind it.

@@ -3,7 +3,7 @@
  "name": "Map layers and map styles",
  "section": "data-display",
  "job": "Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.",
- "summary": "Map style picker, satellite switch, layer list, heat map, rain radar and weather layers.",
+ "summary": "Map style picker, satellite switch, layer list, before and after, heat map, rain radar and weather layers.",
  "usefulness": 31,
  "aka": [
   "basemap picker",
@@ -22,14 +22,22 @@
   "weather map",
   "rain radar",
   "radar map",
-  "storm tracker"
+  "storm tracker",
+  "map swipe",
+  "swipe map",
+  "before and after map",
+  "map comparison slider",
+  "compare layers",
+  "split map"
  ],
  "tags": [
   "map",
   "layers",
   "satellite",
   "weather",
-  "density"
+  "density",
+  "before and after",
+  "compare"
  ],
  "decide": [
   {
@@ -66,6 +74,11 @@
    "if": "Areas lie over each other and experts compare them",
    "use": "layer-order-and-opacity",
    "because": "Order and strength let two layers be read at the same time."
+  },
+  {
+   "if": "People want to see what changed at a place, or a plan beside today",
+   "use": "compare-with-a-line",
+   "because": "Both maps stay in place, and the line shows one or the other at the same spot."
   }
  ],
  "compare": {
@@ -133,6 +146,14 @@
     "Two bars and a legend",
     "Hours scroll sideways",
     "High: a forecast per point"
+   ],
+   "compare-with-a-line": [
+    "How much of each map",
+    "Exactly two, same place",
+    "One drag",
+    "A line and two menus",
+    "Good, line stays upright",
+    "Medium: two maps in step"
    ]
   }
  },
@@ -144,7 +165,7 @@
   "Heat map with four steps instead of a flowing colour",
   "Speed of the radar loop: half, normal, double",
   "A cone for the likely path of a storm, with the times along its middle. It shows where the centre may go, not how far the damage reaches",
-  "A second map beside the first, moved together, for before and after"
+  "Two maps side by side, moved together, instead of a line through one (see compare-with-a-line)"
  ],
  "pitfalls": [
   "A change of style that moves or zooms the map. The place in view has to stay.",
@@ -258,6 +279,22 @@
    "product": "National Hurricane Center",
    "publisher": "NOAA",
    "howUsed": "The cone is the probable track of the centre of a storm, made of circles from the errors of past forecasts. Informed the small variation on storm paths.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Swipe",
+   "url": "https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-swipe/",
+   "publisher": "Esri",
+   "howUsed": "A line between layers at the start and at the end, upright or level, with a position in percent. Basis for compare-with-a-line.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "maplibre-gl-compare",
+   "url": "https://github.com/maplibre/maplibre-gl-compare",
+   "publisher": "MapLibre",
+   "howUsed": "Swipe and sync between two maps. Informed keeping both in step.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -479,7 +516,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "maps/draw-and-edit-on-the-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/map-layers/map-layers-panel.html",
    "preview": "web/data-display/map-layers/previews/map-layers-panel.jpg",
    "previewSize": [
@@ -582,7 +624,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "map-layers/compare-with-a-line",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/map-layers/map-satellite-switch.html",
    "preview": "web/data-display/map-layers/previews/map-satellite-switch.jpg",
    "previewSize": [
@@ -830,6 +877,117 @@
    "previewPhone": "web/data-display/map-layers/previews/rain-radar-loop-phone.jpg"
   },
   {
+   "id": "compare-with-a-line",
+   "name": "Compare two maps with a line (before and after)",
+   "usefulness": 26,
+   "idea": "Two maps of the same place in one frame. Drag the line to see more of one or the other.",
+   "bestFor": "Before and after: building work, floods, forests, plans beside today",
+   "avoidWhen": "People compare small things exactly. Lay one over the other and change its strength.",
+   "tradeoffs": {
+    "gains": [
+     "The same place, exactly, on both sides",
+     "Understood without a word",
+     "Works with a finger"
+    ],
+    "costs": [
+     "One side is always partly hidden",
+     "Only two maps at a time"
+    ]
+   },
+   "seenIn": [
+    "ArcGIS",
+    "MapLibre",
+    "Google Earth"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The map fills the frame. A white line with a round handle divides it",
+     "Top left and top right: what each side shows, as a menu",
+     "Signs for a plan at the bottom left",
+     "Zoom at the bottom right"
+    ],
+    "flow": [
+     "Drag the line: one map gives way to the other",
+     "Move or zoom: both do it together",
+     "Choose another map on one side"
+    ],
+    "behaviour": [
+     "The line starts in the middle and stays where it is put",
+     "It can be taken anywhere along its length",
+     "Both maps always have the same place and zoom",
+     "Choosing the map of the other side swaps the two",
+     "A side without a picture says so"
+    ],
+    "states": [
+     "Photo 2016 and 2026",
+     "Photo and street map",
+     "Today and the plan",
+     "Line at the edge: only one map",
+     "No photo of this place"
+    ],
+    "keyboard": [
+     "Left, Right: move the line by 2%",
+     "Shift with an arrow: by 10%",
+     "Home, End: only one map",
+     "Enter: back to the middle",
+     "On the map: arrows move it, plus and minus zoom"
+    ],
+    "phone": "The same, with the line still upright. The two menus share the top, and the handle is 48 px.",
+    "a11y": [
+     "The line is a slider that says how much of each map is seen",
+     "Each side is named in a menu, not only by its place",
+     "The two years can be chosen one after the other instead"
+    ],
+    "copy": [
+     "Name both sides: “Photo 2016”, “Photo 2026”",
+     "“No photo of this place from 2016”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, menus above, a large handle"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None. Not while driving"
+    }
+   ],
+   "alternatives": [
+    "layer-order-and-opacity",
+    "map-satellite-switch"
+   ],
+   "states": [
+    "default",
+    "photo-and-map",
+    "plan",
+    "at-the-edge",
+    "no-photo"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "property"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/map-layers/compare-with-a-line.html",
+   "preview": "web/data-display/map-layers/previews/compare-with-a-line.jpg",
+   "previewSize": [
+    737,
+    467
+   ],
+   "previewPhone": "web/data-display/map-layers/previews/compare-with-a-line-phone.jpg"
+  },
+  {
    "id": "weather-layers",
    "name": "Weather map layers",
    "usefulness": 25,
@@ -1044,7 +1202,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "map-layers/compare-with-a-line",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/map-layers/layer-order-and-opacity.html",
    "preview": "web/data-display/map-layers/previews/layer-order-and-opacity.jpg",
    "previewSize": [

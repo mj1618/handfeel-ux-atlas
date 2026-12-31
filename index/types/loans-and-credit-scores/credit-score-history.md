@@ -3,7 +3,7 @@
 
 A line of monthly scores; pick a point or a cause to see what moved it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who work on their score, and after a sudden drop

@@ -3,7 +3,7 @@
 
 A row per patient, a date for each step, and the stuck ones on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that send patients on and are answerable for what happens next.

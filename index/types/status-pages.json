@@ -3,7 +3,7 @@
  "name": "Service status pages",
  "section": "feedback",
  "job": "Find out whose side a problem is on and when it will work again, or tell people about it.",
- "summary": "Overall status, one incident, uptime, regions, planned work, known faults, the editor, or a mark in the footer.",
+ "summary": "Overall status, one incident, a failing provider, uptime, regions, planned work, known faults, the editor, a mark.",
  "usefulness": 47,
  "aka": [
   "system status",
@@ -36,7 +36,18 @@
   "status badge",
   "status dot",
   "status in the footer",
-  "status indicator"
+  "status indicator",
+  "provider outage",
+  "third-party outage",
+  "upstream status",
+  "upstream problem",
+  "external services status",
+  "third-party dependency status",
+  "linked service is down",
+  "provider down",
+  "dependency status",
+  "payment provider down",
+  "vendor outage"
  ],
  "tags": [
   "status",
@@ -46,7 +57,8 @@
   "maintenance",
   "trust",
   "editor",
-  "templates"
+  "templates",
+  "provider"
  ],
  "decide": [
   {
@@ -98,6 +110,11 @@
    "if": "You have a status page, and people should find it and often not need it",
    "use": "one-dot-in-the-footer",
    "because": "One dot on every page answers most of the question."
+  },
+  {
+   "if": "A payment, mail or data provider fails and people think that it is you",
+   "use": "trouble-at-a-connected-service",
+   "because": "It marks the one broken connection, and says what still works and what is sent later by itself. Not tested yet."
   }
  ],
  "compare": {
@@ -189,6 +206,14 @@
     "One line for all",
     "A status page to lead to",
     "None, it follows the page"
+   ],
+   "trouble-at-a-connected-service": [
+    "“At Paylane, not at Harrow”",
+    "Yes, with a way around",
+    "One line per provider",
+    "Not by region",
+    "Checks of every provider",
+    "Low: checks set it, you confirm"
    ]
   }
  },
@@ -215,7 +240,8 @@
   "A \"Follow this problem\" button that signs people up for everything. Offer only this problem, until it is solved, and choose it for them.",
   "Redrawing the whole page at every check or press. It folds up the update somebody is reading. Change only the part that is new.",
   "A list of known problems that nobody tidies. Move an entry to Mended on the day the version comes out, and say who already has it.",
-  "A mark in the footer that stays green because it asks the servers that are down. Show “Status not known” when no answer comes."
+  "A mark in the footer that stays green because it asks the servers that are down. Show “Status not known” when no answer comes.",
+  "Blaming a provider before you have checked your own side. Say “we do not know yet” and by when you will."
  ],
  "usedIn": [
   "help-centres",
@@ -233,7 +259,8 @@
   "alert-watch",
   "changelog-pages",
   "faq-pages",
-  "footers"
+  "footers",
+  "integrations"
  ],
  "sources": [
   {
@@ -385,6 +412,30 @@
    "url": "https://ux.redhat.com/elements/site-status/",
    "publisher": "Red Hat Design System",
    "howUsed": "An icon and a link that give the live state of a site. It belongs in the footer, and changes are read out politely.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add a third-party component",
+   "url": "https://support.atlassian.com/statuspage/docs/add-a-third-party-component/",
+   "publisher": "Atlassian",
+   "howUsed": "Providers as parts of your own status page, following the state they report. Basis for trouble-at-a-connected-service.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Circuit Breaker pattern",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+   "publisher": "Microsoft",
+   "howUsed": "Going on without a failing service: older data, a warning on the page, and trying again by itself.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Third party services on status pages",
+   "url": "https://betterstack.com/docs/uptime/status-pages/working-with-status-pages/third-party-services/",
+   "publisher": "Better Stack",
+   "howUsed": "Providers listed beside your own services.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -815,6 +866,131 @@
     748
    ],
    "previewPhone": "web/feedback/status-pages/previews/incident-timeline-page-phone.jpg"
+  },
+  {
+   "id": "trouble-at-a-connected-service",
+   "name": "Trouble at a connected service",
+   "usefulness": 39,
+   "idea": "Says that the trouble is at a payment, mail or data provider: a mark on that connection and what still works.",
+   "bestFor": "Products that lean on others for payments, emails, maps or data, shown inside the product to signed-in people.",
+   "avoidWhen": "The trouble is your own, or nobody can tell yet and you have not looked at your side. Never blame a provider on a guess.",
+   "tradeoffs": {
+    "gains": [
+     "Answers “is it you or them?” with a drawing",
+     "Nobody pays or sends twice, because it says what waits",
+     "Work goes on with what still works",
+     "Missing figures say why they are missing"
+    ],
+    "costs": [
+     "Each connection has to be watched, not only your own servers",
+     "Can read as an excuse if you offer no way around",
+     "The provider’s own status page is often late"
+    ]
+   },
+   "seenIn": [
+    "Statuspage",
+    "Better Stack"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: what fails, and at whom: “Card payments fail at Paylane, not at Harrow”",
+     "Since when, how many it hits, when they expect to be back, and how often we look",
+     "The way around as the filled button: Offer bank transfer first. Beside it the provider’s own status page",
+     "The connections drawn: your shop, Harrow, and a line to each provider. The broken line is red with a cross and since when; late or doubtful is amber with a clock",
+     "Still works, and Waits, then goes by itself: two short lists",
+     "The page itself, with a note exactly where something is missing: “Waits for Paylane” in the row, “As of 6:00 am” beside a title"
+    ],
+    "flow": [
+     "Read the heading",
+     "See on the drawing that only one line is broken",
+     "Press a provider to read what hangs on it and how often it failed this year",
+     "Press the way around; the button turns into what now holds, with Undo",
+     "Go on working. Rows change by themselves when the provider answers"
+    ],
+    "behaviour": [
+     "The provider is named only when our own side is checked and theirs fails. Otherwise the heading says that we do not know yet, and by when we will",
+     "What waits is kept in order and sent once. It says how many and how much",
+     "Things that would be wrong when late, such as emails older than 24 hours, ask before they go",
+     "Old figures stay on the page with the time they are from. Never show 0 or an empty table instead",
+     "The way around ends by itself when the provider works, and says so beforehand",
+     "Look every minute; two good answers in a row count as working again",
+     "Afterwards a line stays for a day: how long it was down, and that what waited is done",
+     "Show the drawing only while something is wrong, and in the settings under the connections"
+    ],
+    "states": [
+     "Payments down: red line, two payments wait",
+     "Emails late: nothing else is hit, 23 emails wait",
+     "Data old: the time beside the title",
+     "Cannot tell yet: amber, both sides being checked",
+     "Works again: what was done by itself"
+    ],
+    "keyboard": [
+     "Tab: way around, status page, providers, table",
+     "Enter on a provider: opens what hangs on it, again closes",
+     "After the way around the focus stands on Undo"
+    ],
+    "phone": "The drawing stands up: shop, Harrow, then the providers under it with the mark on the line. Lists under each other, the table as cards.",
+    "a11y": [
+     "The heading and what follows it are announced when they change",
+     "Each provider is a button with its state in words",
+     "Marks differ in shape: cross for down, clock for late"
+    ],
+    "copy": [
+     "Name both: “at Paylane, not at Harrow”",
+     "No “we apologise for third-party issues”. Say what to do",
+     "“Customers are charged once, or not at all”: the fear behind most calls",
+     "“Waits for Paylane”, not “Pending” or “Error”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column; a line at the top of the app leads to it"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One message when a provider fails that you need, one when it works again"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "“Paylane is down, 2 payments wait. Harrow works.” in the team’s channel"
+    },
+    {
+     "formFactor": "pos",
+     "ref": "",
+     "how": "At the till: “Cards do not work now. Take cash or bank transfer”, with the time of the last check"
+    }
+   ],
+   "alternatives": [
+    "integrations/health-of-connections",
+    "personal-service-status",
+    "error-pages/one-part-failed",
+    "status-page-with-connection-check"
+   ],
+   "states": [
+    "default",
+    "emails-late",
+    "old-data",
+    "cannot-tell",
+    "works-again"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/status-pages/trouble-at-a-connected-service.html",
+   "preview": "web/feedback/status-pages/previews/trouble-at-a-connected-service.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/feedback/status-pages/previews/trouble-at-a-connected-service-phone.jpg"
   },
   {
    "id": "write-an-update",
@@ -1333,6 +1509,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "status-pages/trouble-at-a-connected-service",
+     "as": "alternative"
+    },
+    {
      "ref": "alert-watch/watch-an-address",
      "as": "alternative"
     }
@@ -1470,6 +1650,10 @@
    "linkedFrom": [
     {
      "ref": "emergency-and-public-works-pages/power-cut-map",
+     "as": "alternative"
+    },
+    {
+     "ref": "status-pages/trouble-at-a-connected-service",
      "as": "alternative"
     }
    ],

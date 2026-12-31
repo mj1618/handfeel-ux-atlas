@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality score by table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul { margin: 0; }
+.qs { max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 32px) 56px; }
+.qs h1 { font-size: var(--fs-24); line-height: 1.25; text-wrap: balance; } .lead { margin-top: 4px; text-wrap: pretty; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: end; margin: 20px 0 8px; } .bar .ui-field { min-width: 190px; }
+.t { width: 100%; border-collapse: collapse; line-height: 20px; } .t > thead th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line-press); white-space: nowrap; vertical-align: bottom; } .t > thead th:first-child, .t > thead th:last-child { text-align: left; padding-left: 4px; } .t > thead th:last-child { padding-left: 20px; }
+.t > tbody > tr > td { padding: 0; border-bottom: 1px solid var(--line); height: 60px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .t > tbody > tr > td.nm { text-align: left; padding: 8px 12px 8px 4px; white-space: normal; }
+.t > tbody > tr > td.sc { padding: 0 12px; } .t td.sc b { display: inline-block; min-width: 44px; font-size: var(--fs-20); line-height: 28px; } .t td.sc.is-low b { color: var(--bad); }
+.f { width: 100%; min-width: 76px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-variant-numeric: tabular-nums; text-align: right; cursor: pointer; } .f:hover { background: var(--wash-1); } .f.is-bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); } .f[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--accent); color: var(--text); } .f.is-0 { color: var(--text-muted); }
+.t > tbody > tr > td.tr { text-align: left; } .sp { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 20px; } .sp svg { width: 72px; height: 26px; overflow: visible; } .sp polyline { fill: none; stroke: var(--line-field); stroke-width: 1.75; vector-effect: non-scaling-stroke; } .sp span { min-width: 74px; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .sp .dn { color: var(--bad); }
+.t > tbody > tr.x > td { height: auto; text-align: left; white-space: normal; padding: 4px 4px 24px; } .x__in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px 40px; padding-top: 12px; } .x h2 { font-size: var(--fs-16); line-height: 24px; } .x p { margin-top: 4px; max-width: 60ch; } .x .ui-row { margin-top: 16px; flex-wrap: wrap; } .x .ui-table { margin-top: 0; }
+.lab { display: none; }
+.none { padding: 24px 4px; }
+@media (max-width: 760px) {
+  .bar .ui-field { flex: 1 1 140px; min-width: 0; } .t, .t > tbody { display: block; } .t > thead { display: none; }
+  .t tr.r { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; padding: 14px 0; border-bottom: 1px solid var(--line); } .t > tbody > tr.r > td { height: auto; border: 0; } .t > tbody > tr > td.nm { grid-column: 1 / 4; padding: 0; } .t > tbody > tr > td.sc { padding: 0; } .t > tbody > tr > td.tr { grid-column: 1 / -1; grid-row: 2; text-align: left; } .sp { padding: 0; flex-direction: row-reverse; justify-content: flex-end; }
+  .f { min-width: 0; padding: 4px 4px; text-align: center; background: var(--surface-2); line-height: 18px; } .lab { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); } .f.is-bad .lab { color: var(--text); }
+  .t tr.x { display: block; border-bottom: 1px solid var(--line); } .t > tbody > tr.x > td { display: block; padding: 0 0 20px; } .x__in { grid-template-columns: minmax(0, 1fr); } .t tr.nc { grid-template-columns: minmax(0, 1fr) auto; } .t > tbody > tr.nc > td.nm { grid-column: 1; } .t > tbody > tr.nc > td.no { grid-column: 1 / -1; padding: 0; text-align: left; } .t > tbody > tr.nc > td.tr { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="qs">
+  <h1 id="h1" tabindex="-1" style="outline:0"></h1><p class="ui-muted lead" id="sub"></p>
+  <div class="bar"><div class="ui-field"><label class="ui-label" for="own">Looked after by</label><span class="ui-select"><select id="own"></select></span></div><div class="ui-field"><label class="ui-label" for="ord">Show first</label><span class="ui-select"><select id="ord"><option value="low">Lowest score</option><option value="use">Used in most reports</option><option value="down">Fell most</option></select></span></div></div>
+  <table class="t"><thead><tr><th scope="col">Table</th><th scope="col">Score</th><th scope="col">Missing</th><th scope="col">Late</th><th scope="col">Double</th><th scope="col">Wrong</th><th scope="col">Score, last 12 weeks</th></tr></thead><tbody id="tb"></tbody></table>
+  <p class="none ui-muted" id="none" hidden></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, GOAL = 95, KIND = ['Missing', 'Late', 'Double', 'Wrong'], P = 'Priya Raghunathan', M = 'Malik Osei', H = 'Hana Whitcombe', T = 'Tomasz Adeyemi';
+const pc = (n) => (n ? n.toFixed(1) : '0') + '%';
+/* name, owner, reports that use it, the four faults in percent, score 12 weeks ago to last week, why: one line for each fault above its limit */
+const mk = () => [
+  { n: 'Stock levels', o: H, r: 9, f: [1.2, 13.3, 0, .8], h: [97, 97, 96, 97, 96, 93, 92, 91, 89, 88, 87], x: { 1: ['4 of the last 30 updates came late', 'Due every night at 4:40 am. The file from the warehouse came hours late, and today’s is not here yet.', ['Night', 'Came'], [['28 December', 'Not yet'], ['23 December', '9:12 am'], ['17 December', '7:40 am'], ['9 December', '11:05 am']]] } },
+  { n: 'Refunds', o: P, r: 4, f: [5.9, 0, .4, 1.1], h: [91, 90, 91, 92, 91, 92, 92, 93, 92, 93, 93], x: { 0: ['212 of 3,604 refunds have no reason', 'The till lets people skip the field “Reason”. The website asks for it.', ['Refund', 'Day', 'Amount'], [['RF-2291', '27 Dec', '142.00'], ['RF-2288', '27 Dec', '38.50'], ['RF-2280', '26 Dec', '19.00']]] } },
+  { n: 'Customers', o: M, r: 11, f: [2.1, 0, 3.7, .6], h: [90, 90, 91, 91, 92, 92, 92, 93, 93, 93, 94], x: { 2: ['766 of 20,711 customers are there twice', 'Same email address, other spelling of the name. Most came with the import from the Geelong till.', ['Customer', 'Also as'], [['Ailsa McKinnon', 'McKinnon, A.'], ['Rosa Lindqvist', 'Rosa Lindquist'], ['Bellbird Primary School', 'Bellbird Primary']]] } },
+  { n: 'Deliveries', o: T, r: 5, f: [.6, 3.3, 0, .9], h: [93, 94, 94, 95, 94, 95, 95, 95, 96, 95, 95] },
+  { n: 'Orders', o: P, r: 14, f: [.1, 3.3, 0, .2], h: [98, 98, 99, 98, 98, 99, 98, 97, 97, 97, 96] },
+  { n: 'Website visits', o: T, r: 6, f: [1.8, 0, 1, .4], h: [96, 96, 97, 96, 97, 97, 97, 97, 96, 97, 97] },
+  { n: 'Products', o: H, r: 12, f: [1.4, 0, .1, .3], h: [95, 95, 96, 96, 97, 97, 97, 98, 98, 98, 98] },
+  { n: 'Order lines', o: P, r: 10, f: [0, 0, 0, .3], h: [99, 99, 100, 99, 100, 100, 99, 100, 100, 100, 100] },
+  { n: 'Customer groups', o: M, r: 3, f: [0, 0, 0, 0], h: [98, 98, 99, 99, 99, 100, 100, 100, 100, 100, 100] },
+  { n: 'Campaign costs', o: T, r: 2, f: null, h: [] }];
+const LIMIT = [2, 5, 1, 1], FIELD = { 0: 'empty fields that should be filled', 1: 'of the last 30 updates came after their time', 2: 'rows are there twice', 3: 'values break a rule, such as a price below zero' };
+let L, own, ord, open;
+/* The score is what anybody can add up in the row: 100 less the four faults, never below 0. */
+const score = (t) => (t.f ? Math.max(0, 100 - t.f.reduce((a, b) => a + b, 0)) : null), chg = (t) => (t.f ? Math.round(score(t)) - t.h[0] : 0), shown = (t) => Math.floor(score(t));
+const bad = (t, k) => t.f[k] > LIMIT[k] && t.f[k] === Math.max(...t.f);
+function rows() { return L.filter((t) => own === 'all' || t.o === own).sort((a, b) => (!a.f) - (!b.f) || (ord === 'use' ? b.r - a.r : ord === 'down' ? chg(a) - chg(b) : 0) || score(a) - score(b)); }
+function spark(t) { const v = [...t.h, score(t)], y = (n) => 24 - (Math.max(82, n) - 82) / 18 * 22; return '<svg viewBox="0 0 72 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + v.map((n, i) => i * 72 / 11 + ',' + y(n)).join(' ') + '"/></svg>'; }
+function draw() {
+  const R = rows(), low = L.filter((t) => t.f && shown(t) < GOAL), first = [...low].sort((a, b) => score(a) - score(b))[0], mine = own === 'all' ? 'tables' : 'of ' + own.split(' ')[0] + '’s tables', lowR = R.filter((t) => t.f && shown(t) < GOAL);
+  $('h1').textContent = own !== 'all' ? (lowR.length ? lowR.length + ' ' + mine + (lowR.length === 1 ? ' needs' : ' need') + ' repair' : 'All ' + mine + ' are good') : first ? 'Repair ' + first.n + ' first' : 'All tables are good';
+  $('sub').textContent = (first ? low.length + ' of ' + L.length + ' tables are below ' + GOAL + '. ' : 'Every table that is measured has ' + GOAL + ' or more. ') + 'Score: 100 less the four faults, in percent of rows or updates.';
+  $('tb').innerHTML = R.map((t) => { const i = L.indexOf(t), nm = '<td class="nm"><span class="ui-two ui-two--wrap"><span class="ui-strong">' + t.n + '</span><small>' + t.o + ', used in ' + t.r + ' reports' + (t.on ? '. ' + t.on : '') + '</small></span></td>';
+    if (!t.f) return '<tr class="r nc">' + nm + '<td class="sc ui-muted">Not measured</td><td class="no" colspan="4"><button class="ui-btn ui-btn--sm" data-add="' + i + '">Add checks</button></td><td class="tr"></td></tr>';
+    const d = chg(t), s = shown(t);
+    return '<tr class="r">' + nm + '<td class="sc' + (s < GOAL ? ' is-low' : '') + '"><b>' + s + '</b>' + (s < GOAL ? '<span class="ui-sr"> below ' + GOAL + '</span>' : '') + '</td>' + t.f.map((f, k) => '<td><button class="f' + (bad(t, k) ? ' is-bad' : f ? '' : ' is-0') + '" data-c="' + i + ' ' + k + '" aria-expanded="' + (open === i + ' ' + k) + '" aria-label="' + t.n + ', ' + KIND[k].toLowerCase() + ' ' + pc(f) + '"><span class="lab">' + KIND[k] + '</span>' + pc(f) + '</button></td>').join('') +
+      '<td class="tr"><span class="sp">' + spark(t) + '<span class="' + (d < -2 ? 'dn' : '') + '">' + (d ? (d < 0 ? 'Down ' : 'Up ') + Math.abs(d) : 'The same') + '</span></span></td></tr>' + (open?.startsWith(i + ' ') ? more(t, +open.split(' ')[1]) : ''); }).join('');
+  $('none').hidden = R.length > 0;
+}
+function more(t, k) { const x = t.x?.[k], f = t.f[k];
+  return '<tr class="x"><td colspan="7"><div class="x__in"><div><h2>' + (x ? x[0] : f ? pc(f) + ' ' + (k === 1 ? FIELD[1] : k === 3 ? 'of the ' + FIELD[3] : k === 2 ? 'of the ' + FIELD[2] : FIELD[0]) : 'Nothing ' + KIND[k].toLowerCase() + ' in ' + t.n) + '</h2><p class="ui-muted">' + (x ? x[1] : f > LIMIT[k] ? 'Above the limit of ' + LIMIT[k] + '% for this fault.' : 'Within the limit of ' + LIMIT[k] + '% for this fault.') + '</p>' +
+    (f ? '<div class="ui-row">' + (t.on ? '<button class="ui-btn" data-a="off">Give it back</button>' : '<button class="ui-btn" data-a="mine">I’ll repair it</button>') + '<button class="ui-btn ui-btn--ghost" data-a="ask">Ask ' + t.o.split(' ')[0] + '</button></div>' : '') + '</div>' +
+    (x ? '<table class="ui-table ui-table--compact"><thead><tr>' + x[2].map((h, i) => '<th' + (h === 'Amount' ? ' class="is-num"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + x[3].map((r) => '<tr>' + r.map((c, i) => '<td' + (x[2][i] === 'Amount' ? ' class="is-num"' : '') + '>' + E(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' : '') + '</div></td></tr>'; }
+const cell = (c) => document.querySelector('[data-c="' + c + '"]');
+$('tb').addEventListener('click', (e) => { const c = e.target.closest('[data-c]'), a = e.target.closest('[data-a]'), n = e.target.closest('[data-add]');
+  if (c) { const v = c.dataset.c; open = open === v ? null : v; draw(); cell(v).focus({ preventScroll: true }); if (open) ui.say(document.querySelector('.x h2').textContent); }
+  if (a) { const t = L[+open.split(' ')[0]], was = t.on; if (a.dataset.a === 'ask') { ui.toast(t.o + ' gets a message with this fault', { action: 'Undo', onAction() {} }); return; } t.on = a.dataset.a === 'mine' ? 'You repair it' : ''; draw(); document.querySelector('[data-a="' + (t.on ? 'off' : 'mine') + '"]').focus({ preventScroll: true }); if (t.on) ui.toast('Others can see that you are on it', { action: 'Undo', onAction() { t.on = was; draw(); } }); }
+  if (n) { const t = L[+n.dataset.add]; t.f = [.7, 0, 0, .4]; t.h = Array(11).fill(98); open = null; draw(); cell(L.indexOf(t) + ' 0').focus({ preventScroll: true }); ui.toast('The usual four checks ran on ' + t.n + ': score ' + shown(t), { kind: 'good' }); } });
+/* arrow keys walk through the figures like through a table */
+$('tb').addEventListener('keydown', (e) => { const c = e.target.closest?.('[data-c]'); if (!c) return; const all = [...$('tb').querySelectorAll('[data-c]')], i = all.indexOf(c), to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 4, ArrowUp: i - 4 }[e.key]; if (to != null && all[to]) { e.preventDefault(); all[to].focus(); } if (e.key === 'Escape' && open) { const v = open; open = null; draw(); cell(v).focus(); } });
+$('own').innerHTML = '<option value="all">Everybody</option>' + [P, M, H, T].map((n) => '<option>' + n + '</option>').join('');
+$('own').onchange = () => { own = $('own').value; open = null; draw(); ui.say($('h1').textContent); }; $('ord').onchange = () => { ord = $('ord').value; open = null; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; L = mk(); own = s === 'one-owner' ? M : 'all'; ord = 'low'; open = s === 'fault-open' ? '0 1' : null; if (s === 'all-good') L.forEach((t) => { if (t.f) t.f = t.f.map((f, k) => Math.min(f, [.8, 0, .4, .5][k])); }); $('own').value = own; $('ord').value = ord; draw(); });
+</script>
+</body>
+</html>

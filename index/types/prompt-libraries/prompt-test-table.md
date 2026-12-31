@@ -3,7 +3,7 @@
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A prompt that runs hundreds of times a day, and is changed by more than one person.

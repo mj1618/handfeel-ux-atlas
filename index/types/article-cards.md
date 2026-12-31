@@ -4,7 +4,7 @@
 Offer an article so that people can tell whether it is worth reading.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: article card, blog card, post card, news card, teaser, promo, article teaser, article list, post list, story card, related articles, related posts, related links, read next, read more, recommended articles, you may also like, most read, most popular, trending articles, article series, next article, previous and next post, featured article, hero article, story cards, swipe feed, swipeable news cards, full-screen stories, swipe or scroll.
+9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: article card, blog card, post card, news card, teaser, promo, article teaser, article list, post list, story card, related articles, related posts, related links, read next, read more, recommended articles, you may also like, most read, most popular, trending articles, article series, next article, previous and next post, featured article, hero article, story cards, swipe feed, swipeable news cards, full-screen stories, swipe or scroll, opinion column, opinion section, columnists, op-ed, comment section of a newspaper, editorial, opinion label, guest essay, news and opinion.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the text touches a subject that has its own page: **Related links beside the text** (`related-links`). People leave when they need the other page, not only at the end. Titles alone are enough.
 - If the articles build on each other: **Next in the series** (`next-in-the-series`). There is one right next article. Offering three would be a detour.
 - If people open your app to pass a few minutes, on a phone, without an article in mind: **One story per card, swiped** (`one-story-per-card`). There is nothing to choose, only the next story. Keep the list one press away.
+- If you publish personal views as well as reports: **Opinion kept apart from the news** (`opinion-beside-the-news`). Place, ground and the word Opinion say it before the title is read. Not tested yet.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Related links beside the text | Title only | The author | 4 to 6 | Beside the text or inside it | Made for it | Links chosen per article |
 | Next in the series | Next title and all parts | The author | 1 | Above and below the text | Made for it | Keep the parts in order |
 | Most read list | Number and title | Number of readers | 10 | Beside or below other lists | Made for it | None, but needs readers |
+| Opinion kept apart from the news | Face, name, role, title | An editor, or date | 8 to 12 | On front and topic pages | Yes, initials | Label and writer details per article |
 | One story per card, swiped | Large picture, title, one line | Date or an editor | 1 | As a screen of its own | Yes, first lines take over | A good picture per article |
 
 ## Options
@@ -68,7 +70,12 @@ Part 3 of 5 stands above the text; previous and next part stand below it. Best f
 Ten numbered titles in the order of how many people read them, for today, week or year. Best for: News and blogs with some hundreds of readers a day, beside or below the newest articles. Avoid when: Few readers: ten readers more or less then turn the order around.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/most-read-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/most-read-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/most-read-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/most-read-list.html)
 
-### 8. One story per card, swiped (`one-story-per-card`)
+### 8. Opinion kept apart from the news (`opinion-beside-the-news`)
+
+Opinion has its own column, colour and label, and starts with the face and name of who thinks it. Best for: Papers, magazines and company or club pages with both reports and personal views. Avoid when: All your articles are of one kind. A label on every card then says nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/opinion-beside-the-news.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/opinion-beside-the-news.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/opinion-beside-the-news-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/opinion-beside-the-news.html)
+
+### 9. One story per card, swiped (`one-story-per-card`)
 
 One article fills the screen. Swipe up for the next one, or change to the usual list. Best for: News, magazines and daily picks read on a phone, where people have a minute and no particular article in mind. Avoid when: People look for something, compare titles, or mostly read at a desk.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/one-story-per-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/one-story-per-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/previews/one-story-per-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-cards/one-story-per-card.html)

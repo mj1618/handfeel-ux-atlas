@@ -3,7 +3,7 @@
 
 Only the discount that saves the most counts; a table shows which one wins at three order sizes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that want a rule customers and staff can repeat in one sentence.

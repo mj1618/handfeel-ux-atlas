@@ -3,7 +3,7 @@
 
 Teams down the side, promises across. Each cell says the share in time and how many were late.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where three or more teams each keep their own promises.

@@ -3,7 +3,7 @@
 
 Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving, renovating, planning a shop or office, showing a flat for rent.

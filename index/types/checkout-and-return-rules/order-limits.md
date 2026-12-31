@@ -3,7 +3,7 @@
 
 Set the least and most per order and per product, and try them in a basket beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a smallest order, goods sold in sets, or scarce items people buy up.

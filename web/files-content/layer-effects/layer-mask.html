@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer mask: hide parts by painting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ed__top { display: flex; align-items: center; gap: 4px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+  .stage { position: relative; background: var(--surface-2); min-width: 0; border-radius: 0 0 0 var(--r-lg); overflow: clip; }
+  .stage canvas { display: block; width: 100%; aspect-ratio: 5 / 4; }
+  .side { min-width: 0; border-left: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .side h2 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; } .sl label { font-size: var(--fs-13); } .sl output { font-size: var(--fs-13); font-variant-numeric: tabular-nums; color: var(--text-muted); } .sl input { grid-column: 1 / -1; width: 100%; }
+  .sw { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .sw label { position: relative; width: 28px; height: 28px; } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sw i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-field); } .sw input:checked + i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); } .sw input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .sw legend { padding: 0; margin-bottom: 6px; font-size: var(--fs-13); } .side [data-eye] { background: none; }
+  .stack { list-style: none; margin: 0; padding: 0; } .ly { position: relative; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 2px 4px; border-radius: var(--r-md); }
+  .ly:hover { background: var(--wash-1); } .ly.is-on { background: var(--wash-accent); } .ly__pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ly__pick:focus-visible { outline: 2px solid var(--accent); } .ly__pick canvas, .ly__mark { flex: none; width: 44px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface-2); } .ly__mark { display: grid; place-items: center; } .ly.is-off .ui-two span { color: var(--text-muted); text-decoration: line-through; }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top { padding: 6px 8px 6px 16px; } .ed__body { grid-template-columns: minmax(0, 1fr); }
+    .stage { position: sticky; top: 0; z-index: 3; border-radius: 0; } .stage canvas { width: auto; max-width: 100%; max-height: 46vh; margin: 0 auto; } .side { border-left: 0; border-top: 1px solid var(--line); }
+    .sw label, .sw i { width: 40px; height: 40px; } .sl input { min-height: 40px; }
+  }
+  .stage canvas { touch-action: none; } .stage:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .stage.is-paint { cursor: none; } .ring { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--strong), inset 0 0 0 1px var(--strong); } .ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px -5px; background: var(--surface); box-shadow: 0 0 0 1px var(--strong); } .ring.is-show::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 10px; margin: -5px -1px; background: var(--surface); box-shadow: 0 0 0 1px var(--strong); z-index: 1; }
+  .ly__pick { gap: 8px; } .ly__pick .mask { width: 44px; height: 36px; border: 2px solid var(--line-field); background: none; } .ly.is-on .mask { border-color: var(--accent); } .ly.no-mask .mask { display: none; } .ly.is-idle .mask { opacity: .45; } .set { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; gap: 8px; } .set p { margin: 0; } .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-field); flex: none; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 859px) { .side { display: flex; flex-direction: column; } .side .set { order: -1; border-top: 0; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Cedar season banner</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="ed__body">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Picture. Paint with the pointer, or move the brush with the arrow keys and paint with Space"><canvas id="view" role="img" aria-label="Banner: a brown bottle of room spray on a table, with the headline Cedar season"></canvas><div class="ring" id="ring" hidden></div></div>
+    <section class="side" aria-label="Layers">
+      <div class="ui-spread"><h2>Layers</h2></div>
+      <ul class="stack" id="list"></ul>
+      <div class="set" id="set"></div>
+    </section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Start the mask with"></div>
+<script>
+/* The pictures are painted here, so nothing has to be loaded. Their colours belong to the picture and stay the same in every theme. */
+const tone = (v, a = 1) => `rgb(${v.map(Math.round).join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const WHITE = [255, 255, 255], DARK = [24, 20, 18], rng = (r) => () => (r = r * 16807 % 2147483647) / 2147483647;
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+function lin(c, x, y, a, b, stops) { const g = c.createLinearGradient(x, y, a, b); for (const [t, v, o = 1] of stops) g.addColorStop(t, tone(v, o)); return g; }
+/* A soft dark or light patch: the shape itself is drawn far outside, only its blurred shadow lands in the picture. */
+function soft(c, k, blur, col, a, draw) { c.save(); c.shadowColor = tone(col, a); c.shadowBlur = blur * k; c.shadowOffsetX = 6000 * k; c.fillStyle = tone(DARK); c.translate(-6000, 0); c.beginPath(); draw(c); c.fill(); c.restore(); }
+const oval = (c, x, y, rx, ry) => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+/* A turned body, light from the left: profile is [[half width, y], ...] from top to bottom. */
+function turned(c, prof, col, { ry = .16, gloss = .5, clear = false } = {}) {
+  const w = Math.max(...prof.map((p) => p[0])), [tw, ty] = prof[0], [bw, by] = prof.at(-1);
+  c.beginPath(); c.moveTo(-tw, ty); let px = tw, py = ty; for (const [x, y] of prof.slice(1)) { const m = (py + y) / 2; c.bezierCurveTo(-px, m, -x, m, -x, y); px = x; py = y; }
+  c.ellipse(0, by, bw, bw * ry, 0, Math.PI, 0, true); for (let i = prof.length - 2; i >= 0; i--) { const [x, y] = prof[i], m = (py + y) / 2; c.bezierCurveTo(px, m, x, m, x, y); px = x; py = y; } c.ellipse(0, ty, tw, tw * ry, 0, 0, Math.PI); c.closePath();
+  c.fillStyle = tone(col); c.fill();
+  c.fillStyle = lin(c, -w, 0, w, 0, clear ? [[0, DARK, .55], [.1, DARK, .1], [.3, WHITE, .12], [.55, DARK, .06], [.86, DARK, .42], [.95, WHITE, .1], [1, DARK, .5]] : [[0, DARK, .2], [.22, WHITE, .2], [.42, WHITE, .02], [.72, DARK, .24], [.94, DARK, .46], [1, DARK, .36]]); c.fill();
+  c.fillStyle = lin(c, 0, ty, 0, by, [[0, WHITE, .1], [.6, DARK, 0], [1, DARK, .22]]); c.fill();
+  if (gloss) { c.save(); c.clip(); c.filter = 'none'; c.fillStyle = lin(c, -w * .74, 0, -w * .44, 0, [[0, WHITE, 0], [.35, WHITE, gloss], [.6, WHITE, gloss * .8], [1, WHITE, 0]]); c.fillRect(-w * .74, ty + (by - ty) * .06, w * .3, (by - ty) * .82); c.restore(); }
+}
+function rim(c, y, w, ry, col, inside) { c.beginPath(); oval(c, 0, y, w, w * ry); c.fillStyle = tone(mix(col, WHITE, .25)); c.fill(); c.beginPath(); oval(c, 0, y + w * .012, w * .92, w * ry * .88); c.fillStyle = tone(inside); c.fill(); c.fillStyle = lin(c, -w, 0, w, 0, [[0, DARK, .45], [.6, DARK, .08], [1, WHITE, .14]]); c.fill(); }
+function leaf(c, x, y, ang, len, wid, col, vein = true) {
+  c.save(); c.translate(x, y); c.rotate(ang); const half = (s) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .25, s * wid, len * .75, s * wid * .9, len, 0); c.closePath(); };
+  half(-1); c.fillStyle = tone(mix(col, WHITE, .13)); c.fill(); half(1); c.fillStyle = tone(mix(col, DARK, .16)); c.fill();
+  if (vein) { c.strokeStyle = tone(mix(col, WHITE, .4), .7); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(len * .95, 0); c.stroke(); } c.restore();
+}
+const words = (c, t, x, y, px, col, { font = 'Georgia, "Times New Roman", serif', w = 400, max } = {}) => { c.font = `${w} ${px}px ${font}`; c.textAlign = 'center'; c.fillStyle = tone(col); c.fillText(t, x, y, max); };
+const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+/* Each thing stands on 0,0 and is about 300 high. */
+const THINGS = {
+  spray(c, o = {}) {
+    const g = o.col ?? [150, 74, 26]; c.fillStyle = tone([34, 32, 32]);
+    turned(c, [[12, -330], [12, -300]], [44, 42, 42], { gloss: .3 }); c.beginPath(); c.roundRect(-58, -346, 84, 22, 8); c.fillStyle = lin(c, 0, -346, 0, -324, [[0, [92, 88, 88]], [.4, [46, 44, 44]], [1, [26, 24, 24]]]); c.fill(); c.beginPath(); c.roundRect(-66, -342, 12, 11, 3); c.fill();
+    turned(c, [[30, -304], [30, -262]], [40, 38, 38], { gloss: .35 }); for (let i = -4; i < 5; i++) { c.fillStyle = tone(DARK, .3); c.fillRect(i * 6.6, -300, 1.4, 38); }
+    turned(c, [[26, -262], [30, -250], [78, -206], [80, -190], [80, -12], [74, 0]], g, { clear: true, gloss: .5 });
+    c.save(); c.beginPath(); c.rect(-80, -168, 160, 122); c.clip(); c.fillStyle = tone([246, 240, 226]); c.beginPath(); c.moveTo(-80, -168); c.quadraticCurveTo(0, -158, 80, -168); c.lineTo(80, -56); c.quadraticCurveTo(0, -38, -80, -56); c.closePath(); c.fill();
+    c.fillStyle = lin(c, -80, 0, 80, 0, [[0, DARK, .34], [.24, WHITE, .3], [.5, DARK, .02], [.8, DARK, .2], [1, DARK, .5]]); c.fill(); c.restore();
+    words(c, 'Cedar', -2, -114, 34, [48, 42, 36]); words(c, 'and citrus', -2, -92, 17, [48, 42, 36]); words(c, 'Room spray 250 ml', -2, -66, 10.5, [90, 80, 70], { font: SANS });
+  },
+};
+function room(c, k, w, h, { wall = [126, 164, 154], table = [214, 188, 156], line = .74, light = .5 } = {}) {
+  const y = h * line; c.fillStyle = lin(c, 0, 0, w, h, [[0, mix(wall, WHITE, .2)], [.5, wall], [1, mix(wall, DARK, .26)]]); c.fillRect(0, 0, w, h);
+  if (light) soft(c, k, 26, [255, 244, 214], light, (q) => { for (const i of [0, 1]) { const x = w * (.1 + i * .24); q.moveTo(x, h * .02); q.lineTo(x + w * .19, h * .06); q.lineTo(x + w * .33, y * .93); q.lineTo(x + w * .14, y * .88); q.closePath(); } });
+  c.fillStyle = lin(c, 0, y, 0, h, [[0, mix(table, DARK, .16)], [.08, table], [1, mix(table, WHITE, .12)]]); c.fillRect(0, y, w, h - y); soft(c, k, 14, DARK, .28, (q) => q.rect(-40, y - 5, w + 80, 8));
+}
+function grain(c, w, h, amount = 8, seed = 7) { const r = rng(seed), im = c.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = (r() - .5) * amount; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0); }
+</script>
+<script>
+/* The banner: four pictures on top of each other, first one lowest. W and H are its size, K the pixels painted per unit. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = 800, H = 640, K = 1.5;
+const SRC = (() => {
+  const make = (draw) => { const s = sheet(W * K, H * K), c = s.getContext('2d'); c.scale(K, K); draw(c); return s; };
+  return {
+    wall: make((c) => { room(c, K, W, H, { line: .78, light: .34 }); grain(c, W * K, H * K, 7); }),
+    leaves: make((c) => { c.fillStyle = tone([252, 252, 250]); c.fillRect(0, 0, W, H); const frond = (x, y, a, n, s, blur, o) => soft(c, K, blur, [38, 52, 58], o, (q) => { for (let i = 0; i < n; i++) for (const d of [-1, 1]) { const t = i / n, L = s * (1 - t * .55), px = x + Math.cos(a) * s * 2.1 * t, py = y + Math.sin(a) * s * 2.1 * t, b = a + d * (.95 - t * .5), nx = Math.cos(b + 1.57) * L * .085, ny = Math.sin(b + 1.57) * L * .085, ex = px + Math.cos(b) * L, ey = py + Math.sin(b) * L; q.moveTo(px, py); q.quadraticCurveTo((px + ex) / 2 + nx * 2, (py + ey) / 2 + ny * 2, ex, ey); q.quadraticCurveTo((px + ex) / 2 - nx * 2, (py + ey) / 2 - ny * 2, px, py); } }); frond(840, -30, 2.45, 11, 270, 9, .62); frond(890, 330, 3.02, 10, 230, 13, .5); frond(-60, 700, -.62, 10, 220, 15, .42); }),
+    spray: make((c) => { c.translate(566, 566); c.scale(1.42, 1.42); THINGS.spray(c); }),
+    text: make((c) => { const cream = [255, 250, 238]; words(c, 'Cedar', 226, 236, 104, cream, { max: 380 }); words(c, 'season', 226, 326, 104, cream, { max: 380 }); words(c, 'New room spray, $28', 226, 384, 27, cream, { font: SANS, w: 500, max: 340 }); }),
+  };
+})();
+const NAMES = { text: 'Headline', leaves: 'Leaf shadows', spray: 'Bottle', wall: 'Background' }, BOX = { text: [30, 130, 400, 280], spray: [430, 60, 270, 530], leaves: [0, 0, W, H], wall: [0, 0, W, H] };
+const COLOURS = [['Black', [20, 22, 26]], ['White', [255, 255, 255]], ['Yellow', [250, 204, 84]], ['Orange', [232, 120, 60]], ['Teal', [20, 92, 98]], ['Purple', [96, 66, 140]]], colour = (n) => COLOURS.find((x) => x[0] === n)[1];
+
+/* What an adjustment does to every pixel. */
+const ADJ = {
+  bw: { name: 'Black and white', make: ({ s = 100 }) => (p) => { const y = p[0] * .3 + p[1] * .59 + p[2] * .11; for (let i = 0; i < 3; i++) p[i] += (y - p[i]) * s / 100; } },
+  light: { name: 'Brightness', make: ({ b = 0, k = 0 }) => { const f = 1 + k / 100, o = b * .9; return (p) => { for (let i = 0; i < 3; i++) p[i] = (p[i] - 128) * f + 128 + o; }; } },
+  warm: { name: 'Warmth', make: ({ w = 0 }) => (p) => { p[0] += w * .42; p[1] += w * .08; p[2] -= w * .5; } },
+  tint: { name: 'Colour tint', make: ({ col = 'Orange', s = 60 }) => { const t = colour(col); return (p) => { const y = (p[0] * .3 + p[1] * .59 + p[2] * .11) / 255; for (let i = 0; i < 3; i++) { const v = y < .5 ? 2 * y * t[i] : t[i] + (255 - t[i]) * (2 * y - 1); p[i] += (v - p[i]) * s / 100; } }; } },
+};
+function adjust(c, w, h, a) { const f = ADJ[a.type].make(a), im = c.getImageData(0, 0, w, h), d = im.data, p = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { p[0] = d[i]; p[1] = d[i + 1]; p[2] = d[i + 2]; f(p); d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; } c.putImageData(im, 0, 0); }
+
+/* One layer with its effects, always in the same order: shadow, glow, outline, the picture itself, then colour and inner shadow on it. */
+const pads = new Map(), pad = (name, w, h) => { let s = pads.get(name); if (!s) pads.set(name, s = sheet(1, 1)); if (s.width !== w || s.height !== h) { s.width = w; s.height = h; } const c = s.getContext('2d', { willReadFrequently: true }); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.shadowColor = 'transparent'; c.clearRect(0, 0, w, h); return [s, c]; };
+function dressed(l, k, w, h, clips) {
+  const [me, c] = pad('me', w, h); c.drawImage(SRC[l.id], 0, 0, w, h); clips.forEach((a) => adjust(c, w, h, a));
+  const fx = Object.fromEntries((l.fxOff ? [] : l.fx ?? []).filter((f) => f.on !== false).map((f) => [f.t, f])); if (!Object.keys(fx).length) return me;
+  const [out, o] = pad('out', w, h), [shape, s] = pad('shape', w, h); s.drawImage(me, 0, 0);
+  if (fx.line) { const [flat, f] = pad('flat', w, h); f.drawImage(me, 0, 0); f.globalCompositeOperation = 'source-in'; f.fillStyle = tone(colour(fx.line.col)); f.fillRect(0, 0, w, h); const n = 28, r = fx.line.size * k; s.clearRect(0, 0, w, h); for (const q of r > 8 ? [r, r * .5] : [r]) for (let i = 0; i < n; i++) s.drawImage(flat, Math.cos(i / n * 6.2832) * q, Math.sin(i / n * 6.2832) * q); }
+  const cast = (col, a, x, y, blur, times = 1) => { o.save(); o.shadowColor = tone(colour(col), a / 100); o.shadowBlur = blur * k; o.shadowOffsetX = 9000 + x * k; o.shadowOffsetY = y * k; for (let i = 0; i < times; i++) o.drawImage(shape, -9000, 0); o.restore(); };
+  const at = (f) => [Math.cos(f.ang * Math.PI / 180) * f.dist, Math.sin(f.ang * Math.PI / 180) * f.dist];
+  if (fx.drop) cast(fx.drop.col, fx.drop.a, ...at(fx.drop), fx.drop.size); if (fx.glow) cast(fx.glow.col, fx.glow.a, 0, 0, fx.glow.size, 2);
+  if (fx.line) { o.globalAlpha = fx.line.a / 100; o.drawImage(shape, 0, 0); o.globalAlpha = 1; } o.drawImage(me, 0, 0);
+  const on = (paint) => { const [q, z] = pad('on', w, h); paint(z); z.globalCompositeOperation = 'destination-in'; z.drawImage(me, 0, 0); o.drawImage(q, 0, 0); };
+  if (fx.tint) on((z) => { z.fillStyle = tone(colour(fx.tint.col), fx.tint.a / 100); z.fillRect(0, 0, w, h); });
+  if (fx.inner) { const [hole, y] = pad('hole', w, h); y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'destination-out'; y.drawImage(me, 0, 0); on((z) => { const [dx, dy] = at(fx.inner); z.save(); z.shadowColor = tone(colour(fx.inner.col), fx.inner.a / 100); z.shadowBlur = fx.inner.size * k; z.shadowOffsetX = 9000 + dx * k; z.shadowOffsetY = dy * k; z.drawImage(hole, -9000, 0); z.restore(); }); }
+  return out;
+}
+/* list runs from the top layer down, as people see it. An adjustment changes all below it, or with clip only the next picture. */
+function compose(list, k = K) {
+  const w = Math.round(W * k), h = Math.round(H * k), [s, c] = pad('all', w, h); let clips = []; const jobs = [];
+  for (const l of list) { if (l.type) { if (l.clip) { if (l.on) clips.unshift(l); } else { jobs.unshift(l); } } else { jobs.unshift({ ...l, clips }); clips = []; } }
+  for (const l of jobs) { if (!l.on) continue; const m = l.mask?.on !== false && l.mask && maskOf(l.mask); if (l.type) { if (!m) { adjust(c, w, h, l); continue; } const [q, z] = pad('adj', w, h); z.drawImage(s, 0, 0); adjust(z, w, h, l); z.globalCompositeOperation = 'destination-in'; z.drawImage(m, 0, 0, w, h); c.drawImage(q, 0, 0); continue; } let p = dressed(l, k, w, h, l.clips); if (m) { const [q, z] = pad('msk', w, h); z.drawImage(p, 0, 0); z.globalCompositeOperation = 'destination-in'; z.drawImage(m, 0, 0, w, h); p = q; } c.globalAlpha = (l.op ?? 100) / 100; c.globalCompositeOperation = l.mode ?? 'source-over'; c.drawImage(p, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  return s;
+}
+
+/* The picture on the screen, undo, and the small parts all panels share. */
+const view = $('#view'); view.width = W * K; view.height = H * K; const vc = view.getContext('2d');
+let doc, was, past = [], next = [], due = 0, shown = null; const now = () => shown ?? doc.layers, get = (id) => doc.layers.find((l) => l.id === id), copy = (o) => JSON.parse(JSON.stringify(o));
+const paint = () => { cancelAnimationFrame(due); due = requestAnimationFrame(paintNow); }, paintNow = () => { vc.clearRect(0, 0, view.width, view.height); vc.drawImage(compose(now()), 0, 0); };
+const keep = () => { const s = JSON.stringify(doc.layers); if (s === was) return; past.push(was); next = []; was = s; bar(); }, bar = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !next.length; };
+const step = (from, to) => { if (!from.length) return; to.push(was); was = from.pop(); doc.layers = JSON.parse(was); if (!get(doc.sel)) doc.sel = doc.layers[0].id; bar(); panel(); paint(); };
+$('#undo').onclick = () => { step(past, next); ui.say('Undone'); }; $('#redo').onclick = () => { step(next, past); ui.say('Done again'); };
+const open = (layers, sel) => { doc = { layers, sel }; was = JSON.stringify(layers); past = []; next = []; bar(); panel(); paintNow(); };
+const hit = (e) => { const r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; return now().find((l) => { if (l.type || !l.on || l.id === 'leaves') return false; if (l.id === 'text') { const b = BOX.text; return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]; } return SRC[l.id].getContext('2d').getImageData(x * K, y * K, 1, 1).data[3] > 40; })?.id; };
+const range = (id, label, lo, hi, v, unit = '%') => `<div class="sl"><label for="${id}">${label}</label><output for="${id}" data-text="{}${unit}">${v}${unit}</output><input class="ui-range" type="range" id="${id}" min="${lo}" max="${hi}" value="${v}"></div>`;
+const swatches = (id, v, label = 'Colour') => `<fieldset class="sw"><legend>${label}</legend>${COLOURS.map(([n, c]) => `<label><input type="radio" name="${id}" value="${n}" data-key="${id}-${n}" aria-label="${n}"${n === v ? ' checked' : ''}><i style="background:${tone(c)}"></i></label>`).join('')}</fieldset>`;
+const thumb = (cv, id) => { const l = { id, on: true }, b = BOX[id], c = cv.getContext('2d'), k = Math.min(cv.width / b[2], cv.height / b[3]) * (id === 'wall' || id === 'leaves' ? 1 : .94); if (id === 'text') { c.fillStyle = tone([94, 132, 124]); c.fillRect(0, 0, cv.width, cv.height); } c.drawImage(SRC[id], b[0] * K, b[1] * K, b[2] * K, b[3] * K, (cv.width - b[2] * k) / 2, (cv.height - b[3] * k) / 2, b[2] * k, b[3] * k); };
+const img = (id, o = {}) => ({ id, on: true, ...o }), FX = {
+  drop: { name: 'Drop shadow', start: { col: 'Black', a: 45, ang: 45, dist: 18, size: 28 } }, glow: { name: 'Glow', start: { col: 'Yellow', a: 80, size: 40 } }, line: { name: 'Outline', start: { col: 'White', a: 100, size: 8 } },
+  inner: { name: 'Inner shadow', start: { col: 'Black', a: 60, ang: 45, dist: 10, size: 18 } }, tint: { name: 'Colour overlay', start: { col: 'Teal', a: 50 } } };
+/* The settings of one effect, and a way to draw a part again without losing the focus. */
+const fields = (f) => swatches('f-col', f.col) + range('f-a', 'Strength', 0, 100, f.a) + (f.t === 'line' ? range('f-size', 'Width', 1, 24, f.size, ' px') : f.size !== undefined ? range('f-size', 'Softness', 0, 80, f.size, ' px') : '') + (f.dist !== undefined ? range('f-dist', 'Distance', 0, 80, f.dist, ' px') + range('f-ang', 'Direction', 0, 360, f.ang, '°') : '');
+const setField = (f, el) => { const k = (el.name || el.id).slice(2); f[k] = el.type === 'range' ? +el.value : el.value; };
+const brief = (f) => [f.t === 'line' ? f.size + ' px' : '', f.col, f.a + '%'].filter(Boolean).join(', ');
+function redraw(el, html) { const a = document.activeElement, id = el.contains(a) ? a.id || a.dataset.key : ''; el.innerHTML = html; if (id) ($('#' + CSS.escape(id)) ?? $(`[data-key="${CSS.escape(id)}"]`))?.focus(); $$('canvas[data-thumb]', el).forEach((c) => thumb(c, c.dataset.thumb)); }
+const eye = (on, what, key) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-key="${key}" data-eye aria-pressed="${on}" aria-label="Show ${what}">${ui.icon(on ? 'eye' : 'eye-off')}</button>`;
+</script>
+<script>
+/* A mask is kept as what it started with and the strokes on it, so that every stroke can be undone. In the canvas: painted = seen, empty = hidden. */
+const STARTS = [['show', 'Show everything', 'Then paint away'], ['hide', 'Hide everything', 'Then paint back'], ['bottle', 'Hide the bottle', 'Its exact shape'], ['fade', 'Fade out to the right', 'From all to nothing']];
+function stroke(c, t) { const [q, z] = pad('stroke', W, H); z.save(); z.lineCap = z.lineJoin = 'round'; const s = t.soft / 100 * t.size; z.lineWidth = Math.max(1, t.size - s * .8); z.strokeStyle = tone(DARK); z.shadowColor = tone(DARK); z.shadowBlur = s * .9; z.shadowOffsetX = 5000; z.beginPath(); z.moveTo(t.p[0] - 5000, t.p[1]); for (let i = 0; i < t.p.length; i += 2) z.lineTo(t.p[i] - 5000 + (t.p.length === 2 ? .1 : 0), t.p[i + 1]); z.stroke(); z.restore(); c.save(); c.globalAlpha = t.a / 100; c.globalCompositeOperation = t.show ? 'source-over' : 'destination-out'; c.drawImage(q, 0, 0); c.restore(); }
+const store = new Map();
+function maskOf(m) { const key = JSON.stringify([m.start, m.t]); if (store.has(key)) return store.get(key); const s = sheet(W, H), c = s.getContext('2d'); c.fillStyle = m.start === 'fade' ? lin(c, W * .3, 0, W * .8, 0, [[0, DARK], [1, DARK, 0]]) : tone(DARK); if (m.start !== 'hide') c.fillRect(0, 0, W, H); if (m.start === 'bottle') { c.globalCompositeOperation = 'destination-out'; c.drawImage(SRC.spray, 0, 0, W, H); c.globalCompositeOperation = 'source-over'; } m.t.forEach((t) => { if (!t.swap) { stroke(c, t); return; } c.globalCompositeOperation = 'source-out'; c.fillStyle = tone(DARK); c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }); if (store.size > 24) store.delete(store.keys().next().value); store.set(key, s); return s; }
+const GREY = ui.icon('sun'), MARK = `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg>`, title = (l) => (l.type ? ADJ[l.type].name : NAMES[l.id]);
+const brush = { show: false, size: 70, soft: 40, a: 100 }; let red = false, live = null, two = null, at = null;
+$('#kinds').innerHTML = STARTS.map(([id, n, d]) => `<button class="ui-menu__item" type="button" data-s="${id}"><span class="ui-two"><span>${n}</span><small>${d}</small></span></button>`).join('');
+/** The mask as people know it: white is seen, black is hidden. */
+function maskThumb(cv, m) { const c = cv.getContext('2d'); c.fillStyle = tone([0, 0, 0]); c.fillRect(0, 0, cv.width, cv.height); const [q, z] = pad('white', W, H); z.drawImage(maskOf(m), 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = tone(WHITE); z.fillRect(0, 0, W, H); c.drawImage(q, 0, 0, cv.width, cv.height); }
+const masks = () => $$('canvas[data-mask]').forEach((c) => { const l = get(c.dataset.mask); if (l.mask) maskThumb(c, l === live?.l ? { ...l.mask, t: [...l.mask.t, live.t] } : l.mask); });
+function panel() {
+  redraw($('#list'), doc.layers.map((l) => `<li class="ly${l.id === doc.sel ? ' is-on' : ''}${l.on ? '' : ' is-off'}${l.mask ? '' : ' no-mask'}${l.mask?.on === false ? ' is-idle' : ''}" data-id="${l.id}">${eye(l.on, title(l), 'e-' + l.id)}<button class="ly__pick" type="button" data-key="p-${l.id}" aria-pressed="${l.id === doc.sel}">${l.type ? `<span class="ly__mark">${MARK}</span>` : `<canvas width="88" height="72" data-thumb="${l.id}"></canvas>`}<canvas class="mask" width="88" height="72" data-mask="${l.id}"></canvas><span class="ui-two"><span>${title(l)}</span>${l.mask ? `<small>${l.mask.on === false ? 'Mask is off' : 'With mask'}</small>` : ''}</span></button></li>`).join('')); masks();
+  const l = get(doc.sel), m = l.mask, off = m?.on === false; $('#stage').classList.toggle('is-paint', !!m && !off); if (!m || off) $('#ring').hidden = true;
+  redraw($('#set'), !m ? `<h2>${title(l)}</h2><p class="ui-small ui-muted">A mask hides parts of this layer without erasing them.</p><div><button class="ui-btn ui-btn--primary" type="button" id="add">${ui.icon('plus', 'sm')}Add mask</button></div>` : `<div class="ui-spread"><h2>Mask on ${title(l)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="del" aria-label="Remove mask">${ui.icon('trash')}</button></div>
+    <span class="ui-segment" role="group" aria-label="Paint" id="way"><button type="button" data-key="w-0" data-value="hide" aria-pressed="${!brush.show}"><i class="dot" style="background:${tone([0, 0, 0])}"></i>Hide</button><button type="button" data-key="w-1" data-value="show" aria-pressed="${brush.show}"><i class="dot" style="background:${tone(WHITE)}"></i>Show</button></span>`
+    + range('b-size', 'Brush size', 10, 200, brush.size, ' px') + range('b-soft', 'Soft edge', 0, 100, brush.soft) + range('b-a', 'Strength', 10, 100, brush.a)
+    + `<div class="acts"><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" id="red" aria-pressed="${red}">Hidden part in red</button><button class="ui-btn ui-btn--sm" type="button" id="inv">Invert</button><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" id="off" aria-pressed="${off}">Mask off</button></div>${off ? '<p class="ui-small ui-muted">All of the layer shows while the mask is off.</p>' : m.start === 'hide' && !m.t.length ? '<p class="ui-small ui-muted">All of it is hidden. Choose Show and paint it back.</p>' : ''}`);
+}
+/* While a stroke runs, only two finished pictures are mixed: one with the layer, one without it. That stays fast. */
+function both(l) { const same = (on) => { const s = sheet(view.width, view.height); s.getContext('2d').drawImage(compose(doc.layers.map((x) => (x === l ? { ...x, on: on && x.on, mask: null } : x))), 0, 0); return s; }; return { l, off: same(false), on: same(true) }; }
+function after() { const l = get(doc.sel); if (!red || !l.mask || l.mask.on === false) return; const m = live ? { ...l.mask, t: [...l.mask.t, live.t] } : l.mask, [q, z] = pad('red', W, H); z.fillStyle = tone([230, 30, 50], .62); z.fillRect(0, 0, W, H); z.globalCompositeOperation = 'destination-out'; z.drawImage(maskOf(m), 0, 0); vc.drawImage(q, 0, 0, view.width, view.height); }
+const show = () => { cancelAnimationFrame(due); due = requestAnimationFrame(() => { if (live) { const m = { ...live.l.mask, t: [...live.l.mask.t, live.t] }, [q, z] = pad('mix', view.width, view.height); z.drawImage(two.on, 0, 0); z.globalCompositeOperation = 'destination-in'; z.drawImage(maskOf(m), 0, 0, view.width, view.height); vc.drawImage(two.off, 0, 0); vc.drawImage(q, 0, 0); masks(); } else paintNow(); after(); }); };
+const ring = () => { const r = $('#ring'), k = view.clientWidth / W; if (!at) { r.hidden = true; return; } r.hidden = !get(doc.sel).mask || get(doc.sel).mask.on === false; r.style.cssText = `left:${view.offsetLeft + at[0] * k}px;top:${at[1] * k}px;width:${brush.size * k}px;height:${brush.size * k}px`; r.classList.toggle('is-show', brush.show); };
+const spot = (e) => { const r = view.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * W), Math.round((e.clientY - r.top) / r.height * H)]; };
+const begin = (p) => { const l = get(doc.sel); live = { l, t: { show: brush.show, size: brush.size, soft: brush.soft, a: brush.a, p: [...p] } }; two = both(l); }, finish = () => { if (!live) return; live.l.mask.t.push(live.t); live = null; keep(); panel(); show(); };
+view.addEventListener('pointerdown', (e) => { if (e.button) return; const l = get(doc.sel); if (!l.mask || l.mask.on === false) { const id = hit(e); if (id && id !== doc.sel) { doc.sel = id; panel(); } else if (l.mask) ui.toast('The mask is off', { action: 'Turn on', onAction: () => { l.mask.on = true; change(); } }); return; } e.preventDefault(); $('#stage').focus({ focusVisible: false, preventScroll: true }); view.setPointerCapture(e.pointerId); at = spot(e); begin(at); ring(); show(); });
+view.addEventListener('pointermove', (e) => { at = spot(e); if (live) { const p = live.t.p, n = p.length; if (Math.hypot(at[0] - p[n - 2], at[1] - p[n - 1]) > 3) { p.push(...at); show(); } } ring(); }); for (const t of ['pointerup', 'pointercancel']) view.addEventListener(t, (e) => { finish(); if (e.pointerType !== 'mouse') { at = null; ring(); } }); view.addEventListener('pointerleave', () => { if (!live) { at = null; ring(); } });
+$('#stage').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], l = get(doc.sel); if (!l.mask || l.mask.on === false) return; if (d) { e.preventDefault(); at ??= [W / 2, H / 2]; const n = e.shiftKey ? 50 : 10; at = [clamp(at[0] + d[0] * n, 0, W), clamp(at[1] + d[1] * n, 0, H)]; ring(); } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); at ??= [W / 2, H / 2]; ring(); begin(at); finish(); ui.say(brush.show ? 'Shown here' : 'Hidden here'); } });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || !get(doc.sel).mask) return; const k = e.key.toLowerCase(); if (k === 'x') { brush.show = !brush.show; panel(); ring(); ui.say(brush.show ? 'Show' : 'Hide'); } else if (k === '[' || k === ']') { brush.size = clamp(brush.size + (k === ']' ? 10 : -10), 10, 200); panel(); ring(); } });
+const change = () => { keep(); panel(); show(); };
+$('#set').addEventListener('ui:change', (e) => { if (e.target.closest('#way')) { brush.show = e.target.dataset.value === 'show'; } });
+$('#set').addEventListener('input', (e) => { const k = e.target.id.slice(2); if (k in brush) { brush[k] = +e.target.value; at = k === 'size' ? [W / 2, H / 2] : at; ring(); } }); $('#set').addEventListener('change', () => { at = null; ring(); });
+$('#set').addEventListener('click', (e) => { const b = e.target.closest('button'), l = get(doc.sel), m = l.mask; if (!b) return; if (b.id === 'add') { ui.show($('#kinds'), b); return; } if (b.id === 'red') { red = !red; panel(); show(); } if (b.id === 'inv') m.t.push({ swap: true }); if (b.id === 'off') m.on = m.on === false; if (b.id === 'del') { delete l.mask; change(); $('#add').focus(); ui.toast('Mask removed. All of the layer shows again', { action: 'Undo', onAction: () => $('#undo').click() }); return; } if (['inv', 'off'].includes(b.id)) change(); });
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; ui.hide($('#kinds')); get(doc.sel).mask = { start: b.dataset.s, on: true, t: [] }; brush.show = b.dataset.s === 'hide'; change(); $('#stage').focus(); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const l = get(b.closest('li').dataset.id); if (b.matches('[data-eye]')) { l.on = !l.on; keep(); } else doc.sel = l.id; panel(); show(); });
+$('#undo').addEventListener('click', () => show()); $('#redo').addEventListener('click', () => show()); addEventListener('resize', ring);
+const line = (size, soft, ...p) => ({ show: false, size, soft, a: 100, p }), painted = [line(150, 12, 566, 330, 566, 500), line(120, 12, 545, 300, 545, 505, 590, 505, 588, 300), line(64, 20, 566, 240, 566, 290), line(60, 20, 520, 290, 566, 262, 614, 290)];
+document.addEventListener('ui:state', () => { const st = ui.state, drop = [{ t: 'drop', on: true, ...FX.drop.start, dist: 20, size: 34, a: 50 }], bw = { id: 'bw-1', type: 'bw', on: true, s: 100, mask: { start: 'show', on: st !== 'mask-off', t: painted } }; const L = [img('text'), bw, img('spray', { fx: drop }), img('leaves', { mode: 'multiply', op: 90 }), img('wall')]; red = st === 'hidden-part-in-red'; brush.show = false; brush.size = 70; at = null; let sel = 'bw-1';
+  if (st === 'no-mask') { delete bw.mask; } if (st === 'bottle-shape') bw.mask = { start: 'bottle', on: true, t: [] }; if (st === 'all-hidden') { bw.mask = { start: 'hide', on: true, t: [] }; brush.show = true; } if (st === 'fade-out') { bw.mask = { start: 'fade', on: true, t: [] }; }
+  open(copy(L), sel); after(); if (st === 'default') { at = [566, 214]; ring(); } });
+</script>
+</body>
+</html>

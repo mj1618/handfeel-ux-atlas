@@ -3,7 +3,7 @@
 
 Signed in, it says whether you are affected, and shows only the services you use.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken.
@@ -87,6 +87,7 @@ One column: answer, unpaid orders with a full-width button on each, shops, servi
 - [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - Alternative to [Power cut map with time back](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/power-cut-map.md) in Emergency and public works pages: Areas without power or water, each with the time it comes back. Type your address or report a cut.
+- Alternative to [Trouble at a connected service](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/trouble-at-a-connected-service.md): Says that the trouble is at a payment, mail or data provider: a mark on that connection and what still works.
 
 ## Tested by agents, not by people
 

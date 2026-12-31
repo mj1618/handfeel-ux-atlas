@@ -3,7 +3,7 @@
 
 All messages to one guest on a line around arrival and departure: sent, next, or stopped, and why.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosts who send every guest the same things: the way, the door code, how to leave.
@@ -81,3 +81,4 @@ First the list of guests, then one guest with a way back. Buttons are large enou
 - [Checking guests in](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in.md): Stand at the door, let the right people in, see who is still missing and send each to a place.
 - [Host calendar, price in every day](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/host-calendar-with-side-panel.md): A month with a price in every night. Select nights, then price or block them at the side.
 - [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md): Change the words of messages the product sends by itself, without breaking them.
+- Alternative to [Cleaning between guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/cleaning-between-guests.md): Today’s homes by the hour the next guests come, each with a list by room and photos as proof.

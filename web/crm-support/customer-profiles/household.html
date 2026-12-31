@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) {
+    .ui-page > nav:has(> .ui-crumbs) { display: none; }
+    h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn { flex: 1; }
+  }
+  /* this option */
+  .homeic { width: 48px; height: 48px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--surface-2); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-3); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--sp-3); }
+  .p { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+  .p > .ui-avatar, .p > .ui-btn { grid-row: span 2; } .p__rel { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .p > .ui-btn { margin: -6px -8px 0 0; }
+  .p__more { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: var(--sp-3); font-size: var(--fs-13); line-height: 20px; } .p__more li { display: flex; gap: 8px; min-width: 0; overflow-wrap: anywhere; } .p__more .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .add { border: 1px dashed var(--line-press); border-radius: var(--r-lg); background: none; min-height: 96px; font: inherit; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; padding: 12px; } .add:hover { background: var(--wash-1); }
+  .tree { position: relative; display: grid; justify-items: center; gap: 36px; padding: var(--sp-2) 0; } .gen { display: flex; justify-content: center; gap: 28px; width: 100%; } .tree svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tree svg path { fill: none; stroke: var(--line-press); stroke-width: 1.5; }
+  .node { position: relative; z-index: 1; width: 236px; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; } .node:hover { background: var(--wash-1); } .node span:last-child { min-width: 0; } .node b, .node small { display: block; overflow-wrap: anywhere; } .node b { font-weight: var(--fw-strong); } .node small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .side { display: grid; gap: var(--sp-6); align-content: start; } .side h2 { margin-bottom: var(--sp-2); }
+  .env { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: var(--sp-4) var(--sp-4) var(--sp-5); background: var(--surface); } .env p { font-size: var(--fs-14); line-height: 21px; } .env .to { margin-left: 22%; margin-top: 28px; } .env small { color: var(--text-muted); font-size: var(--fs-12); }
+  .lt { display: grid; gap: var(--sp-3); } .priv { display: flex; gap: 10px; } .priv .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  .tot { margin-bottom: var(--sp-4); }
+  @media (max-width: 640px) { .who__do .ui-btn--icon { flex: none; } .p { padding: 14px; } .tree { gap: 12px; justify-items: stretch; } .tree svg.lines { display: none; } .gen { flex-direction: column; gap: 8px; } .node { width: auto; } .gen:nth-of-type(2) { padding-left: 20px; box-sizing: border-box; } .gen:nth-of-type(3) { padding-left: 40px; box-sizing: border-box; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#" aria-current="page">Customers</a><a class="ui-tab" href="#">Invoices</a><a class="ui-tab" href="#">Products</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search" data-demo><i data-ui-icon="search"></i></button><span class="ui-avatar ui-avatar--sm ui-avatar--1" title="Priya Raghunathan">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to customers"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Customers</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Customers</a></li><li aria-current="page">Achterberg household</li></ol></nav>
+  <header class="who"><span class="homeic"><i data-ui-icon="home"></i></span><div class="who__id"><h1>Achterberg household</h1><p id="sub"></p></div>
+    <div class="who__do"><button class="ui-btn" id="call"><i data-ui-icon="phone"></i>Call Marta</button><button class="ui-btn ui-btn--primary" data-demo>New order</button></div></header>
+  <div id="found"></div>
+  <section aria-labelledby="pt"><div class="bar"><h2 id="pt" tabindex="-1"></h2><span class="ui-segment" role="group" aria-label="Show people as" id="view"><button aria-pressed="true" data-value="cards">Cards</button><button aria-pressed="false" data-value="tree">Family tree</button></span></div><div id="people"></div></section>
+  <div class="ui-with-aside">
+    <section aria-labelledby="tt"><div class="bar"><h2 id="tt">All they have together</h2><span class="ui-select ui-select--sm"><select id="by" aria-label="Whose orders"></select></span></div><dl class="ui-stats tot" id="tot"></dl><div id="orders"></div></section>
+    <aside class="side"><section aria-labelledby="lt"><h2 id="lt">Letters</h2><div class="lt" id="letter"></div></section>
+      <section aria-labelledby="pv"><h2 id="pv">Stays private</h2><div id="priv"></div></section></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pm" popover aria-label="Person"></div>
+<dialog class="ui-dialog" id="out" aria-labelledby="out-t"><form class="ui-dialog__in" id="outf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="out-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="na">New address <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="na" autocomplete="off" autofocus></div></div><ul class="p__more" id="out-l" style="font-size:var(--fs-14)"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move out</button></div></form></dialog>
+<dialog class="ui-dialog" id="add" aria-labelledby="add-t"><form id="addf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add a person</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">Name</label><input class="ui-input" id="an" autocomplete="off" autofocus aria-describedby="an-e"><p class="ui-error" id="an-e" hidden>Enter a name</p></div><div class="ui-field"><label class="ui-label" for="ar">Who they are to Marta</label><span class="ui-select"><select id="ar"><option>Son</option><option>Daughter</option><option>Parent</option><option>Shares the home</option></select></span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add person</button></div></form></dialog>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), { icon, toast, money, escape: h } = ui;
+  const seed = () => [
+    { id: 'marta', name: 'Marta Achterberg', ini: 'MA', c: 4, rel: 'Main contact', gen: 1, tel: '0491 570 156', mail: 'marta@achterberg.example', own: false },
+    { id: 'daniel', name: 'Daniel Kovac', ini: 'DK', c: 2, rel: 'Partner', gen: 1, tel: '0491 570 157', mail: 'daniel@achterberg.example', own: false },
+    { id: 'noor', name: 'Noor Achterberg-Kovac', ini: 'NA', c: 3, rel: 'Daughter, 19', gen: 2, tel: '0491 570 158', mail: 'noor@achterberg.example', own: true },
+    { id: 'finn', name: 'Finn Kovac', ini: 'FK', c: 5, rel: 'Son, 9', gen: 2, child: true, own: false },
+    { id: 'ilse', name: 'Ilse Achterberg', ini: 'IA', c: 6, rel: 'Marta’s mother', gen: 0, tel: '(03) 5550 0142', own: false }];
+  const ORD = [['4182', 'Standing desk, oak', 'marta', '21 Dec', 1240, 'Comes Tue 5 January'], ['4127', '2 desk lamps', 'daniel', '20 Nov', 186, 'Delivered'], ['3968', 'Desk and chair for a child', 'marta', '9 Sep', 412, 'To pay by 4 January'], ['3820', 'Armchair with high seat', 'ilse', '2 Jun', 690, 'Delivered']], NOOR = ['4175', 'Private order', 'noor', '18 Dec', 238, 'On its way'];
+  let P = seed(), view = 'cards', by = 'all', one = true, main = 'marta', opened = false, greet = null;
+  const got = (id) => P.find((p) => p.id === id), first = (p) => p.name.split(' ')[0], and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  const face = (p, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${p.c}" aria-hidden="true">${p.ini}</span>`;
+  const grown = () => P.filter((p) => !p.child), inLetter = () => { const l = grown().filter((p) => !p.own); return [...l.filter((p) => p.id === main), ...l.filter((p) => p.id !== main)]; };
+  const rel = (p) => p.id === main ? 'Main contact' : p.id === 'marta' ? 'Partner' : p.rel;
+  function people() {
+    $('#sub').textContent = `${P.length} ${P.length === 1 ? 'person' : 'people'} at 12 Rowan Street, Fitzroy. Customers since May 2019.`;
+    $('#pt').textContent = 'Who lives here'; $('#call').lastChild.textContent = `Call ${first(got(main))}`; $('#view').hidden = P.length < 2;
+    $('#people').innerHTML = view === 'cards' || P.length < 2 ? `<div class="cards">${P.map((p) => `<article class="p">${face(p, '')}<h3>${h(p.name)}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="pm" data-ui-align="end" data-p="${p.id}" aria-label="Change ${h(p.name)}">${icon('more')}</button><p class="p__rel">${h(rel(p))}</p><ul class="p__more">${p.child ? `<li>${icon('user', 'sm')}Reached through ${and(P.filter((x) => x.gen === 1).map(first)) || 'the main contact'}</li>` : `${p.tel ? `<li>${icon('phone', 'sm')}<span class="ui-num">${p.tel}</span></li>` : ''}<li>${icon('mail', 'sm')}<span>${p.own ? 'Gets own letters' : one ? 'Named on the shared letter' : 'Gets own letters'}</span></li>`}${p.id === 'noor' ? `<li>${icon('lock', 'sm')}Orders are private</li>` : ''}</ul></article>`).join('')}<button class="add" data-ui-dialog="add">${icon('user-plus')}Add a person</button></div>`
+      : `<div class="tree"><svg class="lines" aria-hidden="true"></svg>${[0, 1, 2].map((g) => P.filter((p) => p.gen === g)).filter((g) => g.length).map((g) => `<div class="gen">${g.map((p) => `<button class="node" data-ui-menu="pm" data-p="${p.id}" id="n-${p.id}">${face(p)}<span><b>${h(p.name)}</b><small>${h(rel(p))}</small></span></button>`).join('')}</div>`).join('')}</div>`;
+    lines();
+  }
+  function lines() {
+    const t = $('.tree'); if (!t) return; const b = t.getBoundingClientRect(), at = (id) => { const e = $(`#n-${id}`); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top, b: r.bottom - b.top, l: r.left - b.left, r: r.right - b.left, m: r.top - b.top + r.height / 2 }; };
+    const m = at('marta'), d = at('daniel'), i = at('ilse'), kids = P.filter((p) => p.gen === 2).map((p) => at(p.id)).filter(Boolean); let s = '';
+    if (i && m) { const y = (i.b + m.y) / 2; s += `M${i.x} ${i.b}V${y}H${m.x}V${m.y}`; }
+    if (m && d) s += `M${Math.min(m.r, d.r)} ${m.m}H${Math.max(m.l, d.l)}`;
+    const from = m && d ? { x: (m.x + d.x) / 2, y: m.m } : m ?? d; if (from && kids.length) { const y = kids[0].y - 18; s += `M${from.x} ${m && d ? from.y : from.b}V${y}`; kids.forEach((k) => { s += `M${from.x} ${y}H${k.x}V${k.y}`; }); }
+    $('.lines', t).innerHTML = `<path d="${s}"/>`;
+  }
+  function orders() {
+    const rows = [...ORD, NOOR].filter((o) => got(o[2])).sort((a, b) => b[0] - a[0]), list = rows.filter((o) => by === 'all' || o[2] === by), sum = rows.reduce((s, o) => s + o[4], 0);
+    $('#by').innerHTML = `<option value="all">Everybody</option>${P.filter((p) => rows.some((o) => o[2] === p.id)).map((p) => `<option value="${p.id}">${h(first(p))}</option>`).join('')}`; if (by !== 'all' && !got(by)) by = 'all'; $('#by').value = by;
+    $('#tot').innerHTML = `<div class="ui-stat"><dt>Bought this year</dt><dd>${money(sum)}</dd></div><div class="ui-stat"><dt>To pay</dt><dd>${money(got('marta') ? 412 : 0)}</dd></div><div class="ui-stat"><dt>On the way</dt><dd>${rows.filter((o) => /Comes|way/.test(o[5])).length} orders</dd></div>`;
+    $('#orders').innerHTML = list.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>Who</th><th>State</th><th class="is-num">Total</th></tr></thead><tbody>${list.map((o) => { const p = got(o[2]), lock = o[2] === 'noor' && !opened; return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${lock ? 'Private order' : o[2] === 'noor' ? 'Dressing table with mirror' : o[1]}</span><small>${o[0]}, ${o[3]}</small></span></td><td data-m="meta"><span class="ui-row">${face(p, 'xs')}${h(first(p))}</span></td><td data-m="status">${lock ? '<button class="ui-btn ui-btn--sm" data-see>Noor is calling: show</button>' : o[5]}</td><td class="is-num" data-m="end">${money(o[4])}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="ui-muted">Nothing ordered yet.</p>';
+  }
+  function letter() {
+    const l = inLetter(), own = grown().filter((p) => p.own), g = greet ?? `Dear ${and(l.map(first))}`, n = one ? own.length + (l.length ? 1 : 0) : grown().length;
+    $('#letter').innerHTML = grown().length < 2 ? `<p class="ui-muted">One adult, one letter. Nothing to put together.</p>` : `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="one" ${one ? 'checked' : ''}><span class="ui-choice__text"><span>One letter for the household</span><span class="ui-small ui-muted" id="cnt">${n} ${n === 1 ? 'letter' : 'letters'} instead of ${grown().length}</span></span></label>
+      ${one ? `<div class="env" aria-label="Envelope"><small>Harbour Office</small><p class="to">${h(and(l.map((p) => p.name)))}<br>12 Rowan Street<br>Fitzroy VIC 3065</p></div><div class="ui-field"><label class="ui-label" for="gr">Greeting</label><input class="ui-input" id="gr" value="${h(g)}" autocomplete="off"></div>` : ''}${one && own.length ? `<p class="ui-small ui-muted">${and(own.map(first))} gets own letters.</p>` : ''}`;
+    if (!one && $('#cnt')) $('#cnt').textContent = `${grown().length} letters to the same address`;
+    $('#priv').innerHTML = got('noor') ? `<div class="priv">${icon('lock')}<p>${opened ? 'Noor’s order is open for this call. It was written down that you looked.' : 'Noor asked that nobody at home hears about her orders. Marta sees one total, not what it was.'}</p></div>${opened ? '<button class="ui-btn ui-btn--sm" data-hide style="margin-top:10px">Close it again</button>' : ''}` : '<p class="ui-muted">Nothing here is private.</p>';
+  }
+  function draw() { people(); orders(); letter(); }
+  function moveOut(id, to) {
+    const was = P, wm = main, p = got(id); P = P.filter((x) => x.id !== id); if (main === id) main = (P.find((x) => !x.child) ?? P[0]).id; greet = null; opened = false; draw();
+    $('#found').innerHTML = `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${h(p.name)} has a record of ${p.id === 'noor' ? 'her' : 'their'} own now</p><p>${to ? `At ${h(to)}. ` : 'The new address is still missing. '}Own orders went along. The household keeps the rest.</p></div><button class="ui-btn ui-btn--sm" data-back>Undo</button></div>`;
+    $('[data-back]').onclick = () => { P = was; main = wm; $('#found').innerHTML = ''; draw(); $('#pt').focus(); };
+  }
+    let cur = null;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-p]'); if (b) { cur = b.dataset.p; const p = got(cur); $('#pm').innerHTML = `<div class="ui-menu__label">${h(p.name)}</div>${p.child ? '' : `<button class="ui-menu__item" data-a="own">${icon('mail')}<span>${p.own ? 'Put on the shared letter' : 'Send own letters'}</span></button>${cur === main ? '' : `<button class="ui-menu__item" data-a="main">${icon('star')}<span>Make main contact</span></button>`}`}<button class="ui-menu__item" data-a="out" ${P.length < 2 ? 'disabled' : ''}>${icon('arrow-right')}<span>Moved out</span></button>`; }
+    if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
+    if (e.target.closest('[data-see]')) { opened = true; orders(); letter(); $('[data-hide]').focus(); ui.say('Noor’s order is shown'); }
+    if (e.target.closest('[data-hide]')) { opened = false; orders(); letter(); $('[data-see]')?.focus(); }
+    if (e.target.closest('[data-join]')) { P = seed(); $('#found').innerHTML = ''; draw(); $('#pt').focus(); toast('5 people are one household now', { action: 'Undo', onAction: apart }); }
+    if (e.target.closest('[data-not]')) { $('#found').innerHTML = ''; toast('Not asked again for this address'); }
+  }, true);
+  $('#pm').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a, p = got(cur); if (!a) return; ui.hide($('#pm'));
+    if (a === 'own') { p.own = !p.own; greet = null; draw(); $(`[data-p="${cur}"]`)?.focus(); toast(p.own ? `${first(p)} gets own letters` : `${first(p)} is named on the shared letter`); }
+    if (a === 'main') { main = cur; greet = null; draw(); $(`[data-p="${cur}"]`)?.focus(); toast(`${first(p)} is the main contact`); }
+    if (a === 'out') { $('#out-t').textContent = `${first(p)} moved out`; $('#na').value = ''; $('#out-l').innerHTML = [['box', 'Own orders and invoices go along'], ['mail', 'The name comes off the shared letter'], ['link', `Both records still say how they are related`]].map(([i, t]) => `<li>${icon(i, 'sm')}<span>${t}</span></li>`).join(''); ui.open('out'); } });
+  $('#outf').onsubmit = (e) => { e.preventDefault(); const to = $('#na').value.trim(); ui.close('out'); moveOut(cur, to); $('[data-back]').focus(); };
+  $('#addf').onsubmit = (e) => { e.preventDefault(); const n = $('#an').value.trim(); $('#an-e').hidden = !!n; $('#an').toggleAttribute('aria-invalid', false); if (!n) { $('#an').setAttribute('aria-invalid', 'true'); return $('#an').focus(); } const r = $('#ar').value, id = `x${Date.now()}`; P.push({ id, name: n, ini: n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(), c: 1, rel: r === 'Parent' ? 'Marta’s parent' : r, gen: r === 'Parent' ? 0 : r === 'Shares the home' ? 1 : 2, own: true }); $('#an').value = ''; ui.close('add'); draw(); $(`[data-p="${id}"]`)?.focus(); toast(`${n} was added, with own letters`); };
+  $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; people(); }); $('#by').onchange = (e) => { by = e.target.value; orders(); };
+  $('#letter').addEventListener('change', (e) => { if (e.target.id === 'one') { one = e.target.checked; people(); letter(); $('#one').focus(); } if (e.target.id === 'gr') { greet = e.target.value.trim() || null; if (!greet) letter(); } });
+  $('#call').onclick = () => toast(`Calling ${first(got(main))}, ${got(main).tel ?? 'no number yet'}`, { kind: 'info' }); addEventListener('resize', lines);
+  function apart() { P = seed().slice(0, 1); draw(); $('#found').innerHTML = `<div class="ui-alert ui-alert--info">${icon('home')}<div class="ui-alert__body"><p class="ui-alert__title">4 more customers live at this address</p><p>Daniel Kovac, Noor Achterberg-Kovac, Finn Kovac and Ilse Achterberg. You send 4 letters to one door.</p></div><button class="ui-btn ui-btn--sm" data-join>Make one household</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-not>Not related</button></div>`; }
+  document.addEventListener('ui:state', () => { P = seed(); view = ui.state === 'family-tree' ? 'tree' : 'cards'; one = ui.state !== 'separate-letters'; $('#found').innerHTML = ''; [...$('#view').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); draw(); if (ui.state === 'moved-out') moveOut('noor', '4/88 Station Street, Carlton'); if (ui.state === 'same-address') apart(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak lines in your own code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } h1 { font-size: var(--fs-24); line-height: 32px; } h2 { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } h2:focus, h1:focus { outline: 0; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  .ui-page { width: 100%; margin-inline: auto; max-width: 1200px; } .pair { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; } .pair > * { min-width: 0; }
+  .finds { border-top: 1px solid var(--line); } .find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-items: start; } .find:hover { background: var(--wash-1); } .find[aria-current] { background: var(--wash-accent); } .find b { font-weight: var(--fw-medium); } .find small { grid-column: 1 / -1; color: var(--text-muted); font: 400 12px/18px var(--font-mono); overflow-wrap: anywhere; }
+  .det { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); margin-bottom: 6px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .way button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; width: 100%; height: 100%; padding: 10px; text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; align-content: start; } .way button:hover { background: var(--wash-1); } .way button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .way small { grid-column: 2; color: var(--text-muted); font-size: 12px; }
+  .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font: 600 12px/1 var(--font-ui); } .way .is-end .n, .ln.is-weak .n { background: var(--bad); color: var(--surface); }
+  .code { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .code__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font: 500 13px/20px var(--font-mono); overflow-wrap: anywhere; } .code__top .ui-segment { font-family: var(--font-ui); flex: none; }
+  .lines { overflow-x: auto; padding: 8px 0; font: 400 13px/24px var(--font-mono); } .lines > div { min-width: max-content; } .ln { display: grid; grid-template-columns: 28px 36px max-content; padding: 0 16px 0 8px; align-items: center; white-space: pre; } .ln > span:nth-child(2) { color: var(--text-muted); text-align: right; padding-right: 12px; } .ln.is-weak { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .ln.is-at { background: var(--wash-accent); } .ln.is-weak.is-at { background: color-mix(in oklab, var(--bad) 18%, var(--surface)); } .ln.is-add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .ln.is-del { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); }
+  .lines code { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+  .steps { padding-left: 20px; list-style: decimal; } .steps li { padding: 3px 0; } #to-list { display: none; }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } .is-one :is(.left, .ui-pagehead, #no-news) { display: none; } .pair:not(.is-one) .right { display: none; } #to-list { display: inline-flex; justify-self: start; margin-left: -8px; } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .way { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 100%; } .find { padding-block: 14px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="pair" id="pair">
+    <section class="left" aria-label="Weak lines"><div class="ui-spread" style="margin-bottom:12px"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="open">Open</button><button aria-pressed="false" data-value="closed">Closed</button></span><span class="ui-small ui-muted">Worst first</span></div><div class="finds" id="list"></div></section>
+    <section class="right det" id="det" aria-label="The chosen weak line"></section>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No weak lines found</h3><p>412 files were read today at 6:10 am. A new change is read before it goes in.</p></div>
+  <p class="ui-small ui-muted">Example data. The code and the findings are invented.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="why" popover><div class="ui-menu__label">It is no danger, because</div><button class="ui-menu__item" data-why="The input is checked before"><span>The input is checked before</span></button><button class="ui-menu__item" data-why="It only runs in tests"><span>It only runs in tests</span></button><button class="ui-menu__item" data-why="We accept the risk for 90 days"><span>We accept the risk for 90 days</span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  // way: [line, what happens]; the last one is the weak line. fix: [old line numbers, new text for them]
+  const F = [
+    { id: 'sql', lvl: 'High', t: 'Search words become part of a database command', file: 'customers/search.ts', rule: 'CWE-89, SQL injection', by: 'Theo Marchetti, 3 December', harm: 'Somebody who types a quote mark and a command into the search box can read or delete every customer.', from: 35,
+      code: ['export async function search(req, db) {', '  const words = req.query.q;', '  const page = Number(req.query.page) || 1;', '', '  // newest customers first', '  const sql = "SELECT id, name FROM customers"', '    + " WHERE name LIKE \'%" + words + "%\'"', '    + " ORDER BY created DESC LIMIT 50";', '  return db.query(sql);', '}'], way: [[36, 'Comes in', 'What somebody types in the search box'], [41, 'Is glued in', 'Joined to the command as plain text'], [43, 'Runs', 'The database cannot tell them apart']],
+      say: 'Send the words beside the command, not inside it. The database then never reads them as a command.', del: [41, 43], add: { 41: '    + " WHERE name LIKE ?"', 43: '  return db.query(sql, ["%" + words + "%"]);' } },
+    { id: 'path', lvl: 'High', t: 'A file name from the address opens any file', file: 'invoices/download.ts', rule: 'CWE-22, path traversal', by: 'Imogen Kerr, 18 November', harm: 'Somebody who changes the address can download files of the server, not only their invoice.', from: 14,
+      code: ['export function download(req, res) {', '  const name = req.params.file;', '  const full = join(INVOICES, name);', '', '  res.type("application/pdf");', '  res.sendFile(full);', '}'], way: [[15, 'Comes in', 'The last part of the address'], [16, 'Is joined on', '“../” in it leads out of the folder'], [19, 'Is sent', 'Whatever file is there goes out']],
+      say: 'Keep only the last part of the name, so that it cannot lead out of the folder.', del: [16], add: { 16: '  const full = join(INVOICES, basename(name));' } },
+    { id: 'key', lvl: 'High', t: 'A password is written in the code', file: 'mail/send.ts', rule: 'CWE-798, hard-coded credentials', by: 'Malik Osei, 9 October', harm: 'Everybody who can read the code can send mail in our name. It stays in old versions even when the line is deleted.', from: 5,
+      code: ['const mail = connect({', '  host: "smtp.harrow.example",', '  user: "orders",', '  pass: "••••••••••••",', '});'], way: [[8, 'Is written here', 'It never comes in from outside']],
+      steps: ['Give the mail account a new password. The old one is known.', 'Put the new one in the secret store as MAIL_PASS.', 'Read it from there in line 8.'] },
+    { id: 'xss', lvl: 'Medium', t: 'A customer’s note is put into the page as code', file: 'orders/note.tsx', rule: 'CWE-79, cross-site scripting', by: 'Theo Marchetti, 27 November', harm: 'A note with a script in it would run in the browser of whoever opens the order.', from: 21,
+      code: ['export function Note({ order }) {', '  const text = order.note;', '  return (', '    <p innerHTML={text} />', '  );', '}'], way: [[22, 'Comes in', 'The note from the checkout'], [24, 'Is put in', 'The browser reads it as page code']],
+      say: 'Put it in as text. Tags in it are then shown, not run.', del: [24], add: { 24: '    <p>{text}</p>' } },
+    { id: 'err', lvl: 'Low', t: 'The error page shows inner details', file: 'server/errors.ts', rule: 'CWE-209, details in error messages', by: 'Imogen Kerr, 2 September', harm: 'Table names and file paths help somebody who looks for a way in.', from: 9,
+      code: ['app.use((err, req, res, next) => {', '  log(err);', '  res.status(500).send(err.stack);', '});'], way: [[9, 'Goes wrong', 'Any fault in the app'], [11, 'Is sent', 'With the whole inner story']],
+      say: 'Send a plain sentence and a number. The story stays in our log.', del: [11], add: { 11: '  res.status(500).send("Error " + req.id);' } }];
+  let cur, show, at, side, clean, tab;
+  const badge = (l) => `<span class="ui-badge${l === 'High' ? ' ui-badge--bad' : ''}">${l}</span>`, line = (f) => f.way.at(-1)[0];
+  const put = (tab) => F.filter((f) => (tab === 'closed') === !!f.shut);
+  function list() { const l = put(show), n = put('open').length;
+    $('h').textContent = clean ? 'No weak lines in our own code' : `${n} weak ${n === 1 ? 'line' : 'lines'} in our own code`; $('lead').textContent = 'Online shop, main version. 412 files read today, 6:10 am.';
+    $('list').innerHTML = l.map((f) => `<button class="find" data-id="${f.id}"${f === cur ? ' aria-current="true"' : ''}><b>${f.t}</b>${badge(f.lvl)}<small>${f.file}, line ${line(f)}</small>${f.shut || f.pr ? `<span class="ui-small ui-muted" style="grid-column:1/-1">${f.shut || 'Fix waits for a review'}</span>` : ''}</button>`).join('') || `<p class="ui-muted" style="padding:16px 12px">${show === 'open' ? 'Nothing open.' : 'Nothing closed yet.'}</p>`;
+  }
+  function code() { const f = cur, fix = side === 'fix'; let h = '';
+    f.code.forEach((t, i) => { const no = f.from + i, k = f.way.findIndex((w) => w[0] === no), last = k === f.way.length - 1 && k >= 0, del = fix && f.del?.includes(no);
+      h += `<div class="ln${del ? ' is-del' : !fix && last ? ' is-weak' : ''}${!fix && k >= 0 && k === at ? ' is-at' : ''}"><span>${del ? '−' : !fix && k >= 0 ? `<i class="n" style="font-style:normal">${k + 1}</i>` : ''}</span><span>${no}</span><code>${esc(t) || ' '}</code></div>`; if (del) h += `<div class="ln is-add"><span>+</span><span>${no}</span><code>${esc(f.add[no])}</code></div>`; });
+    $('lines').innerHTML = `<div>${h}</div>`; document.querySelectorAll('.way button').forEach((b, i) => b.setAttribute('aria-pressed', !fix && i === at)); }
+  function detail(focus) { const f = cur; if (!f) { $('det').innerHTML = ''; return; } at = -1; side = 'now';
+    $('det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="to-list">${ui.icon('arrow-left')}All weak lines</button><div><div class="meta">${badge(f.lvl)}<span>${f.rule}</span><span>${f.by}</span></div><h2 tabindex="-1" id="t">${f.t}</h2><p style="margin-top:6px;max-width:68ch">${f.harm}</p></div>
+      <div class="code"><div class="code__top"><span>${f.file}, line ${line(f)}</span>${f.del ? '<span class="ui-segment" role="group" aria-label="Code" id="side"><button aria-pressed="true" data-value="now">As it is</button><button aria-pressed="false" data-value="fix">With the fix</button></span>' : ''}</div><div class="lines" id="lines" tabindex="0" role="region" aria-label="Code"></div></div>
+      <div><h3 style="margin-bottom:8px">How it gets there</h3><ol class="way">${f.way.map(([no, a, b], i) => `<li${i === f.way.length - 1 ? ' class="is-end"' : ''}><button data-step="${i}" aria-pressed="false"><span class="n">${i + 1}</span><b>${a}, line ${no}</b><small>${b}</small></button></li>`).join('')}</ol></div>
+      <div><h3 style="margin-bottom:4px">How to fix it</h3>${f.steps ? `<ol class="steps">${f.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : `<p style="max-width:68ch">${f.say}</p>`}</div>
+      <div id="end"></div>`; end(); code(); if (focus) { $('t').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); } }
+  function end() { const f = cur; $('end').innerHTML = f.shut ? `<div class="ui-alert"><div class="ui-alert__body"><p class="ui-alert__title">Closed: ${f.shut}</p><p>By you, today. It opens again if the line changes.</p></div><button class="ui-btn ui-btn--sm" id="again">Open again</button></div>`
+      : f.pr ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Change 318 is ready and waits for a review</p><p>This closes by itself when the change is in and the line is read again.</p></div><button class="ui-btn ui-btn--sm" id="take-back">Take it back</button></div>`
+      : `<div class="acts"><button class="ui-btn ui-btn--primary" id="use">${f.steps ? 'Make a task for these 3 steps' : 'Use this fix'}</button><button class="ui-btn" data-ui-menu="why">No danger here${ui.icon('chevron-down', 'sm')}</button></div>`; }
+  function pick(f, focus) { cur = f; list(); $('pair').classList.toggle('is-one', !!focus); $('pg').classList.toggle('is-one', !!focus); detail(focus); }
+  $('list').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) pick(F.find((f) => f.id === b.dataset.id), true); };
+  $('seg').addEventListener('ui:change', (e) => { show = e.detail.value; cur = put(show)[0]; list(); detail(); });
+  $('det').addEventListener('ui:change', (e) => { side = e.detail.value; at = -1; code(); });
+  $('det').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) { if (side === 'fix') { side = 'now'; $('side').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'now')); } at = at === +b.dataset.step ? -1 : +b.dataset.step; code(); const l = $('lines').querySelector('.is-at'); if (l) { ui.say(`Line ${cur.way[at][0]}`); const r = $('lines').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $('lines').scrollIntoView({ block: 'center' }); } }
+    if (b.id === 'to-list') { $('pair').classList.remove('is-one'); $('pg').classList.remove('is-one'); $('list').querySelector('[aria-current]')?.focus(); }
+    if (b.id === 'use' && !b.getAttribute('aria-busy')) { const f = cur; if (f.steps) { b.outerHTML = '<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Task made</button>'; ui.say('Task made'); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { f.pr = true; list(); if (cur === f) { end(); $('take-back').focus({ preventScroll: true }); } ui.say('Change 318 is ready and waits for a review'); }, 900); }
+    if (b.id === 'take-back') { cur.pr = false; list(); end(); $('use').focus(); } if (b.id === 'again') { const f = cur; f.shut = ''; show = 'open'; seg(); pick(f); $('t').focus(); } });
+  const seg = () => $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === show));
+  $('why').onclick = (e) => { const w = e.target.closest('[data-why]')?.dataset.why; if (!w) return; const f = cur; f.shut = w; ui.hide($('why')); cur = put('open')[0]; list(); if (innerWidth <= 860) { $('pair').classList.remove('is-one'); $('pg').classList.remove('is-one'); } detail(); $('h').focus({ preventScroll: true }); ui.toast('Closed as no danger', { action: 'Undo', ms: 10000, onAction() { f.shut = ''; show = 'open'; seg(); pick(f); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; clean = s === 'nothing-found'; F.forEach((f) => { f.shut = f.pr = ''; }); if (s === 'closed') { F[4].shut = 'It only runs in tests'; F[1].shut = 'The input is checked before'; } if (s === 'fix-in-review') F[0].pr = true; show = s === 'closed' ? 'closed' : 'open'; seg(); $('pair').hidden = clean; $('none').hidden = !clean;
+    if (clean) { list(); return; } pick(s === 'no-ready-fix' ? F[2] : put(show)[0], s !== 'default' && s !== 'closed'); if (s === 'with-the-fix') { side = 'fix'; $('side').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'fix')); code(); } });
+</script>
+</body>
+</html>

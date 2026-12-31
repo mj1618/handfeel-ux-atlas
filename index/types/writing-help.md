@@ -3,8 +3,8 @@
 
 Let someone get help with words or form fields right where they type, and stay in charge of the result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader, writing-help/other-words-for-this, writing-help/my-own-words-list.
-9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback, thesaurus, synonyms, synonym finder, other words, word choice, word swap, synonym menu, custom dictionary, personal dictionary, user dictionary, add to dictionary, ignored words, learned spellings, learned words, words to avoid, house style word list, forget a suggested word.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: writing-help/notes-from-an-ai-reader, writing-help/other-words-for-this, writing-help/fixed-while-you-type, writing-help/my-own-words-list.
+10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: AI writing assistant, help me write, write with AI, rewrite with AI, grammar checker, autocomplete, smart compose, ghost text, AI autofill, inline suggestions, text generator, AI content label, AI feedback on a draft, AI beta reader, AI editor comments, manuscript feedback, draft critique, writing feedback, thesaurus, synonyms, synonym finder, other words, word choice, word swap, synonym menu, custom dictionary, personal dictionary, user dictionary, add to dictionary, ignored words, learned spellings, learned words, words to avoid, house style word list, forget a suggested word, autocorrect, autocorrect options, auto correct, replace as you type, text replacement, automatic corrections, autocorrect exceptions, smart quotes, smart quotes settings, curly quotes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a draft is there and should stay in the writer’s own words, but needs a second pair of eyes: **Notes from an AI reader** (`notes-from-an-ai-reader`). It says what a reader stumbles over and leaves every change to the writer.
 - If the sentence is right, but one word is dull, repeated or not quite it: **Synonym picker (other words for this one)** (`other-words-for-this`). It offers words by meaning and changes only that one. A rewrite would touch the whole passage.
 - If people keep ignoring the same names and trade terms, or a team has words it does not use: **Personal dictionary (my words)** (`my-own-words-list`). Accepted once is accepted for good, and a word to avoid brings its better one along. Add it to underlined corrections.
+- If people make the same slips all day and do not want to press anything: **Autocorrect list and exceptions** (`fixed-while-you-type`). It replaces them by itself from a list they set, and one press takes a change back.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Inline autocomplete | The sentence you type | It offers, you press Tab | A few grey words | Medium: easy to take unread | Says From this listing | Good: button or swipe | High: must answer very fast |
 | Notes from an AI reader | A finished draft | You, by choosing a reader | Notes, one by one | Low: writes no text | It quotes your own words | Good: note follows at bottom | Medium: notes tied to words |
 | Synonym picker (other words for this one) | One word of yours | You press the word | One word in its sentence | None | It gives no facts | Good: card at the bottom | Medium: a good word list |
+| Autocorrect list and exceptions | A finished word | It changes by itself | Marked words, when you like | None | It gives no facts | Good: field, then list | Medium: undo must stay right |
 | AI text attribution | A mixed text | It records by itself | Passages nobody has checked | Low: adds no text | Yes, for each passage | Good: list under the text | High: origin of every letter |
 | Personal dictionary (my words) | Words you added | You, once per word | The list, now and then | None | It gives no facts | Good: list, then text | Medium: works in every field |
 
@@ -70,12 +72,17 @@ Choose who reads your text. That reader leaves notes beside it and never changes
 Double-click a word: other words grouped by meaning. Press one and it takes its place. Best for: Text people care about: adverts, product texts, letters, schoolwork, titles. Avoid when: Whole sentences are the problem (rewrite), or terms must stay the same, as in law and manuals.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/other-words-for-this.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/other-words-for-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/other-words-for-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/other-words-for-this.html)
 
-### 8. AI text attribution (`who-wrote-what`)
+### 8. Autocorrect list and exceptions (`fixed-while-you-type`)
+
+You set what turns into what. It changes as you type, and one press takes it back. Best for: People who type a lot and make the same slips or use the same short forms. Avoid when: Names, codes and part numbers are typed. Switch it off in those fields.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/fixed-while-you-type.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/fixed-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/fixed-while-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/fixed-while-you-type.html)
+
+### 9. AI text attribution (`who-wrote-what`)
 
 Marks which passages you typed, AI wrote or you pasted, and which nobody has checked. Best for: Text somebody answers for: articles, reports, course work, health and legal notes. Avoid when: Private notes and quick messages, or when people would feel watched. In the test: A quiet record beside the text. It does little for the words themselves, but nothing unread can hide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/who-wrote-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/who-wrote-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/who-wrote-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/who-wrote-what.html)
 
-### 9. Personal dictionary (my words) (`my-own-words-list`)
+### 10. Personal dictionary (my words) (`my-own-words-list`)
 
 A list you look after: words to accept, words to avoid with a better one, and what was learned. Best for: People who write names, brands or trade terms every day, and teams with words they never use. Avoid when: Writing is rare, or the checker sits in the browser and keeps its own dictionary.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/my-own-words-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/my-own-words-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/previews/my-own-words-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/writing-help/my-own-words-list.html)
@@ -95,6 +102,7 @@ A list you look after: words to accept, words to avoid with a better one, and wh
 - Praise for everything, or ten notes at once. Three honest ones get done.
 - Synonyms in one long list. “Quiet” with little noise and “quiet” with few people are two different choices.
 - An “Add to dictionary” with no list behind it. A slip added once is then accepted for ever and nobody can find it.
+- Autocorrect that changes a word again after somebody changed it back.
 
 ## Test results
 

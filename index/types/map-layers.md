@@ -4,7 +4,7 @@
 Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: basemap picker, basemap gallery, map type, street or satellite, map style switch, layer list, layer switcher, map layers panel, table of contents, heat map on a map, density map, geo heatmap, location heat map, weather map, rain radar, radar map, storm tracker.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: basemap picker, basemap gallery, map type, street or satellite, map style switch, layer list, layer switcher, map layers panel, table of contents, heat map on a map, density map, geo heatmap, location heat map, weather map, rain radar, radar map, storm tracker, map swipe, swipe map, before and after map, map comparison slider, compare layers, split map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is when the rain comes and when it stops: **Rain radar with a time slider** (`rain-radar-loop`). The map shows it moving, and one sentence says the times for your place.
 - If wind, temperature or rain decides over the next day: **Weather map layers** (`weather-layers`). One kind at a time with numbers at the places, and hours to step through.
 - If areas lie over each other and experts compare them: **Layer list with order and opacity** (`layer-order-and-opacity`). Order and strength let two layers be read at the same time.
+- If people want to see what changed at a place, or a plan beside today: **Compare two maps with a line (before and after)** (`compare-with-a-line`). Both maps stay in place, and the line shows one or the other at the same spot.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Map and satellite switch | Streets or photo | Exactly two | One | One small bar | Bar at the top | Low |
 | Heat map layer | Nothing: it answers | 200 points and more | None | A legend | List moves below | Medium: scale and dots |
 | Rain radar with a time slider | A moment, or play | 2 hours, one place | One to play | A strip below | Strip gets taller | High: pictures over time |
+| Compare two maps with a line (before and after) | How much of each map | Exactly two, same place | One drag | A line and two menus | Good, line stays upright | Medium: two maps in step |
 | Weather map layers | Kind and hour | 3 to 6 kinds, a day | One each | Two bars and a legend | Hours scroll sideways | High: a forecast per point |
 | Layer list with order and opacity | What lies on top | 3 to 10 areas | A drag or a slide | A column beside it | Lower half, or a button | High: drag, keys, undo |
 
@@ -56,12 +58,17 @@ The map glows where many points are close together, and shows single dots close 
 Press play and the rain moves over the map. One sentence says when it reaches you. Best for: Deliveries, building sites, events and sport: work outside in the next two hours. Avoid when: The question is about tomorrow. Radar knows the next hours only.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/rain-radar-loop.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/rain-radar-loop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/rain-radar-loop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/rain-radar-loop.html)
 
-### 6. Weather map layers (`weather-layers`)
+### 6. Compare two maps with a line (before and after) (`compare-with-a-line`)
+
+Two maps of the same place in one frame. Drag the line to see more of one or the other. Best for: Before and after: building work, floods, forests, plans beside today. Avoid when: People compare small things exactly. Lay one over the other and change its strength.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/compare-with-a-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/compare-with-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/compare-with-a-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/compare-with-a-line.html)
+
+### 7. Weather map layers (`weather-layers`)
 
 Choose rain, wind or temperature and an hour. Places on the map show the number. Best for: Planning the next day outside: transport, building, farming, events. Avoid when: Only the next hour of rain matters.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/weather-layers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/weather-layers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/weather-layers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/weather-layers.html)
 
-### 7. Layer list with order and opacity (`layer-order-and-opacity`)
+### 8. Layer list with order and opacity (`layer-order-and-opacity`)
 
 Drag a layer up to put it on top, and slide to let the one below shine through. Best for: Planning, networks, property, environment: people who compare areas on a map. Avoid when: People only turn pins on and off. Order and strength then get in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/layer-order-and-opacity.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/layer-order-and-opacity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/previews/layer-order-and-opacity-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/map-layers/layer-order-and-opacity.html)

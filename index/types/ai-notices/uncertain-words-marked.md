@@ -3,7 +3,7 @@
 
 Doubtful words are shaded in the text. Press one to choose another reading or type it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transcripts, scans turned into text, translations, notes from calls.

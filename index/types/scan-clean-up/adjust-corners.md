@@ -77,6 +77,7 @@ The photo takes the width and the result shows after Done. Handles answer within
 
 - phone: The usual place for it: directly after the photo, with a haptic tick when a corner finds the paper. See [Document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/scan-a-document.md) in File uploads: The camera finds the edges of the paper, straightens each page and makes one PDF.
 - tablet: Photo and result side by side as on a desktop; a pen makes the magnifier optional.
+- Equivalent to [Straighten leaning lines (perspective correction)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/straighten-leaning-lines.md) in Image editors: Walls that lean and shop fronts seen from the side come upright: by itself, by sliders, by corners.
 
 ## Also consider
 

@@ -4,7 +4,7 @@
  "section": "accounting",
  "usefulness": 39,
  "job": "Put money aside for something and see it grow.",
- "summary": "Progress rings, a date forecast, a photo that fills up, buckets, a pot for bills, shared and locked pots.",
+ "summary": "Progress rings, date forecast, a photo that fills up, buckets, interest earned, shared and locked pots.",
  "aka": [
   "savings pots",
   "savings goal progress",
@@ -29,13 +29,21 @@
   "pay bills from a pot",
   "direct debits from a pot",
   "set-aside account",
-  "bill money"
+  "bill money",
+  "interest earned",
+  "interest summary",
+  "savings interest",
+  "accrued interest",
+  "tiered interest rate",
+  "interest paid this year",
+  "interest statement"
  ],
  "tags": [
   "money",
   "banking",
   "goals",
-  "progress"
+  "progress",
+  "interest"
  ],
  "decide": [
   {
@@ -77,6 +85,11 @@
    "if": "Money for rent and other bills keeps getting spent",
    "use": "bills-from-a-pot",
    "because": "Bills are paid from a pot of their own, and it says what to put in each payday."
+  },
+  {
+   "if": "People ask what the bank adds to their savings",
+   "use": "interest-earned",
+   "because": "It shows what is earned so far, the rate for each part of the balance, and the next payment."
   }
  ],
  "compare": {
@@ -152,6 +165,14 @@
     "Bills that pay themselves",
     "Good: list by date",
     "Medium: forecast, direct debits"
+   ],
+   "interest-earned": [
+    "What does the bank add?",
+    "Interest earned this month",
+    "One account",
+    "A sum that grows by itself",
+    "Good: one column",
+    "Low: daily balance and rates"
    ]
   }
  },
@@ -176,7 +197,9 @@
   "A locked pot with no way out in an emergency",
   "A shared pot where anybody can take everything",
   "Confetti at every deposit",
-  "A bills pot that gets the average month, without saying that a quarterly bill comes first"
+  "A bills pot that gets the average month, without saying that a quarterly bill comes first",
+  "One high rate in large type that only holds for a small part of the balance. Show the rate for each part.",
+  "Interest earned shown as if it were already paid. Say when it arrives."
  ],
  "usedIn": [
   "bank-overview-pages",
@@ -186,7 +209,8 @@
   "budgets-forecasts",
   "send-money",
   "meters-gauges",
-  "scheduled-payments"
+  "scheduled-payments",
+  "trend-charts"
  ],
  "sources": [
   {
@@ -274,6 +298,30 @@
    "url": "https://monzo.com/help/budgeting-overdrafts-savings/web-bill-pots",
    "publisher": "Monzo",
    "howUsed": "Choose direct debits and standing orders for a pot; when it runs low, the rest comes from the main account",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How does interest work for Savings Pots?",
+   "url": "https://monzo.com/help/budgeting-overdrafts-savings/how-does-interest-work",
+   "publisher": "Monzo",
+   "howUsed": "Worked out daily, paid on the first of the month, interest section on the pot",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "When is interest paid on Savings Pots?",
+   "url": "https://monzo.com/help/budgeting-overdrafts-savings/when-is-interest-paid",
+   "publisher": "Monzo",
+   "howUsed": "What happens to interest earned so far when a pot is closed",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Interest-bearing accounts",
+   "url": "https://docs.tech.sofi.com/pro/docs/interest-bearing-accounts",
+   "publisher": "SoFi Technology Solutions",
+   "howUsed": "A rate for each slice of the balance, accrued and year-to-date interest, fractions of a cent carried on",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -394,15 +442,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "savings-goals/interest-earned",
+     "as": "alternative"
+    },
+    {
      "ref": "sales-targets/quota-gauge",
      "as": "alternative"
     },
     {
      "ref": "savings-goals/shared-goal",
-     "as": "alternative"
-    },
-    {
-     "ref": "loans-and-credit-scores/loan-servicing-page",
      "as": "alternative"
     }
    ],
@@ -413,6 +461,115 @@
     760
    ],
    "previewPhone": "web/accounting/savings-goals/previews/progress-rings-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "width": "full",
+   "apps": [
+    "banking"
+   ],
+   "id": "interest-earned",
+   "name": "Interest earned",
+   "usefulness": 40,
+   "idea": "Interest so far this month, the rate for each part of the balance, and the next payment.",
+   "bestFor": "Every savings account that pays interest, above all with more than one rate.",
+   "avoidWhen": "The rate is close to zero, or people only care how far a goal is: one line under the balance is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Answers why it is this much",
+     "Shows what more money would earn, step by step",
+     "The year’s total is ready for the tax return"
+    ],
+    "costs": [
+     "Small sums can disappoint",
+     "The next payment is a guess until the month is over"
+    ]
+   },
+   "seenIn": [
+    "Monzo"
+   ],
+   "spec": {
+    "anatomy": [
+     "“Earned so far in December” and the sum in large type, with four more decimals small and grey that count up",
+     "About how much a day, and on what balance",
+     "Next payment: about how much, on which day, and where it goes",
+     "One row for each part of the balance: rate, from and to, your money in it, a bar for how full it is, interest so far",
+     "The rate over the whole balance, and the sum",
+     "Bars by month or by year, with the total as the title",
+     "“Statement for your tax”"
+    ],
+    "flow": [
+     "Open it from the savings account, by pressing the interest line",
+     "Read the sum, the next payment, then the parts",
+     "Switch between months and years; point at a bar for its sum",
+     "Download the statement for a finished year"
+    ],
+    "behaviour": [
+     "Interest is worked out for each day from the balance at the end of that day",
+     "Only the money inside a part gets the rate of that part",
+     "Count up about twice a second. Stand still when motion is reduced or the page is hidden",
+     "Show whole cents rounded down. Fractions go on to the next month",
+     "The next payment assumes that the balance stays, so it says “about”",
+     "Parts without money stay in the list in grey and say how much is missing",
+     "A new rate is announced on top with the day, the old and the new rate, and what it means in dollars",
+     "When the account is closed, say when the interest so far is paid"
+    ],
+    "states": [
+     "Default: two of three parts filled",
+     "By year",
+     "New account: nothing paid yet",
+     "All three rates",
+     "Rate goes down"
+    ],
+    "keyboard": [
+     "Arrows or Tab between By month and By year",
+     "The chart has a table for screen readers"
+    ],
+    "phone": "One column: sum, next payment, parts with the bar under the text, then the chart.",
+    "a11y": [
+     "The counting sum has a name in whole cents that changes only once a cent is full",
+     "Each bar says how full the part is",
+     "Rates are text, not only bar lengths"
+    ],
+    "copy": [
+     "“On the first $5,000”, “From $5,000 to $25,000”, not “Tier 1”",
+     "“Starts with another $16,470.00”",
+     "“About $28.10 on Friday 1 January”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page, opened from the interest line of the account"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Interest this month and the next payment day"
+    }
+   ],
+   "alternatives": [
+    "savings-goals/date-forecast",
+    "savings-goals/progress-rings",
+    "loans-and-credit-scores/loan-servicing-page"
+   ],
+   "states": [
+    "default",
+    "by-year",
+    "new-account",
+    "all-three-rates",
+    "rate-goes-down"
+   ],
+   "height": 960,
+   "linkedFrom": [],
+   "path": "web/accounting/savings-goals/interest-earned.html",
+   "preview": "web/accounting/savings-goals/previews/interest-earned.jpg",
+   "previewSize": [
+    1200,
+    960
+   ],
+   "previewPhone": "web/accounting/savings-goals/previews/interest-earned-phone.jpg"
   },
   {
    "origin": "sourced",
@@ -636,7 +793,12 @@
     "banking",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "tax-returns/set-aside-as-you-earn",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/savings-goals/bills-from-a-pot.html",
    "preview": "web/accounting/savings-goals/previews/bills-from-a-pot.jpg",
    "previewSize": [
@@ -749,15 +911,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "savings-goals/interest-earned",
+     "as": "alternative"
+    },
+    {
      "ref": "savings-goals/locked-until-date",
      "as": "alternative"
     },
     {
-     "ref": "sales-targets/finish-date-forecast",
-     "as": "alternative"
-    },
-    {
-     "ref": "loans-and-credit-scores/minimum-payment-payoff",
+     "ref": "loans-and-credit-scores/which-debt-first",
      "as": "alternative"
     }
    ],
@@ -1232,7 +1394,9 @@
  ],
  "created": "2026-12-31",
  "linkedFrom": [
+  "tax-returns",
   "start-investing",
+  "loans-and-credit-scores",
   "payday-setup"
  ],
  "path": "web/accounting/savings-goals",

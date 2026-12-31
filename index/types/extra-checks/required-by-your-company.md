@@ -3,7 +3,7 @@
 
 After sign-in: what your company asks for, by which day, and a way to do it later until then.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products bought by companies whose IT decides on second steps, passwords or devices.

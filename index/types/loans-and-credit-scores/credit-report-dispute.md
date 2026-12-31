@@ -3,7 +3,7 @@
 
 Every account with its months, late marks in red, and a button to say it is wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Credit files, and people who were refused or see something they do not know
@@ -75,3 +75,4 @@ Months, then figures, then the button. The form is a sheet.
 
 - [Dispute a card payment, by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/card-dispute-by-reason.md) in Claims, disputes and incident reports: Pick the payment, then the reason; the reason decides the questions and the proof.
 - [Claim and dispute status](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-status-tracker.md) in Claims, disputes and incident reports: The title says whose turn it is; below it stand the steps, the days and the money.
+- Alternative to [Pay or contest a fine](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/pay-or-contest-a-fine.md) in Pay an invoice online: Notice number and plate open the photos. Pay the lower sum, or object and have it held.

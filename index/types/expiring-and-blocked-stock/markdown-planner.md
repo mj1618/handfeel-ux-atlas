@@ -3,7 +3,7 @@
 
 Choose a price and see how many packs would still be left on the last day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food and other dated goods where throwing away costs more than a lower price.

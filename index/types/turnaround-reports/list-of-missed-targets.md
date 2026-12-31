@@ -3,7 +3,7 @@
 
 Every case that came too late, how late, and why. The reasons above it add up and filter the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that go through last week’s late cases together and want fewer next week.

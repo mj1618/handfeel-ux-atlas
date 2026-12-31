@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do not call again</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .callbar { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .callbar > .ui-two { flex: 1; min-width: 0; } .callbar__t { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: 1px; }
+  .desk { max-width: 1080px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 56px; align-items: start; }
+  .main { display: grid; gap: 20px; min-width: 0; } .main > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .say { font-size: 28px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .box { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 16px; } .box .ui-alert { margin: 0; }
+  .marks { display: grid; } .marks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .marks svg { color: var(--good); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .side h2, .main h2 { font-size: var(--fs-16); line-height: 24px; } .next li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 12px 0; border-top: 1px solid var(--line); } .side h2 { margin-bottom: 8px; } .next .is-skip > span:first-child { text-decoration: line-through; color: var(--text-muted); } .next .is-now { font-weight: var(--fw-strong); } .next .is-now .q { font-weight: var(--fw-regular); }
+  .nums li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .views { max-width: 1080px; margin: 0 auto; padding: 20px 32px 0; }
+  @media (max-width: 860px) { .callbar { padding: 8px 16px; } .desk { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 40px; } .views { padding: 16px 16px 0; } .views .ui-segment { display: flex; } .views .ui-segment button { flex: 1; } .say { font-size: 22px; line-height: 30px; } .box { padding: 16px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="views"><span class="ui-segment" role="group" aria-label="Where" id="views"><button data-value="call" aria-pressed="true">During the call</button><button data-value="contact" aria-pressed="false">On the contact</button></span></div>
+<main class="desk"><section class="main" id="main"></section><aside class="side"><h2 id="nh">Calls to make</h2><ul class="next" id="next"></ul></aside></main>
+<script>
+// Larkfield Home rings customers whose warranty ends soon. Nadia makes the calls.
+const $ = (id) => document.getElementById(id), E = ui.escape, clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const PEOPLE = [['chris', 'Christopher Abernathy-Wilkinson', 'Toaster, warranty ends 14 January', [['Mobile', '0491 570 156'], ['Work', '0491 570 157']]], ['mei', 'Mei Tanaka', 'Kettle, warranty ends 15 January', [['Mobile', '0491 570 158']]], ['office', 'Abernathy Interiors', 'Two machines, warranty ends 20 January', [['Office', '0491 570 157']]], ['omar', 'Omar Haddad', 'Grinder, warranty ends 21 January', [['Mobile', '0491 570 159']]]].map(([id, name, about, nums]) => ({ id, name, about, nums }));
+let no, view, i, secs, live, log;
+const p = () => PEOPLE[i], blocked = (x) => no && x.nums.some((n) => no.nums.includes(n[1])), same = (x) => x.id === 'chris';
+const SAY = () => no.scope === 'all' ? '“I have taken you off our list. We will not phone you again. Goodbye.”' : '“I have taken you off our list. We will only phone about an order of yours. Goodbye.”';
+function mark() { no = { nums: p().nums.map((n) => n[1]), scope: 'all', at: '2:41 pm' }; draw(true); ui.settle($('main').querySelector('.acts')); ui.toast('Marked: do not call', { action: 'Undo', onAction: () => { no = null; log.shift(); draw(true); } }); }
+function next() { live = false; do i++; while (PEOPLE[i] && blocked(PEOPLE[i])); if (!PEOPLE[i]) i = -1; draw(true); }
+function call() { const x = PEOPLE[i];
+  if (!x) return '<div class="box"><h1 tabindex="-1">All calls made</h1><p>1 person asked not to be called. 1 call was left out because of it.</p></div>';
+  const bar = `<div><h1 tabindex="-1">${E(x.name)}</h1><p class="ui-muted">${x.about}</p></div>`;
+  if (!live) return `${bar}<div class="box">${blocked(x) ? stop(x) : `<p>${x.nums.map((n) => `${n[0]} ${n[1]}`).join('<br>')}</p>`}<div class="acts">${blocked(x) ? '<button class="ui-btn ui-btn--primary" data-do="skip">Next call</button>' : `<button class="ui-btn ui-btn--primary" data-do="ring">${ui.icon('phone')}Call ${x.nums[0][1]}</button><button class="ui-btn ui-btn--ghost" data-do="skip">Skip</button>`}</div></div>`;
+  if (!no || !same(x)) return `${bar}<div class="box"><p class="q"><span class="live"></span>On the line, <span id="clock">${clock(secs)}</span></p><p class="say">“Hello, this is Nadia from Larkfield Home. Your warranty ends soon. May I tell you what you can do?”</p><div class="acts"><button class="ui-btn" data-do="end">End call</button><button class="ui-btn" data-do="no">${ui.icon('bell-off')}Do not call again</button></div></div>`;
+  return `${bar}<div class="box"><p class="q"><span class="live"></span>Say this, then end the call. <span id="clock">${clock(secs)}</span></p><p class="say" id="say">${SAY()}</p><ul class="marks">${x.nums.map((n) => `<li>${ui.icon('check')}<span>${n[0]} ${n[1]}</span><span class="q">Not called again</span></li>`).join('')}</ul>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="orders" ${no.scope === 'orders' ? 'checked' : ''}><span>We may still phone about an order</span></label><div class="acts"><button class="ui-btn ui-btn--primary" data-do="end">End call</button><button class="ui-btn ui-btn--ghost" data-do="undo">Not meant, take it back</button></div></div>`; }
+const stop = () => `<div class="ui-alert ui-alert--warn">${ui.icon('bell-off')}<div class="ui-alert__body"><p class="ui-alert__title">Do not call</p><p>Asked on the phone today at ${no.at}, written down by Nadia. ${no.scope === 'orders' ? 'Calls about an order are allowed.' : ''}</p></div></div>`;
+function contact() { const x = PEOPLE[0], b = blocked(x);
+  return `<div><h1 tabindex="-1">${x.name}</h1><p class="ui-muted">Customer since 2023. ${x.about}</p></div><div class="box">${b ? stop() : ''}<ul class="nums">${x.nums.map((n) => `<li><span class="ui-two"><span>${n[1]}</span><small>${n[0]}</small></span>${b && no.scope === 'all' ? '<span class="q">Not called</span>' : `<button class="ui-btn ui-btn--sm" data-try="${n[1]}">${ui.icon('phone', 'sm')}${b ? 'Call about an order' : 'Call'}</button>`}</li>`).join('')}<li><span class="ui-two"><span>chris@abernathy.example</span><small>Email</small></span><button class="ui-btn ui-btn--sm" data-mail>${ui.icon('mail', 'sm')}Write</button></li></ul>
+    ${b ? `<div class="acts">${no.lift ? '<div class="ui-field" style="flex:1 1 260px"><label class="ui-label" for="lift">How did he ask to be called again?</label><input class="ui-input" id="lift" placeholder="Email of 28 December"></div><button class="ui-btn" style="align-self:end" data-do="lift">Allow calls</button>' : '<button class="ui-btn" data-do="asklift">Allow calls again</button>'}</div>` : `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sw"><span class="ui-choice__text"><span>Do not call</span><span class="q">Every list and the dialler leave him out</span></span></label>`}</div>
+    ${log.length ? `<div><h2>History</h2><ul class="next">${log.map(([a, t]) => `<li><span>${E(a)}</span><span class="q">${t}</span></li>`).join('')}</ul></div>` : ''}`; }
+function draw(focus) { $('main').innerHTML = view === 'call' ? call() : contact(); $('views').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+  $('next').innerHTML = PEOPLE.map((x, n) => { const b = blocked(x), now = n === i; return `<li class="${b && !(now && live) ? 'is-skip' : now ? 'is-now' : ''}"><span>${E(x.name)}</span><span class="q">${b ? (same(x) ? 'Asked not to be called' : `Left out: same number, ${no.nums.find((m) => x.nums.some((k) => k[1] === m))}`) : now && live ? 'On the line' : n < i || i < 0 ? 'Called' : x.nums[0][1]}</span></li>`; }).join('');
+  if (focus) $('main').querySelector('h1').focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset.do;
+  if (d === 'no') { log.unshift(['Asked not to be called again', 'Today, 2:41 pm, on the phone, Nadia']); mark(); } if (d === 'undo') { ui.toast.clear(); no = null; log.shift(); draw(true); }
+  if (d === 'end') { const was = no && same(p()); next(); if (was) ui.toast('Call ended. Every later list leaves him out', { replace: true }); ui.settle($('main')); } if (d === 'skip') next(); if (d === 'ring') { live = true; secs = 0; draw(true); ui.settle($('main')); }
+  if (d === 'asklift') { no.lift = true; draw(); $('lift').focus(); } if (d === 'lift') { const t = $('lift').value.trim(); if (!t) { $('lift').focus(); return ui.toast('Write down how he asked', { kind: 'warn' }); } log.unshift(['Calls allowed again', `Today, 2:55 pm, ${E(t)}, Nadia`]); no = null; draw(true); }
+  if (b.dataset.try) ui.toast(`Calling ${b.dataset.try}`); if ('mail' in b.dataset) ui.toast('That page is not part of this demo', { kind: 'info' }); });
+document.addEventListener('change', (e) => { if (e.target.id === 'orders') { no.scope = e.target.checked ? 'orders' : 'all'; $('say').textContent = SAY(); ui.say(SAY()); } if (e.target.id === 'sw') { no = { nums: PEOPLE[0].nums.map((n) => n[1]), scope: 'all', at: '2:41 pm' }; log.unshift(['Marked: do not call', 'Today, 2:41 pm, on the contact, Nadia']); draw(true); } });
+$('main').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'lift') $('main').querySelector('[data-do=lift]').click(); });
+$('views').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+setInterval(() => { if (live && !window.hf?.paused) { secs++; const c = $('clock'); if (c) c.textContent = clock(secs); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state || 'default'; no = s === 'before' ? null : { nums: ['0491 570 156', '0491 570 157'], scope: 'all', at: '2:41 pm' }; log = no ? [['Asked not to be called again', 'Today, 2:41 pm, on the phone, Nadia']] : []; i = s === 'next-call' ? 1 : s === 'all-called' ? -1 : 0; secs = 24; live = i === 0; view = ['contact', 'allow-again'].includes(s) ? 'contact' : 'call'; if (s === 'allow-again') no.lift = true; draw(); });
+</script>
+</body>
+</html>

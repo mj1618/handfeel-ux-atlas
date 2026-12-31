@@ -3,7 +3,7 @@
 
 Choose the kind of machine and the hours. See the most it can cost and when it stops by itself.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Graphics cards and large machines for training, video, exports and tests

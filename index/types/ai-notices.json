@@ -3,7 +3,7 @@
  "name": "AI warnings and limits",
  "section": "ai",
  "job": "Say how far an AI answer can be trusted, why it failed and what it will not do.",
- "summary": "Disclaimer, error with retry, limit, confidence, marked words, decision explained, abilities, refusal, private chat.",
+ "summary": "Disclaimer, errors, limits, confidence, marked words, reasons, abilities, refusal, private chat, shortened memory.",
  "usefulness": 48,
  "aka": [
   "AI caveat",
@@ -28,7 +28,14 @@
   "explainability panel",
   "right to explanation",
   "adverse action notice",
-  "why was I declined"
+  "why was I declined",
+  "context compaction divider",
+  "conversation compacted",
+  "context summarised",
+  "memory shortened",
+  "memory compressed",
+  "chat summary marker",
+  "the AI forgot"
  ],
  "tags": [
   "ai",
@@ -37,7 +44,8 @@
   "error",
   "limit",
   "confidence",
-  "privacy"
+  "privacy",
+  "memory"
  ],
  "decide": [
   {
@@ -84,6 +92,11 @@
    "if": "A computer decided about a person: a loan, a price, a job, an account",
    "use": "decision-explained",
    "because": "They learn the reasons, what would change them, and how to reach a person."
+  },
+  {
+   "if": "Chats or agent runs get so long that early messages are summed up",
+   "use": "memory-shortened-here",
+   "because": "People see from where the AI only knows a summary, and put a lost fact back."
   }
  ],
  "compare": {
@@ -157,6 +170,13 @@
     "Try, correct, ask a person",
     "Read, it is about them",
     "Large: true reasons, a person"
+   ],
+   "memory-shortened-here": [
+    "From here up, only a summary",
+    "After the chat was full",
+    "Read it, put facts back",
+    "Read when something is forgotten",
+    "Medium: summary and lost facts"
    ]
   }
  },
@@ -187,7 +207,8 @@
   "A “private” chat that keeps a copy somewhere and does not say so.",
   "Turning an ordinary chat into a private one after it has started. What was said is already saved.",
   "A decision without its reasons: “You do not meet our criteria”. Name the facts, the limit and what would change it.",
-  "“Ask a person” that leads to the same computer. A named person has to look, with a day for the answer."
+  "“Ask a person” that leads to the same computer. A named person has to look, with a day for the answer.",
+  "Shortening the memory in silence. People repeat themselves and think the AI is broken."
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -203,7 +224,8 @@
   "ai-permissions",
   "inline-messages",
   "usage-limits",
-  "toasts"
+  "toasts",
+  "ai-mode-controls"
  ],
  "sources": [
   {
@@ -307,6 +329,22 @@
    "url": "https://www.law.cornell.edu/cfr/text/12/1002.9",
    "publisher": "Cornell Legal Information Institute",
    "howUsed": "A refused application has to come with the specific reasons. Basis for naming facts and limits.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Examine traces",
+   "url": "https://www.braintrust.dev/docs/observe/examine-traces",
+   "publisher": "Braintrust",
+   "howUsed": "A divider marks where the context was compacted and opens the details. Basis for memory-shortened-here.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "publisher": "Anthropic",
+   "howUsed": "When the context fills up the conversation becomes a summary, and early instructions can be lost. Basis for memory-shortened-here.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -676,7 +714,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-notices/memory-shortened-here",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-notices/ai-limit-or-other-model.html",
    "preview": "web/ai/ai-notices/previews/ai-limit-or-other-model.jpg",
    "previewSize": [
@@ -1308,6 +1351,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "ai-notices/memory-shortened-here",
+     "as": "alternative"
+    },
+    {
      "ref": "ai-settings/where-the-ai-runs",
      "as": "alternative"
     }
@@ -1319,6 +1366,123 @@
     777
    ],
    "previewPhone": "web/ai/ai-notices/previews/private-ai-chat-phone.jpg"
+  },
+  {
+   "id": "memory-shortened-here",
+   "name": "Line where the AI shortened its memory",
+   "usefulness": 37,
+   "idea": "A line in the chat: above it the AI knows only a summary. Open it to put a lost fact back.",
+   "bestFor": "Long chats and long runs of an agent, where early instructions still matter.",
+   "avoidWhen": "Chats are short. Then the limit is never reached.",
+   "tradeoffs": {
+    "gains": [
+     "Explains why the AI suddenly forgets",
+     "A lost instruction is back in one press",
+     "Nothing disappears from the chat itself"
+    ],
+    "costs": [
+     "What was left out has to be found out by a second look at the text",
+     "One more line in the chat"
+    ]
+   },
+   "seenIn": [
+    "Braintrust (compaction divider)",
+    "Claude Code (compaction into a summary)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Dashed line across the chat, in it a button: “Memory shortened here. Above, the AI knows only a summary”",
+     "Opened: when, how many messages became how many notes",
+     "It still knows: the notes, one fact per row",
+     "Left out: facts from above that are not in the notes, each with Put back",
+     "A field: Something else it must know",
+     "At the top of the chat: how much of it is used"
+    ],
+    "flow": [
+     "The chat is full. A line says that a summary is being made of the first messages",
+     "The line stands there, closed, and the chat goes on below it",
+     "Press it to read what was kept and what was left out",
+     "Put back: the fact moves up to what it still knows, and counts from the next answer",
+     "Ask about a lost fact: the AI says it no longer knows, and offers to put it back. Pressed there, it answers at once"
+    ],
+    "behaviour": [
+     "The messages above stay readable and look as before",
+     "The line stands exactly where the summary ends and never moves",
+     "The list of lost facts comes from a second pass over the old messages: names, numbers, dates, and every sentence that tells the AI what to do",
+     "Instructions (“do not write the discount”) are kept word for word when there is room",
+     "What was put back is marked and can be taken out again. It is never shortened away the next time",
+     "A second shortening adds a new line. The older one becomes plain words",
+     "The AI does not guess about what is above the line"
+    ],
+    "states": [
+     "Default: opened, three facts kept, two left out",
+     "Closed",
+     "A fact put back",
+     "Asked for a lost fact",
+     "Shortening now",
+     "Shortened twice"
+    ],
+    "keyboard": [
+     "Enter or Space on the line: open and close",
+     "Tab: Put back, one after the other",
+     "Enter in the field: add"
+    ],
+    "phone": "The words in the line wrap to two rows. Opened, the same box takes the full width.",
+    "a11y": [
+     "The line is a button with aria-expanded",
+     "It is announced when the memory was shortened",
+     "After Put back the focus goes to the next lost fact"
+    ],
+    "copy": [
+     "“Memory shortened here”, not “Context compacted”",
+     "“You can still read all of them.”",
+     "“I do not know this any more. It was said before the line, and my summary leaves it out.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same line in the chat, opened in place"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "It says once: “I only remember the main points of what we said before”, and asks what must not be lost"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "In a coding agent: a line in the log that opens the summary"
+    }
+   ],
+   "alternatives": [
+    "ai-mode-controls/context-meter",
+    "ai-notices/ai-limit-or-other-model",
+    "ai-notices/private-ai-chat"
+   ],
+   "states": [
+    "default",
+    "closed",
+    "put-back",
+    "fact-lost",
+    "shortening",
+    "shortened-twice"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-notices/memory-shortened-here.html",
+   "preview": "web/ai/ai-notices/previews/memory-shortened-here.jpg",
+   "previewSize": [
+    760,
+    781
+   ],
+   "previewPhone": "web/ai/ai-notices/previews/memory-shortened-here-phone.jpg"
   },
   {
    "id": "uncertain-words-marked",

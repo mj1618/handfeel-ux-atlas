@@ -3,7 +3,7 @@
  "name": "Response time and ageing reports",
  "section": "dashboards",
  "job": "See how long work takes against what was promised, where it stands still, and which cases are late.",
- "summary": "SLA report as share kept, missed list or by team; deal ageing by stage or person; sales cycle.",
+ "summary": "SLA report as share kept, missed list or by team; deal ageing by stage or person; sales cycle; work by step.",
  "usefulness": 26,
  "aka": [
   "SLA report",
@@ -21,7 +21,13 @@
   "pipeline speed report",
   "sales velocity report",
   "sales cycle length",
-  "ageing work in progress"
+  "ageing work in progress",
+  "cumulative flow diagram",
+  "CFD",
+  "bottleneck chart",
+  "work in progress chart",
+  "flow report",
+  "lead time and WIP"
  ],
  "tags": [
   "sla",
@@ -30,7 +36,10 @@
   "support",
   "sales",
   "delivery",
-  "pipeline"
+  "pipeline",
+  "flow",
+  "bottleneck",
+  "kanban"
  ],
  "decide": [
   {
@@ -62,6 +71,11 @@
    "if": "You talk with each salesperson about their open deals",
    "use": "deal-ageing-by-person",
    "because": "One bar for each person shows how much of their money is old, and deals can be handed over."
+  },
+  {
+   "if": "Work passes through steps and you want to see early where it piles up",
+   "use": "cumulative-flow",
+   "because": "A widening band shows the jam weeks before the cases count as late."
   }
  ],
  "compare": {
@@ -114,6 +128,13 @@
     "Total days, the longest stage",
     "Compare source, person, size",
     "Every quarter"
+   ],
+   "cumulative-flow": [
+    "Where does work pile up?",
+    "All cases, day by day",
+    "The band that gets wider",
+    "Follow a day, open a step",
+    "Weekly, in the team"
    ]
   }
  },
@@ -147,7 +168,8 @@
   "sales-signals",
   "date-ranges",
   "dashboard-filters",
-  "digests"
+  "digests",
+  "kanban"
  ],
  "sources": [
   {
@@ -195,6 +217,22 @@
    "url": "https://crms.dreamstechnologies.com/sales-crm/html/lead-conversion-time-report.html",
    "publisher": "CRMS",
    "howUsed": "Average days to convert, share within the promise, and a list of leads with source, dates, days and status.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "View and understand the cumulative flow diagram",
+   "url": "https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-cumulative-flow-diagram/",
+   "publisher": "Atlassian",
+   "howUsed": "Time across, cases up, one area for each status. An area that widens is a bottleneck. Basis for cumulative-flow.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cumulative flow diagram",
+   "url": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow",
+   "publisher": "Microsoft",
+   "howUsed": "How to read work in progress and lead time from the bands. Informed the waiting time in cumulative-flow.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -316,6 +354,10 @@
    "linkedFrom": [
     {
      "ref": "pattern-charts/days-each-item-took",
+     "as": "alternative"
+    },
+    {
+     "ref": "turnaround-reports/cumulative-flow",
      "as": "alternative"
     }
    ],
@@ -552,6 +594,10 @@
    "linkedFrom": [
     {
      "ref": "pattern-charts/days-each-item-took",
+     "as": "alternative"
+    },
+    {
+     "ref": "turnaround-reports/cumulative-flow",
      "as": "alternative"
     }
    ],
@@ -895,6 +941,123 @@
     800
    ],
    "previewPhone": "web/dashboards/turnaround-reports/previews/deal-ageing-by-person-phone.jpg"
+  },
+  {
+   "id": "cumulative-flow",
+   "name": "Cumulative flow diagram",
+   "usefulness": 23,
+   "idea": "Stacked areas of all cases by step. A band that gets wider is where work piles up.",
+   "bestFor": "Support, repairs, returns, software teams: steady work that passes through the same steps",
+   "avoidWhen": "Cases skip steps or go back often. Use ageing by stage.",
+   "tradeoffs": {
+    "gains": [
+     "Shows where work piles up, weeks before it is late",
+     "Work waiting and time taken in one picture",
+     "A steady team looks steady"
+    ],
+    "costs": [
+     "People need a minute to learn to read it",
+     "Single cases disappear in the areas"
+    ]
+   },
+   "seenIn": [
+    "Jira",
+    "Azure DevOps",
+    "Businessmap"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Headline that says the finding: “Work piles up in Waiting for parts”",
+     "Stacked areas over 12 weeks, one per step, the finished ones at the bottom",
+     "A line at one day, and in the chosen band the waiting time as a width",
+     "At the right: the steps with the cases on that day, and how long a case stays",
+     "Below: the cases of the chosen step, longest first"
+    ],
+    "flow": [
+     "Read the headline",
+     "Move over the chart: numbers and times follow the day",
+     "Press a band: its cases are listed below",
+     "Turn off “Show finished cases” to see only the open work"
+    ],
+    "behaviour": [
+     "The areas count cases that have reached a step, so they never fall",
+     "Height of a band: cases in that step. Width: how long they stay",
+     "Near the start and the end the time says “Too early to say”",
+     "The headline is worked out from the data. When nothing grows, it says so"
+    ],
+    "states": [
+     "One step piles up",
+     "Another band chosen",
+     "Only open cases",
+     "Steady: nothing piles up",
+     "No cases yet",
+     "Loading",
+     "Not loaded, with “Try again”"
+    ],
+    "keyboard": [
+     "Left, Right: a day back and on",
+     "Page Up, Page Down: a week",
+     "Up, Down: another band",
+     "Home, End: first and last day"
+    ],
+    "phone": "The chart takes the full width, the steps with their numbers stand below it, and a finger moves the day.",
+    "a11y": [
+     "The chart is a slider that reads out day, step, cases and time",
+     "The same numbers stand in the list beside it",
+     "Bands have names, not only colours"
+    ],
+    "copy": [
+     "Name the step and the size: “56 cases, 13 at the start of November”",
+     "“A case stays 20 days”, not “lead time 20d”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Chart first, steps below, a finger moves the day"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desk"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None. Work for a desk"
+    }
+   ],
+   "alternatives": [
+    "deal-ageing-by-stage",
+    "sla-report",
+    "kanban"
+   ],
+   "states": [
+    "default",
+    "band-chosen",
+    "open-only",
+    "steady",
+    "empty",
+    "loading",
+    "not-loaded"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "support",
+    "projects",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/turnaround-reports/cumulative-flow.html",
+   "preview": "web/dashboards/turnaround-reports/previews/cumulative-flow.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/dashboards/turnaround-reports/previews/cumulative-flow-phone.jpg"
   }
  ],
  "created": "2026-12-31",

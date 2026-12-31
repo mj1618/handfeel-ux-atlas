@@ -3,7 +3,7 @@
 
 Sign up with name and email; the same page later plays the stream and the recording.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free online talks, product demos, trainings and town halls, live or recorded

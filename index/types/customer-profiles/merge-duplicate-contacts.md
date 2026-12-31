@@ -3,7 +3,7 @@
 
 Two contacts side by side: choose between what differs and see the result.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: One pair where both sides hold something worth keeping
@@ -85,7 +85,7 @@ Both columns stay, half the width each, with the label above each row. The two n
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - Alternative to [Data clean-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/clean-up-suggestions.md) in Editable tables: The table finds doubles, odd spellings and gaps itself. Look at each repair, then press Fix.
 - Alternative to [Merge two accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/merge-two-accounts.md) in Joining and moving accounts: Both accounts side by side: pick which detail stays, and see what adds up and what ends.
-- Alternative to [Convert lead](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/convert-lead.md) in Leads and new enquiries: One page turns a lead into a contact, a company and a deal, and links what you have already.
+- Alternative to [Household record](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/household.md): People who share a home are one record: who they are to each other, one total, one letter.
 
 ## Tested by agents, not by people
 

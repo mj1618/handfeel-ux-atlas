@@ -4,7 +4,7 @@
 Tell people that they cannot apply or sign up here, why, and what they can do instead.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: form closed, registration closed, applications closed, deadline passed, no longer accepting responses, form is full, sold out sign-up, waitlist, notify me when it opens, late submission, deadline extension, not eligible page, you cannot use this service, dead end page, kick-out page, ineligible, appeal a decision, request a review, mandatory reconsideration, not available in your country, not available here, region not supported, unsupported region, country blocked, geo-block, geo-blocked, region locked, 451 page, coming soon to your country.
+8 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: form closed, registration closed, applications closed, deadline passed, no longer accepting responses, form is full, sold out sign-up, waitlist, notify me when it opens, late submission, deadline extension, not eligible page, you cannot use this service, dead end page, kick-out page, ineligible, appeal a decision, request a review, mandatory reconsideration, not available in your country, not available here, region not supported, unsupported region, country blocked, geo-block, geo-blocked, region locked, 451 page, coming soon to your country, branch closing, branch closure, branch closure notice, store closing notice, shop closing, office is moving, we have moved, nearest alternative branch, where to go instead.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a rule they cannot change stops them: **Not eligible page: why, and what instead** (`not-eligible-with-alternatives`). It names the rule and their answer, and the nearest thing they can have.
 - If the no comes from records or a judgement that may be wrong: **Not eligible: ask a person to look again** (`ask-for-a-second-look`). They correct the one wrong fact, and a named person decides by a date.
 - If the place is the reason: the service runs in some countries and not in others: **Not available in your country** (`not-in-your-country`). The guess can be corrected on the spot, and people see what works for them today.
+- If a shop, bank or office closes for good or moves, and people still need what they did there: **Branch closing: where to go instead** (`branch-closing-where-to-go`). It answers errand by errand, because the nearest place for cash may not be the one for advice.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Waiting list: leave your email | Full, or no date yet | A turn, or an email | One field | Sending offers in turn | Nobody answers the offer |
 | Full page with other dates that have places | No places left | A place on another day | One choice | Live numbers of places | Last place goes meanwhile |
 | Not available in your country | The country they are in | Something that works, or a date | One choice or one field | Dates and offers per country | The guess is wrong |
+| Branch closing: where to go instead | The place itself closes | The nearest place that does it | One press | Knowing what each place offers | Hours of others change |
 | Not eligible: ask a person to look again | A fact on record | A decision by a date | One fact, maybe proof | A person checks each | Slow, may stay a no |
 | Late application by request | Too late, with a reason | An answer within a day | Three fields | A person decides each | Feels like begging |
 
@@ -56,12 +58,17 @@ Your group is full; pick another one from the list and keep your answers. Best f
 Names the country it takes you to be in, lets you correct it, and says what works there and when it opens. Best for: Shops, banks, courses and apps that start in some countries and add others. Avoid when: The country is only one of several rules: say it on the not eligible page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/not-in-your-country.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/not-in-your-country.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/not-in-your-country-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/not-in-your-country.html)
 
-### 6. Not eligible: ask a person to look again (`ask-for-a-second-look`)
+### 6. Branch closing: where to go instead (`branch-closing-where-to-go`)
+
+The last day and the reason, then for each thing you did there the nearest place that still does it. Best for: Banks, post offices, clinics, shops, libraries and council offices that close or move one of their places. Avoid when: The whole company closes, or only the hours change. A notice at the top of the branch page is then enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/branch-closing-where-to-go.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/branch-closing-where-to-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/branch-closing-where-to-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/branch-closing-where-to-go.html)
+
+### 7. Not eligible: ask a person to look again (`ask-for-a-second-look`)
 
 Every rule with the fact on record. Say which one is wrong, and a named person checks it. Best for: Decisions made by a computer or from old records: credit, benefits, accounts, admissions. Avoid when: The person typed the fact themselves a minute ago: let them change it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/ask-for-a-second-look.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/ask-for-a-second-look.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/ask-for-a-second-look-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/ask-for-a-second-look.html)
 
-### 7. Late application by request (`late-application-request`)
+### 8. Late application by request (`late-application-request`)
 
 Closed, but you can ask. If they say yes, the form opens for you alone until a new date. Best for: Grants, courses, schools and tenders where a person decides on exceptions. Avoid when: The deadline is the law, or thousands would ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/late-application-request.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/late-application-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/previews/late-application-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/closed-or-not-eligible-pages/late-application-request.html)
@@ -78,6 +85,7 @@ Closed, but you can ask. If they say yes, the form opens for you alone until a n
 - No time zone or hour with a deadline that people meet at the last minute.
 - Old pages that still say “opens in March” in June. Tie the text to the date.
 - Guessing the country and giving no way to correct it. Travellers and company networks are guessed wrong.
+- One “nearest branch” for everything. It may not take cash or give advice, so say it for each errand.
 
 ## Often used with it
 

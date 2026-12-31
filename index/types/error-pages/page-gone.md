@@ -3,7 +3,7 @@
 
 Says what was here, who removed it, when and why, and opens what replaced it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people share links to records, files and posts that somebody can delete, and sites that withdraw pages.
@@ -83,3 +83,4 @@ The facts stand under their labels. Buttons full width, the main one first.
 - [Trash with restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
 - [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
 - Alternative to [Form closed page with the next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/form-closed-with-next-date.md) in Closed, full or not eligible: Says that applications are closed, and shows the day they open again, large.
+- Alternative to [Branch closing: where to go instead](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/branch-closing-where-to-go.md) in Closed, full or not eligible: The last day and the reason, then for each thing you did there the nearest place that still does it.

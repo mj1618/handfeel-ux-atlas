@@ -4,7 +4,7 @@
 Choose a seat, desk or room and hold it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: seat map, seat selection, seat picker, seating chart, seating plan, cinema seats, stadium map, plane seats, table booking, best available seats, desk booking, hot desk booking, office map, workspace booking, room booking, meeting room booking, room finder, resource booking, space booking, room display, room panel, door panel, meeting room sign, room booking tablet, room scheduling display, digital door sign.
+10 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: seat map, seat selection, seat picker, seating chart, seating plan, cinema seats, stadium map, plane seats, table booking, best available seats, desk booking, hot desk booking, office map, workspace booking, room booking, meeting room booking, room finder, resource booking, space booking, room display, room panel, door panel, meeting room sign, room booking tablet, room scheduling display, digital door sign, view from seat, seat view, sightline preview, stadium seat view, ticket seat picker with view, obstructed view, restricted view.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person books rooms for others, or wants to see the whole day: **Rooms and hours grid** (`rooms-and-hours-grid`). All rooms and gaps are in one view, and a booking is drawn into a gap.
 - If the room is only one part of a meeting with guests: **Room added in the meeting form** (`room-in-meeting-form`). The room follows the time and the number of people, so nobody books twice.
 - If people stand in front of a room and want to know if they can go in: **Meeting room door screen** (`screen-at-the-door`). One word fills the screen, one press books, and a room nobody checks in to is free again.
+- If the view decides the price, and people fear a bad seat: **View from the seat before you choose** (`view-from-the-seat`). They see the stage from there and read what is in the way.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Area first, then seats | An area and its price | Area, then seats or table | 300 to many thousands | Areas without room go grey | List of areas helps | High: plan for each area |
 | Seat for each traveller | The first person | One seat per person | One vehicle, about 200 | Up to about 9 names | Good, cabin scrolls | High: rules, prices, legs |
 | Meeting room door screen | Standing at the door | How long, or check in | One room | Not asked | Same page from a code | Medium: a device per door |
+| View from the seat before you choose | The plan and a picture | A seat by its view | Up to about 300 | Compare two seats | Good, picture stays on top | High: exact plan or photos |
 
 ## Options
 
@@ -80,6 +82,11 @@ Go through the travellers one by one and give each a seat, for every flight. Bes
 One room fills the screen on the wall: free or taken, until when, and big buttons to book or check in. Best for: Offices, libraries, clinics and schools with shared rooms, where people walk past and need to know at once. Avoid when: People look for a room from their desk: use the free room list. Or the rooms are never short.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/screen-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/screen-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/screen-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/screen-at-the-door.html)
 
+### 10. View from the seat before you choose (`view-from-the-seat`)
+
+Point at a seat and see the stage from there, with a warning when a pillar or a rail is in the way. Best for: Theatres, arenas and halls where the price depends on the view. Avoid when: Every place sees the same, as in a coach or an open office.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/view-from-the-seat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/view-from-the-seat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/previews/view-from-the-seat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/seat-maps/view-from-the-seat.html)
+
 ## Pitfalls
 
 - Free and taken differ only by colour. Add a cross, a filled form or a word.
@@ -98,6 +105,6 @@ One room fills the screen on the wall: free or taken, until when, and big button
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Estate agent, new building and rental manager websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Estate agent, new building and rental manager websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seat-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.json

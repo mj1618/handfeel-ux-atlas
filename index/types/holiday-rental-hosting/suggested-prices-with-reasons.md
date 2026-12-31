@@ -3,7 +3,7 @@
 
 A short list of nights: your price, a better one, and why. Use, change or keep.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosts who do not follow the market, and tools with data about similar places.

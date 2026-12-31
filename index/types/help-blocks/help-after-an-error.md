@@ -3,7 +3,7 @@
 
 When something fails twice, help appears there with a reference for the call.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Steps that fail for reasons outside the page: bank checks, payments, imports, connections

@@ -3,7 +3,7 @@
 
 Squares, dots, columns or isometric lines behind the work, and things jump onto them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens, floor plans, icons, pixel work, maps and diagrams where all sizes come from one measure

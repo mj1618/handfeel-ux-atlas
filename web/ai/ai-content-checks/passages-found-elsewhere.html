@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similarity report: passages found in other texts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1120px; margin-inline: auto; gap: 20px; } .verdict { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .sub { margin-top: 4px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .text { display: grid; gap: 14px; font-size: var(--fs-16); line-height: 30px; overflow-wrap: anywhere; } .text h3 { font-size: var(--fs-16); }
+  .hit { padding: 3px 1px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 17%, var(--surface)); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: underline var(--warn); text-underline-offset: 6px; } .hit:hover, .hit.is-on { background: color-mix(in oklab, var(--warn) 28%, var(--surface)); } .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .no { display: inline-grid; place-content: center; min-width: 18px; height: 18px; margin-right: 4px; padding: 0 4px; border-radius: 9px; background: var(--text); color: var(--surface); font-size: 12px; line-height: 18px; font-weight: var(--fw-strong); vertical-align: 2px; text-decoration: none; } .out { color: var(--text-muted); }
+  .side { position: sticky; top: 24px; display: grid; gap: var(--sp-5); } .side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .src { border-top: 1px solid var(--line); } .src li { border-bottom: 1px solid var(--line); } .src .r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 10px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .src .r:hover { background: var(--wash-1); } .src .r[aria-expanded="true"] { background: var(--wash-accent); } .src .no { margin: 1px 0 0; } .src small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; }
+  .pair { display: grid; gap: 10px; padding: 12px 6px 14px; } .pair blockquote { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 22px; } .pair mark { font-weight: inherit; text-decoration: underline var(--warn); text-underline-offset: 3px; padding: 1px 0; border-radius: 2px; background: color-mix(in oklab, var(--warn) 24%, var(--surface)); color: inherit; } .pair .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .paste .ui-textarea { min-height: 260px; font-size: var(--fs-16); line-height: 26px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { display: contents; } #srcs { order: -1; } #cnt { order: 2; } } @media (max-width: 640px) { .verdict { font-size: var(--fs-24); line-height: 32px; } .src .r { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <h1 class="ui-small ui-muted" style="font-weight:var(--fw-medium)">Similarity report</h1>
+  <form class="paste ui-stack" id="paste" hidden><div class="ui-field"><label class="ui-label" for="src">Text to check</label><textarea class="ui-textarea" id="src" aria-describedby="n"></textarea><p class="ui-help" id="n"></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg">Check text</button></div></form>
+  <p id="busy" class="ui-row" role="status" hidden><span class="ui-spinner" role="img" aria-label="Checking"></span><span>Comparing with web pages, books and your own posts</span></p>
+  <section id="res" class="ui-stack ui-stack--lg"><div class="ui-spread" style="align-items:flex-start"><div style="min-width:0;flex:1 1 300px"><h2 class="verdict" id="v" tabindex="-1"></h2><p class="sub ui-muted" id="s"></p></div><button class="ui-btn" type="button" id="again">Check another text</button></div>
+    <div class="cols"><div class="text" id="text"></div><aside class="side"><section id="srcs"><h2 style="margin-bottom:8px">Found in</h2><ul class="src" id="list"></ul></section><fieldset class="ui-choices" id="cnt"><legend>Count these too</legend>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="c-q"><span class="ui-choice__text"><span>Quotes</span><span class="ui-small ui-muted" id="n-q"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-b"><span class="ui-choice__text"><span>List of sources</span><span class="ui-small ui-muted" id="n-b"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-s"><span class="ui-choice__text"><span>Matches under 8 words</span><span class="ui-small ui-muted" id="n-s"></span></span></label></fieldset></aside></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sh-b"></div></dialog>
+<script>
+{
+  /* The blog post of the other options, here with a quote and a list of sources. The comparison is real: it looks for the same words in the same order in the invented texts below. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const TEXT = `We moved our own packing team to standing desks in March, and two of the eleven asked for their old ones back within a week. The reason was the same both times: the desk was too high. So measure before you buy.
+
+Stand up straight, bend your elbows to a right angle and have somebody measure from the floor to your forearm. That number, minus the keyboard, is your desk height. For Malik, our tallest packer, it was 118 cm, and the cheapest frame we sell stops at 115.
+
+As the Workplace Handbook puts it: “A desk that is too high makes you lift your shoulders, and you feel it by the end of the day.” Start with half an hour at a time.
+
+If you are between two sizes, take the wider frame: ours wobbles less at full height. Many people find that a soft mat under the feet makes standing for longer much easier.
+
+Sources
+Workplace Handbook, 4th edition, chapter 6: Desks and chairs for people who pack and write`;
+  const SRC = [['Tall Order Desks', 'tallorder.example/guide/desk-height', 'Web page, 3 May 2025', 'Finding your height takes a minute. Stand up straight, bend your elbows to a right angle and have somebody measure from the floor to your forearm. Write the number down before you go to the shop.'],
+    ['Workplace Handbook, 4th edition', 'Page 212', 'Book', 'Workplace Handbook, 4th edition, chapter 6: Desks and chairs for people who pack and write. A desk that is too high makes you lift your shoulders, and you feel it by the end of the day. Lower it by two centimetres and try again.'],
+    ['Feet First Blog', 'feetfirst.example/mats', 'Web page, 19 Aug 2026', 'We asked forty shops. Many people find that a soft mat under the feet makes standing for longer much easier. Shoes matter as well.'],
+    ['Bright Office Forum', 'brightoffice.example/t/4410', 'Forum, 2 Feb 2026', 'The chair is fine, but the desk was too high for me, and nobody told me to measure.']].map(([n, where, kind, t], id) => ({ id, n, where, kind, t }));
+  const tok = (t) => [...t.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}]+)*/gu)].map((m) => ({ w: m[0].toLowerCase().replace(/’/g, "'"), a: m.index, b: m.index + m[0].length })), MIN = 4, SMALL = 8; SRC.forEach((s) => { s.k = tok(s.t); });
+  let text, words, hits, off, open, timer;
+  /* the longest run of the same words wins; a word belongs to one source only */
+  function find(t) {
+    words = tok(t); const runs = [], used = Array(words.length).fill(false), refs = t.search(/^\s*(sources|references|bibliography)\s*$/im), q = [...t.matchAll(/[“"«„][^”"»“]+[”"»“]/g)].map((m) => [m.index, m.index + m[0].length]);
+    for (const s of SRC) for (let i = 0; i < words.length; i++) for (let j = 0; j < s.k.length; j++) { if (words[i].w !== s.k[j].w || (i && j && words[i - 1].w === s.k[j - 1].w)) continue; let n = 1; while (i + n < words.length && j + n < s.k.length && words[i + n].w === s.k[j + n].w) n++; if (n >= MIN) runs.push({ s: s.id, i, j, n }); }
+    hits = []; for (const r of runs.sort((a, b) => b.n - a.n)) { if (used.slice(r.i, r.i + r.n).some(Boolean)) continue; used.fill(true, r.i, r.i + r.n); const a = words[r.i].a, b = words[r.i + r.n - 1].b; hits.push({ ...r, a, b, kind: refs >= 0 && a > refs ? 'b' : q.some(([x, y]) => a >= x && b <= y) ? 'q' : r.n < SMALL ? 's' : 'x' }); }
+    hits.sort((a, b) => a.a - b.a).forEach((h, i) => { h.id = i; });
+  }
+  const on = (h) => !off.has(h.s) && (h.kind === 'x' || $(`c-${h.kind}`).checked), counted = () => hits.filter(on), share = (l) => { const n = l.reduce((t, h) => t + h.n, 0) / (words.length || 1) * 100; return n && n < 1 ? 1 : Math.round(n); }, W = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
+  const ranked = () => SRC.map((s) => ({ s, l: counted().filter((h) => h.s === s.id) })).filter((x) => x.l.length).sort((a, b) => share(b.l) - share(a.l));
+  const pair = (s, a) => `<div class="pair">${a.map((x) => { const f = s.k[x.j].a, g = s.k[x.j + x.n - 1].b, from = Math.max(0, s.t.lastIndexOf('. ', f - 3) + 2), e = s.t.indexOf('. ', g + 2), to = e < 0 ? s.t.length : e + 1; return `<blockquote>${from > 2 ? '… ' : ''}${esc(s.t.slice(from > 2 ? from : 0, f))}<mark>${esc(s.t.slice(f, g))}</mark>${esc(s.t.slice(g, to))}</blockquote>`; }).join('')}<p class="ui-small ui-muted">${esc(s.kind)}</p><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-out="${s.id}">Leave this source out</button></div></div>`;
+  function draw() {
+    const l = counted(), p = share(l), r = ranked(), no = new Map(r.map((x, i) => [x.s.id, i + 1]));
+    $('v').textContent = l.length ? `${p}% is also found in other texts` : hits.length ? 'Nothing left that counts' : 'Nothing found in other texts';
+    const skip = hits.filter((h) => !on(h)); $('s').textContent = l.length ? `${W(l.reduce((t, h) => t + h.n, 0))} of ${words.length}, in ${l.length} ${l.length === 1 ? 'passage' : 'passages'}. Read each one: the same words can be a quote, a set phrase or a copy.` : hits.length ? `${skip.length} ${skip.length === 1 ? 'match is' : 'matches are'} left out.` : `${W(words.length)} compared. A text put in other words is not found.`;
+    let h = '', at = 0; const part = (a, b) => esc(text.slice(a, b)); for (const x of hits) { h += part(at, x.a); h += on(x) ? `<span class="hit${open === x.s ? ' is-on' : ''}" role="button" tabindex="0" data-h="${x.id}" aria-label="Passage ${no.get(x.s)}, found in ${esc(SRC[x.s].n)}: ${part(x.a, x.b)}"><span class="no">${no.get(x.s)}</span>${part(x.a, x.b)}</span>` : part(x.a, x.b); at = x.b; } h += part(at);
+    $('text').innerHTML = h.split(/\n\s*\n/).map((x) => `<p>${x.trim().replace(/\n/g, '<br>')}</p>`).join('');
+    $('srcs').hidden = $('cnt').hidden = !hits.length; $('list').innerHTML = r.map(({ s, l: a }, i) => `<li><button type="button" class="r" data-s="${s.id}" aria-expanded="${open === s.id}"><span class="no">${i + 1}</span><span>${esc(s.n)}<small>${esc(s.where)}</small></span><b class="ui-num">${share(a)}%</b></button>${open === s.id ? pair(s, a) : ''}</li>`).join('')
+      + [...off].map((id) => `<li><div class="r" style="cursor:default"><span></span><span class="out">${esc(SRC[id].n)}<small>Left out by you</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-in="${id}">Count it</button></div></li>`).join('');
+    for (const k of ['q', 'b', 's']) { const a = hits.filter((x) => x.kind === k && !off.has(x.s)); $(`n-${k}`).textContent = !a.length ? 'None found' : `${a.length} found, ${share(a)}% of the text`; }
+  }
+  function show(id, from) { open = open === id && from !== 'text' ? null : id; draw(); const b = $('list').querySelector(`[data-s="${id}"]`); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+  /* on a phone the list is far above the passage, so its source comes up from the bottom */
+  function press(h) { const x = hits[+h.dataset.h]; if (innerWidth > 860) return show(x.s, 'text'); $('sh-t').textContent = `Found in ${SRC[x.s].n}`; $('sh-b').innerHTML = `<p class="ui-small ui-muted">${esc(SRC[x.s].where)}</p>${pair(SRC[x.s], [x])}`; ui.open('sheet', h); }
+  $('text').onclick = (e) => { const h = e.target.closest('.hit'); if (h) press(h); }; $('text').onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hit')) { e.preventDefault(); press(e.target); } };
+  function leave(id) { off.add(id); open = null; draw(); $('v').focus(); ui.toast(`${SRC[id].n} is left out`, { action: 'Undo', onAction() { off.delete(id); draw(); } }); }
+  $('sheet').addEventListener('click', (e) => { const o = e.target.closest('[data-out]'); if (o) { ui.close('sheet'); setTimeout(() => leave(+o.dataset.out)); } });
+  $('list').onclick = (e) => { const s = e.target.closest('[data-s]'), o = e.target.closest('[data-out]'), i = e.target.closest('[data-in]'); if (s) { show(+s.dataset.s); if (open !== null && innerWidth > 860) $('text').querySelector('.is-on')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } if (o) leave(+o.dataset.out); if (i) { off.delete(+i.dataset.in); draw(); $('list').querySelector(`[data-s="${i.dataset.in}"]`)?.focus(); } };
+  for (const k of ['q', 'b', 's']) $(`c-${k}`).onchange = () => { draw(); ui.say($('v').textContent); };
+  const view = (id) => ['paste', 'busy', 'res'].forEach((x) => { $(x).hidden = x !== id; }), count = () => { $('n').textContent = `${W(tok($('src').value).length)}`; };
+  $('again').onclick = () => { view('paste'); count(); $('src').focus(); $('src').select(); }; $('src').oninput = count;
+  $('paste').onsubmit = (e) => { e.preventDefault(); if (!$('src').value.trim()) return $('src').focus(); view('busy'); clearTimeout(timer); timer = setTimeout(() => { text = $('src').value.trim(); off = new Set(); open = null; find(text); draw(); view('res'); $('v').focus(); }, 1000); };
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); off = new Set(s === 'source-left-out' ? [0] : []); open = s === 'default' ? 0 : null; text = s === 'nothing-found' ? TEXT.split('\n\n')[0].replace('the desk was too high', 'it was set for somebody taller') : TEXT; for (const k of ['q', 'b', 's']) $(`c-${k}`).checked = s === 'everything-counted'; $('src').value = text; find(text); draw(); view(s === 'checking' ? 'busy' : 'res'); });
+}
+</script>
+</body>
+</html>

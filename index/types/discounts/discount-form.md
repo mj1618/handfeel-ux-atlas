@@ -3,7 +3,7 @@
 
 Fill in the rule on the left; one sentence on the right says what shoppers get.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop. Codes and automatic discounts, made one at a time.

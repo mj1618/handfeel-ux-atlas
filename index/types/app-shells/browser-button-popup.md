@@ -3,7 +3,7 @@
 
 A button in the browser opens a small window that knows the page and offers one action.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buying, saving, looking up or logging something while on other people’s websites.
@@ -88,3 +88,4 @@ Few phone browsers have extensions. There it comes up as a sheet from the browse
 - [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/ongoing-activity-bar.md): A slim bar keeps a call, timer or upload in reach on every page.
 - Alternative to [Web page inside the app (in-app browser)](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/web-page-inside-the-app.md) in Open in app and leaving pages: A link opens over the app, with address, close and Open in browser. Close brings you back.
 - Alternative to [Browser extension side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/browser-side-panel.md): Your tool stands beside every website, follows the page you are on, and keeps what you typed.
+- Alternative to [Mini apps inside your app](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/mini-apps-from-others.md): Small apps by other companies open over your page, under a bar of yours that always closes them.

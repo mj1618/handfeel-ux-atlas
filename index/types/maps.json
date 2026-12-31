@@ -4,7 +4,7 @@
  "section": "data-display",
  "usefulness": 53,
  "job": "Show where things are, and let someone choose, plan or compare by place.",
- "summary": "One address, a list with pins, an area, a route, live positions and shaded regions.",
+ "summary": "One address, a list with pins, an area, a route, live positions, shaded regions, and drawing on the map.",
  "aka": [
   "store locator",
   "map view",
@@ -17,7 +17,13 @@
   "fleet map",
   "choropleth",
   "geographic map",
-  "geofence"
+  "geofence",
+  "map editor",
+  "GIS editor",
+  "draw on map",
+  "feature editor",
+  "polygon drawing tool",
+  "geofence editor"
  ],
  "tags": [
   "map",
@@ -26,7 +32,10 @@
   "list and map",
   "route",
   "live position",
-  "regions"
+  "regions",
+  "draw",
+  "areas",
+  "lines"
  ],
  "decide": [
   {
@@ -58,6 +67,11 @@
    "if": "The question is which region does better, not where a thing is",
    "use": "areas-by-value",
    "because": "Hundreds of pins hide a pattern that 19 shaded districts show."
+  },
+  {
+   "if": "People put many things on the map themselves: points, lines and areas with facts",
+   "use": "draw-and-edit-on-the-map",
+   "because": "One way of drawing for all kinds, and each thing gets its facts straight away."
   }
  ],
  "compare": {
@@ -117,6 +131,14 @@
     "Ranking or table",
     "Figures only, ranking below",
     "Medium"
+   ],
+   "draw-and-edit-on-the-map": [
+    "Points, lines and areas",
+    "Draw, name and correct them",
+    "Kinds, list and facts",
+    "The list and the facts",
+    "Map above, facts below",
+    "High: drawing, undo, checks"
    ]
   }
  },
@@ -162,7 +184,8 @@
   "drawers",
   "trees-reordering",
   "bar-share-charts",
-  "rates-zones"
+  "rates-zones",
+  "map-layers"
  ],
  "sources": [
   {
@@ -295,6 +318,22 @@
    "publisher": "Salesforce",
    "howUsed": "One location, and several with a list of coordinates beside the map.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Editing geometry and attributes",
+   "url": "https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/editing_geometry_attributes.html",
+   "publisher": "QGIS",
+   "howUsed": "Add points, lines and polygons, move corners, undo, and fill in the facts straight after drawing. Basis for draw-and-edit-on-the-map.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Editor",
+   "url": "https://developers.arcgis.com/javascript/latest/references/map-components/components/arcgis-editor/",
+   "publisher": "Esri",
+   "howUsed": "Choose a kind first, then draw it. Informed the list of kinds.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -742,15 +781,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "maps/draw-and-edit-on-the-map",
+     "as": "alternative"
+    },
+    {
      "ref": "store-finders/radius-on-a-map",
      "as": "alternative"
     },
     {
      "ref": "image-labelling/image-map-areas",
-     "as": "alternative"
-    },
-    {
-     "ref": "territory-maps/clickable-region-map",
      "as": "alternative"
     }
    ],
@@ -897,11 +936,11 @@
      "as": "alternative"
     },
     {
-     "ref": "expense-logs/mileage-from-a-map-route",
+     "ref": "maps/draw-and-edit-on-the-map",
      "as": "alternative"
     },
     {
-     "ref": "logistics-screen/dispatch-board-with-map",
+     "ref": "expense-logs/mileage-from-a-map-route",
      "as": "alternative"
     }
    ],
@@ -912,6 +951,126 @@
     578
    ],
    "previewPhone": "web/data-display/maps/previews/stops-in-order-phone.jpg"
+  },
+  {
+   "id": "draw-and-edit-on-the-map",
+   "name": "Draw points, lines and areas on a map",
+   "usefulness": 41,
+   "idea": "Choose a kind of thing, press its corners on the map, fill in its facts and save.",
+   "bestFor": "Closed streets, routes, delivery areas, sites, pipes, fields: many things of several kinds",
+   "avoidWhen": "There is only one area, such as where you deliver. Use the service area.",
+   "tradeoffs": {
+    "gains": [
+     "Points, lines and areas with one way of working",
+     "Facts are asked for while people still know them",
+     "Nothing is public until it is saved"
+    ],
+    "costs": [
+     "Fine work with a finger is hard",
+     "Needs undo, checks and a list from the start"
+    ]
+   },
+   "seenIn": [
+    "ArcGIS",
+    "QGIS",
+    "Google My Maps"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the kinds to draw, each with its sign",
+     "Below: everything on the map as a list, with length or size",
+     "A chosen thing: its facts, size, “Remove corner” and Delete",
+     "On the map: Undo and Redo, and what to do next while drawing",
+     "Bottom left: “Save 3 changes” and Discard"
+    ],
+    "flow": [
+     "Press “Closed area”",
+     "Press each corner, then the first one again",
+     "Give it a name and its facts",
+     "Drag a corner, or a small dot to add one",
+     "Save all changes together"
+    ],
+    "behaviour": [
+     "A point takes one press, a line ends at its last corner, an area at its first",
+     "The next edge follows the pointer",
+     "One drag is one step to undo",
+     "An area whose edge crosses itself cannot be saved, and says so",
+     "A thing without a name is found and opened when saving"
+    ],
+    "states": [
+     "A thing chosen",
+     "Drawing",
+     "Name missing",
+     "Edge crosses itself",
+     "Nothing on the map yet"
+    ],
+    "keyboard": [
+     "Enter on the map: set a corner at the cross",
+     "Backspace: take the last corner back",
+     "Escape: stop drawing, or let go",
+     "Tab to a corner, arrows move it, Shift moves it further",
+     "Delete: take the corner out",
+     "Ctrl or Cmd with Z: undo"
+    ],
+    "phone": "The map stays in the upper half, facts and list below. Corners are 44 px to touch, and Save stays at the bottom.",
+    "a11y": [
+     "Everything on the map is also in the list",
+     "Each corner is a button with its number",
+     "While drawing, the next step is read out",
+     "Kinds differ in shape as well as in colour"
+    ],
+    "copy": [
+     "“Next corner, or press the first one to finish”",
+     "“The edge crosses itself. Move a corner back.”",
+     "“Save 3 changes”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Map above, facts below, large corners"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desk, good with a pen"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None. Work for a desk"
+    }
+   ],
+   "alternatives": [
+    "service-area",
+    "stops-in-order",
+    "map-layers/map-layers-panel",
+    "address-fields"
+   ],
+   "states": [
+    "default",
+    "drawing",
+    "needs-a-name",
+    "crossing",
+    "nothing-yet"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "property",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/maps/draw-and-edit-on-the-map.html",
+   "preview": "web/data-display/maps/previews/draw-and-edit-on-the-map.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/data-display/maps/previews/draw-and-edit-on-the-map-phone.jpg"
   },
   {
    "id": "live-fleet",

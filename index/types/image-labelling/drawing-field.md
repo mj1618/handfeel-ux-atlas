@@ -3,7 +3,7 @@
 
 A field in a form that takes a sketch, on a blank box or on top of a picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Where is the damage, where does it hurt, where should it stand: places and shapes in a form.

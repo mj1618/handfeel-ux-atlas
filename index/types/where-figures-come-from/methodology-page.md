@@ -3,7 +3,7 @@
 
 “How we count”: one page to read, with all rules, sources and known gaps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Published figures, investor and board reports, official statistics

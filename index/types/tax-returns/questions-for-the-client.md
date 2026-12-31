@@ -3,7 +3,7 @@
 
 The client answers short questions, and the list of papers to send grows or shrinks to fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting and bookkeeping firms that collect the same kind of papers from many clients each year.

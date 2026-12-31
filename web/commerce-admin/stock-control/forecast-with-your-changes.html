@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand forecast you can overrule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1080px; margin-inline: auto; padding-bottom: 72px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; } .bar .ui-select { min-width: 0; flex: 0 1 300px; }
+  .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .view { display: grid; gap: 20px; min-width: 0; } .view > * { min-width: 0; }
+  /* one product: months across, on a phone months down */
+  .grid { display: grid; grid-template-columns: 132px repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .grid > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; } .grid span, .grid .cell { padding: 10px 12px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); min-width: 0; }
+  .grid .names span { text-align: left; padding-left: 0; color: var(--text-muted); } .grid .names span:last-child { color: var(--text); font-weight: var(--fw-strong); padding-top: 18px; } .grid .m { font-weight: var(--fw-strong); }
+  .cell { display: grid; gap: 4px; align-content: start; } .cell small, .all small { color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; overflow-wrap: anywhere; }
+  .num { width: 100%; min-width: 0; height: 36px; padding: 0 10px; box-sizing: border-box; text-align: right; font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-md); }
+  .num.is-mine { font-weight: var(--fw-strong); background: var(--wash-accent); border-color: var(--accent); } .num[aria-invalid="true"] { border-color: var(--bad); }
+  .why { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; } .why h2 { font-size: var(--fs-16); line-height: 24px; } .why .ui-row { flex-wrap: wrap; } .why .ui-input { flex: 1 1 200px; }
+  .sum { font-size: var(--fs-16); line-height: 24px; }
+  /* all products */
+  .all tbody td { vertical-align: top; padding-block: 10px; } .all .num { width: 72px; height: 32px; font-size: var(--fs-14); } .all td.is-num small { display: block; margin-top: 4px; } .all .is-pin { min-width: 150px; }
+  .close td b { font-weight: var(--fw-strong); }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: minmax(0, 1fr); } .grid .names { display: none !important; } .grid > div { grid-template-rows: none; grid-template-columns: 44px 1fr 1fr 112px; border-bottom: 1px solid var(--line); align-items: center; }
+    .grid span, .grid .cell { border: 0; padding: 8px 4px; } .grid .m { text-align: left; } .grid [data-n]::before { content: attr(data-n); display: block; font-size: var(--fs-12); color: var(--text-muted); } .num { height: 44px; } .all .num { height: 44px; }
+    .close td[data-l]::before { content: attr(data-l); }
+    .bar > * { flex: 1 1 100% !important; } .bar .ui-segment button { flex: 1; } .why { padding: 16px; } .all .is-pin { min-width: 116px; max-width: 116px; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Demand forecast</h1></div><p class="ui-pagehead__lead">Type over a month when you know more than last year does.</p></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="View" id="views"><button data-value="one" aria-pressed="true">One product</button><button data-value="all" aria-pressed="false">All products</button><button data-value="close" aria-pressed="false">Who was closer</button></span>
+    <span class="ui-select" id="pickw"><select id="pick" aria-label="Product"></select></span></div>
+  <section class="view" id="one"><figure class="ui-chart" id="chart"></figure><div class="grid" id="grid"></div>
+    <div class="why" id="why" hidden><h2 id="whyh" tabindex="-1"></h2><div class="ui-row" id="reasons"></div><div class="ui-row"><input class="ui-input" id="note" aria-label="Note" placeholder="Note, such as who told you"><button class="ui-btn" id="keep">Done</button><button class="ui-btn ui-btn--ghost" id="reset">Back to the forecast</button></div></div>
+    <p class="sum" id="sum" role="status"></p></section>
+  <section class="view" id="all" hidden><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="All products by month"><table class="ui-table ui-table--sticky all"><thead id="allh"></thead><tbody id="allb"></tbody></table></div><p class="q">Your numbers are in bold, with the forecast below them.</p></section>
+  <section class="view" id="close" hidden><p class="sum" id="closes"></p><div class="ui-tablewrap"><table class="ui-table ui-table--reflow close"><thead><tr><th>Changed month</th><th class="is-num">Forecast</th><th class="is-num">You said</th><th class="is-num">Sold</th><th>Closer</th></tr></thead><tbody id="closeb"></tbody></table></div></section>
+</main>
+<script>
+// Pinecone Outdoor Toys, as in the other options. Pieces a month, all places together.
+const $ = (id) => document.getElementById(id), E = ui.escape, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], LONG = ['January', 'February', 'March', 'April', 'May', 'June'];
+const G = [
+  ['BKT', 'Bucket and spade', 'Yellow', 'Larkfield Toys', [82, 70, 57, 39, 26, 22], [86, 73, 60, 41, 28, 23]],
+  ['SKP', 'Skipping rope', '2.4 m', 'Larkfield Toys', [52, 66, 61, 58, 55, 49], [56, 70, 64, 61, 58, 52]],
+  ['WTR', 'Water blaster', '800 ml', 'Brightwater Sports', [74, 58, 38, 17, 8, 5], [78, 60, 40, 18, 9, 6]],
+  ['FTB', 'Football', 'Size 5', 'Brightwater Sports', [24, 29, 36, 38, 35, 31], [25, 31, 38, 40, 37, 33]],
+  ['KTB', 'Box kite', 'Red', 'Larkfield Toys', [21, 22, 27, 33, 30, 24], [22, 24, 29, 35, 32, 25]],
+  ['CHK', 'Pavement chalk', '20 sticks', 'Larkfield Toys', [38, 35, 34, 31, 26, 21], [40, 37, 36, 33, 27, 22]],
+  ['BEM', 'Balance beam and stepping stones', 'Set for nurseries and schools', 'Oakhand Woodcraft', null, [2, 3, 3, 2, 2, 2]]].map(([id, name, ver, sup, last, fc]) => ({ id, name, ver, sup, last, fc }));
+const REASONS = ['Promotion', 'Big order', 'Price change', 'New competitor', 'Something else'];
+const PAST = [['Oct', 'Skipping rope, 2.4 m', 52, 80, 77, 'Big order'], ['Nov', 'Water blaster, 800 ml', 49, 70, 53, 'Promotion'], ['Nov', 'Box kite, Red', 26, 40, 44, 'Promotion'], ['Dec', 'Bucket and spade, Yellow', 71, 90, 88, 'Promotion']];
+let mine = {}, cur = 'BKT', at = null, view = 'one';
+const prod = (id = cur) => G.find((g) => g.id === id), key = (id, i) => id + i, plan = (p, i) => mine[key(p.id, i)]?.n ?? p.fc[i], total = (a) => a.reduce((x, y) => x + y, 0);
+/* 60, +20 and +20% all work; empty means: back to the forecast */
+function read(text, base) { const t = text.replace(/[\s,]/g, ''); if (!t) return base; const m = t.match(/^([+-])?(\d+)(%)?$/); if (!m) return NaN; const v = +m[2], s = m[1] === '-' ? -1 : 1; return Math.max(0, Math.round(m[3] ? base * (m[1] ? 1 + s * v / 100 : v / 100) : m[1] ? base + s * v : v)); }
+const box = (p, i) => `<input class="num" inputmode="text" autocomplete="off" data-p="${p.id}" data-i="${i}" aria-label="${E(p.name)}, your plan for ${LONG[i]}">`;
+function build() {
+  const p = prod(); $('grid').innerHTML = `<div class="names"><span>&nbsp;</span><span>Sold last year</span><span>Forecast</span><span>Your plan</span></div>` + MON.map((m, i) => `<div><span class="m">${m}</span><span data-n="Last year">${p.last ? p.last[i] : 'None'}</span><span data-n="Forecast">${p.fc[i]}</span><div class="cell">${box(p, i)}<small></small></div></div>`).join('');
+  $('allh').innerHTML = `<tr><th class="is-pin">Product</th>${MON.map((m) => `<th class="is-num">${m}</th>`).join('')}</tr>`;
+  $('allb').innerHTML = G.map((g) => `<tr><td class="is-pin"><span class="ui-two ui-two--wrap"><span>${E(g.name)}</span><small>${E(g.ver)}</small></span></td>${MON.map((_, i) => `<td class="is-num">${box(g, i)}<small></small></td>`).join('')}</tr>`).join('');
+  paint();
+}
+/* only texts change here, the fields stay, so undo and the cursor are safe */
+function paint() {
+  document.querySelectorAll('.num').forEach((x) => { const p = prod(x.dataset.p), i = +x.dataset.i, m = mine[key(p.id, i)], v = String(plan(p, i)); if (document.activeElement !== x && x.value !== v) x.value = v; x.classList.toggle('is-mine', !!m); const s = x.nextElementSibling; s.textContent = !m ? '' : x.closest('.all') ? `Forecast ${p.fc[i]}` : m.why || 'No reason yet'; });
+  const p = prod(), all = MON.map((_, i) => plan(p, i)), dif = total(all) - total(p.fc);
+  ui.chart($('chart'), { type: 'line', height: 200, labels: MON, series: [...(p.last ? [{ name: 'Sold last year', values: p.last, colour: 4 }] : []), { name: 'Forecast', values: p.fc, colour: 2 }, { name: 'Your plan', values: all, colour: 1 }] });
+  $('sum').textContent = dif ? `January to June: ${total(all)} pieces instead of ${total(p.fc)}. Orders to ${p.sup} now follow your plan.` : `January to June: ${total(all)} pieces. ${p.last ? 'Nothing changed, orders follow the forecast.' : 'Not sold last year, so the forecast looks at similar products. Check it yourself.'}`;
+}
+function ask(id, i, focus) {
+  at = [id, i]; const p = prod(id), m = mine[key(id, i)]; $('why').hidden = !m; if (!m) return;
+  $('whyh').textContent = `${LONG[i]}: ${m.n} instead of ${p.fc[i]}. Why?`; $('note').value = m.note || '';
+  $('reasons').innerHTML = REASONS.map((r) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${m.why === r}" data-why="${r}">${r}</button>`).join('');
+  $('why').scrollIntoView({ block: 'nearest' }); if (focus) $('reasons').firstChild.focus();
+}
+function change(x) {
+  const p = prod(x.dataset.p), i = +x.dataset.i, k = key(p.id, i), n = read(x.value, p.fc[i]), old = mine[k];
+  x.setAttribute('aria-invalid', isNaN(n)); if (isNaN(n)) return ui.toast('Write a number, +20 or +20%', { kind: 'bad' });
+  if (n === plan(p, i)) { x.value = n; return; }
+  if (n === p.fc[i]) delete mine[k]; else mine[k] = { ...old, n };
+  x.value = n; paint(); if (view === 'one') ask(p.id, i);
+  ui.toast(`${p.name}, ${LONG[i]}: ${n}${n === p.fc[i] ? ', the forecast again' : ''}`, { action: 'Undo', onAction: () => { if (old) mine[k] = old; else delete mine[k]; paint(); x.value = plan(p, i); if (view === 'one') ask(p.id, i); } });
+}
+document.addEventListener('change', (e) => { if (e.target.matches('.num')) change(e.target); if (e.target.id === 'pick') { cur = e.target.value; $('why').hidden = true; build(); } if (e.target.id === 'note' && at) mine[key(...at)].note = e.target.value.trim(); });
+document.addEventListener('focusin', (e) => { if (e.target.matches('.num')) { e.target.select(); if (view === 'one') ask(e.target.dataset.p, +e.target.dataset.i); } });
+document.addEventListener('keydown', (e) => { const x = e.target; if (!x.matches('.num')) return; const all = [...x.closest('.view').querySelectorAll('.num')], n = all.indexOf(x);
+  if (e.key === 'Enter') { e.preventDefault(); const was = plan(prod(x.dataset.p), +x.dataset.i); change(x); if (view === 'one' && mine[key(x.dataset.p, x.dataset.i)] && plan(prod(x.dataset.p), +x.dataset.i) !== was) $('reasons').querySelector('button')?.focus(); else all[n + (view === 'all' ? 6 : 1)]?.focus(); }
+  if (e.key === 'Escape') { x.value = plan(prod(x.dataset.p), +x.dataset.i); x.setAttribute('aria-invalid', 'false'); x.select(); }
+  if (view === 'all' && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); all[n + (e.key === 'ArrowUp' ? -6 : 6)]?.focus(); } });
+$('reasons').onclick = (e) => { const b = e.target.closest('[data-why]'); if (!b) return; const m = mine[key(...at)]; m.why = m.why === b.dataset.why ? '' : b.dataset.why; $('reasons').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.why === m.why)); paint(); };
+const cell = () => $('grid').querySelector(`[data-i="${at[1]}"]`);
+$('keep').onclick = () => { $('why').hidden = true; const n = cell(); $('sum').tabIndex = -1; (n || $('sum')).focus(); $('why').hidden = true; };
+$('note').onkeydown = (e) => { if (e.key === 'Enter') { mine[key(...at)].note = e.target.value.trim(); $('keep').click(); } };
+$('reset').onclick = () => { const x = cell(); x.value = ''; change(x); x.focus(); };
+function show(v) { view = v; ['one', 'all', 'close'].forEach((k) => { $(k).hidden = k !== v; }); $('pickw').hidden = v !== 'one'; $('views').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); if (v === 'one') paint(); }
+$('views').addEventListener('ui:change', (e) => show(e.detail.value));
+$('pick').innerHTML = G.map((g) => `<option value="${g.id}">${E(g.name)}, ${E(g.ver)}</option>`).join('');
+const you = PAST.filter((r) => Math.abs(r[3] - r[4]) < Math.abs(r[2] - r[4])).length;
+$('closes').textContent = `Your changes were closer than the forecast ${you} times out of ${PAST.length}.`;
+$('closeb').innerHTML = PAST.map(([m, p, f, y, s, why]) => { const me = Math.abs(y - s) < Math.abs(f - s); return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${p}</span><small>${m} 2026, ${why.toLowerCase()}</small></span></td><td class="is-num" data-m="meta" data-l="Forecast ">${f}</td><td class="is-num" data-m="meta-end" data-l="You said ">${y}</td><td class="is-num" data-m="end" data-l="Sold "><b>${s}</b></td><td data-m="status">${me ? '<b>You</b>' : 'The forecast'}, ${Math.abs((me ? y : f) - s)} off</td></tr>`; }).join('');
+document.addEventListener('ui:state', () => { const s = ui.state;
+  mine = s === 'no-change' || s === 'new-product' ? {} : { BKT3: { n: 90, why: 'Promotion', note: '' }, SKP1: { n: 100, why: 'Big order', note: 'Sunny Days Preschool' }, FTB4: { n: 30, why: 'New competitor', note: '' } };
+  cur = s === 'new-product' ? 'BEM' : 'BKT'; $('pick').value = cur; $('why').hidden = true; if (s === 'say-why') mine.BKT0 = { n: 120, why: '' }; build(); if (s === 'say-why') ask('BKT', 0);
+  show(s === 'all-products' ? 'all' : s === 'who-was-closer' ? 'close' : 'one'); });
+</script>
+</body>
+</html>

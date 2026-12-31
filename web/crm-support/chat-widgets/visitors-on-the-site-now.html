@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitors on the site now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ol { margin: 0; } ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1216px; margin-inline: auto; padding-bottom: 48px; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px 40px; align-items: start; } .left { display: grid; gap: 12px; min-width: 0; }
+  .ui-table tbody tr { cursor: pointer; } .ui-table tbody tr:hover { background: var(--wash-1); } .ui-table tr.is-cur { background: var(--wash-accent); } .who { min-height: 24px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .ui-table tr.is-gone { color: var(--text-muted); } .ui-table tr.is-gone .who { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .new { justify-self: start; }
+  .side { display: grid; gap: 20px; border-left: 1px solid var(--line); padding-left: 32px; min-height: 560px; align-content: start; } .side h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .side h3 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); margin-bottom: 6px; }
+  .way li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); } .way li:first-child { font-weight: var(--fw-strong); } .way li > :last-child { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hello { display: grid; gap: 10px; } .hello .ui-textarea { min-height: 84px; } .ideas { display: flex; flex-wrap: wrap; gap: 8px; } .ideas .ui-btn { height: auto; min-height: 28px; white-space: normal; text-align: left; padding-block: 4px; } .talk { min-height: 60px; } #back { display: none; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: 0; min-height: 0; } .two.open .left, .two:not(.open) .side { display: none; } .two.open #back { display: inline-flex; justify-self: start; margin-left: -12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Visitors now</h1></div><p class="ui-pagehead__lead">See who is stuck and say hello before they ask.</p></header>
+  <div class="two" id="two"><section class="left" aria-label="Visitors"><div class="ui-figs" role="tablist" aria-label="Which visitors" id="figs"></div><button class="ui-btn ui-btn--sm new" id="new" hidden></button>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Visitor</th><th>Looks at</th><th class="is-num">On this page</th><th class="is-num">Basket</th><th>Talk</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><i data-ui-art="people"></i><h3 id="nh"></h3><p id="np"></p></div><p class="q" id="hid"></p></section>
+    <section class="side" id="side" aria-live="off"></section></div>
+</main>
+<script>
+// Harbour Home, the kitchen shop of the other options, seen by the people who answer. You are Malik.
+const $ = (id) => document.getElementById(id), E = ui.escape, clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const RAW = [
+  ['priya', 'Priya Raghunathan', 'Signed in, 6th visit', 192, 0, '', 'Email from us', [['Order 4182, late', 0], ['Your orders', 14], ['Home', 6]], ['Hi Priya, order 4182 is late, I am sorry. Shall I find out where it is?', 'Hi Priya, can I help with order 4182?']],
+  ['melb', 'Visitor in Melbourne', 'First visit', 281, 189, '', 'Web search: casserole induction', [['Cast iron casserole, 4.7 litres', 0], ['Delivery and returns', 41], ['Cast iron casserole, 4.7 litres', 95], ['Cookware', 38]], ['Hi, the casserole works on induction too. Is there anything you want to know about it?', 'Hi, can I help you choose a size?']],
+  ['syd', 'Visitor in Sydney', '2nd visit', 116, 146, '', 'Typed the address', [['Basket', 0], ['Frying pan, 28 cm', 52], ['Enamel mugs, set of 4', 31]], ['Hi, delivery is free from $80, so yours is free. Any question before you order?']],
+  ['hanna', 'Hanna Lindqvist', 'Signed in, 3rd visit', 74, 69, 'Rosa', 'Web search: whistling kettle', [['Stove-top kettle, 1.6 litres', 0], ['Cookware', 22]], []],
+  ['tom', 'Tom Albrecht', 'Signed in, 11th visit', 58, 0, '', 'Newsletter of 27 December', [['Oak bread board', 0], ['Home', 9]], ['Hi Tom, can I help with the bread board?']],
+  ['bris', 'Visitor in Brisbane', 'First visit', 33, 0, '', 'Web search: tea towels', [['Linen tea towels, set of 3', 0]], ['Hi, can I help with the tea towels?']],
+  ['auck', 'Visitor in Auckland', 'First visit', 21, 0, '', 'Web search: harbour home new zealand', [['Delivery and returns', 0], ['Home', 12]], ['Hi, yes, we deliver to New Zealand in 6 to 9 days.']],
+  ['marg', 'Marguerite Oyelaran-Whitfield', 'Signed in, 2nd visit', 12, 34, '', 'Typed the address', [['Checkout', 0], ['Basket', 18]], ['Hi Marguerite, does everything work at the checkout?']]];
+const LATER = [['perth', 'Visitor in Perth', 'First visit', 8, 0, '', 'Web search: enamel mugs', [['Enamel mugs, set of 4', 0]], ['Hi, can I help with the mugs?']], ['joel', 'Joel Santos', 'Signed in, 4th visit', 5, 0, '', 'Email from us', [['Home', 0]], ['Hi Joel, can I help you find something?']]];
+const make = (r) => { const [id, name, visit, s, basket, by, from, way, ideas] = r; return { id, name, visit, s, basket, by, from, way: way.map((w) => [...w]), ideas, talk: null, gone: false }; };
+const REPLY = { priya: 'Yes please! I need it for New Year’s Eve.', melb: 'Oh good. Is the lid heavy? I have weak wrists.', syd: 'Can it come before Thursday?' };
+const TEST = { all: () => true, basket: (v) => v.basket > 0, long: (v) => v.s >= 90, talk: (v) => v.by || v.talk };
+let V, wait, cur, show, timers = [], write = {};
+const later = (ms, fn) => timers.push(setTimeout(fn, ms)), v1 = () => V.find((v) => v.id === cur), first = (v) => v.name.startsWith('Visitor') ? 'They' : v.name.split(' ')[0];
+const says = (v) => v.gone ? 'Left' : v.by ? `With ${v.by}` : v.talk ? (v.talk.some((m) => !m.me) ? 'With you' : 'Not answered yet') : '';
+function figs() { const F = [['all', 'On the site'], ['long', 'Over 1:30 on a page'], ['basket', 'With a basket'], ['talk', 'In a talk']], on = V.filter((v) => !v.gone); if (!$('figs').children.length) $('figs').innerHTML = F.map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === show}"><b></b><span>${t}</span></button>`).join(''); [...$('figs').children].forEach((b) => { b.firstChild.textContent = on.filter(TEST[b.dataset.value]).length; }); }
+function rows() { figs(); const L = V.filter(TEST[show]);
+  $('rows').innerHTML = L.map((v) => `<tr class="${v.id === cur ? 'is-cur' : ''}${v.gone ? ' is-gone' : ''}" data-id="${v.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="who" data-who="${v.id}" ${v.id === cur ? 'aria-current="true"' : ''}>${E(v.name)}</button><small>${v.visit}</small></span></td><td data-m="meta">${E(v.way[0][0])}</td><td class="is-num" data-m="end" data-t="${v.id}">${v.gone ? '' : clock(v.s)}</td><td class="is-num" data-m="meta-end">${v.basket ? ui.money(v.basket) : ''}</td><td data-m="status">${says(v)}</td></tr>`).join('');
+  $('wrap').hidden = !L.length; $('none').hidden = !!L.length; $('nh').textContent = V.length ? 'Nobody like that now' : 'Nobody is on the site'; $('np').textContent = V.length ? 'The list fills by itself.' : 'New visitors turn up here by themselves. Yesterday at this time there were 6.';
+  $('hid').textContent = V.length ? '3 more people are here. They did not allow this, so you only see the number.' : ''; $('new').hidden = !wait.length; $('new').textContent = `Show ${wait.length} new ${wait.length === 1 ? 'visitor' : 'visitors'}`; }
+function side(focus) { const v = v1(); if (!v) { $('side').innerHTML = V.length ? '<p class="ui-muted">Press a visitor to see the pages and to say hello.</p>' : ''; return; }
+  $('side').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left', 'sm')}Visitors</button><div><h2 tabindex="-1">${E(v.name)}</h2><p class="q">${v.visit}. Came from: ${E(v.from)}</p></div>
+    <div><h3>Pages, newest first</h3><ol class="way">${v.way.map(([p, s], i) => `<li><span>${E(p)}</span><span ${i ? '' : `data-t="${v.id}"`}>${i ? clock(s) : v.gone ? 'Left' : clock(v.s)}</span></li>`).join('')}</ol></div>
+    ${v.gone && !v.talk ? `<p>${first(v)} left the site.${v.name.startsWith('Visitor') ? ' There is no address to write to.' : ' You can still send an email.'}</p>${v.name.startsWith('Visitor') ? '' : '<button class="ui-btn" data-mail style="justify-self:start">Write an email</button>'}` : v.by ? `<p>${v.by} is talking to ${first(v)} already.</p><button class="ui-btn" data-mail style="justify-self:start">Read along</button>` : v.talk ? `<div class="hello"><div class="ui-chat talk" role="log" aria-label="Talk">${v.talk.map((m) => `<div class="ui-bubble ${m.me ? 'ui-bubble--me' : ''}">${E(m.t)}</div>`).join('')}</div>${v.talk.some((m) => !m.me) ? '' : `<p class="q">${first(v)} ${first(v) === 'They' ? 'see' : 'sees'} a small card, once. If it is closed, it does not come back today.</p>`}${v.talk.some((m) => !m.me) ? box(v, 'Answer', 'Send') : '<button class="ui-btn" data-take style="justify-self:start">Take it back</button>'}</div>` : `<div class="hello">${box(v, 'Say hello', 'Start the talk')}${v.ideas.length > 1 ? `<div class="ideas">${v.ideas.slice(1).map((t, i) => `<button class="ui-btn ui-btn--sm" data-idea="${i + 1}">${E(t)}</button>`).join('')}</div>` : ''}</div>`}`;
+  if (focus) $('side').querySelector('h2').focus({ preventScroll: true }); }
+const box = (v, label, go) => `<div class="ui-field"><label class="ui-label" for="msg">${label}</label><textarea class="ui-textarea" id="msg">${E(write[v.id] ?? (v.talk ? '' : v.ideas[0] || ''))}</textarea></div><button class="ui-btn ui-btn--primary" data-send style="justify-self:start">${go}</button>`;
+function choose(id, focus) { cur = id; $('two').classList.add('open'); rows(); side(focus); if (innerWidth <= 900) scrollTo(0, 0); }
+function send() { const v = v1(), t = $('msg').value.trim(); if (!t) return $('msg').focus(); v.talk = [...(v.talk || []), { me: true, t }]; delete write[v.id]; rows(); side(true); ui.settle($('side')); ui.say('Sent');
+  if (v.talk.length === 1) later(4000, () => { if (!v.talk || v.gone) return; v.talk.push({ t: REPLY[v.id] || 'Hi! No, I am fine, thanks.' }); rows(); if (cur === v.id) { side(); $('msg').focus(); } else ui.toast(`${v.name} answered`, { action: 'Open', onAction: () => choose(v.id, true) }); ui.say(`${v.name} answered`); }); }
+document.addEventListener('click', (e) => { const r = e.target.closest('#rows tr'), b = e.target.closest('button'), v = v1(); if (r) return choose(r.dataset.id, innerWidth <= 900); if (!b) return;
+  if (b.id === 'back') { $('two').classList.remove('open'); const w = document.querySelector(`[data-who="${cur}"]`); (w || $('h')).focus(); } if (b.id === 'new') { const n = wait.length; V = wait.concat(V); wait = []; rows(); document.querySelector('.who')?.focus(); ui.say(`${n} added on top`); }
+  if ('send' in b.dataset) send(); if ('take' in b.dataset) { write[v.id] = v.talk[0].t; v.talk = null; rows(); side(); $('msg').focus(); ui.toast('Taken back. The card is gone from the page'); } if (b.dataset.idea) { $('msg').value = v.ideas[b.dataset.idea]; write[v.id] = $('msg').value; $('msg').focus(); } if ('mail' in b.dataset) ui.toast('That page is not part of this demo', { kind: 'info' }); });
+document.addEventListener('input', (e) => { if (e.target.id === 'msg') write[cur] = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'msg' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } const w = e.target.closest('.who'); if (w && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const a = [...document.querySelectorAll('.who')]; a[a.indexOf(w) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+$('figs').addEventListener('ui:change', (e) => { show = e.detail.value; rows(); });
+setInterval(() => { if (!V || window.hf?.paused) return; V.concat(wait).forEach((v) => { if (!v.gone) v.s++; }); V.forEach((v) => { if (!v.gone) document.querySelectorAll(`[data-t="${v.id}"]`).forEach((x) => { x.textContent = clock(v.s); }); }); if (V.length) figs(); }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state || 'default'; timers.forEach(clearTimeout); timers = []; write = {}; V = s === 'nobody' ? [] : RAW.map(make); wait = []; cur = V.length ? 'priya' : ''; show = 'all';
+  if (s === 'not-answered-yet' || s === 'answered') { V[0].talk = [{ me: true, t: V[0].ideas[0] }]; if (s === 'answered') V[0].talk.push({ t: REPLY.priya }); } if (s === 'left-meanwhile') { cur = 'melb'; V[1].gone = true; } if (s === 'taken-by-a-colleague') cur = 'hanna'; if (s === 'new-visitors') wait = LATER.map(make);
+  if (s === 'default') { later(9000, () => { wait = LATER.map(make); rows(); }); later(25000, () => { const v = V.find((x) => x.id === 'bris'); if (v.talk) return; v.gone = true; rows(); if (cur === v.id) side(); }); } $('two').classList.toggle('open', !['default', 'nobody', 'new-visitors'].includes(s)); rows(); side(); });
+</script>
+</body>
+</html>

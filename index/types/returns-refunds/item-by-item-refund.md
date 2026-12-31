@@ -3,7 +3,7 @@
 
 Set how many of each item come back, and the refund adds itself up beside them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop staff refunding orders with several items, discounts, delivery and stock.

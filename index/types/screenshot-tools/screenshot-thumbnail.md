@@ -76,3 +76,4 @@ It is 180 pixels wide, one at a time, with 44 pixel actions. A push to the right
 - [Screenshot toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-toolbar.md): A bar at the bottom: area, window or full screen, picture or film, then Capture.
 - [Screenshot markup editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-markup-editor.md): Draw arrows, boxes, numbers and text on the shot, and blur what is private.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- Alternative to [Preview of what you just copied](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/preview-of-what-you-copied.md) in Copy and paste: After copying, a small card shows what you took. Shorten, crop or send it before you paste.

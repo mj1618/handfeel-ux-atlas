@@ -3,8 +3,8 @@
 
 See why a page did not open, and carry on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: error-pages/page-gone, error-pages/unsupported-browser, error-pages/light-version-when-full.
-9 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page, 410 page, page gone, withdrawn page, content no longer available, this item was deleted, unpublished page, unsupported browser, browser not supported page, outdated browser, update your browser, old browser banner, device not supported, best on desktop, noscript message, wrong account, switch account, signed in with the wrong account, not you, light version, congestion mode, rush hour mode, degraded mode, graceful degradation, essential functions only, simplified home under load, too many users.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: error-pages/page-gone, error-pages/update-required, error-pages/unsupported-browser, error-pages/light-version-when-full, error-pages/turn-your-phone.
+11 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page, 410 page, page gone, withdrawn page, content no longer available, this item was deleted, unpublished page, unsupported browser, browser not supported page, outdated browser, update your browser, old browser banner, device not supported, best on desktop, noscript message, wrong account, switch account, signed in with the wrong account, not you, light version, congestion mode, rush hour mode, degraded mode, graceful degradation, essential functions only, simplified home under load, too many users, update required, forced update, force update, mandatory update, new version needed, minimum version, app too old, please update the app, outdated app, read-only until you update, rotate your phone, rotate your device, turn your device, landscape only, landscape mode required, orientation prompt, window too small, screen too narrow, make the window larger.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people open links to things that somebody deleted, withdrew or replaced: **Removed content page** (`page-gone`). It says that the link is right and the thing is gone, and why. Not tested yet.
 - If the browser, device or screen cannot do what the page needs: **Unsupported browser notice** (`unsupported-browser`). It names what is missing and closes no more than that. Not tested yet.
 - If far more people than usual come at once, and the main job has to go on: **Light version when too many are in** (`light-version-when-full`). It takes away the heavy parts instead of the people.
+- If an old version of your own app would save wrong data or can no longer reach you: **Update required to go on** (`update-required`). It says why, what is safe, and needs one press. Give a date or only reading first where that is safe. Not tested yet.
+- If one screen needs more width than an upright phone or a small window has: **Turn your phone or make the window larger** (`turn-your-phone`). Turning solves it without a press, and people who cannot turn can still go on. Not tested yet.
 
 ## Compare
 
@@ -31,8 +33,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | No-access page: ask or switch account | No right to this page | Menu, account, request form | Switch account, or ask | When the owner answers | Only the note | Medium: needs a named owner |
 | Maintenance page with return time | Whole app closed | Return time and updates | Wait, or use the copy | Yes, checks every minute | Draft kept, saved later | High: runs elsewhere |
 | Removed content page | Deleted, withdrawn or replaced page | Menu, what it was, the reason | Open the replacement, or restore | Yes, once it is restored | Nothing typed yet | Medium: record each deletion |
+| Update required to go on | Your own app is too old | One button, or a bar on top | Update, or go on in the browser | Yes, after the update | Draft kept, opens again | Medium: version check, in-app update |
 | Unsupported browser notice | Old browser, small screen, no camera | All, some or none of it | Update, or go on elsewhere | Yes, after the update | Nothing typed yet | Low: plain page, version list |
 | Light version when too many are in | Too many people at once | Main job, last few records | Do the main job now | Yes, asks before it changes | Not touched | High: second home, load switch |
+| Turn your phone or make the window larger | Screen too narrow, nothing broken | A drawing and one button | Turn it, or go on anyway | Yes, as soon as it fits | Kept while you turn | Low: watch the width |
 
 ## Options
 
@@ -71,15 +75,25 @@ Says until when, what still works, and opens by itself when it is over. Best for
 Says what was here, who removed it, when and why, and opens what replaced it. Best for: Products where people share links to records, files and posts that somebody can delete, and sites that withdraw pages. Avoid when: You do not know whether it ever existed: answer as not found. If the content was private, do not name it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/page-gone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/page-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/page-gone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/page-gone.html)
 
-### 8. Unsupported browser notice (`unsupported-browser`)
+### 8. Update required to go on (`update-required`)
+
+Your app is too old: it says why and what is safe, then has one button. Milder: a date, or only reading. Best for: Phone and desktop apps whose old versions would save wrong data, are unsafe, or no longer reach the server. Avoid when: It is a web page, which is always up to date, or the new version only brings nicer things. Then ask and let people wait.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/update-required.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/update-required.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/update-required-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/update-required.html)
+
+### 9. Unsupported browser notice (`unsupported-browser`)
 
 Says what this browser or screen lacks, how to update, and how to go on elsewhere. Best for: Web apps that need a recent browser, a camera, a big screen or another feature that not everybody has. Avoid when: The page only looks a little different. Then say nothing and let it work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/unsupported-browser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/unsupported-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/unsupported-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/unsupported-browser.html)
 
-### 9. Light version when too many are in (`light-version-when-full`)
+### 10. Light version when too many are in (`light-version-when-full`)
 
 Everybody gets in: the main job works on a plain page, the rest is left out until a time it names. Best for: Rush hours that you know: pay day, a sale, enrolment, the evening before a deadline. Avoid when: The main job itself is what is overloaded: people have to queue, or wait for the return time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/light-version-when-full.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/light-version-when-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/light-version-when-full-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/light-version-when-full.html)
+
+### 11. Turn your phone or make the window larger (`turn-your-phone`)
+
+A drawing shows the turn, the page opens by itself once it fits, and you can go on anyway. Best for: The few screens that need width: two lists side by side, a wide plan, a signature, a game, a slide. Avoid when: The page can be laid out for an upright phone. Nearly every page can, and then it should be.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/turn-your-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/turn-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/previews/turn-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/error-pages/turn-your-phone.html)
 
 ## Pitfalls
 
@@ -100,6 +114,8 @@ Everybody gets in: the main job works on a plain page, the rest is left out unti
 - “Page not found” for something that somebody deleted on purpose. People then think their link is wrong and look for it.
 - Blocking a browser by its name. Test for the feature that is missing, or a newer browser is turned away.
 - Taking parts away in a rush without a word. People think that their data is gone.
+- Stopping an old app in the middle of a form. Keep the draft first, then ask for the update.
+- “Rotate your device” with no other way. Some phones are fixed in a holder.
 
 ## Test results
 
@@ -130,6 +146,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=error-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.json

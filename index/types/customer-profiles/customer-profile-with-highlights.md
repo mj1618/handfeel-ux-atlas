@@ -3,7 +3,7 @@
 
 Name on top, then what is open now, then the history with details beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: The page behind every customer name in a shop admin, CRM, booking or support product

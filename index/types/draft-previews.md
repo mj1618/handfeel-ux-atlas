@@ -4,7 +4,7 @@
 See unpublished work as readers will, on each device, and what to fix before it goes live.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: draft preview, preview page, page preview, live preview, share preview, preview link, secret link, device preview, mobile preview, responsive preview, breakpoints, viewport switcher, content score, SEO score, readability score, content grader, writing checker, clickable prototype, prototype player, prototype preview, click-through, click dummy, presentation view, play mode, hotspots, interactive mockup, colour blindness preview, color blindness simulator, vision simulation, colour vision deficiency, CVD simulator, deuteranopia, protanopia, tritanopia, accessibility preview.
+10 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: draft preview, preview page, page preview, live preview, share preview, preview link, secret link, device preview, mobile preview, responsive preview, breakpoints, viewport switcher, content score, SEO score, readability score, content grader, writing checker, clickable prototype, prototype player, prototype preview, click-through, click dummy, presentation view, play mode, hotspots, interactive mockup, colour blindness preview, color blindness simulator, vision simulation, colour vision deficiency, CVD simulator, deuteranopia, protanopia, tritanopia, accessibility preview, e-book preview, ebook preview, reflow preview, EPUB preview, Kindle preview, e-reader preview, book preview on devices.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the text is too long or too stiff to read: **Marks in the text while writing** (`marks-in-the-text`). It shows the exact sentence and offers a shorter one.
 - If the screens are only drawn, and you want to know whether people find the way: **Clickable prototype** (`clickable-prototype`). They press through it as if it were built, before a line of code exists.
 - If the page says something with colour: status, charts, maps, links: **Colour blindness preview** (`as-others-see-the-colours`). It shows which colours look the same to others, and what to add.
+- If the text becomes an e-book, and readers choose their own text size: **E-book preview on different readers** (`book-on-different-readers`). Its pages break anew on every reader. It lists the ones that break badly and mends them.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Marks in the text while writing | Your text, with marks | Yes, after a pause | Long, stiff, unclear sentences | No | Good, suggestions below | High: marks in an editor |
 | Colour blindness preview | The page in other colours | No, afterwards | Colours that look the same | No | One page, switch to original | Medium: filter easy, pairs harder |
 | Clickable prototype | Drawn screens in a phone | No, once they are linked | Where people press wrong | Yes, by link or in a test | Fills the screen, without a frame | Medium: links between screens |
+| E-book preview on different readers | One book on three readers | No, afterwards | Pages that break badly | No | One reader at a time | High: flow and check pages |
 
 ## Options
 
@@ -80,6 +82,11 @@ The page as people with other colour vision see it, and which colours can no lon
 Drawn screens in a phone frame that you press through; places that work light up. Best for: Testing a new flow with five people, or showing it to a client before it is built. Avoid when: The page already exists: then show the real page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/clickable-prototype.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/clickable-prototype.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/clickable-prototype-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/clickable-prototype.html)
 
+### 10. E-book preview on different readers (`book-on-different-readers`)
+
+See the same book on phone, e-reader and tablet, in any text size, with bad page breaks listed. Best for: Publishing tools and writing apps that make EPUB or Kindle books with headings, tables and pictures. Avoid when: The book has fixed pages, such as a picture book or a PDF. Then the page is the same everywhere.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/book-on-different-readers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/book-on-different-readers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/previews/book-on-different-readers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/draft-previews/book-on-different-readers.html)
+
 ## Pitfalls
 
 - A preview that is not the real page: other fonts, other widths, no menu. Render it with the code of the live site.
@@ -95,9 +102,10 @@ Drawn screens in a phone frame that you press through; places that work light up
 - Blocking publication because of a style rule. Ask once, then let people decide.
 - A prototype that does nothing on a wrong press and gives no hint. People think it is broken and stop.
 - A colour preview that only tints the page. Name the pairs that can no longer be told apart.
+- Checking a book at one text size. Readers pick their own, and every page breaks elsewhere.
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Browser developer tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md), [App screen design tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-screen-design.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Browser developer tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools.md), [App screen design tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-screen-design.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=draft-previews. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.json

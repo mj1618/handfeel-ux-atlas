@@ -3,7 +3,7 @@
   "name": "Purchase requests and suppliers",
   "section": "accounting",
   "job": "Ask to buy, get a yes, know the supplier and chase what is late.",
-  "summary": "Purchase request form, item catalogue, budget approval, suppliers list and late order chasing.",
+  "summary": "Request form, item catalogue, the supplier’s own shop, budget approval, suppliers list and late orders.",
   "usefulness": 46,
   "aka": [
     "purchase requisition",
@@ -44,7 +44,16 @@
     "vendor portal",
     "order acknowledgement",
     "confirm delivery date",
-    "vendor collaboration"
+    "vendor collaboration",
+    "punch-out catalogue",
+    "punchout",
+    "punch-out",
+    "buy from supplier shop",
+    "external catalogue",
+    "supplier web shop",
+    "cXML",
+    "OCI",
+    "return cart to requisition"
   ],
   "tags": [
     "purchasing",
@@ -53,7 +62,9 @@
     "suppliers",
     "vendors",
     "reminders",
-    "delivery dates"
+    "delivery dates",
+    "punch-out",
+    "catalogue"
   ],
   "decide": [
     {
@@ -90,6 +101,11 @@
       "if": "Suppliers do answer, but by phone and email all over the place",
       "use": "supplier-confirmation-page",
       "because": "They give the date themselves through a link, without an account."
+    },
+    {
+      "if": "One supplier has thousands of items, or items people put together themselves",
+      "use": "shop-at-the-supplier",
+      "because": "Their shop stays up to date by itself, and your approval still comes before the order."
     }
   ],
   "compare": {
@@ -157,6 +173,14 @@
         "A safe link per supplier",
         "Made for it",
         "Medium"
+      ],
+      "shop-at-the-supplier": [
+        "Anybody who needs something",
+        "Can I shop there directly?",
+        "The supplier sells thousands of items",
+        "A link to the supplier’s shop",
+        "Fair: their shop decides",
+        "High: a link per supplier"
       ]
     }
   },
@@ -179,7 +203,8 @@
     "Overwriting the promised day with the new one. Then nobody sees that the supplier is always late.",
     "A supplier entered twice under slightly different names.",
     "Changing a bank account because an email said so. Always call the number you already have.",
-    "Making suppliers sign up before they can answer one question."
+    "Making suppliers sign up before they can answer one question.",
+    "A supplier shop that looks as if it ordered. Say on top the whole time that nothing is ordered here."
   ],
   "usedIn": [
     "accounting-screen",
@@ -192,7 +217,8 @@
     "stock-control",
     "budgets-forecasts",
     "reminders",
-    "customer-lists"
+    "customer-lists",
+    "baskets"
   ],
   "sources": [
     {
@@ -283,6 +309,14 @@
       "product": "Odoo",
       "howUsed": "A tick that asks the supplier by email to confirm the day, and an expected arrival worked out from the usual lead time. Informed the question before the due day in reminder-log.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Set up an external catalog for PunchOut e-procurement",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-external-catalog-for-punchout",
+      "publisher": "Microsoft",
+      "howUsed": "From the requisition to the vendor’s site and back with the basket; no order is placed there",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1037,6 +1071,109 @@
         "logistics",
         "commerce"
       ]
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "accounting",
+        "logistics"
+      ],
+      "id": "shop-at-the-supplier",
+      "name": "Shop at the supplier, basket comes back",
+      "usefulness": 33,
+      "idea": "Open the supplier’s shop with your prices. The basket comes back as a request, not an order.",
+      "bestFor": "Companies that buy often from a few large suppliers of parts, computers, lab or office goods.",
+      "avoidWhen": "You buy a dozen things again and again: keep your own list of items.",
+      "tradeoffs": {
+        "gains": [
+          "No list of items and prices to keep up to date",
+          "People can put together what they need, such as a laptop with more memory",
+          "Budget and approval work as for any other request"
+        ],
+        "costs": [
+          "Each supplier has to be connected",
+          "Every shop looks and works differently",
+          "Prices are held for some days only"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Dynamics 365 Supply Chain Management"
+      ],
+      "spec": {
+        "anatomy": [
+          "Start: suppliers with “Open shop”. Those without a shop lead to the ordinary form",
+          "Shop: a dark bar of your own company on top, “You are in the shop of …, nothing is ordered here”, and “Back without a basket”",
+          "Below it the supplier’s shop: search, items with your price and the usual one struck through, choices, basket",
+          "“Take the basket back” where a shop has “Check out”",
+          "Request: the lines from the basket, “Change the basket in the shop”, why it is needed, budget, who has to agree",
+          "“Ask for $1,683.00”"
+        ],
+        "flow": [
+          "“Open shop” signs you in as your company, without a password",
+          "Fill the basket",
+          "“Take the basket back”: the lines are in the request, with item, number and price",
+          "Write why, and send",
+          "After the yes the order goes to the supplier by itself, with the same lines",
+          "“Change the basket” opens the shop again with the basket as it was"
+        ],
+        "behaviour": [
+          "Nothing is ordered before the approval, and the page says so in the shop and in the request",
+          "Lines from the shop cannot be edited in the request: number and price belong to the supplier",
+          "Under $500 it is ordered at once, up to $2,000 one person agrees, from there two",
+          "The supplier holds the prices until a day that is shown in the basket",
+          "If a price changed while the request waited, the line shows the old one and the approver is asked again",
+          "Leaving without a basket changes nothing and says so",
+          "A shop that does not answer is shown as closed, with the ordinary form as the way out"
+        ],
+        "states": [
+          "Default: in the shop with two items in the basket",
+          "Start: choose the supplier",
+          "Basket back: the request",
+          "Price changed",
+          "Sent, with the next steps"
+        ],
+        "keyboard": [
+          "Tab through items. Add turns into a number field that has the focus",
+          "Enter in the search does nothing more: it filters while you type",
+          "On every new page the focus is on its title"
+        ],
+        "phone": "Your bar stays on top. Items become rows, and a bar at the bottom shows the sum with “Take the basket back”.",
+        "a11y": [
+          "Your bar is a named region, so people know whose page they are on",
+          "The struck-out price is read as “usual price”",
+          "The new sum is read out after Add"
+        ],
+        "copy": [
+          "“Take the basket back”, never “Check out” or “Order”",
+          "“Your basket is here. Nothing is ordered yet.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The shop opens inside the app, under the same bar"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same pages; the basket stays beside the items"
+        }
+      ],
+      "alternatives": [
+        "purchase-requests/approved-items-catalogue",
+        "purchase-requests/purchase-request-form",
+        "purchase-requests/approve-against-budget"
+      ],
+      "states": [
+        "default",
+        "start",
+        "basket-back",
+        "price-changed",
+        "sent"
+      ],
+      "height": 800
     }
   ],
   "created": "2026-12-29"

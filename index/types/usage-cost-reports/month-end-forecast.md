@@ -3,7 +3,7 @@
 
 The next bill as one figure, a line that runs to it, and boxes to tick that show what would lower it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and budget holders who look once a week and must not be surprised.
@@ -78,3 +78,5 @@ The chart is less high with every other money line. The sentence stays on top.
 - [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - [Burn-up chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/burnup-chart.md) in Sales targets: Two lines rise: work done and all work. A step in the upper line is work that was added.
 - [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
+- Alternative to [Yearly commitment: used against the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/yearly-commitment-burn-down.md): What is used of a promised yearly sum, against an even path, and how much would be lost.
+- Alternative to [Power use by hour and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/power-by-hour-and-price.md): Bars by hour over cheap and dear times, split by device. Try a later start and see what it saves.

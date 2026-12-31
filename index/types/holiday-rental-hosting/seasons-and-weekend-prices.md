@@ -3,7 +3,7 @@
 
 One line per season: dates, weekday price, weekend price. Bars show the year.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosts and small hotels whose prices repeat every year: summer, Easter, winter, weekends.

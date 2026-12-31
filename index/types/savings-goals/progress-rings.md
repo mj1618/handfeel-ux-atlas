@@ -3,7 +3,7 @@
 
 One card per goal: a ring with the percentage, the amount, and when you get there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A bank or budgeting app where people save for two to eight things and look in now and then
@@ -81,6 +81,6 @@ Cards become rows: an 84 px ring at the left, name and amounts at the right, "Ad
 - [Savings goal with a photo that fills up](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/picture-that-fills.md): Your own photo turns from grey to colour, from the bottom up, as you save.
 - [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md) in Budgets and cash forecasts: Share out the money you have into named envelopes; cover one that is over from another.
+- Alternative to [Interest earned](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/interest-earned.md): Interest so far this month, the rate for each part of the balance, and the next payment.
 - Alternative to [Quota gauge](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/quota-gauge.md) in Sales targets: A half circle fills up to your target. Tick open deals to see how far they get you.
 - Alternative to [Shared savings goal](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/shared-goal.md): Several people fill one bar. See who put in what; taking money out needs a second yes.
-- Alternative to [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md) in Loans, card debt and credit scores: What is left, the next payment and the rate, with Pay extra and what it would change.

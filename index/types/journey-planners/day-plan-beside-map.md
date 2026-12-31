@@ -3,7 +3,7 @@
 
 The day as a list of times, its route on the map. Drag a place and all times follow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trips, visits, tours and field days with 3 to 7 places a day.

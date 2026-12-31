@@ -3,7 +3,7 @@
 
 One press cuts the product out. Brush what went wrong, then choose a new background.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, marketplaces, catalogues, team photos
@@ -83,5 +83,5 @@ The photo stays at the top while tools scroll below. A finger paints; the brush 
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md): Set shape, background and light once for all photos, and check only the doubtful ones.
 - Alternative to [AI product photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/product-in-a-scene.md) in AI generators: Start with a photo of your item and choose or describe a scene. Only what is around it changes.
+- Alternative to [Trim empty edges (autocrop)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/trim-empty-edges.md): Finds where the thing in the picture begins and cuts off the empty rest, for one or many.
 - Alternative to [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
-- Alternative to [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.

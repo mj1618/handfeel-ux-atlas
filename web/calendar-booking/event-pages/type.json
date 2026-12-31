@@ -3,7 +3,7 @@
   "name": "Event pages",
   "section": "calendar-booking",
   "job": "Decide whether to go to an event, and get a place.",
-  "summary": "Ticket box, sign-up, save the date, invitation, household page, programme, my day, dates, calendar, after the event.",
+  "summary": "Ticket box, sign-up, call for talks, save the date, invitation, household page, programme, dates, calendar, recap.",
   "usefulness": 57,
   "aka": [
     "event details page",
@@ -51,7 +51,15 @@
     "announcement card",
     "pre-invitation",
     "collect guest addresses",
-    "address collection"
+    "address collection",
+    "call for papers",
+    "CFP",
+    "call for speakers",
+    "call for proposals",
+    "abstract submission",
+    "speaker submission form",
+    "talk proposal",
+    "submit a talk"
   ],
   "tags": [
     "event",
@@ -68,7 +76,8 @@
     "household",
     "recordings",
     "photos",
-    "save the date"
+    "save the date",
+    "speakers"
   ],
   "decide": [
     {
@@ -125,6 +134,11 @@
       "if": "Some are invited to all of it, others only to a part, and families answer together",
       "use": "page-for-each-guest",
       "because": "Each household sees its own parts and answers for each person."
+    },
+    {
+      "if": "The programme is still empty and you look for speakers, not guests",
+      "use": "call-for-talks",
+      "because": "Topics, last day and pay come first, so that people know whether writing is worth it."
     }
   ],
   "compare": {
@@ -216,6 +230,14 @@
         "No",
         "The invitation, at the same address",
         "Very good: date, then the form"
+      ],
+      "call-for-talks": [
+        "Topics, last day and pay",
+        "None: a proposal, not a ticket",
+        "A topic and a length",
+        "No programme yet",
+        "Your proposal, still changeable",
+        "Good: dates first, then the form"
       ]
     }
   },
@@ -229,7 +251,8 @@
     "A bar at the top in place of the box beside the text",
     "Share buttons and a ready-made message to a manager",
     "A section menu when the page gets longer than about five screens",
-    "Recordings for everybody, or only for people who had a ticket"
+    "Recordings for everybody, or only for people who had a ticket",
+    "Speakers paid, only their costs paid, or nothing. Say which"
   ],
   "pitfalls": [
     "No time zone. Name the city (“Melbourne time”), and show the reader’s own time for anything online.",
@@ -247,7 +270,8 @@
     "A calendar entry with the wrong hour, because the file has no time zone.",
     "A calendar entry added by link or file keeps the old date for ever. When the date moves, say so on the page and in an email, and offer the new one.",
     "A dinner that only some are invited to, on a page everybody reads. Show each household only its own parts.",
-    "A save the date that already asks who is coming. People cannot know yet; ask for the address only."
+    "A save the date that already asks who is coming. People cannot know yet; ask for the address only.",
+    "A call for talks that hides whether speakers are paid, or says it only after the form."
   ],
   "usedIn": [
     "booking-screen",
@@ -268,7 +292,8 @@
     "gift-registries",
     "group-bookings",
     "online-events",
-    "address-fields"
+    "address-fields",
+    "multi-step-forms"
   ],
   "sources": [
     {
@@ -484,6 +509,30 @@
       "url": "https://www.paperlesspost.com/cards/group/save-the-dates?page=5",
       "publisher": "Paperless Post",
       "howUsed": "A save the date card that asks guests for their mailing address and links to a site. Basis for save-the-date.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Call for papers",
+      "url": "https://docs.pretalx.org/user/cfp/",
+      "publisher": "pretalx",
+      "howUsed": "Opening and last day, drafts become read-only at the end, session types, tracks, extra speakers by email.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Features",
+      "url": "https://sessionize.com/features/",
+      "publisher": "Sessionize",
+      "howUsed": "Submissions saved as drafts, opens and closes by itself, last day into the calendar, late link for some.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Talks, proposals, and agenda",
+      "url": "https://www.odoo.com/documentation/18.0/applications/marketing/events/attendee_experience/track_manage_talks.html",
+      "publisher": "Odoo",
+      "howUsed": "Talk proposals as a page of the event site beside talks and agenda.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1731,6 +1780,119 @@
       "width": "full",
       "apps": [
         "any",
+        "booking"
+      ]
+    },
+    {
+      "id": "call-for-talks",
+      "name": "Call for talks",
+      "usefulness": 36,
+      "idea": "Asks for speakers: topics, last day and pay first, then a form for the talk that saves as a draft.",
+      "bestFor": "Conferences, member days, school and science events that choose from proposals.",
+      "avoidWhen": "You invite every speaker yourself. A letter and a short form for their details are enough.",
+      "tradeoffs": {
+        "gains": [
+          "People know topic, date and pay before they write",
+          "Nobody loses a half-written text",
+          "Can be changed until the last day"
+        ],
+        "costs": [
+          "Every proposal wants an answer",
+          "Most arrive on the last evening",
+          "Good speakers may never see the page"
+        ]
+      },
+      "seenIn": [
+        "pretalx (dates, drafts, co-speakers, tracks)",
+        "Sessionize (drafts, reminder for the last day)",
+        "Odoo Events (talk proposals page)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline that names the event, one sentence on who listens and who may speak",
+          "Box at the side: open until, with time zone and days left; Propose a talk; you hear from us, the day; what is paid, travel, ticket",
+          "What we look for: each topic with an example and the number of places",
+          "Your talk: title, what people will do differently afterwards (600 characters, counted), topic, length",
+          "Speaking with you: up to 2 people by email",
+          "Only for us: a note that is never printed",
+          "Send proposal, and beside it whether the draft is saved"
+        ],
+        "flow": [
+          "Read topics, last day and pay on the first screen.",
+          "Press Propose a talk, or begin to type.",
+          "Each change is saved as a draft. Come back by the same address or the link in the email.",
+          "Send. The form becomes a card: Sent, with Change it, Take it back, Propose another.",
+          "On the promised day: Chosen, with Yes, I will speak or I cannot come. Or a kind no."
+        ],
+        "behaviour": [
+          "The draft is kept from the first letter on. An email address is asked for at the first send or when leaving, not before.",
+          "Changing after sending works on a copy: the sent version counts until Save changes.",
+          "Co-speakers get an email when the proposal is sent and must say yes themselves. The card shows who has answered.",
+          "Closes to the minute in the time zone of the event, and the page says which. 15 minutes of grace for those already typing.",
+          "After closing: drafts and proposals can be read, no longer changed. The page keeps topics and pay and offers a reminder for the next call.",
+          "A draft that was never sent gets one email 3 days before the end.",
+          "Title up to 80 characters, text up to 600. Longer text can be typed; sending says by how much to shorten it.",
+          "If the first reading is without names, say so beside the note field."
+        ],
+        "states": [
+          "default: open, empty form",
+          "draft: begun a week ago",
+          "something-missing: what still has to be filled in",
+          "sent: the card with what can be done",
+          "change: editing the sent one",
+          "chosen: answer yes or no",
+          "closed: next call and a reminder"
+        ],
+        "keyboard": [
+          "Enter in the co-speaker field: add, not send",
+          "Tab: in the order of the form",
+          "After sending the focus is on the title in the card"
+        ],
+        "phone": "The box with dates and pay comes right below the headline, then topics, then the form. A sent proposal stands above them.",
+        "a11y": [
+          "Saved is announced politely, once after a pause",
+          "Errors stand at the field, focus goes to the first",
+          "The counter is tied to the text field"
+        ],
+        "copy": [
+          "“What will people do differently afterwards?” gets better texts than “Abstract”",
+          "Say the pay as a number, also when it is nothing",
+          "“First-time speakers are welcome: we rehearse with you”",
+          "“Take it back”, not “Withdraw submission”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Works for reading and correcting; long texts are pasted"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The organiser’s side: a list to read, score and answer"
+        }
+      ],
+      "alternatives": [
+        "schedule-first-event-page",
+        "multi-step-forms/save-and-come-back",
+        "event-details-with-ticket-box"
+      ],
+      "states": [
+        "default",
+        "draft",
+        "something-missing",
+        "sent",
+        "change",
+        "chosen",
+        "closed"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "content",
+        "education",
         "booking"
       ]
     }

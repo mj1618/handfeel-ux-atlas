@@ -3,7 +3,7 @@
 
 Every stop on one line with planned and real time and platform. The train moves down the line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trains, buses, trams and ferries: anything with stops in between.
@@ -87,5 +87,6 @@ The same line with narrower times. The headline keeps to two rows.
 - [Shared trip page](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/shared-trip-page.md): A link for the person who waits: when to leave home, where to meet, and a quick answer.
 - [Live directions with a get-off alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/get-off-alert.md) in Journey and trip planners: One instruction at a time. It counts the stops and calls you before yours.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Map of all lines (metro map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-of-all-lines.md) in Journey and trip planners: The whole network, not to scale. Press a line for its stops, or two stops for the way.
 - Alternative to [Transit website with line status first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/transit-website-line-status-first.md) in Airline, airport, train and bus websites: The headline says how many lines have problems. Those come first, with what to do instead.
 - Alternative to [School bus with child on or off](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md): Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.

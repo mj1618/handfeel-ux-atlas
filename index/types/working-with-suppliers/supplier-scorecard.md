@@ -3,7 +3,7 @@
 
 On time, faulty and price by month. Press a figure to see the deliveries behind it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Suppliers you order from at least monthly: before a price talk, a new contract or a change of supplier.
@@ -90,3 +90,4 @@ Three figures side by side, six bars across the width, then the list as cards. W
 - [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md): Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.
 - Alternative to [Purchasing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/spending-by-supplier.md): Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.
 - Alternative to [Purchase return form](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/purchase-return-form.md) in Returns and claims to suppliers: Set how many of each delivered item go back and why, and choose credit, new goods or money.
+- Alternative to [Security questionnaire for suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/security-questions.md): Last year’s answers are filled in. You read only what changed, and note what they promise.

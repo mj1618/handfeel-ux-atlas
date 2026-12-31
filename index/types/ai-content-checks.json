@@ -2,8 +2,8 @@
  "id": "ai-content-checks",
  "name": "Checks for AI-made text and pictures",
  "section": "ai",
- "job": "Find out whether a text or picture was made or changed by a machine, and how sure that is.",
- "summary": "AI detector, watermark check, Content Credentials badge, edit history and writing replay, compared.",
+ "job": "Find out whether a text or picture was made, changed or copied, and how sure that is.",
+ "summary": "AI detector, similarity report, watermark check, Content Credentials, edit history and writing replay, compared.",
  "usefulness": 31,
  "aka": [
   "AI detector",
@@ -18,7 +18,15 @@
   "AI watermark and origin details",
   "C2PA",
   "deepfake check",
-  "AI writing detection"
+  "AI writing detection",
+  "similarity report",
+  "plagiarism report",
+  "plagiarism checker",
+  "plagiarism detector",
+  "copied text check",
+  "originality report",
+  "text matching",
+  "duplicate content check"
  ],
  "tags": [
   "ai",
@@ -27,7 +35,8 @@
   "watermark",
   "trust",
   "authenticity",
-  "editorial"
+  "editorial",
+  "plagiarism"
  ],
  "decide": [
   {
@@ -64,6 +73,11 @@
    "if": "The file may come from an AI tool whose hidden mark you can read",
    "use": "ai-watermark-detector",
    "because": "A mark that is found is close to certain, and it shows which part was made"
+  },
+  {
+   "if": "You must know whether words were copied from another text",
+   "use": "passages-found-elsewhere",
+   "because": "It shows both texts with the same words marked, so nobody has to believe a figure"
   }
  ],
  "compare": {
@@ -123,6 +137,13 @@
     "Very little",
     "The maker adds marks",
     "Which part was made"
+   ],
+   "passages-found-elsewhere": [
+    "Texts on the web and in books",
+    "Sure, both texts are shown",
+    "Only that wording is new",
+    "Texts to compare with",
+    "Each passage with its source"
    ]
   }
  },
@@ -132,7 +153,8 @@
   "Upload, paste or a web address as the way in",
   "Sound and video with the same parts: marks on a time line instead of on words",
   "A browser button that checks the page you are on",
-  "Which AI tool made it, when that is known"
+  "Which AI tool made it, when that is known",
+  "How many words make a match: 5 to 10"
  ],
  "pitfalls": [
   "A bare “36 % AI” is read as “36 % of this was written by AI”, and often it means something else. Say it in words and say what is counted",
@@ -141,7 +163,8 @@
   "Badges only on AI pictures make all others look real. Say “origin unknown” on those too",
   "A badge drawn on top of the picture can be faked by anybody who draws one. Put it beside the picture, in the page",
   "Colouring human sentences green and AI sentences red. Then the whole page shouts and nobody finds the part that matters",
-  "Giving a result for forty words. Below a minimum length say that it is too short to tell"
+  "Giving a result for forty words. Below a minimum length say that it is too short to tell",
+  "One share for everything. With quotes and the list of sources counted, an honest paper looks copied"
  ],
  "usedIn": [
   "blog-index-pages",
@@ -231,6 +254,30 @@
    "product": "GPTZero",
    "publisher": "GPTZero",
    "howUsed": "A replay of a document with pastes, sittings and edits marked, squeezed into a minute. Basis for the player in writing-replay.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Similarity Check",
+   "url": "https://www.crossref.org/documentation/similarity-check/",
+   "publisher": "Crossref",
+   "howUsed": "A report with a share and marked matches, which editors read before they decide. Basis for passages-found-elsewhere.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Similarity Report",
+   "url": "https://rdm.vu.nl/tools/ithenticate/similarity_report.html",
+   "publisher": "Vrije Universiteit Amsterdam",
+   "howUsed": "Sources by share, side by side with the source, leaving out quotes, sources and small matches. Basis for passages-found-elsewhere.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Plagiarism Checker",
+   "url": "https://www.grammarly.com/plagiarism-checker",
+   "publisher": "Grammarly",
+   "howUsed": "Pasting a text to have it compared with web pages. Used for passages-found-elsewhere.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -351,6 +398,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "ai-content-checks/passages-found-elsewhere",
+     "as": "alternative"
+    },
     {
      "ref": "model-results/highlighted-entities",
      "as": "alternative"
@@ -487,6 +538,125 @@
     745
    ],
    "previewPhone": "web/ai/ai-content-checks/previews/content-credentials-badge-phone.jpg"
+  },
+  {
+   "id": "passages-found-elsewhere",
+   "name": "Similarity report (passages found in other texts)",
+   "usefulness": 32,
+   "idea": "Marks each passage that also stands in another text, with that text beside it.",
+   "bestFor": "Schools, publishers and editors who must know whether words were copied.",
+   "avoidWhen": "The question is whether AI wrote it. AI text is new wording and is not found anywhere.",
+   "tradeoffs": {
+    "gains": [
+     "Shows proof: both texts, the same words marked",
+     "Quotes, sources and short phrases can be left out, so the share means something",
+     "The writer can check it too"
+    ],
+    "costs": [
+     "Finds only texts it can search",
+     "A text put in other words is not found",
+     "A share without reading the passages accuses the wrong people"
+    ]
+   },
+   "seenIn": [
+    "Turnitin and iThenticate",
+    "Crossref Similarity Check",
+    "Grammarly"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Headline: “21% is also found in other texts”. Below: how many words, in how many passages, and that each has to be read",
+     "The text, each passage marked and numbered. The number is that of its source",
+     "Found in: sources, the largest share first, with address or page and percent",
+     "Under an opened source: its own words around the match, the same words marked, kind and date, Leave this source out",
+     "Count these too: quotes, list of sources, matches under 8 words, each with how much it would add",
+     "Check another text"
+    ],
+    "flow": [
+     "Paste a text and press Check text",
+     "Read the headline, then press a marked passage",
+     "Its source opens with the same words marked. Compare them",
+     "Leave a source out when it is your own older text or a set phrase. The share and the numbers follow",
+     "Tick quotes or sources to see the full share"
+    ],
+    "behaviour": [
+     "A match is the same words in the same order. Capitals and punctuation do not count",
+     "Quotes, the list of sources and matches under 8 words are not counted at first",
+     "A word is counted for one source only, the one with the longest match",
+     "Share = words in counted passages ÷ all words, in whole percent, at least 1",
+     "Leaving a source out can be undone, and it stays in the list as “Left out by you”",
+     "The colour is the same for every source: the number tells them apart",
+     "No limit is called good or bad"
+    ],
+    "states": [
+     "Default: 21%, the first source open",
+     "Everything counted: 45%",
+     "One source left out",
+     "Nothing found, with the hint that other wording is not found",
+     "Checking",
+     "Pasting another text"
+    ],
+    "keyboard": [
+     "Tab: from passage to passage",
+     "Enter or Space on a passage: open its source",
+     "Space: tick what is counted"
+    ],
+    "phone": "Sources first, then the text, then what is counted. Pressing a passage brings its source up from the bottom, so the place in the text is kept.",
+    "a11y": [
+     "Each passage is a button that names its number and source",
+     "The new share is announced when something is left out",
+     "Marks have a line as well as a colour"
+    ],
+    "copy": [
+     "“is also found in other texts”, never “copied”",
+     "“Read each one: the same words can be a quote, a set phrase or a copy.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Passage in the text, its source from the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Text left, sources right, as on a desktop"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A comment in the text editor beside each passage, with its source"
+    }
+   ],
+   "alternatives": [
+    "ai-content-checks/ai-text-detector",
+    "ai-content-checks/sentence-review",
+    "ai-answers/stands-on-its-sources"
+   ],
+   "states": [
+    "default",
+    "everything-counted",
+    "source-left-out",
+    "nothing-found",
+    "checking"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "education",
+    "content",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-content-checks/passages-found-elsewhere.html",
+   "preview": "web/ai/ai-content-checks/previews/passages-found-elsewhere.jpg",
+   "previewSize": [
+    867,
+    549
+   ],
+   "previewPhone": "web/ai/ai-content-checks/previews/passages-found-elsewhere-phone.jpg"
   },
   {
    "id": "verify-page",
@@ -926,7 +1096,12 @@
     "content",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-content-checks/passages-found-elsewhere",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-content-checks/sentence-review.html",
    "preview": "web/ai/ai-content-checks/previews/sentence-review.jpg",
    "previewSize": [

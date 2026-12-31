@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chase missing receipts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top__end { margin-left: auto; }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+  /* ---- this option ---- */
+  .lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  .panes { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .panes > * { min-width: 0; }
+  .who { display: grid; } .p { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 64px; } .p:hover { background: var(--wash-1); } .p[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 0 var(--accent); } .p small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; display: block; } .p .n { text-align: right; font-variant-numeric: tabular-nums; } .p .late { color: var(--bad); }
+  .det { display: grid; gap: var(--sp-6); } .det h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--sp-3); }
+  .buy { display: grid; grid-template-columns: 60px minmax(0, 1fr) 84px 150px; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); } .buy .ui-num { text-align: right; } .buy > :last-child { justify-self: end; text-align: right; } .buy .ok { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .note { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .ui-chat { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .slip { display: grid; gap: 4px; width: 150px; padding: 12px; font-family: var(--font-mono); font-size: var(--fs-12); } .slip b { display: flex; justify-content: space-between; }
+  #back { justify-self: start; display: none; margin-left: -10px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .panes { grid-template-columns: minmax(0, 1fr); } .det { display: none; } .is-open .det { display: grid; } .is-open :is(.who, .lead) { display: none; } #back { display: inline-flex; } .p[aria-current="true"] { background: none; box-shadow: none; } .p { padding-inline: 0; } .lead .ui-btn { width: 100%; }
+    .buy { grid-template-columns: 52px minmax(0, 1fr) auto; } .buy > :last-child { grid-column: 2 / -1; justify-self: start; text-align: left; } .buy > :last-child:has(.mis) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#cards" aria-label="Back to cards"><i data-ui-icon="arrow-left"></i></a><h1>Missing receipts</h1><div class="top__end t-small t-muted">Priya Raghunathan</div></header>
+<main class="wrap" id="wrap">
+  <div class="lead"><div><h2 class="ui-title" id="h" tabindex="-1"></h2><p class="t-muted t-small" id="sub"></p></div><button class="ui-btn ui-btn--primary" id="all"></button></div>
+  <div class="panes" id="panes"><div class="who" id="who"></div><section class="det" id="det" aria-label="One person"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Every December purchase has its receipt</h3><p>New card purchases turn up here after 3 days without one.</p></div>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s), E = ui.escape, m = n => ui.money(n), N = n => ui.money(n, ''), few = (n, w) => `${n} ${n === 1 ? w : w + 's'}`;
+  /* the same company and people. Purchase: day, shop, amount, state: '' missing, mail found in the mailbox, note signed note waits, ok done */
+  const first = () => [
+    { n: 'Tomas Lindgren', i: 'TL', c: 4, last: 'Card paused on Mon 21 Dec', step: 3, old: 27, buys: [['1 Dec', 'Harbour Tools', 412.5, ''], ['4 Dec', 'Kelso Petrol', 88.1, '']] },
+    { n: 'Malik Osei', i: 'MO', c: 2, last: 'Reminded on Thu 24 Dec', step: 1, old: 11, buys: [['17 Dec', 'Metro Cabs', 22, ''], ['18 Dec', 'Hardware Lane Electrics', 148.9, ''], ['18 Dec', 'Metro Cabs', 22, ''], ['22 Dec', 'Lantern Kitchen', 92.4, ''], ['23 Dec', 'Bell Street Fuel', 71.35, '']] },
+    { n: 'Grace Whitlam-Fernandez', i: 'GW', c: 5, last: 'Reminded on Thu 24 Dec', step: 1, old: 10, buys: [['18 Dec', 'Stackline Software', 108.9, 'mail'], ['20 Dec', 'Southern Airlines', 286.4, 'mail'], ['21 Dec', 'Queen Street Parking', 34, '']] },
+    { n: 'Dana Kowalski', i: 'DK', c: 6, last: 'Sent a signed note today', step: 1, old: 9, buys: [['19 Dec', 'Market Lane Flowers', 65, 'note']] },
+    { n: 'Ludmila Novak', i: 'LN', c: 1, last: 'Not reminded yet', step: 0, old: 4, buys: [['24 Dec', 'Paperbark Office Supplies', 86.2, '']] }].map((p, k) => ({ ...p, k, chat: k === 1 ? [['Thu 24 Dec, 9:00 am', 'me', '5 card purchases need a receipt, 356.65 together. Answer here with a photo, one per message.']] : k === 0 ? [['Mon 14 Dec', 'me', '2 receipts are still missing. After 21 days the card is paused.'], ['Mon 21 Dec', 'me', 'Your card is paused until both receipts are here. Answer with a photo.']] : k === 2 ? [['Thu 24 Dec, 9:00 am', 'me', '3 card purchases need a receipt. Answer here with a photo.']] : k === 3 ? [['Thu 24 Dec, 9:00 am', 'me', '1 card purchase needs a receipt: Market Lane Flowers, 65.00.'], ['Today, 8:52 am', 'you', 'The stall gave no receipt. I signed a note instead.']] : [] }));
+  let P, at, open, timer; const left = p => p.buys.filter(b => b[3] !== 'ok'), owes = () => P.filter(p => left(p).length), sum = l => l.reduce((s, b) => s + b[2], 0), can = p => left(p).some(b => !b[3]) && !p.now;
+  const NEXT = ['Next: a reminder on Thu 31 Dec', 'Next: their manager is told on Mon 4 Jan, the card is paused after 21 days', 'Next: the card is paused on Mon 4 Jan', 'The card works again as soon as both are here'];
+  function list() {
+    const L = owes(), bs = L.flatMap(left), r = L.filter(can); $('#h').textContent = L.length ? `${few(bs.length, 'receipt')} missing from ${L.length === 1 ? '1 person' : L.length + ' people'}` : 'All receipts are here'; $('#sub').textContent = L.length ? `${m(sum(bs))} in December. Reminders go out by themselves on Mondays and Thursdays.` : '';
+    $('#all').hidden = !L.length; $('#all').className = 'ui-btn ' + (r.length ? 'ui-btn--primary' : 'ui-btn--done'); $('#all').innerHTML = r.length ? `Remind ${r.length === 1 ? r[0].n.split(' ')[0] : 'all ' + r.length} now` : ui.icon('check') + 'Reminded today'; r.length ? $('#all').removeAttribute('aria-disabled') : $('#all').setAttribute('aria-disabled', 'true');
+    $('#panes').hidden = !L.length; $('#none').hidden = !!L.length;
+    $('#who').innerHTML = L.map(p => `<button class="p" data-k="${p.k}" aria-current="${p.k === at}"><span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.i}</span><span><b style="font-weight:500">${E(p.n)}</b><small class="${p.step === 3 && !p.now ? 'late' : ''}">${p.last}</small></span><span class="n">${N(sum(left(p)))}<small>${left(p).length} missing, ${p.old} days</small></span></button>`).join('');
+  }
+  function det() {
+    const p = P[at]; if (!left(p).length && !p.buys.length) return; const L = left(p), f = p.n.split(' ')[0], mail = L.filter(b => b[3] === 'mail'), note = L.find(b => b[3] === 'note');
+    $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('chevron-left')}Everyone</button><div class="hd"><div><h2 class="ui-title" id="dh" tabindex="-1">${E(p.n)}</h2><p class="t-small t-muted">${note ? "The note waits for your answer" : L.length ? NEXT[p.now ? Math.max(1, p.step) : p.step] : 'Nothing missing any more'}</p></div>${can(p) ? `<button class="ui-btn" id="one">${ui.icon('send')}Remind ${E(f)}</button>` : ''}</div>
+      ${mail.length ? `<div class="note"><p><b>${mail.length} found in ${E(f)}’s mailbox</b><br><span class="t-muted">Shop, date and amount agree with the card.</span></p><div><button class="ui-btn" id="mail">Use both</button></div></div>` : ''}
+      ${note ? `<div class="note"><p><b>Signed note instead of a receipt</b></p><p>“Flowers for the opening at Bellbird Primary School. The market stall gave no receipt.”</p><p class="t-small t-muted">Signed by Dana Kowalski today, 8:52 am. Notes this year: 1 of 3.</p><div class="ui-row"><button class="ui-btn" id="yes">Accept note</button><button class="ui-btn ui-btn--ghost" id="no">Ask again</button></div></div>` : ''}
+      <div><h3>Purchases</h3>${p.buys.map(b => `<div class="buy"><span class="t-muted ui-num">${b[0]}</span><span>${E(b[1])}</span><span class="ui-num">${N(b[2])}</span><span>${b[3] === 'ok' ? `<span class="ok">${ui.icon('check', 'sm')}${b[4]}</span>` : { mail: 'In the mailbox', note: 'Signed note' }[b[3]] || '<span class="mis">Missing</span>'}</span></div>`).join('')}</div>
+      <div><h3>Messages with ${E(f)}</h3>${p.chat.length ? `<div class="ui-chat" id="chat">${p.chat.map(([w, by, x, slip]) => `<div class="ui-bubble ${by === 'me' ? 'ui-bubble--me' : ''}">${slip ? `<div class="ui-paper slip" role="img" aria-label="Photo of a receipt, ${E(slip[1])}, ${N(slip[2])}"><span>${E(slip[1])}</span><span>${slip[0]}</span><b><span>Total</span><span>${N(slip[2])}</span></b></div>` : E(x)}</div><span class="ui-chat__meta ${by === 'me' ? 'ui-chat__meta--me' : ''}">${w}</span>`).join('')}</div>` : `<p class="t-muted">None yet. The first goes by text message and can be answered with a photo.</p>`}${p.now && L.some(b => !b[3]) ? `<p class="t-small t-muted" style="margin-top:8px">In this demo you can <button class="ui-link" id="play">answer as ${E(f)} with a photo</button></p>` : ''}</div>`;
+  }
+  const draw = () => { $('#wrap').classList.toggle('is-open', open); list(); det(); }, sent = 'Today, 9:14 am';
+  const remind = ps => { const was = structuredClone(P); ps.forEach(p => { const L = left(p).filter(b => !b[3]); p.now = true; p.last = p.step === 3 ? 'Card paused, reminded today' : 'Reminded today'; p.chat.push([sent, 'me', L.length === 1 ? `1 card purchase needs a receipt: ${L[0][1]}, ${N(L[0][2])}. Answer here with a photo, or say that you lost it.` : `${L.length} card purchases need a receipt, ${N(sum(L))} together. Answer here with a photo, one per message.`]); }); draw(); ui.toast(ps.length === 1 ? `${ps[0].n} has a message` : `${ps.length} people have a message`, { action: 'Undo', onAction() { P = was; draw(); } }); };
+  const photo = () => { const p = P[at], b = p.buys.find((x, i, l) => !x[3] && l.filter(y => y[2] === x[2]).length === 1) || p.buys.find(x => !x[3]); if (!b) return; b[3] = 'ok'; b[4] = 'Photo matched'; p.chat.push(['Today, 9:16 am', 'you', '', b]); const n = left(p).length; p.chat.push(['Today, 9:16 am', 'me', n ? `Thank you, that is ${b[1]}. ${n} to go.` : 'Thank you, that was the last one.']); p.last = n ? 'Answered today' : 'All here'; if (!n && p.step === 3) p.step = 1; };
+  const settle = (st, how) => { P[at].buys.forEach(b => { if (b[3] === st) { b[3] = 'ok'; b[4] = how; } }); P[at].last = left(P[at]).length ? 'Reminded on Thu 24 Dec' : 'All here'; };
+  const undoable = (fn, text) => { const was = structuredClone(P), a = at; fn(); draw(); ($('#dh') || $('#h')).focus(); ui.toast(text, { action: 'Undo', onAction() { P = was; at = a; draw(); } }); };
+  $('#all').onclick = () => { const r = owes().filter(can); if (r.length) remind(r); };
+  $('#who').onclick = e => { const b = e.target.closest('.p'); if (!b) return; at = +b.dataset.k; open = true; draw(); if (innerWidth <= 860) { $('#dh').focus(); scrollTo(0, 0); } else $(`[data-k="${at}"]`).focus(); };
+  $('#det').onclick = e => { const id = e.target.closest('button')?.id; if (!id) return;
+    if (id === 'back') { open = false; draw(); ($(`[data-k="${at}"]`) || $('#h')).focus(); } if (id === 'one') { remind([P[at]]); $('#dh').focus(); } if (id === 'play') { photo(); draw(); ($('#play') || $('#dh')).focus(); ui.say('Photo matched'); }
+    if (id === 'mail') undoable(() => settle('mail', 'From the mailbox'), '2 receipts attached'); if (id === 'yes') undoable(() => settle('note', 'Signed note'), 'Note accepted. It is kept with the purchase'); if (id === 'no') undoable(() => { P[at].buys[0][3] = ''; P[at].now = true; P[at].last = 'Asked again today'; P[at].chat.push([sent, 'me', 'Can the stall send you a receipt? A card slip also works.']); }, 'Dana is asked again'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; P = first(); at = { 'signed-note': 3, 'found-in-mailbox': 2, 'card-paused': 0 }[s] ?? 1; open = !['default', 'all-here'].includes(s); if (s === 'all-here') P.forEach(p => p.buys.forEach(b => { b[3] = 'ok'; b[4] = 'Photo matched'; })); if (s === 'answered-with-a-photo') { const p = P[1]; p.now = true; p.chat.push([sent, 'me', '5 card purchases need a receipt, 356.65 together. Answer here with a photo, one per message.']); photo(); } draw(); });
+}
+</script>
+</body>
+</html>

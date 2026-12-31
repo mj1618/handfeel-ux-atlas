@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van stock and refill list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; padding-bottom: 72px; }
+  .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .two { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 40px; align-items: start; }
+  .vans .ui-list__row { width: 100%; text-align: left; } .vans .n { font-variant-numeric: tabular-nums; }
+  .van { display: grid; gap: 16px; min-width: 0; } .van h2 { font-size: var(--fs-20); line-height: 28px; } .phone { display: none; }
+  .rows { border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 24px 72px minmax(0, 1fr) 64px; gap: 2px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rows .take { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rows .shelf { text-align: right; font-variant-numeric: tabular-nums; } .rows li.is-in .take, .rows li.is-in .nm { color: var(--text-muted); font-weight: var(--fw-regular); } .rows small.warn { color: var(--warn); font-weight: var(--fw-medium); } .rows label { display: contents; cursor: pointer; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .foot p { flex: 1 1 200px; }
+  .carry { width: 64px; height: 32px; padding: 0 8px; box-sizing: border-box; text-align: right; font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-md); }
+  .fill { display: block; width: 96px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .fill i { display: block; height: 100%; background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .vans { display: none; } .phone { display: block; } .van > .ui-tabs { margin-top: 0; } .rows li { grid-template-columns: 24px 44px minmax(0, 1fr) auto; gap: 2px 12px; } .foot { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; border-top: 1px solid var(--line); } .foot p { flex: 1 1 100%; } .foot .ui-btn { flex: 1; } html { --bar-bottom: 110px; } .carry { height: 44px; } }
+  @media print { .vans, .foot, .ui-tabs { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Refill the vans</h1></div><p class="ui-pagehead__lead">For Tuesday morning. Parts used on jobs are already taken off.</p></header>
+  <div class="two"><nav class="vans" aria-label="Vans"><ul class="ui-list" id="vans"></ul></nav>
+    <section class="van" aria-labelledby="vh"><span class="ui-select phone"><select id="pick" aria-label="Van"></select></span><div><h2 id="vh" tabindex="-1"></h2><p class="ui-muted" id="vp"></p></div>
+      <div class="ui-tabs" role="tablist" aria-label="Van" id="tabs"><button class="ui-tab" role="tab" aria-controls="refill" data-value="refill">Refill list</button><button class="ui-tab" role="tab" aria-controls="onvan" data-value="onvan">Everything on the van</button></div>
+      <div id="refill"></div><div id="onvan"></div></section></div>
+</main>
+<script>
+// Larkfield Heating: five vans and one store. This option needs a business that drives to jobs, so it has its own.
+const $ = (id) => document.getElementById(id), E = ui.escape, some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// part: name, shelf in the store, pieces in the store, when more comes
+const PART = { v15: ['Isolating valve, 15 mm', 'B3', 86], v22: ['Isolating valve, 22 mm', 'B3', 41], elb: ['Copper elbow, 15 mm', 'A1', 320], tee: ['Copper tee, 15 mm', 'A1', 210], ptfe: ['Thread tape', 'A4', 64], trv: ['Radiator valve with thermostat', 'C2', 3, 'Wed 30 Dec'], pump: ['Circulation pump, 6 m', 'D1', 5], exp: ['Expansion vessel, 12 litres', 'D2', 4], ther: ['Room thermostat, wireless', 'C5', 0, 'Thu 7 Jan'], fus: ['Fuse, 3 A', 'A5', 150], seal: ['Boiler seal kit', 'C4', 12], flx: ['Flexible tap connector, 300 mm', 'B1', 38] };
+// on the van: part: [should carry, on the van now, jobs that used it]
+const VANS = [
+  ['v1', 'Van 1', 'Malik Osei', { v15: [10, 4, ['3181', '3184']], elb: [30, 18, ['3181']], ptfe: [6, 5, ['3184']], trv: [6, 1, ['3179', '3184']], seal: [3, 2, ['3179']], v22: [6, 6, []], tee: [20, 20, []], pump: [1, 1, []], exp: [1, 1, []], ther: [2, 1, ['3181']], fus: [10, 10, []], flx: [6, 6, []] }],
+  ['v2', 'Van 2', 'Priya Raghunathan', { v15: [10, 7, ['3186']], pump: [1, 0, ['3183']], flx: [6, 2, ['3183', '3186']], elb: [30, 27, ['3186']], ptfe: [6, 6, []], trv: [4, 4, []], seal: [3, 3, []], fus: [10, 9, ['3183']] }],
+  ['v3', 'Van 3', 'Tom Albrecht', { v15: [10, 10, []], elb: [30, 30, []], ptfe: [6, 6, []], trv: [4, 4, []], seal: [3, 3, []], fus: [10, 10, []] }],
+  ['v4', 'Van 4', 'Christopher Abernathy-Wilkinson', { v22: [6, 1, ['3178', '3180', '3185']], tee: [20, 11, ['3180']], exp: [1, 0, ['3185']], ptfe: [6, 4, ['3178']], v15: [10, 9, ['3185']], elb: [30, 30, []], fus: [10, 10, []] }],
+  ['v5', 'Van 5', 'Hana Suzuki', { seal: [3, 1, ['3182', '3187']], fus: [10, 6, ['3182']], v15: [10, 10, []], elb: [30, 30, []], ptfe: [6, 6, []] }]];
+let V, store, cur = 'v1', tab = 'refill';
+const van = () => V.find((v) => v.id === cur), take = (v, k) => { const [must, now] = v.has[k]; return { need: Math.max(0, must - now), can: Math.min(Math.max(0, must - now), store[k]) }; };
+const list = (v) => Object.keys(v.has).filter((k) => take(v, k).need > 0).sort((a, b) => PART[a][1] < PART[b][1] ? -1 : 1), able = (v) => list(v).filter((k) => take(v, k).can > 0);
+const says = (v) => v.done ? 'Loaded' : list(v).length ? some(list(v).length, 'part') + ' to refill' : 'Nothing to refill';
+function draw(focus) {
+  const v = van(), L = list(v), A = able(v);
+  $('vans').innerHTML = V.map((x) => `<li><button class="ui-list__row" data-van="${x.id}" ${x.id === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${x.name}, ${E(x.who)}</span><small>${says(x)}</small></span>${x.done || !list(x).length ? ui.icon('check', 'sm') : ''}</button></li>`).join('');
+  $('pick').innerHTML = V.map((x) => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${x.name}, ${E(x.who)}: ${says(x).toLowerCase()}</option>`).join('');
+  $('vh').textContent = `${v.name}, ${v.who}`; $('vp').textContent = v.done ? `Loaded at ${v.done}. ${L.length ? `${some(L.length, 'part')} still missing, on the next list.` : 'It carries everything it should.'}` : L.length ? `${some(A.length, 'part')} to take from the store${A.length < L.length ? `, ${L.length - A.length} not there` : ''}. Sorted by shelf.` : 'No parts were used since the last refill.';
+  $('refill').innerHTML = !L.length ? `<div class="ui-empty">${ui.art('done')}<h3>${v.done ? 'Ready to drive' : 'Nothing to refill'}</h3><p>The van carries everything it should.</p></div>` : `<ul class="rows">${L.map((k) => { const t = take(v, k), [must, now, jobs] = v.has[k], [n, shelf, , more] = PART[k], on = v.tick.has(k), id = `c-${k}`;
+    return `<li class="${on || !t.can ? 'is-in' : ''}">${t.can ? `<input class="ui-check" type="checkbox" id="${id}" data-tick="${k}" ${on ? 'checked' : ''} aria-label="${t.can} ${E(n)}, shelf ${shelf}">` : '<span></span>'}<label for="${id}"><span class="take">${t.can}</span><span class="ui-two ui-two--wrap"><span class="nm">${E(n)}</span><small>${now} of ${must} on the van${jobs.length ? `. Used on job ${jobs.join(', ')}` : ''}</small>${t.can < t.need ? `<small class="warn">${t.can ? `Only ${t.can} in the store, ${t.need} needed` : 'None in the store'}. More on ${more || 'order'}</small>` : ''}</span><span class="shelf"><span class="ui-sr">Shelf </span>${shelf}</span></label></li>`; }).join('')}</ul>
+    <div class="foot" style="margin-top:16px"><p class="ui-muted" id="count" role="status"></p><button class="ui-btn" data-print>${ui.icon('printer')}Print list</button><button class="ui-btn ui-btn--primary" id="load" ${A.length ? '' : 'hidden'}></button></div>`;
+  $('onvan').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Part</th><th>On the van</th><th class="is-num">Now</th><th class="is-num">Should carry</th></tr></thead><tbody>${Object.entries(v.has).sort((a, b) => a[1][1] / (a[1][0] || 1) - b[1][1] / (b[1][0] || 1)).map(([k, [must, now]]) => `<tr><td data-m="title">${E(PART[k][0])}</td><td data-m="meta"><span class="fill" aria-hidden="true"><i style="width:${Math.min(100, must ? now / must * 100 : 100)}%"></i></span></td><td class="is-num" data-m="meta-end">${now}</td><td class="is-num" data-m="end"><input class="carry" inputmode="numeric" data-must="${k}" value="${must}" aria-label="${E(PART[k][0])}, should carry"></td></tr>`).join('')}</tbody></table></div><p class="q" style="margin-top:12px">Change how many the van should carry, and the next list follows.</p>`;
+  count(); if (focus) { $('vh').focus({ preventScroll: true }); ui.settle($('refill')); }
+}
+function count() { if (!$('count')) return; const v = van(), A = able(v), n = v.tick.size; $('count').textContent = v.done ? '' : `${n} of ${A.length} in the van`; $('load').textContent = n && n < A.length ? `Loaded, ${A.length - n} left out` : 'All loaded'; }
+document.addEventListener('change', (e) => { const x = e.target, v = van();
+  if (x.dataset.tick) { x.checked ? v.tick.add(x.dataset.tick) : v.tick.delete(x.dataset.tick); x.closest('li').classList.toggle('is-in', x.checked); count(); }
+  if (x.id === 'pick') { cur = x.value; draw(); }
+  if (x.dataset.must) { const n = parseInt(x.value, 10), k = x.dataset.must, old = v.has[k][0]; if (!(n >= 0 && n < 1000)) { x.value = old; return ui.toast('Write a whole number', { kind: 'bad' }); } if (n === old) return; v.has[k][0] = n; draw(); $('tabs').querySelector('[aria-selected="true"]'); document.querySelector(`[data-must="${k}"]`).focus(); ui.toast(`${v.name} should carry ${n}: ${PART[k][0]}`, { action: 'Undo', onAction: () => { v.has[k][0] = old; draw(); } }); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.van) { cur = b.dataset.van; draw(true); if (matchMedia('(min-width: 861px)').matches) document.querySelector(`[data-van="${cur}"]`).focus(); }
+  if ('print' in b.dataset) print();
+  if (b.id === 'load') { const v = van(), A = able(v), what = v.tick.size ? [...v.tick] : A, was = JSON.stringify([v.has, store]), ticks = new Set(v.tick);
+    what.forEach((k) => { const n = take(v, k).can; v.has[k][1] += n; store[k] -= n; if (v.has[k][1] >= v.has[k][0]) v.has[k][2] = []; }); v.tick.clear(); v.done = '6:52 am'; draw(true);
+    ui.toast(`${v.name} is loaded, ${some(what.length, 'part')} taken off the store`, { action: 'Undo', ms: 10000, onAction: () => { [v.has, store] = JSON.parse(was); v.tick = ticks; v.done = ''; cur = v.id; draw(true); } }); } });
+$('vans').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const all = [...$('vans').querySelectorAll('button')]; all[all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; store = Object.fromEntries(Object.entries(PART).map(([k, p]) => [k, p[2]])); V = VANS.map(([id, name, who, has]) => ({ id, name, who, has: JSON.parse(JSON.stringify(has)), tick: new Set(), done: '' })); cur = { 'nothing-to-refill': 'v3', loaded: 'v2' }[s] || 'v1';
+  if (s === 'half-loaded') ['elb', 'ptfe', 'v15'].forEach((k) => van().tick.add(k)); if (s === 'loaded') { const v = van(); Object.values(v.has).forEach((x) => { x[1] = x[0]; }); v.done = '6:52 am'; } if (s === 'everything-on-the-van') $('tabs').children[1].setAttribute('aria-selected', 'true'); draw(); });
+</script>
+</body>
+</html>

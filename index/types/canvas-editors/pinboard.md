@@ -3,7 +3,7 @@
 
 One wall for cards with text, a picture or a link. People put them where they like, and it grows downwards.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mood boards, notices for a team or a class, and collecting links and pictures for a project.

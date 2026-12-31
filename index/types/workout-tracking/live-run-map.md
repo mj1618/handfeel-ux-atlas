@@ -76,6 +76,6 @@ The normal case. On a desktop or tablet the sheet is a panel of 440 px at the lo
 ## Also consider
 
 - [Live run screen with large figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/live-run-screen.md): Pace, distance and time fill the screen in very large figures, with one Pause button.
-- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days.
+- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
 - Alternative to [Start screen with one big button](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/big-start-button.md): A map shows you are found, a row of sports swipes sideways, and one round button starts.

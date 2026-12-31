@@ -3,7 +3,7 @@
 
 Press what the guest must avoid; the dishes sort into yes, only with a change, and no.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Waiting staff with a phone, tills, and phone orders

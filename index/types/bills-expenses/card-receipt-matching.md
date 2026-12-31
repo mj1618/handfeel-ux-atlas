@@ -3,7 +3,7 @@
 
 The card lists every purchase; add receipts and each finds its own.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with company cards: the purchase is known, only the proof is missing.
@@ -74,6 +74,7 @@ Adding opens the camera, which can take several in a row. The question fills the
 - phone: A notice seconds after paying opens the camera for exactly that purchase. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - watch: A list of what is missing. The photo is taken on the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stacked-lists-on-watch/)
 - voice: Say what a purchase was for. It is added as a note, the receipt still has to come.
+- Equivalent to [Chase missing receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/chase-missing-receipts.md): Who owes which receipts, one button to remind them all, and answers that come back as a photo.
 
 ## Also consider
 
@@ -82,7 +83,6 @@ Adding opens the camera, which can take several in a row. The question fills the
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
 - Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
-- Alternative to [Questions for the owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/questions-for-the-owner.md) in Correcting booked transactions: The owner gets a link and answers what each payment was for, one at a time, on the phone.
 
 ## Tested by agents, not by people
 

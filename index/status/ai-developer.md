@@ -340,22 +340,22 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Tab order editor `tab-order-editor` | component | 24 | built | `form-builders` | 1 of 3 | Set in which order the keyboard moves through a form |
 | Voice agent builder `voice-agent-builder` | screen | 24 | built | `chatbot-builders` | 1 of 3 | Set up an AI that answers the phone, and call it to test |
 | Webhook tester `webhook-tester` | screen | 24 | built | `api-explorers` | 1 of 2 | An address that shows what arrives |
-| Mark where the AI shortened its memory `ai-memory-shortened-mark` | element | 23 | mapped |  | 0 of 1 | Line in a long talk or run: what came before is now only a summary; open it to see what was kept |
-| Editor margin `editor-gutter` | component | 23 | mapped |  | 0 of 2 | Line numbers, folds, changes and stop points beside the code |
+| Mark where the AI shortened its memory `ai-memory-shortened-mark` | element | 23 | built | `ai-notices` | 1 of 1 | Line in a long talk or run: what came before is now only a summary; open it to see what was kept |
+| Editor margin `editor-gutter` | component | 23 | built | `code-editors` | 1 of 2 | Line numbers, folds, changes and stop points beside the code |
 | Flame graph `flame-graph` | component | 23 | reviewed | `flame-graph-zoom-search` | 0 of 6 | Which calls use the time |
 | Model leaderboard `model-leaderboard` | component | 23 | built | `assistant-pickers` | 1 of 3 | Models by score, price and speed |
 | Open data portal `open-data-portal` | screen | 23 | built | `data-catalogues` | 1 of 1 | Search, preview table, download, API |
 | Row references panel `row-references-panel` | component | 23 | built | `database-browsers` | 1 of 1 | Follow keys to rows in other tables |
 | AI crawler rules `ai-crawler-rules` | screen | 22 | mapped |  | 0 of 3 | Shows which AI crawlers read a site and lets, stops or charges each |
-| Code security findings `code-findings` | screen | 22 | mapped |  | 0 of 0 | Rule, line and fix |
-| Data quality scorecard `data-quality-scorecard` | screen | 22 | mapped |  | 0 of 0 | Checks by table with score |
-| Idea sifter `idea-sifter` | component | 22 | mapped |  | 0 of 1 | Give a seed and get a list of ideas; thumbs up keeps one, thumbs down clears it and makes room for more |
-| Label tool for pictures `label-tool-for-pictures` | screen | 22 | mapped |  | 0 of 4 | Draw boxes, shapes or masks and name them |
-| Network topology diagram `network-topology-diagram` | component | 22 | mapped |  | 0 of 3 | Devices and cables and their state |
+| Code security findings `code-findings` | screen | 22 | built | `security-vulnerabilities` | 1 of 1 | Rule, line and fix |
+| Data quality scorecard `data-quality-scorecard` | screen | 22 | built | `data-catalogues` | 1 of 1 | Checks by table with score |
+| Idea sifter `idea-sifter` | component | 22 | built | `ai-generators` | 1 of 1 | Give a seed and get a list of ideas; thumbs up keeps one, thumbs down clears it and makes room for more |
+| Label tool for pictures `label-tool-for-pictures` | screen | 22 | built | `image-labelling` | 2 of 5 | Draw boxes, shapes or masks and name them |
+| Network topology diagram `network-topology-diagram` | component | 22 | built | `servers-and-services` | 1 of 4 | Devices and cables and their state |
 | No AI use of my published work `no-ai-mark` | component | 22 | mapped |  | 0 of 3 | Tells others not to train on a published work or copy its style, per work or for all |
-| Prompt block in a document `prompt-block-in-a-document` | component | 22 | mapped |  | 0 of 1 | A ready request placed in a page; a reader presses it to start an AI chat about that page |
-| Release health `release-health` | screen | 22 | mapped |  | 0 of 4 | Is the new version better or worse than the last |
-| Semantic model editor `semantic-model-editor` | screen | 22 | mapped |  | 0 of 0 | Named measures and links for reports |
+| Prompt block in a document `prompt-block-in-a-document` | component | 22 | built | `prompt-libraries` | 1 of 1 | A ready request placed in a page; a reader presses it to start an AI chat about that page |
+| Release health `release-health` | screen | 22 | built | `releases` | 1 of 5 | Is the new version better or worse than the last |
+| Semantic model editor `semantic-model-editor` | screen | 22 | built | `report-builders` | 1 of 1 | Named measures and links for reports |
 | Access policy editor `access-policy-editor` | screen | 21 | mapped |  | 0 of 4 | Who may do what to which thing |
 | Zoom from summary to detail `answer-zoom` | component | 21 | reviewed | `pinch-to-fold-summary` | 0 of 3 | Slide between one line and the full story |
 | Branches and tags list `branch-list` | screen | 21 | mapped |  | 0 of 2 | Which branches live, which can go |

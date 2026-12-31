@@ -4,7 +4,7 @@
 Send a person on to another clinic or business, and see what became of it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: referral tracker, patient referral tracker, referral status, referral management, closed-loop referral, outbound referrals, inbound referrals, business referrals given and received, referral tracking, who sent whom, referral partners, referral source report, refer a patient.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: referral tracker, patient referral tracker, referral status, referral management, closed-loop referral, outbound referrals, inbound referrals, business referrals given and received, referral tracking, who sent whom, referral partners, referral source report, refer a patient, referral booking, choose a hospital, patient choice, compare hospitals, manage your referral, book first visit, e-referral.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the other side does not use your software: **Referral reply link, no account** (`referral-reply-link`). They answer from the email. The tracker fills itself.
 - If businesses pass clients to each other, in both directions: **Business referrals given and received** (`referrals-given-and-received`). Both directions side by side, with what came of each.
 - If you want to know which partners to thank, call or repay: **Referral partners, given and received** (`referral-partners`). One line per partner shows who gives and who only takes.
+- If the patient may choose the hospital, and books without your help: **Patient chooses the hospital** (`patient-chooses-where`). Wait, distance, rating and cost stand side by side, and the free times are one press away.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Referral inbox | The clinic that receives | The question and Accept | A patient | Accept, ask or decline | Medium: free slots |
 | Referral reply link, no account | The other side, no account | One question, three answers | A single referral | One press in an email | Medium: safe links |
 | Referral partners, given and received | Owner or sales | Who gives and who takes | A partner | Send a client back, call | Low, on top of the list |
+| Patient chooses the hospital | The patient, no account | Hospitals with first free day | A hospital | The patient books a time | High: free times of all |
 
 ## Options
 
@@ -59,6 +61,11 @@ The other side opens a link from the email and answers one question. No account.
 A line per partner with two bars: what we sent to the left, what they sent to the right. Best for: Owners who live from recommendations and want to look after the right people. Avoid when: Fewer than about five partners: you know them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/referral-partners.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/previews/referral-partners.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/previews/referral-partners-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/referral-partners.html)
 
+### 7. Patient chooses the hospital (`patient-chooses-where`)
+
+The patient opens the referral with a code, compares hospitals and books the first visit. Best for: Health systems and insurers where the patient may choose, and the hospitals share their free times. Avoid when: It is urgent, only one place can do it, or the clinics do not share free times.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-chooses-where.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/previews/patient-chooses-where.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/previews/patient-chooses-where-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/patient-and-business-referrals/patient-chooses-where.html)
+
 ## Pitfalls
 
 - Stopping at “Sent”. Nobody knows if the patient was ever seen
@@ -70,9 +77,10 @@ A line per partner with two bars: what we sent to the left, what they sent to th
 - Typing partner names by hand, so one partner has three spellings
 - A reply link that shows patient details to whoever has the email
 - Making the other side create an account for one answer
+- Sorting hospitals by who pays for the place, or choosing one for the patient without saying so
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=patient-and-business-referrals. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.json

@@ -3,7 +3,7 @@
 
 Picture on top, then topic, title, one line and date; the whole card is one link.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home pages, topic pages and blog fronts with three to nine articles

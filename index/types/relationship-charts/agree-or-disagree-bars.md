@@ -3,7 +3,7 @@
 
 Each question is one bar: agreement grows to the right of neutral, disagreement to the left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several questions with the same five answers: customer, staff and course surveys

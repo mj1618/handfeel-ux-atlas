@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1160px; margin-inline: auto; padding-bottom: 72px; }
+  .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .bar .ui-control { flex: 0 1 280px; } .bar .ui-segment { flex: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; }
+  .hall { border: 2px solid var(--line-field); border-radius: var(--r-md); padding: 12px 16px 16px; background: var(--surface); }
+  .doors { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 16px 28px; font-size: var(--fs-13); font-weight: var(--fw-medium); } .doors span { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px dashed var(--line-press); border-radius: var(--r-md); }
+  .rack { display: grid; grid-template-columns: 20px repeat(6, minmax(0, 1fr)); gap: 4px 4px; align-items: center; } .rack > b { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rack + .rack { margin-top: 4px; } .aisle { height: 30px; margin-left: 24px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: var(--fs-12); }
+  .bay { position: relative; height: 50px; min-width: 0; padding: 0; border: 1px solid var(--line-press); border-radius: 4px; font: inherit; line-height: 16px; color: var(--text); background: color-mix(in oklab, var(--accent) var(--heat), var(--surface)); cursor: pointer; font-variant-numeric: tabular-nums; } .bay small { display: block; font-size: var(--fs-12); } .bay b { font-weight: var(--fw-medium); }
+  .bay.is-dark { color: var(--on-accent); } .bay:hover { border-color: var(--text); } .bay[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 1px; z-index: 1; } .bay:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 2; }
+  .bay.is-off { background: var(--surface); color: var(--text-muted); border-style: dashed; } .bay.is-hit { box-shadow: inset 0 0 0 3px var(--text); }
+  .bay.is-far::after { content: ""; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); border: 2px solid var(--surface); }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 12px; font-size: var(--fs-13); color: var(--text-muted); } .key i { width: 28px; height: 12px; border: 1px solid var(--line-press); border-radius: 3px; background: color-mix(in oklab, var(--accent) var(--heat), var(--surface)); } .key .far { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--warn); } .fk { display: inline-flex; align-items: center; gap: 6px; }
+  .side { display: grid; gap: 16px; } .side h2 { font-size: var(--fs-20); line-height: 28px; } .lev { border-top: 1px solid var(--line); } .lev li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .lev li > :last-child { font-variant-numeric: tabular-nums; }
+  .far-list { display: grid; gap: 8px; } .far-list li { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--line); } .far-list .ui-btn { justify-self: start; margin-top: 4px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .hall { padding: 10px; } .doors { margin-left: 24px; } .bar .ui-segment, .bar .ui-control { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; } .side { scroll-margin-top: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Warehouse map</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Colour by" id="by"><button data-value="full" aria-pressed="true">How full</button><button data-value="picks" aria-pressed="false">How often picked</button></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a product or a place" placeholder="Find a product or a place" data-ui-key="/"></div>
+    <button class="ui-btn ui-btn--toggle" id="free" aria-pressed="false">Free places only</button><span class="q" id="hits" role="status"></span></div>
+  <div class="two"><section aria-label="Racks from above"><div class="hall"><div class="doors"><span><i data-ui-icon="box sm"></i>Packing bench</span><span>Goods in<i data-ui-icon="truck sm"></i></span></div><div id="map"></div></div><div class="key" id="key"></div></section>
+    <aside class="side" id="side" aria-live="polite"></aside></div>
+</main>
+<script>
+// Pinecone Outdoor Toys, the warehouse of the other options. Racks 1 to 8, bays A to F, three levels in each bay.
+const $ = (id) => document.getElementById(id), E = ui.escape, LV = ['Bottom', 'Middle', 'Top'], COL = 'ABCDEF';
+// bay: picks a week, then bottom, middle, top as [product, pieces, percent full] or 0 for free
+const RAW = {
+  '1A': [12, ['Garden skittles, Set of 9', 12, 90], ['Garden skittles, Set of 9', 18, 100], 0], '1B': [2, ['Trampoline, 3 m', 2, 100], ['Trampoline, 3 m', 2, 100], ['Balance beam and stepping stones', 2, 80]], '1C': [28, ['Hula hoop, 70 cm', 22, 70], ['Hula hoop, 90 cm', 19, 60], ['Hula hoop, 90 cm', 20, 65]], '1D': [6, ['Croquet set', 9, 75], ['Croquet set', 6, 50], ['Quoits', 14, 60]], '1E': [9, ['Garden net, 4 m', 11, 80], ['Garden net, 6 m', 5, 60], 0], '1F': [4, ['Goal frames', 4, 100], 0, 0],
+  '2A': [41, ['Skipping rope, 2.4 m', 10, 30], ['Bucket and spade, Yellow', 14, 40], ['Skipping rope, 3 m', 36, 85]], '2B': [7, ['Rope swing, Natural', 20, 90], ['Rope swing, Painted', 8, 55], ['Trapeze bar', 10, 60]], '2C': [21, ['Box kite, Red', 9, 35], ['Delta kite, Rainbow', 16, 50], ['Kite string', 60, 90]], '2D': [33, ['Bubble refill, 1 litre', 31, 80], ['Pavement chalk, 20 sticks', 26, 60], ['Gardening gloves, Ages 4 to 6', 18, 50]], '2E': [5, ['Watering can, 1 litre', 22, 90], ['Garden tools, Set of 3', 15, 80], 0], '2F': [3, ['Bird box kit', 12, 70], ['Bug hotel', 8, 65], ['Bug hotel', 10, 80]],
+  '3A': [31, ['Foam frisbee, Orange', 64, 95], ['Football, Size 5', 8, 25], ['Football, Size 4', 20, 65]], '3B': [24, ['Badminton set, 4 players', 9, 60], ['Water blaster, 800 ml', 15, 45], ['Cricket set, Junior', 10, 70]], '3C': [11, ['Rounders set', 7, 55], ['Tennis balls, 12', 40, 90], 0], '3D': [8, ['Basketball, Size 5', 18, 85], ['Ball pump', 30, 60], ['Ball net', 25, 40]], '3E': [6, ['Volleyball', 13, 65], 0, 0], '3F': [2, ['Table tennis top', 3, 100], ['Table tennis top', 3, 100], 0],
+  '4A': [14, ['Scooter, Red', 7, 70], ['Scooter, Blue', 11, 95], ['Scooter helmet, S', 14, 75]], '4B': [3, ['Play tent, Forest', 0, 0], ['Balance beam and stepping stones', 2, 80], 0], '4C': [2, ['Trampoline, 3 m', 4, 100], 0, 0], '4D': [5, ['Balance bike, Red', 5, 90], ['Balance bike, Blue', 4, 75], 0], '4E': [4, ['Pogo stick', 9, 70], ['Stilts, Pair', 12, 80], ['Stilts, Pair', 8, 55]], '4F': [1, ['Sledge', 16, 100], ['Sledge', 16, 100], ['Sledge', 12, 75]],
+  '5A': [9, ['Sand mould set', 33, 80], ['Sieve', 40, 70], 0], '5B': [7, ['Beach ball', 50, 85], ['Swim ring', 22, 60], ['Swim ring', 18, 50]], '5C': [6, ['Paddling pool, 1.2 m', 9, 95], ['Paddling pool, 1.2 m', 7, 75], 0], '5D': [4, ['Windmill, 40 cm', 28, 70], 0, 0], '5E': [3, ['Sun shade sail', 6, 60], ['Sun shade sail', 6, 60], ['Picnic blanket', 9, 45]], '5F': [1, ['Paddling pool, 2 m', 5, 100], ['Paddling pool, 2 m', 5, 100], ['Pool cover', 8, 70]],
+  '6A': [6, ['Marbles, 50', 36, 60], ['Yo-yo', 48, 70], ['Spinning top', 30, 55]], '6B': [5, ['Skittles, Plastic', 14, 80], ['Ring toss', 11, 65], 0], '6C': [37, ['Water bombs, 100', 90, 85], ['Water bombs, 100', 96, 90], ['Sidewalk paint', 12, 40]], '6D': [2, ['Climbing holds', 20, 75], ['Climbing rope', 7, 60], ['Climbing holds', 15, 60]], '6E': [2, ['Seesaw', 3, 100], 0, 0], '6F': [0, 0, 0, 0],
+  '7A': [5, ['Pencil case', 20, 40], ['Sticker book', 35, 50], 0], '7B': [3, ['Explorer set', 9, 60], ['Binoculars, Kids', 12, 45], 0], '7C': [4, ['Magnifying glass', 26, 40], ['Compass, Kids', 30, 35], 0], '7D': [2, ['Rain suit, Ages 3 to 4', 8, 55], ['Rain suit, Ages 5 to 6', 7, 50], ['Rain boots', 10, 70]], '7E': [46, ['Bucket and spade, Yellow', 72, 90], ['Bucket and spade, Blue', 60, 85], ['Bucket and spade, Yellow', 48, 70]], '7F': [1, ['Display stand', 4, 100], ['Display stand', 4, 100], 0],
+  '8A': [2, ['Packing boxes, Large', 200, 80], ['Packing boxes, Small', 300, 90], ['Tape', 72, 50]], '8B': [1, ['Returns to check', 14, 45], 0, 0], '8C': [38, ['Bubble refill, 1 litre', 96, 95], ['Bubble wand', 80, 80], ['Bubble machine', 14, 60]], '8D': [1, ['Christmas lights, Garden', 24, 90], ['Christmas lights, Garden', 24, 90], ['Christmas lights, Garden', 20, 75]], '8E': [0, 0, 0, 0], '8F': [0, 0, 0, 0] };
+let B, by = 'full', cur = '', free = false, moves = [];
+const far = (id) => Math.round(3 + (id[0] - 1) * 3.4 + COL.indexOf(id[1]) * 2.6);
+const load = () => { B = Object.fromEntries(Object.entries(RAW).map(([id, [picks, ...lv]]) => [id, { id, picks, lv: lv.map((l) => l || null), m: far(id) }])); };
+const full = (b) => Math.round(b.lv.reduce((s, l) => s + (l ? l[2] : 0), 0) / 3), gaps = (b) => b.lv.filter((l) => !l || !l[1]).length;
+const heat = (b) => by === 'full' ? [0, 10, 24, 80, 100][full(b) === 0 ? 0 : full(b) < 40 ? 1 : full(b) < 65 ? 2 : full(b) < 85 ? 3 : 4] : [0, 10, 24, 80, 100][b.picks < 3 ? 0 : b.picks < 10 ? 1 : b.picks < 20 ? 2 : b.picks < 30 ? 3 : 4];
+const isFar = (b) => b.picks >= 30 && b.m > 18, slowNear = () => Object.values(B).filter((b) => b.picks <= 7 && b.m <= 12 && !moves.some((m) => m.includes(b.id))).sort((a, b) => a.m - b.m);
+const names = (b) => [...new Set(b.lv.filter((l) => l).map((l) => l[0]))];
+const hit = (b, q) => q && (b.id.toLowerCase() === q.toLowerCase() || names(b).some((n) => ui.matches(n, q)));
+function build() { $('map').innerHTML = Object.keys(B).filter((id) => id[1] === 'A').map((id) => { const r = id[0]; return `<div class="rack" role="group" aria-label="Rack ${r}"><b aria-hidden="true">${r}</b>${[...COL].map((c) => `<button class="bay" data-id="${r}${c}" tabindex="-1"></button>`).join('')}</div>${r % 2 && r < 8 ? `<div class="aisle">Aisle ${(+r + 1) / 2}</div>` : ''}`; }).join(''); }
+function paint() {
+  const q = $('find').value.trim(), all = Object.values(B); let n = 0, open = 0;
+  document.querySelectorAll('.bay').forEach((x) => { const b = B[x.dataset.id], h = heat(b), found = hit(b, q), off = (free && !gaps(b)) || (q && !found); if (found) n++;
+    x.style.setProperty('--heat', h + '%'); x.className = `bay${off ? ' is-off' : h > 50 ? ' is-dark' : ''}${found ? ' is-hit' : ''}${by === 'picks' && isFar(b) && !moves.some((m) => m[0] === b.id) ? ' is-far' : ''}`;
+    x.innerHTML = `<b>${b.id}</b><small>${free ? (gaps(b) ? gaps(b) + ' free' : 'Full') : by === 'full' ? full(b) + '%' : b.picks}</small>`; x.setAttribute('aria-pressed', b.id === cur);
+    x.setAttribute('aria-label', `Bay ${b.id}, ${full(b)}% full, ${b.picks} picks a week${gaps(b) ? `, ${gaps(b)} free` : ''}${found ? ', matches your search' : ''}`); x.tabIndex = b.id === (cur || '1A') ? 0 : -1; });
+  all.forEach((b) => { open += gaps(b); });
+  $('hits').textContent = q ? (n ? `In ${n} ${n === 1 ? 'bay' : 'bays'}` : 'Not in this warehouse') : '';
+  $('lead').textContent = by === 'full' ? `${Math.round(all.reduce((s, b) => s + full(b), 0) / all.length)}% full, ${open} places free` : 'Picks in a week. Strong colour belongs close to the packing bench.';
+  $('key').innerHTML = (by === 'full' ? ['Empty', 'Full'] : ['Seldom', 'Often']).map((t, i) => i ? t : t + [0, 10, 24, 80, 100].map((h) => `<i style="--heat:${h}%"></i>`).join('')).join('') + (by === 'picks' ? '<span class="fk"><i class="far"></i>Often picked, but far away</span>' : '');
+  side();
+}
+const others = (b) => names(b)[0] && Object.values(B).filter((x) => x.id !== b.id && names(x).includes(names(b)[0])).map((x) => x.id);
+function side() {
+  const b = B[cur];
+  if (!b) { if (by === 'picks') { const L = Object.values(B).filter((x) => isFar(x) && !moves.some((m) => m[0] === x.id)).sort((x, y) => y.picks * y.m - x.picks * x.m), near = slowNear();
+      $('side').innerHTML = `<h2 tabindex="-1">${L.length ? `${L.length} fast ${L.length === 1 ? 'bay is' : 'bays are'} too far away` : 'Fast goods are close to packing'}</h2><ul class="far-list">${L.map((x, i) => `<li><b>${E(names(x)[0])}</b><span class="q">${x.id}, picked ${x.picks} times a week, ${x.m} m to packing</span>${near[i] ? `<span class="q">${near[i].id} is ${near[i].m} m away and picked ${near[i].picks} times</span><button class="ui-btn ui-btn--sm" data-swap="${x.id},${near[i].id}">Swap ${x.id} and ${near[i].id}</button>` : ''}</li>`).join('')}</ul>`; }
+    else $('side').innerHTML = `<h2 tabindex="-1">Press a bay</h2><p class="ui-muted">You see what lies on each level and what is still free.</p>`; return; }
+  const o = others(b);
+  $('side').innerHTML = `<div><h2 tabindex="-1">Bay ${b.id}</h2><p class="ui-muted">${full(b)}% full, ${b.picks} picks a week, ${b.m} m to packing</p></div><ul class="lev">${[2, 1, 0].map((i) => { const l = b.lv[i]; return `<li><span class="q">${LV[i]}</span>${l && l[1] ? `<span>${E(l[0])}<br><span class="q">${l[1]} pieces</span></span><span>${l[2]}%</span>` : `<span>Free${l ? `<br><span class="q">Kept for ${E(l[0])}</span>` : ''}</span><button class="ui-btn ui-btn--sm" data-put="${i}">Put goods here</button>`}</li>`; }).join('')}</ul>${o?.length ? `<p class="q">${E(names(b)[0])} is also in ${o.join(' and ')}.</p>` : ''}<button class="ui-btn ui-btn--ghost" id="shut" style="justify-self:start">Close</button>`;
+}
+function choose(id, go) { cur = id; paint(); if (go) { if (innerWidth <= 900) $('side').scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('.bay'), s = e.target.closest('[data-swap]'), p = e.target.closest('[data-put]');
+  if (b) choose(b.dataset.id === cur ? '' : b.dataset.id, b.dataset.id !== cur);
+  if (e.target.closest('#shut')) { const was = cur; cur = ''; paint(); document.querySelector(`[data-id="${was}"]`).focus(); }
+  if (s) { const m = s.dataset.swap.split(','); moves.push(m); paint(); $('side').querySelector('h2').focus(); ui.toast(`Swap ${m.join(' and ')} is on today’s task list`, { action: 'Undo', onAction: () => { moves = moves.filter((x) => x !== m); paint(); } }); }
+  if (p) { const x = B[cur], i = +p.dataset.put, old = x.lv[i]; x.lv[i] = ['Box kite, Red', 40, 85]; paint(); $('side').querySelector('h2').focus(); ui.toast(`40 box kites from PO-1182 go to ${cur}, ${LV[i].toLowerCase()}`, { action: 'Undo', onAction: () => { x.lv[i] = old; paint(); } }); } });
+$('map').addEventListener('keydown', (e) => { const x = e.target.closest('.bay'), d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!x || !d) { if (e.key === 'Escape' && cur) { cur = ''; paint(); } return; } e.preventDefault(); const to = document.querySelector(`[data-id="${+x.dataset.id[0] + d[0]}${COL[COL.indexOf(x.dataset.id[1]) + d[1]]}"]`); if (to) { x.tabIndex = -1; to.tabIndex = 0; to.focus(); } });
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; cur = ''; paint(); });
+$('find').addEventListener('input', () => { cur = ''; paint(); }); $('find').addEventListener('keydown', (e) => { const h = document.querySelector('.is-hit'); if (e.key === 'Enter' && h) { e.preventDefault(); h.focus(); choose(h.dataset.id, true); } });
+$('free').onclick = () => { free = !free; $('free').setAttribute('aria-pressed', free); paint(); };
+document.addEventListener('ui:state', () => { const s = ui.state; load(); build(); moves = []; free = s === 'free-places'; by = s === 'how-often-picked' ? 'picks' : 'full'; cur = { default: '4B', 'free-places': '' }[s || 'default'] ?? ''; $('find').value = s === 'search' ? 'bucket' : s === 'not-found' ? 'umbrella' : ''; $('free').setAttribute('aria-pressed', free); $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); paint(); });
+</script>
+</body>
+</html>

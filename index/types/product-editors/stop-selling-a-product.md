@@ -3,7 +3,7 @@
 
 Choose when it ends and what replaces it, and settle everything that still uses it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and wholesalers that end products while stock, orders or sets still depend on them.

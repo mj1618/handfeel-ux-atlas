@@ -3,7 +3,7 @@
 
 Two words on the map: press Satellite to see the same place from above.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Address pages, property, deliveries, building sites
@@ -73,3 +73,4 @@ The switch goes over the full width at the top, 44 px high. “Street names” s
 
 - [Map style picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-style-picker.md): A button opens small pictures of this place: streets, satellite, terrain or plain.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Compare two maps with a line (before and after)](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/compare-with-a-line.md): Two maps of the same place in one frame. Drag the line to see more of one or the other.

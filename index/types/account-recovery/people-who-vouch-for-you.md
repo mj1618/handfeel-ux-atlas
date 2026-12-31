@@ -3,7 +3,7 @@
 
 When password, email and phone are gone, two people you chose read you a code to get back in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts that matter for years: mail, photos, money, a shop run by one person.
@@ -90,3 +90,5 @@ One column. The helper’s side is a page of its own on their phone, opened from
 - [Find your user name](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/find-my-user-name.md): Give your email or mobile number; the user names that belong to it are sent there.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md): Give your email, open the link, choose a new password, and you are signed in.
 - [Recovery codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/recovery-codes.md) in Second factor and extra checks: Ten codes to keep on paper. Each one signs you in once when your phone is gone.
+- Alternative to [Recovery phrase: write down and prove it](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/recovery-phrase.md): Twelve words, shown for you to write on paper. Type three of them to prove it.
+- Alternative to [Extra check away from known places](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/away-from-known-places.md) in Second factor and extra checks: At home and at work you pay as usual. Anywhere else a large payment needs more proof, or an hour.

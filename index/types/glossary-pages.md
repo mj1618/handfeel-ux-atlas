@@ -4,7 +4,7 @@
 Look up a word and understand it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: dictionary, glossary page, A to Z of terms, dictionary entry, pronunciation list, definitions, lexicon, glossary terms, encyclopedia, jargon buster, business glossary, visual dictionary, wiki of terms.
+7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: dictionary, glossary page, A to Z of terms, dictionary entry, pronunciation list, definitions, lexicon, glossary terms, encyclopedia, jargon buster, business glossary, visual dictionary, wiki of terms, controlled vocabulary, controlled vocabulary browser, thesaurus, thesaurus editor, subject thesaurus, subject headings, authority browse, taxonomy browser, taxonomy editor, SKOS editor, broader and narrower terms, preferred terms, use instead.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people meet the hard word while they read or fill something in: **Definitions in the text** (`definitions-in-text`). The meaning comes to the word, so nobody loses their place.
 - If teams get different figures because they mean different things by one word: **Business glossary with owners** (`business-glossary`). One person owns each meaning, and a change is asked for and agreed in the open.
 - If people can point at the thing but do not know what it is called: **Visual dictionary** (`visual-dictionary`). They press the spot on the picture and get the word.
+- If many people tag or file things, and each uses another word: **Controlled vocabulary tree** (`broader-and-narrower-terms`). It says which word to use, shows broader and narrower ones, and any other word leads to it.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Glossary search | A word or an idea | Large, while you type | A meaning and an example | Any number | Very good | Medium: everyday words needed |
 | A page per term | A link or web search | A whole page | As much as it needs | Any number | Very good | High: much to write |
 | Business glossary with owners | A list of company words | Beside the list, with owner | Meaning, limits, where used | 20 to 500 | Good: list, then word | High: needs owners |
+| Controlled vocabulary tree | A broad term, or any word | A card beside the tree | Meaning and its ties | 50 to thousands | Good: tree, then card | High: needs an editor |
 | Visual dictionary | A picture | Beside the picture | A meaning and an example | 5 to 12 per picture | Fair: small spots | High: pictures to draw |
 
 ## Options
@@ -54,7 +56,12 @@ One term fills a page: its meaning, an example with figures and what it is not. 
 What your company means by a word, who decides it, and how to ask for a change. Best for: Companies whose reports disagree, and teams that share figures. Avoid when: You explain general terms to customers: owners and changes do not interest them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/business-glossary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/business-glossary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/business-glossary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/business-glossary.html)
 
-### 6. Visual dictionary (`visual-dictionary`)
+### 6. Controlled vocabulary tree (`broader-and-narrower-terms`)
+
+A tree from broad to narrow terms that says which word to use, and which not. Best for: Topics for documents, products, photos or tickets that several teams have to file in the same way. Avoid when: People only want to know what a word means. Then an A to Z list or a search is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/broader-and-narrower-terms.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/broader-and-narrower-terms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/broader-and-narrower-terms-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/broader-and-narrower-terms.html)
+
+### 7. Visual dictionary (`visual-dictionary`)
 
 Press a part of a picture to learn what it is called and what it means. Best for: Forms, invoices, machines, plans and screens where people see the thing but lack the word. Avoid when: The terms are ideas without a picture, such as accrual accounting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/visual-dictionary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/visual-dictionary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/previews/visual-dictionary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/glossary-pages/visual-dictionary.html)
@@ -69,9 +76,11 @@ Press a part of a picture to learn what it is called and what it means. Best for
 - Marking every hard word every time. Mark the first one, or the text looks like a list of links.
 - Letters with nothing behind them that still look like links.
 - A company glossary without owners. After a year nobody knows which meanings still count.
+- A list of agreed words that gives nothing when somebody types the wrong one. Every other word has to lead to the right one.
+- Changing the tree at once by dragging. Hundreds of documents hang on it: suggest, and let somebody agree.
 
 ## Often used with it
 
-[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md), [Terms and earlier translations](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Names, IDs and terms in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md), [Terms and earlier translations](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=glossary-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.json

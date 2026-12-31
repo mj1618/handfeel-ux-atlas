@@ -3,7 +3,7 @@
 
 One problem fills the page: the latest news, what still works, and every update by time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The hours in which something is broken, and the link in every email, banner and support answer about it.

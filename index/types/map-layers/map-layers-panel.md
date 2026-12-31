@@ -3,7 +3,7 @@
 
 A list with a tick for each kind of thing. Its sign in the list is its sign on the map.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work maps with several kinds of data: deliveries, networks, property, field service
@@ -77,3 +77,4 @@ The list takes the lower half and the map stays visible above. Closed, it is a b
 - [Layer list with order and opacity](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/layer-order-and-opacity.md): Drag a layer up to put it on top, and slide to let the one below shine through.
 - [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Draw points, lines and areas on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/draw-and-edit-on-the-map.md) in Maps and locations: Choose a kind of thing, press its corners on the map, fill in its facts and save.

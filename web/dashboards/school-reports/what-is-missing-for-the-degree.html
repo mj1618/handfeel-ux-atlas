@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is still missing for the degree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: 0; }
+/* ---- this option ---- */
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: end; justify-content: space-between; } .top > div:first-child { flex: 1 1 320px; min-width: 0; } .top .ui-field { flex: 0 1 260px; }
+.sum { display: flex; gap: 3px; height: 28px; } .sum i { border-radius: 4px; min-width: 3px; } .is-done { background: var(--c1); } .is-run { background: repeating-linear-gradient(135deg, var(--c1) 0 3px, color-mix(in oklab, var(--c1) 30%, var(--surface)) 3px 7px); } .is-plan { background: color-mix(in oklab, var(--c1) 30%, var(--surface)); } .is-miss { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-field); }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-3); } .key li { display: inline-flex; align-items: center; gap: var(--sp-2); } .key i { width: 16px; height: 12px; border-radius: 3px; } .key b { font-variant-numeric: tabular-nums; }
+.what { display: grid; gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .what .ui-row { flex-wrap: wrap; margin-top: var(--sp-2); }
+.req { border-top: 1px solid var(--line-press); } .req > li { border-bottom: 1px solid var(--line-press); } .rq { display: grid; grid-template-columns: 24px minmax(0, 1fr) 160px 84px 20px; gap: var(--sp-3); align-items: center; width: 100%; min-height: 60px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rq:hover { background: var(--wash-1); } .rq .ui-icon { color: var(--text-muted); } .rq b { font-weight: var(--fw-strong); display: block; } .rq .sum { height: 10px; gap: 2px; } .rq .sum i { border-radius: 2px; } .rq > :nth-child(4) { text-align: right; } .rq .ch { transition: rotate var(--dur-1); } .rq[aria-expanded="true"] .ch { rotate: 90deg; }
+.cs { padding: 0 0 var(--sp-4) 36px; } .cs li { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); align-items: center; justify-content: space-between; min-height: 48px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); box-sizing: border-box; } .cs li > span:first-child { flex: 1 1 220px; min-width: 0; display: flex; gap: var(--sp-3); align-items: center; } .cs li > span:first-child .ui-icon { flex: none; color: var(--text-muted); } .cs .is-m b { font-weight: var(--fw-strong); } .cs b { font-weight: var(--fw-regular); } .cs .end { display: flex; align-items: center; gap: var(--sp-3); }
+.dot { flex: none; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .top .ui-field { flex-basis: 100%; } .rq { grid-template-columns: 24px minmax(0, 1fr) auto 16px; gap: 4px var(--sp-3); padding: 12px 0; } .rq .sum { grid-column: 2 / -1; grid-row: 2; } .cs { padding-left: 0; } .key { gap: var(--sp-2) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" id="h1" tabindex="-1"></h1><p class="quiet" id="who"></p></div>
+    <div class="ui-field"><label class="ui-label" for="major">What if I change my subject?</label><span class="ui-select"><select id="major"></select></span></div></header>
+  <section class="what" id="what" aria-live="polite" hidden></section>
+  <section aria-label="All credits"><div class="sum" id="sum" role="img"></div><ul class="key" id="key"></ul></section>
+  <ul class="req" id="req"></ul>
+  <p class="quiet">Example rules of an invented university.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="when" popover aria-label="Take it in"></div>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, join = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1), low = (t) => t[0].toLowerCase() + t.slice(1), cr = (n) => n + ' credit' + (n === 1 ? '' : 's');
+const MAJOR = { mk: 'Marketing', fi: 'Finance', hr: 'Human resources', is: 'Information systems' }, SEM = ['Spring 2027', 'Autumn 2027', 'Spring 2028', 'Autumn 2028', 'Spring 2029'];
+/* name, credits, d done with mark or r running, where it can count */
+const HAS = [...['Introduction to business|78', 'Microeconomics|71', 'Macroeconomics|69', 'Bookkeeping|82', 'Business maths|66', 'Statistics 1|61', 'Organisation|80', 'Contract law|74', 'Cost accounting|77', 'Research methods|84', 'Ethics in business|88', 'Project work|85', 'Information systems basics|79'].map((x) => ['core', x]), ['core', 'Company law|'],
+  ['mk', 'Consumer behaviour|86'], ['mk', 'Market research|79'], ['mk', 'Brand management|83'], ['mk', 'Digital marketing|'], ['fi', 'Corporate finance|72'], ['is', 'Databases for business|81'], ['any', 'Photography|90'], ['lang', 'Business English|87'], ['lang', 'Spanish 1|76']].map(([k, x]) => { const [n, m] = x.split('|'); return { k, n, c: 6, s: m ? 'done' : 'run', m }; });
+const CORE_LEFT = ['Statistics 2'], POOL = { mk: ['Pricing', 'Advertising', 'Retail and trade', 'Service marketing', 'International marketing'], fi: ['Investments', 'Financial markets', 'Risk management', 'International finance', 'Company valuation', 'Banking', 'Derivatives'], hr: ['Labour law', 'Pay and rewards', 'Recruiting', 'Training and development', 'Leadership', 'Human resource planning', 'Industrial relations'], is: ['Systems analysis', 'Data warehouses', 'Business processes', 'IT security', 'Web applications', 'IT management'] };
+let major, was, plan, open, asked, past = new Set();
+/* The rules, each taking what fits and is not used yet. What no rule takes is lost for the degree. */
+function audit(mj, got = HAS, pl = plan) {
+  const left = [...got].sort((a, b) => (a.s === 'run') - (b.s === 'run')), take = (f, n) => { const out = []; for (let i = 0; i < left.length && out.length < n; i++) if (f(left[i])) { out.push(left[i]); left.splice(i--, 1); } return out; };
+  const planned = Object.entries(pl).map(([k, s]) => { const [r, n] = k.split('|'); return { r, n, c: r === 'thesis' ? 18 : 6, s: 'plan', at: s }; });
+  const R = [['core', 'Core courses', 15, (c) => c.k === 'core'], ['major', MAJOR[mj], 6, (c) => c.k === mj], ['lang', 'Languages', 2, (c) => c.k === 'lang'], ['free', 'Free choice', 4, () => true]].map(([id, n, need, f]) => { const has = take(f, need), p = planned.filter((x) => x.r === id && (id !== 'major' || POOL[mj].includes(x.n))).slice(0, need - has.length); return { id, n, need: need * 6, has: [...has, ...p], miss: need - has.length - p.length }; });
+  const t = planned.find((x) => x.r === 'thesis'); R.push({ id: 'thesis', n: 'Bachelor thesis', need: 18, has: got.thesis ? [{ n: 'Bachelor thesis', c: 18, s: 'done', m: '84' }] : t ? [t] : [], miss: got.thesis || t ? 0 : 1 });
+  const of = (s) => R.reduce((a, r) => a + r.has.filter((c) => c.s === s).reduce((x, c) => x + c.c, 0), 0), done = of('done'), run = of('run'), pln = of('plan'), miss = 180 - done - run - pln;
+  /* four courses fit in a semester beside a job; the thesis takes the place of three */
+  return { R, done, run, plan: pln, miss, lost: left, last: Math.max(...planned.map((p) => p.at), 0), sems: Math.max(1, Math.ceil((miss + pln) / 24)) };
+}
+const bar = (a, tot) => ['done', 'run', 'plan', 'miss'].filter((k) => a[k]).map((k) => '<i class="is-' + k + '" style="flex:' + a[k] + '"></i>').join('');
+function choices(r) { if (r.id === 'core') return CORE_LEFT.slice(0, r.miss); if (r.id === 'major') return POOL[major].filter((n) => !r.has.some((c) => c.n === n)); if (r.id === 'lang') return ['Spanish 2', 'French 1']; if (r.id === 'thesis') return ['Bachelor thesis']; return ['Any course of the university']; }
+function draw() {
+  const A = audit(major), W = audit(was), all = HAS2(), a = all ? audit(major, all) : A, sw = major !== was;
+  $('h1').textContent = !a.miss && !a.plan && !a.run ? 'Nothing is missing: all 180 credits are done' : a.miss ? cr(a.miss) + ' of 180 are still missing' : 'Everything is planned: you finish in ' + low(SEM[a.last]);
+  $('who').textContent = 'Ravi Menon, Bachelor of Business, ' + MAJOR[major] + (sw ? ' (only tried out)' : '') + ', 5th semester';
+  $('sum').innerHTML = bar(a); $('sum').setAttribute('aria-label', a.done + ' credits done, ' + a.run + ' running, ' + a.plan + ' planned, ' + a.miss + ' missing');
+  $('key').innerHTML = [['done', 'Done'], ['run', 'Running'], ['plan', 'Planned'], ['miss', 'Missing']].filter(([k]) => a[k]).map(([k, n]) => '<li><i class="is-' + k + '"></i>' + n + ' <b>' + a[k] + '</b></li>').join('');
+  $('what').hidden = !sw; if (sw) { const more = a.miss - W.miss, sem = a.sems - W.sems; $('what').innerHTML = '<h2 class="h2">With ' + MAJOR[major] + ' ' + (more > 0 ? cr(more) + ' more are missing' : 'nothing more is missing') + (sem > 0 ? ', about ' + sem + (sem === 1 ? ' semester' : ' semesters') + ' longer' : '') + '</h2><p>' + (a.lost.length ? join(a.lost.map((c) => c.n)) + ' ' + (a.lost.length === 1 ? 'does' : 'do') + ' not count any more.' : 'All your courses still count.') + (a.R[3].has.filter((c) => c.k === 'mk').length ? ' ' + join(a.R[3].has.filter((c) => c.k === 'mk').map((c) => c.n)) + ' move to free choice.' : '') + '</p><div class="ui-row"><button class="ui-btn" id="stay">Stay with ' + MAJOR[was] + '</button><button class="ui-btn" id="ask">' + (asked === major ? ui.icon('check') + 'Advisor is asked' : 'Ask my advisor') + '</button></div>'; }
+  const rows = [...a.R].sort((x, y) => (y.miss > 0) - (x.miss > 0));
+  $('req').innerHTML = rows.map((r) => { const s = (k) => r.has.filter((c) => c.s === k).reduce((t, c) => t + c.c, 0), b = { done: s('done'), run: s('run'), plan: s('plan') }; b.miss = r.need - b.done - b.run - b.plan; const o = open.has(r.id), ch = choices(r);
+    return '<li><button class="rq" data-r="' + r.id + '" aria-expanded="' + o + '">' + ui.icon(b.miss ? 'circle' : b.run || b.plan ? 'clock' : 'check-circle') + '<span><b>' + r.n + '</b><span class="quiet">' + (b.miss ? (r.id === 'thesis' ? 'Not begun' : r.miss + (r.miss === 1 ? ' course' : ' courses') + ' missing') : b.plan ? 'Planned' : b.run ? 'Complete when this semester is passed' : 'Complete') + '</span></span><span class="sum" aria-hidden="true">' + bar(b) + '</span><span class="num">' + (b.done + b.run) + ' of ' + r.need + '</span><span class="ch">' + ui.icon('chevron-right', 'sm') + '</span></button>' +
+      (o ? '<ul class="cs">' + (b.miss ? '<li style="border:0;min-height:0;padding:0 0 4px"><p class="quiet">' + (r.id === 'core' ? 'This one is a must.' : r.id === 'thesis' ? 'You can begin when 150 credits are done.' : r.id === 'free' ? 'Take ' + r.miss + ' more, whatever you like.' : 'Choose ' + r.miss + ' of these ' + ch.length + '.') + '</p></li>' + ch.map((n) => { const wait = r.id === 'thesis' && a.done + a.run + a.plan < 150; return '<li class="is-m"><span><i class="dot is-miss"></i><b>' + n + '</b></span><span class="end"><span class="quiet num">' + (r.id === 'thesis' ? 18 : 6) + ' credits</span><button class="ui-btn ui-btn--sm" data-plan="' + r.id + '|' + n + '" data-ui-menu="when" data-ui-align="end"' + (wait ? ' disabled' : '') + ' aria-label="Plan ' + n + '">Plan</button></span></li>'; }).join('') : '') +
+        courses(r.has.filter((c) => c.s !== 'done').sort((x, y) => (x.s === 'run') - (y.s === 'run'))) + (s('done') ? '<li><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-p="' + r.id + '" aria-expanded="' + past.has(r.id) + '" style="margin-left:-10px">' + ui.icon(past.has(r.id) ? 'chevron-down' : 'chevron-right', 'sm') + (s('done') === 6 ? '1 course' : r.has.filter((c) => c.s === 'done').length + ' courses') + ' passed</button></li>' : '') + (past.has(r.id) ? courses(r.has.filter((c) => c.s === 'done')) : '') + '</ul>' : '') + '</li>';
+  function courses(l) { return l.map((c) => '<li><span><i class="dot is-' + c.s + '"></i><b>' + E(c.n) + '</b></span><span class="end"><span class="quiet num">' + (c.s === 'done' ? 'Passed, ' + c.m : c.s === 'run' ? 'Runs now' : SEM[c.at]) + '</span>' + (c.s === 'plan' ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-un="' + r.id + '|' + E(c.n) + '" aria-label="Take ' + E(c.n) + ' out of the plan">Take out</button>' : '') + '</span></li>').join(''); } }).join('');
+}
+const HAS2 = () => ui.state !== 'all-done' ? null : Object.assign([...HAS.map((c) => ({ ...c, s: 'done', m: c.m || '80' })), ...['Statistics 2|core', 'Pricing|mk', 'Advertising|mk', 'Philosophy|any'].map((x) => { const [n, k] = x.split('|'); return { n, k, c: 6, s: 'done', m: '81' }; })], { thesis: true });
+let asking; document.addEventListener('click', (e) => { const r = e.target.closest('[data-r]'), p = e.target.closest('[data-plan]'), u = e.target.closest('[data-un]'), w = e.target.closest('[data-w]');
+  if (r) { const id = r.dataset.r; open.has(id) ? open.delete(id) : open.add(id); draw(); document.querySelector('[data-r="' + id + '"]').focus({ preventScroll: true }); }
+  const f = e.target.closest('[data-p]'); if (f) { const id = f.dataset.p; past.has(id) ? past.delete(id) : past.add(id); draw(); document.querySelector('[data-p="' + id + '"]').focus({ preventScroll: true }); }
+  if (u) { const k = u.dataset.un, s = plan[k]; delete plan[k]; draw(); document.querySelector('[data-r="' + k.split('|')[0] + '"]').focus({ preventScroll: true }); }
+  if (w) { const k = asking, n = k.split('|')[1]; plan[k] = +w.dataset.w; ui.hide($('when')); draw(); document.querySelector('[data-un="' + CSS.escape(k).replace(/\\/g, '') + '"]')?.focus({ preventScroll: true }); ui.toast(n + ' is planned for ' + low(SEM[plan[k]]), { action: 'Undo', onAction() { delete plan[k]; draw(); } }); }
+  if (e.target.closest('#stay')) { major = was; $('major').value = was; draw(); $('major').focus(); } if (e.target.closest('#ask')) { asked = major; draw(); $('ask').focus(); ui.toast('Your advisor sees this comparison', { action: 'Undo', onAction() { asked = null; draw(); } }); } });
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-plan]'); if (p) asking = p.dataset.plan; }, true);
+$('when').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open' || !asking) return; const load = SEM.map((_, i) => Object.entries(plan).filter(([, s]) => s === i).reduce((t, [k]) => t + (k.startsWith('thesis') ? 18 : 6), 0)); $('when').innerHTML = '<div class="ui-menu__label">Take ' + E(asking.split('|')[1]) + ' in</div>' + SEM.slice(0, 4).map((s, i) => '<button class="ui-menu__item" data-w="' + i + '"><span>' + s + '</span><span class="ui-menu__end">' + (load[i] ? load[i] + ' credits' : 'Free') + '</span></button>').join(''); });
+$('major').innerHTML = Object.entries(MAJOR).map(([k, n]) => '<option value="' + k + '">' + n + (k === 'mk' ? ' (now)' : '') + '</option>').join(''); $('major').onchange = () => { major = $('major').value; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; was = 'mk'; major = s === 'what-if' ? 'fi' : 'mk'; asked = null; plan = s === 'all-planned' ? { 'core|Statistics 2': 0, 'major|Pricing': 0, 'major|Advertising': 0, 'free|Any course of the university': 0, 'thesis|Bachelor thesis': 1 } : {}; open = new Set(s === 'default' ? ['core', 'major'] : s === 'what-if' ? ['major'] : []); past = new Set(); $('major').value = major; $('major').closest('.ui-field').hidden = s === 'all-done'; draw(); });
+</script>
+</body>
+</html>

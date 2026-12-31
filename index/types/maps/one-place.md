@@ -3,7 +3,7 @@
 
 Address, opening hours and the way in as text, with one place on a map beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Contact pages, booking confirmations, event pages, branch pages and pick-up emails.

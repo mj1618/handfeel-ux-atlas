@@ -3,7 +3,7 @@
 
 What is missing stands on top, what is ready below. Send the bid when nothing is missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bids with prices per lot, certificates, references and signatures from several people
@@ -80,4 +80,5 @@ The same list. Sum and button stay in a bar at the bottom, dialogs come from bel
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Contract obligations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md) in Contracts: What each side has promised and by when, each with the sentence it comes from.
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Bid board by stage and due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bids-by-due-date.md): All your bids as cards by stage, and above them the weeks in which they close.
 - Alternative to [Grant application portal](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-application-portal.md) in Grant applications and tracking: Five parts in any order: can you apply, project, budget, files, send. Afterwards the status.

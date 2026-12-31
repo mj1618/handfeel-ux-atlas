@@ -3,7 +3,7 @@
 
 Press the name of a figure and a small note says what it means and shows the sum.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports that people read without training
@@ -80,3 +80,4 @@ The note is a sheet from the bottom. The name and sign are at least 44 px high.
 - [Metric definition page](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-page.md): One page per figure: its sum, what counts, who decides, and every change of the rule.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [How your amount was worked out](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/how-your-amount-was-worked-out.md): Your own amount, line by line: the rule, your facts and the sum, with a button to question a line.

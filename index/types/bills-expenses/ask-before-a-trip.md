@@ -3,7 +3,7 @@
 
 Say why, when and what it will cost; the travel rules answer beside it before anybody books.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where staff travel now and then, somebody has to agree first, and there are limits for hotels and notice.
@@ -91,3 +91,4 @@ One column: fields, costs, then the sum with rules and button. The approver read
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- Alternative to [Daily allowance (per diem) calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/daily-allowance.md): Give place, days and hours, tick the meals you were given, and see the sum for each day.

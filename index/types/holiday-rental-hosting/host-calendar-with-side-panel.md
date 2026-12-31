@@ -3,7 +3,7 @@
 
 A month with a price in every night. Select nights, then price or block them at the side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who rents out one place or a few, on a phone or a computer.

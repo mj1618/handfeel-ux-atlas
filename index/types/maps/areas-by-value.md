@@ -3,7 +3,7 @@
 
 Districts are shaded by a figure, and a ranking beside the map says the same.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales, customers, prices or cases by district, state or country, for 5 to about 60 regions.

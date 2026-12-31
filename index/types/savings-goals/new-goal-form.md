@@ -3,7 +3,7 @@
 
 Name, picture, amount and auto-save on one page; a card beside it says when you get there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Creating a pot or goal in any savings, banking or budgeting app

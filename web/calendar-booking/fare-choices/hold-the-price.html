@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the price while you decide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p, ul, dl, dd { margin: 0; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 760px; margin-inline: auto; padding: 40px 24px 64px; display: grid; gap: 24px; }
+.pg > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; }
+.lead { margin-top: 4px; color: var(--text-muted); }
+.sum { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ways { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.w { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 14px 18px; cursor: pointer; }
+.w + .w { border-top: 1px solid var(--line); }
+.w:hover { background: var(--wash-1); } .w:has(:checked) { background: var(--wash-accent); }
+.w b { font-size: var(--fs-16); font-weight: 600; } .w small { display: block; font-weight: 400; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.w .end { text-align: right; font-weight: 600; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; }
+.left { display: grid; gap: 8px; } .left p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-variant-numeric: tabular-nums; }
+.left .n { font-size: var(--fs-20); font-weight: 600; } .is-soon .n { color: var(--warn); }
+.ui-dl--rows b { font-size: var(--fs-16); }
+@media (max-width: 480px) { .pg { padding: 24px 16px 40px; } h1 { font-size: 24px; line-height: 30px; } .act .ui-btn { flex: 1 1 100%; white-space: normal; height: auto; min-height: 48px; } .w { padding: 12px 14px; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"></main>
+<div class="ui-popover ui-popover--sheet" id="more" popover aria-label="Hold longer"></div>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, usd = (n) => '$' + n.toLocaleString('en-AU');
+// Melbourne to Wellington and back, three people, as in the other fare options. The clock of the demo starts at 10:40 am.
+const T0 = 10 * 60 + 40, WAYS = [{ d: 1, n: '24 hours', fee: 0 }, { d: 3, n: '3 days', fee: 12 }, { d: 7, n: '7 days', fee: 24 }];
+let view, price, now, pick, paid, end, gone, began; const t0 = performance.now(), clock = () => gone + Math.floor((performance.now() - t0) / 60000);
+const day = (n) => { const d = D.addDays(D.today(), n); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, until = (n) => `${day(n)}, 10:40 am`;
+const span = (m) => (m >= 1440 ? `${Math.floor(m / 1440)} ${m < 2880 ? 'day' : 'days'} ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
+const trip = 'Melbourne to Wellington and back, 12 to 15 February, 3 people, Standard';
+const V = {
+  choose: () => `<div><h1 id="h" tabindex="-1">Hold this price while you decide</h1><p class="lead">${trip}</p></div>
+    <p><span class="sum">${usd(price)}</span> <span class="ui-muted">for 3 people, taxes and fees in</span></p>
+    <div class="ways" role="radiogroup" aria-label="How long">${WAYS.map((w) => `<label class="w"><input class="ui-radio" type="radio" name="w" value="${w.d}" ${w.d === pick ? 'checked' : ''}><span><b>${w.n}</b><small>Until ${until(w.d)}</small></span><span class="end">${w.fee ? usd(w.fee) : 'Free'}${w.fee ? '<small>Comes off the ticket</small>' : ''}</span></label>`).join('')}</div>
+    <p>We keep the price and 3 seats on both flights. If you do nothing, the hold ends by itself${WAYS.find((w) => w.d === pick).fee ? ' and the fee is not paid back' : ' and costs nothing'}.</p>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="hold">${WAYS.find((w) => w.d === pick).fee ? `Pay ${usd(WAYS.find((w) => w.d === pick).fee)} and hold until ${day(pick)}` : `Hold free until ${until(pick)}`}</button><button class="ui-btn ui-btn--lg" data-a="buy">Buy now for ${usd(price)}</button></div>`,
+  held: () => { const m = Math.max(0, end * 1440 - clock()), all = end * 1440, pay = Math.min(price, now) - paid, soon = m <= 180; return `<div><h1 id="h" tabindex="-1">${usd(Math.min(price, now))} is held for you until ${until(end)}</h1><p class="lead">${trip}. Booking K7QH2M</p></div>
+    <div class="left ${soon ? 'is-soon' : ''}"><p><span class="n">${span(m)} left</span><span class="ui-muted">${soon ? 'We sent you a reminder at 7:40 am' : 'We remind you 3 hours before the end'}</span></p><progress class="ui-progress ${soon ? 'ui-progress--warn' : ''}" max="${all}" value="${m}" aria-label="Time left"></progress></div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>The same trip today</dt><dd>${usd(now)}</dd></div><div><dt>Your price</dt><dd>${now < price ? `${usd(now)}, the price fell and you get the lower one` : usd(price)}</dd></div>${paid ? `<div><dt>Hold fee, already paid</dt><dd>−${usd(paid)}</dd></div>` : ''}<div><dt><b>To pay when you buy</b></dt><dd><b>${usd(pay)}</b></dd></div></dl>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="buy">Buy for ${usd(pay)}</button>${end < 7 ? '<button class="ui-btn ui-btn--lg" data-ui-popover="more">Hold longer</button>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="drop">Let it go</button></div>`; },
+  ended: () => `<div><h1 id="h" tabindex="-1">The hold ended today at 10:40 am</h1><p class="lead">${trip}</p></div>
+    <p><span class="sum">${usd(now)}</span> <span class="ui-muted">today, ${usd(now - price)} more than the price you held</span></p>
+    <p>You were not charged. There are still 3 seats on both flights.</p>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="buy">Buy for ${usd(now)}</button><button class="ui-btn ui-btn--lg" data-a="again">Hold today’s price</button></div>`,
+  no: () => `<div><h1 id="h" tabindex="-1">This price cannot be held</h1><p class="lead">Melbourne to Wellington and back, 2 to 5 January, 3 people, Standard</p></div>
+    <p><span class="sum">${usd(price)}</span> <span class="ui-muted">for 3 people, taxes and fees in</span></p>
+    <p>Your flight leaves in 5 days. A price can be held up to 7 days before you fly.</p>
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="buy">Buy now for ${usd(price)}</button><button class="ui-btn ui-btn--lg" data-a="other">See later flights</button></div>`,
+  bought: () => `<div><h1 id="h" tabindex="-1">You fly to Wellington on 12 February</h1><p class="lead">${trip}. Booking K7QH2M</p></div><p>${usd(began)} paid with the card ending 4471. The tickets are in your mail.</p><div class="act"><button class="ui-btn ui-btn--lg" data-a="reset">Show the choice again</button></div>`,
+};
+function draw(focus) { $('#pg').innerHTML = V[view](); if (view === 'held') $('#more').innerHTML = `<div class="ui-stack"><p><b>Hold longer</b><br><span class="ui-small ui-muted">Once, counted from today. The fee comes off the ticket.</span></p>${WAYS.filter((w) => w.d > end).map((w) => `<button class="ui-btn ui-btn--block" data-d="${w.d}">Until ${day(w.d)}, ${usd(w.fee - paid)}</button>`).join('')}</div>`; if (focus) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#pg')); } }
+const busy = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(fn, 700); };
+$('#pg').addEventListener('change', (e) => { if (e.target.name === 'w') { pick = +e.target.value; draw(); $(`[name=w][value="${pick}"]`).focus(); } });
+$('#pg').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.getAttribute('aria-busy')) return; const a = b.dataset.a;
+  if (a === 'hold') busy(b, () => { const w = WAYS.find((x) => x.d === pick); paid = w.fee; end = w.d; gone = 0; now = price; view = 'held'; draw(1); });
+  if (a === 'buy') busy(b, () => { began = view === 'held' ? Math.min(price, now) - paid : view === 'ended' ? now : price; view = 'bought'; draw(1); });
+  if (a === 'drop') { const was = { paid, end }; view = 'choose'; draw(1); ui.toast('The hold is off. The seats are free for others', { action: 'Undo', ms: 10000, onAction() { ({ paid, end } = was); view = 'held'; draw(1); } }); }
+  if (a === 'again') { price = now; pick = 1; view = 'choose'; draw(1); }
+  if (a === 'other') { ui.toast('Flights from 5 January can be held'); }
+  if (a === 'reset') { start('default'); draw(1); } });
+$('#more').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const w = WAYS.find((x) => x.d === +b.dataset.d); ui.hide($('#more')); paid = w.fee; end = w.d; draw(1); ui.toast(`Held until ${until(end)}`, { kind: 'good' }); });
+function start(s) { price = 1158; now = 1236; pick = 1; paid = 0; end = 1; gone = 0; view = 'choose';
+  if (s === 'held') { view = 'held'; paid = 12; end = 3; gone = 1290; } if (s === 'last-hours') { view = 'held'; gone = 1440 - 134; } if (s === 'price-fell') { view = 'held'; end = 3; paid = 12; gone = 1800; now = 1098; } if (s === 'ended') view = 'ended'; if (s === 'too-late-to-hold') { view = 'no'; price = 1482; } }
+document.addEventListener('ui:state', () => { start(ui.state); draw(); });
+setInterval(() => { if (view === 'held' && !$('#more').matches(':popover-open')) { const n = $('.left .n'), t = `${span(Math.max(0, end * 1440 - clock()))} left`; if (n.textContent !== t) n.textContent = t; } }, 5000);
+</script>
+</body>
+</html>

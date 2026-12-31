@@ -4,7 +4,7 @@
 Put lessons in order, fill them, and open them to learners when they are ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: course builder, course editor, course authoring, curriculum builder, course outline, lesson editor, LMS authoring, modules and lessons, drip content, prerequisites, training builder, syllabus builder, course map, lesson planner, lesson plan editor, lesson planning, session planner, training agenda, run sheet.
+7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: course builder, course editor, course authoring, curriculum builder, course outline, lesson editor, LMS authoring, modules and lessons, drip content, prerequisites, training builder, syllabus builder, course map, lesson planner, lesson plan editor, lesson planning, session planner, training agenda, run sheet, interactive video, interactive video editor, branching video, clickable video, video quiz, video hotspots, in-video questions, branching scenario.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sections open over weeks, or only after earlier ones are finished: **Drip schedule and prerequisites** (`drip-schedule`). The rules and their effect on a given day are on the same page.
 - If the course must prove that people can do something, as in staff training or schools: **Course map by learning outcomes** (`course-map-by-outcomes`). It shows what is taught but never checked, before anybody takes the course.
 - If one live lesson has to fit into its hour: **Lesson plan in steps with minutes** (`plan-one-lesson`). Each step has minutes, and start times and the sum follow at once.
+- If learners should decide in the middle of a video and see what follows: **Put questions and buttons on a video** (`put-questions-on-a-film`). The question sits at its second, and the curves show where each answer goes on. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Lesson plan in steps with minutes | The steps of one lesson | Before a live lesson | No | Yes, with activities | Too much for the time | Good, one card per step |
 | Drip schedule and prerequisites | When sections open | Before publishing | By section | No | Learners locked out | Good, one section per block |
 | Bulk upload files into lessons | Many files at once | At the start | Only the new part | With whole files | Many thin lessons | Works, folders are rare there |
+| Put questions and buttons on a video | One video | After the film is cut | No | Yes, with questions | Parts that nobody reaches | Good, film above the panel |
 | Course map by learning outcomes | Purpose and checks | Before writing, and when revising | By outcome | No, makes empty drafts | Feels like paperwork | Reads well, as cards |
 
 ## Options
@@ -54,7 +56,12 @@ Each section opens at once, on a date, after some days, or after the one before 
 Drop a folder. Each file becomes a draft lesson with a clean name, in the right order. Best for: Moving an existing course over: recorded videos, slides, handbooks. Avoid when: The material has to be rewritten anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/bulk-upload-lessons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/bulk-upload-lessons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/bulk-upload-lessons.html)
 
-### 6. Course map by learning outcomes (`course-map-by-outcomes`)
+### 6. Put questions and buttons on a video (`put-questions-on-a-film`)
+
+Stop the film at a moment, add a question, and say where each answer goes on. Best for: Training with a choice: talk with a customer, a safety round, a step that goes wrong. Avoid when: You only want to know whether people understood. Put a quiz after the video.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/put-questions-on-a-film.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/put-questions-on-a-film.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/put-questions-on-a-film-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/put-questions-on-a-film.html)
+
+### 7. Course map by learning outcomes (`course-map-by-outcomes`)
 
 Start from what people should be able to do. Each needs a lesson and a check. Best for: Schools, compliance and staff training, and courses that lead to a certificate. Avoid when: Short courses for fun, or a single workshop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/course-map-by-outcomes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/previews/course-map-by-outcomes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/course-builders/course-map-by-outcomes.html)
@@ -74,6 +81,6 @@ Start from what people should be able to do. Each needs a lesson and a check. Be
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Quiz builders and training lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Quiz builders and training lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=course-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.json

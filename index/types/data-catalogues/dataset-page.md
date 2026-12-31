@@ -3,7 +3,7 @@
 
 What a row is, if it can be trusted, and every field with its meaning and an example.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables that people build reports and queries on.
@@ -78,4 +78,6 @@ Each field becomes a small block: name, meaning, type, example. The three facts 
 - [Dataset preview and download](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-preview.md): See the rows at once. Bars over each column filter them, then download what is left.
 - [Data dictionary table](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/data-dictionary.md) in Database tables and how they link: Every field in one searchable table: type, required, what it holds and an example.
 - [Metric definition page](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-page.md) in Where the figures come from: One page per figure: its sum, what counts, who decides, and every change of the rule.
+- Alternative to [Measures defined once for all reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/measures-defined-once.md) in Report builders: “Net sales” is worked out in one place, tried on real rows, and every report uses it.
 - Alternative to [Data quality checks list](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/data-quality-checks.md): Every rule in plain words, failed ones on top, with a strip of the last 14 days.
+- Alternative to [Data quality score by table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/quality-score-by-table.md): One score for each table, split into missing, late, double and wrong, with the rows behind it.

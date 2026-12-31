@@ -3,7 +3,7 @@
 
 All places in a list at the left, the page at the right.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Back offices and business tools with 6 to 20 places that people move between all day

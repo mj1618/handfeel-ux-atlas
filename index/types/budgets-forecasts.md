@@ -4,7 +4,7 @@
 Know whether the money will last, and change course while there is time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check, scenario manager, scenario planning, what-if cases, best case worst case.
+11 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check, scenario manager, scenario planning, what-if cases, best case worst case, driver-based planning, driver-based model, planning model, financial model, assumptions, headcount plan, workforce planning, hiring plan, tornado chart, sensitivity analysis, sensitivity chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a bookkeeper or a lender needs the weeks in figures: **13-week cash flow table** (`thirteen-week-table`). Each figure opens to the payments in it, and it adds up from the first balance to the last.
 - If people ask about one purchase, not about the whole plan: **Affordability check** (`affordability-check`). They type an amount and get a day. Put it beside a forecast, which it needs underneath.
 - If a big decision depends on things nobody knows yet, such as an order or a late customer: **Named scenarios** (`named-scenarios`). The guesses are kept apart under names, and the same few figures show what each one does to the bank.
+- If the plan rests on a few causes, such as visitors, share who buy and price: **Driver-based model** (`results-from-drivers`). One changed cause moves every result, and each result shows what it is made of.
+- If the largest cost is people, and the question is when to hire: **Headcount plan by start date** (`new-jobs-by-start-date`). Moving a start month shows the cost and the size of the team at once.
+- If there are many guesses and time to check only one or two: **Tornado chart: which guess matters most** (`which-guess-matters-most`). It moves each guess alone and puts the one with the largest effect on top.
 
 ## Compare
 
@@ -26,10 +29,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cash flow forecast | Will the bank balance last? | Each day, 13 weeks ahead | Low if bills are entered | Best: one line, one low day | Good: chart, then list | High: dates and customer habits |
 | Monthly budget grid | What do we plan to spend? | Each month, by line | A few hours a year | Fair: it is a spreadsheet | Fair: one line at a time | High: cells, ranges, undo |
 | Budget cards with spending limits | How much may I still spend? | One budget, one person | Low: orders must be recorded | Very good: left of limit | Very good | Medium, high with card blocking |
+| Driver-based model | What happens if a cause changes? | One year, from 12 causes | Low: change a few numbers | Good: each result opens | Good: profit stays in view | High: a model of formulas |
+| Headcount plan by start date | Whom can we hire, and when? | New jobs, month by month | Low: move a start month | Very good: people and months | Good: a bar per job | Medium |
 | Envelope budgeting | What is this money for? | Money you have today | High: every week | Good after the first month | Very good | Medium |
 | 13-week cash flow table | What moves in which week? | 13 weeks, by kind | Medium: checked each week | Fair: many figures | Fair: week by week | High |
 | Affordability check | Can we buy this, and when? | One purchase | None, uses the forecast | Best: yes, no, or a date | Very good | Medium on top of a forecast |
 | Named scenarios | What if it goes worse? | The same 13 weeks, several ways | Low: change a few guesses | Good: three names, one figure | Good: one scenario at a time | Medium on top of a forecast |
+| Tornado chart: which guess matters most | Which guess to check first? | Each guess alone, low to high | Low: two values per guess | Good after one sentence | Good: a bar per guess | Medium on top of a model |
 
 ## Options
 
@@ -53,25 +59,40 @@ Type the budget month by month like a spreadsheet; totals and profit follow at o
 One card per budget: who looks after it, what is left, and a button to ask for more. Best for: Teams where several people order, pay by card or run a project. Avoid when: One person does all the spending, or there are more than about 30 budgets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/spending-limits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/spending-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/spending-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/spending-limits.html)
 
-### 5. Envelope budgeting (`envelope-budgeting`)
+### 5. Driver-based model (`results-from-drivers`)
+
+Change a few causes, such as visitors or price, and every result follows. Press one to see its chain. Best for: Owners and finance teams who plan from what makes the money, not from last year’s figures. Avoid when: Most costs are fixed and known. Then a monthly grid is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/results-from-drivers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/results-from-drivers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/results-from-drivers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/results-from-drivers.html)
+
+### 6. Headcount plan by start date (`new-jobs-by-start-date`)
+
+Each planned job is a bar from its first month. Move it, and team size and cost follow. Best for: Owners and team leads who decide whom to hire, and when they can afford it. Avoid when: You need to see who reports to whom. Use an organisation chart.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/new-jobs-by-start-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/new-jobs-by-start-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/new-jobs-by-start-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/new-jobs-by-start-date.html)
+
+### 7. Envelope budgeting (`envelope-budgeting`)
 
 Share out the money you have into named envelopes; cover one that is over from another. Best for: Households, clubs, small teams and sole traders who want to decide what each dollar is for. Avoid when: A formal yearly budget is needed, or nobody will look at it every week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/envelope-budgeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/envelope-budgeting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/envelope-budgeting.html)
 
-### 6. 13-week cash flow table (`thirteen-week-table`)
+### 8. 13-week cash flow table (`thirteen-week-table`)
 
 Weeks across, money in and out down the side; press a figure to see or move its payments. Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure. Avoid when: An owner only wants to know whether it will be all right: use the line. Take accounting-screen/cash-flow-planner when an owner moves single bills between weeks; this one when somebody checks every kind of payment and the sums must add up.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/thirteen-week-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/thirteen-week-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/thirteen-week-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/thirteen-week-table.html)
 
-### 7. Affordability check (`affordability-check`)
+### 9. Affordability check (`affordability-check`)
 
 Type what something costs; it says yes, no, or the first day you can pay for it. Best for: Owners and managers with one question: can we buy this, and when?. Avoid when: The forecast underneath is poor, or purchases are small and frequent: use limits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/affordability-check.html)
 
-### 8. Named scenarios (`named-scenarios`)
+### 10. Named scenarios (`named-scenarios`)
 
 Careful, Likely and Good: the same forecast with other guesses. Switch, change one, or set them side by side. Best for: Owners who decide on a hire, a loan or a large order and want to see the bad case first. Avoid when: There is no forecast yet, or the question is about one single purchase.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/named-scenarios.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/named-scenarios.html)
+
+### 11. Tornado chart: which guess matters most (`which-guess-matters-most`)
+
+Each guess moves alone from low to high. The one with the longest bar stands on top. Best for: Before a decision, when time is short and it is unclear what to look into. Avoid when: Guesses move together, such as price and number sold. Then use scenarios.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/which-guess-matters-most.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/which-guess-matters-most.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/which-guess-matters-most-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/which-guess-matters-most.html)
 
 ## Pitfalls
 
@@ -85,9 +106,11 @@ Careful, Likely and Good: the same forecast with other guesses. Switch, change o
 - Saying that something is over, and offering nothing to do about it.
 - Negative signs that mean good on one line and bad on another. Write over, under, short.
 - Profit and cash in one figure. GST and loan payments leave the bank but are not costs.
+- A result nobody can take apart. Let people press a figure and see the causes behind it.
+- Counting a new job for the whole year. Count from its first month, and show the full year beside it.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=budgets-forecasts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.json

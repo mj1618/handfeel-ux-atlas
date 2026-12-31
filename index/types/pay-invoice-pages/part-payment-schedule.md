@@ -3,7 +3,7 @@
 
 The price as a list of dated payments. The one due now is open, ready to pay.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large jobs paid in steps: building, joinery, events, travel, treatment plans, custom orders.

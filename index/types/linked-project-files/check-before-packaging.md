@@ -3,7 +3,7 @@
 
 A list of what is missing or would go wrong, each with its repair, before anything is sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Print, broadcast and every hand-over where a mistake costs money.
@@ -71,6 +71,7 @@ Only the list; the page at the right is left out. Buttons share the width.
 
 - phone: The list alone.
 - web: The same idea before a page goes live. See [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- Equivalent to [Missing add-ons: what will not work](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/missing-add-ons.md): On opening, says which effects are missing, where they are used, and offers to get, replace or keep.
 
 ## Also consider
 

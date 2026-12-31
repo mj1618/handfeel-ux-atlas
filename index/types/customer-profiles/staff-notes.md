@@ -3,7 +3,7 @@
 
 Notes only staff see. The important one stands above everything, until the day you set.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team where several people deal with the same customer: what a colleague must know before calling, delivering or taking an order.

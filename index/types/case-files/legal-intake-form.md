@@ -3,7 +3,7 @@
 
 One question at a time; the answers decide the next one and whether you can be helped.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms, advice centres, insurers and benefits offices that get many enquiries they cannot take
@@ -85,4 +85,5 @@ The same single column with full-width answers. The first four answers fit witho
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
 - [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md): Tell people that they cannot apply or sign up here, why, and what they can do instead.
+- Alternative to [Open a new case with a conflict check](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/open-a-new-case.md): Names are checked against old cases first; fee, letter and first dates follow on the same page.
 - Alternative to [Case evaluation: take or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/take-or-decline-review.md): Each enquiry with time limit, conflict and fit already checked, beside Take and Decline.

@@ -3,7 +3,7 @@
 
 Pick a thing in the design and list the sizes and formats you want of it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Design tools, icon and logo libraries, and anybody who hands the same files over again and again.
@@ -82,3 +82,4 @@ The design stands on top, the list below it. The Export button sticks to the bot
 - [Logo download](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/logo-download.md) in Brand kits: Say where the logo goes and what is behind it, and get the one right file.
 - Alternative to [App icon and favicon maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/all-icon-sizes-from-one.md): One picture becomes every icon size a site or app needs, seen in a tab and on a phone.
 - Alternative to [Package to a folder with copies](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files/package-to-folder.md) in Linked files of a project: Tick what goes along and see the new folder fill up beside it, with the size of every file.
+- Alternative to [Bleed and crop marks for print](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/bleed-and-crop-marks.md): Add the extra edge and cut marks a printer needs, and see what will be cut off.

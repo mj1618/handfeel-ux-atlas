@@ -3,7 +3,7 @@
 
 Pick customer, product, cases and date; see the price and why it is that one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, support and anybody who sets prices and wants to know if it worked.
@@ -77,3 +77,4 @@ Customer and product over the full width, cases and date side by side, then the 
 - [Price rules in order](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-rules.md): Rules such as "Cafes, cups, from 10 cases: 14% off"; the first one that fits wins.
 - [Discount tester](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-tester.md) in Discounts and gift cards: Fill a test basket and see which discounts count, and why the others do not.
 - [Quantity discount](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/cheaper-by-quantity.md) in Prices and sale badges: A small table of prices by quantity; your step is marked, the next one is named.
+- Alternative to [Follow other sellers within your limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/follow-other-sellers-within-limits.md): Prices of other sellers beside yours, a rule such as 1% below the cheapest, and a floor it never passes.

@@ -82,6 +82,6 @@ One column: event, travel time, then the day. Save stands at the bottom, in reac
 ## Also consider
 
 - [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days.
+- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.
 - [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md): Add people and a length. It offers the best times and shows everybody’s day side by side.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.

@@ -3,7 +3,7 @@
 
 A list of everything you copied lately opens at the cursor; choose one to paste it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who copy several things and go back and forth: support, sales, accounts, writers.
@@ -82,3 +82,4 @@ Opens as a sheet from the bottom, half the screen high, with the search box on t
 - [Clipboard panel with pinned clips](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/clipboard-panel.md): A panel beside the text keeps recent and pinned clips; press one after another to paste them.
 - [Paste stack (copy many, paste in order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-stack.md): Copy five things one after another, then every paste gives the next one.
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- Alternative to [Preview of what you just copied](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/preview-of-what-you-copied.md): After copying, a small card shows what you took. Shorten, crop or send it before you paste.

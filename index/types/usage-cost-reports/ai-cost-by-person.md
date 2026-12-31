@@ -3,7 +3,7 @@
 
 People by cost on the left, and beside them the few tasks that cost the most and how to do them cheaper.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies that pay for AI tools by use and see a few people cause most of the cost.

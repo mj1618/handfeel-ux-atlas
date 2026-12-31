@@ -3,7 +3,7 @@
 
 How many company shares you have earned, the next date, and what you would lose by leaving.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff of companies that pay partly in shares or options, in a share plan, payroll or bank app.

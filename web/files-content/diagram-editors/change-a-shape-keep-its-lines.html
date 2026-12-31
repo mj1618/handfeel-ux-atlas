@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change a shape, keep its lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+.app { height: 100%; min-height: 600px; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 344px; background: var(--surface); }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; box-sizing: border-box; } .bar h1 { font-size: var(--fs-16); line-height: 24px; flex: 1; min-width: 0; }
+.cv { overflow: auto; background: var(--bg); min-width: 0; display: grid; place-items: start center; } .cv__size { position: relative; } .cv__in { position: absolute; left: 0; top: 0; width: 780px; height: 760px; transform-origin: 0 0; }
+.cv svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.5; } .hd { fill: var(--text-muted); } .ln.on { stroke: var(--accent); stroke-width: 2; } .hd.on { fill: var(--accent); }
+.word { position: absolute; translate: -50% -50%; background: var(--bg); padding: 0 4px; font: 500 12px/16px var(--font-ui); }
+.sh { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; padding: 0 14px; color: var(--text); font: 500 13px/18px var(--font-ui); text-align: center; cursor: pointer; outline: none; box-sizing: border-box; } .sh > svg.f { position: absolute; inset: 0; overflow: visible; } .sh > span, .sh > .ui-icon { position: relative; } .sh > .ui-icon { flex: none; } .sh > span { min-width: 0; }
+.f path { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.25; } .sh[data-k=decision] .f path { fill: var(--surface-2); } .sh[data-k=decision] { padding: 0 32px; } .sh:hover .f path { stroke: var(--text); } .sh[aria-pressed=true] .f path { stroke: var(--accent); stroke-width: 3; } .sh.is-new .f path { fill: color-mix(in oklab, var(--accent) 10%, var(--surface)); stroke: var(--accent); stroke-width: 2; } .sh.is-new[aria-pressed=true] .f path { stroke-width: 3; } .sh:focus-visible .f path { stroke: var(--accent); stroke-width: 4; }
+.side { border-left: 1px solid var(--line); overflow: auto; display: flex; flex-direction: column; min-width: 0; } .side__in { padding: var(--sp-5); display: grid; gap: var(--sp-5); align-content: start; flex: 1; } .side h2 { font-size: var(--fs-16); line-height: 24px; outline: none; overflow-wrap: anywhere; }
+.grp { border: 0; margin: 0; padding: 0; min-width: 0; } .grp legend { padding: 0; font-weight: var(--fw-medium); margin-bottom: var(--sp-2); }
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .kind { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 16px; text-align: center; cursor: pointer; } .kind input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .kind svg.f { width: 52px; height: 30px; overflow: visible; } .kind .pic { position: relative; display: grid; place-items: center; } .kind .ui-icon { position: absolute; } .kind > span { min-width: 0; overflow-wrap: anywhere; } .kind:hover { border-color: var(--line-field); } .kind:has(:checked) { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .kind:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nofit { margin-top: var(--sp-2); } .homes { list-style: none; margin: 2px 0 0; padding: 0 0 0 28px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); display: grid; gap: 2px; } .homes li { display: flex; justify-content: space-between; gap: 12px; }
+.keeps { display: grid; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .keeps p { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; } .keeps svg { margin-top: 2px; }
+.foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-5); }
+@media (max-width: 860px) { .app { height: 100dvh; grid-template: auto 40% minmax(0, 1fr) / minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } .side__in { padding: var(--sp-4); gap: var(--sp-4); } .foot { padding: var(--sp-3) var(--sp-4); } .cv { place-items: start; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate">Refund requests</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button></header>
+  <div class="cv" id="cv" role="group" aria-label="Diagram"><div class="cv__size" id="size"><div class="cv__in" id="in"><svg class="lines" id="lines" aria-hidden="true"></svg><div id="words"></div><div id="shapes"></div></div></div></div>
+  <aside class="side" aria-label="Chosen shape">
+    <div class="side__in" id="none" hidden><div class="ui-empty"><h2>No shape chosen</h2><p>Press a shape to change it into another kind. Its lines stay.</p></div></div>
+    <form class="side__in" id="form"><div><h2 id="what" tabindex="-1"></h2><p class="ui-small ui-muted" id="now"></p></div>
+      <fieldset class="grp"><legend>Change into</legend><div class="kinds" id="kinds"></div><p class="ui-small ui-muted nofit" id="nofit"></p></fieldset>
+      <fieldset class="grp" id="scope"><legend>Which ones</legend><div class="ui-choices ui-choices--list" id="scopes"></div></fieldset>
+      <div class="keeps" id="keeps" role="status"></div></form>
+    <div class="foot" id="foot"><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="go"></button></div>
+  </aside>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, copy = (x) => JSON.parse(JSON.stringify(x));
+  /* one, many, width, height, icon, what only this kind has */
+  const KINDS = { step: ['Step', 'steps', 168, 52], decision: ['Decision', 'decisions', 184, 100], check: ['Automatic check', 'automatic checks', 196, 60, 'bolt'], email: ['Email', 'emails', 176, 52, 'mail', 'subject'], text: ['Text message', 'text messages', 176, 56, 'chat'], call: ['Phone call', 'phone calls', 176, 52, 'phone'], doc: ['Document', 'documents', 168, 60], pay: ['Payment', 'payments', 176, 52, 'card', 'amount'], start: ['Start', 'starts', 176, 46], end: ['End', 'ends', 176, 46] };
+  const START = { shapes: [
+    { id: 'a', k: 'start', x: 230, y: 38, t: 'Refund request arrives' }, { id: 'b', k: 'decision', x: 230, y: 144, t: 'Bought in the last 30 days?' }, { id: 'c', k: 'decision', x: 230, y: 284, t: 'Is it damaged?' },
+    { id: 'd', k: 'email', x: 230, y: 398, t: 'Send a return label', subject: 'Your return label' }, { id: 'e', k: 'step', x: 230, y: 482, t: 'Check the returned item' }, { id: 'f', k: 'pay', x: 230, y: 566, t: 'Pay the refund', amount: 'the order total' }, { id: 'g', k: 'email', x: 230, y: 650, t: 'Confirm the refund', subject: 'Your money is on its way' }, { id: 'z', k: 'end', x: 230, y: 730, t: 'Refund closed' },
+    { id: 'h', k: 'email', x: 460, y: 284, t: 'Ask for a photo', subject: 'Can you send us a photo?' }, { id: 'i', k: 'email', x: 670, y: 144, t: 'Offer store credit', subject: 'What we can do for you' }],
+    lines: [['a', 'b', 'd'], ['b', 'c', 'd', 'Yes'], ['b', 'i', 'r', 'No'], ['c', 'd', 'd', 'No'], ['c', 'h', 'r', 'Yes'], ['d', 'e', 'd'], ['e', 'f', 'd'], ['f', 'g', 'd'], ['h', 'f', 'dl'], ['i', 'z', 'dl'], ['g', 'z', 'd']],
+    others: [{ n: 'Exchanges', email: 2, step: 5, decision: 2, pay: 1 }, { n: 'Late deliveries', email: 5, step: 3, decision: 1 }, { n: 'Warranty claims', email: 3, step: 6, decision: 3, locked: 'you can only view it' }] };
+  let d, on, pick, scope, past = [], next = [];
+  const get = (id) => d.shapes.find((s) => s.id === id), W = (k) => KINDS[k][2], H = (k) => KINDS[k][3], plural = (c, k) => `${c} ${c === 1 ? KINDS[k][0].toLowerCase() : KINDS[k][1]}`;
+  function form(k, w, h) {
+    if (k === 'decision') return `M${w / 2} 0L${w} ${h / 2}L${w / 2} ${h}L0 ${h / 2}Z`;
+    if (k === 'check') return `M${h * .4} 0H${w - h * .4}L${w} ${h / 2}L${w - h * .4} ${h}H${h * .4}L0 ${h / 2}Z`;
+    if (k === 'doc') return `M0 0H${w}V${h * .86}C${w * .75} ${h * .66} ${w * .3} ${h * 1.14} 0 ${h * .92}Z`;
+    const box = (r, b) => `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${b - r}A${r} ${r} 0 0 1 ${w - r} ${b}`;
+    if (k === 'text') { const r = h * .22, b = h * .86, q = w * .16; return `${box(r, b)}H${q + h * .24}L${q} ${h}V${b}H${r}A${r} ${r} 0 0 1 0 ${b - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`; }
+    const r = k === 'start' || k === 'end' ? h / 2 : h * .1; return `${box(r, h)}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+  }
+  const pic = (k, w, h) => `<svg class="f" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${form(k, w, h)}"/></svg>`;
+  const ways = (id) => [d.lines.filter((l) => l[1] === id).length, d.lines.filter((l) => l[0] === id).length];
+  /* A kind fits when it can take every line the shape has now */
+  const fits = (s, k) => { const [i, o] = ways(s.id); return k === 'start' ? !i : k === 'end' ? !o : k === 'decision' || k === 'check' || (o <= 1 && i > 0); };
+  const alike = () => { const s = get(on); return d.shapes.filter((x) => x.k === s.k && (x === s || !pick || fits(x, pick))); }, hit = () => (!on ? [] : scope === 'one' ? [get(on)] : alike());
+  const away = () => (scope === 'all' ? d.others.filter((o) => !o.locked && o[get(on).k]) : []), total = () => hit().length + away().reduce((a, o) => a + o[get(on).k], 0);
+  function draw() {
+    const news = new Set(pick ? hit().map((s) => s.id) : []), kind = (s) => (news.has(s.id) ? pick : s.k);
+    const keep = document.activeElement?.closest?.('.sh')?.dataset.id;
+    $('shapes').innerHTML = d.shapes.map((s) => { const k = kind(s), w = W(k), h = H(k), l = d.lines.filter((x) => x[0] === s.id).map((x) => (x[3] ? x[3] + ': ' : '') + get(x[1]).t).join('. '); return `<button type="button" class="sh${news.has(s.id) ? ' is-new' : ''}" data-id="${s.id}" data-k="${k}" aria-pressed="${s.id === on}" aria-label="${KINDS[s.k][0]}: ${esc(s.t)}${l ? '. Then ' + esc(l) : ''}" style="left:${s.x - w / 2}px;top:${s.y - h / 2}px;width:${w}px;height:${h}px">${pic(k, w, h)}${KINDS[k][4] ? ui.icon(KINDS[k][4], 'sm') : ''}<span>${esc(s.t)}</span></button>`; }).join('');
+    if (keep) $('shapes').querySelector(`[data-id=${keep}]`)?.focus({ preventScroll: true });
+    const words = [];
+    $('lines').innerHTML = d.lines.map(([f, t, way, word]) => {
+      const a = get(f), b = get(t), ka = kind(a), kb = kind(b), low = H(ka) / 2 - (ka === 'text' ? 8 : ka === 'doc' ? 6 : 0), cls = f === on || t === on ? ' on' : ''; let p;
+      if (way === 'd') p = [[a.x, a.y + low], [b.x, b.y - H(kb) / 2]]; else if (way === 'r') p = [[a.x + W(ka) / 2, a.y], [b.x - W(kb) / 2, b.y]]; else p = [[a.x, a.y + low], [a.x, b.y], [b.x + W(kb) / 2, b.y]];
+      if (word) words.push(way === 'r' ? [p[0][0] + 20, p[0][1], word] : [p[0][0], p[0][1] + 14, word]);
+      const [x, y] = p.at(-1), down = way === 'd', left = way === 'dl';
+      return `<path class="ln${cls}" d="M${p.map((q) => q.join(' ')).join('L')}"/><path class="hd${cls}" d="${down ? `M${x} ${y}l-5 -9h10z` : left ? `M${x} ${y}l9 -5v10z` : `M${x} ${y}l-9 -5v10z`}"/>`; }).join('');
+    $('words').innerHTML = words.map(([x, y, w]) => `<span class="word" style="left:${x}px;top:${y}px">${w}</span>`).join('');
+    $('undo').disabled = !past.length; $('redo').disabled = !next.length;
+  }
+  function panel() {
+    $('none').hidden = !!on; $('form').hidden = $('foot').hidden = !on; if (!on) return; const s = get(on), [i, o] = ways(on);
+    $('what').textContent = s.t; $('now').textContent = `${KINDS[s.k][0]}, ${i + o} ${i + o === 1 ? 'line' : 'lines'}`;
+    const all = Object.keys(KINDS).filter((k) => k !== s.k), ok = all.filter((k) => fits(s, k)), no = all.filter((k) => !fits(s, k));
+    $('kinds').innerHTML = ok.map((k) => `<label class="kind"><input type="radio" name="k" value="${k}"${pick === k ? ' checked' : ''}><span class="pic">${pic(k, 52, k === 'decision' ? 32 : 28)}${KINDS[k][4] ? ui.icon(KINDS[k][4], 'sm') : ''}</span><span>${KINDS[k][0]}</span></label>`).join('');
+    $('nofit').textContent = no.length ? `${no.map((k) => KINDS[k][0]).join(', ').replace(/, ([^,]+)$/, ' and $1')} ${no.length === 1 ? 'does' : 'do'} not fit: ${o > 1 ? `this shape has ${o} ways out.` : i && o ? 'lines come in and go out here.' : i ? 'nothing goes out here.' : 'nothing comes in here.'}` : '';
+    $('scopes').innerHTML = ['one', 'here', 'all'].map((v) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${v}"${scope === v ? ' checked' : ''}><span data-s="${v}"></span></label>${v === 'all' ? '<ul class="homes" id="homes" hidden></ul>' : ''}`).join('');
+    sync();
+  }
+  /* Only words change here, so the focus stays where it is */
+  function sync() {
+    if (!on) return; const s = get(on), k = s.k, here = alike().length, open = d.others.filter((o) => !o.locked && o[k]), far = open.reduce((a, o) => a + o[k], 0), set = (q, t) => { const e = document.querySelector(q); if (e && e.textContent !== t) e.textContent = t; };
+    set('[data-s=one]', 'Only this one'); set('[data-s=here]', `${here === 2 ? `Both ${plural(2, k).replace('2 ', '')}` : `All ${plural(here, k)}`} in this diagram`); set('[data-s=all]', `All ${plural(here + far, k)} in ${open.length + 1} diagrams`);
+    $('scopes').querySelector('[value=here]').closest('label').hidden = here < 2; $('scopes').querySelector('[value=all]').closest('label').hidden = !far;
+    $('homes').hidden = scope !== 'all'; $('homes').innerHTML = [['Refund requests', here], ...d.others.filter((o) => o[k]).map((o) => [o.n, o.locked ? `stays, ${o.locked}` : o[k]])].map(([a, b]) => `<li><span>${a}</span><span class="ui-num" style="white-space:normal;text-align:right">${b}</span></li>`).join('');
+    const own = KINDS[k][5], gone = hit().filter((x) => own && x[own]), n = total();
+    $('keeps').hidden = !pick; $('keeps').innerHTML = pick ? `<p>${ui.icon('check', 'sm')}<span>Words, place and lines stay.</span></p>${gone.length ? `<p>${ui.icon('info', 'sm')}<span>${gone.length === 1 && n === 1 ? `The ${own} “${esc(gone[0][own])}” goes. A ${KINDS[pick][0].toLowerCase()} has none.` : `The ${own}s go. A ${KINDS[pick][0].toLowerCase()} has none.`}</span></p>` : ''}${(pick === 'decision' || pick === 'check') && ways(on)[1] < 2 ? `<p>${ui.icon('info', 'sm')}<span>A second way out is still to be drawn.</span></p>` : ''}` : '';
+    $('go').disabled = !pick; $('go').textContent = pick ? `Change ${n === 1 ? 'this one' : plural(n, k)}` : 'Choose a shape';
+  }
+  const snap = () => copy({ d, on }), back = (s) => { d = s.d; on = s.on; pick = null; scope = 'one'; draw(); panel(); };
+  const undo = () => { if (!past.length) return; next.push(snap()); back(past.pop()); ui.toast.clear(); ui.say('Undone'); }, redo = () => { if (!next.length) return; past.push(snap()); back(next.pop()); };
+  function choose(id) { on = id; pick = null; scope = 'one'; draw(); panel(); }
+  function change() {
+    if (!pick) return; const s = get(on), was = s.k, to = pick, n = total(), own = KINDS[was][5]; past.push(snap()); next = [];
+    away().forEach((o) => { o[to] = (o[to] || 0) + o[was]; delete o[was]; }); hit().map((x) => x).forEach((x) => { x.k = to; delete x[own]; });
+    pick = null; scope = 'one'; draw(); panel(); $('what').focus({ preventScroll: true });
+    ui.toast(n === 1 ? `“${s.t}” is now ${/^[aeiou]/i.test(KINDS[to][0].toLowerCase()) ? 'an' : 'a'} ${KINDS[to][0].toLowerCase()}` : `${plural(n, was)} are now ${KINDS[to][1]}`, { action: 'Undo', onAction: undo, ms: 10000 });
+  }
+  $('shapes').addEventListener('click', (e) => { const b = e.target.closest('.sh'); if (b) choose(b.dataset.id); });
+  $('cv').addEventListener('click', (e) => { if (!e.target.closest('.sh') && on) choose(null); });
+  $('shapes').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const id = e.target.closest('.sh').dataset.id; e.preventDefault(); choose(id); $('kinds').querySelector('input').focus(); } });
+  $('form').addEventListener('change', (e) => { if (e.target.name === 'k') pick = e.target.value; if (e.target.name === 's') scope = e.target.value; draw(); sync(); });
+  $('form').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if ($('go').disabled && e.target.name === 'k' && !e.target.checked) return e.target.click(); change(); } if (e.key === 'Escape') { const id = on; choose(id); $('shapes').querySelector(`[data-id=${id}]`).focus(); } });
+  $('go').onclick = change; $('undo').onclick = undo; $('redo').onclick = redo;
+  function fit() { const c = $('cv'), narrow = innerWidth <= 860, z = narrow ? .72 : Math.max(.6, Math.min(1, (c.clientHeight - 2) / 760, (c.clientWidth - 2) / 780)); $('in').style.transform = `scale(${z})`; $('size').style.width = 780 * z + 'px'; $('size').style.height = 760 * z + 'px'; if (narrow && on) { const s = get(on); c.scrollTo(s.x * z - c.clientWidth / 2, s.y * z - c.clientHeight / 2); } }
+  addEventListener('resize', fit);
+  document.addEventListener('ui:state', () => {
+    const v = ui.state; d = copy(START); past = []; next = []; ui.toast.clear(); [on, pick, scope] = { 'just-this-one': ['h', 'text', 'one'], everywhere: ['h', 'text', 'all'], 'does-not-fit': ['c', null, 'one'], 'nothing-chosen': [null, null, 'one'], changed: ['h', 'text', 'here'] }[v] || ['h', 'text', 'here'];
+    draw(); panel(); fit(); if (v === 'changed') change();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agreed prices per supplier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1120px; margin-inline: auto; } .cols { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+  .sups { list-style: none; padding: 0; display: grid; gap: 2px; } .sups button { width: 100%; padding: 9px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .sups button:hover { background: var(--wash-1); } .sups [aria-current="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); } .sups small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .sups small.bad { color: var(--bad); }
+  .one { display: grid; gap: var(--sp-5); } .who { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; } .who h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .who > div { min-width: 0; }
+  .over { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid color-mix(in oklab, var(--bad) 40%, var(--line)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } .over h3 { font-size: var(--fs-16); line-height: 24px; } .over.is-asked { border-color: var(--line); background: var(--surface-2); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  td small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); white-space: normal; } td .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .hist-b { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .hist-b:hover { text-decoration: underline; text-underline-offset: 3px; } .hist-b .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .hist-b[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .steps { list-style: none; padding: 4px 0 8px 22px; display: grid; gap: 6px; font-variant-numeric: tabular-nums; } .steps li { display: grid; grid-template-columns: 76px 190px minmax(0, 1fr); gap: 2px 12px; } .steps span:last-child { color: var(--text-muted); }
+  .new { display: grid; grid-template-columns: minmax(0, 1fr) 70px 116px 74px; gap: 8px 14px; align-items: center; font-variant-numeric: tabular-nums; } .new > .h { font-size: var(--fs-13); color: var(--text-muted); } .new .n { text-align: right; } .new .full { grid-column: 1 / -1; margin-top: -4px; } .new .warn { color: var(--warn); } .new hr { grid-column: 1 / -1; width: 100%; margin: 0; }
+  .pick, .was { display: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .cols > nav { display: none; } .pick { display: grid; } }
+  @media (max-width: 640px) { .steps { padding-left: 0; } .steps li { grid-template-columns: 70px minmax(0, 1fr); } .steps span:last-child { grid-column: 2; } .new { grid-template-columns: minmax(0, 1fr) 110px 62px; } .new .now { display: none; } .hist-b { min-height: 44px; } .was { display: inline; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Agreed prices</h1></div></header>
+  <div class="ui-field pick"><label class="ui-label" for="sel">Supplier</label><span class="ui-select"><select id="sel"></select></span></div>
+  <div class="cols"><nav aria-label="Suppliers"><ul class="sups" id="sups"></ul></nav><section class="one" id="one" aria-labelledby="sup-t"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="credit" aria-labelledby="cr-t"><button class="ui-sheet__grip" type="button"></button><form id="cr-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cr-t">Ask for a credit</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Message to accounts@larkfield.example</label><textarea class="ui-textarea" id="msg" rows="8"></textarea></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="newp" aria-labelledby="np-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="np-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="np-t">New prices</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="from">Valid from</label><div class="ui-control" data-ui-date id="from-c"><input class="ui-input" id="from" data-value="2027-02-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="new" id="rows"></div><p class="ui-error" id="np-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save prices</button></div></form></dialog>
+<script>
+{
+  /* Fernhill Homewares and its suppliers, as in the other options. Prices without GST. Each item: its price steps (from, price, where it was agreed) and the last bill. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, m = (n) => ui.money(n), TODAY = '2026-12-28';
+  const day = (iso, y) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${y ? ` ${d.getFullYear()}` : ''}`; };
+  const START = () => [
+    { n: 'Larkfield Packaging', until: '2027-06-30', cap: 6, items: [
+      ['Large shipping box', [['2025-07-01', 1.4, 'First agreement'], ['2026-11-01', 1.46, 'Email from Tom Ardell, 20 Oct']], ['8831', '2026-12-11', 1.52, 800]],
+      ['Medium shipping box', [['2025-07-01', .8, 'First agreement'], ['2026-11-01', .84, 'Email from Tom Ardell, 20 Oct']], ['8812', '2026-11-26', .84, 3000]],
+      ['Small shipping box', [['2025-07-01', .59, 'First agreement'], ['2026-10-01', .62, 'Email from Tom Ardell, 14 Sep']], ['8790', '2026-11-09', .62, 2000]],
+      ['White tissue paper, ream', [['2025-07-01', 14.2, 'First agreement']], ['8804', '2026-11-17', 14.2, 120]],
+      ['Paper tape, roll', [['2025-07-01', 3.1, 'First agreement']], ['8804', '2026-11-17', 3.1, 360]]] },
+    { n: 'Marlow Ceramics', until: '2027-01-31', cap: 10, items: [
+      ['Dinner plate, 27 cm', [['2025-02-01', 6.4, 'First agreement'], ['2026-09-01', 6.95, 'Letter, 3 Aug']], ['MC-5530', '2026-12-18', 6.95, 900]],
+      ['Cereal bowl', [['2025-02-01', 5.1, 'First agreement'], ['2026-09-01', 5.45, 'Letter, 3 Aug']], ['MC-5530', '2026-12-18', 5.45, 640]]] },
+    { n: 'Quayside Freight', until: '2027-09-30', cap: 0, items: [['Pallet to Melbourne', [['2025-10-01', 88, 'First agreement'], ['2026-10-01', 97, 'Phone call with Priya Nair, 22 Sep']], ['90315', '2026-12-21', 97, 12]]] },
+    { n: 'Everpak Supplies', until: '', cap: 0, items: [] }].map((s) => ({ ...s, items: s.items.map(([t, steps, b], i) => ({ id: i, t, steps: steps.map(([from, p, src]) => ({ from, p, src })), bill: b && { no: b[0], on: b[1], p: b[2], q: b[3], done: '' } })) }));
+  let L, cur, open;
+  const S = () => L[cur], at = (it, iso) => it.steps.filter((x) => x.from <= iso).at(-1), before = (it) => it.steps.filter((x) => x.from <= TODAY).at(-2), coming = (it) => it.steps.find((x) => x.from > TODAY), over = (it) => (it.bill ? Math.round((it.bill.p - at(it, it.bill.on).p) * it.bill.q * 100) / 100 : 0), left = (s) => Math.round((D.fromIso(s.until) - D.fromIso(TODAY)) / 864e5), pct = (a, b) => `${b >= a ? '+' : '\u2212'}${Math.abs((b / a - 1) * 100).toFixed(1)}%`;
+  const note = (s) => { const o = s.items.filter((i) => over(i) > 0 && !i.bill.done).length; return !s.items.length ? ['No prices yet'] : o ? [`${o} bill asked for more`, 'bad'] : left(s) < 60 ? [`Ends in ${left(s)} days`] : [`Until ${day(s.until, 1)}`]; };
+  function row(it) {
+    const now = at(it, TODAY), b = before(it), c = coming(it), o = over(it), id = `h${it.id}`, x = open === it.id;
+    return `<tr><td data-m="title"><button type="button" class="hist-b" data-h="${it.id}" aria-expanded="${x}" aria-controls="${id}">${ui.icon('chevron-right', 'sm')}${esc(it.t)}</button></td><td class="is-num" data-m="end"><b>${m(now.p)}</b>${c ? `<small>${m(c.p)} from ${day(c.from)}</small>` : ''}</td><td class="is-num" data-m="meta">${b ? `<span class="was">before </span>${m(b.p)}` : 'Same'}</td><td class="is-num" data-m="meta-end">${b ? `${pct(b.p, now.p)}<small>since ${day(now.from)}</small>` : ''}</td><td class="is-num" data-m="status">${o > 0 ? `<span class="${it.bill.done ? '' : 'bad'}">${m(it.bill.p)}, ${m(it.bill.p - at(it, it.bill.on).p)} too much</span>` : `${m(it.bill.p)}`}<small>Bill ${it.bill.no}, ${day(it.bill.on)}</small></td></tr>
+    <tr class="ui-table__expand" id="${id}"${x ? '' : ' hidden'}><td colspan="5" data-m="title"><ul class="steps" aria-label="Prices of ${esc(it.t)}">${[...it.steps].reverse().map((s, i, a) => `<li><b>${m(s.p)}</b><span>from ${day(s.from, 1)}${a[i + 1] ? `, ${pct(a[i + 1].p, s.p)}` : ''}</span><span>${esc(s.src)}</span></li>`).join('')}</ul></td></tr>`;
+  }
+  function draw() {
+    const s = S(); $('sups').innerHTML = L.map((x, i) => { const [t, c] = note(x); return `<li><button type="button" data-s="${i}"${i === cur ? ' aria-current="true"' : ''}>${x.n}<small class="${c || ''}">${t}</small></button></li>`; }).join('');
+    $('sel').innerHTML = L.map((x, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${x.n}, ${note(x)[0].toLowerCase()}</option>`).join('');
+    if (!s.items.length) { $('one').innerHTML = `<h2 class="ui-sr" id="sup-t">${s.n}</h2><div class="ui-empty"><i data-ui-art="files"></i><h3>Nothing agreed with ${s.n}</h3><p>Without agreed prices their bills cannot be checked. Take over the prices of a quote, or type them.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-quote>Use the quote of 11 December</button></div></div>`; return; }
+    const it = s.items.find((i) => over(i) > 0 && i.bill.done !== 'paid'), soon = left(s) < 60;
+    $('one').innerHTML = `<div class="who"><div><h2 id="sup-t" tabindex="-1">${s.n}</h2><p class="ui-muted">Agreed until ${day(s.until, 1)}${s.cap ? `, at most ${s.cap}% more in a year for one item` : ''}. Without GST.</p></div><button type="button" class="ui-btn${soon ? ' ui-btn--primary' : ''}" data-new>Enter new prices</button></div>
+    ${soon ? `<div class="ui-alert ui-alert--warn">${ui.icon('calendar')}<div class="ui-alert__body"><p class="ui-alert__title">These prices end in ${left(s)} days</p><p>After ${day(s.until)} their bills are not checked against anything.</p></div></div>` : ''}
+    ${it ? (it.bill.done === 'asked' ? `<div class="over is-asked" id="over" tabindex="-1"><h3>You asked for ${m(over(it))} back today</h3><p>Bill ${it.bill.no} waits until ${s.n} answers.</p></div>` : `<div class="over" id="over" tabindex="-1"><h3>Bill ${it.bill.no} asks for ${m(over(it))} more than agreed</h3><p>${it.bill.q.toLocaleString('en-AU')} × ${it.t.toLowerCase()} at ${m(it.bill.p)}. Agreed since ${day(at(it, it.bill.on).from)}: ${m(at(it, it.bill.on).p)}.</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-credit="${it.id}">Ask for a credit</button><button type="button" class="ui-btn" data-pay="${it.id}">Pay it this time</button></div></div>`) : ''}
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Item</th><th class="is-num">Agreed</th><th class="is-num">Before</th><th class="is-num">Change</th><th class="is-num">Last bill</th></tr></thead><tbody>${s.items.map(row).join('')}</tbody></table></div>`;
+  }
+  function choose(i) { cur = i; open = null; draw(); }
+  $('sups').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { choose(+b.dataset.s); $('sups').querySelector('[aria-current]').focus(); } }; $('sel').onchange = () => choose(+$('sel').value);
+  function newRows() { $('rows').innerHTML = `<span class="h">Item</span><span class="h n now">Now</span><span class="h">New price</span><span class="h n">Change</span>${S().items.map((it) => `<label for="p${it.id}">${esc(it.t)}</label><span class="n now">${m(at(it, TODAY).p)}</span><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${it.id}" inputmode="decimal" value="${at(it, TODAY).p.toFixed(2)}" aria-describedby="c${it.id} w${it.id}"></div><span class="n" id="c${it.id}">Same</span><p class="full ui-small warn" id="w${it.id}" hidden></p>`).join('')}`; $('np-t').textContent = `New prices, ${S().n}`; $('np-e').hidden = true; }
+  /* the rise is counted against the price twelve months before the new one starts */
+  function change(it) { const v = parseFloat($(`p${it.id}`).value.replace(/[^\d.]/g, '')), now = at(it, TODAY).p, from = $('from-c').uiValue || '2027-02-01', year = (at(it, `${+from.slice(0, 4) - 1}${from.slice(4)}`) || it.steps[0]).p, cap = S().cap, w = $(`w${it.id}`), r = (v / year - 1) * 100; $(`c${it.id}`).textContent = !v ? '' : v === now ? 'Same' : pct(now, v); const high = v && v !== now && cap && r > cap + .001; w.hidden = !high; if (high) w.textContent = `${r.toFixed(1)}% more in a year. You agreed on ${cap}% at most, that is ${m(Math.floor(year * (100 + cap)) / 100)}.`; return v; }
+  $('rows').addEventListener('input', (e) => { const it = S().items.find((i) => `p${i.id}` === e.target.id); if (it) change(it); }); $('from-c').addEventListener('ui:change', () => S().items.forEach(change));
+  $('np-f').onsubmit = (e) => { e.preventDefault(); const from = $('from-c').uiValue, bad = S().items.find((i) => !(change(i) > 0)), err = (t, f) => { $('np-e').lastElementChild.textContent = t; $('np-e').hidden = false; f.focus(); }; if (!from) return err('Choose the day the prices start', $('from')); if (bad) return err(`Write a price for ${bad.t.toLowerCase()}`, $(`p${bad.id}`)); const ch = S().items.filter((i) => change(i) !== at(i, TODAY).p); if (!ch.length) return err('No price has changed yet', $(`p${S().items[0].id}`)); ch.forEach((i) => { i.steps = i.steps.filter((x) => x.from < from); i.steps.push({ from, p: change(i), src: 'Entered by you today' }); }); ui.close('newp'); draw(); ui.toast(`${ch.length} new ${ch.length === 1 ? 'price' : 'prices'} from ${day(from)}`); };
+  let bill; $('one').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, s = S();
+    if (d.h) { open = open === +d.h ? null : +d.h; draw(); $('one').querySelector(`[data-h="${d.h}"]`).focus(); }
+    if ('new' in d) { newRows(); ui.open('newp', b); }
+    if (d.credit) { bill = s.items[+d.credit]; $('msg').value = `Hello Tom,\n\nBill ${bill.bill.no} has ${bill.bill.q} × ${bill.t.toLowerCase()} at ${m(bill.bill.p)}. We agreed on ${m(at(bill, bill.bill.on).p)} from ${day(at(bill, bill.bill.on).from, 1)}.\n\nPlease send a credit for ${m(over(bill))}.\n\nPriya Nair, Fernhill Homewares`; ui.open('credit', b); }
+    if (d.pay) { const it = s.items[+d.pay]; it.bill.done = 'paid'; draw(); $('sup-t').focus(); ui.toast(`Bill ${it.bill.no} can be paid. The agreed price stays ${m(at(it, TODAY).p)}.`, { action: 'Undo', onAction() { it.bill.done = ''; draw(); } }); }
+    if ('quote' in d) { s.until = '2027-12-31'; s.items = [{ id: 0, t: 'Paper tape, roll', steps: [{ from: TODAY, p: 4.9, src: 'Quote of 11 December' }], bill: { no: 'E-311', on: TODAY, p: 4.9, q: 120, done: '' } }]; draw(); $('sup-t').focus(); ui.toast('Price taken from the quote'); } });
+  $('cr-f').onsubmit = (e) => { e.preventDefault(); if (!$('msg').value.trim()) return $('msg').focus(); bill.bill.done = 'asked'; ui.close('credit'); draw(); setTimeout(() => $('over').focus()); ui.toast('Message sent', { action: 'Undo', onAction() { bill.bill.done = ''; draw(); } }); };
+  document.addEventListener('ui:state', () => { const st = ui.state; L = START(); cur = { 'ends-soon': 1, 'nothing-agreed': 3 }[st] || 0; open = st === 'price-history' ? 1 : null; if (st === 'asked') L[0].items[0].bill.done = 'asked'; draw(); if (st === 'new-prices') addEventListener('load', () => { newRows(); ui.open('newp'); $('p2').value = '0.68'; $('p1').value = '0.85'; S().items.forEach(change); }, { once: true }); });
+}
+</script>
+</body>
+</html>

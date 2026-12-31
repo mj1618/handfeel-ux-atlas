@@ -3,7 +3,7 @@
 
 Start from what people should be able to do. Each needs a lesson and a check.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, compliance and staff training, and courses that lead to a certificate.

@@ -3,7 +3,7 @@
 
 After some time on a page, the shop asks one question that fits it, with ready answers.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages where people stop and think: a dear product, prices, a late order.
@@ -78,3 +78,4 @@ One line beside the button instead of a card: the question and See answers. It s
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Help widget with search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
 - [Contextual help on an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
+- Alternative to [Visitors on the site now](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/visitors-on-the-site-now.md): For your team: who is on which page and for how long, with a hello ready to send.

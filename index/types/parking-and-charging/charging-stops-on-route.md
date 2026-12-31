@@ -3,7 +3,7 @@
 
 Trip time with charging in it, then the stops: how long at each, and the battery before and after.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trips longer than one battery, planned at home or in the car.
@@ -76,5 +76,5 @@ Map on top (36%), list below. A press on a ring opens a small card at the foot o
 ## Also consider
 
 - [Map of free chargers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-chargers-map.md): Each pin says how many chargers are free. The list puts the nearest free ones first.
-- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days.
+- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.

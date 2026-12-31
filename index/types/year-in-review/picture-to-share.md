@@ -78,5 +78,5 @@ The picture takes the upper half, the choices scroll below it, Save picture stay
 
 - [Share sticker on your photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/photo-sticker.md): Drag cut-out figures over your own photo, then save the photo or only the sticker.
 - [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md): Put words or your name on a photo so that they can be read and sit in the right place.
-- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation or calendar from ready parts, without being a designer.
+- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.
 - Alternative to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md): One figure fills the screen; tap for the next card, and share any of them.

@@ -3,7 +3,7 @@
 
 All sixteen modes at once, each as a small version of your own picture.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Menus show one mode at a time, even with a preview, so people must remember the last ones, and a finger cannot hover. Tiles for ready-made filters are the closest thing in use; a search on 31 December 2026 found no editor that shows all blend modes of the own layer this way. It could fail when tiles are too small to tell apart, or slow on very large documents.

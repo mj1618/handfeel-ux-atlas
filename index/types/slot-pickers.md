@@ -3,8 +3,8 @@
 
 Let someone book an appointment, a visit or a place that suits them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: slot-pickers/guest-chooses-how-long, slot-pickers/first-free-office.
-11 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list, choose duration, variable duration booking, multiple durations, hourly booking, room booking, room hire, book by the hour, flexible length, appointment at a public office, government appointment, branch appointment, driving test booking, visit booking, book a visit to an office, nearest location with availability, first available location.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: slot-pickers/guest-chooses-how-long, slot-pickers/first-free-office, slot-pickers/a-round-of-short-meetings.
+12 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: appointment booking, time slot picker, scheduling page, reservation form, booking widget, booking calendar, availability picker, delivery slot picker, arrival window, seat map, seat selection, waitlist, earlier appointment, preferred times, cancellation list, choose duration, variable duration booking, multiple durations, hourly booking, room booking, room hire, book by the hour, flexible length, appointment at a public office, government appointment, branch appointment, driving test booking, visit booking, book a visit to an office, nearest location with availability, first available location, parents’ evening, parents evening booking, parent-teacher conferences, parent teacher meeting, conference sign-up, parent meeting slots, back-to-back appointments.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If seats, tables or desks differ: **Seat map picker** (`place-on-a-plan`). Where you sit is the choice, so show the room.
 - If the guest decides how long, such as a room, a court or a call: **Guest chooses how long** (`guest-chooses-how-long`). With the length first, every time shown really fits and has its price.
 - If several offices do the same, and any of them will do: **First free office nearby** (`first-free-office`). Distance and first free day stand side by side, so people see what a longer way saves.
+- If somebody meets several people on one evening, a few minutes each: **A round of short meetings** (`a-round-of-short-meetings`). It blocks clashes, leaves time to walk and finds the shortest round.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Seat map picker | A place | 2 for one, 3 for two | The time is fixed | One date at a time | Good up to 60 seats | High: a plan per room |
 | First free office nearby | A service, then an office | 2, 3 with a service | Fair: three days per office | First free day per office | Very good: a list | High: many diaries, papers |
 | Preferred time calendar | An hour | 1 to 3 | Very fast: set it once | Five weeks, best time each | Good, though the days are tight | Medium |
+| A round of short meetings | Hours you can be there | 1 for all | Good: grid by the hour | One evening | Good: teacher by teacher | High: finds the best round |
 
 ## Options
 
@@ -93,6 +95,11 @@ Choose the service, compare offices by distance and first free day, and see what
 
 New idea, not seen in a product yet. Set the time that suits you; every day shows its free time closest to it. Best for: People tied to an hour: after work, in the lunch break, before school ends. Avoid when: Few times a day are free, or people have a day in mind and no hour. In the test: A look of puzzlement, then the calendar answers for five weeks at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/nearest-time-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/nearest-time-calendar.html)
+
+### 12. A round of short meetings (`a-round-of-short-meetings`)
+
+Book a few minutes with each of several people on one evening, by hand or as the shortest round made for you. Best for: Parents’ evenings, career fairs, open days, meetings with several advisers. Avoid when: People meet only one person. Then a plain list of times is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/a-round-of-short-meetings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/a-round-of-short-meetings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/previews/a-round-of-short-meetings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/slot-pickers/a-round-of-short-meetings.html)
 
 ## Pitfalls
 

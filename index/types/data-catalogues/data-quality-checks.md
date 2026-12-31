@@ -3,7 +3,7 @@
 
 Every rule in plain words, failed ones on top, with a strip of the last 14 days.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Data teams and owners, every morning, before others see wrong figures.
@@ -79,3 +79,4 @@ The strip stands below the rule at full width. The figures scroll sideways, with
 - [Dataset page with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-page.md): What a row is, if it can be trusted, and every field with its meaning and an example.
 - [Lineage graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/lineage-graph.md): Boxes from source to report, joined by lines. Press one to light up all it touches.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Data quality score by table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/quality-score-by-table.md): One score for each table, split into missing, late, double and wrong, with the rows behind it.

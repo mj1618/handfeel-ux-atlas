@@ -3,7 +3,7 @@
 
 Drag shapes from a list onto a surface and draw lines between them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools where people draw all kinds of things: processes, organisations, systems.
@@ -83,5 +83,5 @@ The shapes become a row at the bottom that scrolls sideways. A press adds one. T
 - [Org chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
 - Alternative to [Mind map](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/mind-map.md): One idea in the middle. Tab adds a branch, Enter one beside it, and the map arranges itself.
+- Alternative to [Change a shape, keep its lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/change-a-shape-keep-its-lines.md): Turn a shape into another kind. Its words, place and lines stay, for this one or all alike.
 - Alternative to [Draw rooms to scale (floor plan)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/draw-rooms-to-scale.md): Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go.
-- Alternative to [Shape suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/shape-suggestions.md) in Shape editing: Draw it, lift the pen and choose from three clean versions, or keep your own.

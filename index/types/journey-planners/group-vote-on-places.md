@@ -3,7 +3,7 @@
 
 Everybody says yes or no to each place. What most people want goes in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Friends, families and teams of 3 to 8 who plan together.
@@ -77,3 +77,4 @@ Your vote first, the result below. Yes and No fill the width.
 - [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md) in Polls and date polls: Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
 - [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md) in Polls and date polls: Press an answer, then see the bars. Press another answer to change your vote.
 - [Ideas first, then days](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/ideas-first-trip-board.md): Collect places from links in one column. Drag them to a day when you are ready.
+- Alternative to [Trip budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/trip-costs.md): Costs by kind or day, planned and paid. Press a face to leave somebody out, and shares follow.

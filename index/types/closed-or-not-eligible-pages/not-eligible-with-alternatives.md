@@ -3,7 +3,7 @@
 
 Says no in the heading, names the rule and your answer, then offers what you can have.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Benefits, loans, free places, insurance and trials with fixed rules
@@ -79,4 +79,5 @@ The offer’s button fills the width. In the list the button stays at the right.
 - [Not eligible: ask a person to look again](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/ask-for-a-second-look.md): Every rule with the fact on record. Say which one is wrong, and a named person checks it.
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Not available in your country](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/not-in-your-country.md): Names the country it takes you to be in, lets you correct it, and says what works there and when it opens.
+- Alternative to [Branch closing: where to go instead](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/branch-closing-where-to-go.md): The last day and the reason, then for each thing you did there the nearest place that still does it.
 - Alternative to [Grant finder with eligibility check](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-finder-with-eligibility-check.md) in Grant applications and tracking: Answer five questions and see which open grants you can get, and why the others are not for you.

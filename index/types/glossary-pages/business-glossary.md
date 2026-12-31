@@ -3,7 +3,7 @@
 
 What your company means by a word, who decides it, and how to ask for a change.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose reports disagree, and teams that share figures.
@@ -85,5 +85,6 @@ The list first. A word opens on its own screen with All words as the way back, a
 - [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed or which way is better, say yes or no, and go back if needed.
 - [A to Z glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/a-to-z-glossary.md): All terms on one page under their letter, with letters at the top to jump.
+- Alternative to [Controlled vocabulary tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/broader-and-narrower-terms.md): A tree from broad to narrow terms that says which word to use, and which not.
 - Alternative to [Metric glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-glossary.md) in Where the figures come from: A searchable list of all figures: meaning, formula and who looks after each one.
 - Alternative to [Propose a term](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/propose-a-term.md) in Terms and earlier translations: Mark a word in the text, say how it should be translated, and send it to the person who decides.

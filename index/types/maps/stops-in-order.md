@@ -3,7 +3,7 @@
 
 Stops are a numbered list. Move one, and the line on the map and every time follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops.
@@ -92,8 +92,8 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 - Alternative to [Day plan beside a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/day-plan-beside-map.md) in Journey and trip planners: The day as a list of times, its route on the map. Drag a place and all times follow.
+- Alternative to [Draw points, lines and areas on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/draw-and-edit-on-the-map.md): Choose a kind of thing, press its corners on the map, fill in its facts and save.
 - Alternative to [Mileage from a map route](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/mileage-from-a-map-route.md) in Mileage, petty cash and transaction rules: Pick where you started and went; the map gives the distance and the amount to claim.
-- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 
 ## Tested by agents, not by people
 

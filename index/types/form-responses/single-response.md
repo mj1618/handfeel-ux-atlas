@@ -3,7 +3,7 @@
 
 One person’s whole form, as they filled it in, with arrows to the next person.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Applications, orders, incident reports and interviews, where the answers of one person belong together
@@ -77,3 +77,4 @@ The person comes first, then the answers. The bar shows “25 of 148” without 
 - [Response inbox with status and owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-inbox.md): New answers wait in a list until somebody takes them, replies and marks them as done.
 - [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
 - [Response table](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.
+- Alternative to [Hide answers from reviewers](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/answers-hidden-from-reviewers.md): Mark answers such as name or school as hidden, and see the form as a reviewer sees it.

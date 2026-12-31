@@ -3,7 +3,7 @@
 
 “About this data” at the end of the page opens to sources, rules and known gaps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports where all charts share the same sources

@@ -4,7 +4,7 @@
 Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text.
+11 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text, editor gutter, gutter, line numbers, code folding, fold arrows, breakpoint, change markers, glyph margin, git gutter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a few people write queries and many use them: **Saved query with fields** (`saved-query`). The query becomes a small form with an answer below.
 - If someone must describe what a text looks like: **Pattern field with live matches** (`regex-tester`). Matches light up in their own examples while they type.
 - If people can say what a column should show but do not know the functions: **Formula from words** (`formula-from-words`). The sentence becomes a formula, each part is explained, and real rows show whether it is right.
+- If people change longer scripts and need to see, fold, put back or test part by part: **Marks beside the lines** (`marks-beside-the-lines`). What changed, where to stop and what is folded stand beside the line they belong to. Not tested yet.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Write SQL from words | A question in words | Anyone, with a check | How it was read, then rows | Good | High: AI and limits |
 | Saved query with fields | Answers in fields | Anyone | Rows under the fields | Very good | Medium |
 | Pattern field with live matches | One pattern | Technical, others with help | Marked matches | Good | Low to medium |
+| Marks beside the lines | Code in a full editor | People who write code | Changes in sight, stops with values | Good, actions at the foot | High |
 | Formula from words | A sentence, then a formula | Anyone, with a check | Parts explained, five real rows | Good | Medium, plus an AI model |
 
 ## Options
@@ -82,7 +84,12 @@ Somebody writes the query once. Everybody else fills in two fields and gets the 
 Type a regular expression or wildcards and see what it finds in your own examples. Best for: Bank rules, mail filters, file names and field checks where a text must fit a pattern. Avoid when: A choice such as "starts with" or "contains" is enough: use a rule row.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/regex-tester.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/regex-tester.html)
 
-### 10. Formula from words (`formula-from-words`)
+### 10. Marks beside the lines (`marks-beside-the-lines`)
+
+The margin does the work: see what changed and put it back, fold a block, set a line to stop at. Best for: Longer scripts that people change, test and hand on. Avoid when: A field for a few lines. Line numbers alone are enough there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/marks-beside-the-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/marks-beside-the-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/marks-beside-the-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/marks-beside-the-lines.html)
+
+### 11. Formula from words (`formula-from-words`)
 
 Say what a column should work out; get the formula, each part explained, tried on real rows. Best for: Calculated columns in tables, sheets and reports, for people who know the question but not the functions. Avoid when: The same five calculations cover nearly everything. Offer those ready-made in a formula builder.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/formula-from-words.html)
@@ -104,6 +111,6 @@ Say what a column should work out; get the formula, each part explained, tried o
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Domain and network settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md), [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Domain and network settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=code-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.json

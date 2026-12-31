@@ -3,7 +3,7 @@
 
 Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask.
@@ -95,7 +95,7 @@ One column: title, steps downwards with their dates, statement, button, then the
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - Alternative to [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md): Order number and email open the return. No sign-in, and a return number at the end.
 - Alternative to [QR return code without printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/qr-return-code.md) in Pick-up points and drop-off: One large code on your phone. The counter scans it and prints the label.
-- Alternative to [Purchase returns list](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/purchase-returns-list.md) in Returns and claims to suppliers: Every return and claim with its amount, where it stands and the next step. Late answers on top.
+- Alternative to [Refund or move everybody after a cancelled event](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-everyone-at-once.md): One offer to all buyers: new date, credit or money back. Then see who answered and what failed.
 
 ## Tested by agents, not by people
 

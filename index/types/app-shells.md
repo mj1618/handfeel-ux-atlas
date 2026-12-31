@@ -3,8 +3,8 @@
 
 Move around the product and still have room for the work.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: app-shells/ongoing-activity-bar, app-shells/small-apps-at-the-side, app-shells/browser-button-popup, app-shells/browser-side-panel.
-12 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: layout, app layout, dashboard layout, application frame, page shell, admin layout, sidebar layout, top navigation layout, stacked layout, editor layout, focus mode, responsive navigation, quick exit, exit this page, hide this page, safe exit, panic button, ongoing activity bar, return to call, now playing bar, timer bar, call bar, mini player, picture in picture, browser extension popup, toolbar popup, extension button, browser action, add-on popup, chrome extension UI, extension window, browser action popup, companion bar, companion apps, side rail apps, right rail, app dock at the side, add-ons sidebar, calendar beside the page, side panel of an extension, extension side panel, sidebar extension, browser sidebar, chrome side panel.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: app-shells/ongoing-activity-bar, app-shells/small-apps-at-the-side, app-shells/browser-button-popup, app-shells/browser-side-panel, app-shells/mini-apps-from-others.
+13 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: layout, app layout, dashboard layout, application frame, page shell, admin layout, sidebar layout, top navigation layout, stacked layout, editor layout, focus mode, responsive navigation, quick exit, exit this page, hide this page, safe exit, panic button, ongoing activity bar, return to call, now playing bar, timer bar, call bar, mini player, picture in picture, browser extension popup, toolbar popup, extension button, browser action, add-on popup, chrome extension UI, extension window, browser action popup, companion bar, companion apps, side rail apps, right rail, app dock at the side, add-ons sidebar, calendar beside the page, side panel of an extension, extension side panel, sidebar extension, browser sidebar, chrome side panel, mini app, mini program, mini apps inside an app, app inside an app, super app, third-party apps in a window.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people need your product while they look at somebody else’s website: **Browser extension popup** (`browser-button-popup`). It knows the page they are on and offers the one thing to do with it. Nobody has to copy a price into another tab.
 - If people keep a calendar, a task list or notes open in a second tab while they work in your product: **Side app rail (calendar, tasks, notes)** (`small-apps-at-the-side`). The tool stays open while the pages change. If it should show facts about the page instead, take the right side panel.
 - If the job on other people’s websites runs over several pages, with a list or a form that grows: **Browser extension side panel** (`browser-side-panel`). It stays open and keeps what was typed while people change tabs. A popup closes at the first press outside.
+- If other companies should offer their services inside your product: **Mini apps inside your app** (`mini-apps-from-others`). People use them without installing or signing up, and your bar and your question keep them safe.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Browser extension popup | None, one main action | 360 px over another page | Sheet, from the browser’s menu | Opens the product in a tab | Reopen it, entries are kept |
 | Browser extension side panel | None, one job | 360 px beside another page | Rare; lower half of the screen | It stays and follows the page | Never closed, nothing lost |
 | Quick exit button | None, only an exit | 560 px column | Exit button across the top | One press, to another website | Start again, nothing is kept |
+| Mini apps inside your app | As the layout, plus any number | 440 px over the page | Fills the screen, bar on top | Close it first | Page untouched, form kept 30 minutes |
 
 ## Options
 
@@ -101,6 +103,11 @@ Your tool stands beside every website, follows the page you are on, and keeps wh
 A button that stays on top clears the screen at once and opens a harmless website. Best for: Services about violence, health, or reporting wrongdoing, where being seen on the page is a danger. Avoid when: Nobody is at risk. The button then worries people and is ignored where it matters. For pausing a task use Focus mode layout. In the test: Calm and blunt. One press and the screen is empty. What you typed is gone as well, and it says so before you start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/quick-exit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/quick-exit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/quick-exit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/quick-exit.html)
 
+### 13. Mini apps inside your app (`mini-apps-from-others`)
+
+Small apps by other companies open over your page, under a bar of yours that always closes them. Best for: Large apps people have open all day: work platforms, chat, banking, delivery. Jobs done now and then. Avoid when: You have no partners who build for it. A link or a built-in page is far less work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/mini-apps-from-others.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/mini-apps-from-others.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/previews/mini-apps-from-others-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/app-shells/mini-apps-from-others.html)
+
 ## Pitfalls
 
 - Two or three areas that scroll. The wheel then moves the wrong one. Let the page scroll with the window and keep everything else still.
@@ -122,6 +129,7 @@ A button that stays on top clears the screen at once and opens a harmless websit
 - An extension window that forgets what was typed. It closes at any press outside, so write down every change at once.
 - Small apps at the side that load again on every page. The point is that they stay.
 - A browser side panel that swaps everything when the tab changes. Only the part about the page may change.
+- A mini app that can draw over your bar. People then cannot tell who asks for their number.
 
 ## Test results
 

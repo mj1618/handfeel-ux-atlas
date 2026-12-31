@@ -3,7 +3,7 @@
 
 Weeks across, money in and out down the side; press a figure to see or move its payments.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure

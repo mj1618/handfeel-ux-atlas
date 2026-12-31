@@ -4,7 +4,7 @@
 Let someone explain how something works, with shapes, lines and few words.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code, room planner, wall drawing, floor plan editor, floor planner, room layout editor, business process diagram, process map editor, BPMN, idea tree, mind map editor, mind mapping, brainstorm map, concept map.
+11 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: flowchart maker, flow chart maker, flowchart, flow chart editor, process map, process flow diagram, decision flow, BPMN editor, process modelling, org chart maker, systems model diagram, SysML, diagram as code, room planner, wall drawing, floor plan editor, floor planner, room layout editor, business process diagram, process map editor, BPMN, idea tree, mind map editor, mind mapping, brainstorm map, concept map, replace shape, change shape type, swap shape, change node, swap symbol, swap instance, replace all shapes of a kind.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If ideas come first and order later: a talk, a plan, notes: **Mind map** (`mind-map`). Tab and Enter are all it takes, and the map arranges itself.
 - If a system runs the process, or partners expect BPMN: **Process in the standard signs (BPMN)** (`standard-process-drawing`). Only the standard signs, checked, in a file other tools open.
 - If it is about real space: rooms, furniture, a shop: **Draw rooms to scale (floor plan)** (`draw-rooms-to-scale`). Lengths are typed, and areas follow.
+- If finished diagrams change: an email becomes a text message, one app replaces another: **Change a shape, keep its lines** (`change-a-shape-keep-its-lines`). Words, place and lines stay, and all alike change in one go. Add it to any of the editors.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Process arrows (chevrons) | A row of arrows | Nothing to arrange | Very short | Three to seven stages | Good | Good |
 | Text beside the diagram | Lines of text | The app | Short once learned | Technical flows | Best | Fair |
 | Process in the standard signs (BPMN) | The signs of BPMN | You, with help | Medium | Exact processes, live counts | Good | Fair, good for Live |
+| Change a shape, keep its lines | A finished diagram | Nothing moves | Not for a first chart | Changing one shape or all alike | Very good | Good, panel below |
 | Flow chart from a table | Rows | The app | Medium | Long lists of steps | Very good | Fair |
 | Draw rooms to scale (floor plan) | Walls, doors, furniture | You, to scale | Medium: measure first | Rooms and their sizes | Possible, slower | Fair |
 
@@ -77,12 +79,17 @@ Type lines such as “Order -> Pack” and the diagram draws itself beside them.
 Only the signs of BPMN can be placed, mistakes are named, and live counts show where cases wait. Best for: Processes that a system runs, or that go to auditors and partners who read BPMN. Avoid when: The readers do not know the signs. A flow chart or lanes say the same in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/standard-process-drawing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/standard-process-drawing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/standard-process-drawing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/standard-process-drawing.html)
 
-### 9. Flow chart from a table (`table-to-diagram`)
+### 9. Change a shape, keep its lines (`change-a-shape-keep-its-lines`)
+
+Turn a shape into another kind. Its words, place and lines stay, for this one or all alike. Best for: Diagrams that live for years: processes, systems, networks, circuits, where parts get replaced. Avoid when: The drawing is made once and thrown away. Then deleting and drawing again is no loss.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/change-a-shape-keep-its-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/change-a-shape-keep-its-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/change-a-shape-keep-its-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/change-a-shape-keep-its-lines.html)
+
+### 10. Flow chart from a table (`table-to-diagram`)
 
 One row per step with its next step; the flow chart is drawn from the rows. Best for: Steps that already are in a spreadsheet, long processes, and quality documents. Avoid when: Fewer than ten steps and no list yet. A flow chart maker is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/table-to-diagram.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/table-to-diagram.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/table-to-diagram-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/table-to-diagram.html)
 
-### 10. Draw rooms to scale (floor plan) (`draw-rooms-to-scale`)
+### 11. Draw rooms to scale (floor plan) (`draw-rooms-to-scale`)
 
 Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go. Best for: Moving, renovating, planning a shop or office, showing a flat for rent. Avoid when: Building permits and work on the structure. That takes a drawing program and a professional.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/draw-rooms-to-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/previews/draw-rooms-to-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/diagram-editors/draw-rooms-to-scale.html)
@@ -101,9 +108,11 @@ Draw walls with typed lengths, drop in doors and furniture, and see the floor ar
 - Tab as the key for a new branch, and then no way out of the map by keyboard. Let Escape leave it, and say so.
 - Lengths measured along the middle of the wall. People measure inside the room.
 - Refusing to save a process drawing with a mistake in it. Name the mistake and save.
+- Deleting a shape to replace it, so that its lines and words are lost. Offer Change into.
+- Changing all shapes of a kind without saying how many, and in which diagrams.
 
 ## Often used with it
 
-[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md), [Fill and stroke settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md)
+[Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md), [Fill and stroke settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=diagram-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.json

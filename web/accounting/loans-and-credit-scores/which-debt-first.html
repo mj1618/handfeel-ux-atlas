@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt payoff planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 960px; margin-inline: auto; width: 100%; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .good { color: var(--good); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; } .set > * { min-width: 0; } .ext { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 8px 20px; align-items: center; } .ext label, .ext p { grid-column: 1 / -1; } .ext .ui-range { width: 100%; }
+.ways .ui-choice__text { flex: 1; min-width: 0; }
+.debts { list-style: none; padding: 0; border-top: 1px solid var(--line-press); } .debts li { display: grid; grid-template-columns: 28px minmax(0, 210px) minmax(0, 1fr) 124px 76px; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .debts li > * { min-width: 0; } .no { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-13); font-weight: var(--fw-strong); border: 1px solid var(--line-press); font-variant-numeric: tabular-nums; } .is-first .no { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.tr { position: relative; height: 40px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; } .tr i { position: absolute; top: 14px; height: 12px; background: color-mix(in oklab, var(--primary) 28%, var(--surface)); border-radius: 6px 0 0 6px; } .tr i.x { background: var(--primary); border-radius: 0 6px 6px 0; } .tr i.x.all { border-radius: 6px; }
+.end { text-align: right; } .end small, .debts .ui-two small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .mv { display: flex; justify-content: flex-end; } .axis { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); margin: 6px 216px 0 270px; } .debts:not(.can) li { grid-template-columns: 28px minmax(0, 210px) minmax(0, 1fr) 124px; } .debts:not(.can) + .axis { margin-right: 140px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key span::before { content: ""; display: inline-block; width: 16px; height: 8px; border-radius: 4px; margin-right: 6px; background: color-mix(in oklab, var(--primary) 28%, var(--surface)); } .key .x::before { background: var(--primary); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+@media (max-width: 720px) { .big { font-size: 26px; line-height: 34px; } .set { grid-template-columns: minmax(0, 1fr); } .debts li, .debts:not(.can) li { grid-template-columns: 28px minmax(0, 1fr) auto; } .tr { grid-column: 2 / -1; grid-row: 2; height: 24px; } .tr i { top: 6px; } .mv { grid-column: 2 / -1; justify-content: flex-start; } .axis, .debts:not(.can) + .axis { margin: 6px 0 0 44px; } .foot .ui-btn { width: 100%; } .ext { grid-template-columns: 112px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header aria-live="polite"><p class="ui-muted" id="owe"></p><h1 class="big" id="ans" tabindex="-1"></h1><p id="sub"></p></header>
+  <div class="set">
+    <div class="ui-choices ui-choices--list ways" role="radiogroup" aria-label="Which debt gets the extra money first" id="ways"></div>
+    <div class="ext"><label class="ui-label" for="a">Extra each month, on top of the minimums</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="numeric" autocomplete="off" aria-describedby="a-h"></div><input class="ui-range" type="range" id="r" min="0" max="800" step="10" aria-label="Extra each month"><p class="ui-help" id="a-h"></p></div>
+  </div>
+  <section aria-labelledby="o-h"><div class="ui-heading"><h2 id="o-h">In this order</h2><p class="key"><span>Minimum</span><span class="x">Gets the extra too</span></p></div><ol class="debts" id="debts"></ol><div class="axis" aria-hidden="true"><span>Jan 2027</span><span id="ax"></span></div></section>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="ui-small ui-muted" id="note"></p></div>
+  <p class="ui-small ui-muted">If you borrow nothing more and the rates stay. Example data, not financial advice.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, m0 = (n) => ui.money(Math.round(n)).replace(/\.00$/, ''), START = D.fromIso('2027-01-01');
+const at = (n, short) => { const d = D.addMonths(START, n - 1), t = D.MONTHS[d.getMonth()]; return `${short ? t.slice(0, 3) : t} ${d.getFullYear()}`; };
+const ALL = [{ id: 'sofa', n: 'Furniture plan', b: 1180, r: 6.9, min: 60 }, { id: 'loan', n: 'Personal loan', b: 2600, r: 11.5, min: 110 }, { id: 'card', n: 'Credit card ending 4471', b: 3240.18, r: 19.99, min: 86.38 }, { id: 'car', n: 'Car loan', b: 11820.5, r: 8.9, min: 355.57 }];
+let debts, way, extra, own, saved, max;
+/* every month: interest, then all minimums, then what is over goes to the first debt in the order that is still open. The minimum of a cleared debt is not saved, it goes on to the next */
+function run(order, add, roll = true) { const s = order.map((d) => ({ ...d, left: d.b, from: 0, end: 0 })), all = s.reduce((n, d) => n + d.min, 0) + add; let i = 0, t = 0, first = [];
+  while (s.some((d) => d.left > 0) && t < 600) { t++; let pot = all; for (const d of s) if (d.left > 0) { const x = Math.round(d.left * d.r / 12) / 100; i += x; d.left += x; const p = Math.min(d.left, d.min); d.left -= p; pot -= p; d.pay = p; } else { d.pay = 0; if (!roll) pot -= d.min; }
+    for (const d of s) if (pot > .005 && d.left > 0) { if (!roll) break; const p = Math.min(d.left, pot); d.left -= p; pot -= p; d.pay += p; if (!d.from) d.from = t; }
+    for (const d of s) if (d.left < .005 && !d.end) { d.left = 0; d.end = t; } if (t === 1) first = s.map((d) => d.pay); }
+  return { t, i, s, first }; }
+const ORDER = { small: () => [...debts].sort((a, b) => a.b - b.b), dear: () => [...debts].sort((a, b) => b.r - a.r), own: () => own.map((id) => debts.find((d) => d.id === id)).filter(Boolean) };
+const sub = (k) => { const x = run(ORDER[k](), extra), f = Math.min(...x.s.map((d) => d.end)); return `First one gone ${at(f)}, ${m0(x.i)} interest`; };
+const more = (n) => { const y = Math.floor(n / 12), k = n % 12; return [y && `${y} year${y > 1 ? 's' : ''}`, k && `${k} month${k > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+function draw(from) {
+  const x = run(ORDER[way](), extra), base = run(debts, 0, false), less = base.t - x.t, can = way === 'own'; max = Math.max(x.t, base.t);
+  $('#owe').textContent = `You owe ${ui.money(debts.reduce((s, d) => s + d.b, 0))} on ${debts.length} ${debts.length === 1 ? 'debt' : 'debts'}`; $('#ans').textContent = `Debt-free in ${at(x.t)}`;
+  $('#sub').innerHTML = less > 0 ? `<b class="good">${more(less)} earlier</b> than with the minimums, and ${m0(base.i - x.i)} less interest` : `${m0(x.i)} in interest until then`;
+  if (from !== 'a') $('#a').value = extra; if (from !== 'r') $('#r').value = Math.min(800, extra); $('#r').setAttribute('aria-valuetext', `${m0(extra)} extra, debt-free in ${at(x.t)}`);
+  const all = debts.reduce((s, d) => s + d.min, 0) + extra; if (!$('#a').hasAttribute('aria-invalid')) $('#a-h').textContent = `${ui.money(all)} a month in all, the same until the last debt is gone`;
+  for (const k of ['small', 'dear', 'own']) { const e = $(`#s-${k}`); if (e) e.textContent = k === 'own' && way !== 'own' ? 'Move them up and down yourself' : sub(k); }
+  $('#debts').classList.toggle('can', can);
+  $('#debts').innerHTML = x.s.map((d, i) => `<li data-id="${d.id}" class="${i ? '' : 'is-first'}"><span class="no">${i + 1}</span><span class="ui-two"><span>${d.n}</span><small>${ui.money(d.b)} at ${d.r}%</small></span><span class="tr" role="img" aria-label="Paid off in ${at(d.end)}${d.from ? `, gets the extra from ${at(d.from)}` : ''}">${d.from !== 1 ? `<i style="left:0;width:${((d.from ? d.from - 1 : d.end) / max) * 100}%"></i>` : ''}${d.from ? `<i class="x ${d.from === 1 ? 'all' : ''}" style="left:${(d.from - 1) / max * 100}%;width:${(d.end - d.from + 1) / max * 100}%"></i>` : ''}</span><span class="end ui-num">${at(d.end, true)}<small>Pay ${ui.money(x.first[i])} now</small></span>${can ? `<span class="mv"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="-1" aria-label="${d.n} earlier" ${i ? '' : 'disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="1" aria-label="${d.n} later" ${i < x.s.length - 1 ? '' : 'disabled'}>${ui.icon('arrow-down', 'sm')}</button></span>` : ''}</li>`).join('');
+  $('#ax').textContent = at(max, true);
+  const key = way + extra + own, done = saved === key, b = $('#go'); b.className = `ui-btn ui-btn--lg ${done ? 'ui-btn--done' : 'ui-btn--primary'}`; if (done) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); b.innerHTML = done ? `${ui.icon('check')}This is your plan` : 'Use this plan'; $('#note').textContent = done ? `First payments on 1 January. We tell you when a debt is gone and the next one gets its money.` : '';
+}
+function ways() { $('#ways').hidden = debts.length < 2; $('#ways').innerHTML = [['small', 'Smallest first'], ['dear', 'Dearest first'], ['own', 'My own order']].map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}" ${way === k ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted" id="s-${k}"></span></span></label>`).join(''); }
+$('#ways').onchange = (e) => { if (e.target.value === 'own' && way !== 'own') own = ORDER[way]().map((d) => d.id); way = e.target.value; draw(); };
+const ok = () => { $('#a').removeAttribute('aria-invalid'); $('#a-h').className = 'ui-help'; };
+$('#r').oninput = (e) => { extra = +e.target.value; ok(); draw('r'); };
+$('#a').oninput = (e) => { const t = e.target.value.replace(/[$,\s]/g, ''); if (/^\d*(\.\d*)?$/.test(t)) { extra = Math.min(20000, Math.round(+t || 0)); ok(); draw('a'); } };
+$('#a').onchange = (e) => { const t = e.target.value.replace(/[$,\s]/g, ''); if (!/^\d*(\.\d*)?$/.test(t)) { e.target.setAttribute('aria-invalid', 'true'); $('#a-h').className = 'ui-error'; $('#a-h').textContent = 'Write an amount, such as 200'; } else ui.write(e.target, String(extra)); };
+$('#debts').onclick = (e) => { const b = e.target.closest('[data-by]'); if (!b) return; const id = b.closest('li').dataset.id, i = own.indexOf(id), by = +b.dataset.by; own.splice(i, 1); own.splice(i + by, 0, id); draw(); const li = $(`[data-id="${id}"]`), n = li.querySelector(`[data-by="${by}"]`); (n.disabled ? li.querySelector('[data-by]:not(:disabled)') : n).focus(); ui.say(`Now number ${i + by + 1}. ${$('#ans').textContent}`); };
+$('#go').onclick = () => { const key = way + extra + own; if (saved === key) return; const was = saved; saved = key; draw(); ui.toast('Your payments follow this plan', { action: 'Undo', onAction() { saved = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; debts = s === 'one-left' ? [ALL[3]] : ALL; own = ['card', 'sofa', 'loan', 'car']; way = s === 'dearest-first' ? 'dear' : s === 'own-order' ? 'own' : 'small'; extra = s === 'no-extra' ? 0 : 200; saved = s === 'saved' ? way + extra + own : ''; ok(); ways(); draw(); });
+</script>
+</body>
+</html>

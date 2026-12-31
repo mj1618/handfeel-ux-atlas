@@ -3,7 +3,7 @@
 
 One round at a time with all its games; the league table beside it follows the round.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: League and tournament sites where every club looks up the same page.
@@ -76,3 +76,4 @@ Games first, table below. Long names wrap to two lines, the score stays in the m
 
 - [Fixtures and results list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixture-list.md): The next game stands on top with time and place; the season follows by month.
 - [Live scores by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/live-scores.md): Games being played stand on top with minute and score, then later today, then finished.
+- Alternative to [Past meetings of two teams (head to head)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/past-meetings-of-two-teams.md): Choose two teams and see who won how often, year by year, at home and away, down to the last games.

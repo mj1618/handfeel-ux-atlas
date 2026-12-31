@@ -3,7 +3,7 @@
 
 A table shows what each product still lacks for each sales channel; fill it in right there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with many products that also sell in a store, on a marketplace or through resellers.

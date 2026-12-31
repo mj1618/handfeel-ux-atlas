@@ -3,7 +3,7 @@
 
 Tells a person why a computer decided so, what would change it, and how to ask a human.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Credit, trade accounts, insurance, job applications, blocked accounts and payments, benefits.

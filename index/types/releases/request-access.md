@@ -3,7 +3,7 @@
 
 Three short questions instead of a code, and a date by which everybody gets an answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Closed products that want the right testers: certain trades, sizes or devices.

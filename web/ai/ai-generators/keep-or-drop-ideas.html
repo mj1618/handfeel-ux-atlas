@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep or drop ideas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .pg { width: min(1120px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } .muted { color: var(--text-muted); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 20px; } .ask .ui-field { min-width: 0; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; margin-top: 32px; } .two > * { min-width: 0; }
+  .ideas { margin-top: 8px; border-top: 1px solid var(--line); } .ideas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); } .ideas p { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .ideas small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ideas .ui-row { gap: 6px; } .ideas .ui-skel { height: 14px; } .ideas .is-new { animation: come var(--dur-3) var(--ease-out); } @keyframes come { from { background: var(--wash-accent); } }
+  .kept { position: sticky; top: 24px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 10px; } .kept li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line-press); line-height: 22px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .kept .ui-btn--icon { background: transparent; }
+  .ask .ui-segment { height: var(--h-lg); box-sizing: border-box; }
+  .toKept { display: none; }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 88px; } h1 { font-size: 22px; line-height: 28px; } .ask { grid-template-columns: minmax(0, 1fr); } .ask .ui-segment { width: 100%; } .ask .ui-segment button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .kept { position: static; scroll-margin-top: 16px; } .toKept { display: flex; position: fixed; inset: auto 0 0; z-index: 3; padding: 10px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } .toKept .ui-btn { flex: 1; } html { --bar-bottom: 68px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <h1>Ideas to keep or drop</h1>
+  <form class="ask" id="f" novalidate>
+    <div class="ui-field"><span class="ui-label" id="kl">I need</span><span class="ui-segment" role="group" aria-labelledby="kl" id="kind"><button type="button" data-value="slogan" aria-pressed="true">Slogans</button><button type="button" data-value="name" aria-pressed="false">Names</button><button type="button" data-value="post" aria-pressed="false">Posts</button></span></div>
+    <div class="ui-field"><label class="ui-label" for="about">For what?</label><input class="ui-input" id="about" autocomplete="off"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Get ideas</button>
+  </form>
+  <div class="two"><section aria-labelledby="ih"><h2 id="ih" tabindex="-1">Ideas</h2><div id="out"></div></section>
+    <section class="kept" id="kept" aria-labelledby="kh"><h2 id="kh" tabindex="-1"></h2><div id="keep"></div></section></div>
+</main>
+<div class="toKept" data-ui-foot><button type="button" class="ui-btn" id="jump"></button></div>
+<script>
+{
+  /* Fernhill Home and its Arlo desk lamp, as in the other options. Each idea has a few marks (what it plays on); the next idea is the one that shares most with what was kept and least with what was dropped. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, MANY = 8, SAMPLE = 'Arlo desk lamp, oak and steel, warm light for the evening';
+  const P = {
+    slogan: `Good light, late hours.|night work
+The evening starts at your desk.|night calm
+One touch, and the day slows down.|touch calm
+Light that knows when to be quiet.|calm light
+Oak below, evening above.|oak night
+Your desk called. It wants {n}.|fun work
+Sorry, ceiling light.|fun light
+Read one more chapter.|night calm
+Made of oak. Made for overtime.|oak work
+Warm light. Cool head.|light work
+Bright where you work, dark where you rest.|light work
+Tap. Glow. Go on.|touch fun
+The last light on in the house.|night calm
+Solid oak, soft light.|oak light
+For people who finish things.|work
+Turn the big light off.|fun night
+A small sun for a small desk.|light fun
+Night shift, but kinder.|night work
+Touch it like you mean it.|touch fun
+Grown in a forest, at home on a desk.|oak calm
+Leave it on for whoever comes home.|calm night
+Deadlines look better in this light.|fun work
+A quiet corner, switched on.|calm touch
+Ten years of oak, ten minutes of peace.|oak calm`,
+    name: `Dusk|night short
+Lumen Oak|oak light
+Late Page|night work
+Ember|light short
+Homework|fun work
+Evenlight|night light
+Nook|calm short
+Acorn|oak short
+Second Shift|work fun
+Glowworm|fun light
+Halden|calm short
+Oakley Nine|oak work
+Hush|calm short
+Moth|fun night
+Lantern Lane|night light
+Bright Side|light fun
+Deskmate|work fun
+Slow Light|calm light
+Timberglow|oak light
+Nightcap|night fun`,
+    post: `Show the same desk at 8 am and at 8 pm.|night photo
+Ask people to post the messiest desk that {n} has seen.|fun people
+Film how the oak base is sanded, 20 seconds.|oak making
+A customer’s home office before and after.|photo people
+Three books our team reads under it.|calm people
+Let someone find the switch: there is none.|fun touch
+What the warm light does to a cup of tea.|calm photo
+The person who packs every lamp says hello.|people making
+Vote: which corner gets it next?|fun people
+The oak it is made of, and where it grew.|oak making
+Turn the big light off, one video a day for a week.|night fun
+How to find the right height for a desk lamp.|work
+One tap in slow motion.|touch photo
+A student’s exam week in five pictures.|work people`,
+    /* for anything that is not a lamp */
+    any: `{n}. Made for every day.|plain
+Meet {n}. You will not want to give it back.|fun
+The good thing about today: {n}.|fun calm
+Less fuss. More {n}.|plain fun
+{n}, for people who notice.|calm
+It is only {n}. Until you try it.|fun
+Quietly good: {n}.|calm plain
+Start with {n}.|plain
+Come for {n}, stay for the evening.|calm fun
+{n}. That is the whole idea.|plain
+Some days call for {n}.|calm
+Ask your neighbour about {n}.|fun people` };
+  const KINDS = { slogan: ['slogan', 'slogans'], name: ['name', 'names'], post: ['post idea', 'post ideas'] };
+  let kind, about, list, seen, keep, score, state, timer, ids = 0;
+  const subject = () => (about.split(/[,.;]/)[0].trim() || about.trim()), lamp = () => /lamp|light|arlo/i.test(about), short = () => (/arlo/i.test(about) ? 'an Arlo' : subject());
+  const pool = () => P[lamp() || kind === 'name' ? kind : 'any'].split('\n').map((l) => { const [t, m] = l.split('|'), x = t.replace('{n}', t.startsWith('{n}') || t.includes('{n}.') && !lamp() ? subject() : short()); return { t: x.charAt(0).toUpperCase() + x.slice(1), m: m.split(' ') }; });
+  const rate = (i) => i.m.reduce((s, x) => s + (score[x] || 0), 0);
+  /* kept +1, dropped -1 for each mark; ties keep the order of the list */
+  function fresh() { const a = pool().filter((i) => !seen.has(i.t)).sort((x, y) => rate(y) - rate(x)); const i = a[0]; if (!i) return null; seen.add(i.t); const near = rate(i) > 0 && keep.filter((k) => k.kind === kind && k.m.some((m) => i.m.includes(m))).at(-1); return { ...i, id: ids++, near: near ? near.t : '' }; }
+  function fill() { list = []; for (let n = 0; n < MANY; n++) { const i = fresh(); if (i) list.push(i); } }
+  const row = (i) => `<li data-id="${i.id}" class="${i.fresh ? 'is-new' : ''}">${i.wait ? '<span class="ui-skel" style="width:60%"></span><span class="ui-sr">Next idea is on its way</span>' : `<p>${esc(i.t)}${i.fresh && i.near ? `<small>New, closer to “${esc(i.near)}”</small>` : i.fresh ? '<small>New</small>' : ''}</p><span class="ui-row"><button type="button" class="ui-btn" data-a="keep" aria-label="Keep: ${esc(i.t)}">${ui.icon('thumb-up', 'sm')}Keep</button><button type="button" class="ui-btn ui-btn--icon" data-a="drop" aria-label="Drop: ${esc(i.t)}">${ui.icon('thumb-down', 'sm')}</button></span>`}</li>`;
+  function draw() {
+    const o = $('out'), k = KINDS[kind]; $('ih').textContent = list.length ? `${k[1].charAt(0).toUpperCase() + k[1].slice(1)} for ${subject()}` : 'Ideas';
+    o.innerHTML = state === 'start' ? '<div class="ui-empty"><i data-ui-icon="bulb"></i><h3>Say what the ideas are for</h3><p>A few words are enough. You get eight at a time.</p></div>' : state === 'busy' ? `<ul class="ideas" aria-busy="true">${Array(MANY).fill('<li><span class="ui-skel" style="width:60%"></span></li>').join('')}</ul>` : state === 'failed' ? '<div class="ui-empty"><h3>No ideas came</h3><p>The connection dropped. What you kept is safe.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" id="retry">Try again</button></div></div>'
+      : `${list.length ? `<ul class="ideas">${list.map(row).join('')}</ul>` : ''}${pool().every((i) => seen.has(i.t)) ? `<p class="muted" style="margin-top:16px">${list.length ? 'These are the last ones for this start.' : 'No more ideas for this start.'} Change a word above to get others.</p>` : `<p style="margin-top:14px"><button type="button" class="ui-btn ui-btn--ghost" id="all">${ui.icon('refresh', 'sm')}Drop all eight, show others</button></p>`}`;
+    const all = $('all'); if (all && list.length < MANY) all.lastChild.textContent = 'Drop these, show others'; drawKept();
+  }
+  function drawKept() { $('kh').textContent = keep.length ? `Kept, ${keep.length}` : 'Kept'; $('jump').textContent = keep.length ? `See what you kept, ${keep.length}` : 'Nothing kept yet'; $('jump').disabled = !keep.length; $('keep').innerHTML = keep.length ? `<ul>${keep.map((i) => `<li><span>${esc(i.t)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i.id}" aria-label="Take off the list: ${esc(i.t)}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul><p style="margin-top:12px"><button type="button" class="ui-btn" id="copy">${ui.icon('copy', 'sm')}Copy all</button></p>` : '<p class="muted">Press Keep and the idea moves here. New ideas then come closer to it.</p>'; }
+  function next(id, at, a) { const i = list.findIndex((x) => x.id === id); if (i < 0) return; const n = fresh(); n ? list.splice(i, 1, { ...n, fresh: true }) : list.splice(i, 1); const f = document.activeElement?.closest?.('[data-id]')?.dataset.id, fa = document.activeElement?.dataset?.a; draw(); if (f) $('out').querySelector(`[data-id="${f}"] [data-a="${fa}"]`)?.focus({ preventScroll: true }); if (n) { const li = $('out').querySelector(`[data-id="${n.id}"]`); ui.settle(li); } }
+  function judge(id, a) {
+    const at = list.findIndex((x) => x.id === id), i = list[at]; i.m.forEach((m) => { score[m] = (score[m] || 0) + (a === 'keep' ? 1 : -1); }); if (a === 'keep') keep.push({ ...i, kind }); list[at] = { ...i, wait: true, id: i.id }; draw();
+    /* the focus goes on to the next idea, so one key after the other is enough */
+    const b = [...$('out').querySelectorAll(`[data-a="${a}"]`)], after = b.find((x) => list.findIndex((y) => y.id === +x.closest('[data-id]').dataset.id) > at) || b[0]; (after || $('ih')).focus({ preventScroll: true }); const slow = setTimeout(() => next(id, at, a), 700); ui.say(a === 'keep' ? 'Kept' : 'Dropped');
+    if (a === 'drop') ui.toast('Dropped', { action: 'Undo', onAction() { i.m.forEach((m) => { score[m]++; }); clearTimeout(slow); const w = list.findIndex((x) => x.id === id), to = w >= 0 ? w : Math.min(at, list.length), came = w < 0 && list.length >= MANY && list[to]; if (came) seen.delete(came.t); list.splice(to, w >= 0 || came ? 1 : 0, { ...i, fresh: false }); draw(); $('out').querySelector(`[data-id="${id}"] button`).focus({ preventScroll: true }); } });
+  }
+  function make() { about = $('about').value.trim(); if (!about) { $('about').focus(); return; } clearTimeout(timer); seen = new Set(keep.map((k) => k.t)); state = 'busy'; list = []; draw(); timer = setTimeout(() => { state = ''; fill(); draw(); $('ih').focus({ preventScroll: true }); ui.say(`${list.length} ideas`); }, 900); }
+  $('f').onsubmit = (e) => { e.preventDefault(); make(); }; $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; score = {}; if ($('about').value.trim()) make(); });
+  $('out').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) return judge(+b.closest('[data-id]').dataset.id, b.dataset.a); if (e.target.closest('#all')) { list.forEach((i) => i.m.forEach((m) => { score[m] = (score[m] || 0) - .5; })); state = 'busy'; list = []; draw(); clearTimeout(timer); timer = setTimeout(() => { state = ''; fill(); draw(); $('ih').focus({ preventScroll: true }); }, 700); } if (e.target.closest('#retry')) make(); };
+  /* K keeps, D drops the idea that has the focus; arrows go up and down */
+  $('out').onkeydown = (e) => { const li = e.target.closest('[data-id]'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'k' || k === 'd') { e.preventDefault(); judge(+li.dataset.id, k === 'k' ? 'keep' : 'drop'); } if (k === 'arrowdown' || k === 'arrowup') { e.preventDefault(); const a = e.target.dataset.a || 'keep', all = [...$('out').querySelectorAll(`[data-a="${a}"]`)], i = all.indexOf(e.target) + (k === 'arrowdown' ? 1 : -1); all[i]?.focus(); } };
+  $('keep').onclick = (e) => { const x = e.target.closest('[data-off]'); if (x) { const at = keep.findIndex((k) => k.id === +x.dataset.off), i = keep.splice(at, 1)[0]; drawKept(); ($('keep').querySelectorAll('[data-off]')[Math.min(at, keep.length - 1)] || $('kh')).focus(); ui.toast('Taken off the list', { action: 'Undo', onAction() { keep.splice(at, 0, i); drawKept(); } }); } if (e.target.closest('#copy')) { navigator.clipboard?.writeText(keep.map((k) => k.t).join('\n')).catch(() => {}); ui.toast(`${keep.length} ${keep.length === 1 ? 'idea' : 'ideas'} copied`, { kind: 'good' }); } };
+  $('jump').onclick = () => { $('kept').scrollIntoView({ behavior: 'smooth' }); $('kh').focus({ preventScroll: true }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); kind = 'slogan'; about = s === 'start' ? '' : SAMPLE; $('about').value = about; score = {}; keep = []; seen = new Set(); list = []; state = s === 'start' || s === 'failed' ? s : '';
+    const all = P.slogan.split('\n').map((l) => l.split('|')[0]), take = (t) => { const i = pool().find((x) => x.t === t); keep.push({ ...i, id: ids++, kind }); seen.add(t); i.m.forEach((m) => { score[m] = (score[m] || 0) + 1; }); };
+    if (s !== 'start' && s !== 'nothing-kept') ['Good light, late hours.', 'The last light on in the house.', 'Night shift, but kinder.'].forEach(take);
+    if (s === 'last-ones') { pool().slice(0, 21).forEach((i) => seen.add(i.t)); } if (!state) fill(); if (s === 'default' && list[0]) { list[2].fresh = true; list[2].near = 'Night shift, but kinder.'; } draw(); });
+}
+</script>
+</body>
+</html>

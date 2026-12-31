@@ -79,4 +79,4 @@ The plan is on top without stand numbers, only the stops. The list below, the ne
 
 - [Exhibitor list beside a stand map](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/exhibitor-list-with-map.md): Search the list and see the stands light up on the map. Press a stand to see who is there.
 - [Personal schedule for the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/my-day.md): Only your own talks, meetings and stands in order of time, with when to leave for the next one.
-- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days.
+- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.

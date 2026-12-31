@@ -3,7 +3,7 @@
   "name": "Medical bills and insurance claims",
   "section": "billing",
   "job": "Find out what the insurer covers, claim it, and show the patient what is left to pay.",
-  "summary": "Eligibility, permission first, plan with costs, claim editor, form or photo, refused claims, patient statement.",
+  "summary": "Eligibility, permission first, plan, cost estimate, charges, claim editor, form or photo, refused claims, statement.",
   "usefulness": 29,
   "aka": [
     "eligibility check",
@@ -45,7 +45,17 @@
     "dental treatment plan",
     "phased treatment plan",
     "proposed treatment",
-    "good better best"
+    "good better best",
+    "good faith estimate",
+    "cost estimate",
+    "GFE",
+    "price estimate before treatment",
+    "self-pay estimate",
+    "charge capture",
+    "visit charges",
+    "visit bill",
+    "fee sheet",
+    "missed charges"
   ],
   "tags": [
     "health",
@@ -101,6 +111,16 @@
       "if": "The insurer wants to agree before the treatment starts",
       "use": "ask-the-insurer-first",
       "because": "It asks their questions, finds the evidence in the record and keeps the date of the answer."
+    },
+    {
+      "if": "Somebody without insurance asks what it will cost before the first visit",
+      "use": "estimate-before-the-visit",
+      "because": "It names each biller and each charge, and later shows whether a bill is too high."
+    },
+    {
+      "if": "The person who treats also decides what is charged, and charges get forgotten",
+      "use": "charges-from-the-visit",
+      "because": "Ticks from a short list take seconds, and visits without a charge stay on top."
     }
   ],
   "compare": {
@@ -174,6 +194,20 @@
         "Check answers, attach papers",
         "Old or missing evidence",
         "Works, long page"
+      ],
+      "estimate-before-the-visit": [
+        "The patient without insurance",
+        "What it will cost",
+        "Read it, keep it",
+        "A bill above the estimate",
+        "Good"
+      ],
+      "charges-from-the-visit": [
+        "Therapist, doctor or vet",
+        "What was done",
+        "A few ticks per visit",
+        "Forgotten visits, too many minutes",
+        "Good, one visit at a time"
       ]
     }
   },
@@ -186,7 +220,8 @@
     "Dates as month first or day first",
     "Group refused claims by reason, last day or insurer",
     "Treatments in visits, or in stages such as now, soon and later",
-    "Normal or urgent request to the insurer"
+    "Normal or urgent request to the insurer",
+    "The short list of charges for each person, each clinic or each kind of visit"
   ],
   "pitfalls": [
     "\"Active\" shown as if it meant paid. An active plan can still exclude this treatment, so ask for the treatment.",
@@ -200,7 +235,9 @@
     "A list of refused claims sorted by date of refusal. The last day to object is what costs money.",
     "Writing off without a name and a reason. Ask a second person above a sum.",
     "An insurer’s share that ignores the yearly limit. The last visit then costs far more than the plan said.",
-    "A first visit booked before the insurer has answered. Say so on the page."
+    "A first visit booked before the insurer has answered. Say so on the page.",
+    "An estimate with one total and no word that a second company sends its own bill.",
+    "Ticking charges by itself from the note. A person has to say what was done."
   ],
   "usedIn": [
     "health-screen",
@@ -364,6 +401,46 @@
       "url": "https://www.opendental.com/manual243/treatmentplan.html",
       "publisher": "Open Dental",
       "howUsed": "Procedures by priority with fee, insurer’s estimate and patient’s part, and a signature.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Good faith estimate",
+      "url": "https://www.cms.gov/medical-bill-rights/help/guides/good-faith-estimate",
+      "publisher": "CMS",
+      "howUsed": "Itemised list, who must give it, within 1 or 3 business days, one estimate from each provider, what is not in it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dispute a medical bill",
+      "url": "https://www.cms.gov/medical-bill-rights/help/dispute-a-bill",
+      "publisher": "CMS",
+      "howUsed": "$400 or more above the estimate, 120 calendar days, $25 fee and what happens to it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Good Faith Estimate form",
+      "url": "https://help.gethealthie.com/article/827-good-faith-estimate-form",
+      "publisher": "Healthie",
+      "howUsed": "What a clinic fills in: providers, services, expected charges, disclaimers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The 8-minute rule",
+      "url": "https://www.webpt.com/8-minute-rule",
+      "publisher": "WebPT",
+      "howUsed": "Units from minutes: 8 to 22 is 1, 23 to 37 is 2, 38 to 52 is 3.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Large animal practice",
+      "url": "https://www.ezyvet.com/solutions/large-animal",
+      "publisher": "ezyVet",
+      "howUsed": "Charges taken on site and added to the invoice; charges are lost when field notes do not reach the office.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1278,6 +1355,217 @@
         "objection"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "health",
+        "any"
+      ]
+    },
+    {
+      "id": "estimate-before-the-visit",
+      "name": "Cost estimate before the visit",
+      "usefulness": 29,
+      "idea": "What the visits will cost, who bills each part, and what to do if a bill is higher.",
+      "bestFor": "People who pay without insurance: clinics, dentists, surgery, imaging, and vets.",
+      "avoidWhen": "An insurer pays most of it. Then show the patient’s own part, visit by visit.",
+      "tradeoffs": {
+        "gains": [
+          "One figure before anybody says yes",
+          "Shows that a second bill will come",
+          "A higher bill can be checked in one step"
+        ],
+        "costs": [
+          "The clinic must know the course in advance",
+          "Other providers write their own",
+          "Changes need a new estimate"
+        ]
+      },
+      "seenIn": [
+        "Healthie (good faith estimate form)",
+        "Centers for Medicare & Medicaid Services (what must be in it)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Clinic, patient and birth date",
+          "What your 8 visits will cost, “About $1,510” in 48 px, who pays and the dates it holds for",
+          "One block for each company that sends a bill, with its sum: service, code, how often and price, amount",
+          "Not in this estimate: what could come on top",
+          "At the right: Save or print, Ask a question, who wrote it and when, that it is no contract",
+          "Is a bill higher? Bill from, amount, and the answer below"
+        ],
+        "flow": [
+          "Book. The page says by which day the estimate comes.",
+          "Read the figure, then who bills what. Save it.",
+          "When a bill comes: choose who sent it, type its amount, read whether it is within the estimate and what to do."
+        ],
+        "behaviour": [
+          "Every line belongs to one biller. The sum is about; the lines are exact.",
+          "US rule: booked 3 to 9 working days ahead, it is due within 1 working day; 10 or more ahead, within 3.",
+          "US rule: a bill of $400 or more above that provider’s estimate can be reviewed within 120 days of the bill’s date, for $25.",
+          "The comparison is made for each biller, never against the total.",
+          "Below $400 the advice is to ring and ask which line is new.",
+          "A changed plan gets a new estimate: new date, old total in the text, changed lines marked with what they were.",
+          "Old versions stay readable. The patient confirms nothing by opening it.",
+          "Other countries: put your own limits and days in one place."
+        ],
+        "states": [
+          "default: the estimate",
+          "on-its-way: by which day it comes",
+          "changed: new version, one line marked",
+          "bill-much-higher: $400 or more above",
+          "bill-a-little-higher: what to ask"
+        ],
+        "keyboard": [
+          "Tab: save, ask, then the comparison",
+          "The answer changes while the amount is typed"
+        ],
+        "phone": "One column: figure, blocks, what is not in it, then the buttons and the comparison. How often and price go below the service.",
+        "a11y": [
+          "Each block is a region named after the company",
+          "The answer about a bill is announced",
+          "Marked lines say “Was 30 minutes”, not only colour"
+        ],
+        "copy": [
+          "“About” for the total",
+          "“Sends its own bill”",
+          "“You can stop after any visit and pay only for those you had”",
+          "No “good faith” in the heading; keep it for search and law"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Comes as a link in a text, saved with the appointment"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the desk: turned round and read together"
+        }
+      ],
+      "alternatives": [
+        "treatment-plan-by-visit",
+        "patient-statement",
+        "job-costing/line-by-line-estimate",
+        "quotes/read-and-sign"
+      ],
+      "states": [
+        "default",
+        "on-its-way",
+        "changed",
+        "bill-much-higher",
+        "bill-a-little-higher"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "health",
+        "any"
+      ]
+    },
+    {
+      "id": "charges-from-the-visit",
+      "name": "Charges picked from the visit",
+      "usefulness": 26,
+      "idea": "Right after a visit, tick what was done from a short list. Your note suggests the charges.",
+      "bestFor": "Therapists, doctors and vets who do the same dozen things and charge by visit or by minutes.",
+      "avoidWhen": "Trained billers code from the finished record. Give them the claim editor.",
+      "tradeoffs": {
+        "gains": [
+          "Seconds for each visit, no codes to know",
+          "Minutes become units by themselves",
+          "Visits without a charge cannot be missed"
+        ],
+        "costs": [
+          "The short list has to be kept up",
+          "A note in words can be misread",
+          "Rare treatments take one press more"
+        ]
+      },
+      "seenIn": [
+        "ezyVet (charges taken during the visit, added to the invoice)",
+        "WebPT (minutes counted into units)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: “3 visits without a charge”, the open ones first with a dot, then the finished ones with their amount",
+          "Middle: patient, time, length, diagnosis",
+          "What did you do? Six rows: tick, name, code and price of a unit, minutes and units, amount",
+          "Something else opens the longer list",
+          "Minutes used of the visit, total, Nothing to charge, Send charges",
+          "Right: the note, with the words marked that suggest a charge"
+        ],
+        "flow": [
+          "The visit just finished is open.",
+          "Press a marked place in the note, or tick a row. The minutes come from the note.",
+          "Correct the minutes, read the total, press Send charges.",
+          "The next visit without a charge opens. When none is left: Every visit is done."
+        ],
+        "behaviour": [
+          "Nothing is ticked by itself: a suggestion is a mark in the note until somebody presses it.",
+          "The six rows are what this person charged most in the last 90 days, in a fixed order, so that hands learn it.",
+          "Units from minutes, the US 8-minute rule: 8 to 22 minutes are 1, 23 to 37 are 2, 38 to 52 are 3. All timed work counts together and is shared out, longest first.",
+          "More minutes than the visit lasted: Send is off and the line says which numbers clash.",
+          "Diagnosis is taken from the visit. Without one, the claim editor asks later.",
+          "Nothing to charge needs one of three reasons, so that a gap is never silent.",
+          "Sent goes to billing as a draft claim. It can be changed until billing has sent it on, and Undo brings it back at once.",
+          "Visits without a charge stay on top for days, oldest first, and the evening before a payroll an email names them."
+        ],
+        "states": [
+          "default: one ticked, one suggestion open",
+          "nothing-ticked",
+          "too-many-minutes: more than the visit",
+          "sent: a finished visit",
+          "all-done: every visit has a charge or a reason",
+          "list-of-visits: on a phone, the list"
+        ],
+        "keyboard": [
+          "Space: tick",
+          "Tab: from the tick to its minutes",
+          "Enter on a marked place: tick or untick it",
+          "Focus goes to the name of the next patient after sending"
+        ],
+        "phone": "The list of visits is a page of its own; a visit opens over it with All visits on top. The note stands below the ticks.",
+        "a11y": [
+          "Marked places are buttons with their words as the name",
+          "Total and minutes are announced",
+          "The dot is backed by the count in the heading"
+        ],
+        "copy": [
+          "“What did you do?”",
+          "“2 units”, beside the minutes",
+          "“Nothing to charge”, with why"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the treatment room, with a finger"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "In the corridor or on a farm, works without signal and sends later"
+        }
+      ],
+      "alternatives": [
+        "medical-claim-editor",
+        "health-screen/ai-visit-note-review",
+        "health-screen/day-list-with-open-notes"
+      ],
+      "states": [
+        "default",
+        "nothing-ticked",
+        "too-many-minutes",
+        "sent",
+        "all-done",
+        "list-of-visits"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "health",

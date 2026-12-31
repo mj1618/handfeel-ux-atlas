@@ -3,7 +3,7 @@
 
 A switch on the payment takes it out of budget and charts. It stays in the list with a tag.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Budget and spending views: a transfer, a private flight, one large planned purchase.

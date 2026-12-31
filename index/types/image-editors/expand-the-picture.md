@@ -3,7 +3,7 @@
 
 Drag the edges outwards; the empty part is filled in, with three versions to choose from.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banners, covers and posts that need a wider or taller photo than the one that was taken
@@ -95,3 +95,4 @@ The frame stands on top, versions scroll sideways below it, five shapes in one r
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
+- Alternative to [Straighten leaning lines (perspective correction)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/straighten-leaning-lines.md): Walls that lean and shop fronts seen from the side come upright: by itself, by sliders, by corners.

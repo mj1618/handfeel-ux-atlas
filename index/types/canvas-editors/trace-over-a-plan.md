@@ -3,7 +3,7 @@
 
 A PDF page or a piece of map lies pale and locked below, and what is drawn on it has real sizes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shop floors, rooms, stands, gardens and routes that begin with a plan somebody already has.

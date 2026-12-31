@@ -3,7 +3,7 @@
 
 Tick updates and see how many weak spots they fix together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A long backlog, when people ask which few things to do.
@@ -78,5 +78,6 @@ The same rows, with the versions on a second line when needed. The button fills 
 - [Vulnerabilities list](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/vulnerability-list.md): A table of weak spots, worst first, each with the version that fixes it.
 - [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md): Put a version out, try it with a few people and go back if it fails.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Weak lines in your own code (SAST results)](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/weak-lines-in-your-code.md): The line you wrote, how unsafe input gets there in steps, and a fix to take over.
 - Alternative to [Software parts list with licences (SBOM)](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/parts-and-licences.md): Every open source part you ship: who brought it in, its licence and age, and a list for customers.
 - Alternative to [Container image scan by layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/container-image-scan.md): The layers of an image with their weak spots, base image apart from what you added.

@@ -451,7 +451,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Donor wall `donor-wall` | component | 24 | built | `fundraising-pages` | 1 of 6 | Names of givers, by level or newest first |
 | Environmental group website `environment-group-website` | page | 24 | built | `political-campaign-websites` | 2 of 2 | Whole site: campaigns, petition, local groups |
 | Dress code and travel notes `guest-notes-section` | section | 24 | built | `visit-pages` | 1 of 3 | What guests need to know: clothes, getting there, sleeping |
-| Personal note panel `guide-panel` | component | 24 | mapped |  | 0 of 0 | Personal note that sets expectations |
+| Personal note panel `guide-panel` | component | 24 | built | `help-blocks` | 1 of 1 | Personal note that sets expectations |
 | Locksmith website `locksmith-website` | page | 24 | built | `trades-websites` | 1 of 2 | Urgent call, honest prices, area |
 | Pest control website `pest-control-website` | page | 24 | built | `trades-websites` | 1 of 1 | Find the pest, safety, price, call |
 | Planning alerts for my area `planning-alerts-by-area` | flow | 24 | built | `public-consultations` | 2 of 3 | Mail me when a new plan or public notice appears near an address |
@@ -470,7 +470,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Trade union and professional body website `union-website` | page | 23 | mapped |  | 0 of 2 | Whole site: joining, benefits, member area |
 | Whitepaper section `whitepaper-section` | section | 23 | built | `download-pages` | 1 of 2 | A paper behind a product or coin, with download and contents |
 | Agency identifier `agency-identifier` | component | 22 | mapped |  | 0 of 2 | Names the parent body and required links of a public site |
-| Branch closing page `branch-closure-notice` | page | 22 | mapped |  | 0 of 2 | Says a branch is closing, when and why, and where to go instead |
+| Branch closing page `branch-closure-notice` | page | 22 | built | `closed-or-not-eligible-pages` | 1 of 3 | Says a branch is closing, when and why, and where to go instead |
 | Commission page `commission-page` | page | 22 | mapped |  | 0 of 2 | What an artist makes to order, prices, free places, rules |
 | Request removal page `content-removal-page` | page | 22 | mapped |  | 0 of 1 | Ask to take down content or personal data |
 | Driver download finder `driver-download-finder` | page | 22 | mapped |  | 0 of 4 | Find the right driver or firmware for a product by model, serial number and system |

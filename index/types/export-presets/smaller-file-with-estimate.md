@@ -3,7 +3,7 @@
 
 Say how large the file may be, or slide the quality. See size, time and a sample first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending or uploading a film where the size is limited, saving space, video compressors and converters

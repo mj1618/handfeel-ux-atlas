@@ -3,7 +3,7 @@
 
 The supplier fills in company, tax, bank and papers in four short, saved steps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business that pays suppliers and has to hold tax, bank and insurance details for them.
@@ -82,3 +82,4 @@ Steps become a row of four above the form. Number fields open the number keys. T
 - [Save and come back later](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
 - Alternative to [Trade account application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/trade-account-application.md) in Wholesale and trade accounts: One form for company, contact, how to pay and proof that you resell.
+- Alternative to [Security questionnaire for suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/security-questions.md): Last year’s answers are filled in. You read only what changed, and note what they promise.

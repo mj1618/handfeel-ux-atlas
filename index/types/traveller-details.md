@@ -4,7 +4,7 @@
 Name places and people the way a carrier needs them, without mistakes that cost money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form.
+12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form, pet travel booking, add a pet to a booking, travel with a pet, animal in cabin, dog on a plane, pet carrier size check, pet request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people choose the date and a kind of seat, and the event may sell out: **Ticket checkout with a hold timer** (`ticket-checkout-with-timer`). One question for each step, and the time left is in view from the seats to the payment.
 - If which seat it is matters, as in a theatre or cinema: **Seats first, then pay on one page** (`seats-first-then-pay`). The plan is the page. Everything else is one short sheet.
 - If the event is free: **Free ticket in one step** (`free-ticket-in-one-step`). No basket, card or clock. Name, email, done.
+- If somebody wants to bring a dog, a cat or a bird: **Take an animal along** (`take-an-animal-along`). Size and weight answer first, and a request is never mistaken for a place.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | A link for each traveller | An address each | 1 each | Groups | Yes | Late answers |
 | Several airports in one field | Several places | One city | Finding a lower price | Yes, as a sheet | Too much to read |
 | Special assistance request | Help at each place | None, only ticks | Needing help on the way | Yes | A place that never answers |
+| Take an animal along | Animal, weight, carrier | Four numbers | Saying what fits, and why | Yes | Taking a request for a place |
 
 ## Options
 
@@ -93,6 +95,11 @@ Tick all airports within a distance. Each shows how far it is and what it usuall
 
 Go through the trip place by place, tick the help you need, then see who confirmed it. Best for: Airlines, trains, coaches and tours where different teams help at each place. Avoid when: Everything happens in one place with one team: a note field in the booking is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/say-what-help-you-need.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/say-what-help-you-need.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/say-what-help-you-need-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/say-what-help-you-need.html)
+
+### 12. Take an animal along (`take-an-animal-along`)
+
+Weight and carrier size decide between cabin, hold or not at all; then price, papers and an answer from staff. Best for: Airlines, coaches, ferries and hotels that take animals by request. Avoid when: Animals always travel free and need no place, as on many local trains.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/take-an-animal-along.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/take-an-animal-along.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/take-an-animal-along-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/take-an-animal-along.html)
 
 ## Pitfalls
 

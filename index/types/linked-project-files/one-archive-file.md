@@ -3,7 +3,7 @@
 
 Everything in one file. A bar shows what makes it large and whether it still fits in an email.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending a project once, and keeping finished ones.

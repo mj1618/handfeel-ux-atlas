@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score a call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ol { margin: 0; } ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; padding-bottom: 0; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
+  .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; } .head > div { flex: 1 1 280px; min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .player { display: flex; gap: 16px; align-items: center; } .player .ui-btn { flex: none; border-radius: 50%; } .player output { flex: none; font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
+  .track { position: relative; flex: 1; min-width: 0; height: 52px; } .wave { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; pointer-events: none; } .wave i { flex: 1; min-width: 0; border-radius: 1px; background: color-mix(in oklab, var(--text) 28%, var(--surface)); } .wave i.on { background: var(--accent); }
+  .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .track:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; } .pin { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--text); pointer-events: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 48px; align-items: start; flex: 1; }
+  .qs > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); } .qs h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .more .ui-input { flex: 1 1 220px; min-width: 0; } .more p { flex: 1 1 220px; overflow-wrap: anywhere; }
+  .ui-segment button[aria-pressed="true"][data-value="no"] { color: var(--bad); }
+  .talk { max-height: 440px; overflow: auto; position: relative; } .talk button { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; } .talk button:hover { background: var(--wash-1); } .talk [aria-current="true"] { background: var(--wash-accent); } .talk time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .talk small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-12); }
+  .side h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; }
+  .foot { position: sticky; bottom: 0; z-index: 2; margin-inline: -32px; padding: 12px 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1 1 200px; } html { --bar-bottom: 84px; }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .big.is-bad { color: var(--bad); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .qs > li { grid-template-columns: minmax(0, 1fr); } .qs .ui-segment { justify-self: stretch; } .qs .ui-segment button { flex: 1; } .foot { margin-inline: -16px; padding: 10px 16px; } .foot p { flex: 1 1 100%; order: 3; } .foot .ui-btn { margin-left: auto; } .big { font-size: var(--fs-24); line-height: 32px; } .player { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0; } .talk { max-height: 300px; } .side { padding-bottom: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="ui-muted">Hanna Lindqvist, order #4182. Today, 2:28 pm, 6:42 minutes</p></div><span class="ui-segment" role="group" aria-label="See it as" id="who"><button data-value="lead" aria-pressed="true">Team leader</button><button data-value="agent" aria-pressed="false">What Nadia sees</button></span></header>
+  <div class="player"><button class="ui-btn ui-btn--icon ui-btn--lg" id="play" aria-label="Play"></button><div class="track"><div class="wave" id="wave" aria-hidden="true"></div><input type="range" id="seek" min="0" max="402" value="0" aria-label="Place in the call"><span class="pin" id="pin"></span></div><output id="time"></output></div>
+  <div class="two"><section aria-label="Questions"><ol class="qs" id="qs"></ol></section><section class="side" aria-labelledby="th"><h2 id="th">What was said</h2><div class="talk" id="talk" tabindex="0" role="region" aria-label="What was said"></div></section></div>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+// Larkfield Home, the call from the other options. Nadia Rahimi took it, Leo Marchetti leads the team.
+const $ = (id) => document.getElementById(id), E = ui.escape, clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, LEN = 402;
+const TALK = [[2, 'N', 'Larkfield Home, this is Nadia. We record this call to check our service. Is that all right?'], [11, 'H', 'Yes, fine. My espresso machine is leaking.'], [18, 'N', 'Oh no. What exactly does it do?'], [24, 'H', 'There is water below it every morning, since Friday.'], [47, 'N', 'May I have your order number and your postcode?'], [55, 'H', '4182, and 3068.'], [84, 'N', 'Please press the water tank in until it clicks.'], [131, 'H', 'It still leaks. I did that on Saturday already, I wanted to say…'], [138, 'N', 'Then it is the seal. It can only be repaired.'], [205, 'H', 'Do I have to pay for that?'], [212, 'N', 'No, you have warranty until December 2028.'], [261, 'N', 'The courier picks it up tomorrow. You have it back on Wednesday 6 January.'], [340, 'H', 'That is quick. Thank you.'], [371, 'N', 'You get a text with all of it. Anything else I can do for you?'], [390, 'H', 'No, that is all. Bye.']];
+const Q = [['Said that the call is recorded', 10, true], ['Checked who is calling', 15], ['Listened and let the customer finish', 25], ['Gave the right answer and the next step', 30], ['Friendly to the end', 20]];
+const WORD = { yes: 'Yes', part: 'Partly', no: 'No' }, WORTH = { yes: 1, part: .5, no: 0 };
+let A, at = 0, playing = false, role = 'lead', sent = false, say = {};
+$('wave').innerHTML = Array.from({ length: 90 }, (_, i) => `<i style="height:${Math.round(18 + 78 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .37 + .4)))}%"></i>`).join('');
+$('talk').innerHTML = TALK.map(([t, w, s]) => `<button data-at="${t}"><time>${clock(t)}</time><span>${E(s)}</span><small>${w === 'N' ? 'Nadia' : 'Hanna'}</small></button>`).join('');
+const done = () => A.filter((a) => a.v).length, failed = () => Q.some((q, i) => q[2] && A[i].v === 'no'), score = () => { if (failed()) return 0; let got = 0, of = 0; Q.forEach((q, i) => { if (A[i].v) { got += q[1] * WORTH[A[i].v]; of += q[1]; } }); return of ? Math.round(got / of * 100) : 0; };
+function tick() { $('seek').value = at; $('seek').setAttribute('aria-valuetext', clock(at)); $('time').textContent = `${clock(at)} / ${clock(LEN)}`; $('pin').style.left = `${at / LEN * 100}%`; [...$('wave').children].forEach((x, i) => x.classList.toggle('on', i / 90 < at / LEN));
+  const now = TALK.findLastIndex((t) => t[0] <= at); [...$('talk').children].forEach((x, i) => { const on = i === now; if (on !== (x.getAttribute('aria-current') === 'true')) { x.setAttribute('aria-current', on); if (on) $('talk').scrollTo({ top: x.offsetTop - 80, behavior: 'smooth' }); } });
+  document.querySelectorAll('[data-mark]').forEach((b) => { const w = `Set to ${clock(at)}`; if (b.textContent !== w) b.textContent = w; }); }
+const run = (on) => { playing = on; $('play').innerHTML = ui.icon(on ? 'pause' : 'play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+const jump = (t, go) => { at = Math.max(0, t - (go ? 2 : 0)); tick(); if (go) run(true); };
+const lead = (q, i) => { const a = A[i]; return `<div><h3 id="q${i}">${q[0]}</h3><p class="q">${q[1]} points${q[2] ? '. If this is missing, the whole call scores 0' : ''}</p></div><span class="ui-segment" role="group" aria-labelledby="q${i}" data-q="${i}">${Object.entries(WORD).filter(([k]) => !q[2] || k !== 'part').map(([k, w]) => `<button data-value="${k}" aria-pressed="${a.v === k}">${w}</button>`).join('')}</span>
+  <div class="more" ${a.v ? '' : 'hidden'}><button class="ui-btn ui-btn--sm" data-go="${i}">${ui.icon('play', 'sm')}<span>${clock(a.t || 0)}</span></button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-mark="${i}"></button><input class="ui-input ui-input--sm" data-note="${i}" value="${E(a.note || '')}" placeholder="${a.v === 'yes' ? 'Note, if you like' : 'What would have been better?'}" aria-label="Note on: ${q[0]}"></div>${say[i] ? `<div class="more"><p><b>Nadia:</b> ${E(say[i].text)}</p>${say[i].closed ? '' : `<button class="ui-btn ui-btn--sm" data-stay="${i}">Keep my mark</button>`}</div>` : ''}`; };
+const agent = (q, i) => { const a = A[i], got = q[1] * WORTH[a.v]; return `<div><h3>${q[0]}</h3><p class="q">${WORD[a.v]}, ${got} of ${q[1]} points</p></div><button class="ui-btn ui-btn--sm" data-go="${i}">${ui.icon('play', 'sm')}Listen at ${clock(a.t || 0)}</button>${a.note ? `<div class="more"><p>${E(a.note)}</p></div>` : ''}
+  ${a.v === 'yes' ? '' : say[i]?.text ? `<div class="more"><p><b>You:</b> ${E(say[i].text)}</p><span class="q">${say[i].closed || 'Leo has been asked to look again'}</span></div>` : say[i] ? `<div class="more"><input class="ui-input ui-input--sm" id="ans" aria-label="Your answer" placeholder="What did Leo not hear?"><button class="ui-btn ui-btn--sm" data-answer="${i}">Send answer</button></div>` : `<div class="more"><button class="ui-btn ui-btn--sm ui-btn--ghost" data-object="${i}">I see it differently</button></div>`}`; };
+function foot() { const n = done(), f = failed(), s = score(), ask = Object.values(say).filter((x) => x.text && !x.closed).length;
+  if (role === 'agent') $('foot').innerHTML = `<span class="big ${f ? 'is-bad' : ''}">${s} <small>of 100</small></span><p>${sent === 'seen' ? 'You have read it. Leo sees that.' : f ? 'The recording was not mentioned, so nothing else counts.' : 'Your last five calls: 78, 84, 71, 90, 82.'}</p>${sent === 'seen' ? '' : '<button class="ui-btn ui-btn--primary" id="seen">I have read it</button>'}`;
+  else $('foot').innerHTML = `<span class="big ${f ? 'is-bad' : ''}">${n ? s : 0} <small>of 100</small></span><p role="status">${ask ? 'Nadia sees one mark differently. Listen again, then change it or keep it.' : f ? 'No word about the recording: the call scores 0.' : n < Q.length ? `${n} of ${Q.length} questions marked` : 'All questions marked'}</p><button class="ui-btn ui-btn--primary" id="send">${sent ? 'Send again' : 'Send to Nadia'}</button>`; }
+function draw(focus) { const ready = done() === Q.length && sent; $('h').textContent = role === 'lead' ? 'Score Nadia’s call' : ready ? 'Leo scored your call' : 'Not scored yet';
+  $('who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === role));
+  $('qs').innerHTML = role === 'agent' && !ready ? '<li><p>Nadia sees the score when Leo sends it, never a half-finished one.</p></li>' : Q.map((q, i) => `<li>${role === 'lead' ? lead(q, i) : agent(q, i)}</li>`).join('');
+  $('foot').hidden = role === 'agent' && !ready; foot(); tick(); if (focus) $('h').focus(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'play') { if (at >= LEN) at = 0; run(!playing); }
+  if (d.at) jump(+d.at, false); if (d.go) jump(A[d.go].t || 0, true);
+  if (d.mark) { A[d.mark].t = Math.floor(at); $('qs').querySelector(`[data-go="${d.mark}"] span`).textContent = clock(at); ui.say(`Moment set to ${clock(at)}`); }
+  if (b.id === 'send') { const open = A.findIndex((a) => !a.v); if (open >= 0) { const s = document.querySelector(`[data-q="${open}"] button`); s.focus(); return ui.toast(`Still open: ${Q[open][0].toLowerCase()}`, { kind: 'warn' }); } run(false); Object.values(say).forEach((x) => { x.closed ||= 'Leo changed the mark'; }); sent = true; foot(); ui.toast(`${score()} of 100 sent to Nadia, with ${A.filter((a) => a.v !== 'yes').length} moments to listen to`, { action: 'Take back', onAction: () => { sent = false; foot(); } }); }
+  if (b.id === 'seen') { sent = 'seen'; foot(); ui.say('Marked as read'); }
+  if (d.object) { say[d.object] = {}; draw(); $('ans').focus(); }
+  if (d.answer) { const t = $('ans').value.trim(); if (!t) return $('ans').focus(); say[d.answer] = { text: t }; draw(true); ui.toast('Leo gets your answer with the moment in the call'); }
+  if (d.stay) { say[d.stay].closed = 'Leo listened again and kept the mark'; draw(true); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#who')) { role = e.detail.value; run(false); draw(); } const s = e.target.closest('[data-q]'); if (s) { const i = +s.dataset.q, a = A[i], first = !a.v; a.v = e.detail.value; if (first) a.t = Math.floor(at); const m = s.parentElement.querySelector('.more'); m.hidden = false; m.querySelector('[data-go] span').textContent = clock(a.t); m.querySelector('input').placeholder = a.v === 'yes' ? 'Note, if you like' : 'What would have been better?'; foot(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'seek') { at = +e.target.value; tick(); } if (e.target.dataset.note) A[e.target.dataset.note].note = e.target.value; });
+$('qs').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'ans') document.querySelector('[data-answer]').click(); });
+document.addEventListener('keydown', (e) => { if (e.target.matches('input:not([type=range]), button') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); $('play').click(); } });
+setInterval(() => { if (playing && !window.hf?.paused) { at = Math.min(LEN, at + .25); if (at >= LEN) run(false); tick(); } }, 250);
+document.addEventListener('ui:state', () => { const s = ui.state; run(false); say = {}; sent = false; role = 'lead';
+  A = [{ v: 'yes', t: 2 }, { v: 'yes', t: 47 }, { v: 'part', t: 131, note: 'Hanna had tried it already and wanted to say so. Let her finish.' }, {}, {}]; at = 212;
+  if (s === 'new') { A = Q.map(() => ({})); at = 0; } if (s === 'recording-not-mentioned') { A[0] = { v: 'no', t: 2, note: 'Not said' }; }
+  if (['agent-view', 'agent-objects'].includes(s)) { A[3] = { v: 'yes', t: 261, note: 'Clear dates. Very good.' }; A[4] = { v: 'yes', t: 371 }; sent = true; at = 131; if (s === 'agent-view') role = 'agent'; else say = { 2: { text: 'The line dropped for a second at 2:14, I did not hear that she was still talking.' } }; }
+  draw(); });
+</script>
+</body>
+</html>

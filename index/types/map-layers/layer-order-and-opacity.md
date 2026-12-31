@@ -3,7 +3,7 @@
 
 Drag a layer up to put it on top, and slide to let the one below shine through.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning, networks, property, environment: people who compare areas on a map
@@ -77,3 +77,4 @@ The list takes the lower half, with handles of 44 px. It opens with the button â
 
 - [Map layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-layers-panel.md): A list with a tick for each kind of thing. Its sign in the list is its sign on the map.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Compare two maps with a line (before and after)](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/compare-with-a-line.md): Two maps of the same place in one frame. Drag the line to see more of one or the other.

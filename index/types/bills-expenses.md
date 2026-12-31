@@ -3,8 +3,8 @@
 
 Get bills and receipts into the books, checked, approved and paid, with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age, bills-expenses/ask-before-a-trip, bills-expenses/payment-file-two-approve.
-10 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills, travel request, business trip approval, corporate trip approval, pre-trip approval, trip request, travel policy check, bulk payment file, payroll upload, ABA file, ABA upload, payment file upload, dual authorisation, dual approval, two to sign, maker-checker, four eyes.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age, bills-expenses/ask-before-a-trip, bills-expenses/daily-allowance, bills-expenses/chase-missing-receipts, bills-expenses/payment-file-two-approve.
+12 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills, travel request, business trip approval, corporate trip approval, pre-trip approval, trip request, travel policy check, bulk payment file, payroll upload, ABA file, ABA upload, payment file upload, dual authorisation, dual approval, two to sign, maker-checker, four eyes, daily allowance, per diem calculator, travel allowance, meal allowance, receipt reminder, chase receipts, missing receipt declaration, missing receipt affidavit, unmatched card payments.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same small bills keep coming and nobody ever changes them: **Auto-approval rules** (`auto-approval-rules`). It takes away approvals, not checks. Use it on top of a way to enter bills.
 - If somebody has to agree before a trip is booked: **Business trip request (pre-trip approval)** (`ask-before-a-trip`). Rules and exceptions are settled before the money is gone, and the report starts by itself.
 - If another program makes a file with many payments, such as wages: **Payment file with two approvals (bulk upload)** (`payment-file-two-approve`). It finds the bad lines, checks count and total, and waits for two people.
+- If travellers get a fixed sum a day in place of paying back meals: **Daily allowance (per diem) calculator** (`daily-allowance`). Place, days and given meals are enough. The sum is worked out day by day, without receipts.
+- If the bookkeeper is still waiting for receipts at the end of the month: **Chase missing receipts** (`chase-missing-receipts`). It shows who owes which, and the reminder itself can be answered with a photo.
 
 ## Compare
 
@@ -32,6 +34,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Receipt matching for card purchases | Card holders | Card purchases | None | Finding missing receipts | Good, one long list | High: card feed, matching |
 | Business trip request (pre-trip approval) | Any employee, then a manager | A trip not booked yet | Reason and rough costs | Settling limits before spending | Good, best for the yes | Medium: rules, approval |
 | Three-way match | Bookkeeper or buyer | Order, delivery, bill | A reason at most | Catching wrong bills | Works, line by line | High: needs orders, deliveries |
+| Daily allowance (per diem) calculator | Any employee | A trip that is over | None: place, days, ticks | Meals without any receipts | Good, day by day | Medium: rates, rules, places |
+| Chase missing receipts | Bookkeeper | Card purchases without a receipt | None | Getting the last receipts in | Good: list, then person | High: messages, matching, card feed |
 | Payment file with two approvals (bulk upload) | Bookkeeper and two approvers | A file from another program | Only wrong numbers | Hundreds of payments, safely | Good for approving | High: bank formats, codes |
 | Auto-approval rules | Approver | Past bills | One limit | Fewer routine approvals | Good | Medium, on top of approval |
 
@@ -77,12 +81,22 @@ Say why, when and what it will cost; the travel rules answer beside it before an
 Order, delivery and bill are compared; only the line that differs is open. Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses. Avoid when: Rent, fees and services: nothing is ordered or received by the piece. In the test: It says what is wrong in one sentence, and the usual answer is already chosen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/three-way-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/three-way-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/three-way-match.html)
 
-### 9. Payment file with two approvals (bulk upload) (`payment-file-two-approve`)
+### 9. Daily allowance (per diem) calculator (`daily-allowance`)
+
+Give place, days and hours, tick the meals you were given, and see the sum for each day. Best for: Companies and public bodies that pay travellers a fixed sum a day. Avoid when: Meals are paid back by receipt. Mixing both in one trip leads to paying twice.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/daily-allowance.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/daily-allowance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/daily-allowance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/daily-allowance.html)
+
+### 10. Chase missing receipts (`chase-missing-receipts`)
+
+Who owes which receipts, one button to remind them all, and answers that come back as a photo. Best for: Bookkeepers who close the month with many company cards. Avoid when: Two people have a card. Then ask them, and let them use receipt matching.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/chase-missing-receipts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/chase-missing-receipts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/chase-missing-receipts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/chase-missing-receipts.html)
+
+### 11. Payment file with two approvals (bulk upload) (`payment-file-two-approve`)
 
 Drop a file with many payments, settle the lines with errors, and two people release it. Best for: Wages, refunds and supplier runs made in another program and paid through the bank as one file (ABA, CSV, ISO XML). Avoid when: The bills are in the same product. Then tick them there. For five payments, typing them is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/payment-file-two-approve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/payment-file-two-approve.html)
 
-### 10. Auto-approval rules (`auto-approval-rules`)
+### 12. Auto-approval rules (`auto-approval-rules`)
 
 Set a limit for a supplier and see which past bills it would have approved. Best for: Bills that repeat with small changes: water, phone, software, cleaning. Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill. In the test: Seeing old bills pass or stop makes the limit easy to trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/auto-approval-rules.html)
@@ -103,6 +117,8 @@ Set a limit for a supplier and see which past bills it would have approved. Best
 - An age table that counts disputed bills like forgotten ones. Say which are on hold, or people pay them by mistake.
 - A travel rule that only says no. Ask for the reason and let the one who decides see it.
 - A payment file corrected on screen without a trace. Show approvers every line that differs from the file.
+- An allowance as one sum without its days. Show each day, its rule and what a given meal took off.
+- A reminder that only links to a sign-in. Let people answer it with the photo.
 
 ## Test results
 

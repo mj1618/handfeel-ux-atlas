@@ -3,7 +3,7 @@
 
 Click a thing, scribble over it or name it. Its outline is found and only that part changes.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product colours, a dull sky, a bright shirt, blurring what stands around
@@ -86,6 +86,6 @@ A tap chooses, there is no outline before it. The photo stays on top, tools scro
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md): One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md): Write what should change. Three new versions appear beside the original.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- Alternative to [Layer mask with a brush](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/layer-mask.md) in Layer effects and blending: Paint a part of a layer away and back again. Nothing is deleted, a small picture shows the mask.
 - Alternative to [Marquee selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/marquee-selection.md) in Selection tools for pictures and drawings: Drag a rectangle or an ellipse over the picture. Everything inside is selected.
-- Alternative to [Lasso](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/lasso.md) in Selection tools for pictures and drawings: Draw a line around it by hand, or click from corner to corner. The line closes by itself.
-- Alternative to [Face retouch](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/face-retouch.md): Each face is found; smooth skin, brighten eyes and whiten teeth per person, or all in one press.
+- Alternative to [Exact outline: points, brush, key points](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/exact-outline.md) in Marking places on a picture: Mark the exact shape of a thing by points, paint it with a brush, or press its named corners.

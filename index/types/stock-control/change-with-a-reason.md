@@ -3,7 +3,7 @@
 
 Remove, add or set the count, say why, and see the new number before you save.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Everyday corrections of one product: broken, lost, found, returned, counted.

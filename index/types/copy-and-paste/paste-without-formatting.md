@@ -3,7 +3,7 @@
 
 Paste keeps the odd fonts and colours; Paste without formatting leaves them out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every place where people write text with formatting: documents, emails, notes, product descriptions.

@@ -3,7 +3,7 @@
 
 Pick a two-hour window for a visit or delivery, with the price of each one.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that comes to the customer: repairs, home visits, deliveries, collections.

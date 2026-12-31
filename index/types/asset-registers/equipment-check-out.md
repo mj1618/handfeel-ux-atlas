@@ -3,7 +3,7 @@
 
 Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A store room or front desk that lends cameras, tools, projectors or keys for hours or weeks.

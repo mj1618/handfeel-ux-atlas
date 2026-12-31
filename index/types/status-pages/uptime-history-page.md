@@ -3,7 +3,7 @@
 
 Each service has a row of 90 daily bars; press a day to read what went wrong.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Buyers, auditors and customers with a contract who want to know how reliable you are.

@@ -3,7 +3,7 @@
 
 Type how many come: rooms and menus that fit stay, each with a price per person and in total.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants with private rooms, hotels, clubs, museums and halls that sell room and food together

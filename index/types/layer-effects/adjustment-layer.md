@@ -3,7 +3,7 @@
 
 A colour change as its own row in the stack: it changes all below it and can be moved or hidden.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photo and banner editors with layers, and any change that must stay changeable for weeks.
@@ -73,6 +73,7 @@ The picture stays pinned at the top while the settings scroll under it, so every
 
 - phone: The same stack under the picture, dragged by the grip.
 - tablet: Stack at the side; drag with a finger or the pen.
+- Equivalent to [Layer mask with a brush](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/layer-mask.md): Paint a part of a layer away and back again. Nothing is deleted, a small picture shows the mask.
 
 ## Also consider
 

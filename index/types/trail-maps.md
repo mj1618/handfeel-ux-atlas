@@ -4,7 +4,7 @@
 Find a trail that suits you, and see how long and how steep it is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: trail finder, hiking trails directory, hike finder, route finder, elevation profile, profile map, height graph along line, vertical profile view, altitude chart, elevation graph, gradient profile, climb list, cycling routes.
+7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: trail finder, hiking trails directory, hike finder, route finder, elevation profile, profile map, height graph along line, vertical profile view, altitude chart, elevation graph, gradient profile, climb list, cycling routes, trail page, hike page, trail conditions, trail condition report, trip reports, trail status, trail closed, trail details, hike with height.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has opened one trail or drawn a route: **Elevation profile under the map** (`elevation-profile`). It shows where the climbs are, and each place on the profile is a place on the map.
 - If steepness decides: cycling, heavy packs, bad knees: **Elevation profile coloured by slope** (`slope-coloured-profile`). The steep parts are seen before any number is read, on the profile and on the map.
 - If they are out there and moving: **Elevation ahead while walking** (`elevation-ahead`). It answers one question in large type: how much more until the top?
+- If people have chosen a trail and ask whether to go today: **Trail page with today’s conditions** (`trail-page-with-conditions`). It says open or closed, where the mud is, what others met this week and how to get there.
 
 ## Compare
 
 | Option | Question it answers | What you see first | What you do | Trails at once | Work to build |
 |---|---|---|---|---|---|
+| Trail page with today’s conditions | Can I go there today? | “Open, with mud” | Read, press a section | One | Medium, and somebody who looks |
 | Trail finder with map and list | Which trails fit me? | List beside a map | Set filters, press a trail | All | Medium |
 | Elevation profile under the map | Where does it go up? | Map over its profile | Slide along, mark a stretch | One | Medium |
 | Trail collections | What is nice around here? | Pictures with a theme | Pick a theme, then a trail | 2 to 6 in a theme | Low, but needs an editor |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Trail finder with map and list (`trail-finder`)
+### 1. Trail page with today’s conditions (`trail-page-with-conditions`)
+
+The whole page of one trail: open or not, the ground section by section, reports from walkers, the way there. Best for: Parks, tourist offices and trail apps: the page a search result, a sign or a shared link leads to. Avoid when: Nobody looks after the trails. Old conditions are worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-page-with-conditions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-page-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-page-with-conditions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/trail-page-with-conditions.html)
+
+### 2. Trail finder with map and list (`trail-finder`)
 
 Set length, climb and needs. The trails that fit stay in the list and on the map. Best for: A region, park or app with dozens to thousands of trails. Avoid when: There are fewer than ten trails: show them all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-finder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-finder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-finder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/trail-finder.html)
 
-### 2. Elevation profile under the map (`elevation-profile`)
+### 3. Elevation profile under the map (`elevation-profile`)
 
 The height along the trail. Slide along it, and a dot shows the same place on the map. Best for: Every page about one trail, race or route. Avoid when: The way is flat, or shorter than a kilometre.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/elevation-profile.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/elevation-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/elevation-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/elevation-profile.html)
 
-### 3. Trail collections (`trail-collections`)
+### 4. Trail collections (`trail-collections`)
 
 Pick a theme such as “With a pram”, and get a few trails somebody has chosen. Best for: Tourist offices, parks, hotels and newcomers who want an idea. Avoid when: People come with exact wishes: use the finder.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-collections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/trail-collections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/trail-collections.html)
 
-### 4. Compare with a trail you know (`compare-with-a-trail-you-know`)
+### 5. Compare with a trail you know (`compare-with-a-trail-you-know`)
 
 New idea, not seen in a product yet. Name a trail you have walked. Every other one is drawn over it and says how much more it is. Best for: Choosing the next walk when you know how the last one felt. Avoid when: Nobody has walked anything here yet, or only one trail is open.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/compare-with-a-trail-you-know.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/compare-with-a-trail-you-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/compare-with-a-trail-you-know-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/compare-with-a-trail-you-know.html)
 
-### 5. Elevation profile coloured by slope (`slope-coloured-profile`)
+### 6. Elevation profile coloured by slope (`slope-coloured-profile`)
 
 Steep parts are red on the profile and on the map, and every climb is in a list. Best for: Cyclists, runners, and anybody who wants to know the worst part. Avoid when: The trail has no climb worth naming.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/slope-coloured-profile.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/slope-coloured-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/slope-coloured-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/slope-coloured-profile.html)
 
-### 6. Elevation ahead while walking (`elevation-ahead`)
+### 7. Elevation ahead while walking (`elevation-ahead`)
 
 You stand still on the profile, and the next 2.5 km slide towards you as you walk. Best for: On the way: walking, running, cycling. Avoid when: Planning at home: show the whole trail.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/elevation-ahead.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/elevation-ahead.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/previews/elevation-ahead-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/trail-maps/elevation-ahead.html)
@@ -70,6 +77,7 @@ You stand still on the profile, and the next 2.5 km slide towards you as you wal
 - Trails shown as open that are closed. Say it in the row, with the date.
 - Slope colours that only differ in hue. Go from pale to dark, so that everybody can read them.
 - There-and-back trails with the length of one way.
+- Conditions without a date and a name. Mud from three weeks ago says nothing about today.
 
 ## Often used with it
 

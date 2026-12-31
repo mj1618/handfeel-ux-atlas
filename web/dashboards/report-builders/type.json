@@ -3,7 +3,7 @@
   "name": "Report builders",
   "section": "dashboards",
   "job": "Get the figures you need from your data, trust them, and use them again next month.",
-  "summary": "Connect data, templates, chosen fields, a line of chips, pivots, columns, steps, questions, your spreadsheet, sending.",
+  "summary": "Templates, chosen fields, chips, pivots, columns, steps, questions, shared measures, spreadsheets, sending.",
   "usefulness": 58,
   "aka": [
     "custom reports",
@@ -32,7 +32,15 @@
     "connect to data",
     "test connection",
     "data preview",
-    "upload CSV report"
+    "upload CSV report",
+    "semantic model",
+    "semantic layer",
+    "metrics layer",
+    "metric definition",
+    "calculated measure",
+    "measure editor",
+    "data model",
+    "table relationships"
   ],
   "tags": [
     "reports",
@@ -44,7 +52,8 @@
     "email reports",
     "connection",
     "csv",
-    "database"
+    "database",
+    "definitions"
   ],
   "decide": [
     {
@@ -96,6 +105,11 @@
       "if": "The data is not connected yet, or people bring their own",
       "use": "choose-and-test-the-data",
       "because": "A missing right or a date read wrongly shows before anybody builds a chart on it. Put any builder behind it."
+    },
+    {
+      "if": "Two reports show two totals for the same word",
+      "use": "measures-defined-once",
+      "because": "The figure is defined once and checked on real rows, and reports only pick it."
     }
   ],
   "compare": {
@@ -187,6 +201,14 @@
         "Four tests, then first rows",
         "Good: rows scroll sideways",
         "High: a connection per app"
+      ],
+      "measures-defined-once": [
+        "A measure many share",
+        "How the figure is made",
+        "Nothing itself: feeds the others",
+        "Five real rows, step by step",
+        "Fine for a small change",
+        "High: every report must use it"
       ]
     }
   },
@@ -229,7 +251,9 @@
     "imports-exports",
     "empty-states",
     "integrations",
-    "uploads"
+    "uploads",
+    "database-schema",
+    "data-catalogues"
   ],
   "sources": [
     {
@@ -381,6 +405,22 @@
       "url": "https://www.metabase.com/docs/latest/databases/uploads",
       "publisher": "Metabase",
       "howUsed": "A CSV file becomes a table for one-off questions; for regular data a database is better. Informed choose-and-test-the-data.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Metrics",
+      "url": "https://www.metabase.com/docs/latest/data-modeling/metrics",
+      "publisher": "Metabase",
+      "howUsed": "A metric is the official way to work out an important number, made of a formula and ready to use in every question. Basis for measures-defined-once.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Model relationships in Power BI Desktop",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+      "publisher": "Microsoft",
+      "howUsed": "Tables are joined by a column, mostly many to one. Basis for the second tab of measures-defined-once.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1582,6 +1622,123 @@
       "apps": [
         "analytics",
         "commerce",
+        "any"
+      ]
+    },
+    {
+      "id": "measures-defined-once",
+      "name": "Measures defined once for all reports",
+      "usefulness": 42,
+      "idea": "“Net sales” is worked out in one place, tried on real rows, and every report uses it.",
+      "bestFor": "Teams where two reports show two different totals for the same word",
+      "avoidWhen": "One person makes all the reports. Write the definition under the figure instead.",
+      "tradeoffs": {
+        "gains": [
+          "One word means one figure everywhere",
+          "A change shows what it touches before it is saved",
+          "Links between tables are checked, not hoped for"
+        ],
+        "costs": [
+          "Somebody has to look after it",
+          "A change moves the figures in old reports too"
+        ]
+      },
+      "seenIn": [
+        "Power BI",
+        "Metabase",
+        "dbt"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Tabs: “Measures” and “How tables belong together”",
+          "Left: every measure with the number of reports that use it, and “New measure”",
+          "Middle: name, meaning in a sentence, and the way it is worked out: adding up, counting or dividing",
+          "Right: the result for a period, and five real rows with every step",
+          "Bottom, only after a change: how many reports change, from which figure to which",
+          "Second tab: two tables on each line, the column that joins them, and how many rows find their partner"
+        ],
+        "flow": [
+          "Choose a measure",
+          "Take a part out, such as refunds: the total and the rows follow at once",
+          "Read “18 reports change. Net sales goes from $75,670 to $78,481”",
+          "Press “Change it in 18 reports”, with Undo",
+          "On the second tab, choose other columns: they are tried on all rows first"
+        ],
+        "behaviour": [
+          "Nothing changes in reports before it is saved",
+          "A measure made of others follows them, and their reports are counted too",
+          "Dividing happens after adding up, also in the total",
+          "A measure cannot be made of itself, not even through another one",
+          "A name can be used only once",
+          "Rows that do not count stay in the list and say so"
+        ],
+        "states": [
+          "Usual: a saved measure",
+          "Changed: old and new figure, and the reports it touches",
+          "Divided by another measure",
+          "New measure, not yet used",
+          "Tables: all rows find their partner",
+          "Some rows find no partner: how many, and what reports do with them",
+          "Wrong columns: nothing matches, and the way back"
+        ],
+        "keyboard": [
+          "Tab: list, fields, try-out, save",
+          "Enter: open a measure",
+          "Arrow keys: between the tabs",
+          "Escape: close the dialog"
+        ],
+        "phone": "The list comes first. A measure opens as its own page with “All measures” to go back, the try-out stands below the definition, and Save stays at the bottom.",
+        "a11y": [
+          "The result is read out after a change",
+          "The way of working it out is a sentence of real menus, not code",
+          "A link between tables is written out: “many to one”",
+          "Faults are in words as well as in red"
+        ],
+        "copy": [
+          "“18 reports change.” before Save, never after",
+          "“Less discounts”, not “SUM(a) - SUM(b)”",
+          "“14 order items find no product. Reports by product leave them out.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List first, then one measure, with Save at the bottom"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and definition side by side, the try-out below"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "None. Work for a desk"
+        }
+      ],
+      "alternatives": [
+        "choose-the-parts",
+        "choose-and-test-the-data",
+        "database-schema",
+        "data-catalogues/dataset-page"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "divided",
+        "new-measure",
+        "tables",
+        "link-problem",
+        "wrong-columns"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
+        "accounting",
         "any"
       ]
     }

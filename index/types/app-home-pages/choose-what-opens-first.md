@@ -3,7 +3,7 @@
 
 Choose which page opens after sign-in: the one for your role, the last one, or always the same.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with several main areas, where people in sales, accounts and projects each live in another one

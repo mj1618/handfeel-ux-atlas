@@ -3,7 +3,7 @@
 
 A list you look after: words to accept, words to avoid with a better one, and what was learned.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who write names, brands or trade terms every day, and teams with words they never use.
@@ -93,3 +93,4 @@ One column: the list first, the text below. The language leaves the row and is s
 
 - [Underlined corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/underlined-corrections.md): Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 - [Synonym picker (other words for this one)](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/other-words-for-this.md): Double-click a word: other words grouped by meaning. Press one and it takes its place.
+- Alternative to [Autocorrect list and exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/fixed-while-you-type.md): You set what turns into what. It changes as you type, and one press takes it back.

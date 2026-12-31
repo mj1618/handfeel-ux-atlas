@@ -3,8 +3,8 @@
 
 Prove it is really you, with something besides a password.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: extra-checks/recovery-codes, extra-checks/face-or-finger, extra-checks/required-by-your-company, extra-checks/id-card-on-the-phone.
-9 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you, fingerprint prompt, face unlock, biometric prompt, Touch ID, Face ID, Windows Hello, security key prompt, passkey prompt, device PIN, printed codes, one-time backup codes, NFC ID check, read passport chip, eID, electronic ID card, ID card reader, tap your ID, forced MFA enrolment, MFA enrollment required, compliance step, must change password, change password at first sign-in, grace period, device compliance.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: extra-checks/recovery-codes, extra-checks/face-or-finger, extra-checks/required-by-your-company, extra-checks/id-card-on-the-phone, extra-checks/away-from-known-places.
+10 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you, fingerprint prompt, face unlock, biometric prompt, Touch ID, Face ID, Windows Hello, security key prompt, passkey prompt, device PIN, printed codes, one-time backup codes, NFC ID check, read passport chip, eID, electronic ID card, ID card reader, tap your ID, forced MFA enrolment, MFA enrollment required, compliance step, must change password, change password at first sign-in, grace period, device compliance, known locations, known places, trusted locations, location-based protection, stolen device protection, familiar locations, geofenced payments, security delay.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your own app is on most phones, and money or access is approved often: **Push approval with number matching** (`approve-on-your-phone`). The phone shows what is being approved, which no typed code from an app can do. Match a number, or tired people press yes to a stranger.
 - If you must know that it is the real person, and an official document is the proof: **Hold your ID card to the phone** (`id-card-on-the-phone`). The chip cannot be copied or photographed. Keep a second way for phones that cannot read it.
 - If a company decides that its people need a second step, an own password or an up-to-date device: **Required by your company** (`required-by-your-company`). It says who asks and by which day, and lets people work until then.
+- If a stolen phone with its PIN is the danger, and most people pay from the same two places: **Extra check away from known places** (`away-from-known-places`). It stays quiet at home and at work, and a thief elsewhere meets a second proof or an hour.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Required by your company | A company sets the rule | Set it up, or wait | About 2 minutes, before a day | As good as the method | Phone at home on last day | Good: app on same phone |
 | Push approval with number matching | Payments and frequent sign-ins | Read, then press the matching number | Your app, and signal | Good, phone shows the payment | No signal, or time runs out | Good, opens the app directly |
 | Hold your ID card to the phone | Rare sign-ins, new phone | Lay the card on the phone | ID with chip, phone, app | Very good, but add a PIN | Card moves, or no reader | Best, but only in an app |
+| Extra check away from known places | Large payments made elsewhere | Pick a proof, or wait | Two saved places, location on | Very good against stolen phones | Travelling, or location is off | Best, it knows the place |
 
 ## Options
 
@@ -80,6 +82,11 @@ The screen shows a number; press the same number in the app on your phone. Best 
 Lay your ID card or passport on the back of your phone. The app reads the chip. Best for: Government, health, banking and pensions: rare sign-ins that must prove the real person, or getting in again with a new phone. Avoid when: People confirm often, many have no document with a chip, or you may not use it where you are. Take identity-checks/id-photo-capture when the document has no chip.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/id-card-on-the-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/id-card-on-the-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/id-card-on-the-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/id-card-on-the-phone.html)
 
+### 10. Extra check away from known places (`away-from-known-places`)
+
+At home and at work you pay as usual. Anywhere else a large payment needs more proof, or an hour. Best for: Banking and wallets on a phone that can be stolen together with its PIN. Avoid when: People travel for a living, or only use a desk computer. Then ask before every risky step.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/away-from-known-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/away-from-known-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/previews/away-from-known-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/extra-checks/away-from-known-places.html)
+
 ## Pitfalls
 
 - Six separate inputs. Paste, autofill, screen readers and Backspace all break. Use one input and draw the places.
@@ -101,6 +108,7 @@ Lay your ID card or passport on the back of your phone. The app reads the chip. 
 - Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first.
 - “Hold your card near the phone” without a picture of where. The reader is a small spot, and people give up after two tries.
 - A demand with no day and no name behind it. People take it for a trick, or press Later for months.
+- A place-based check that a thief can switch off on the spot. Changing it needs the same proof or the same wait.
 
 ## Test results
 
@@ -129,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Sign-in page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md)
+[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Company security settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Sign-in page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=extra-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.json

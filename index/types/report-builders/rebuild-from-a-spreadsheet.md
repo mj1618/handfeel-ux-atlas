@@ -3,7 +3,7 @@
 
 Paste the table you make by hand; its figures show which live report it is.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Builders ask which measure you mean. People cannot say: is their "sales" before or after refunds, with GST? This finds the definition that gives their figures. Closest: tools that turn a spreadsheet into a dashboard. They show the pasted figures, not where they come from. A search in December 2026 found no product that does this. It fails when the old table has corrections by hand: then nothing agrees, and the page must say so.

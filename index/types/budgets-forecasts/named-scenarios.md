@@ -3,7 +3,7 @@
 
 Careful, Likely and Good: the same forecast with other guesses. Switch, change one, or set them side by side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who decide on a hire, a loan or a large order and want to see the bad case first.
@@ -83,3 +83,5 @@ Scenarios stand in a row that scrolls sideways, then sentence, chart and guesses
 
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md): The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.
+- Alternative to [Driver-based model](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/results-from-drivers.md): Change a few causes, such as visitors or price, and every result follows. Press one to see its chain.
+- Alternative to [Tornado chart: which guess matters most](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/which-guess-matters-most.md): Each guess moves alone from low to high. The one with the longest bar stands on top.

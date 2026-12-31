@@ -4,7 +4,7 @@
 Book several things for one time and know the price.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms, event floor plan, room layout planner, table layout, event diagram, seating chart, table plan, floor plan editor.
+13 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms, event floor plan, room layout planner, table layout, event diagram, seating chart, table plan, floor plan editor, seating plan editor, seat map editor, seat map builder, seating chart maker, seat chart designer, venue designer, venue map builder, seating map designer, numbered seating, row numbering.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the price goes up as the event gets closer: **Early bird price levels that open in turn** (`price-levels-in-turn`). One level follows the other, so there is never a gap or two prices at once.
 - If seats are numbered and the front costs more: **Seat plan with price colours** (`seat-plan-with-prices`). You paint prices where people will sit, and see the income.
 - If the set-up is special, and tables, stage and buffet have to fit together: **Event floor plan with tables and chairs** (`place-tables-and-chairs`). You place each table yourself and see seats and walking room change.
+- If the hall has numbered rows and no plan yet: **Draw a hall with numbered rows** (`number-rows-and-seats`). You draw rows in one stroke, and double numbers are found for you.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Early bird price levels that open in turn | Organiser | Price today | By itself, level by level | Rising steps | Good, long form | Medium |
 | Event floor plan with tables and chairs | Hirer, planner or venue staff | The room with its tables | Venue has the plan | No | Fair, better on a tablet | High |
 | Seat plan with price colours | Organiser | The hall in price colours | Saved | Per zone, and in total | Fair, row by row | High |
+| Draw a hall with numbered rows | Organiser | The hall from above | You save the plan | No, only numbers | Fair: finger and panel | High: drawing and numbering |
 
 ## Options
 
@@ -100,6 +102,11 @@ Drag tables, rows and a stage into the room. Seats and the way between them are 
 
 Choose a price and paint seats or whole rows with it. The income adds up beside it. Best for: Theatres, halls and stadium stands with numbered seats. Avoid when: People sit where they like. Rows of tickets are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/seat-plan-with-prices.html)
+
+### 13. Draw a hall with numbered rows (`number-rows-and-seats`)
+
+Drag out rows of seats, bend them, set how rows and seats are numbered, and be told of double numbers. Best for: Theatres, schools and organisers who sell numbered seats in their own hall. Avoid when: Seats are not numbered, or the plan already exists elsewhere.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/number-rows-and-seats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/number-rows-and-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/number-rows-and-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/number-rows-and-seats.html)
 
 ## Pitfalls
 

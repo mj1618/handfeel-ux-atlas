@@ -3,7 +3,7 @@
 
 Choose two figures that do not match and see every reason, with its amount.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Products explain differences in general help pages, or match one pair such as payouts and payments. Here any two figures of the same kind can be put side by side, and the gap is split into amounts that add up, with the unexplained rest shown. It fails when the reasons are guessed: then it gives false certainty, so an unexplained rest must stay visible.
@@ -79,4 +79,5 @@ The figures stand below each other, each with its value at the right. The bars g
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [How your amount was worked out](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/how-your-amount-was-worked-out.md): Your own amount, line by line: the rule, your facts and the sum, with a button to question a line.
 - Alternative to [Lineage graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/lineage-graph.md) in Data catalogues and dataset pages: Boxes from source to report, joined by lines. Press one to light up all it touches.

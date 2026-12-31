@@ -2,8 +2,8 @@
   "id": "parking-and-charging",
   "name": "Parking and car charging",
   "section": "calendar-booking",
-  "job": "Find or book a place to park or charge, pay for it, watch the time, and get back to the car.",
-  "summary": "Find, book and pay for parking, keep plates and the spot; free chargers, stops on a route, live charge.",
+  "job": "Find or book a place to park, charge or fill up, pay for it, watch the time, and get back to the car.",
+  "summary": "Find, book and pay for parking, permits, plates; free chargers, stops on a route, live charge, fuel prices.",
   "usefulness": 31,
   "aka": [
     "pay for parking",
@@ -41,7 +41,16 @@
     "default car",
     "find my car",
     "parked car location",
-    "save parking spot"
+    "save parking spot",
+    "parking permit",
+    "resident permit",
+    "parking permit application",
+    "visitor parking",
+    "residents parking zone",
+    "fuel prices",
+    "gas prices",
+    "petrol prices",
+    "cheapest fuel near me"
   ],
   "tags": [
     "parking",
@@ -109,6 +118,16 @@
       "if": "The car stands in a large car park and people come back hours later",
       "use": "where-i-parked",
       "because": "Level and photo are kept, which no map knows."
+    },
+    {
+      "if": "Drivers want to fill up and ask where it is cheapest",
+      "use": "cheapest-fuel-near-you",
+      "because": "It ranks by what their tank costs with the way there, not by the lowest sign."
+    },
+    {
+      "if": "People who live there want to park for months",
+      "use": "resident-permit",
+      "because": "The address says at once if they may have one. Papers and payment come only after that."
     }
   ],
   "compare": {
@@ -196,12 +215,25 @@
         "Forgetting to save",
         "No: needs the phone",
         "Low"
+      ],
+      "cheapest-fuel-near-you": [
+        "Where to fill up",
+        "Price pins, total per tank",
+        "A price that is old",
+        "Yes: web page",
+        "High: fresh prices everywhere"
+      ],
+      "resident-permit": [
+        "Whether they may, how long",
+        "Zone of the address",
+        "Wrong or old papers",
+        "Yes: web page",
+        "Medium: zones, papers, people"
       ]
     }
   },
   "smallVariations": [
     "The place found by position, by scanning a code on the sign or by typing the zone",
-    "Fuel prices as pin labels in place of free chargers",
     "Filters for plug, network, cost, toilets or food",
     "Price for the whole stay, per hour or per kilowatt hour",
     "Reminder 5, 10 or 15 minutes before the end",
@@ -218,7 +250,9 @@
     "Asking people to use the screen while they drive.",
     "A price per hour in the list. People compare what their own stay costs.",
     "Calling a street \"free\" when it is only a guess. Say \"usually\" and where that comes from.",
-    "Keeping the last plate chosen without showing it on the pay button."
+    "Keeping the last plate chosen without showing it on the pay button.",
+    "The lowest price a litre as the winner, without the way there or the age of the price.",
+    "Asking for papers before saying whether an address can have a permit at all."
   ],
   "usedIn": [
     "map-search-pages",
@@ -230,7 +264,9 @@
     "countdowns",
     "push-campaigns",
     "seat-maps",
-    "date-time-fields"
+    "date-time-fields",
+    "uploads",
+    "checkers-calculators"
   ],
   "sources": [
     {
@@ -334,6 +370,38 @@
       "url": "https://blog.google/products/maps/remember-where-you-parked-google-maps/",
       "publisher": "Google",
       "howUsed": "Saving the spot with a note such as level and space, a photo, the time left, and sending it to friends.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resident parking permits",
+      "url": "https://www.merton.gov.uk/streets-parking-transport/parking/permits/resident",
+      "publisher": "Merton Council",
+      "howUsed": "Zone by address, permit-free buildings, papers with name and address that match, and permits without paper.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Household visitor parking",
+      "url": "https://york.gov.uk/parking-permits-1/household-visitor-parking/5",
+      "publisher": "City of York Council",
+      "howUsed": "Visitor days belong to a household that has a permit or has proved where it lives.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The best apps for finding cheap fuel in Australia",
+      "url": "https://choice.com.au/transport/cars/general/articles/cheap-fuel-apps-review",
+      "publisher": "CHOICE",
+      "howUsed": "Test of eight and more apps: prices days out of date are the main fault.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Gaspy",
+      "url": "https://apps.apple.com/gb/app/gaspy/id1157169797",
+      "publisher": "Gaspy",
+      "howUsed": "Prices from drivers, for the chosen fuel, by distance or on a map.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1531,6 +1599,237 @@
         "at-the-car-park"
       ],
       "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "cheapest-fuel-near-you",
+      "name": "Fuel prices near you, with the way there counted",
+      "usefulness": 39,
+      "idea": "Price pins on a map and a list ranked by what a full tank costs, with the way there.",
+      "bestFor": "Driver, fleet and city apps where prices differ from station to station.",
+      "avoidWhen": "Prices come in once a day or less. Then the ranking is a guess.",
+      "tradeoffs": {
+        "gains": [
+          "Answers the real question: where do I pay least",
+          "Shows that a far cheap station may not pay off",
+          "Old prices cannot win"
+        ],
+        "costs": [
+          "Needs litres and use of the car",
+          "Needs prices that are hours old at most",
+          "Savings are often a few dollars"
+        ]
+      },
+      "seenIn": [
+        "Gaspy",
+        "PetrolSpy"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The cheapest station as the title, with the sum and how much less than the nearest",
+          "Unleaded, Premium, Diesel",
+          "Litres to fill, and the order of the list",
+          "Rows: price a litre large, station, distance and how old the price is, the sum with the way below it",
+          "Map with the price on each pin. The best is filled, old ones are pale with a dashed edge"
+        ],
+        "flow": [
+          "The list is there at once, for the last fuel and 45 litres",
+          "Press a row or a pin. The station opens with the sum: litres, way, in all",
+          "Directions opens the maps app",
+          "Price is different: write what the sign says. It counts at once and says it came from you",
+          "Press the litres to change them and what the car uses"
+        ],
+        "behaviour": [
+          "Sum = litres times price, plus fuel for the way there and back",
+          "Order: cheapest in all, lowest price a litre, or nearest",
+          "A price older than 12 hours goes to the end, whatever it says, and never is the best",
+          "Stations without the chosen fuel are left out",
+          "Pointing at a row marks its pin, and the other way round",
+          "A new price must be between $0.80 and $4.00. 169.9 is read as 1.699"
+        ],
+        "states": [
+          "Default: the best is not the lowest price",
+          "Lowest price first",
+          "Diesel: another station wins",
+          "One station: how the sum is made",
+          "Old price: from yesterday, may have changed",
+          "No fresh prices: says so in the title"
+        ],
+        "keyboard": [
+          "Tab through the rows, Enter opens one, Escape goes back",
+          "Arrows move the map, plus and minus zoom",
+          "Arrow keys change the litres"
+        ],
+        "phone": "Map on top, list below. A station takes the place of the list. The settings come up from the bottom.",
+        "a11y": [
+          "Pins are buttons with station, price and age as name",
+          "The new best is read out",
+          "Age stands in words, not only as a pale colour"
+        ],
+        "copy": [
+          "“$79.15 for 45 litres, with the way there and back”",
+          "“12 min ago”, “price from yesterday”",
+          "Three decimals, as on the sign"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same, opened at your position"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Two stations on the way, by voice or as large rows, only while standing"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The best station and its price, a press starts the way"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Where is diesel cheapest?” answered with one station and the sum"
+        }
+      ],
+      "alternatives": [
+        "parking-and-charging/free-chargers-map",
+        "parking-and-charging/find-a-free-space",
+        "maps"
+      ],
+      "states": [
+        "default",
+        "lowest-price-first",
+        "diesel",
+        "one-station",
+        "old-price",
+        "no-fresh-prices"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "resident-permit",
+      "name": "Parking permit for residents and visitors",
+      "usefulness": 29,
+      "idea": "Type your address to see your zone, send two papers, pay, then add visitors by plate and day.",
+      "bestFor": "Towns, housing companies, universities and firms with their own streets or car parks.",
+      "avoidWhen": "Everybody who applies gets one. Then ask for the plate and take the money.",
+      "tradeoffs": {
+        "gains": [
+          "Who cannot get one learns it in the first step",
+          "Nothing to print, nothing in the window",
+          "Visitors are added in seconds by the resident"
+        ],
+        "costs": [
+          "Zones and exceptions must be kept up to date",
+          "Somebody has to look at papers",
+          "Cars change, so the plate must be easy to swap"
+        ]
+      },
+      "seenIn": [
+        "Merton Council (e-permits)",
+        "City of York Council (visitor parking)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Three steps: address, car and papers, pay",
+          "Address box. Below it the zone, a small map, price for a year, free visitor days, and what to have ready",
+          "Number plate, then the two papers as rows with their state",
+          "Length with price, end and price a month",
+          "Afterwards the permit: until when, the plate, and Visitors with days left, a line to add one, and the list"
+        ],
+        "flow": [
+          "Type and choose the address. The answer appears below: a zone, no permits for this building, or no permit needed",
+          "Get a permit. Write the plate, choose a file or photo for each paper. Each is read at once",
+          "Choose 6 or 12 months and pay",
+          "The permit counts from today. Papers are checked by a person afterwards",
+          "Add a visitor: plate and day, then Add visitor"
+        ],
+        "behaviour": [
+          "The answer to “may I?” comes before any other question",
+          "A paper that cannot be read says why and how to do better",
+          "Continue goes to the first thing that is missing and names it",
+          "A visitor day is midnight to midnight and uses one free day",
+          "The same plate cannot be added twice for a day",
+          "Taking a visitor off gives the day back, with Undo",
+          "No free days left: buy 5 more",
+          "12 days before the end the page offers to renew with the same papers"
+        ],
+        "states": [
+          "Default: address in a zone",
+          "Empty: nothing typed",
+          "No permits here: why, and what else",
+          "No permit needed",
+          "Papers, and one that cannot be read",
+          "Pay",
+          "Permit with visitors",
+          "Days used up",
+          "Ends soon: renew"
+        ],
+        "keyboard": [
+          "Arrow keys and Enter choose the address",
+          "Enter in the visitor line adds the visitor",
+          "After each step the focus is on the new title"
+        ],
+        "phone": "One column, map above the zone. The two buttons of a step are full width. The visitor line stands in three rows.",
+        "a11y": [
+          "The answer to the address is read out",
+          "Every file button names its paper",
+          "The state of a paper is words and a mark",
+          "Steps have aria-current"
+        ],
+        "copy": [
+          "“This building gets no permits”, then the reason",
+          "“You may park in zone C until Mon 27 Dec 2027”",
+          "Say papers, not supporting documentation"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. The camera takes the papers"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the town hall, papers on a scanner"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Park my visitor today”, then the plate"
+        }
+      ],
+      "alternatives": [
+        "checkers-calculators/eligibility-checker",
+        "parking-and-charging/my-number-plates",
+        "uploads"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "no-permits-here",
+        "no-permit-needed",
+        "papers",
+        "paper-not-readable",
+        "pay",
+        "permit",
+        "days-used-up",
+        "ends-soon"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "any"

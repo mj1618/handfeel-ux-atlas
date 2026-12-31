@@ -3,7 +3,7 @@
 
 Choose the category first. It decides which details the next steps ask for.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps.

@@ -3,7 +3,7 @@
 
 One window with a tick for each effect and its settings; OK keeps it, Cancel drops it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photo editors, and people who set several effects together until it looks right.

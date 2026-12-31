@@ -3,7 +3,7 @@
 
 The outline stays at the left. The lesson you pick is edited at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Authors who write texts, questions and pages inside the product.
@@ -80,3 +80,4 @@ First the outline, then the lesson over the whole screen with a back arrow. Goin
 - [Inline visual editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md) in Form and field builders: Press a question and it opens as a card where you edit everything about it.
+- Alternative to [Put questions and buttons on a video](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/put-questions-on-a-film.md): Stop the film at a moment, add a question, and say where each answer goes on.

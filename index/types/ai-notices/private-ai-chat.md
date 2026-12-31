@@ -3,7 +3,7 @@
 
 Switched on before you start: the page looks different, and the chat is not saved or remembered.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: General assistants, shared accounts, personal questions at work.
@@ -84,4 +84,5 @@ No list at the side. The dark bar and the dashed box remain, so the difference i
 - [AI training consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
 - [AI memory manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
+- Alternative to [Line where the AI shortened its memory](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/memory-shortened-here.md): A line in the chat: above it the AI knows only a summary. Open it to put a lost fact back.
 - Alternative to [Choose where the AI runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/where-the-ai-runs.md) in AI settings: On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs.

@@ -3,7 +3,7 @@
 
 Search ready-made and own pictures, icons and shapes at the side, and drag them in.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors in which many people build from shared material: logos, product photos, icons.

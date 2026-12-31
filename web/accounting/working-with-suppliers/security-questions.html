@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security questionnaire for a supplier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { list-style: none; padding: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 880px; margin-inline: auto; } .ui-fig small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .qs { display: grid; } .q { display: grid; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); } .qs > :first-child { border-top: 0; padding-top: 4px; } .q h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .q .top { display: flex; justify-content: space-between; align-items: start; gap: 12px; } .q .top > h2 { min-width: 0; }
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .vs dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .vs dd { line-height: 22px; overflow-wrap: anywhere; } .vs .is-old dd { color: var(--text-muted); } .vs mark { padding: 1px 2px; border-radius: 3px; background: var(--wash-accent); color: inherit; font-weight: var(--fw-medium); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .same li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2px 24px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 22px; } .same li > :last-child { color: var(--text-muted); } .same h2 { padding: 20px 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .risk { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .risk .ui-fields { align-items: end; } .promise { display: flex; gap: 10px; } .promise .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .late { color: var(--bad); font-weight: var(--fw-medium); }
+  .ans { display: grid; gap: 10px; } .ans .ui-textarea { min-height: 72px; } .foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line-press); background: var(--surface); }
+  @media (max-width: 640px) { .ui-pagehead__title { flex: 1 1 100%; } .vs { grid-template-columns: minmax(0, 1fr); gap: 10px; } .same li { grid-template-columns: minmax(0, 1fr); } .ui-fig { padding-inline: 12px; } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn" id="side"></button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Answers" id="figs"></div>
+  <div id="v"></div>
+  <div class="foot" id="foot"><p id="left" class="ui-muted" role="status"></p><button type="button" class="ui-btn ui-btn--primary" id="end"></button></div>
+</main>
+<script>
+{
+  /* Quayside Freight carries the orders of Fernhill Homewares, so it holds names and addresses of customers. Same shop, same suppliers as in the other options. */
+  document.documentElement.dataset.uiToasts = 'top center'; // below stands the bar with the button
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, day = (iso) => D.text(D.fromIso(iso)), WHO = 'Quayside Freight', TODAY = '2026-12-28';
+  const G = [['Who gets in', [
+    ['Who can see our customers’ names and addresses?', 'Drivers and the office, 14 people', 'Drivers, the office and *a call centre abroad*, about 60 people'],
+    ['Do people sign in with a second step, such as a code on the phone?', 'Yes, everybody', 'Yes, *except drivers*'],
+    ['How fast do people who leave lose their access?', 'The same day', ''], ['Does everybody have their own sign-in?', 'Yes', ''], ['Who can export the customer list?', 'Two people in the office', '']]],
+  ['Where the data is', [
+    ['In which country are our data kept?', 'Australia', ''], ['How long do you keep addresses after a delivery?', '12 months', '*24 months*'], ['Are the data encrypted on laptops and phones?', 'Yes, all devices', ''], ['How often do you make a safety copy?', 'Every night', ''], ['Have you tried to bring a safety copy back?', 'Yes, in March 2025', 'Yes, *in August 2026*']]],
+  ['When something goes wrong', [
+    ['How soon do you tell us when data were seen by strangers?', 'Within 24 hours', ''], ['Who do we call at night?', 'Dana Whitlock, 03 5550 0142', ''], ['Was there such a case in the last 12 months?', 'No', ''], ['Do you have insurance for it?', 'Yes, $2 million', '']]],
+  ['Other firms and tools', [
+    ['Which other firms get our data?', 'None', ''], ['Do you put customer data into AI tools?', null, 'Yes, *a chat assistant answers “Where is my parcel?”*'], ['Who tests your systems from outside?', 'A testing firm, once a year', '']]]];
+  let L, view, supplier, sent, closed;
+  const START = () => G.flatMap(([g, a], gi) => a.map(([q, old, now], i) => ({ id: `${gi}${i}`, g, q, old, now: now || old, diff: !!now, v: '', want: '', by: '', done: false, ok: now || old === null ? false : false })));
+  const plain = (t) => (t || '').replace(/\*/g, ''), mk = (t) => esc(t).replace(/\*(.+?)\*/g, '<mark>$1</mark>');
+  const news = () => L.filter((x) => x.diff), same = () => L.filter((x) => !x.diff), risky = () => L.filter((x) => x.v === 'risk'), left2 = () => risky().filter((x) => !x.met).length, todo = () => news().filter((x) => !x.v).length;
+  /* what a buyer usually asks for, as a first draft of the wish */
+  const WISH = { '00': 'The call centre sees only the parcel number', '01': 'Second step for drivers too', '11': 'Delete addresses after 12 months again', '31': 'The assistant gets no names or addresses' };
+  const q = (x) => `<li class="q" data-id="${x.id}"><div class="top"><h2 tabindex="-1">${esc(x.q)}</h2>${x.old === null ? '<span class="ui-badge">New question</span>' : ''}</div><dl class="vs">${x.old === null ? '' : `<div class="is-old"><dt>January 2026</dt><dd>${esc(plain(x.old))}</dd></div>`}<div><dt>Now</dt><dd>${mk(x.now)}</dd></div></dl>${
+    x.v === 'risk' ? (x.done ? `<div class="risk"><div class="promise">${ui.icon(x.met ? 'check-circle' : 'clock')}<div><b>${esc(x.want)}</b><p class="ui-small ui-muted">${x.met ? 'Done, proof seen today' : x.said ? `Promised by ${day(x.by)}` : `Asked today, until ${day(x.by)}. No answer yet.`}</p></div></div><div class="acts">${x.met ? '' : '<button type="button" class="ui-btn ui-btn--sm" data-a="met">It is done</button>'}<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-a="change">Change</button></div></div>` : `<form class="risk" novalidate><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="w${x.id}">What should they change?</label><input class="ui-input" id="w${x.id}" value="${esc(x.want || WISH[x.id] || '')}" autocomplete="off"></div><div class="ui-field is-half"><label class="ui-label" for="b${x.id}">Until</label><div class="ui-control" data-ui-date><input class="ui-input" id="b${x.id}" data-value="${x.by || '2027-01-29'}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><p class="ui-error" hidden role="alert">${ui.icon('alert', 'sm')}<span></span></p><div class="acts"><button class="ui-btn">Ask them for it</button><button type="button" class="ui-btn ui-btn--ghost" data-a="undo">Not a risk</button></div></form>`)
+      : `<div class="acts"><button type="button" class="ui-btn${x.v === 'ok' ? ' ui-btn--done' : ''}" data-a="ok" aria-pressed="${x.v === 'ok'}">${x.v === 'ok' ? ui.icon('check') : ''}${x.v === 'ok' ? 'Fine for us' : 'Fine'}</button><button type="button" class="ui-btn" data-a="risk">Risky</button></div>`}</li>`;
+  const FIG = { news: ['Changed or new', () => news().length, () => (todo() ? `${todo()} to read` : 'all read')], risky: ['Risky', () => risky().length, () => { const o = risky().filter((x) => !x.met).length; return risky().length ? `${o} still open` : 'none so far'; }], same: ['Same as last year', () => same().length, () => 'nothing to do'] };
+  function figs() { if (!$('figs').children.length) $('figs').innerHTML = Object.keys(FIG).map((k) => `<button type="button" class="ui-fig" role="tab" data-value="${k}" aria-controls="v" aria-selected="${k === view}"><b></b><span></span></button>`).join(''); $('figs').querySelectorAll('[role=tab]').forEach((b) => { const [t, n, s] = FIG[b.dataset.value]; b.setAttribute('aria-selected', b.dataset.value === view); b.firstElementChild.textContent = n(); b.lastElementChild.innerHTML = `${t}<small>${s()}</small>`; }); }
+  const byGroup = (list, f) => G.map(([g]) => { const l = list.filter((x) => x.g === g); return l.length ? `<h2>${g}</h2><ul>${l.map(f).join('')}</ul>` : ''; }).join('');
+  function draw() {
+    $('figs').hidden = supplier || !sent; $('foot').hidden = closed && !supplier; $('side').textContent = supplier ? 'Back to your page' : 'See their page';
+    if (supplier) return drawSupplier();
+    if (closed) { $('t').textContent = `${WHO} can keep our customer data`; $('lead').textContent = `Read today. ${left2() ? `${left2()} ${left2() === 1 ? 'change is' : 'changes are'} still to come, and we remind them a week before each day.` : 'Nothing risky is open.'} The next questionnaire goes out in January 2028.`; view = risky().length ? 'risky' : 'news'; } else
+    { $('t').textContent = `Security questions for ${WHO}`; $('lead').textContent = `They carry your parcels and hold names and addresses of customers. ${L.length} answers, sent in by Dana Whitlock on 22 Dec 2026.`; }
+    figs(); $('v').innerHTML = view === 'same' ? `<div class="same">${byGroup(same(), (x) => `<li><span>${esc(x.q)}</span><span>${esc(plain(x.now))}</span></li>`)}</div>` : view === 'risky' && !risky().length ? '<div class="ui-empty"><h3>Nothing marked as risky</h3><p>Press Risky under an answer, and say what they should change.</p></div>' : `<ul class="qs">${(view === 'risky' ? risky() : news()).map(q).join('')}</ul>`;
+    const open = risky().filter((x) => !x.done).length; $('left').textContent = todo() ? `${todo()} ${todo() === 1 ? 'answer' : 'answers'} to read` : open ? `${open} risky, not asked yet` : 'Everything is read'; $('end').textContent = 'Finish'; $('end').setAttribute('aria-disabled', !!(todo() || open));
+  }
+  /* the supplier's side: last year's answers are filled in, only "still true" or a new answer is needed */
+  let A; const startA = () => L.map((x, i) => ({ q: x.q, g: x.g, a: x.old || '', s: i < 3 && x.old ? 'yes' : '', edit: x.old === null }));
+  function rowA(x, i) { return `<li class="q" data-i="${i}"><h2>${esc(x.q)}</h2><div class="ans">${x.edit ? `<div class="ui-field"><label class="ui-sr" for="a${i}">${esc(x.q)}</label><textarea class="ui-textarea" id="a${i}" placeholder="Your answer">${esc(x.a)}</textarea></div>` : `<p>${esc(x.a)}</p>`}<div class="acts">${x.edit ? '<button type="button" class="ui-btn" data-b="save">Save answer</button>' : x.s ? `<button type="button" class="ui-btn ui-btn--done" data-b="yes" aria-pressed="true">${ui.icon('check')}${x.s === 'yes' ? 'Still true' : 'Answered'}</button><button type="button" class="ui-btn ui-btn--ghost" data-b="edit">Change</button>` : '<button type="button" class="ui-btn" data-b="yes" aria-pressed="false">Still true</button><button type="button" class="ui-btn" data-b="edit">Change</button>'}</div></div></li>`; }
+  function drawSupplier() { const n = A.filter((x) => !x.s).length; $('t').textContent = 'Security questions from Fernhill Homewares'; $('lead').textContent = 'Your answers of January are filled in. Say if they are still true. You need no account, and can stop and come back.'; $('v').innerHTML = `<ul class="qs">${A.map(rowA).join('')}</ul>`; $('left').textContent = n ? `${n} of ${A.length} left` : 'All answered'; $('end').textContent = 'Send answers'; $('end').setAttribute('aria-disabled', !!n); }
+  $('side').onclick = () => { supplier = !supplier; draw(); scrollTo(0, 0); $('t').focus({ preventScroll: true }); };
+  $('figs').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+  const go = (el) => { if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+  $('v').addEventListener('click', (e) => { const a = e.target.closest('[data-a]'), b = e.target.closest('[data-b]');
+    if (a) { const id = a.closest('[data-id]').dataset.id, x = L.find((y) => y.id === id), k = a.dataset.a; if (k === 'ok') x.v = x.v === 'ok' ? '' : 'ok'; if (k === 'risk') { x.v = 'risk'; x.done = false; } if (k === 'undo') { x.v = ''; } if (k === 'change') { x.done = false; x.met = false; } if (k === 'met') { x.met = true; ui.toast('Marked as done', { action: 'Undo', onAction() { x.met = false; draw(); } }); } draw(); const li = $('v').querySelector(`[data-id="${id}"]`); go(li ? li.querySelector(k === 'risk' || k === 'change' ? 'input' : '[data-a]') : $('t')); }
+    if (b) { const i = +b.closest('[data-i]').dataset.i, x = A[i], k = b.dataset.b; if (k === 'yes') x.s = x.s ? '' : 'yes'; if (k === 'edit') x.edit = true; if (k === 'save') { const v = $(`a${i}`).value.trim(); if (!v) { $(`a${i}`).setAttribute('aria-invalid', 'true'); return $(`a${i}`).focus(); } x.s = v === x.a ? 'yes' : 'new'; x.a = v; x.edit = false; } drawSupplier(); go($('v').querySelector(`[data-i="${i}"] ${k === 'edit' ? 'textarea' : '[data-b]'}`)); } });
+  $('v').addEventListener('submit', (e) => { e.preventDefault(); const li = e.target.closest('[data-id]'), x = L.find((y) => y.id === li.dataset.id), w = $(`w${x.id}`), by = li.querySelector('[data-ui-date]').uiValue, err = (t, f) => { const p = li.querySelector('.ui-error'); p.lastElementChild.textContent = t; p.hidden = false; f.setAttribute('aria-invalid', 'true'); f.focus(); }; if (!w.value.trim()) return err('Write what they should change', w); if (!by) return err('Choose a day', $(`b${x.id}`)); x.want = w.value.trim(); x.by = by; x.done = true; x.said = false; draw(); go($('v').querySelector(`[data-id="${x.id}"] [data-a]`)); ui.say(`${WHO} is asked to change it`); });
+  $('end').onclick = () => { if (supplier) { const i = A.findIndex((x) => !x.s); if (i >= 0) return go($('v').querySelector(`[data-i="${i}"] button, [data-i="${i}"] textarea`)); supplier = false; draw(); $('t').focus(); return ui.toast('Answers sent. Fernhill Homewares reads what changed.', { kind: 'good' }); }
+    const x = L.find((y) => (y.diff && !y.v) || (y.v === 'risk' && !y.done)); if (x) { view = 'news'; draw(); return go($('v').querySelector(`[data-id="${x.id}"] button, [data-id="${x.id}"] input`)); } closed = true; draw(); scrollTo(0, 0); $('t').focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state, set = (id, o) => Object.assign(L.find((x) => x.id === id), o), R = { v: 'risk', done: true, said: true }; L = START(); L.forEach((x) => { x.id = String(x.id); }); view = 'news'; supplier = s === 'supplier-answers'; sent = true; closed = false; A = startA();
+    if (s === 'marked-risky') set('00', { v: 'risk' }); if (s === 'risky-answers' || s === 'finished') { set('00', { ...R, want: WISH['00'], by: '2027-01-29' }); set('01', { ...R, want: WISH['01'], by: '2027-02-26' }); set('11', { v: 'ok' }); set('14', { v: 'ok' }); set('31', { ...R, want: WISH['31'], by: '2027-01-15', met: s === 'finished', said: s === 'finished' }); view = 'risky'; closed = s === 'finished'; } if (s === 'same-as-last-year') view = 'same'; draw(); });
+}
+</script>
+</body>
+</html>

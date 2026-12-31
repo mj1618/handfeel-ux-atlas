@@ -3,7 +3,7 @@
 
 Open tenders in rows, the first to close on top. Save the search and get new ones by email.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Portals for public tenders, and firms that look for work every week

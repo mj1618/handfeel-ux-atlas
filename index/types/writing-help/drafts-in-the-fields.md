@@ -3,7 +3,7 @@
 
 Empty fields get a suggested answer with its source; accept them one by one or all at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms whose answers are already in a file, an email or a call: listings, tickets, contacts, bills.

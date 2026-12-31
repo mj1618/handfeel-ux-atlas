@@ -3,7 +3,7 @@
 
 The programme by time and room fills the page; mark the talks you want.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Conferences, festivals, open days and trade fairs with things running side by side
@@ -105,7 +105,7 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
 - Alternative to [My own programme for the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/my-programme.md): Your marked talks as one day: how far to walk between rooms, what overlaps, and what fits in the gaps.
 - Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
-- Alternative to [What is on now and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/now-and-next.md) in Online event pages: The talks on now with time left and a Watch button, then what comes next.
+- Alternative to [Call for talks](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/call-for-talks.md): Asks for speakers: topics, last day and pay first, then a form for the talk that saves as a draft.
 
 ## Tested by agents, not by people
 

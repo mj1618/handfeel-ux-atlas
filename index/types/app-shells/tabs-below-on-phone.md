@@ -3,7 +3,7 @@
 
 A sidebar on a computer, a bar with four places at the bottom of a phone.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools used at a desk and while moving: warehouses, field work, shops, care

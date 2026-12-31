@@ -4,7 +4,7 @@
 Sort many loose notes, ideas or open tabs into a few named groups.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: affinity map, affinity diagram, affinity mapping, KJ method, sticky note grouping, clustering, cluster notes, card sorting, auto-organise, AI sorting by meaning, smart grouping, thematic analysis, tab groups, tab organizer, group similar tabs, resume suggestions, research repository, insight library, user research repository, insights hub, tagged quotes, highlight reel, evidence for themes, qualitative coding.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: affinity map, affinity diagram, affinity mapping, KJ method, sticky note grouping, clustering, cluster notes, card sorting, auto-organise, AI sorting by meaning, smart grouping, thematic analysis, tab groups, tab organizer, group similar tabs, resume suggestions, research repository, insight library, user research repository, insights hub, tagged quotes, highlight reel, evidence for themes, qualitative coding, SWOT, SWOT analysis, SWOT matrix, SWOT template, TOWS matrix, strengths weaknesses opportunities threats, strategy grid.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the things are open tabs, windows or files, and the groups are only for today: **Suggested tab groups** (`suggested-tab-groups`). The names are known already, so a short list with one button is enough.
 - If people sort on a phone, or skip the hard notes: **Sort one at a time** (`sort-one-at-a-time`). Only one note is in view, and every group is one tap away.
 - If findings have to last: other people look them up months later and ask who said so: **Themes with their proof (research repository)** (`themes-with-their-clips`). Each theme keeps its quotes, clips and number of people, across all studies. Not tested yet.
+- If the four groups are fixed from the start: strengths, weaknesses, opportunities and threats: **SWOT grid: strengths, weaknesses, opportunities, threats** (`swot-grid`). Each box asks one question, and a note from inside with one from outside becomes an action. Not tested yet.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Affinity map | You, while sorting | Drag, or press and choose | 10 to 40 | Yes | Tap and choose, no surface |
 | AI clustering | The AI, you correct | Drag, or press and choose | 20 to several hundred | Yes | Good, groups under each other |
+| SWOT grid: strengths, weaknesses, opportunities, threats | Nobody: four fixed boxes | Drag, or its menu | Up to thirty | Yes, two by two | Good, one box after another |
 | Card sorting in columns | You, while sorting | Tick many, one press | 40 to several hundred | Groups yes, notes scroll | Good, bar at the bottom |
 | Themes with their proof (research repository) | Your team, over many studies | A menu beside the quote | Hundreds, in many studies | Themes yes, quotes per theme | Good, list then theme |
 | Suggested tab groups | The AI, you accept | Leave out with one press | 8 to 60 tabs | Suggestions only | Good, tabs become cards |
@@ -39,22 +41,27 @@ Loose sticky notes on a surface. Drop one on another and they become a group. Be
 One press sorts all notes into named groups. You check them, then keep or discard. Best for: Twenty or more notes, answers or ideas that nobody has time to sort. Avoid when: There are fewer than ten notes, or reading them together is the point of the meeting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/ai-clustering.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/ai-clustering.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/ai-clustering-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/ai-clustering.html)
 
-### 3. Card sorting in columns (`card-sorting-columns`)
+### 3. SWOT grid: strengths, weaknesses, opportunities, threats (`swot-grid`)
+
+Four boxes: good or bad for us, inside or outside. Join a note from each half to get an action. Best for: A plan for a product, a team or a shop, when what you are good at has to meet what is coming. Avoid when: Nobody knows the groups yet. Use the affinity map: here the four groups are fixed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/swot-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/swot-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/swot-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/swot-grid.html)
+
+### 4. Card sorting in columns (`card-sorting-columns`)
 
 Unsorted notes in a list, groups as columns. Tick several and put them in at once. Best for: Many notes, long texts, and sorting alone at a desk. Avoid when: The group wants to stand around a board and talk.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/card-sorting-columns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/card-sorting-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/card-sorting-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/card-sorting-columns.html)
 
-### 4. Themes with their proof (research repository) (`themes-with-their-clips`)
+### 5. Themes with their proof (research repository) (`themes-with-their-clips`)
 
 Each theme says how many people said it, and holds their quotes and clips from every study. Best for: Research, product and support teams that ask customers again and again and want to find it later. Avoid when: It is one workshop with one result. An affinity map and a photo of it will do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/themes-with-their-clips.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/themes-with-their-clips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/themes-with-their-clips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/themes-with-their-clips.html)
 
-### 5. Suggested tab groups (`suggested-tab-groups`)
+### 6. Suggested tab groups (`suggested-tab-groups`)
 
 The browser proposes named groups for your open tabs. Accept them with one button. Best for: Open tabs, windows, files or saved links that people never sort by themselves. Avoid when: The groups are the result of the work and need thought.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/suggested-tab-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/suggested-tab-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/suggested-tab-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/suggested-tab-groups.html)
 
-### 6. Sort one at a time (`sort-one-at-a-time`)
+### 7. Sort one at a time (`sort-one-at-a-time`)
 
 One note in the middle, the groups as big buttons below. Press one, the next note comes. Best for: Sorting on a phone or alone, notes nobody wants to begin with, and coding answers by hand. Avoid when: Notes only make sense next to each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/sort-one-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/sort-one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/previews/sort-one-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/affinity-maps/sort-one-at-a-time.html)
@@ -73,6 +80,6 @@ One note in the middle, the groups as big buttons below. Press one, the next not
 
 ## Often used with it
 
-[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
+[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=affinity-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.json

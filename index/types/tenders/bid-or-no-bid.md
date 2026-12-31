@@ -3,7 +3,7 @@
 
 Three must-haves and six points for and against add up to bid, talk it over or do not bid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms that find more tenders than they can answer
@@ -77,3 +77,4 @@ The verdict and both buttons stay in a bar at the bottom. The three choices fill
 - [Leads and new enquiries](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling.md): Answer a new enquiry fast, and turn it into a customer and a deal.
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 - [Pros and cons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/pros-and-cons.md) in Comparisons: Good points in one list, bad points in the other, for one thing at a time.
+- Alternative to [Bid board by stage and due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bids-by-due-date.md): All your bids as cards by stage, and above them the weeks in which they close.

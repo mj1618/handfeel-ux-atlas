@@ -3,7 +3,7 @@
 
 One balance in large type, buttons to pay, and the newest payments right below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders
@@ -87,6 +87,7 @@ Its home. The buttons share one row, the menu comes up from the bottom, the bar 
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
 - Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
+- Alternative to [Joint account: who paid what](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/who-paid-what.md): Each payment shows who made it. The top says what each put in and how far apart you are.
 
 ## Tested by agents, not by people
 

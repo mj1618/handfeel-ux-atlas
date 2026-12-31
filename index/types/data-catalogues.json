@@ -3,7 +3,7 @@
  "name": "Data catalogues and dataset pages",
  "section": "data-display",
  "job": "Find the right data, see what it means and if it can be trusted, and ask to use it.",
- "summary": "Catalogue search, topics, dataset pages, lineage graph, quality checks and access requests.",
+ "summary": "Catalogue search, topics, dataset pages, lineage graph, quality checks and scores, access requests.",
  "usefulness": 26,
  "aka": [
   "data catalog",
@@ -26,7 +26,12 @@
   "data observability",
   "data access request",
   "ask for a table",
-  "data governance"
+  "data governance",
+  "data quality scorecard",
+  "data quality dashboard",
+  "data health score",
+  "completeness and freshness",
+  "data profiling"
  ],
  "tags": [
   "data",
@@ -34,7 +39,8 @@
   "search",
   "quality",
   "access",
-  "lineage"
+  "lineage",
+  "score"
  ],
  "decide": [
   {
@@ -71,6 +77,11 @@
    "if": "Some data holds names, pay or other private things",
    "use": "access-request",
    "because": "A reason, an end date and the right person, or a smaller part at once."
+  },
+  {
+   "if": "There are many tables and you must choose which to repair first",
+   "use": "quality-score-by-table",
+   "because": "One score per table puts them in order, and says which kind of fault it is."
   }
  ],
  "compare": {
@@ -138,6 +149,14 @@
     "Who decides for what",
     "Good",
     "Medium: two levels"
+   ],
+   "quality-score-by-table": [
+    "What do we repair first?",
+    "Data team, owners",
+    "The lowest score",
+    "Checks and limits",
+    "Good, a block per table",
+    "High: checks for each table"
    ]
   }
  },
@@ -219,6 +238,22 @@
    "url": "https://huggingface.co/docs/hub/datasets-viewer",
    "publisher": "Hugging Face",
    "howUsed": "Bars over each column show how values spread and filter the rows when pressed. Basis for the preview.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Auto data quality overview",
+   "url": "https://cloud.google.com/dataplex/docs/auto-data-quality-overview",
+   "publisher": "Google Cloud",
+   "howUsed": "Scores overall and for each kind of fault, followed over time. Basis for quality-score-by-table.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Data quality scorecard",
+   "url": "https://www.montecarlodata.com/blog-data-quality-scorecard/",
+   "publisher": "Monte Carlo",
+   "howUsed": "Start from the data that matters, and measure each table. Informed the order by use.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -443,7 +478,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "report-builders/measures-defined-once",
+     "as": "alternative"
+    },
+    {
      "ref": "data-catalogues/data-quality-checks",
+     "as": "alternative"
+    },
+    {
+     "ref": "data-catalogues/quality-score-by-table",
      "as": "alternative"
     }
    ],
@@ -675,7 +718,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-catalogues/quality-score-by-table",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/data-catalogues/data-quality-checks.html",
    "preview": "web/data-display/data-catalogues/previews/data-quality-checks.jpg",
    "previewSize": [
@@ -1001,10 +1049,122 @@
     424
    ],
    "previewPhone": "web/data-display/data-catalogues/previews/browse-by-topic-phone.jpg"
+  },
+  {
+   "id": "quality-score-by-table",
+   "name": "Data quality score by table",
+   "usefulness": 19,
+   "idea": "One score for each table, split into missing, late, double and wrong, with the rows behind it.",
+   "bestFor": "Teams that look after many tables and must choose what to repair first",
+   "avoidWhen": "You have five tables. The list of failed checks is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows where to begin",
+     "Says what kind of fault it is",
+     "A trend shows if it gets better"
+    ],
+    "costs": [
+     "A score hides a small but serious fault",
+     "Every table needs checks first"
+    ]
+   },
+   "seenIn": [
+    "Google Cloud Dataplex",
+    "OpenMetadata",
+    "Monte Carlo"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Headline that says what to repair first, and why",
+     "Rows: tables with their owner. Columns: score, missing, late, double, wrong, 12 weeks",
+     "A fault over its limit is marked",
+     "Press a number: the cause, example rows, “I’ll repair it” and who to ask",
+     "Filter by owner, and what comes first"
+    ],
+    "flow": [
+     "Read the headline",
+     "Press the marked number of a table",
+     "See the example rows and the likely cause",
+     "Take it on, or ask the owner"
+    ],
+    "behaviour": [
+     "The score is 100 less the four faults, and the page says so",
+     "Lowest first. It can also be sorted by use or by how much it fell",
+     "A table without checks has no score, and offers to add them",
+     "A number opens its rows, never just a colour"
+    ],
+    "states": [
+     "Some tables below the goal, one not measured",
+     "A fault opened",
+     "Tables of one person",
+     "All tables reach the goal"
+    ],
+    "keyboard": [
+     "Arrow keys: from number to number",
+     "Enter: open the rows behind it",
+     "Escape: close them"
+    ],
+    "phone": "Each table is a block: name and score, then the four faults two by two. The example rows open below.",
+    "a11y": [
+     "A real table with headings for rows and columns",
+     "“Over the limit” is said in words as well",
+     "The line over 12 weeks has a sentence"
+    ],
+    "copy": [
+     "“Repair Stock levels first”",
+     "“8.4% missing”, not “completeness 0.916”",
+     "“Not measured”, never 0"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A block for each table, faults two by two"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desk"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "None. Work for a desk"
+    }
+   ],
+   "alternatives": [
+    "data-quality-checks",
+    "dataset-page",
+    "data-tables"
+   ],
+   "states": [
+    "default",
+    "fault-open",
+    "one-owner",
+    "all-good"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/data-catalogues/quality-score-by-table.html",
+   "preview": "web/data-display/data-catalogues/previews/quality-score-by-table.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/data-catalogues/previews/quality-score-by-table-phone.jpg"
   }
  ],
  "created": "2026-12-31",
- "linkedFrom": [],
+ "linkedFrom": [
+  "report-builders"
+ ],
  "path": "web/data-display/data-catalogues",
  "doc": "index/types/data-catalogues.md",
  "devices": [],

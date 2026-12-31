@@ -3,7 +3,7 @@
 
 Closed deals: reasons for won and lost side by side. Press one to see its deals.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and sales leads who look back once a month or quarter and want to change something: price, speed, or who takes which deal.

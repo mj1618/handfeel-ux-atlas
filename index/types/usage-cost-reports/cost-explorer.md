@@ -3,7 +3,7 @@
 
 Costs by day in stacked bars. Switch between service, team and tag, and open a row to dig deeper.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product or company with cloud costs from several services and teams.
@@ -85,3 +85,4 @@ The bars in the table go. Columns become narrow but keep the full width; the tab
 - [Cost by team or project](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/cost-by-team.md) in Costs, fees and price changes: The bill split by who used it; what belongs to nobody has its own line and an Assign button.
 - [Cost table with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/cost-change-table.md): Only what changed since last month, largest first. Open a row to see since when and why.
 - [Stacked area chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
+- Alternative to [Power use by hour and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports/power-by-hour-and-price.md): Bars by hour over cheap and dear times, split by device. Try a later start and see what it saves.

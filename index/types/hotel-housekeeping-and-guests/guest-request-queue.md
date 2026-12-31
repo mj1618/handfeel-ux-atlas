@@ -3,7 +3,7 @@
 
 Open requests with the minutes left, the most urgent first. Type a call in as one line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception and the teams behind it, from about 20 rooms
@@ -81,3 +81,4 @@ Room at the left, wish, then time in one line, the button at the right. The fiel
 - [Guest request menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-menu.md): Eight pictures: towels, taxi, wake-up call. Press one, answer a question, see when it comes.
 - [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
 - [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md): Say you are here or coming, and know how long it takes and what has changed.
+- Alternative to [Lost and found log](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/lost-and-found.md): Found things with photo, number and shelf, compared with what guests say they have lost.

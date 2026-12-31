@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal note before you start</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; } header p { color: var(--text-muted); margin-top: var(--sp-1); }
+  .pic { width: 88px; height: 88px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); display: block; } .pic--s { width: 36px; height: 36px; }
+  .note { position: relative; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+  .say { position: relative; min-width: 0; display: grid; gap: var(--sp-4); padding: var(--sp-6); border-radius: 16px; background: color-mix(in oklab, var(--accent) 8%, var(--surface)); font-size: var(--fs-16); line-height: 25px; }
+  .say::before { content: ""; position: absolute; left: -11px; top: 32px; border: solid transparent; border-width: 10px 12px 10px 0; border-right-color: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
+  .say h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .say h3 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .say li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 4px 0; } .say li .ui-icon { margin-top: 2px; } .say li small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .sign { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-left: 112px; }
+  .fold { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 12px 8px 8px; border: 0; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 8%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .fold:hover { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .fold span { flex: 1; min-width: 0; } .fold > .ui-icon { flex: none; }
+  .fold[aria-expanded="true"] > .ui-icon:last-child { transform: rotate(180deg); } #full .note { margin-top: var(--sp-4); } .ui-error { margin: 0; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } h1 { font-size: 22px; } .note { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pic { width: 72px; height: 72px; } .pic--s { width: 36px; height: 36px; } .say { padding: var(--sp-5); } .say::before { left: 26px; top: -11px; border-width: 0 10px 12px; border-color: transparent; border-bottom-color: color-mix(in oklab, var(--accent) 8%, var(--surface)); } .acts { padding: 0; } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="demo"><header><h1>Add your bank account</h1><p>Card payments from your customers go here every weekday.</p></header><div id="v"></div></main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), { icon, escape: h } = ui, HAIR = 'oklch(0.28 0.02 40)';
+  const pic = (s = '') => `<svg class="pic ${s}" viewBox="0 0 88 88" role="img" aria-label="Dana Whitfield"><defs><clipPath id="c${s}"><circle cx="44" cy="44" r="44"/></clipPath></defs><g clip-path="url(#c${s})"><path d="M12 92c0-20 14-28 32-28s32 8 32 28z" fill="var(--accent)"/><path d="M22 46c-3-22 8-32 22-32s25 10 22 32c-1 9 0 16 2 20H20c2-4 3-11 2-20z" fill="${HAIR}"/><path d="M37 54h14v12c-3 5-11 5-14 0z" fill="oklch(0.72 0.07 60)"/><ellipse cx="44" cy="42" rx="14.500" ry="17" fill="oklch(0.8 0.07 62)"/><path d="M29 42c0-14 8-20 17-20 8 0 13 6 13 17-9 0-17-3-20-9-2 6-5 10-10 12z" fill="${HAIR}"/><path d="M38.500 49.500c3 3 8 3 11 0" fill="none" stroke="${HAIR}" stroke-width="1.600" stroke-linecap="round"/><circle cx="38.500" cy="42" r="1.500" fill="${HAIR}"/><circle cx="49.500" cy="42" r="1.500" fill="${HAIR}"/></g></svg>`;
+  const li = (i, t, s = '') => `<li>${icon(i)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></li>`;
+  let mode = 'default', D = { bsb: '', num: '' };
+  const TEXT = {
+    default: ['Hello Sam, before you start', 'This takes about 4 minutes. At the end you know on which day the first money arrives.', [['Have this ready', li('bank', 'BSB and account number', 'Both are on any bank statement') + li('file', 'A statement from the last three months', 'A photo of it is fine')], ['What I know already', li('check', 'Kestrel Joinery Pty Ltd, 14 Mason Street, Preston', 'You will not be asked again')]], 'Start', 'Not now'],
+    'coming-back': ['Good to see you again, Sam', 'You have done most of it. One thing is left, about a minute.', [['Still missing', li('file', 'A statement from the last three months', 'A photo of it is fine')], ['Kept from Friday', li('check', 'BSB 083-004, account ending 4471')]], 'Go on', 'Not now'],
+    'nothing-known': ['Hello, before you start', 'This takes about 6 minutes. You can stop at any time, and what you typed is kept.', [['Have this ready', li('bank', 'BSB and account number', 'Both are on any bank statement') + li('building', 'Your business number (ABN)', 'On your tax papers and invoices') + li('file', 'A statement from the last three months', 'A photo of it is fine')]], 'Start', 'Not now'] };
+  const note = (m, sign = true) => { const [t, lead, parts] = TEXT[m]; return `<section class="note" aria-labelledby="nt">${pic(sign ? '' : 'in')}<div class="say"><h2 id="nt" tabindex="-1">${t}</h2><p>${lead}</p>${parts.map(([a, b]) => `<div><h3>${a}</h3><ul>${b}</ul></div>`).join('')}<p class="sign">Dana Whitfield, looks after new customers</p></div></section>`; };
+  function intro() { $('#v').innerHTML = `<div class="ui-stack ui-stack--lg">${note(mode)}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">${TEXT[mode][3]}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-menu="wh" id="nn">${TEXT[mode][4]}</button></div></div><div class="ui-menu" id="wh" popover><div class="ui-menu__label">Remind me by email</div>${['This afternoon', 'Tomorrow morning', 'Next Monday'].map((w) => `<button class="ui-menu__item" data-w="${w}"><span>${w}</span></button>`).join('')}</div>`; }
+  function form(focus = true) {
+    const back = mode === 'coming-back', abn = mode === 'nothing-known';
+    $('#v').innerHTML = `<div class="ui-stack ui-stack--lg"><div><button class="fold" id="fold" aria-expanded="false" aria-controls="full">${pic('pic--s')}<span>What to have ready, from Dana</span>${icon('chevron-down')}</button><div id="full" hidden></div></div>
+      <form class="ui-form" id="f" novalidate><div class="ui-fields">${back ? '' : `${abn ? '<div class="ui-field"><label class="ui-label" for="abn">Business number (ABN)</label><input class="ui-input" id="abn" data-need="Enter the 11 digits of your ABN" data-len="11" inputmode="numeric" autocomplete="off"><p class="ui-error" hidden></p></div>' : ''}<div class="ui-field is-half"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" data-need="A BSB has 6 digits" data-len="6" inputmode="numeric" autocomplete="off" value="${h(D.bsb)}"><p class="ui-error" hidden></p></div><div class="ui-field is-half"><label class="ui-label" for="num">Account number</label><input class="ui-input" id="num" data-need="Enter 6 to 9 digits" data-len="6-9" inputmode="numeric" autocomplete="off" value="${h(D.num)}"><p class="ui-error" hidden></p></div>`}<div class="ui-field"><label class="ui-drop" id="dr"><i data-ui-icon="upload"></i><b id="fn">Add the bank statement</b><span>PDF or photo, up to 20 MB</span><input type="file" accept=".pdf,image/*" id="st" aria-label="Bank statement"></label></div></div>
+      <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save bank account</button><button class="ui-btn" type="button" id="stop">Finish later</button></div></form></div>`;
+    if (focus) { ($('#bsb') ?? $('#st')).focus(); ui.settle($('#f')); scrollTo(0, 0); }
+  }
+  const box = (t, p, b) => { $('#v').innerHTML = `<div class="ui-stack">${icon('check-circle')}<h2 class="ui-title" tabindex="-1">${t}</h2><p>${p}</p><div><button class="ui-btn" id="again">${b}</button></div></div>`; $('#v h2').focus(); };
+  $('#v').addEventListener('click', (e) => { const w = e.target.closest('[data-w]'); if (w) { ui.hide($('#wh')); return box(`We write to you ${w.dataset.w.toLowerCase()}`, 'The email opens this page again. Nothing is lost.', 'Start now after all'); }
+    if (e.target.closest('#go')) form(); if (e.target.closest('#again')) { intro(); $('#nt').focus(); }
+    if (e.target.closest('#stop')) { D = { bsb: $('#bsb')?.value ?? '', num: $('#num')?.value ?? '' }; box('Kept for later', 'What you typed is here when you come back.', 'Go on'); }
+    const f = e.target.closest('#fold'); if (f) { const o = f.getAttribute('aria-expanded') !== 'true'; f.setAttribute('aria-expanded', o); $('#full').hidden = !o; $('#full').innerHTML = o ? note(mode, false) : ''; } });
+  $('#v').addEventListener('ui:files', (e) => { $('#fn').textContent = e.detail.files[0]?.name ?? 'Add the bank statement'; });
+  $('#v').addEventListener('submit', (e) => { e.preventDefault(); let bad = null; for (const i of $('#f').querySelectorAll('[data-need]')) { const n = i.value.replace(/\D/g, '').length, [a, b = a] = i.dataset.len.split('-').map(Number), no = n < a || n > b, p = i.nextElementSibling; p.hidden = !no; p.id = `${i.id}-e`; i.setAttribute('aria-describedby', p.id); p.textContent = no ? i.dataset.need : ''; no ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (no) bad ??= i; } if (bad) return bad.focus(); D = { bsb: '', num: '' }; box('Your bank account is saved', 'The first money arrives on Thursday 31 December.', 'See the note again'); });
+  document.addEventListener('ui:state', () => { mode = TEXT[ui.state] ? ui.state : 'default'; ui.state === 'started' ? form(false) : intro(); });
+}
+</script>
+</body>
+</html>

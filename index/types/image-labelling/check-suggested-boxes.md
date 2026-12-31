@@ -3,7 +3,7 @@
 
 A model has drawn the boxes; answer yes or no, starting with the ones it doubts.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large batches where a model is right most of the time and a person has the last word.
@@ -80,4 +80,5 @@ Picture on top, question right below it with Yes and No beside each other, list 
 
 - [Bounding box labelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/bounding-boxes.md): Choose a kind with a number key, drag a box around each one, save, next picture.
 - [One at a time with hotkeys](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/classify-with-hotkeys.md): One picture or text, a few answers on number keys, and the next one comes by itself.
+- Alternative to [Exact outline: points, brush, key points](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/exact-outline.md): Mark the exact shape of a thing by points, paint it with a brush, or press its named corners.
 - Alternative to [Object detection boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/object-detection-boxes.md) in What a model found and why: Boxes with names lie over the photo. A list beside it counts each kind.

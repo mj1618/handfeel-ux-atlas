@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is my bag</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p, ol, dl, dd { margin: 0; } ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 760px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; } .pg > * { min-width: 0; }
+.big { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: 600; } .big .is-off { color: var(--bad); }
+.sub { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; }
+.bags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bag { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bag:hover { background: var(--wash-1); } .bag[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .bag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bag svg { width: 40px; height: 40px; } .bag b, .bag small { display: block; } .bag small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .bag small.is-off { color: var(--bad); }
+.b1 { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); } .b2 { fill: color-mix(in oklab, var(--c4) 80%, var(--surface)); } .bl { fill: none; stroke: var(--text); stroke-width: 1.6; } 
+.way li { position: relative; display: grid; grid-template-columns: 84px 20px minmax(0, 1fr); gap: 0 14px; padding-bottom: 20px; } .way li:last-child { padding-bottom: 0; }
+.way time { text-align: right; font-variant-numeric: tabular-nums; } .way i { position: relative; z-index: 1; width: 14px; height: 14px; margin: 3px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); }
+.way li:not(:last-child)::after { content: ""; position: absolute; left: 107px; top: 14px; bottom: -4px; width: 2px; background: var(--line-press); }
+.way .ok i { background: var(--accent); border-color: var(--accent); } .way .ok:not(.now)::after { background: var(--accent) !important; } .way .now b { font-size: var(--fs-16); } .way .now i { box-shadow: 0 0 0 4px var(--wash-accent); }
+.way .next { color: var(--text-muted); } .way .miss i { border-color: var(--bad); background: var(--bad); } .way .miss b { color: var(--bad); } .way small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.belt { display: flex; align-items: center; gap: 20px; } .belt span { flex: none; display: grid; place-items: center; min-width: 104px; height: 104px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); font-size: 72px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; border-top: 1px solid var(--line); padding-top: 14px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 480px) { .pg { padding: 20px 16px 40px; gap: 20px; } .big { font-size: 26px; line-height: 32px; } .bag { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; } .bag svg { display: none; } .way li { grid-template-columns: 72px 20px minmax(0, 1fr); gap: 0 10px; } .way li:not(:last-child)::after { left: 91px; } .belt { gap: 14px; } .belt span { min-width: 84px; height: 84px; font-size: 56px; } .act .ui-btn--lg { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rep" aria-labelledby="rep-t" data-ui-strict><form id="rf" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rep-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><p class="ui-muted" id="rep-p"></p>
+    <div class="ui-field"><label class="ui-label" for="where">Bring it to</label><input class="ui-input" id="where" autocomplete="street-address" value="21 Battery Lane Close, Hobart" aria-describedby="where-e" autofocus><p class="ui-error" id="where-e" hidden><i data-ui-icon="alert sm"></i><span>Write the street, number and town</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="tel">Mobile number for the driver</label><input class="ui-input" id="tel" type="tel" autocomplete="tel" value="0491 570 156" aria-describedby="tel-e"><p class="ui-error" id="tel-e" hidden><i data-ui-icon="alert sm"></i><span>The driver needs a number, such as 0491 570 156</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="look">What helps to know it <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="look" placeholder="Red ribbon on the handle" autocomplete="off"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send report</button></div></form></dialog>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, ic = ui.icon;
+/* The same trip as in the other options: SL 418 from Brisbane, a change in Melbourne, SL 1031 to Hobart */
+const STEP = [
+  { t: '12:41 pm', n: 'Dropped off in Brisbane', d: 'Desk 14' }, { t: '1:58 pm', n: 'On the plane to Melbourne', d: 'SL 418' }, { t: '5:52 pm', n: 'Off the plane in Melbourne', d: 'Moved to your next flight by itself' },
+  { t: '7:48 pm', n: 'On the plane to Hobart', d: 'SL 1031, leaves 8:10 pm' }, { t: '9:36 pm', plan: 'About 9:35', n: 'Off the plane in Hobart', d: 'You land at 9:25 pm' }, { t: '9:44 pm', plan: 'About 9:45', n: 'On belt 2', d: 'Ground floor, 3 min from the gate' }];
+const HEAD = [['Dropped off in Brisbane', 'It goes on SL 418 to Melbourne. Loading starts at about 1:30 pm.'], ['On the plane to Melbourne', 'You and your bags travel together. You do not collect them in Melbourne.'], ['In Melbourne, on its way to the next plane', 'You do not have to do anything. It goes on SL 1031 to Hobart by 7:55 pm.'], ['On the plane to Hobart', 'Collect it in Hobart at about 9:45 pm, belt 2.'], ['In Hobart, on its way to belt 2', 'It should be there in about 10 minutes.'], ['On belt 2 now', 'Ground floor, 3 minutes from gate 5. Follow the signs to Bags.']];
+const NOW = ['12:45 pm', '2:01 pm', '5:55 pm', '7:50 pm', '9:37 pm', '9:46 pm'];
+const PIC = ['<svg viewBox="0 0 40 40" aria-hidden="true"><rect class="b1" x="9" y="12" width="22" height="24" rx="3"/><path class="bl" d="M15 12V4h10v8M15 18v12M20 18v12M25 18v12M13 36v2M27 36v2"/></svg>', '<svg viewBox="0 0 40 40" aria-hidden="true"><rect class="b2" x="4" y="16" width="32" height="18" rx="7"/><path class="bl" d="M13 16c0-9 14-9 14 0M13 16v18M27 16v18"/></svg>'];
+let B, on, sent;
+const bagAt = (b) => STEP[b.at];
+function short(b) { return b.sent ? b.at === 4 ? 'Reported' : 'Comes tomorrow' : b.lost ? 'Missed the plane' : ['Dropped off', 'On the plane', 'In Melbourne', 'On the plane', 'In Hobart', 'On belt 2'][b.at]; }
+function draw(focus) {
+  const b = B[on], here = b.at, missed = b.lost, belt = here === 4;   /* belt: loaded and flown, but not there */
+  const head = b.sent && belt ? ['We are looking for it', `We call you by 9 am tomorrow and bring it to ${esc(b.sent)}.`] : b.sent ? ['We bring it to you tomorrow by 11 am', `To ${esc(b.sent)}. The driver calls before.`] : missed ? ['<span class="is-off">It is not on the plane</span> to Hobart', 'It was seen last in Melbourne at 5:52 pm. It comes with SL 1003 tomorrow and lands at 8:20 am.'] : HEAD[here];
+  $('#pg').innerHTML = `<p class="ui-small ui-muted">Imogen Kerr, Brisbane to Hobart, today</p>
+    <div class="bags" role="group" aria-label="Your bags">${B.map((x, i) => `<button class="bag" type="button" data-b="${i}" aria-pressed="${i === on}">${PIC[i]}<span><b>${x.n}</b><small class="${x.lost && !x.sent ? 'is-off' : ''}">${short(x)}</small></span></button>`).join('')}</div>
+    ${here === 5 && !b.lost ? `<div class="belt"><span aria-hidden="true">2</span><div><h1 class="big" id="h" tabindex="-1">${head[0]}</h1><p class="sub">${head[1]}</p></div></div>` : `<div><h1 class="big" id="h" tabindex="-1">${head[0]}</h1><p class="sub">${head[1]}</p></div>`}
+    ${b.sent ? `<dl class="ui-dl ui-dl--rows"><div><dt>Report</dt><dd class="ui-num">HBA 20417</dd></div><div><dt>Bag tag</dt><dd class="ui-num">${b.tag}</dd></div><div><dt>Until it comes</dt><dd>Buy what you need, up to $150. Keep the receipts</dd></div></dl>` : ''}
+    ${b.lost && !b.sent ? `<div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-rep>Say where to bring it</button><button class="ui-btn ui-btn--lg" type="button" data-call>${ic('phone')}Call the bag desk</button></div>` : here === 5 && !b.lost ? '<div class="act"><button class="ui-btn ui-btn--lg" type="button" data-got>I have it</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-rep>My bag did not come</button></div>' : ''}
+    <ol class="way" aria-label="Where it has been">${STEP.map((s, i) => { const ok = i <= here, miss = missed && i === here + 1; const c = ok ? `ok ${i === here && !missed ? 'now' : ''}` : miss ? 'miss' : 'next'; return missed && i > here + 1 ? '' : `<li class="${c}" ${i === here && !missed ? 'aria-current="step"' : ''}><time>${ok ? s.t : miss ? '' : s.plan || `By ${['', '2:05 pm', '6:00 pm', '7:55 pm'][i]}`}</time><i></i><span><b style="${ok || miss ? '' : 'font-weight:400'}">${miss ? belt ? 'Did not come on belt 2' : 'Not put on the plane to Hobart' : s.n}</b><small>${miss ? belt ? 'You told us at 9:58 pm' : 'SL 1031 left at 8:10 pm without it' : i === 0 ? `${s.d}, ${b.kg} kg` : s.d}</small></span></li>`; }).join('')}${missed && !belt ? '<li class="next"><time>Tomorrow</time><i></i><span><b style="font-weight:400">Lands in Hobart at 8:20 am</b><small>SL 1003</small></span></li>' : ''}</ol>
+    <div class="foot"><span>Bag tag ${b.tag}. Last news ${missed ? belt ? '9:58 pm' : '8:12 pm' : NOW[here]}</span>${here < 5 && !b.lost ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-next>Demo: next scan</button>' : ''}</div>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+$('#pg').addEventListener('click', (e) => { const g = e.target.closest('[data-b]'); if (g) { on = +g.dataset.b; draw(`[data-b="${on}"]`); ui.say($('#h').textContent); return; }
+  if (e.target.closest('[data-next]')) { B.forEach((b) => { if (!b.lost) b.at = Math.min(5, b.at + 1); }); draw(); ($('[data-next]') || $('#h')).focus({ preventScroll: true }); ui.say($('#h').textContent); }
+  if (e.target.closest('[data-got]')) ui.toast(`${B[on].n} collected. Have a good evening`, { kind: 'good' });
+  if (e.target.closest('[data-call]')) ui.toast('Calling the bag desk in Hobart, 03 5550 0142');
+  const r = e.target.closest('[data-rep]'); if (r) { $('#rep-t').textContent = `${B[on].n}: where shall we bring it?`; $('#rep-p').textContent = `Tag ${B[on].tag}. We know the bag, so there is nothing else to fill in.`; ui.open('rep', r); } });
+$('#rf').addEventListener('submit', (e) => { e.preventDefault(); let bad = null; [['where', (v) => v.trim().length > 7], ['tel', (v) => v.replace(/\D/g, '').length > 7]].forEach(([id, ok]) => { const f = document.getElementById(id), no = !ok(f.value); f.setAttribute('aria-invalid', no); document.getElementById(`${id}-e`).hidden = !no; if (no) bad ||= f; }); if (bad) { bad.focus(); return; }
+  const s = $('#send'); s.setAttribute('aria-busy', 'true'); setTimeout(() => { s.removeAttribute('aria-busy'); if (!B[on].lost) B[on].at = 4; B[on].lost = true; B[on].sent = $('#where').value.trim(); ui.close('rep'); draw(); setTimeout(() => $('#h').focus({ preventScroll: true }), 60); ui.settle($('#pg')); }, 700); });
+document.addEventListener('ui:state', () => { const s = ui.state, at = { 'between-flights': 2, 'on-the-belt': 5, 'missed-the-plane': 3, reported: 3, 'dropped-off': 0 }[s] ?? 3; B = [{ n: 'Blue suitcase', tag: '0421 204518', kg: '18.4', at }, { n: 'Sports bag', tag: '0421 204519', kg: '9.7', at }]; on = 0; if (s === 'missed-the-plane' || s === 'reported') { B[0].at = 2; B[0].lost = true; if (s === 'reported') B[0].sent = '21 Battery Lane Close, Hobart'; } draw(); });
+</script>
+</body>
+</html>

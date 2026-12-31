@@ -3,7 +3,7 @@
 
 Loose sticky notes on a surface. Drop one on another and they become a group.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops and research with 10 to 40 notes, when the groups are not known before
@@ -85,4 +85,5 @@ There is no free surface. Loose notes stand in two columns on top, the groups be
 - [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
 - [Card sorting in columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/card-sorting-columns.md): Unsorted notes in a list, groups as columns. Tick several and put them in at once.
 - Alternative to [AI clustering](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/ai-clustering.md): One press sorts all notes into named groups. You check them, then keep or discard.
+- Alternative to [SWOT grid: strengths, weaknesses, opportunities, threats](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/swot-grid.md): Four boxes: good or bad for us, inside or outside. Join a note from each half to get an action.
 - Alternative to [Themes with their proof (research repository)](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/themes-with-their-clips.md): Each theme says how many people said it, and holds their quotes and clips from every study.

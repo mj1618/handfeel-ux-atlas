@@ -3,7 +3,7 @@
 
 Only the outlined parts can be changed. Logo, colours and small print are locked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chains, franchises, schools, estate agents: many places, one brand

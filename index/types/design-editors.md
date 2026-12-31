@@ -4,7 +4,7 @@
 Place, line up and write things on a canvas.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: transform handles, bounding box, resize and rotate box, align panel, arrange panel, smart selection, type tool, artboard presets, new image dialog, library browser, content browser, elements panel, flex layout panel, stack settings, auto layout panel, grid repeat, step and repeat, clones array, pattern along path, mirror, flip horizontal, flip vertical, reflect, character panel, type settings, font size leading tracking, kerning, line spacing, two-finger transform, pinch to resize, pinch and rotate, two-finger rotate, rotation gesture, pinch zoom, natural pinch, multi-touch transform, seamless pattern, pattern editor, tile editor, repeating tile, tessellation, half-drop, brick repeat, wrap around mode, tiled mode.
+13 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: transform handles, bounding box, resize and rotate box, align panel, arrange panel, smart selection, type tool, artboard presets, new image dialog, library browser, content browser, elements panel, flex layout panel, stack settings, auto layout panel, grid repeat, step and repeat, clones array, pattern along path, mirror, flip horizontal, flip vertical, reflect, character panel, type settings, font size leading tracking, kerning, line spacing, two-finger transform, pinch to resize, pinch and rotate, two-finger rotate, rotation gesture, pinch zoom, natural pinch, multi-touch transform, seamless pattern, pattern editor, tile editor, repeating tile, tessellation, half-drop, brick repeat, wrap around mode, tiled mode, pivot point, anchor point, transform origin, rotation centre, reference point, reference point grid, nine-point locator, anchor grid, registration point.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same thing is needed many times at an even distance: **Repeat in rows, a circle or along a line** (`repeat-along-a-grid-or-line`). Number and gap stay changeable, and all copies follow the original.
 - If people work with fingers, on a phone, a tablet or a wall screen: **Move, size and turn with two fingers** (`two-finger-transform`). One movement sizes, turns and moves, and small things need no small grips.
 - If a picture has to fill any area without a seam, such as wrapping paper or a background: **Seamless pattern editor** (`tile-that-repeats`). People see all edges while they draw.
+- If a shape hangs on one end, such as a clock hand or a door: **Point it turns around (pivot point)** (`point-it-turns-around`). It turns around the point you choose, so it stays where it is fixed. Not tested yet.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Flip and mirror | Turns things the other way | Toolbar, or the box | No | Everything | Good | Low; mirror line medium |
 | Move, size and turn with two fingers | Moves, sizes, turns together | Under the fingers | Size and angle, by buttons | Everything, by keys and buttons | Best: made for it | Medium |
 | Spacing handles (smart selection) | Changes gaps, swaps order | Between the things | Yes, two fields | Everything | Fair, small grips | Medium |
+| Point it turns around (pivot point) | Turns and sizes around a point | On the shape, and beside | Yes, per cent and degrees | Everything | Good, nine large places | Medium |
 | Repeat in rows, a circle or along a line | Makes even copies | At the edge of the thing | Yes, number and gap | Everything | Good | Medium to high |
 | Seamless pattern editor | Makes a seamless pattern | One tile and its copies | No | Everything | Good | Medium |
 
@@ -91,12 +93,17 @@ Put two fingers on a thing: spread to size it, twist to turn it, slide to move i
 Drag the bar between two pictures and all gaps change. Drag a dot to swap places. Best for: Rows and grids of equal things: product pictures, cards, logos, slides. Avoid when: Things have different sizes, or stand in no order on purpose.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/spacing-handles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/spacing-handles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/spacing-handles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/spacing-handles.html)
 
-### 11. Repeat in rows, a circle or along a line (`repeat-along-a-grid-or-line`)
+### 11. Point it turns around (pivot point) (`point-it-turns-around`)
+
+Drag the small cross, or choose one of nine places, and the shape turns and grows around it. Best for: Clock hands, doors, arms, petals: anything that hangs on one end. Avoid when: People only straighten pictures. Turning around the middle is enough there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/point-it-turns-around.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/point-it-turns-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/point-it-turns-around-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/point-it-turns-around.html)
+
+### 12. Repeat in rows, a circle or along a line (`repeat-along-a-grid-or-line`)
 
 Make one, get many: in rows and columns, round a circle or along a line. Change one, all change. Best for: Labels on a sheet, seats, patterns, fence posts, dials, product walls. Avoid when: The copies should each be different. Duplicate them instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/repeat-along-a-grid-or-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/repeat-along-a-grid-or-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/repeat-along-a-grid-or-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/repeat-along-a-grid-or-line.html)
 
-### 12. Seamless pattern editor (`tile-that-repeats`)
+### 13. Seamless pattern editor (`tile-that-repeats`)
 
 Draw on one tile while its copies change around it. What crosses an edge comes in at the other side. Best for: Wrapping paper, fabric, wallpaper, page backgrounds and packaging. Avoid when: You only need finished things in even rows. Repeat them along a grid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/tile-that-repeats.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/tile-that-repeats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/previews/tile-that-repeats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/design-editors/tile-that-repeats.html)

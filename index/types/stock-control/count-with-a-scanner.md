@@ -3,7 +3,7 @@
 
 Scan item after item along the shelf; only at the end you see which counts differ.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Counting a shelf, an aisle or a whole shop on foot, alone or with several people.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How your amount was worked out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+.wrap { max-width: 860px; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; } .big { font-size: 40px; line-height: 48px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .top .ui-segment button { flex-direction: column; gap: 0; height: auto; padding: 6px 14px; } .top .ui-segment b { font-variant-numeric: tabular-nums; }
+.diff { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); display: flex; gap: 4px 12px; flex-wrap: wrap; } .diff b { font-variant-numeric: tabular-nums; }
+.calc { border-top: 1px solid var(--line-press); } .calc > li { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; padding: 14px 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } .row:hover .nm { text-decoration: underline; text-underline-offset: 3px; } .row .ui-icon { transition: rotate var(--dur-2); } .row[aria-expanded=true] .ui-icon { rotate: 90deg; } .row .nm { font-weight: var(--fw-medium); } .row .amt { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); white-space: nowrap; } .row .sub { grid-column: 2 / -1; }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; padding: 4px 0 20px 32px; } .why h3 { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); font-weight: var(--fw-medium); margin-bottom: 4px; } .why dl div { display: flex; justify-content: space-between; gap: 12px; } .why dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .why .eq { font-variant-numeric: tabular-nums; } .why .eq b { display: block; } .ask { grid-column: 1 / -1; }
+.ask form { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); max-width: 520px; }
+.tot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); border-bottom: 3px double var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top .ui-segment { display: flex; } .top .ui-segment button { flex: 1; padding-inline: 6px; } .why { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div><h1 id="h" tabindex="-1">Your rent support</h1><p class="big" id="big" aria-live="polite"></p><p class="mute" id="paid"></p></div><div class="ui-segment" id="per" role="group" aria-label="Month"></div></header>
+<p class="diff" id="diff"></p>
+<section aria-labelledby="hw"><h2 id="hw" style="margin-bottom:12px">How it was worked out</h2><ul class="calc" id="calc"></ul><p class="tot"><span>You get</span><span id="tot"></span></p></section>
+<p class="small mute">Example rules and amounts, not those of a real scheme.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (n) => ui.money(n), st = ui.state;
+/* the rules, the same for everybody */
+const LIMIT = 1300, CHILD = 85, FREE = 1200, TAKE = .4;
+/* one person's own facts, month by month */
+const M = { oct: { name: 'October', paid: 'Paid on Fri 30 October', rent: 1280, earn: 2130, back: 0 }, nov: { name: 'November', paid: 'Paid on Mon 30 November', rent: 1450, earn: 2130, back: 45, nth: 1 }, dec: { name: 'December', paid: 'Arrives on Thu 31 December, account ending 2210', rent: 1450, earn: 2550, back: 45, nth: 2 } };
+if (st === 'nothing-to-pay') M.dec.earn = 4900; const keys = st === 'first-month' ? ['dec'] : Object.keys(M); if (st === 'first-month') { M.dec.back = 0; }
+let cur = 'dec', open = new Set(['earn']), asking = null, sent = {};
+const work = (f) => { const rent = Math.min(f.rent, LIMIT), full = Math.round(Math.max(0, f.earn - FREE) * TAKE * 100) / 100, earn = Math.min(full, rent + CHILD), left = Math.max(0, rent + CHILD - earn), back = Math.min(f.back, left); return { rent, child: CHILD, earn: -earn, back: -back, total: left - back }; };
+const LINES = {
+  rent: { name: 'Rent that counts', word: 'Your rent', rule: `We count your rent, up to ${m(LIMIT)} for a home with 2 adults and 1 child.`, facts: (f) => [['Your rent', m(f.rent)], ['Limit', m(LIMIT)]], sum: (f) => f.rent > LIMIT ? `${m(f.rent)} is over the limit, so the limit counts` : `${m(f.rent)} is under the limit, so all of it counts`, fact: 'rent' },
+  child: { name: 'For your child', word: 'Children under 16', rule: `${m(CHILD)} for each child under 16 who lives with you.`, facts: () => [['Children under 16', '1']], sum: () => `1 × ${m(CHILD)}` },
+  earn: { name: 'Taken off for what you earn', word: 'Your earnings', rule: `The first ${m(FREE)} is yours. Above that we take off 40 cents for each dollar.`, facts: (f) => [['Pay from Pellrowe Supply', m(f.earn)], ['Yours to keep', m(FREE)]], sum: (f) => (f.earn - FREE) * TAKE > work(f).rent + CHILD ? `(${m(f.earn)} − ${m(FREE)}) × 0.40 is ${m((f.earn - FREE) * TAKE)}, more than the lines above, so all of them is taken off` : f.earn > FREE ? `(${m(f.earn)} − ${m(FREE)}) × 0.40` : `${m(f.earn)} is under ${m(FREE)}, so nothing is taken off`, fact: 'earn' },
+  back: { name: 'Paying back August', word: 'Paid back', rule: 'We paid $270.00 too much in August. You agreed to pay it back in 6 parts.', facts: (f) => [['Part', `${f.nth} of 6`], ['Still to pay back', m(270 - 45 * f.nth)]], sum: () => '$270.00 ÷ 6' } };
+const NOTE = { rent: 'rent that counts', child: 'amount for your child', earn: 'amount taken off for what you earn', back: 'part you pay back' };
+const signed = (n) => (n < 0 ? `−${m(-n)}` : m(n));
+function changes() { const i = keys.indexOf(cur); if (i < 1) return null; const a = work(M[keys[i - 1]]), b = work(M[cur]), was = M[keys[i - 1]].name, d = Math.round((b.total - a.total) * 100) / 100, L = ['rent', 'child', 'earn', 'back'].map((k) => [k, Math.round((b[k] - a[k]) * 100) / 100]).filter((x) => x[1]); return { was, d, L }; }
+function why(k) { const f = M[cur], p = M[keys[keys.indexOf(cur) - 1]]; if (k === 'earn') return `you earned ${m(Math.abs(f.earn - p.earn))} ${f.earn > p.earn ? 'more' : 'less'}`; if (k === 'rent') return `your rent went up (${m(work(f).rent - work(p).rent)} more of it counts)`; return work(f).back ? 'you started to pay back August' : 'there is nothing left to pay August back from'; }
+function draw(focus) {
+  const f = M[cur], w = work(f), c = changes();
+  $('big').textContent = m(w.total); $('paid').textContent = w.total ? f.paid : `Nothing is paid for ${f.name}. We work it out again next month.`; $('tot').textContent = m(w.total);
+  $('per').hidden = keys.length < 2; $('per').innerHTML = keys.map((k) => `<button type="button" data-value="${k}" aria-pressed="${k === cur}"><span>${M[k].name}</span><b>${m(work(M[k]).total)}</b></button>`).join('');
+  $('diff').innerHTML = !c ? (keys.length < 2 ? 'This is your first month, so there is nothing to compare it with.' : 'October is the first month shown here.') : `<b>${m(Math.abs(c.d))} ${c.d < 0 ? 'less' : 'more'} than in ${c.was}</b><span>Because ${c.L.map((x) => why(x[0])).join(', and ')}.</span>`;
+  $('calc').innerHTML = Object.entries(LINES).filter(([k]) => k !== 'back' || f.back).map(([k, l]) => { const on = open.has(k), ch = c?.L.find((x) => x[0] === k), s = sent[cur + k];
+    return `<li><button class="row" type="button" data-k="${k}" aria-expanded="${on}" aria-controls="w-${k}">${ui.icon('chevron-right', 'sm')}<span class="nm">${l.name}</span><span class="amt">${signed(w[k])}</span>${ch || s ? `<span class="sub small mute">${s ? '<span class="ui-badge">You asked about this</span> ' : ''}${ch ? `${signed(w[k] - ch[1])} in ${c.was}` : ''}</span>` : ''}</button>
+    <div class="why" id="w-${k}" ${on ? '' : 'hidden'}><div><h3>The rule</h3><p>${l.rule}</p></div><div><h3>Your facts</h3><dl>${l.facts(f).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div><div><h3>The sum</h3><p class="eq">${l.sum(f)}<b>= ${m(Math.abs(w[k]))}</b></p></div><div class="ask">${s ? `<p>You wrote on 28 December: “${ui.escape(s)}” You get an answer by Mon 11 January. Until then the amount stays as it is.</p>` : asking === k ? form(k, l) : `<button class="ui-btn ui-btn--sm" type="button" data-ask="${k}">Something is wrong here</button>`}</div></div></li>`; }).join('');
+  if (focus) document.querySelector(focus)?.focus();
+}
+const form = (k, l) => `<form id="f"><fieldset class="ui-choices"><legend>What is wrong?</legend>${l.fact ? `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="fact" checked><span>A fact about me is wrong</span></label>` : ''}<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="rule" ${l.fact ? '' : 'checked'}><span>This rule should not count for me</span></label></fieldset>
+  ${l.fact ? `<div class="ui-field" id="ff"><label class="ui-label" for="v">${l.word} in ${M[cur].name}</label><div class="ui-control" style="max-width:200px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="v" inputmode="decimal" value="${ui.money(M[cur][l.fact], '')}"></div><p class="ui-help" id="then" role="status">We have ${m(M[cur][l.fact])}. Type what it should be.</p></div>` : ''}
+  <div class="ui-field" id="fr" ${l.fact ? 'hidden' : ''}><label class="ui-label" for="t">Why not?</label><textarea class="ui-textarea" id="t" rows="3"></textarea></div><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary">Send question</button><button class="ui-btn" type="button" data-no>Cancel</button></div></form>`;
+const val = () => { const n = parseFloat($('v').value.replace(/[$,\s]/g, '')); return n >= 0 ? n : null; };
+$('per').addEventListener('ui:change', (e) => { cur = e.detail.value; asking = null; const c = changes(); open = new Set(c?.L.length ? [c.L.toSorted((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0][0]] : ['rent']); draw(`#per [data-value=${cur}]`); });
+$('calc').addEventListener('click', (e) => { const r = e.target.closest('.row'), a = e.target.closest('[data-ask]'); if (r) { const k = r.dataset.k; open.has(k) ? open.delete(k) : open.add(k); if (asking === k) asking = null; draw(`[data-k=${k}]`); } if (a) { asking = a.dataset.ask; draw('#f input:checked'); } if (e.target.closest('[data-no]')) { const k = asking; asking = null; draw(`[data-ask=${k}]`); } });
+$('calc').addEventListener('change', (e) => { if (e.target.name !== 'w') return; const fact = e.target.value === 'fact'; if ($('ff')) $('ff').hidden = !fact; $('fr').hidden = fact; $('e').hidden = true; });
+$('calc').addEventListener('input', (e) => { if (e.target.id !== 'v') return; const n = val(), f = M[cur], k = LINES[asking].fact; $('e').hidden = true; $('then').textContent = n === null ? 'Type an amount.' : n === f[k] ? `We have ${m(n)}. Type what it should be.` : `If that is right, you get ${m(work({ ...f, [k]: n }).total)} instead of ${m(work(f).total)}.`; });
+$('calc').addEventListener('submit', (e) => { e.preventDefault(); const k = asking, l = LINES[k], fact = document.querySelector('[name=w]:checked').value === 'fact', n = fact && val(), t = $('t').value.trim(), bad = fact ? (n === null || n === M[cur][l.fact] ? 'Type the right amount.' : '') : t ? '' : 'Write in a few words why.'; if (bad) { $('e').hidden = false; $('e').lastElementChild.textContent = bad; (fact ? $('v') : $('t')).focus(); return; }
+  const id = cur + k; sent[id] = fact ? `${l.word} should be ${m(n)}, not ${m(M[cur][l.fact])}.` : t; asking = null; draw(`[data-k=${k}]`); ui.toast(`Your question about the ${NOTE[k]} is sent`, { action: 'Undo', onAction() { delete sent[id]; draw(`[data-k=${k}]`); } }); });
+if (st === 'asking') asking = 'earn'; if (st === 'asked') sent.decearn = 'Your earnings should be $2,130.00, not $2,550.00.'; if (st === 'first-month') open = new Set(['rent']);
+draw();
+</script>
+</body>
+</html>

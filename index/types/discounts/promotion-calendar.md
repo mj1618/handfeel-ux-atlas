@@ -3,7 +3,7 @@
 
 All promotions as bars on a time line; days where two add up are marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that plan weeks ahead and run several offers at the same time.
@@ -92,6 +92,7 @@ A list instead of bars: On now, Coming up, Always on, Ended, each with dates and
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
+- Alternative to [Cheaper at set hours (happy hour)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/cheaper-at-set-hours.md): Mark hours on a week and tick products; the till changes their prices by itself.
 
 ## Tested by agents, not by people
 

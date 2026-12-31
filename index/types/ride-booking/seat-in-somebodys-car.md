@@ -3,7 +3,7 @@
 
 Private people who drive anyway: find a trip by day and time, ask for a seat, or offer your own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Commutes, companies, campuses, events and trips between towns.
@@ -90,4 +90,4 @@ The map takes the top quarter, list and trip scroll below, the main button stays
 - [Shared ride](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/shared-ride.md): Shared or just you: what you save, and between when and when you arrive.
 - [Ride for later](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-for-later.md): Say when to be picked up, or when you must be there. The price is fixed now.
 - [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.
-- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days.
+- [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md): Find the way from A to B, or put places into days and add up what they cost.

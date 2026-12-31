@@ -3,8 +3,8 @@
 
 Know who a customer is and what is going on with them, before you answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/staff-notes, customer-profiles/lead-details.
-10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact, staff notes, internal note, pinned note, admin comment, account flag, customer alert, sticky note on a customer.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: customer-profiles/log-a-call, customer-profiles/staff-notes, customer-profiles/lead-details, customer-profiles/household, customer-profiles/giving-history.
+12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card, log a call, log activity, call log, visit report, meeting note, call outcome, lead page, lead record, lead details, prospect page, enquiry details, convert a lead, qualify a lead, contact card, contact details sheet, quick contact, staff notes, internal note, pinned note, admin comment, account flag, customer alert, sticky note on a customer, household, household record, family record, family group, family household card, family tree of customers, joint letter, same address, donor profile, donor record, giving history, gift history, constituent record, supporter record, donor card, ask amount.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your customers are companies with several people or addresses: **Company page with contacts by role** (`company-page-with-contacts`). It says who to contact for orders, invoices and approvals, for each address.
 - If people ask for a price or a demo before they are customers: **Lead details** (`lead-details`). What they asked for, where they came from and what is still unknown stand on one page, and one button makes them a customer.
 - If people answer messages or calls and must not leave them to look things up: **Customer context panel** (`customer-context-panel`). It finds the customer by itself and puts facts into the reply.
+- If partners, children or parents at one address are all customers: **Household record** (`household`). One page shows who belongs together, and one letter goes to the door instead of three.
+- If people give to you instead of buying from you: **Donor profile with giving history** (`giving-history`). The dots show when they give, and the page says whom to thank and what to ask for.
 - If colleagues must know something before they call, deliver or take an order: **Staff notes with one pinned on top** (`staff-notes`). One note stands above the name until the day you set, and the rest wait below.
 - If your team calls or visits customers, and colleagues ask what was said: **Log a call, visit or note** (`log-a-call`). The outcome takes one press, and a missed call gets its next step at the same time.
 - If somebody noticed that two contacts are the same person: **Merge duplicate contacts** (`merge-duplicate-contacts`). They choose between the values that differ and see the result first.
@@ -33,7 +35,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Lead details | What do they want, are they a fit? | The list of leads, a new enquiry | People who have not bought yet | A minute, then a call | Good, actions on top | Medium: matching companies |
 | Duplicate review list | Which contacts are there twice? | A weekly or yearly clean-up | Ten to thousands of pairs | Seconds for each pair | Good, one card each | High: matching and undo |
 | Relationship map | Who decides, and who pays? | The company page | Big sales, 3 to 20 people | Minutes to fill in | Becomes an indented list | High: map and dragging |
+| Household record | Who belongs together at home? | Any person who lives there | Families, couples, shared homes | A glance, then a menu | Good, tree becomes a list | High: moves, letters, privacy |
 | Customer details to confirm | What may be out of date? | During a call or visit | Details that go wrong quietly | A few seconds each | Good | Medium: a date per detail |
+| Donor profile with giving history | When do they give, how much? | Any donor’s name | Charities, schools, clubs | A glance, then a call | Good, sum to ask first | Medium: rules for the sum |
 
 ## Options
 
@@ -82,10 +86,20 @@ All suspected duplicates in one list: merge the certain ones together, check the
 A small chart of the customer’s people: who approves, who orders and who pays. Best for: Large sales, key accounts, families and care, with three to twenty people involved. Avoid when: One person orders and pays, or nobody will keep the map up to date. In the test: Clear picture of who decides. Changing it takes more presses than on the company page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/relationship-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/relationship-map.html)
 
-### 10. Customer details to confirm (`details-to-confirm`)
+### 10. Household record (`household`)
+
+People who share a home are one record: who they are to each other, one total, one letter. Best for: Insurers, banks, clinics, clubs, charities and shops where partners, children and parents are customers too. Avoid when: Your customers are companies, or you never write to several people at one address. Then a link between two profiles is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/household.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/household.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/household-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/household.html)
+
+### 11. Customer details to confirm (`details-to-confirm`)
 
 New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short. In the test: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/details-to-confirm.html)
+
+### 12. Donor profile with giving history (`giving-history`)
+
+One donor: gifts as dots over years and months, what they care about, and what to ask for next. Best for: Charities, schools, churches and clubs that live from people who give again. Avoid when: People buy from you. Then orders and open matters come first, as on the customer profile.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/giving-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/giving-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/previews/giving-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/customer-profiles/giving-history.html)
 
 ## Pitfalls
 
@@ -104,6 +118,9 @@ New idea, not seen in a product yet. During a call, asks you to check the three 
 - A call that is saved without asking what happens next. The promise then lives in one person’s head.
 - A lead that is closed without a reason or a day to try again. Nobody learns from it, and nobody writes in April.
 - A pinned warning from March that is still on top in November. People stop reading the place. Give every pinned note a last day.
+- Two people squeezed into one record as “Marta and Daniel”. When they separate, nobody can take it apart. Keep one record each and group them.
+- Making a household out of everybody at one address. Flatmates and neighbours in a block are not a family.
+- Asking a donor again before anybody thanked them for the last gift.
 
 ## Test results
 
@@ -137,6 +154,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Fundraising pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=customer-profiles. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.json

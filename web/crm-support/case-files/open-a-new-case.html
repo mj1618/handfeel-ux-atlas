@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a new case with a conflict check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+.ui-page { max-width: 1040px; padding-bottom: 72px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 56px; align-items: start; } .main { display: grid; gap: 0; }
+.part { display: grid; gap: 14px; padding: 24px 0; border-top: 1px solid var(--line-press); } .part:first-child { border-top: 0; padding-top: 0; } .part__h { display: flex; gap: 8px 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; } .part h2 { font-size: var(--fs-20); line-height: 28px; }
+.names li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .names li.hit { grid-template-columns: minmax(0, 1fr); gap: 12px; } .res { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-13); } .res svg { color: var(--good); } .res.no, .res.no svg { color: var(--bad); }
+.found { border: 1px solid var(--warn); border-radius: var(--r-md); padding: 16px; display: grid; gap: 12px; } .found.no { border-color: var(--bad); } .found.ok { border-color: var(--line); } .found b { font-weight: var(--fw-strong); }
+.add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px) auto; gap: 8px; align-items: end; } .letter { background: var(--surface-2); border-radius: var(--r-md); padding: 14px 16px; }
+.dates { display: grid; } .dates li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; }
+.ready { display: grid; gap: 14px; position: sticky; top: 24px; } .ready ul { display: grid; gap: 10px; } .ready li button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--text); text-align: start; cursor: pointer; min-height: 24px; } .ready li svg { margin-top: 2px; } .ready .ok svg { color: var(--good); } .ready .no svg, .ready .no { color: var(--bad); } .ready .ui-btn { width: 100%; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .ready { position: sticky; top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 10px 16px 12px; background: var(--surface); border-top: 1px solid var(--line); gap: 8px; } .ready h2, .ready li:not(.now) { display: none; } .ready li button { min-height: 44px; align-content: center; } .add { grid-template-columns: minmax(0, 1fr); } html { --bar-bottom: 130px; } .ui-page { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="t"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Enquiries</a></li></ol></nav><h1 id="h" tabindex="-1">Open a case for Elena Petrov</h1><p class="ui-muted" id="sub">Unfair dismissal, against Juniper Cafe. Taken on this morning by Imogen Kerr</p></header>
+  <div class="cols"><div class="main" id="main">
+    <section class="part" id="s-names" aria-labelledby="n-h"><div class="part__h"><h2 id="n-h" tabindex="-1">Conflict check</h2><p class="q" id="n-s" role="status"></p></div><ul class="names" id="names"></ul>
+      <form class="add" id="add"><div class="ui-field"><label class="ui-label" for="nn">Add a name</label><input class="ui-input" id="nn" autocomplete="off" placeholder="Owner, partner, witness, other company"></div><div class="ui-field"><label class="ui-label" for="nr">Who is it</label><span class="ui-select"><select id="nr"><option>Owner</option><option>Witness</option><option>Other company</option><option>Family</option></select></span></div><button class="ui-btn ui-btn--lg">Check</button></form></section>
+    <section class="part" id="s-fee" aria-labelledby="f-h"><h2 id="f-h" tabindex="-1">Fee</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="f-h" id="fees"></div></section>
+    <section class="part" id="s-letter" aria-labelledby="l-h"><h2 id="l-h" tabindex="-1">Letter to sign</h2><div class="g" id="letter"></div></section>
+    <section class="part" id="s-dates" aria-labelledby="d-h"><h2 id="d-h" tabindex="-1">First dates</h2><ul class="dates" id="dates"></ul></section></div>
+    <aside class="ready" aria-label="Before the case opens" id="ready"></aside></div>
+  <p class="q">Example firm. The 21 days follow Legal Aid NSW, read in December 2026. General information, not legal advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+// What the firm has in its records already. Similar spelling counts as a possible match
+const OLD = [['Marko Juric', 'Witness for the other side', 'Dev Patel v Corrigan Freight', 'C-2240, open, Malik Osei', 'He speaks for Corrigan Freight, whom we act against. We have never acted for him.'], ['Corrigan Freight', 'Other side', 'Tomasz Wierzbicki v Corrigan Freight', 'C-2284, open, Malik Osei', 'We act against them in two cases.'], ['Nadia Ferreira', 'Our client', 'Nadia Ferreira v Brightline Cleaning', 'C-2291, open, Imogen Kerr', 'We act for her.']];
+const FEES = [['none', 'No win, no fee', '25% of what she gets, nothing if she loses'], ['fixed', 'Fixed fee', '$1,800, half of it now'], ['hour', 'By the hour', '$320 an hour, a bill every month']];
+let N, fee, letter, dates, open;
+const near = (a, b) => { const c = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').replace(/kh|ch/g, 'k').replace(/([a-z])\1/g, '$1').split(' ').filter((w) => w.length > 2); const y = c(b); return c(a).some((w) => y.some((v) => w === v || (w.length > 4 && v.length > 4 && w.slice(0, 5) === v.slice(0, 5)))); };
+const look = (name, role) => { const m = OLD.find((o) => near(name, o[0])); return { name, role, m, v: m ? '' : 'ok', why: '' }; };
+const waiting = () => N.filter((x) => !x.v), conflict = () => N.find((x) => x.v === 'no'), clear = () => N.every((x) => x.v === 'ok');
+const steps = () => [['s-names', conflict() ? 'Conflict: do not open this case' : clear() ? `${N.length} names are clear` : `${waiting().length} ${waiting().length === 1 ? 'name' : 'names'} to look at`, conflict() ? 'no' : clear() ? 'ok' : ''], ['s-fee', fee ? FEES.find((f) => f[0] === fee)[1] : 'Choose the fee', fee ? 'ok' : ''], ['s-letter', letter === 'signed' ? 'Letter signed' : letter ? 'Letter sent, not signed yet' : 'Send the letter', letter ? 'ok' : ''], ['s-dates', `${dates.filter((d) => d[2]).length} first dates`, 'ok']];
+function names() {
+  $('#n-s').textContent = `${N.length} names against 214 cases, back to 2015`;
+  $('#names').innerHTML = N.map((x, i) => `<li class="${x.m ? 'hit' : ''}"><div class="ui-spread" ${x.m ? '' : 'style="display:contents"'}><span class="ui-two ui-two--wrap"><span>${h(x.name)}</span><small>${h(x.role)}</small></span>${x.v === 'ok' ? `<span class="res">${icon('check', 'sm')}${x.m ? 'Looked at' : 'Not in the records'}</span>` : x.v === 'no' ? `<span class="res no">${icon('x', 'sm')}Conflict</span>` : '<span class="ui-badge ui-badge--warn">Found once</span>'}</div>
+    ${x.m ? `<div class="found ${x.v}"><div class="t"><p><b>${x.m[0]}</b>, ${x.m[1].toLowerCase()}</p><p>${x.m[2]}</p><p class="q">${x.m[3]}. ${x.m[4]}</p></div>${x.v ? `<div class="acts"><p class="q">${x.v === 'ok' ? 'No conflict' : 'Conflict'}, Imogen Kerr, today${x.why ? `: ${h(x.why)}` : ''}</p><button class="ui-btn ui-btn--sm ui-btn--ghost" data-again="${i}">Change</button></div>` : `<div class="ui-field"><label class="ui-label" for="w${i}">Why it is, or is not, a conflict</label><input class="ui-input" id="w${i}" value="${h(x.why)}" placeholder="Kept with the case"></div><div class="acts"><button class="ui-btn" data-ok="${i}">No conflict</button><button class="ui-btn ui-btn--danger-quiet" data-no="${i}">It is a conflict</button></div>`}</div>` : ''}</li>`).join('');
+}
+function rest() {
+  const c = conflict(), st = steps(), next = st.findIndex((s) => s[2] !== 'ok');
+  ['s-fee', 's-letter', 's-dates'].forEach((k) => { $('#' + k).hidden = !!c; }); $('#add').hidden = !!c;
+  $('#fees').innerHTML = FEES.map(([k, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="fee" value="${k}" ${fee === k ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="q">${b}</span></span></label>`).join('');
+  $('#letter').innerHTML = `<p class="letter">Dear Elena, we act for you against Juniper Cafe. ${fee ? `Fee: ${FEES.find((f) => f[0] === fee)[1].toLowerCase()}, ${FEES.find((f) => f[0] === fee)[2].toLowerCase()}.` : 'Fee: not chosen yet.'} Please sign below.</p><div class="acts">${letter ? `<p>${icon('check', 'sm')} ${letter === 'signed' ? 'Signed by Elena, today, 11:20 am' : 'Sent to elena@petrov.example, today. Not signed yet'}</p>${letter === 'signed' ? '' : '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-send>Send again</button>'}` : '<button class="ui-btn" data-send>Send to sign</button>'}</div>`;
+  $('#dates').innerHTML = dates.map(([t, d, on, s], i) => `<li><input class="ui-check" type="checkbox" id="d${i}" data-date="${i}" ${on ? 'checked' : ''}><label for="d${i}" class="ui-two ui-two--wrap"><span>${t}</span>${s ? `<small>${s}</small>` : ''}</label><span class="ui-num">${day(d)}</span></li>`).join('');
+  $('#ready').innerHTML = `<h2>Before the case opens</h2><ul>${st.map(([k, t, v], i) => `<li class="${v}${i === (next < 0 ? 0 : next) ? ' now' : ''}"><button data-to="${k}">${icon(v === 'ok' ? 'check-circle' : v === 'no' ? 'x-circle' : 'circle')}<span>${t}</span></button></li>`).join('')}</ul>${c ? '<button class="ui-btn ui-btn--primary" data-decline>Decline and tell Elena</button>' : '<button class="ui-btn ui-btn--primary" data-open>Open the case</button>'}`;
+}
+const draw = () => { names(); rest(); };
+const to = (id) => { $('#' + id).scrollIntoView({ block: 'start', behavior: 'smooth' }); $(`#${id} h2`).focus({ preventScroll: true }); };
+function finish(kind) {
+  const was = $('.ui-page').innerHTML, first = dates.filter((d) => d[2]).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  $('#sub').hidden = true; $('.cols').hidden = true; $('#h').textContent = kind === 'open' ? 'Elena Petrov v Juniper Cafe is open' : 'Declined, nothing was opened';
+  const box = document.createElement('div'); box.id = 'end'; box.className = 'g'; box.innerHTML = kind === 'open' ? `<p class="ui-muted">C-2294, ${FEES.find((f) => f[0] === fee)[1].toLowerCase()}, Imogen Kerr. The conflict check is kept in the papers.</p><ul class="dates" style="max-width:560px">${(letter === 'signed' ? [] : [['Letter not signed yet: ask Elena', plus(TODAY, 1)]]).concat(first).map(([t, d]) => `<li><span>${icon('calendar', 'sm')}</span><span>${t}</span><span class="ui-num">${day(d)}</span></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary" data-demo>Go to the case</button><button class="ui-btn" data-back>Undo</button></div>` : '<p>Elena gets an email that you cannot act for her, with the last day to lodge the claim, Friday 1 January. It does not say why.</p><div class="acts"><button class="ui-btn" data-back>Undo</button></div>';
+  $('.cols').before(box); scrollTo(0, 0); $('#h').focus({ preventScroll: true }); ui.settle(box);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  for (const v of ['ok', 'no']) if (d[v]) { const x = N[d[v]], w = $(`#w${d[v]}`).value.trim(); if (!w) { $(`#w${d[v]}`).focus(); ui.toast('Write one line why. It is kept with the case', { kind: 'warn' }); return; } x.why = w; x.v = v; draw(); if (v === 'no') $('#n-h').focus(); else to(clear() && !fee ? 's-fee' : 's-names'); }
+  if (d.again) { N[d.again].v = ''; draw(); $(`#w${d.again}`).focus(); } if (d.to) to(d.to);
+  if ('send' in d) { if (!fee) { to('s-fee'); return ui.toast('Choose the fee first, it stands in the letter', { kind: 'warn' }); } if (!clear()) { to('s-names'); return ui.toast('Finish the conflict check first', { kind: 'warn' }); } letter = 'sent'; rest(); $('#l-h').focus(); ui.toast('Sent to elena@petrov.example'); }
+  if ('open' in d) { const s = steps().find((x) => x[2] !== 'ok'); if (s) { to(s[0]); ui.toast(`Not yet: ${s[1].toLowerCase()}`, { kind: 'warn' }); } else finish('open'); }
+  if ('decline' in d) finish('decline'); if ('back' in d) { $('#end').remove(); $('.cols').hidden = $('#sub').hidden = false; $('#h').textContent = 'Open a case for Elena Petrov'; $('#h').focus(); } });
+document.addEventListener('change', (e) => { if (e.target.name === 'fee') { const sent = letter; fee = e.target.value; letter = ''; rest(); $(`[value=${fee}]`).focus(); if (sent) ui.toast('The fee changed, so the letter has to go out again', { kind: 'warn' }); } if (e.target.dataset.date) { const i = +e.target.dataset.date; dates[i][2] = e.target.checked; rest(); $(`#d${i}`).focus(); } });
+document.addEventListener('input', (e) => { const m = e.target.id.match(/^w(\d+)$/); if (m) N[m[1]].why = e.target.value; });
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#nn').value.trim(); if (!v) return $('#nn').focus(); const x = look(v, $('#nr').value); N.push(x); draw(); $('#nn').value = ''; if (x.m) $(`#w${N.length - 1}`).focus(); else $('#nn').focus(); ui.say(x.m ? `${v} was found once` : `${v} is not in the records`); });
+document.addEventListener('ui:state', () => { const s = ui.state || 'default'; $('#end')?.remove(); $('.cols').hidden = $('#sub').hidden = false;
+  N = [['Elena Petrov', 'Client'], ['Juniper Cafe', 'Other side'], ['Marko Yuric', 'Owner of Juniper Cafe']].map((x) => look(...x)); if (!N[2].m) N[2] = { ...N[2], m: OLD[0], v: '' };
+  fee = ''; letter = ''; dates = [['Lodge the claim', '2027-01-01', true, '21 days after the dismissal on 11 December'], ['First meeting with Elena, 10:00 am', '2026-12-29', true, ''], ['Ask for rosters and payslips', '2026-12-30', true, '']];
+  if (['clear', 'opened'].includes(s)) { N[2].v = 'ok'; N[2].why = 'A witness in another case, never our client'; fee = 'none'; letter = 'sent'; } if (s === 'conflict') { N[2].v = 'no'; N[2].why = 'We advised his brother’s company on the same lease'; }
+  draw(); if (s === 'opened') finish('open'); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Choose a kind with a number key, drag a box around each one, save, next picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making examples for a model that has to find things in pictures: products, damage, parts.
@@ -77,6 +77,7 @@ Picture on top, kinds in two columns below it. One finger draws; there are no li
 - tablet: The pen draws, the other hand presses the kinds at the edge.
 - phone: Better to check suggestions there than to draw.
 - desktop: The same with free choice of keys and a second screen for the rules.
+- Equivalent to [Exact outline: points, brush, key points](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/exact-outline.md): Mark the exact shape of a thing by points, paint it with a brush, or press its named corners.
 
 ## Also consider
 

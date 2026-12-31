@@ -3,7 +3,7 @@
 
 Press a part of a picture to learn what it is called and what it means.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms, invoices, machines, plans and screens where people see the thing but lack the word.

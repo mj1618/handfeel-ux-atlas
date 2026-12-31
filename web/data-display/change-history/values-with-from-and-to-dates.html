@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values with from and to dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-4); } .top > div:first-child { flex: 1 1 260px; }
+  .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .top p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .asof { display: flex; gap: var(--sp-2); align-items: end; } .asof .ui-control { width: 184px; }
+  .two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .facts { border-top: 1px solid var(--line); } .facts li { border-bottom: 1px solid var(--line); } .facts button { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 0 var(--sp-2); align-items: center; width: 100%; padding: 10px var(--sp-3); border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .facts button:hover { background: var(--wash-1); } .facts button[aria-current="true"] { background: var(--wash-accent); }
+  .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .facts b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .facts .ui-icon { color: var(--text-muted); grid-column: 2; grid-row: 1; } .facts .warn { color: var(--warn); }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .hd h2 { font-size: var(--fs-16); line-height: 24px; }
+  .detail { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  .strip { position: relative; height: 40px; margin: 22px 0 22px; } .strip i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: color-mix(in oklab, var(--text) 13%, var(--surface)); border: 1px solid var(--surface); box-sizing: border-box; padding: 0 10px; overflow: hidden; font-style: normal; font-size: var(--fs-13); line-height: 38px; white-space: nowrap; text-overflow: ellipsis; } .strip i.on { background: var(--primary); color: var(--on-primary); } .strip :is(i.lap, i.gap) { padding: 0; } .strip i.lap { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--surface) 3px 7px); border-color: var(--bad); z-index: 2; } .strip i.gap { background: none; border: 1.5px dashed var(--bad); } .strip i.open { border-radius: 4px 0 0 4px; }
+  .strip u { position: absolute; z-index: 3; top: -6px; bottom: -6px; border-left: 2px solid var(--text); } .strip u span { position: absolute; bottom: 100%; left: 0; transform: translateX(var(--sh, -50%)); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; text-decoration: none; } .strip small { position: absolute; top: calc(100% + 5px); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+  .grid { width: 100%; border-collapse: collapse; line-height: 20px; } .grid th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line-press); } .grid td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; } .grid td.d { white-space: nowrap; font-variant-numeric: tabular-nums; } .grid td.e { width: 72px; padding-right: 0; text-align: right; white-space: nowrap; } .grid tr.on td { background: var(--wash-accent); } .grid tr.on td:first-child, .grid th:first-child, .grid td:first-child { padding-left: 12px; } .grid small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .grid tr.hole td { color: var(--bad); }
+  .tell { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; } .tell.is-bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 88px; gap: var(--sp-5); } .asof { width: 100%; } .asof .ui-field { flex: 1; } .asof .ui-control { width: auto; } .facts button { padding-inline: var(--sp-2); }
+    .grid, .grid tbody { display: block; } .grid thead { display: none; } .grid tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding: 10px 0; } .grid tr.on { background: var(--wash-accent); } .grid tr.on td { background: none; } .grid td { border: 0; padding: 0 8px !important; } .grid td.v { grid-column: 1; grid-row: 1; font-weight: var(--fw-medium); } .grid td.v small { font-weight: var(--fw-regular); } .grid td.d { grid-column: 1; font-size: var(--fs-13); color: var(--text-muted); } .grid td.a { grid-row: 2; } .grid td.b { grid-row: 3; } .grid td.a::before { content: "From "; } .grid td.b:not(:has(.open))::before { content: "To "; } .grid td.e { width: auto; grid-column: 2; grid-row: 1 / span 3; align-self: center; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="h1" tabindex="-1"></h1><p>Employee 118</p></div>
+    <div class="asof"><div class="ui-field"><label class="ui-label" for="on">Show the record on</label><div class="ui-control" data-ui-date id="onb"><input class="ui-input" id="on" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--lg" id="now">Today</button></div></header>
+  <div class="two">
+    <nav aria-label="Facts"><ul class="facts" id="facts"></ul></nav>
+    <section class="detail" aria-live="off"><div class="hd"><h2 id="h2" tabindex="-1"></h2><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i><span id="addl"></span></button></div>
+      <div id="alarm"></div><div class="strip" id="strip" role="img"></div>
+      <table class="grid"><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Value</th><th scope="col"><span class="ui-sr">Change</span></th></tr></thead><tbody id="tb"></tbody></table></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="form" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="val" id="vl"></label><input class="ui-input" id="val" autofocus autocomplete="off" aria-describedby="val-e"><p class="ui-error" id="val-e" hidden><i data-ui-icon="alert sm"></i><span>Write the value</span></p></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="a">From</label><div class="ui-control" data-ui-date id="ab"><input class="ui-input" id="a"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="b">To <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="bb"><input class="ui-input" id="b" placeholder="Until it changes"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+    <p class="tell" id="tell" role="status"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start ui-btn--danger-quiet" type="button" id="del">Delete</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Save</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, D = ui.date, NOW = '2026-12-28';
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s) => { const d = D.fromIso(s); return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); }, step = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), len = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+/* Every fact is a list of periods. The last day counts: "to 2 Nov" is still true on 2 November. No end means: until it changes. */
+const START = () => [
+  { k: 'Job', one: 'job', p: [['Warehouse assistant', '2026-03-02', '2026-11-02'], ['Warehouse supervisor', '2026-11-03', '2027-01-31'], ['Shift manager', '2027-02-01', '']] },
+  { k: 'Manager', one: 'manager', p: [['Luca Moretti', '2026-03-02', '2026-11-02'], ['Imogen Clarke', '2026-11-03', '2026-12-21'], ['Luca Moretti', '2026-12-22', '']] },
+  { k: 'Hourly rate', one: 'rate', p: [['$27.50', '2026-03-02', '2026-06-30'], ['$28.40', '2026-07-01', '2026-11-02'], ['$31.20', '2026-11-03', '2026-11-30'], ['$32.80', '2026-12-01', '']] },
+  { k: 'Hours per week', one: 'number of hours', p: [['30', '2026-03-02', '2026-11-02'], ['38', '2026-11-03', '2026-12-27'], ['36', '2026-12-28', '']] },
+  { k: 'Home address', one: 'address', p: [['Flat 3, 88 Station Road, Preston 3072', '2026-03-02', '2026-05-13'], ['14 Banksia Street, Thornbury 3071', '2026-05-14', '']] },
+  { k: 'Forklift licence', one: 'licence', p: [['Class LF', '2026-04-20', '']] }];
+let F, cur = 0, on = NOW, edit = null, past = null;
+const FAR = '9999-12-31', end = (p) => p[2] || FAR, sorted = (l) => [...l].sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0), at = (f, d) => f.p.filter((p) => p[1] <= d && d <= end(p));
+/* What does not fit together: days without a value between two periods, and days with two */
+function faults(list) { const l = sorted(list), out = []; let till = l[0] && end(l[0]), prev = l[0]; for (const p of l.slice(1)) { if (till !== FAR && step(till, 1) < p[1]) out.push({ t: 'gap', a: step(till, 1), b: step(p[1], -1), x: prev, y: p }); if (p[1] <= till) out.push({ t: 'lap', a: p[1], b: end(p) < till ? end(p) : till, x: prev, y: p }); if (end(p) > till) { till = end(p); prev = p; } } return out; }
+const spanText = (a, b) => b === FAR ? 'from ' + day(a) : a === b ? 'on ' + day(a) : day(a) + ' to ' + day(b);
+function facts() { $('facts').innerHTML = F.map((f, i) => { const v = at(f, on), bad = faults(f.p).length; return '<li><button data-f="' + i + '" aria-current="' + (i === cur) + '"><span><small>' + f.k + '</small><b' + (v.length ? '' : ' class="ui-muted"') + '>' + (v.length ? v.map((p) => E(p[0])).join(' and ') : f.p.length ? 'None on this day' : 'Never set') + '</b></span>' + (bad ? '<span class="warn">' + ui.icon('alert', 'sm') + '<span class="ui-sr">Dates do not fit together</span></span>' : '') + '</button></li>'; }).join('');
+  $('h1').textContent = on === NOW ? 'Hannah Whitlock today' : 'Hannah Whitlock on ' + day(on); $('now').disabled = on === NOW; }
+function strip(f, l, bad) { const lo = '2026-01-01', hi = l.reduce((m, p) => [p[1], p[2], on].reduce((x, y) => y > x ? y : x, m), '2027-06-30'), last = hi.slice(0, 4) + '-12-31' > '2027-12-30' && hi > '2027-06-30' ? hi.slice(0, 4) + '-12-31' : '2027-06-30', from = [lo, l[0]?.[1] || lo, on].sort()[0], all = len(from, last), X = (d) => Math.min(100, (len(from, d) - 1) / all * 100), W = (a, b) => X(b >= last ? step(last, 1) : step(b, 1)) - X(a);
+  $('strip').innerHTML = l.map((p) => '<i class="' + (p[1] <= on && on <= end(p) ? 'on ' : '') + (p[2] ? '' : 'open') + '" style="left:' + X(p[1]) + '%;width:' + W(p[1], end(p)) + '%">' + (W(p[1], end(p)) > 15 ? E(p[0]) : '') + '</i>').join('') + bad.map((b) => '<i class="' + b.t + '" style="left:' + X(b.a) + '%;width:' + Math.max(1, W(b.a, b.b)) + '%"></i>').join('') +
+    [...new Set([from.slice(0, 4) + '-01-01', '2026-07-01', '2027-01-01', '2027-07-01', '2028-01-01'])].filter((d) => d >= from && d < last && X(d) < 92).map((d) => '<small style="left:' + X(d) + '%">' + MON[+d.slice(5, 7) - 1].slice(0, 3) + ' ' + d.slice(0, 4) + '</small>').join('') +
+    '<u style="left:' + X(on) + '%;--sh:' + (X(on) > 85 ? '-100%' : X(on) < 12 ? '0%' : '-50%') + '"><span>' + (on === NOW ? 'Today' : day(on)) + '</span></u>';
+  $('strip').setAttribute('aria-label', f.k + ' over time: ' + l.map((p) => p[0] + ' ' + spanText(p[1], end(p))).join(', ')); }
+function detail() { const f = F[cur], l = sorted(f.p), bad = faults(f.p); $('h2').textContent = f.k + ', ' + (l.length === 1 ? '1 period' : l.length + ' periods'); $('addl').textContent = 'Add a ' + f.one;
+  $('alarm').innerHTML = bad.map((b, i) => '<div class="ui-alert ui-alert--bad">' + ui.icon('alert') + '<div class="ui-alert__body"><p class="ui-alert__title">' + (b.t === 'gap' ? 'Nothing is recorded ' : 'Two values ') + spanText(b.a, b.b) + '</p><p>' + (b.t === 'gap' ? 'Between ' + E(b.x[0]) + ' and ' + E(b.y[0]) + '.' : E(b.x[0]) + ' and ' + E(b.y[0]) + ' overlap.') + '</p></div><button class="ui-btn ui-btn--sm" data-fix="' + i + '">' + (b.t === 'gap' ? 'Fill with ' + E(b.x[0]) : 'End ' + E(b.x[0]) + ' on ' + day(step(b.y[1], -1))) + '</button></div>').join('');
+  $('strip').hidden = !l.length; if (l.length) strip(f, l, bad);
+  const row = (p) => { const is = p[1] <= on && on <= end(p), i = f.p.indexOf(p), next = p[1] > NOW ? 'Planned' : ''; return '<tr class="' + (is ? 'on' : '') + '"><td class="d a">' + day(p[1]) + '</td><td class="d b">' + (p[2] ? day(p[2]) : '<span class="ui-muted open">Until it changes</span>') + '</td><td class="v">' + E(p[0]) + (next ? '<small>' + next + '</small>' : '') + '</td><td class="e"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-e="' + i + '" aria-label="Change ' + E(p[0]) + ', ' + spanText(p[1], end(p)) + '">Change</button></td></tr>'; };
+  $('tb').innerHTML = l.map((p) => row(p)).reverse().join('') || '<tr><td colspan="4" class="ui-muted">No value yet. Add the first one with the day it began.</td></tr>'; }
+const draw = () => { facts(); detail(); };
+/* Before saving: what happens to the neighbours. A new open period ends the open one before it, as people expect. */
+function plan() { const f = F[cur], a = $('ab').uiValue, b = $('bb').uiValue || '', v = $('val').value.trim(), rest = f.p.filter((_, i) => i !== edit).map((p) => [...p]); if (!a) return { say: 'Choose the day it begins.', bad: false }; if (b && b < a) return { say: 'It ends before it begins. Choose a later end.', bad: true, stop: true };
+  let say = ''; const before = rest.find((p) => p[1] < a && a <= end(p)); if (before && edit === null) { before[2] = step(a, -1); say = before[0] + ' then ends on ' + day(before[2]) + '. '; } const after = sorted(rest).find((p) => p[1] > a), end1 = !b && after && edit === null ? step(after[1], -1) : b; if (!b && end1) say += 'The new one ends on ' + day(end1) + ', because ' + after[0] + ' follows. ';
+  const me = [v, a, end1], l = [...rest, me], bad = faults(l).filter((x) => x.x === me || x.y === me); if (bad.length) { const x = bad[0], o = x.x === me ? x.y : x.x; return { l, bad: true, say: x.t === 'gap' ? 'Nothing would be recorded ' + spanText(x.a, x.b) + '. You can save and fill it later.' : 'Overlaps with ' + o[0] + ' ' + spanText(x.a, x.b) + '. You can save and settle it after.' }; } return { l, say: say || (a > NOW ? 'It takes effect by itself on ' + day(a) + '.' : 'Fits: no gap and no overlap.') }; }
+function tell() { const p = plan(); $('tell').textContent = p.say; $('tell').classList.toggle('is-bad', !!p.bad); }
+function open(i) { const f = F[cur], p = i === null ? ['', NOW, ''] : f.p[i]; edit = i; $('dt').textContent = i === null ? 'Add a ' + f.one : 'Change ' + f.k.toLowerCase(); $('vl').textContent = f.k; $('val').value = p[0]; $('val').removeAttribute('aria-invalid'); $('val-e').hidden = true; $('ab').uiSet(p[1]); $('bb').uiSet(p[2]); $('del').hidden = i === null; tell(); ui.open('dlg', i === null ? $('add') : undefined); }
+const keep = (msg, f = cur) => { const was = past; draw(); ui.toast(msg, { action: 'Undo', onAction() { F = was; draw(); } }); }, snap = () => { past = structuredClone(F); };
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('val').value.trim(); $('val-e').hidden = !!v; if (!v) { $('val').setAttribute('aria-invalid', 'true'); $('val').focus(); return; } $('val').removeAttribute('aria-invalid'); if ($('a').getAttribute('aria-invalid') === 'true' || !$('ab').uiValue) { $('a').focus(); return; } if ($('b').getAttribute('aria-invalid') === 'true') { $('b').focus(); return; } const p = plan(); if (p.stop) { $('b').focus(); return; } snap(); F[cur].p = p.l; ui.close('dlg'); keep(edit === null ? v + ' added' : 'Changed'); });
+$('dlg').addEventListener('ui:change', tell); $('val').addEventListener('input', tell);
+$('del').onclick = () => { snap(); const p = F[cur].p.splice(edit, 1)[0]; ui.close('dlg'); keep(p[0] + ' deleted'); $('h2').focus(); };
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-f]'), c = e.target.closest('[data-e]'), x = e.target.closest('[data-fix]');
+  if (f) { cur = +f.dataset.f; draw(); document.querySelector('[data-f="' + cur + '"]').focus({ preventScroll: true }); if (matchMedia('(max-width: 860px)').matches) $('h2').scrollIntoView({ block: 'start', behavior: 'smooth' }); ui.say($('h2').textContent); }
+  if (c) open(+c.dataset.e); if (x) { snap(); const b = faults(F[cur].p)[+x.dataset.fix]; b.x[2] = step(b.y[1], -1); if (b.x[2] < b.x[1]) F[cur].p.splice(F[cur].p.indexOf(b.x), 1); keep('Dates fit together'); $('h2').focus(); } });
+$('add').onclick = () => open(null); $('now').onclick = () => { on = NOW; $('onb').uiSet(NOW); draw(); $('on').focus(); };
+$('onb').addEventListener('ui:change', (e) => { if (e.detail.bad || !e.detail.value) return; on = e.detail.value; draw(); ui.say($('h1').textContent + ': ' + F.map((f) => f.k + ' ' + (at(f, on)[0]?.[0] || 'none')).join(', ')); });
+document.addEventListener('ui:state', () => { const s = ui.state; F = START(); cur = 0; on = s === 'past-day' ? '2026-08-15' : s === 'before-start' ? '2026-04-01' : NOW; if (s === 'gap') F[0].p[1][1] = '2026-11-17'; if (s === 'overlap') F[0].p[0][2] = '2026-11-20'; if (s === 'one-value') cur = 5; if (s === 'before-start') cur = 5; draw(); const go = () => { $('onb').uiSet(on); if (s === 'adding') open(null); }; document.readyState === 'complete' ? go() : addEventListener('load', () => setTimeout(go)); });
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
  "id": "ai-generators",
  "name": "AI generators",
  "section": "ai",
- "job": "Make a few choices and get a finished text, picture, recording or set of slides.",
- "summary": "AI text, report, slide, picture, reference picture, product photo and speech generators, and a queue.",
+ "job": "Make a few choices and get ideas, or a finished text, picture, recording or set of slides.",
+ "summary": "AI text, idea, report, slide, picture, product photo and speech generators, and a queue.",
  "usefulness": 35,
  "aka": [
   "AI text generator",
@@ -43,7 +43,15 @@
   "pose reference",
   "face reference",
   "image guidance",
-  "style transfer"
+  "style transfer",
+  "idea generator",
+  "AI brainstorm",
+  "brainstorm list",
+  "idea sifter",
+  "keepers list",
+  "name generator",
+  "slogan generator",
+  "thumbs up and down ideas"
  ],
  "tags": [
   "ai",
@@ -57,7 +65,9 @@
   "product photos",
   "speech",
   "voice",
-  "queue"
+  "queue",
+  "ideas",
+  "brainstorm"
  ],
  "decide": [
   {
@@ -119,6 +129,11 @@
    "if": "Pictures must look like one you have, or show the same person again",
    "use": "copy-from-a-picture",
    "because": "You show it instead of describing it, and say what to copy: look, person or pose."
+  },
+  {
+   "if": "You need a name, a slogan or a topic and will know it when you see it",
+   "use": "keep-or-drop-ideas",
+   "because": "You judge many short ideas, and each yes or no brings the next ones closer."
   }
  ],
  "compare": {
@@ -213,6 +228,13 @@
     "Some seconds",
     "Slide, swap a picture",
     "Each source is listed"
+   ],
+   "keep-or-drop-ideas": [
+    "A few words",
+    "Which kind of idea",
+    "Eight at once",
+    "Keep or drop, new ones come",
+    "Read a line"
    ]
   }
  },
@@ -237,7 +259,8 @@
   "Drawing the item itself again. A changed shape or colour comes back as a return.",
   "One wrong word, and the whole recording has to be made again.",
   "A finished picture that pushes away the one somebody is looking at.",
-  "A reference picture without saying what is copied from it. People want the colours and get the face."
+  "A reference picture without saying what is copied from it. People want the colours and get the face.",
+  "New ideas that push the others around. The row under the finger is suddenly another one."
  ],
  "usedIn": [
   "page-builders",
@@ -376,6 +399,14 @@
    "product": "Leonardo.Ai",
    "publisher": "Leonardo.Ai",
    "howUsed": "Style, character, content and pose as separate kinds of guidance that can be combined, with named strengths such as low, mid and high. Basis for the kinds and the named strengths in copy-from-a-picture.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Brainstorm",
+   "url": "https://docs.sudowrite.com/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/brainstorm/5xJUutV75BLU6u9LZndcDs",
+   "publisher": "Sudowrite",
+   "howUsed": "Thumbs up saves an idea to a keepers list, thumbs down clears it and makes room for a new one. Basis for keep-or-drop-ideas.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -615,6 +646,10 @@
     },
     {
      "ref": "ai-generators/script-to-speech",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-generators/keep-or-drop-ideas",
      "as": "alternative"
     }
    ],
@@ -1761,6 +1796,121 @@
     802
    ],
    "previewPhone": "web/ai/ai-generators/previews/copy-from-a-picture-phone.jpg"
+  },
+  {
+   "id": "keep-or-drop-ideas",
+   "name": "Keep or drop ideas",
+   "usefulness": 38,
+   "idea": "A list of short ideas. Keep one and it is saved, drop one and a closer one takes its place.",
+   "bestFor": "Names, slogans, titles, topics: many short ideas of which you need three.",
+   "avoidWhen": "You need one finished text. Then a text generator is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Judging is easier than describing what you want",
+     "Each press makes the next ideas better",
+     "What you kept is safe from the next round"
+    ],
+    "costs": [
+     "Only for ideas that are read in a second",
+     "After many rounds they get alike"
+    ]
+   },
+   "seenIn": [
+    "Sudowrite (Brainstorm)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: what you need (slogans, names, posts), what for, Get ideas",
+     "List of eight ideas. Each row: the idea, Keep with a thumb up, a thumb down",
+     "A new idea says so in a small line: “New, closer to …”",
+     "Below: Drop all eight, show others",
+     "Beside it: Kept, with the number, a cross on each, Copy all"
+    ],
+    "flow": [
+     "Write a few words and press Get ideas",
+     "Keep: the idea moves to the list beside it, a new one comes in its place",
+     "Drop: it goes, a new one comes in its place, with Undo",
+     "The next ideas come closer to what you kept and stay away from what you dropped",
+     "Copy all when you have enough"
+    ],
+    "behaviour": [
+     "There are always eight, as long as there are new ones. An idea never comes twice",
+     "The new idea appears in the same row after about 0.7 seconds. Until then the row is grey and has no buttons",
+     "The other rows never move",
+     "Ideas are chosen by what they have in common with kept ones (plus) and dropped ones (minus)",
+     "A new start or another kind keeps the list of kept ideas",
+     "Undo brings a dropped idea back to its row"
+    ],
+    "states": [
+     "Default: eight ideas, three kept",
+     "Nothing written yet",
+     "Nothing kept yet, with a hint",
+     "The last ones for this start",
+     "Failed: what was kept is safe",
+     "Loading: grey lines in the rows"
+    ],
+    "keyboard": [
+     "K: keep, D: drop, on the idea that has the focus. The focus goes on to the next one",
+     "Up and down: from idea to idea",
+     "Enter in the field: get ideas"
+    ],
+    "phone": "One column. The kept list stands below the ideas, and a bar at the bottom shows how many there are and leads to it.",
+    "a11y": [
+     "Each button names its idea: “Keep: Good light, late hours.”",
+     "Kept and Dropped are announced",
+     "The thumbs have words beside them or a name"
+    ],
+    "copy": [
+     "“Keep”, not “Like”: it says what happens",
+     "“New, closer to “Night shift, but kinder.””",
+     "“These are the last ones for this start. Change a word above to get others.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One idea at a time as a card: swipe right to keep, left to drop, with the same two buttons"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "One idea, two buttons"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "It reads one, you say “keep” or “next”"
+    }
+   ],
+   "alternatives": [
+    "ai-generators/ai-text-generator",
+    "prompt-libraries/prompt-gallery",
+    "ai-answers/chat-answer"
+   ],
+   "states": [
+    "default",
+    "start",
+    "nothing-kept",
+    "last-ones",
+    "failed"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-generators/keep-or-drop-ideas.html",
+   "preview": "web/ai/ai-generators/previews/keep-or-drop-ideas.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/ai/ai-generators/previews/keep-or-drop-ideas-phone.jpg"
   }
  ],
  "created": "2026-12-31",

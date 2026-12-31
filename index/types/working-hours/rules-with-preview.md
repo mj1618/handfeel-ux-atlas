@@ -3,7 +3,7 @@
 
 Change notice, gaps or limits and see at once which times patients lose or gain.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Booking products with notice, buffers and limits that work on each other.
@@ -88,6 +88,7 @@ The rules come first. A bar at the bottom always has the number of times and a b
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - Alternative to [Bookable services](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
 - Alternative to [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/cancellation-policy-editor.md) in Booking payment, extras and rules: Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
+- Alternative to [Session template with slots by visit type](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/slots-by-visit-type.md): Say what each part of a half day is for: which visit, from when it opens, and how many extra people.
 
 ## Tested by agents, not by people
 

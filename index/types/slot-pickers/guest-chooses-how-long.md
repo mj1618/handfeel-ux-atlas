@@ -3,7 +3,7 @@
 
 First how long, with the price; then only days and start times where that length fits.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rooms, courts, studios, equipment and advice sold by the hour, and calls of 15, 30 or 60 minutes.

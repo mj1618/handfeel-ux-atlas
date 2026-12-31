@@ -3,7 +3,7 @@
   "name": "Code, query and formula editors",
   "section": "files-content",
   "job": "Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.",
-  "summary": "Code editor, SQL editor, formula field, formula from words, code field, form beside code, pattern tester.",
+  "summary": "Code editor, marks beside the lines, SQL editor, formulas, formula from words, code field, form, pattern tester.",
   "usefulness": 44,
   "aka": [
     "code editor",
@@ -26,7 +26,16 @@
     "config editor",
     "AI formula helper",
     "formula generator",
-    "formula from text"
+    "formula from text",
+    "editor gutter",
+    "gutter",
+    "line numbers",
+    "code folding",
+    "fold arrows",
+    "breakpoint",
+    "change markers",
+    "glyph margin",
+    "git gutter"
   ],
   "tags": [
     "code",
@@ -38,7 +47,10 @@
     "developers",
     "query",
     "autocomplete",
-    "ai"
+    "ai",
+    "debug",
+    "changes",
+    "line numbers"
   ],
   "decide": [
     {
@@ -90,6 +102,11 @@
       "if": "People can say what a column should show but do not know the functions",
       "use": "formula-from-words",
       "because": "The sentence becomes a formula, each part is explained, and real rows show whether it is right."
+    },
+    {
+      "if": "People change longer scripts and need to see, fold, put back or test part by part",
+      "use": "marks-beside-the-lines",
+      "because": "What changed, where to stop and what is folded stand beside the line they belong to. Not tested yet."
     }
   ],
   "compare": {
@@ -170,6 +187,13 @@
         "Parts explained, five real rows",
         "Good",
         "Medium, plus an AI model"
+      ],
+      "marks-beside-the-lines": [
+        "Code in a full editor",
+        "People who write code",
+        "Changes in sight, stops with values",
+        "Good, actions at the foot",
+        "High"
       ]
     }
   },
@@ -212,7 +236,8 @@
     "key-value-editors",
     "saving-changes",
     "editable-grids",
-    "versions-suggestions"
+    "versions-suggestions",
+    "code-hints-and-errors"
   ],
   "sources": [
     {
@@ -333,6 +358,38 @@
       "product": "Google Sheets",
       "publisher": "Google",
       "howUsed": "Ask for a formula in the side panel, insert it, try again or rate it; the same helper repairs a formula with an error.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Basic editing",
+      "url": "https://code.visualstudio.com/docs/editor/codebasics",
+      "publisher": "Microsoft",
+      "howUsed": "Fold arrows between line numbers and line start, shown on pointing at the margin, with keys to fold and unfold. Basis for marks-beside-the-lines.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Debugging",
+      "url": "https://code.visualstudio.com/docs/debugtest/debugging",
+      "publisher": "Microsoft",
+      "howUsed": "A stop is set by pressing the margin or F9 and shows as a red dot.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Editor gutter",
+      "url": "https://www.jetbrains.com/help/idea/editor-gutter.html",
+      "publisher": "JetBrains",
+      "howUsed": "What stands beside the lines, and that people choose what to show there.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Gutter example",
+      "url": "https://codemirror.net/examples/gutter/",
+      "publisher": "CodeMirror",
+      "howUsed": "Line numbers and own marks as separate columns beside the text.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1287,6 +1344,105 @@
         "any",
         "accounting",
         "analytics"
+      ]
+    },
+    {
+      "id": "marks-beside-the-lines",
+      "name": "Marks beside the lines",
+      "usefulness": 35,
+      "idea": "The margin does the work: see what changed and put it back, fold a block, set a line to stop at.",
+      "bestFor": "Longer scripts that people change, test and hand on.",
+      "avoidWhen": "A field for a few lines. Line numbers alone are enough there.",
+      "tradeoffs": {
+        "gains": [
+          "What you changed since saving is always in sight",
+          "Put one change back without undoing the rest",
+          "Test runs can wait at a line and show the values"
+        ],
+        "costs": [
+          "Four kinds of marks have to be learned",
+          "Takes about 90 pixels of width"
+        ]
+      },
+      "seenIn": [
+        "Visual Studio Code",
+        "IntelliJ IDEA"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Margin from left to right: stop dot, line number, fold arrow, change bar",
+          "Change bar: green for new, striped for changed, a small triangle where lines were deleted",
+          "Card under the line: what it was, Put back, change before and after",
+          "Foot: Stop here, Fold, See change for the line of the cursor",
+          "Side: test run with values and the list of stops"
+        ],
+        "flow": [
+          "Change a line: a bar appears beside it",
+          "Press the bar: the card shows what was there",
+          "Press Put back, or go on to the next change",
+          "Press left of a number to stop there, then Test run",
+          "The run waits at the line and shows the values. Go on, or Next line"
+        ],
+        "behaviour": [
+          "Changes are counted against the saved text and vanish on Save",
+          "A stop on an empty line or a comment goes to the next line that does something",
+          "Marks stay with their line while lines are added above",
+          "A folded block says how many lines it holds, and shows a stop or a change inside it",
+          "Fold arrows always show, or only when the pointer is on the margin. Touch always shows them",
+          "Typing during a run ends the run"
+        ],
+        "states": [
+          "Default: one change open",
+          "Folded: two blocks",
+          "Stopped at a line",
+          "Nothing changed"
+        ],
+        "keyboard": [
+          "F9: stop at this line. F8: go on",
+          "F7: next change, with Shift the one before",
+          "Cmd or Ctrl + Shift + [ folds, ] unfolds",
+          "Cmd or Ctrl + Z: undo",
+          "Esc, then Tab: leave the text"
+        ],
+        "phone": "The marks stay beside the numbers. The row at the foot has the same three actions in finger size.",
+        "a11y": [
+          "Everything in the margin can be done from the row for this line, so it needs no mouse",
+          "New, changed and deleted differ in shape, not only in colour",
+          "The line that a run waits at is read out"
+        ],
+        "copy": [
+          "“Put back”, not “Revert hunk”",
+          "“Stop here”, with “breakpoint” in the help",
+          "“4 lines”, on a folded block"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Marks beside the numbers, actions in a row at the foot"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same with a keyboard"
+        }
+      ],
+      "alternatives": [
+        "code-editors/code-editor",
+        "code-hints-and-errors"
+      ],
+      "states": [
+        "default",
+        "folded",
+        "stopped",
+        "nothing-changed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

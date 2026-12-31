@@ -3,7 +3,7 @@
 
 Search past questions on the left, read and copy the checked answer on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that answer the same questions for tenders, audits and customers

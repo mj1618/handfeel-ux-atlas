@@ -4,7 +4,7 @@
 Put marks on a picture and say what each one is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: image annotation, annotation tool, data labelling, data labeling, data annotation, bounding boxes, image hotspots, hotspot editor, image map editor, shoppable image, shop the look, image classification task, training data, drawing field, sketch field, sketch pad, draw on image, markup input, ink input, pairwise comparison.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: image annotation, annotation tool, data labelling, data labeling, data annotation, bounding boxes, image hotspots, hotspot editor, image map editor, shoppable image, shop the look, image classification task, training data, drawing field, sketch field, sketch pad, draw on image, markup input, ink input, pairwise comparison, polygon annotation, segmentation mask, semantic segmentation, instance segmentation, brush mask, key points, keypoint annotation, landmarks, pose annotation, polygon tool.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If each picture or text needs one answer, and there are hundreds: **One at a time with hotkeys** (`classify-with-hotkeys`). One key answers and brings the next one.
 - If there is no right answer, only a better one: **Which of two is better** (`pick-the-better-one`). People agree more when comparing two than when giving marks from 1 to 10.
 - If a form asks for something that is hard to say in words: **Drawing field** (`drawing-field`). A circle on a picture says where, faster than a sentence.
+- If the exact shape counts, or how a thing stands, and not only where it is: **Exact outline: points, brush, key points** (`exact-outline`). Points follow hard edges, the brush soft ones, and key points mark corners or joints.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Check suggested boxes | Checked boxes | One key | Seconds | Thousands | Good | High: needs a model |
 | One at a time with hotkeys | One answer per picture | One key | Seconds | Thousands | Very good | Low |
 | Image map editor (clickable areas) | Shapes that are links | A drag, or 5 to 10 presses | A minute | One at a time | Rectangles yes, outlines hard | Medium |
+| Exact outline: points, brush, key points | Outlines, painted areas, named points | 10 to 30 presses | Ten minutes | Dozens a day | Possible, comes closer by itself | High |
 | Which of two is better | A preference | One key | At once | Hundreds of pairs | Good, pictures stacked | Low |
 
 ## Options
@@ -61,7 +63,12 @@ One picture or text, a few answers on number keys, and the next one comes by its
 Draw a rectangle or an outline over a thing and choose the page it opens. Best for: Floor plans, site maps, machines, group pictures: things with an edge that people want to press anywhere. Avoid when: The picture is shown small on phones, or a few dots would do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/image-map-areas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/image-map-areas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/image-map-areas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/image-map-areas.html)
 
-### 7. Which of two is better (`pick-the-better-one`)
+### 7. Exact outline: points, brush, key points (`exact-outline`)
+
+Mark the exact shape of a thing by points, paint it with a brush, or press its named corners. Best for: Teaching a model the exact shape of things, measuring areas, cutting things out. Avoid when: Knowing roughly where a thing is will do: a box is ten times quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/exact-outline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/exact-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/exact-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/exact-outline.html)
+
+### 8. Which of two is better (`pick-the-better-one`)
 
 Two pictures side by side; press the better one with the left or right arrow. Best for: Taste and quality: which product photo, which generated picture, which layout. Avoid when: There is a right answer, or only one candidate.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/pick-the-better-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/pick-the-better-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/previews/pick-the-better-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-labelling/pick-the-better-one.html)
@@ -78,9 +85,10 @@ Two pictures side by side; press the better one with the left or right arrow. Be
 - No way to say Not sure: people then guess, and nobody finds out.
 - Offering suggestions as if they were right. People then press Yes without looking, so start with the doubtful ones.
 - A drawing as the only way to answer. Offer words too, for people who cannot draw or see the picture.
+- Outlines drawn where a box would do. They cost ten times as much, so decide per kind before starting.
 
 ## Often used with it
 
-[Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md)
+[Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=image-labelling. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.json

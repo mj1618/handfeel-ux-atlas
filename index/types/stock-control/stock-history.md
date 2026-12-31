@@ -3,7 +3,7 @@
 
 Every change of one product in a list, with who, why and the count after it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Answering "where did it go?" for one product, and undoing a wrong entry properly.
@@ -83,7 +83,7 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - Alternative to [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md) in Line charts and trends: The line stays flat until the day a value changes, then jumps, so you see how long it held.
-- Alternative to [Block a batch everywhere](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/block-a-batch.md) in Expiring and blocked stock: Type a batch number, see every place it is in, and stop its sale in all of them at once.
+- Alternative to [Demand forecast you can overrule](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/forecast-with-your-changes.md): Months across with last year and the forecast; type over a month, say why, and see later who was closer.
 
 ## Tested by agents, not by people
 

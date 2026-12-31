@@ -3,7 +3,7 @@
 
 All questions come filled in. Ready ones are accepted together, doubtful ones say why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Security, supplier and insurance questionnaires with dozens of repeated questions
@@ -76,4 +76,4 @@ The figures scroll sideways. A row is question, answer, reason and button; the a
 - [Tender questions with matching past answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/questions-with-past-answers.md): One question at a time. The closest past answers stand below, one press puts them in.
 - [Answer library with owners and check dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/answer-library.md): Search past questions on the left, read and copy the checked answer on the right.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md): Find out whether a text or picture was made or changed by a machine, and how sure that is.
+- [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md): Find out whether a text or picture was made, changed or copied, and how sure that is.

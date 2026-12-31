@@ -3,7 +3,7 @@
 
 Looks for the hidden mark that AI tools leave in a file, and shows where it is.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Platforms and newsrooms that can read the marks of the large AI makers.

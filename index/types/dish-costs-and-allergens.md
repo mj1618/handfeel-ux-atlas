@@ -4,7 +4,7 @@
 Know what goes into each dish: what it costs to make, what it earns, and who must not eat it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: recipe costing, recipe cost sheet, plate cost, food cost calculator, food cost percentage, menu costing, dish margin, allergen matrix, allergen chart, allergy chart, allergen checker, ingredient substitution, sub-recipe.
+7 options, most useful first. Usefulness 24 of 100, which is how likely a normal product needs this. Also called: recipe costing, recipe cost sheet, plate cost, food cost calculator, food cost percentage, menu costing, dish margin, allergen matrix, allergen chart, allergy chart, allergen checker, ingredient substitution, sub-recipe, actual vs theoretical food cost, food cost variance, ingredient usage report, theoretical usage, food stock, ingredient stock and usage.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the owner asks which dishes to reprice or drop: **Dish margin table** (`dish-margin-table`). All dishes are in one order, the ones over the goal first.
 - If a supplier invoice arrives with a new price: **Ingredient price change** (`ingredient-price-change`). It starts from the ingredient and shows only the dishes it touches.
 - If the kitchen replaces a product with another brand: **Swap an ingredient** (`swap-an-ingredient`). Money and allergens change together, and the new allergen is seen before the swap.
+- If food costs more than the recipes promise, and nobody knows where it goes: **Used against what the recipes say** (`used-against-recipes`). It puts the ingredient with the dearest gap on top.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Allergen matrix | The whole menu | What is in every dish? | All 14, every dish | Kitchen, inspectors, trainers | Fair, scrolls sideways | Medium |
 | Allergen check for a guest | One guest | What can this guest eat? | Only those named | Waiting staff | Made for it | Medium: what can be left out |
 | Dish margin table | The whole menu | Which dishes earn too little? | No | Owner, once a week | Good, rows become cards | Low, needs costed recipes |
+| Used against what the recipes say | The store and the sales | Where does food go missing? | No | Chef and owner, weekly | Good, a bar per ingredient | High: counts, deliveries, sales |
 | Ingredient price change | One ingredient price | Which dishes does it hurt? | No | Whoever enters invoices | Good | Medium |
 | Swap an ingredient | Two products | What changes if we swap? | Only what changes | Chef or buyer | Good | Medium |
 
@@ -49,12 +51,17 @@ Press what the guest must avoid; the dishes sort into yes, only with a change, a
 All dishes in one table, dearest to make first, with what each one keeps. Best for: The weekly look at the menu, before reprinting it. Avoid when: Recipes are not costed yet: the table would be full of gaps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/dish-margin-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/dish-margin-table.html)
 
-### 5. Ingredient price change (`ingredient-price-change`)
+### 5. Used against what the recipes say (`used-against-recipes`)
+
+What left the store in a week beside what the recipes ask for, the dearest gap on top. Best for: Kitchens that count their store every week and know what they sold. Avoid when: Nobody counts the store, or half the dishes have no recipe yet.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/used-against-recipes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/used-against-recipes.html)
+
+### 6. Ingredient price change (`ingredient-price-change`)
 
 Enter the new price of one ingredient and see which dishes now cost too much. Best for: Kitchens that buy at changing prices and enter invoices by hand. Avoid when: Prices come in by themselves in dozens: show a list of dishes over the goal instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/ingredient-price-change.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/ingredient-price-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/ingredient-price-change.html)
 
-### 6. Swap an ingredient (`swap-an-ingredient`)
+### 7. Swap an ingredient (`swap-an-ingredient`)
 
 New idea, not seen in a product yet. Compare a replacement: money saved, and allergens it adds to each dish, before you swap. Best for: Chefs and buyers who change brands because of price or a missing delivery. Avoid when: Every product comes from one supplier with checked labels and never changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/swap-an-ingredient.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/swap-an-ingredient.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/previews/swap-an-ingredient-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/dish-costs-and-allergens/swap-an-ingredient.html)
@@ -70,6 +77,7 @@ New idea, not seen in a product yet. Compare a replacement: money saved, and all
 - Telling a guest a dish is "safe" or "free from". Say what is in the recipe, and what may be in it.
 - Raising menu prices by itself when an ingredient gets dearer. Suggest, and let a person tick.
 - A printed sheet without the date it was checked.
+- Blaming staff for a gap before the count and the recipe are checked.
 
 ## Often used with it
 

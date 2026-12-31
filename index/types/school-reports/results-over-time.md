@@ -3,7 +3,7 @@
 
 A bar per subject against the class. Press one for the line of all its tests.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Preparing a talk with parents, and spotting where a fall began
@@ -77,4 +77,6 @@ The bar goes under the subject name. In a subject: chart, tests, topics below ea
 - [Report card with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/report-card.md): One table for the term: mark, change, effort and a comment for each subject.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Gradebook table](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/gradebook-table.md) in Education screens: Students down the side, assignments across the top. Type a mark, press Enter, go down.
+- Alternative to [What is still missing for the degree (degree audit)](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/what-is-missing-for-the-degree.md): The credits still missing in one figure, then each requirement with the courses that would fill it.
+- Alternative to [Portfolio of student work](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/portfolio-of-student-work.md): Works the student chose, early beside late, with why they chose them and what the teacher says.
 - Alternative to [Reading aloud recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/reading-aloud-recorder.md) in Vocabulary and pronunciation practice: Read a text aloud; get words a minute and every slip marked in the text.

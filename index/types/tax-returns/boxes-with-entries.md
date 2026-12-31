@@ -3,7 +3,7 @@
 
 The boxes of the return at the left; press one to see and fix the entries behind it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers and accountants who prepare a return from the books every month or quarter
@@ -86,3 +86,4 @@ First the boxes, with one figure each. A press opens the entries as a page of th
 - [Drill-down table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
 - Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/returns-and-due-dates.md): Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
 - Alternative to [Tax form look-alike](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-form-look-alike.md): The official form on screen, filled from the books; press a figure to see what it is made of.
+- Alternative to [Amend a filed return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/amend-a-sent-return.md): Three columns: as filed, change, corrected. Changed lines ask why, and the new sum stands below.

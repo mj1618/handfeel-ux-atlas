@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell or scrap an asset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [tabindex="-1"]:focus { outline: 0; } h2, h3, p { margin: 0; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; } .page > * { min-width: 0; }
+  .cols { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; display: grid; gap: var(--sp-5); }
+  .ui-segment { display: flex; } .ui-segment > button { flex: 1; } [hidden] { display: none !important; }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sum { display: grid; margin: 0; } .sum div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 8px 0; border-top: 1px solid var(--line); } .sum dt { min-width: 0; } .sum small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sum dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .end { border-top-color: var(--text); font-weight: var(--fw-strong); }
+  .entry { width: 100%; border-collapse: collapse; } .entry th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; padding-bottom: 6px; } .entry td { padding: 7px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .entry :is(td, th) + :is(td, th) { text-align: right; padding-left: var(--sp-3); font-variant-numeric: tabular-nums; white-space: nowrap; } .entry tfoot td { border-top-color: var(--text); font-weight: var(--fw-strong); }
+  .count { display: flex; align-items: center; gap: var(--sp-3); }
+  .ph { display: none; justify-content: space-between; align-items: baseline; padding-bottom: var(--sp-3); } .ph b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .ph { display: flex; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#assets">Fixed assets</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Sell or scrap an asset</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="cols">
+    <form id="f" novalidate>
+      <div class="ui-field"><label class="ui-label" for="asset">Asset</label><span class="ui-select"><select id="asset"></select></span></div>
+      <div class="ui-field" id="many-f"><label class="ui-label" for="many">How many go</label><div class="count"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="many" type="number" min="1" max="12" value="12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span class="ui-muted" id="of"></span></div></div>
+      <div class="ui-field"><span class="ui-label" id="what-l">What happened</span><span class="ui-segment" role="group" aria-labelledby="what-l" id="what"><button type="button" aria-pressed="true" data-value="sold">Sold</button><button type="button" aria-pressed="false" data-value="scrapped">Scrapped</button><button type="button" aria-pressed="false" data-value="lost">Lost or stolen</button></span></div>
+      <div class="ui-field"><label class="ui-label" for="day" id="day-l">Day of sale</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-value="2026-12-28" data-max="2026-12-28" aria-describedby="day-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="day-e" hidden><i data-ui-icon="alert sm"></i><span>November is closed. Choose a day from 1 December, or ask Priya to open it.</span></p></div>
+      <div class="ui-field" id="price-f"><label class="ui-label" for="price"><span id="price-l">Sold for</span> <span class="ui-label__hint" id="price-n">Without GST</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span>Type what you got for it, such as 24,000</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-n">Optional</span></label><input class="ui-input" id="note" autocomplete="off" placeholder="Buyer, or why it was scrapped"></div>
+      <div><p class="ph"><span id="ph-w"></span><b id="ph-n"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg go" id="go"></button></div>
+    </form>
+    <section id="posted" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="p-t"></p><p id="p-s"></p></div></div><dl class="ui-dl ui-dl--start" id="p-d"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Undo</button><span class="ui-small ui-muted">Possible until December is closed</span></div></section>
+    <section aria-label="Result"><div aria-live="polite"><p class="ui-muted" id="r-w"></p><p class="big" id="r-n"></p></div><dl class="sum" id="sum"></dl><div><h3 id="e-h">What gets booked</h3><p class="ui-small ui-muted" id="e-s" style="margin-bottom:12px"></p><table class="entry"><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="entry"></tbody><tfoot id="entry-f"></tfoot></table></div></section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), E = ui.escape, m = n => ui.money(n), m2 = n => ui.money(n, ''), c2 = n => Math.round(n * 100) / 100;
+/* the same assets as in the register: name, tag, class, cost, bought, life in years, pieces */
+const A = [['Sales car, hybrid', 'MS-0103', 'Vehicles', 38750, '2024-05-20', 8, 1], ['Delivery van, long wheelbase', 'MS-0101', 'Vehicles', 52400, '2023-07-03', 8, 1], ['Electric forklift, 2.5 t', 'MS-0111', 'Machinery', 34800, '2021-03-15', 10, 1], ['Floor scale, 1,500 kg', 'MS-0114', 'Machinery', 2380, '2016-10-10', 10, 1], ['Laptop, 16 inch', 'MS-0122', 'Computers', 3899, '2025-08-18', 4, 1], ['Standing desks, set of 12', 'MS-0141', 'Furniture', 10680, '2022-06-20', 10, 12]];
+const OPEN = '2026-12-01', LAST = 2026 * 12 + 10, ym = s => +s.slice(0, 4) * 12 + +s.slice(5, 7) - 1;
+let i = 0, what = 'sold', done = false, day = '2026-12-28';
+$('#asset').innerHTML = A.map((a, k) => `<option value="${k}">${E(a[0])} (${a[1]})</option>`).join('');
+const num = s => +String(s).replace(/[^\d.]/g, ''), long = iso => ui.date.text(ui.date.fromIso(iso));
+function calc() {
+  const [name, tag, kind, all, bought, life, pcs] = A[i], n = pcs > 1 ? Math.min(pcs, Math.max(1, +$('#many').value || 1)) : 1, cost = c2(all * n / pcs), months = life * 12, month = c2(cost / months);
+  const ran = Math.min(months, LAST - ym(bought)), before = ran === months ? cost : c2(month * ran), days = +day.slice(8), extra = ran === months ? 0 : c2(Math.min(month * days / 31, cost - before));
+  const got = what === 'scrapped' ? 0 : num($('#price').value), dep = c2(before + extra), book = c2(cost - dep), diff = c2(got - book);
+  return { name, tag, kind, n, pcs, cost, before, extra, days, dep, book, got, diff, blank: what === 'sold' && !$('#price').value.trim() };
+}
+const word = { sold: ['Day of sale', 'Sold for', 'Without GST', 'Record sale', 'Sold'], scrapped: ['Day it was scrapped', '', '', 'Record as scrapped', 'Scrapped'], lost: ['Day it was missed', 'Insurance pays', 'Leave empty if nothing', 'Record as lost', 'Lost or stolen'] };
+function show() {
+  const r = calc(), w = word[what], none = r.blank;
+  $('#lead').textContent = done ? `${r.name}, ${r.tag}` : 'Nothing is booked until you press the button.'; $('#many-f').hidden = r.pcs < 2; $('#of').textContent = `of ${r.pcs}. The rest stay in the register.`; $('#many').max = r.pcs;
+  $('#day-l').textContent = w[0]; $('#price-f').hidden = what === 'scrapped'; $('#price-l').textContent = w[1]; $('#price-n').textContent = w[2]; $('#go').textContent = w[3];
+  $('#r-w').textContent = none ? 'Gain or loss' : r.diff > 0 ? 'Gain' : r.diff < 0 ? 'Loss' : 'No gain and no loss'; $('#r-n').textContent = none ? 'Type the price' : m(Math.abs(r.diff)); $('#ph-w').textContent = $('#r-w').textContent; $('#ph-n').textContent = none ? '' : $('#r-n').textContent;
+  $('#sum').innerHTML = [[`Cost${r.pcs > 1 ? `, ${r.n} of ${r.pcs}` : ''}`, '', r.cost], ['Depreciation to 30 November', 'Already booked', -r.before], ...(r.extra ? [[`Depreciation to ${r.days} December`, `${r.days} of 31 days, booked with this`, -r.extra]] : []), ['Book value on that day', r.book ? '' : 'Fully written off, so all you get is a gain', r.book, 1], ...(what === 'scrapped' ? [] : [[w[1], '', none ? null : r.got]])].map(([a, b, v, end]) => `<div class="${end ? 'end' : ''}"><dt>${a}${b ? `<small>${b}</small>` : ''}</dt><dd>${v === null ? '–' : m2(v)}</dd></div>`).join('');
+  const L = [...(r.extra ? [['Depreciation', r.extra, 0], [`Depreciation so far, ${r.kind.toLowerCase()}`, 0, r.extra]] : []), ...(r.got ? [[what === 'lost' ? 'Insurance claims to receive' : 'Sales of assets to receive', r.got, 0]] : []), [`Depreciation so far, ${r.kind.toLowerCase()}`, r.dep, 0], ...(r.diff < 0 && !none ? [[what === 'sold' ? 'Loss on sale of assets' : 'Assets written off', -r.diff, 0]] : []), [`${r.kind}, at cost`, 0, r.cost], ...(r.diff > 0 && !none ? [['Gain on sale of assets', 0, r.diff]] : [])].filter(l => l[1] || l[2]);
+  $('#entry').innerHTML = L.map(l => `<tr><td>${l[0]}</td><td>${l[1] ? m2(l[1]) : ''}</td><td>${l[2] ? m2(l[2]) : ''}</td></tr>`).join(''); const s = k => c2(L.reduce((t, l) => t + l[k], 0));
+  $('#entry-f').innerHTML = none ? `<tr><td colspan="3" style="font-weight:400" class="ui-muted">The gain or loss is added when the price is there</td></tr>` : `<tr><td>Total</td><td>${m2(s(1))}</td><td>${m2(s(2))}</td></tr>`;
+  $('#e-h').textContent = done ? 'What was booked' : 'What gets booked'; $('#e-s').textContent = `Dated ${long(day)}. ${done ? 'Entry 1187.' : ''}`;
+  $('#f').hidden = done; $('#posted').hidden = !done;
+  if (done) { $('#p-t').textContent = `${w[4]} on ${long(day)}`; $('#p-s').textContent = r.n < r.pcs ? `${r.n} of ${r.pcs} ${r.n === 1 ? 'is' : 'are'} off the register. The rest stay, with cost and depreciation in proportion.` : 'It is off the register. Its history stays under “No longer owned”.'; $('#p-d').innerHTML = `<dt>Asset</dt><dd>${E(r.name)}, ${r.tag}</dd>${what === 'scrapped' ? '' : `<dt>${w[1]}</dt><dd>${r.got ? m(r.got) : 'Nothing'}</dd>`}${$('#note').value ? `<dt>Note</dt><dd>${E($('#note').value)}</dd>` : ''}`; }
+}
+const clear = id => { $(`#${id}-e`).hidden = true; $('#' + id).removeAttribute('aria-invalid'); }, bad = id => { $(`#${id}-e`).hidden = false; $('#' + id).setAttribute('aria-invalid', 'true'); };
+const setDay = v => { if (v && v < OPEN) { bad('day'); return false; } clear('day'); if (v) { day = v; show(); } return !!v; };
+$('#asset').onchange = e => { i = +e.target.value; $('#many').value = A[i][6]; show(); };
+$('#many').addEventListener('input', show); $('#price').addEventListener('input', () => { clear('price'); show(); });
+$('#price').addEventListener('change', e => { if (num(e.target.value)) ui.write(e.target, m2(num(e.target.value))); });
+$('#what').addEventListener('ui:change', e => { what = e.detail.value; clear('price'); if (what === 'lost') $('#price').value = ''; show(); });
+$('#day-box').addEventListener('ui:change', e => { if (!e.detail.bad) setDay(e.detail.value); });
+$('#f').onsubmit = e => { e.preventDefault(); if ($('#day').getAttribute('aria-invalid') === 'true') return $('#day').focus(); if (calc().blank) { bad('price'); return $('#price').focus(); } done = true; show(); ui.settle($('#posted')); $('#h').focus(); scrollTo(0, 0); ui.say($('#p-t').textContent); };
+$('#undo').onclick = () => { done = false; show(); $('#go').focus(); ui.toast('Nothing is booked any more. The asset is back in the register'); };
+document.addEventListener('ui:state', () => { const s = ui.state; i = { 'part-of-a-set': 5, 'written-off': 3 }[s] || 0; what = { scrapped: 'scrapped', lost: 'lost' }[s] || 'sold'; done = s === 'recorded'; day = '2026-12-28'; clear('price'); clear('day');
+  $('#asset').value = i; $('#many').value = s === 'part-of-a-set' ? 4 : A[i][6]; $('#price').value = { 'no-price-yet': '', gain: '28,000.00', 'part-of-a-set': '1,200.00', 'written-off': '350.00', lost: '20,000.00' }[s] ?? '24,000.00'; $('#note').value = s === 'recorded' ? 'Marlow Street Motors, invoice 2218' : '';
+  document.querySelectorAll('#what button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === what)); show(); if (s === 'month-closed') queueMicrotask(() => { $('#day').value = '24 Nov 2026'; bad('day'); }); });
+</script>
+</body>
+</html>

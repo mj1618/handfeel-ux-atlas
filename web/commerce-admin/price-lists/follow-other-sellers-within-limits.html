@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow other sellers within your limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+.rule { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: end; padding: 16px 20px; background: var(--surface-2); border-radius: var(--r-lg); } .rule .ui-field { width: 190px; } .rule .n { width: 152px; } .rule .how { margin-left: auto; width: auto; }
+.t { width: 100%; border-collapse: collapse; } .t :is(th, td) { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; vertical-align: middle; } .t thead th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); border-bottom-color: var(--line-press); } .t :is(.c-n, .c-k, .c-w) { text-align: left; } .t .c-k { width: 32px; padding-left: 0; } .t tbody th { font-weight: var(--fw-medium); } .t .riv { color: var(--text-muted); white-space: nowrap; } .t .riv.is-low { color: var(--text); font-weight: var(--fw-strong); } .t .riv small { display: block; font-size: 12px; font-weight: var(--fw-regular); color: var(--text-muted); } .t .edge { border-left: 1px solid var(--line-press); padding-left: 16px; } .t .now, .t .new { white-space: nowrap; } .t .new b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .t .c-w { width: 24%; font-size: var(--fs-13); line-height: var(--lh-13); } .t tr.is-off .new b { color: var(--text-muted); font-weight: var(--fw-regular); }
+.riv s { font-weight: var(--fw-regular); }
+@media (max-width: 860px) { .rule { padding: 16px; } .rule .ui-field, .rule .n { flex: 1 1 130px; width: auto; min-width: 0; } .rule .how { margin-left: 0; flex-basis: 100%; } .rule .ui-field:first-child { flex-basis: 100%; } .rule .how .ui-segment { display: flex; } .rule .how button { flex: 1; } .t, .t tbody { display: block; } .t thead { display: none; } .t tr { display: grid; grid-template-columns: 32px repeat(3, minmax(0, 1fr)); gap: 6px 8px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; } .t :is(th, td) { padding: 0; border: 0; text-align: left; } .t .c-k { grid-row: 1 / 5; width: auto; } .t .c-n { grid-column: 2 / 4; } .t .new { grid-column: 4; grid-row: 1 / 3; text-align: right; } .t .now { grid-column: 2 / 4; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .t .now::before { content: 'Your price now '; } .t .riv { grid-row: 3; font-size: var(--fs-13); } .t .riv::before { content: attr(data-l); display: block; font-size: 12px; font-weight: var(--fw-regular); color: var(--text-muted); } .t .c-w { grid-column: 2 / -1; width: auto; } .t .c-w:empty { display: none; } .t .edge { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1">Follow other sellers</h1><p class="mute" id="sub">Prices per case, before GST. Looked up today at 6:00 am.</p></div><button class="ui-btn ui-btn--primary" type="button" id="go"></button></header>
+<div class="rule" role="group" aria-label="The rule">
+<div class="ui-field"><label class="ui-label" for="who">Follow</label><span class="ui-select"><select id="who"><option value="low">The cheapest seller</option><option value="mid">The average of all</option><option value="0">Cupline only</option></select></span></div>
+<div class="ui-field n"><label class="ui-label" for="by">and stay</label><div class="ui-control"><input class="ui-input ui-input--num" id="by" inputmode="decimal" value="1"><span class="ui-control__affix">% below</span></div></div>
+<div class="ui-field n"><label class="ui-label" for="floor">Keep at least</label><div class="ui-control"><input class="ui-input ui-input--num" id="floor" inputmode="decimal" value="25"><span class="ui-control__affix">% over cost</span></div></div>
+<div class="ui-field how"><span class="ui-label" id="hl">New prices</span><div class="ui-segment" id="mode" role="group" aria-labelledby="hl"><button type="button" data-value="ask" aria-pressed="true">Wait for my yes</button><button type="button" data-value="auto" aria-pressed="false">Go by themselves</button></div></div></div>
+<div class="ui-alert ui-alert--info" id="autobox" hidden><i data-ui-icon="refresh"></i><div class="ui-alert__body"><p class="ui-alert__title">Prices change every morning at 6:00 am</p><p id="autot"></p></div></div>
+<table class="t"><caption class="ui-sr">Your price beside those of three other sellers</caption><thead><tr><th class="c-k"><input class="ui-check" type="checkbox" id="every" aria-label="All changes"></th><th class="c-n">Product</th><th>Cupline</th><th>Brightpack</th><th>Northside Paper</th><th class="edge">Your price now</th><th>New price</th><th class="c-w">Why</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="small mute" id="foot"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (n) => ui.money(n), r2 = (n) => Math.round((n + 1e-9) * 100) / 100, st = ui.state, S = ['Cupline', 'Brightpack', 'Northside Paper'];
+// Pellrowe Supply, a wholesaler: price now, what it costs, then the three sellers: price, or null for not sold there, 'x' in front for sold out, and the age of the price in days
+const G = [['cup8', 'Paper cup, 8 oz, white', 84, 52, [81.5, 86, 88]], ['cup12', 'Paper cup, 12 oz, white', 96, 61, [97.5, 93.9, 99]], ['lid', 'Sip lid, fits 8 and 12 oz', 48, 27, [49, 52, 'x41']], ['cold', 'Clear cold cup, 16 oz', 118, 79, [96.5, 121, 119.5]], ['nap', 'Napkins, 1-ply, white', 36.5, 21, [36.9, 38, 37.5]], ['bag', 'Takeaway bag with handle', 64, 39, [66, 61.5, 63]], ['box', 'Cardboard lunch box, 750 ml', 72, 58, [71, 69.9, 74]], ['bean', 'House blend coffee beans, 1 kg', 29.5, 17.8, [null, null, null]], ['choc', 'Drinking chocolate powder, 2 kg', 34, 21.4, [33, 35.5, null]], ['tab', 'Coffee machine cleaning tablets', 39, 19.9, [44, 42, null]]].map(([id, name, now, cost, r]) => ({ id, name, now, cost, r, age: 0, on: true }));
+if (st === 'old-prices') { G.forEach((g) => { g.age = 6; }); $('sub').textContent = 'Prices per case, before GST. Last looked up on Tuesday 22 December.'; }
+let who = 'low', by = 1, floor = 25, mode = 'ask', done = null;
+/* one product: sold-out sellers and prices older than 3 days do not count; the limit wins over the rule */
+function work(g) { const use = g.age > 3 ? [] : g.r.map((p, i) => [p, i]).filter(([p, i]) => typeof p === 'number' && (who !== '0' || i === 0)); const min = Math.ceil(g.cost * (1 + floor / 100) * 20 - 1e-6) / 20; if (!use.length) return { p: g.now, min, ref: null, why: g.age > 3 ? 'Prices are 6 days old, so nothing changes' : g.r.every((x) => x === null) ? 'Nobody else sells it' : 'No price to follow' };
+  const low = use.reduce((a, b) => b[0] < a[0] ? b : a), base = who === 'mid' ? use.reduce((s, x) => s + x[0], 0) / use.length : low[0], want = Math.round(base * (1 - by / 100) * 20) / 20; const p = Math.max(want, min), name = who === 'mid' ? 'the average' : S[low[1]]; return { p, min, ref: who === 'mid' ? -1 : low[1], hit: want < min, why: want < min ? `Stops at your limit. ${name[0].toUpperCase()}${name.slice(1)} is at ${m(base)}` : r2(p - g.now) ? `${by}% below ${name}` : 'Already right' }; }
+function draw() { let n = 0, all = 0, hit = 0; const auto = mode === 'auto'; $('tb').innerHTML = G.map((g) => { const w = work(g), d = r2(w.p - g.now), ch = d !== 0; if (ch) { all++; n += g.on; } hit += !!w.hit; const sold = g.r.map((x, i) => typeof x === 'string' ? S[i] : '').filter(Boolean);
+    return `<tr class="${ch && g.on ? '' : 'is-off'}" data-id="${g.id}"><td class="c-k">${ch ? `<input class="ui-check" type="checkbox" ${g.on ? 'checked' : ''} aria-label="Change ${ui.escape(g.name)}">` : ''}</td><th scope="row" class="c-n">${ui.escape(g.name)}</th>${g.r.map((p, i) => `<td class="riv ${w.ref === i ? 'is-low' : ''}" data-l="${S[i]}">${p === null ? '–' : typeof p === 'string' ? `<s>${m(+p.slice(1))}</s><small>Sold out</small>` : m(p)}</td>`).join('')}<td class="edge now">${m(g.now)}</td><td class="new">${ch ? `<b>${m(w.p)}</b><br><span class="small mute">${d > 0 ? '+' : '−'}${m(Math.abs(d))}</span>` : '<span class="mute">Stays</span>'}</td><td class="c-w ${w.hit ? 'warn' : 'mute'}">${w.why}${sold.length && ch ? `. ${sold[0]} is sold out` : ''}</td></tr>`; }).join('');
+  const ev = $('every'); ev.checked = n > 0 && n === all; ev.indeterminate = n > 0 && n < all; ev.disabled = !all; $('go').textContent = auto ? 'Start' : n ? `Change ${n} ${n === 1 ? 'price' : 'prices'}` : 'Nothing to change'; $('go').disabled = !auto && !n; $('go').hidden = done === 'auto';
+  $('autobox').hidden = done !== 'auto'; $('autot').textContent = `First time tomorrow. Never below ${floor}% over cost. Unticked products stay as they are.`; $('foot').textContent = hit ? `${hit} ${hit === 1 ? 'product stops' : 'products stop'} at your limit, so ${hit === 1 ? 'it stays' : 'they stay'} dearer than the seller you follow.` : ''; }
+const num = (i, lo, hi) => { const n = parseFloat(i.value.replace(/[%\s]/g, '').replace(',', '.')), ok = n >= lo && n <= hi; i.setAttribute('aria-invalid', !ok); return ok ? n : null; };
+const reset = () => { done = null; };
+$('who').addEventListener('change', () => { who = $('who').value; reset(); draw(); }); $('by').addEventListener('input', () => { const n = num($('by'), 0, 50); if (n !== null) { by = n; reset(); draw(); } }); $('floor').addEventListener('input', () => { const n = num($('floor'), 0, 500); if (n !== null) { floor = n; reset(); draw(); } });
+$('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; reset(); draw(); });
+$('tb').addEventListener('change', (e) => { const id = e.target.closest('tr').dataset.id; G.find((g) => g.id === id).on = e.target.checked; draw(); $('tb').querySelector(`[data-id=${id}] input`)?.focus(); }); $('every').addEventListener('change', () => { const v = $('every').checked; G.forEach((g) => { if (r2(work(g).p - g.now)) g.on = v; }); draw(); });
+$('go').addEventListener('click', () => { if ([...document.querySelectorAll('.rule [aria-invalid=true]')].map((x) => x.focus()).length) return; if (mode === 'auto') { done = 'auto'; draw(); $('h').focus(); ui.toast('Prices now follow by themselves', { action: 'Undo', onAction() { done = null; draw(); } }); return; } const was = G.map((g) => g.now); let n = 0; G.forEach((g) => { const p = work(g).p; if (g.on && r2(p - g.now)) { g.now = p; n++; } }); draw(); $('h').focus(); ui.toast(`${n} ${n === 1 ? 'price' : 'prices'} changed for new orders`, { action: 'Undo', ms: 10000, onAction() { G.forEach((g, i) => { g.now = was[i]; }); draw(); } }); });
+if (st === 'by-themselves') { mode = 'auto'; done = 'auto'; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'auto')); } if (st === 'higher-limit') { floor = 55; $('floor').value = '55'; } if (st === 'nothing-to-change') G.forEach((g) => { g.now = work(g).p; });
+draw();
+</script>
+</body>
+</html>

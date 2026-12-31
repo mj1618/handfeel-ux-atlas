@@ -3,7 +3,7 @@
   "name": "Discounts and gift cards",
   "section": "commerce-admin",
   "job": "Set up a discount that does what you mean, and see what it costs.",
-  "summary": "A form, a list of sale prices, a test basket, a calendar, single-use codes, gift cards, and a check on past orders.",
+  "summary": "A form, sale prices, a test basket, a calendar, codes, gift cards, happy hours, and a check on past orders.",
   "usefulness": 56,
   "aka": [
     "coupon editor",
@@ -17,7 +17,13 @@
     "coupon generator",
     "gift card admin",
     "store credit",
-    "offer builder"
+    "offer builder",
+    "happy hour",
+    "timed prices",
+    "time-based pricing",
+    "off-peak price",
+    "happy hour rules",
+    "daypart pricing"
   ],
   "tags": [
     "shop",
@@ -65,6 +71,11 @@
       "if": "Margins are thin, or nobody knows how large the discount should be",
       "use": "past-order-check",
       "because": "It runs the discount over your own past orders and shows what you would have kept."
+    },
+    {
+      "if": "The same products are cheaper at the same hours each week",
+      "use": "cheaper-at-set-hours",
+      "because": "You mark the hours once, and the till changes the prices and back."
     }
   ],
   "compare": {
@@ -132,6 +143,14 @@
         "One idea",
         "Works, long page",
         "High: needs costs and orders"
+      ],
+      "cheaper-at-set-hours": [
+        "The hours of a week",
+        "Marks prices below cost",
+        "Not needed",
+        "One offer, many products",
+        "Good, lists instead of dragging",
+        "Medium: the till must know"
       ]
     }
   },
@@ -144,7 +163,8 @@
     "A link that puts the code into the basket, or a QR code to print",
     "Tiers: 10% from $100, 15% from $200, as rows in the form",
     "Own codes pasted in or uploaded from a file, beside the generator",
-    "Notes on each promotion for the team"
+    "Notes on each promotion for the team",
+    "Hours that run past midnight, shown on the day they started"
   ],
   "pitfalls": [
     "Not saying what happens when two offers meet. Say it in the form, and say who wins.",
@@ -158,7 +178,8 @@
     "Crossing out a price that was never really charged. In the EU it has to be the lowest of the last 30 days.",
     "Short codes that can be guessed, or characters that look the same, such as 0 and O.",
     "Changing a gift card balance without keeping who, when and why.",
-    "Deleting old discounts. Orders still refer to them, so end them."
+    "Deleting old discounts. Orders still refer to them, so end them.",
+    "A happy hour that says nothing about bills opened before it ended."
   ],
   "usedIn": [
     "shop-orders-screen"
@@ -172,7 +193,9 @@
     "baskets",
     "date-ranges",
     "number-fields",
-    "data-tables"
+    "data-tables",
+    "till-setup",
+    "food-menus"
   ],
   "sources": [
     {
@@ -326,6 +349,15 @@
       "publisher": "Shopify",
       "howUsed": "A price reduction is measured from the lowest price of the last 30 days. Basis for the note about an earlier price.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to set up promotions in Clock POS",
+      "url": "https://support.clock-software.com/en/support/solutions/articles/9000178449-promotions",
+      "product": "Clock POS",
+      "publisher": "Clock Software",
+      "howUsed": "Promotions by weekday and hour that switch prices without staff, and the lowest price when two overlap.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1147,6 +1179,118 @@
       "width": "full",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "id": "cheaper-at-set-hours",
+      "name": "Cheaper at set hours (happy hour)",
+      "usefulness": 36,
+      "idea": "Mark hours on a week and tick products; the till changes their prices by itself.",
+      "bestFor": "Bars, cafes, gyms, courts and shops with quiet hours every week",
+      "avoidWhen": "One sale with a start and an end date: use the discount form",
+      "tradeoffs": {
+        "gains": [
+          "The week shows at a glance when it is cheaper",
+          "Nobody has to switch prices by hand",
+          "Open bills have a rule, so there is no quarrel at the till"
+        ],
+        "costs": [
+          "Needs a till that knows the time",
+          "Hours past midnight need care",
+          "Some places limit cheap alcohol by law"
+        ]
+      },
+      "seenIn": [
+        "Square (discount schedule with days of the week and times)",
+        "Clock POS (promotions with start time, end time and weekdays, prices set per item)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A sentence that says how many products are cheaper, and when",
+          "A week: seven days across, hours from 11 am to 11 pm down, marked hours as blocks with their times",
+          "Under it the marked block as controls: seven day buttons, from, to, Remove, and Add other hours",
+          "A list of products with tick, normal price and happy hour price, and one field “Take off” for all",
+          "Three choices for a bill that is still open when the hour ends, with an example in numbers",
+          "The till at a time you choose: day, a slider and the price of each product"
+        ],
+        "flow": [
+          "Drag over the week to mark hours, or press Add other hours",
+          "Press a block and change its days or times",
+          "Tick the products and type a percentage, or a price for one of them",
+          "Choose what counts for open bills",
+          "Move the slider past the end of the hour and watch the prices go back",
+          "Press Save"
+        ],
+        "behaviour": [
+          "Steps of 30 minutes. A block may cover several days",
+          "Two blocks that overlap count once",
+          "A percentage is rounded to 50 cents. Typing it again replaces own prices",
+          "The end does not belong to it: at 6:00 pm the normal price counts",
+          "Open bills: the price at the time of ordering (default), the same with 10 minutes’ grace, or the price at the time of paying",
+          "A price below cost is allowed but marked",
+          "Removing hours has Undo"
+        ],
+        "states": [
+          "Default: Monday to Friday, 4 to 6 pm",
+          "two-times: another block at the weekend",
+          "after-the-end: the till five minutes after it ended",
+          "price-when-paying: the example shows the normal price",
+          "below-cost: marked products",
+          "no-hours: an empty week"
+        ],
+        "keyboard": [
+          "Tab: blocks, day buttons, from, to, then the products",
+          "Space: switches a day on and off",
+          "Arrow keys on the slider: 5 minutes at a time"
+        ],
+        "phone": "The week stays as a small picture. Hours are changed with the day buttons and two lists, never by dragging.",
+        "a11y": [
+          "Each block is a button with its days and times as name",
+          "Everything that dragging does, the day buttons and lists do too",
+          "The sentence at the top is announced after a change"
+        ],
+        "copy": [
+          "“4 products are cheaper Monday to Friday, 4 pm to 6 pm.”",
+          "“House wine ordered at 5:55 pm and paid at 6:40 pm costs $7.50.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Day buttons and two time lists under a small week"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The till shows both prices during the hour, and only the normal one after it"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The board over the bar changes with the till and says until when"
+        }
+      ],
+      "alternatives": [
+        "discount-form",
+        "promotion-calendar",
+        "food-menus",
+        "rule-builders"
+      ],
+      "states": [
+        "default",
+        "two-times",
+        "after-the-end",
+        "price-when-paying",
+        "below-cost",
+        "no-hours"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking"
       ]
     }
   ],

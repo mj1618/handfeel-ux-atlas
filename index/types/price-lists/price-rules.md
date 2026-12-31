@@ -3,7 +3,7 @@
 
 Rules such as "Cafes, cups, from 10 cases: 14% off"; the first one that fits wins.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large ranges, and prices that depend on who, what, how many and when together.
@@ -79,4 +79,5 @@ The price goes under the rule, switch and menu stay on the right. The dialog com
 - [Price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-check.md): Pick customer, product, cases and date; see the price and why it is that one.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
+- Alternative to [Follow other sellers within your limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/follow-other-sellers-within-limits.md): Prices of other sellers beside yours, a rule such as 1% below the cheapest, and a floor it never passes.
 - Alternative to [Main settings with exceptions per region](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/main-settings-with-region-exceptions.md) in Becoming a seller: Regions follow the main settings; what you change for one is marked as its own.

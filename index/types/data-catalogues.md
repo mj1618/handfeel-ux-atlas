@@ -4,7 +4,7 @@
 Find the right data, see what it means and if it can be trusted, and ask to use it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: data catalog, data catalogue, data portal, dataset search, open data portal, data discovery, table documentation, dataset card, dataset page, about this dataset, data lineage, where data comes from, upstream and downstream, impact analysis, data quality tests, expectations, freshness, data observability, data access request, ask for a table, data governance.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: data catalog, data catalogue, data portal, dataset search, open data portal, data discovery, table documentation, dataset card, dataset page, about this dataset, data lineage, where data comes from, upstream and downstream, impact analysis, data quality tests, expectations, freshness, data observability, data access request, ask for a table, data governance, data quality scorecard, data quality dashboard, data health score, completeness and freshness, data profiling.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a table will change, or a figure looks wrong: **Lineage graph** (`lineage-graph`). It shows what is touched and whom to tell.
 - If wrong or late data must be noticed before others see it: **Data quality checks list** (`data-quality-checks`). Failed rules stand on top, in words, with their history.
 - If some data holds names, pay or other private things: **Data access request** (`access-request`). A reason, an end date and the right person, or a smaller part at once.
+- If there are many tables and you must choose which to repair first: **Data quality score by table** (`quality-score-by-table`). One score per table puts them in order, and says which kind of fault it is.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Lineage graph | What does it touch? | Data team | The filled box and lit lines | Nothing, if read from code | A list instead | High: finding the links |
 | Dataset preview and download | What is in it? | People who need a file | The rows and their bars | Almost nothing | Fair, scrolls sideways | Medium: counting all rows |
 | Browse data by topic | Where do I start? | Newcomers | The topics | Topics and one recommendation | Good | Low |
+| Data quality score by table | What do we repair first? | Data team, owners | The lowest score | Checks and limits | Good, a block per table | High: checks for each table |
 
 ## Options
 
@@ -66,6 +68,11 @@ See the rows at once. Bars over each column filter them, then download what is l
 Choose a topic. It names the one dataset to start with and says what the words mean. Best for: People outside the data team, and anybody in their first weeks. Avoid when: People know the table they want. Give them search.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/browse-by-topic.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/previews/browse-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/previews/browse-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/browse-by-topic.html)
 
+### 8. Data quality score by table (`quality-score-by-table`)
+
+One score for each table, split into missing, late, double and wrong, with the rows behind it. Best for: Teams that look after many tables and must choose what to repair first. Avoid when: You have five tables. The list of failed checks is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/quality-score-by-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/previews/quality-score-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/previews/quality-score-by-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/data-catalogues/quality-score-by-table.html)
+
 ## Pitfalls
 
 - A badge on everything that is fine. Mark only what is late, unchecked or replaced.
@@ -79,6 +86,6 @@ Choose a topic. It names the one dataset to start with and says what the words m
 
 ## Often used with it
 
-[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md), [Where the figures come from](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md)
+[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md), [Where the figures come from](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=data-catalogues. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues.json

@@ -3,7 +3,7 @@
 
 The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look before paying, the month end, and owners who ask whether the money will last.

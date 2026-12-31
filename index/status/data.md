@@ -206,8 +206,8 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Number in words or pictures `number-in-words` | element | 23 | built | `numbers-as-text` | 1 of 1 | Other ways to understand an amount |
 | List that moves as it changes `animated-list` (for show) | component | 22 | mapped |  | 0 of 5 | Rows slide in, out and to their new place |
 | Facts that need care `care-facts` | component | 22 | built | `patient-lists` | 1 of 1 | Short list of facts that need care on a thing |
-| Values with from and to dates `dated-values-table` | component | 22 | mapped |  | 0 of 3 | One fact over time, such as job, price or address: which value held in which period |
-| Link to a file or folder `file-link-shortcut` | element | 22 | mapped |  | 0 of 0 | An entry that points elsewhere, with a way to its target and a sign when broken |
+| Values with from and to dates `dated-values-table` | component | 22 | built | `change-history` | 1 of 4 | One fact over time, such as job, price or address: which value held in which period |
+| Link to a file or folder `file-link-shortcut` | element | 22 | built | `file-managers` | 1 of 1 | An entry that points elsewhere, with a way to its target and a sign when broken |
 | Formula error help `formula-check` | component | 22 | mapped |  | 0 of 3 | Says why a formula fails and shows where its values come from |
 | Import match and overlay rules `import-overlay-rules` | screen | 22 | mapped |  | 0 of 2 | How incoming records find their twin, and which fields may replace what is there |
 | Include and exclude tag filter `include-exclude-tag-filter` | component | 22 | mapped |  | 0 of 3 | Each tag can be wanted, unwanted or ignored in one list |

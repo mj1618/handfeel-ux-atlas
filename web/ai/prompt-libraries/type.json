@@ -3,7 +3,7 @@
   "name": "Prompt libraries and playgrounds",
   "section": "ai",
   "job": "Try, keep and share the prompts that work.",
-  "summary": "Save prompts with blanks, start them from a chat or an item, test, compare and version them, let them run by themselves.",
+  "summary": "Save prompts with blanks, start them in a chat, on an item or in a page, test, compare, version and schedule them.",
   "usefulness": 43,
   "aka": [
     "prompt library",
@@ -37,7 +37,13 @@
     "prompt registry",
     "prompt release label",
     "prompt A/B test",
-    "prompt rollback"
+    "prompt rollback",
+    "prompt block",
+    "prompt block in a document",
+    "prompt button in a page",
+    "runnable prompt",
+    "ask about this page",
+    "chat about this page"
   ],
   "tags": [
     "ai",
@@ -49,7 +55,8 @@
     "comparison",
     "schedule",
     "sharing",
-    "slash command"
+    "slash command",
+    "document"
   ],
   "decide": [
     {
@@ -101,6 +108,11 @@
       "if": "A prompt works inside a product, and a bad change has to be taken back in seconds",
       "use": "prompt-versions",
       "because": "One version is live, the difference is shown, and going back is one press."
+    },
+    {
+      "if": "Many people open the same document with the same question",
+      "use": "prompt-button-in-a-page",
+      "because": "The author leaves the prompt in the page, and it already knows the page."
     }
   ],
   "compare": {
@@ -192,6 +204,14 @@
         "Yes, with shared traffic",
         "Good for looking and going back",
         "Medium: versions, labels, word differences"
+      ],
+      "prompt-button-in-a-page": [
+        "Ask about this page",
+        "Authors write, readers press",
+        "Press it in the page",
+        "No, but Try it",
+        "Good, chat as a sheet",
+        "Medium: block, chat, page access"
       ]
     }
   },
@@ -210,7 +230,8 @@
     "A schedule in a time zone nobody named",
     "A scheduled task sends or changes something by itself on its first run. Let people try it once",
     "Results that say nothing new every day. Offer “only when there is something”",
-    "Saving a prompt puts it live at once. Keep saving and going live apart"
+    "Saving a prompt puts it live at once. Keep saving and going live apart",
+    "A ready prompt in a page that does not show its words. Readers do not know what they are sending"
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -229,7 +250,8 @@
     "buttons",
     "record-pages",
     "experiments-rollouts",
-    "releases"
+    "releases",
+    "text-editors"
   ],
   "sources": [
     {
@@ -351,6 +373,22 @@
       "url": "https://docs.promptlayer.com/features/prompt-registry/dynamic-release-labels",
       "publisher": "PromptLayer",
       "howUsed": "Shares of the traffic add up to 100%.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Work with pages",
+      "url": "https://learn.chatgpt.com/docs/space/pages.md",
+      "publisher": "OpenAI",
+      "howUsed": "A Prompt block added from the / menu holds a request, and readers start a chat with it. Basis for prompt-button-in-a-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create & use buttons in Notion",
+      "url": "https://www.notion.com/help/buttons",
+      "publisher": "Notion",
+      "howUsed": "Buttons in a page that readers press, inserted with /. Used for prompt-button-in-a-page.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1459,6 +1497,112 @@
       "apps": [
         "any",
         "support"
+      ]
+    },
+    {
+      "id": "prompt-button-in-a-page",
+      "name": "Ready prompt inside a page",
+      "usefulness": 33,
+      "idea": "The author puts a prompt in the document. One press starts a chat that knows the page.",
+      "bestFor": "Plans, handbooks and reports that many people open with the same questions.",
+      "avoidWhen": "The prompt is needed everywhere. Then it belongs in the library.",
+      "tradeoffs": {
+        "gains": [
+          "The prompt stands where the question comes up",
+          "Nobody has to describe the page",
+          "Readers see the words and may change them"
+        ],
+        "costs": [
+          "The author has to keep it right when the page changes",
+          "Too many of them turn a page into a menu"
+        ]
+      },
+      "seenIn": [
+        "ChatGPT pages (Prompt block)",
+        "Notion (buttons, inserted with /)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the page: a block with the words of the prompt, Ask the AI, Change the words",
+          "Beside the page: the chat, headed with the page it reads, the prompt as first message, the answer with Copy, a field for the next question",
+          "While editing: the words in a field, a tick “Readers may change the words”, Try it, remove",
+          "At the end of the page while editing: a line where / opens the list of blocks, Prompt first"
+        ],
+        "flow": [
+          "Reader: press Ask the AI. The chat opens beside the page and answers from it",
+          "Or Change the words first: a field with the text, Ask the AI, Cancel",
+          "Go on asking in the chat. Close it, and the page is as before",
+          "Author: Edit page, type / and choose Prompt, write the words, try it, Done"
+        ],
+        "behaviour": [
+          "The press sends the words as they stand. Nothing hidden is added except the page",
+          "The answer uses the page as it is now, not as it was when the prompt was written",
+          "A reader’s version counts once and changes nothing for others",
+          "A new press starts a new chat",
+          "An empty prompt is taken away when editing ends",
+          "If the page says nothing about it, the AI says so and names who wrote the page",
+          "Readers without access to the AI see the words, without the button"
+        ],
+        "states": [
+          "Default: page with two prompts",
+          "The words being changed",
+          "Answered, chat beside the page",
+          "No answer came",
+          "Editing the page",
+          "The insert menu"
+        ],
+        "keyboard": [
+          "Enter on Ask the AI: start. The focus goes to the chat",
+          "Escape: close the chat, back to the button",
+          "/ then letters, Enter: insert a block"
+        ],
+        "phone": "The chat comes up from the bottom and leaves the title of the page visible. Closing it returns to the same place.",
+        "a11y": [
+          "The button follows the words it sends",
+          "The answer is announced",
+          "Closing gives the focus back to the button that was pressed"
+        ],
+        "copy": [
+          "Write it as the reader would ask: “List what is still open in this plan, with who decides and by when.”",
+          "“Your version, only for this once”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same block, the chat as a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Page and chat side by side in landscape"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What is still open here?” while the page is on the screen"
+        }
+      ],
+      "alternatives": [
+        "prompt-libraries/jobs-that-suit-the-item",
+        "prompt-libraries/slash-prompts",
+        "prompt-libraries/team-prompt-library"
+      ],
+      "states": [
+        "default",
+        "change-the-words",
+        "answered",
+        "no-answer",
+        "writing-the-page",
+        "insert-menu"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "content",
+        "any"
       ]
     }
   ]

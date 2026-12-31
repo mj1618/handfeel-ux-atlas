@@ -3,7 +3,7 @@
 
 Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Page builders, theme editors, email editors and every tool where the layout can change

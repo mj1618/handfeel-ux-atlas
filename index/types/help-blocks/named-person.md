@@ -3,7 +3,7 @@
 
 The person who looks after you, with picture, hours and who stands in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, agencies, insurers, business plans: where each customer has one contact
@@ -81,3 +81,4 @@ The card fills the width, labels above values, buttons below each other. The num
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Personal note before you start](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/personal-note-before-you-start.md): A short note with a face says what is coming, how long it takes and what to have ready.

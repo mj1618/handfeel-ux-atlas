@@ -4,7 +4,7 @@
 Change how one layer of a picture looks or mixes with those below, and take it back at any time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: layer styles, layer effects dialog, drop shadow settings, shadow glow stroke, adjustment layer, fill or filter layer, filter layer, blend mode picker, blending modes, transfer modes, multiply screen overlay, fx panel, non-destructive editing.
+7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: layer styles, layer effects dialog, drop shadow settings, shadow glow stroke, adjustment layer, fill or filter layer, filter layer, blend mode picker, blending modes, transfer modes, multiply screen overlay, fx panel, non-destructive editing, layer mask, transparency mask, mask thumbnail, mask overlay, show mask, reveal and hide brush, clipping mask, masking.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,12 +15,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people know the names of blend modes, or space is short: **Blend mode menu with preview** (`blend-mode-menu`). One small button, and pointing at a name shows it in the real picture.
 - If most people only want the thing to stand out: **Ready-made shadows and outlines** (`effect-presets`). They choose by look, and one slider makes it stronger or weaker.
 - If people do not know what Multiply does, or work with a finger: **Blend modes as thumbnails** (`blend-mode-thumbnails`). All results can be seen side by side, without pointing at each.
+- If only a part of a layer should show, or an adjustment should spare something: **Layer mask with a brush** (`layer-mask`). You paint it away and back, soft or hard, and the picture stays whole.
 
 ## Compare
 
 | Option | What it changes | You choose by | See it before choosing | Take it back | Room it needs | For newcomers |
 |---|---|---|---|---|---|---|
 | Effects list in the side panel | Edges of one layer | Name, then sliders | Changes at once | Eye or cross per effect | A side panel | Good |
+| Layer mask with a brush | Where a layer shows | Painting | Changes at once | Paint it back, or remove | A second picture per row | Needs a short try |
 | Layer effects dialog | Edges of one layer | Tick, then sliders | Live, with a Preview tick | Cancel drops everything | A window over the picture | Fair, many settings |
 | Adjustment layer | Colours of all layers below | Name, then sliders | Changes at once | Hide, move or remove it | A row in the stack | Needs the idea of layers |
 | Blend mode menu with preview | How a layer mixes | Name | While pointing | Leave the menu | One button | Hard names, preview helps |
@@ -34,27 +36,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Add a shadow, glow or outline as a row; hide, change or remove each one. Best for: Web editors for designs, banners, slides and product pictures. The default. Avoid when: People only ever need one plain shadow: give them ready-made looks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/effects-list-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effects-list-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effects-list-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/effects-list-panel.html)
 
-### 2. Layer effects dialog (`layer-effects-dialog`)
+### 2. Layer mask with a brush (`layer-mask`)
+
+Paint a part of a layer away and back again. Nothing is deleted, a small picture shows the mask. Best for: Photo, banner and design editors where only a part of a layer should show. Avoid when: The thing should go for good, or a simple shape is enough: crop it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/layer-mask.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/layer-mask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/layer-mask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/layer-mask.html)
+
+### 3. Layer effects dialog (`layer-effects-dialog`)
 
 One window with a tick for each effect and its settings; OK keeps it, Cancel drops it. Best for: Photo editors, and people who set several effects together until it looks right. Avoid when: The screen is small, or effects are changed often in passing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/layer-effects-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/layer-effects-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/layer-effects-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/layer-effects-dialog.html)
 
-### 3. Adjustment layer (`adjustment-layer`)
+### 4. Adjustment layer (`adjustment-layer`)
 
 A colour change as its own row in the stack: it changes all below it and can be moved or hidden. Best for: Photo and banner editors with layers, and any change that must stay changeable for weeks. Avoid when: The picture has only one layer: use sliders on the photo itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/adjustment-layer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/adjustment-layer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/adjustment-layer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/adjustment-layer.html)
 
-### 4. Blend mode menu with preview (`blend-mode-menu`)
+### 5. Blend mode menu with preview (`blend-mode-menu`)
 
 Point at a name in the menu and the picture shows it; click to keep it. Best for: Editors for people who know the names, and wherever one button must be enough. Avoid when: Most people work with a finger, or have never heard of Multiply.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/blend-mode-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/blend-mode-menu.html)
 
-### 5. Ready-made shadows and outlines (`effect-presets`)
+### 6. Ready-made shadows and outlines (`effect-presets`)
 
 Pick a finished look, such as Soft shadow or Sticker, and set how strong it is. Best for: Apps for everybody: shop pictures, posts, cards, thumbnails, slides. Avoid when: Designers need an exact shadow from a design system.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/effect-presets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effect-presets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/effect-presets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/effect-presets.html)
 
-### 6. Blend modes as thumbnails (`blend-mode-thumbnails`)
+### 7. Blend modes as thumbnails (`blend-mode-thumbnails`)
 
 New idea, not seen in a product yet. All sixteen modes at once, each as a small version of your own picture. Best for: People who choose by eye, touch screens, and learning what the modes do. Avoid when: Space is short, or documents are so large that sixteen previews take seconds.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects/blend-mode-thumbnails.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/previews/blend-mode-thumbnails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/layer-effects/blend-mode-thumbnails.html)
@@ -69,6 +76,7 @@ New idea, not seen in a product yet. All sixteen modes at once, each as a small 
 - An adjustment that seems to do nothing, because it lies at the bottom or is hidden. Say so where its settings are.
 - Sliders without a figure. People need to repeat the same shadow elsewhere.
 - Undo that goes back every pixel of a slider. One drag is one step.
+- No sign whether the brush is on the picture or on the mask. Frame the small picture that is being painted.
 
 ## Often used with it
 

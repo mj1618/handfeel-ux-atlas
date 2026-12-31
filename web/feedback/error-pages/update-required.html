@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update required to go on</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul, dl { margin: 0; } h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } p { text-wrap: pretty; }
+  .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .err { width: min(696px, 100% - 64px); margin: 0 auto; padding: 72px 0 var(--sp-12); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); min-height: 420px; align-content: start; box-sizing: border-box; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .cmp { border-top: 1px solid var(--line); } .cmp > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); justify-content: start; gap: var(--sp-4); } .cmp dt { color: var(--text-muted); } .cmp dd { text-align: left; }
+  .flat { padding: 0; list-style: none; border-top: 1px solid var(--line); } .flat li { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); } .flat .ui-two { flex: 1; min-width: 0; }
+  .is-stopped :is(.ui-navbar__links, .ui-navbar__end) { display: none; } #strip .ui-banner { flex-wrap: wrap; } #strip p { flex: 1 1 260px; } .ways { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); width: min(696px, 100% - 32px); margin: 0 auto; padding: var(--sp-4) 0 var(--sp-6); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .err { width: calc(100% - 32px); padding: var(--sp-8) 0; } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn { flex: 1 1 100%; } .cmp > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .try .ui-segment { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; } #strip .ui-btn:not(.ui-btn--icon) { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harrow Accounts</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" aria-current="page">Invoices</a><a class="ui-tab" href="#x">Customers</a><a class="ui-tab" href="#x">Bills</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--xs ui-avatar--2" role="img" aria-label="Priya Nair">PN</span></div></header>
+<div class="ui-topbar"><span class="ui-truncate" style="padding-inline:8px">Harrow Accounts</span></div>
+<div id="strip"></div>
+<main class="err" id="m"></main>
+<div class="try"><span id="try-l">How strict:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="how"><button type="button" aria-pressed="true" data-value="stop">Stops at once</button><button type="button" aria-pressed="false" data-value="date">Free until a date</button><button type="button" aria-pressed="false" data-value="read">Only reading works</button></span></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const L = [['Harbour Bakery', 'Draft, changed 9:12 am', 1850], ['Okafor and Daughters', 'INV-2048, sent today', 386.1], ['Riverside Property Management and Maintenance Group', 'INV-2047, sent 22 December', 7425], ['Bellbird Primary School', 'INV-2045, <span style="color:var(--bad)">overdue since 23 December</span>', 4290]];
+  const head = (h, p) => `<div><h1 tabindex="-1" id="t">${h}</h1><p class="lead">${p}</p></div>`, facts = (r) => `<dl class="ui-dl ui-dl--rows cmp">${r.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const list = (read) => `<div class="ui-spread"><h1 tabindex="-1" id="t">Invoices</h1><button class="ui-btn${mode === 'date' ? '' : read ? '' : ' ui-btn--primary'}" id="new"${read ? ' disabled aria-describedby="no-new"' : ''}><i data-ui-icon="plus"></i>New invoice</button></div>${read ? '<p class="fine" id="no-new">New invoices and changes are off until you update.</p>' : ''}<ul class="flat" role="list">${L.map(([a, b, c]) => `<li><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-num">${ui.money(c)}</span></li>`).join('')}</ul>`;
+  const V = {
+    stop: () => head('Update Harrow Accounts to go on', 'Your version still uses last year’s payroll rules, so what you save now could be wrong.') + '<div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="update">Update now</button></div><p class="fine" style="margin-top:8px">About 1 minute, 48 MB. You stay signed in.</p></div>' + facts([['You have', 'Version 4.2, from March 2026'], ['You need', 'Version 5.0 or newer'], ['Your work', 'All safe, with the draft to Harbour Bakery you had open']]) + '<div class="ways"><h2>Cannot update now?</h2><p><button class="ui-btn ui-btn--link" data-do="web">Go on in the browser</button></p><p><button class="ui-btn ui-btn--link" data-do="cannot">The update does not work</button></p></div>',
+    date: () => list(), read: () => list(1), done: () => list(),
+    updating: () => head('Updating to version 5.0', 'Your draft to Harbour Bakery opens again when it is done.') + '<div><progress class="ui-progress ui-progress--thick" max="48" value="0" id="bar" aria-label="Update"></progress><p class="fine" id="bar-t" style="margin-top:8px">Getting it: 0 of 48 MB</p></div>',
+    cannot: () => head('This computer cannot run version 5.0', 'It needs a system from 2022 or newer. This one is from 2019. Nothing is lost.') + '<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="web">Go on in the browser</button><button class="ui-btn ui-btn--lg" data-do="back">Back</button></div>' + facts([['In the browser', 'Everything works but the receipt scanner'], ['Your company', 'If somebody looks after your computer, ask them for Harrow Accounts 5.0'], ['Help', '(08) 5550 0142, weekdays 9 am to 5 pm']]) };
+  const STRIP = { date: '<div class="ui-banner"><p><b>Update by Friday 15 January.</b> After that this version stops, because the payroll rules change.</p><button class="ui-btn ui-btn--primary ui-btn--sm" data-do="update">Update now</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="later">Tomorrow</button></div>', read: '<div class="ui-banner"><p><b>You can look, but not change anything.</b> This version uses last year’s payroll rules.</p><button class="ui-btn ui-btn--primary ui-btn--sm" data-do="update">Update now</button></div>' };
+  let mode, kind = 'stop', timer, strip;
+  function view(k, focus) { clearInterval(timer); mode = k; if (['stop', 'date', 'read'].includes(k)) { kind = k; strip = true; } $('strip').innerHTML = strip && STRIP[k] || ''; $('m').innerHTML = V[k](); document.body.classList.toggle('is-stopped', ['stop', 'updating', 'cannot'].includes(k));
+    document.querySelectorAll('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); if (focus) { $('t').focus(); ui.settle($('m')); }
+    if (k === 'updating') { let n = 0; const still = ui.state === 'updating'; const step = () => { n = Math.min(48, n + 3); $('bar').value = n; $('bar-t').textContent = n < 48 ? `Getting it: ${n} of 48 MB` : 'Starting again'; if (n >= 48) { clearInterval(timer); timer = setTimeout(() => { view('done', true); ui.toast('You have version 5.0 now', { kind: 'good' }); }, 900); } }; if (still && !focus) { n = 27; step(); } else timer = setInterval(step, 160); } }
+  document.addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do; if (e.target.closest('#new')) ui.toast('Opens a new invoice'); if (!k) return;
+    if (k === 'update') view('updating', true); if (k === 'cannot') view('cannot', true); if (k === 'back') view(kind, true); if (k === 'web') ui.toast('Opens harrow.example with your draft'); if (k === 'later') { $('strip').innerHTML = ''; strip = false; $('t').focus(); ui.toast('We remind you tomorrow. 18 days left.'); } });
+  $('how').addEventListener('ui:change', (e) => view(e.detail.value));
+  document.addEventListener('ui:state', () => { kind = 'stop'; view({ 'until-a-date': 'date', 'only-reading': 'read', updating: 'updating', 'cannot-update': 'cannot', updated: 'done' }[ui.state] || 'stop'); });
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   "id": "usage-cost-reports",
   "name": "Cloud and AI cost reports",
   "section": "billing",
-  "job": "Find out which team, service or AI model costs the most and what the month will come to.",
-  "summary": "Cost explorer, what changed, forecast for the next bill, AI use by model and AI cost by person.",
+  "job": "Find out what costs the most, whether it is a team, a service, an AI model or an hour, and what it will come to.",
+  "summary": "Cost explorer, what changed, next bill, yearly commitment, AI cost by model and person, power by hour and price.",
   "usefulness": 34,
   "aka": [
     "cloud cost explorer",
@@ -20,14 +20,30 @@
     "AI spend",
     "AI usage analytics",
     "cost anomaly",
-    "burn rate"
+    "burn rate",
+    "committed spend",
+    "commitment tracker",
+    "contract burn-down",
+    "burn-down of a commitment",
+    "prepaid commitment",
+    "minimum spend",
+    "drawdown",
+    "energy use chart",
+    "energy dashboard",
+    "electricity use by hour",
+    "smart meter page",
+    "time-of-use rates",
+    "peak and off-peak",
+    "load shifting"
   ],
   "tags": [
     "costs",
     "cloud",
     "ai",
     "report",
-    "admin"
+    "admin",
+    "commitment",
+    "energy"
   ],
   "decide": [
     {
@@ -54,6 +70,16 @@
       "if": "AI cost depends on how single people work",
       "use": "ai-cost-by-person",
       "because": "It leads from the person to the few tasks that cost the most, which is what can be changed."
+    },
+    {
+      "if": "A sum is promised or prepaid for the whole year",
+      "use": "yearly-commitment-burn-down",
+      "because": "It says months ahead whether money will be lost or the contract runs dry, and what would close the gap."
+    },
+    {
+      "if": "The price changes with the hour, as with electricity",
+      "use": "power-by-hour-and-price",
+      "because": "The hour is what can be changed. It shows what falls into dear times and what a later start saves."
     }
   ],
   "compare": {
@@ -99,6 +125,20 @@
         "Admins of AI tools",
         "Very good, list then page",
         "Medium: names of tasks"
+      ],
+      "yearly-commitment-burn-down": [
+        "Will we use what we promised?",
+        "What would be lost",
+        "Finance and contract owners",
+        "Very good",
+        "Medium: what counts"
+      ],
+      "power-by-hour-and-price": [
+        "When is it dear?",
+        "Bars over price bands",
+        "Homes, shops, warehouses",
+        "Good, 24 thin bars",
+        "High: a meter per device"
       ]
     }
   },
@@ -109,7 +149,8 @@
     "Money before or after discounts and tax",
     "Shares in percent beside or in place of the change",
     "A saved view and a weekly email of any of these",
-    "Number of groups before the rest becomes Other: 5 or 6"
+    "Number of groups before the rest becomes Other: 5 or 6",
+    "Two, three or 48 prices a day behind the hours"
   ],
   "pitfalls": [
     "Comparing 16 days with a whole month. Compare the same number of days.",
@@ -122,7 +163,9 @@
     "Tokens without cost. People cannot tell whether 480M is much.",
     "Adding fresh and cached tokens without saying so, as they cost very different amounts.",
     "Turning people into a ranking. Show tasks, and leave names out for those who do not need them.",
-    "Every rise in red, also the wanted ones. Let people mark a change as expected."
+    "Every rise in red, also the wanted ones. Let people mark a change as expected.",
+    "A commitment shown only as a percentage used. Without the time that has passed nobody knows whether that is good.",
+    "Hourly power bars without the price behind them. The largest bar is not always the dearest."
   ],
   "usedIn": [
     "billing-pages",
@@ -135,7 +178,8 @@
     "budgets-forecasts",
     "chart-controls",
     "assistant-reports",
-    "ai-settings"
+    "ai-settings",
+    "approvals"
   ],
   "sources": [
     {
@@ -191,6 +235,46 @@
       "url": "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans",
       "publisher": "Anthropic",
       "howUsed": "Spend by model, top spenders and an export per person and model, one day behind. Basis for ai-cost-by-person.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Track your Azure consumption commitment",
+      "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/benefits/macc/track-consumption-commitment",
+      "publisher": "Microsoft",
+      "howUsed": "Start and end, remaining sum, status, and the events that counted towards it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Exploring overall cost",
+      "url": "https://docs.snowflake.com/en/user-guide/cost-exploring-overall",
+      "publisher": "Snowflake",
+      "howUsed": "Remaining balance of the contract, use added up since its start, spending by month.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Energy dashboard cards",
+      "url": "https://www.home-assistant.io/dashboards/energy/",
+      "publisher": "Home Assistant",
+      "howUsed": "Use by hour with cost, devices as a stacked graph, the rest shown as untracked.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Agile Octopus",
+      "url": "https://octopus.energy/smart/agile/",
+      "publisher": "Octopus Energy",
+      "howUsed": "Prices each half hour; suits people who can move use out of the dear hours.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Time-of-use rate plans",
+      "url": "https://www.pge.com/en/account/rate-plans/time-of-use-rate-plans.html",
+      "publisher": "PG&E",
+      "howUsed": "Dear hours from 4 to 9 pm, advice to move use to other hours.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -716,6 +800,229 @@
         "assistant-reports/ai-use-by-person",
         "usage-limits/your-own-ceiling",
         "usage-cost-reports/ai-usage-by-model"
+      ]
+    },
+    {
+      "id": "yearly-commitment-burn-down",
+      "name": "Yearly commitment: used against the plan",
+      "usefulness": 31,
+      "idea": "What is used of a promised yearly sum, against an even path, and how much would be lost.",
+      "bestFor": "Cloud, data and AI contracts with a sum promised or prepaid for a year.",
+      "avoidWhen": "You pay only for what you use. Then the month-end forecast is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Says months ahead what would be lost",
+          "Works both ways: too little or too much",
+          "Shows which purchase closes the gap"
+        ],
+        "costs": [
+          "The forecast is a straight line in a bumpy year",
+          "Needs to know what counts and what does not",
+          "Useless in the first weeks"
+        ]
+      },
+      "seenIn": [
+        "Azure (consumption commitment: remaining, status, what counted)",
+        "Snowflake (remaining balance of the contract)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Switch between contracts",
+          "One sentence as the figure: “About $112,000 would be lost”, or “Used up by about 24 February”",
+          "Below it: what was promised, by when, and where today’s pace leads",
+          "Chart over the whole contract: promised sum as a line on top, even use as a thin dotted line, used as a full line, then dotted to the end; the gap at the end marked in red",
+          "Used against time passed, left and for how many days, a day now against a day needed",
+          "Tick boxes with what could use it, or what makes it last, whose it is, from when, and its sum",
+          "What does not count, folded away"
+        ],
+        "flow": [
+          "Read the sentence.",
+          "Compare the full line with the even path.",
+          "Tick what could be done. Sentence, line and gap change at once.",
+          "Switch to the other contract."
+        ],
+        "behaviour": [
+          "The pace is the last 28 days, without single purchases. It is shown as a day.",
+          "Sums are rounded to $1,000, dates to the day, always with about.",
+          "Three endings: something is lost, it is used in full (within the last 25 days), or it runs out early. The heading and the list below follow the ending.",
+          "Runs out early: say from which day it gets dearer and what that costs in all.",
+          "Single purchases are a step in the line on their day, a move is a steeper line from its start.",
+          "Ticks only calculate. The real step is a task for the person named.",
+          "Spending that does not count is left out of the line and listed below. It is the usual reason for a surprise.",
+          "In the first 6 weeks no forecast, only the used part.",
+          "Emails at 90, 60 and 30 days before the end if more than 2% would be lost."
+        ],
+        "states": [
+          "default: too little is used",
+          "one-move: one box ticked",
+          "all-moves: used in full",
+          "runs-out-early: the other contract",
+          "bought-more: it lasts until the end",
+          "first-weeks: too early for a forecast"
+        ],
+        "keyboard": [
+          "Tab: contracts, boxes, what does not count",
+          "Space: tick"
+        ],
+        "phone": "The label of the gap goes above the line, months every fourth. The three figures wrap into two columns.",
+        "a11y": [
+          "The chart is one picture whose name holds used, promised and the ending",
+          "The new sentence is announced after a tick",
+          "Lost is said in words beside the red mark"
+        ],
+        "copy": [
+          "“Would be lost”, not “underutilised”",
+          "“Used up by about 24 February”",
+          "“The rest is billed all the same”",
+          "“Even use”, not “linear burn-down”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The sentence as a message once a month"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "For the talk with the provider: chart and boxes side by side"
+        }
+      ],
+      "alternatives": [
+        "month-end-forecast",
+        "budgets-forecasts/plan-and-real",
+        "sales-targets/burnup-chart"
+      ],
+      "states": [
+        "default",
+        "one-move",
+        "all-moves",
+        "runs-out-early",
+        "bought-more",
+        "first-weeks"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "power-by-hour-and-price",
+      "name": "Power use by hour and price",
+      "usefulness": 27,
+      "idea": "Bars by hour over cheap and dear times, split by device. Try a later start and see what it saves.",
+      "bestFor": "Homes, shops and warehouses whose price changes with the hour, with meters that send each hour.",
+      "avoidWhen": "One price all day. Then days and months are enough.",
+      "tradeoffs": {
+        "gains": [
+          "Shows when, not only how much",
+          "A later start is worth a sum at once",
+          "Finds what runs all night"
+        ],
+        "costs": [
+          "Needs a smart meter, and a plug meter for each device",
+          "Only some devices can wait",
+          "Prices differ for each contract"
+        ]
+      },
+      "seenIn": [
+        "Home Assistant (by hour, with devices and cost)",
+        "Octopus Energy (prices for each half hour)",
+        "PG&E (dear hours from 4 to 9 pm)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name of the place, and at the right the power now with its price and the next change",
+          "Day with arrows, Day or Month, kWh or Dollars",
+          "What the day cost, and how much of it in the dear hours",
+          "Chart: 24 stacked bars, one colour for each device; behind them bands with their price: Cheap 17c, 29c, Dear 52c",
+          "One line above the chart that reads the hour under the pointer",
+          "If something was moved: what it saves a day and a month, and one button that sets it",
+          "Devices: colour, name, start time for those that can wait, kWh, cost"
+        ],
+        "flow": [
+          "Read the cost and the part in the dear hours.",
+          "See which colour fills the dear band.",
+          "Choose another start for Forklift charging. The bars move, the old place stays as an outline.",
+          "Read what it saves, press Start at 10 pm from now on.",
+          "Month shows a bar for each day; press one to open it."
+        ],
+        "behaviour": [
+          "The largest steady use lies at the bottom, what can be moved above it, the rest on top.",
+          "Bands come from the price plan: only as many colours as prices. On plans with a price each half hour the band becomes a stepped line.",
+          "Kilowatt hours by default. Dollars makes the dear hours grow.",
+          "Moving is a trial until the button is pressed. It keeps length and power and may run past midnight.",
+          "A saving a month counts working days. If it would cost more, say so and leave the button off.",
+          "The meter sends each hour a little late: the chart ends with yesterday, only the figure now is live.",
+          "Hours without a reading are dashed boxes, and the cost says at least.",
+          "Rest = meter minus all measured devices. Never hide it.",
+          "Feeding in from a roof goes below the line."
+        ],
+        "states": [
+          "default: a working day",
+          "started-later: charging from 10 pm, with the saving",
+          "one-hour: one hour read out",
+          "in-dollars",
+          "by-month: a bar for each day",
+          "weekend: low, nothing to move",
+          "hours-missing: three hours without a reading"
+        ],
+        "keyboard": [
+          "Left and right on the chart: read hour by hour",
+          "Enter in the month: open the day",
+          "Escape: let go of the hour"
+        ],
+        "phone": "Bands show only the price, hours every six. In the device list only the cost stays, the start time goes below the name.",
+        "a11y": [
+          "The chart takes the focus and reads each hour with its devices",
+          "Cheap and dear are words in the bands",
+          "The saving is announced"
+        ],
+        "copy": [
+          "“Cheap” and “Dear”, not “off-peak” and “on-peak”",
+          "“Now 46 kW at 29c. Dear from 3 pm”",
+          "“Saves $52.50 a day”, before the month"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The day chart, and a message when a cheap hour begins"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Power now, price now, next change"
+        },
+        {
+          "formFactor": "home",
+          "ref": "",
+          "how": "A wall panel with today’s bands and a large figure"
+        }
+      ],
+      "alternatives": [
+        "cost-explorer",
+        "energy-and-solar-websites/energy-tariff-for-my-use",
+        "month-end-forecast"
+      ],
+      "states": [
+        "default",
+        "started-later",
+        "one-hour",
+        "in-dollars",
+        "by-month",
+        "weekend",
+        "hours-missing"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

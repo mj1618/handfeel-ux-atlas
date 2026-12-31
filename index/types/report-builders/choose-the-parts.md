@@ -3,7 +3,7 @@
 
 Pick a measure, a split and filters in a side panel; the chart follows at once.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts.

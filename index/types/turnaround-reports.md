@@ -4,7 +4,7 @@
 See how long work takes against what was promised, where it stands still, and which cases are late.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: SLA report, SLA compliance report, SLA breach report, on-time report, on-time delivery report, response time report, resolution time report, deal ageing report, deal aging report, stalled deals report, time in stage report, lead conversion time report, pipeline speed report, sales velocity report, sales cycle length, ageing work in progress.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: SLA report, SLA compliance report, SLA breach report, on-time report, on-time delivery report, response time report, resolution time report, deal ageing report, deal aging report, stalled deals report, time in stage report, lead conversion time report, pipeline speed report, sales velocity report, sales cycle length, ageing work in progress, cumulative flow diagram, CFD, bottleneck chart, work in progress chart, flow report, lead time and WIP.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several teams share the work and you must decide where to help: **SLA by team** (`sla-by-team`). Teams and promises cross in one table: a weak cell says who and what at once.
 - If you want to know how long a sale takes, and which step eats the time: **Sales cycle by stage** (`sales-cycle-by-stage`). It measures deals that are won, step by step, against the quarter before.
 - If you talk with each salesperson about their open deals: **Deal ageing by person** (`deal-ageing-by-person`). One bar for each person shows how much of their money is old, and deals can be handed over.
+- If work passes through steps and you want to see early where it piles up: **Cumulative flow diagram** (`cumulative-flow`). A widening band shows the jam weeks before the cases count as late.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | SLA by team | Which team needs help? | Finished cases, 4 weeks | The weakest team and promise | Look into its people | When planning people |
 | Sales cycle by stage | How long does a sale take? | Won deals, days per stage | Total days, the longest stage | Compare source, person, size | Every quarter |
 | Deal ageing by person | Whose deals grow old? | Open deals, days since moving | The oldest money, in red | Give deals to somebody else | One-to-one talks |
+| Cumulative flow diagram | Where does work pile up? | All cases, day by day | The band that gets wider | Follow a day, open a step | Weekly, in the team |
 
 ## Options
 
@@ -59,6 +61,11 @@ How many days from first contact to won, as one bar cut into stages, against the
 One bar for each salesperson, cut by age. The oldest money is red and stands at the left. Best for: Sales leads with 3 to 15 people who talk with each of them about their deals. Avoid when: Everybody sells in the same pool and deals have no owner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/previews/deal-ageing-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/previews/deal-ageing-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/deal-ageing-by-person.html)
 
+### 7. Cumulative flow diagram (`cumulative-flow`)
+
+Stacked areas of all cases by step. A band that gets wider is where work piles up. Best for: Support, repairs, returns, software teams: steady work that passes through the same steps. Avoid when: Cases skip steps or go back often. Use ageing by stage.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/cumulative-flow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/previews/cumulative-flow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/previews/cumulative-flow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/turnaround-reports/cumulative-flow.html)
+
 ## Pitfalls
 
 - Counting only finished cases. One that is three weeks late and still open is then missing: count it as missed from the moment its time is up.
@@ -73,6 +80,6 @@ One bar for each salesperson, cut by age. The oldest money is red and stands at 
 
 ## Often used with it
 
-[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Dashboard filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
+[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [Sales signals: whom to contact now](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Dashboard filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=turnaround-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.json

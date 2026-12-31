@@ -4,7 +4,7 @@
 See when and where your team plays and how it ended, and say whether you can come.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: fixture list, fixtures, match schedule, fixtures and results, game schedule, scores list, results, live scores, matchday, league table, standings, round by round, team schedule, season schedule, team availability, player availability, who can play, who is coming, squad reply, game attendance reply, rsvp for games, availability grid, attendance poll, team manager.
+7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: fixture list, fixtures, match schedule, fixtures and results, game schedule, scores list, results, live scores, matchday, league table, standings, round by round, team schedule, season schedule, team availability, player availability, who can play, who is coming, squad reply, game attendance reply, rsvp for games, availability grid, attendance poll, team manager, head to head, h2h, head-to-head record, past meetings, team comparison, previous meetings, rivalry record.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If players answer for themselves, mostly on a phone: **Can you play? Yes, maybe, no** (`can-you-play`). Three buttons per game, and how many are still needed.
 - If a coach plans several weeks at once: **Availability grid** (`availability-grid`). Players by games shows where people are missing.
 - If answers come late or never: **Remind those who have not answered** (`chase-missing-replies`). Only those who said nothing are reminded, in one press.
+- If people ask how two teams did against each other before: **Past meetings of two teams (head to head)** (`past-meetings-of-two-teams`). Won, drawn and lost come first, home and away apart.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live scores by day | Fans of several teams | What is the score now? | Live, later, finished | One day, all leagues | Very good |
 | Availability grid | Coach | Which game is short? | Position, or one game’s answers | Five games side by side | Fair, scrolls sideways |
 | Fixtures by round with table | League, all clubs | Who plays whom, who leads? | Round | One round, all teams | Good, table goes below |
+| Past meetings of two teams (head to head) | Fans, club pages | Who won more often | Newest first, chart by year | All games of two teams | Good |
 | Remind those who have not answered | Coach, team manager | Who has not answered? | Those without an answer | One game | Very good |
 
 ## Options
@@ -54,7 +56,12 @@ Players down the side, games across; each column says how many can play and what
 One round at a time with all its games; the league table beside it follows the round. Best for: League and tournament sites where every club looks up the same page. Avoid when: People care for one team only, or games have no rounds.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/fixtures-by-round.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/fixtures-by-round.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/fixtures-by-round-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/fixtures-by-round.html)
 
-### 6. Remind those who have not answered (`chase-missing-replies`)
+### 6. Past meetings of two teams (head to head) (`past-meetings-of-two-teams`)
+
+Choose two teams and see who won how often, year by year, at home and away, down to the last games. Best for: Club and league pages before a game, and fans who settle an argument. Avoid when: The teams never met, or people only want the next date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/past-meetings-of-two-teams.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/past-meetings-of-two-teams.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/past-meetings-of-two-teams-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/past-meetings-of-two-teams.html)
+
+### 7. Remind those who have not answered (`chase-missing-replies`)
 
 Only people without an answer, all ticked; one press reminds them and answers come in. Best for: The coach or manager a few days before a game, a shift or an event with a minimum number. Avoid when: Almost everybody answers by themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/chase-missing-replies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/chase-missing-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/previews/chase-missing-replies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/sports-fixtures/chase-missing-replies.html)
@@ -73,6 +80,6 @@ Only people without an answer, all ticked; one press reminds them and answers co
 
 ## Often used with it
 
-[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Sharing calendars and booking links](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md)
+[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Sharing calendars and booking links](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sports-fixtures. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures.json

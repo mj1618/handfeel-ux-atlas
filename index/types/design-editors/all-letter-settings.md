@@ -3,7 +3,7 @@
 
 Font, size, line height, spacing, capitals and digits for the whole text or only some words.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors where text is designed: posters, price lists, packaging, brand material.

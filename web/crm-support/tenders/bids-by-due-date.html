@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid board by stage and due date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+/* ---- this option ---- */
+main { max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-10); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } main > * { min-width: 0; }
+.weeks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .wk { min-height: 84px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; display: grid; gap: 2px; align-content: start; min-width: 0; } .wk:hover { background: var(--wash-1); } .wk[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .wk:disabled { border-color: var(--line); color: var(--text-muted); cursor: default; background: none; }
+.wk b { font-weight: var(--fw-strong); } .wk .warn { color: var(--warn); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; } .col { background: var(--surface-2); border-radius: var(--r-lg); padding: 10px; min-height: 340px; } .col.is-over { box-shadow: inset 0 0 0 2px var(--accent); } .col__h { padding: 2px 4px 10px; } .col ul { display: grid; gap: 8px; }
+.bid { position: relative; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 12px; display: grid; gap: 6px; cursor: grab; } .bid.is-off { background: none; border-color: var(--line); } .bid.is-drag { opacity: .5; } .bid h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-right: 32px; overflow-wrap: anywhere; } .bid > .ui-btn { position: absolute; right: 6px; top: 6px; }
+.due { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; } .due.is-soon { color: var(--warn); font-weight: var(--fw-medium); } .due.is-late { color: var(--bad); font-weight: var(--fw-medium); } .due .ui-icon { flex: none; } .bid__f { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; } .none { padding: 16px 4px; }
+@media (max-width: 860px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .h1 { font-size: 22px; } .weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wk { padding: 8px 10px; } .board { grid-template-columns: minmax(0, 1fr); } .col { min-height: 0; } .bid { cursor: default; } }
+</style>
+</head>
+<body>
+<main><header class="ui-spread"><div><h1 class="h1">Bids</h1><p class="quiet" id="sum" role="status"></p></div><div class="ui-row ui-row--wrap"><span class="ui-select ui-select--sm"><select id="who" aria-label="Whose bids"><option value="">Everybody</option><option>Imogen</option><option>Malik</option><option>Rosa</option></select></span><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>Add a bid</button></div></header>
+  <section aria-labelledby="wt"><h2 class="h2" id="wt" style="margin-bottom:8px">Closing in the next six weeks</h2><div class="weeks" id="wk"></div></section>
+  <div class="board" id="bd"></div></main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover aria-label="Bid"></div>
+<dialog class="ui-dialog" id="add" aria-labelledby="add-t"><form id="af" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add a bid</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="at">Tender</label><input class="ui-input" id="at" autocomplete="off" autofocus aria-describedby="at-e"><p class="ui-error" id="at-e" hidden>Enter a name</p></div><div class="ui-field is-half"><label class="ui-label" for="ad">Closes</label><div class="ui-control" data-ui-date id="adb"><input class="ui-input" id="ad" data-min="2026-12-28" aria-describedby="ad-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="ad-e" hidden>Enter the closing day</p></div><div class="ui-field is-half"><label class="ui-label" for="av">Worth</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="av" inputmode="numeric" autocomplete="off"></div></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add bid</button></div></form></dialog>
+<script>
+{
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, esc = ui.escape, NOW = D.today(), icon = ui.icon;
+const M = (n) => ui.money(n).replace('.00', ''), big = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1).replace('.0', '')} million` : M(n);
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => Math.round((D.fromIso(iso) - NOW) / 864e5);
+/* ---- this option ---- */
+const COLS = [['decide', 'Deciding'], ['write', 'Writing'], ['check', 'Checking'], ['sent', 'Sent, waiting']], CH = [10, 25, 50, 75, 90], FACE = { Imogen: ['IK', 1], Malik: ['MO', 3], Rosa: ['RD', 5] };
+/* title, buyer, worth, closes, time, stage, chance, who, days of writing left */
+const ALL = () => [['Window cleaning of town hall and depot', 'Lowan Shire Council', 48000, '2027-01-04', '12 noon', 'check', 75, 'Rosa', 0.5], ['Cleaning of 14 primary schools', 'Department of Schools, Western Region', 2300000, '2027-01-08', '5:00 pm', 'write', 25, 'Imogen', 3], ['Cleaning of libraries, community centres and pools', 'Merrick City Council', 1200000, '2027-01-14', '2:00 pm', 'write', 50, 'Imogen', 4], ['Grounds care and mowing of parks', 'Lowan Shire Council', 860000, '2027-01-15', '12 noon', 'write', 25, 'Imogen', 3], ['Laundry and cleaning of day clinics', 'Eastvale Health Service', 640000, '2027-01-19', '2:00 pm', 'decide', 50, 'Malik', 4], ['Office cleaning, regional headquarters', 'Eastvale Water', 210000, '2027-01-28', '4:00 pm', 'decide', 50, 'Malik', 2], ['Cleaning and care of public toilets', 'Port Merrick Harbour Authority', 390000, '2027-02-05', '2:00 pm', 'decide', 25, 'Rosa', 3], ['Deep clean of 6 sports halls', 'Merrick City Council', 95000, '2026-12-11', '2:00 pm', 'sent', 75, 'Rosa', 0, '2027-01-12'], ['Cleaning of council vehicles', 'Lowan Shire Council', 72000, '2026-12-18', '12 noon', 'sent', 50, 'Malik', 0, '2027-01-29']].map(([t, b, v, c, at, s, p, w, d, a], id) => ({ id, t, b, v, c, at, s, p, w, d, a }));
+const mon = (iso) => { const d = D.fromIso(iso); return D.iso(D.addDays(d, -((d.getDay() + 6) % 7))); };
+const WEEKS = Array.from({ length: 6 }, (_, i) => D.iso(D.addDays(D.fromIso('2026-12-28'), i * 7)));
+let B, wk = null, who = '', cur = null;
+const mine = () => B.filter((x) => !who || x.w === who), open = () => mine().filter((x) => x.s !== 'sent'), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function draw(focus) {
+  const l = mine(), sum = l.reduce((s, x) => s + x.v, 0);
+  $('sum').textContent = l.length ? `${some(l.length, 'bid')} worth ${big(sum)}. Weighed by chance: ${big(Math.round(l.reduce((s, x) => s + x.v * x.p / 100, 0) / 1000) * 1000)}.` : 'No bids yet';
+  $('wk').innerHTML = WEEKS.map((w) => { const x = open().filter((b) => mon(b.c) === w), d = x.reduce((s, b) => s + b.d, 0), same = Object.keys(FACE).filter((f) => x.filter((b) => b.w === f && b.d).length > 1), e = D.iso(D.addDays(D.fromIso(w), 4)); return `<button class="wk" data-w="${w}" aria-pressed="${wk === w}" ${x.length ? '' : 'disabled'}><span class="quiet">${day(w).slice(4)} to ${day(e).slice(4)}</span><b>${x.length ? some(x.length, 'bid') : 'None'}</b>${same.length ? `<span class="warn">${same[0]} writes ${x.filter((b) => b.w === same[0]).length === 2 ? 'both' : 'them all'}, ${d} days left to do</span>` : ''}</button>`; }).join('');
+  $('bd').innerHTML = COLS.map(([k, n]) => { const x = l.filter((b) => b.s === k).sort((a, b) => (a.a ?? a.c) < (b.a ?? b.c) ? -1 : 1); return `<section class="col" data-c="${k}" aria-label="${n}"><div class="col__h"><h2 class="h2">${n} <span class="ui-count">${x.length}</span></h2><p class="quiet ui-num">${x.length ? big(x.reduce((s, b) => s + b.v, 0)) : ''}</p></div>${x.length ? `<ul>${x.map(card).join('')}</ul>` : `<p class="none quiet">${k === 'decide' ? 'Tenders you follow start here.' : 'Nothing here.'}</p>`}</section>`; }).join('');
+  if (focus !== undefined) document.querySelector(`[data-m="${focus}"]`)?.focus();
+}
+function card(b) {
+  const n = left(b.c), off = wk && (b.s === 'sent' || mon(b.c) !== wk), sent = b.s === 'sent';
+  return `<li class="bid${off ? ' is-off' : ''}" draggable="true" data-b="${b.id}"><h3>${esc(b.t)}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="mv" data-ui-align="end" data-m="${b.id}" aria-label="Move or change ${esc(b.t)}">${icon('more')}</button><p class="quiet">${esc(b.b)}</p><p class="due ${sent ? '' : n < 0 ? 'is-late' : n <= 7 ? 'is-soon' : ''}">${icon(sent ? 'mail' : n < 0 ? 'alert' : 'calendar', 'sm')}<span>${sent ? `Answer by ${day(b.a)}` : n < 0 ? `Closed ${day(b.c)}. Was it sent?` : `${day(b.c)}, ${b.at}${n <= 7 ? `, in ${some(n, 'day')}` : ''}`}</span></p><div class="bid__f"><span class="ui-num">${big(b.v)}</span><span class="ui-row"><span class="quiet">${b.p}% chance</span><span class="ui-avatar ui-avatar--xs ui-avatar--${FACE[b.w][1]}" title="${b.w}"><span aria-hidden="true">${FACE[b.w][0]}</span><span class="ui-sr">${b.w}</span></span></span></div></li>`;
+}
+function move(id, s) { const b = B.find((x) => x.id === id), was = b.s; if (was === s) return; b.s = s; if (s === 'sent') b.a ??= D.iso(D.addDays(D.fromIso(b.c), 28)); draw(id); ui.toast(`${b.t}: ${COLS.find((c) => c[0] === s)[1]}`, { action: 'Undo', onAction() { b.s = was; draw(id); } }); }
+function end(id, w) { const was = B, b = B.find((x) => x.id === id); B = B.filter((x) => x !== b); draw(); $('sum').tabIndex = -1; $('sum').focus(); ui.toast(`${b.t}: ${w}. Kept under closed bids.`, { action: 'Undo', ms: 10000, onAction() { B = was; draw(id); } }); }
+$('wk').addEventListener('click', (e) => { const w = e.target.closest('[data-w]')?.dataset.w; if (!w) return; wk = wk === w ? null : w; draw(); document.querySelector(`[data-w="${w}"]`).focus(); ui.say(wk ? 'Bids that close in this week stand out' : 'All bids'); });
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-m]'); if (!m) return; cur = +m.dataset.m; const b = B.find((x) => x.id === cur); $('mv').innerHTML = `<div class="ui-menu__label">Move to</div>${COLS.map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${b.s === k}" data-to="${k}">${icon('check')}<span>${n}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-menu="ch">${icon('percent')}<span>Chance, ${b.p}%</span></button><button class="ui-menu__item" data-ui-menu="wr">${icon('user')}<span>Writer, ${b.w}</span></button><div class="ui-menu__sep"></div>${b.s === 'sent' ? '<button class="ui-menu__item" data-e="won"><span>Won</span></button><button class="ui-menu__item" data-e="lost"><span>Lost</span></button>' : '<button class="ui-menu__item" data-e="no bid"><span>Do not bid</span></button>'}`; }, true);
+const sub = (id, items) => { const m = document.createElement('div'); m.className = 'ui-menu'; m.id = id; m.popover = 'auto'; m.innerHTML = items; document.body.append(m); m.addEventListener('click', act); };
+function act(e) { const t = e.target.closest('button'), b = B.find((x) => x.id === cur); if (!t || t.dataset.uiMenu) return; ui.hide($('mv')); const d = t.dataset; if (d.to) move(cur, d.to); if (d.e) end(cur, d.e); if (d.p) { b.p = +d.p; draw(cur); } if (d.n) { b.w = d.n; draw(cur); ui.toast(`${d.n} writes it now`); } }
+sub('ch', CH.map((c) => `<button class="ui-menu__item" data-p="${c}"><span>${c}%</span></button>`).join('')); sub('wr', Object.keys(FACE).map((n) => `<button class="ui-menu__item" data-n="${n}"><span>${n}</span></button>`).join('')); $('mv').addEventListener('click', act);
+let drag = null; $('bd').addEventListener('dragstart', (e) => { const c = e.target.closest('[data-b]'); if (!c) return; drag = +c.dataset.b; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag); c.classList.add('is-drag'); });
+$('bd').addEventListener('dragover', (e) => { const c = e.target.closest('[data-c]'); if (drag === null) return; document.querySelectorAll('.is-over').forEach((x) => x !== c && x.classList.remove('is-over')); if (c) { e.preventDefault(); c.classList.add('is-over'); } });
+$('bd').addEventListener('drop', (e) => { const c = e.target.closest('[data-c]'); if (c && drag !== null) { e.preventDefault(); move(drag, c.dataset.c); } drag = null; }); $('bd').addEventListener('dragend', () => { drag = null; document.querySelectorAll('.is-over, .is-drag').forEach((x) => x.classList.remove('is-over', 'is-drag')); });
+$('who').onchange = (e) => { who = e.target.value; wk = null; draw(); }; $('new').onclick = () => ui.open('add', $('new'));
+$('af').onsubmit = (e) => { e.preventDefault(); const t = $('at').value.trim(), c = $('adb').uiValue; [['at', !t], ['ad', !c]].forEach(([i, bad]) => { $(`${i}-e`).hidden = !bad; bad ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); }); if (!t) return $('at').focus(); if (!c) return $('ad').focus(); const id = Math.max(-1, ...B.map((x) => x.id)) + 1; B.push({ id, t, b: 'Buyer not entered yet', v: +$('av').value.replace(/\D/g, '') || 0, c, at: 'time not known', s: 'decide', p: 50, w: who || 'Imogen', d: 3 }); $('at').value = $('av').value = ''; $('adb').uiSet(''); ui.close('add'); draw(id); };
+document.addEventListener('ui:state', () => { const s = ui.state; B = s === 'no-bids' ? [] : ALL(); wk = s === 'week-chosen' ? '2027-01-11' : null; if (s === 'closed-not-sent') Object.assign(B[0], { c: '2026-12-24' }); if (s === 'week-shared-out') B[3].w = 'Malik'; draw(); });
+}
+</script>
+</body>
+</html>

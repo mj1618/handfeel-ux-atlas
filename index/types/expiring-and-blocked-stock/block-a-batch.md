@@ -3,7 +3,7 @@
 
 Type a batch number, see every place it is in, and stop its sale in all of them at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A supplier recall or a bad batch: speed and completeness matter.
@@ -73,3 +73,4 @@ Field, large line, reason and button come first, the places after it. States mov
 
 - [Stock on hold: release, rework or destroy](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/stock-on-hold.md): Held goods with the reason and who decides. Split the amount between four outcomes.
 - [Stock history with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-history.md) in Stock and receiving: Every change of one product in a list, with who, why and the count after it.
+- Alternative to [Where a lot came from and went](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/where-a-lot-went.md): A tree from one lot number: what went into it on the left, who got it on the right.

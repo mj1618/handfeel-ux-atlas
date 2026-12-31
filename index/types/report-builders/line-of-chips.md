@@ -3,7 +3,7 @@
 
 The report is one line of phrases. Type to add one, press one to swap it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who build reports every week and know the names of their figures, and dashboards with little room for panels.

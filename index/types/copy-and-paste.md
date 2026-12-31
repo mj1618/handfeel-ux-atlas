@@ -4,7 +4,7 @@
 Bring in something you copied, now or earlier, in the form you want it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: clipboard history, clipboard manager, paste without formatting, paste as plain text, paste special, paste options, paste and match style, paste clean-up, multi clipboard, pinned clips, snippets, paste stack, convert text to table, text to table, table to text, advanced paste.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: clipboard history, clipboard manager, paste without formatting, paste as plain text, paste special, paste options, paste and match style, paste clean-up, multi clipboard, pinned clips, snippets, paste stack, convert text to table, text to table, table to text, advanced paste, clipboard overlay, clipboard preview, clipboard chip, copy confirmation, copied text preview, edit copied text, cut-paste preview chip.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same thing is needed as a table, a list or code: **Paste as (paste special)** (`paste-as`). One dialog shows every possible form of what was copied.
 - If a document is put together from many pieces or standard texts: **Clipboard panel with pinned clips** (`clipboard-panel`). It stays open and pinned clips have names.
 - If several values go from one text into a form, again and again: **Paste stack (copy many, paste in order)** (`paste-stack`). Copy all, then paste field by field without going back.
+- If people copy one thing, mostly on a phone, and often need only a part of it: **Preview of what you just copied** (`preview-of-what-you-copied`). The card shows what was taken, and shortening it is one press before it is pasted. Not tested yet.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Paste options after pasting | After pasting | Last copied, three forms | Two | High: appears by itself | Good | Medium |
 | Clipboard history at the cursor | Before pasting | Any of the last 30 | Two or three | Low without a button | Good, as a sheet | Medium |
 | Convert text to table | After it is in the text | Lines to table, and back | Two | Medium: appears when it fits | Fair, tables are wide | Medium |
+| Preview of what you just copied | After copying | One thing, whole or a part | None, one to shorten | High: comes by itself | Very good | Medium |
 | Paste as (paste special) | Before pasting, with a preview | Last copied, up to six forms | Two or three | Low: for people who look | Good, as a sheet | High: every form |
 | Clipboard panel with pinned clips | Before pasting, panel stays open | Recent and named clips | One each | High while open | Fair: covers half the screen | Medium |
 | Paste stack (copy many, paste in order) | While copying | Many, in order | None: paste, paste, paste | Low: needs explaining | Fair, with a button | High: changes Ctrl+V |
@@ -51,17 +53,22 @@ A list of everything you copied lately opens at the cursor; choose one to paste 
 Select lines with commas or tabs, see them as a table, and press Convert. It works backwards too. Best for: Documents, emails and wikis where lists arrive as lines with commas or tabs. Avoid when: The lines should become records. Then use an import with columns to match.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/convert-text-to-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/convert-text-to-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/convert-text-to-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/convert-text-to-table.html)
 
-### 5. Paste as (paste special) (`paste-as`)
+### 5. Preview of what you just copied (`preview-of-what-you-copied`)
+
+After copying, a small card shows what you took. Shorten, crop or send it before you paste. Best for: Phones and tablets, and apps where people copy addresses, numbers and pictures all day. Avoid when: People copy many things in a row and paste later. Use the clipboard history.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/preview-of-what-you-copied.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/preview-of-what-you-copied.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/preview-of-what-you-copied-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/preview-of-what-you-copied.html)
+
+### 6. Paste as (paste special) (`paste-as`)
 
 Choose the form before pasting: table, list, plain text, picture, Markdown or JSON, with a preview. Best for: People who move tables, lists and text between a spreadsheet, a document and code. Avoid when: Text is all that is ever pasted. Two commands are enough then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-as.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/paste-as.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/paste-as-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/paste-as.html)
 
-### 6. Clipboard panel with pinned clips (`clipboard-panel`)
+### 7. Clipboard panel with pinned clips (`clipboard-panel`)
 
 A panel beside the text keeps recent and pinned clips; press one after another to paste them. Best for: Putting a document together from many pieces, and texts used again every day. Avoid when: Room is short, or people paste one thing now and then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/clipboard-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/clipboard-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/clipboard-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/clipboard-panel.html)
 
-### 7. Paste stack (copy many, paste in order) (`paste-stack`)
+### 8. Paste stack (copy many, paste in order) (`paste-stack`)
 
 Copy five things one after another, then every paste gives the next one. Best for: Moving details from an email or a document into a form, many times a day. Avoid when: The form can be filled from the whole text at once, or people move one value at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-stack.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/paste-stack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/previews/paste-stack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/copy-and-paste/paste-stack.html)

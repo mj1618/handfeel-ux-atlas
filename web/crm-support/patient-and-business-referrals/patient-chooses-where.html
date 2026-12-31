@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient chooses the hospital</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { border-bottom: 1px solid var(--line); padding: 14px var(--sp-8); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .top b { font-weight: var(--fw-strong); }
+main { max-width: 1080px; margin: 0 auto; padding: var(--sp-8); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.lead { color: var(--text-muted); margin-top: 4px; } .small { max-width: 480px; } form { display: grid; gap: 20px; } .ui-error { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; margin-top: var(--sp-4); }
+.h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; width: 100%; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .h:hover { background: var(--wash-1); } .h[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } #hs { display: grid; gap: 10px; }
+.h b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h .day { text-align: right; } .h .day small, .h .facts { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .h .day small { display: block; } .h .day span { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 16px; } .facts span { display: inline-flex; align-items: center; gap: 5px; } .facts .is-best { color: var(--text); font-weight: var(--fw-medium); } .doc { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; display: flex; gap: 6px; }
+.pick { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-5); } .days { display: grid; gap: var(--sp-4); } .times { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .times .ui-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.done { display: grid; gap: var(--sp-5); max-width: 560px; } .done .ui-dl dd { text-align: left; } .back { display: none; justify-self: start; } .foot { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .top { padding: 12px 16px; } main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } h1 { font-size: 22px; line-height: 29px; } .two { grid-template-columns: minmax(0, 1fr); } .pick { display: none; position: static; padding: 0; border: 0; } .is-one .pick { display: grid; } .is-one .left { display: none; } .back { display: inline-flex; } .times .ui-btn { flex: 1 1 88px; } .pick .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Your referral</b><span class="ui-muted">Harbour Street Clinic, 03 5550 0100</span></header>
+<main id="m"></main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { icon, escape: h, toast } = ui, D = ui.date;
+  /* id, name, km, minutes, first day, stars, answers, cost, times by day */
+  const H = [
+    { id: 'n', name: 'Northside Heart Centre', km: 3.2, how: '15 minutes by bus', stars: 4.6, n: 212, cost: 'Covered by your insurer', days: { '2027-01-05': ['9:40 am', '11:20 am', '3:00 pm'], '2027-01-07': ['8:30 am', '1:45 pm'], '2027-01-12': ['10:00 am', '10:40 am', '2:20 pm', '4:00 pm'] }, doc: true },
+    { id: 'c', name: 'City Heart Rooms', km: 6.4, how: '25 minutes by train', stars: 4.2, n: 96, cost: 'You pay about $180', days: { '2027-01-04': ['2:10 pm'], '2027-01-06': ['9:00 am', '9:30 am'] } },
+    { id: 'b', name: 'Bayview Cardiology', km: 11, how: '40 minutes by bus', stars: 4.8, n: 340, cost: 'Covered by your insurer', days: { '2027-01-18': ['9:00 am', '12:30 pm'], '2027-01-19': ['11:00 am'], '2027-01-21': ['8:20 am', '3:40 pm'] } },
+    { id: 'e', name: 'Eastvale and District Memorial Hospital, Heart Outpatients', km: 8.1, how: '30 minutes by bus', stars: 4.1, n: 588, cost: 'No cost', wait: 'About 9 weeks', at: '2027-03-01', days: {} }];
+  let view = 'choose', sort = 'soon', sel = 'n', slot = null, booked = null, phone = false, asked = null;
+  const get = (id) => H.find((x) => x.id === id), firstDay = (x) => Object.keys(x.days)[0] ?? x.at, day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`; };
+  const list = () => [...H].sort((a, b) => sort === 'near' ? a.km - b.km : sort === 'best' ? b.stars - a.stars : firstDay(a) < firstDay(b) ? -1 : 1);
+  const foot = '<p class="foot">Example data, not medical advice.</p>';
+  function cards() { $('#hs').innerHTML = list().map((x) => `<button class="h" aria-pressed="${x.id === sel}" data-h="${x.id}"><b>${x.name}</b><span class="day"><small>First visit</small><span class="ui-num">${x.wait ?? day(firstDay(x))}</span></span><span class="facts"><span class="${sort === 'near' ? 'is-best' : ''}">${icon('map-pin', 'sm')}${x.km} km, ${x.how}</span><span class="${sort === 'best' ? 'is-best' : ''}">${icon('star', 'sm')}${x.stars} of 5, ${x.n} patients</span><span>${icon('cash', 'sm')}${x.cost}</span></span>${x.doc ? `<span class="doc">${icon('user', 'sm')}Dr Lindqvist often sends patients here</span>` : ''}</button>`).join(''); }
+  function pick() { const x = get(sel), none = !Object.keys(x.days).length; $('#pk').innerHTML = `<button class="ui-btn back" id="bk">${icon('arrow-left')}All hospitals</button><div><h2 tabindex="-1">${x.name}</h2><p class="lead">${x.km} km from your home. ${x.cost}.</p></div>${none ? `<p>No times can be booked online here. They write to you with a date, usually within a week. The first visit is in about 9 weeks.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="ask">Ask them to write to me</button>` : `<div class="days">${Object.entries(x.days).map(([d, t]) => `<div><h3 id="d${d}">${day(d, true)}</h3><div class="times" role="group" aria-labelledby="d${d}">${t.map((c) => `<button class="ui-btn" data-t="${d} ${c}" aria-pressed="${slot === `${d} ${c}`}">${c}</button>`).join('')}</div></div>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="book"></button><p class="ui-error" id="bk-e" hidden>Choose a time first</p>`}`; label(); }
+  const slotText = () => { const [d, ...t] = slot.split(' '); return `${day(d)}, ${t.join(' ')}`; };
+  function label() { if ($('#book')) $('#book').textContent = slot ? `Book ${slotText()}` : 'Book this visit'; }
+  const V = {
+    code: () => `<div class="small ui-stack ui-stack--lg"><div><h1 tabindex="-1">Open your referral</h1><p class="lead">Both codes are in the letter or text from your clinic.</p></div><form id="cf" novalidate><div class="ui-field"><label class="ui-label" for="ref">Referral number</label><input class="ui-input ui-input--xl" id="ref" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000" aria-describedby="ref-e"><p class="ui-error" id="ref-e" hidden>The referral number has 12 digits</p></div><div class="ui-field"><label class="ui-label" for="pw">Access code</label><input class="ui-input ui-input--xl" id="pw" autocomplete="off" aria-describedby="pw-e"><p class="ui-error" id="pw-e" hidden>Enter the access code from the letter</p></div><button class="ui-btn ui-btn--primary ui-btn--xl" style="justify-self:start">Open referral</button></form><p>No letter? Call Harbour Street Clinic on <b class="ui-num">03 5550 0100</b>.</p></div>`,
+    choose: () => `<div><h1 tabindex="-1">${booked ? 'Choose another time or hospital' : 'Where would you like to go, Ailsa?'}</h1><p class="lead">Heart check, sent by Dr Rosa Lindqvist on 17 December. ${booked ? `You keep ${booked.when} until you book a new time.` : 'Book by 14 January.'}</p></div><div class="two"><section class="left" aria-label="Hospitals"><div class="ui-row ui-row--wrap" style="margin-bottom:12px"><span class="ui-segment" role="group" aria-label="Show first" id="so">${[['soon', 'Soonest'], ['near', 'Nearest'], ['best', 'Best rated']].map(([k, n]) => `<button aria-pressed="${k === sort}" data-value="${k}">${n}</button>`).join('')}</span></div><div id="hs"></div></section><section class="pick" id="pk" aria-label="Times"></section></div>${foot}`,
+    booked: () => `<div class="done"><div class="ui-stack ui-stack--sm"><span style="color:var(--good)">${icon('check-circle')}</span><h1 tabindex="-1">Your visit is booked</h1></div><dl class="ui-dl ui-dl--rows"><div><dt>When</dt><dd><b>${booked.when}</b></dd></div><div><dt>Where</dt><dd>${get(booked.id).name}</dd></div><div><dt>Getting there</dt><dd>${get(booked.id).km} km, ${get(booked.id).how}</dd></div><div><dt>Cost</dt><dd>${get(booked.id).cost}</dd></div><div><dt>Bring</dt><dd>Insurance card and a list of your medicines</dd></div></dl><p>Dr Lindqvist’s letter and test results are already there. You get a text two days before.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-say="Added to your calendar">${icon('calendar')}Add to calendar</button><button class="ui-btn" id="ch">Change</button><button class="ui-btn ui-btn--danger-quiet" id="ca">Cancel visit</button></div>${foot}</div>`,
+    asked: () => `<div class="done"><h1 tabindex="-1">They will write to you</h1><p>${get('e').name} has your referral and sends a date by letter, usually within a week. Nothing by 6 January? We ask them for you.</p><div><button class="ui-btn" id="re">Choose another hospital</button></div>${foot}</div>` };
+  function go(v, quiet) { view = v; $('#m').innerHTML = V[v](); if (v === 'choose') { cards(); pick(); $('#so').addEventListener('ui:change', (e) => { sort = e.detail.value; cards(); ui.say(`${list()[0].name} first`); }); } if (!quiet) { $('#m h1').focus(); ui.settle($('#m')); scrollTo(0, 0); } }
+  $('#m').addEventListener('click', (e) => { const x = e.target.closest('[data-h]'), t = e.target.closest('[data-t]'), id = e.target.closest('button')?.id;
+    if (x) { sel = x.dataset.h; slot = null; $$('[data-h]').forEach((b) => b.setAttribute('aria-pressed', b === x)); pick(); if (innerWidth <= 860) { $('.two').classList.add('is-one'); $('#pk h2').focus(); ui.settle($('#pk')); scrollTo(0, 0); } }
+    if (t) { slot = t.dataset.t; $$('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b === t)); $('#bk-e').hidden = true; label(); }
+    if (id === 'bk') { $('.two').classList.remove('is-one'); $(`[data-h="${sel}"]`).focus(); }
+    if (id === 'book') { if (!slot) { $('#bk-e').hidden = false; return $('[data-t]').focus(); } booked = { id: sel, when: slotText() }; go('booked'); }
+    if (id === 'ask') go('asked'); if (id === 'ch' || id === 're') { slot = null; go('choose'); }
+    if (id === 'ca') { const was = booked; booked = null; slot = null; go('choose'); toast('Visit cancelled. Your referral stays open.', { action: 'Undo', ms: 10000, onAction() { booked = was; go('booked'); } }); }
+    const s = e.target.closest('[data-say]'); if (s) toast(s.dataset.say); });
+  $('#m').addEventListener('submit', (e) => { e.preventDefault(); const a = $('#ref').value.replace(/\D/g, '').length !== 12, b = !$('#pw').value.trim(); [['ref', a], ['pw', b]].forEach(([i, bad]) => { $(`#${i}-e`).hidden = !bad; bad ? $(`#${i}`).setAttribute('aria-invalid', 'true') : $(`#${i}`).removeAttribute('aria-invalid'); }); if (a) return $('#ref').focus(); if (b) return $('#pw').focus(); go('choose'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; sel = s === 'they-write-to-you' ? 'e' : 'n'; slot = s === 'default' || s === 'booked' ? '2027-01-05 9:40 am' : null; sort = s === 'nearest' ? 'near' : 'soon'; booked = s === 'booked' ? { id: 'n', when: 'Tue 5 Jan, 9:40 am' } : null; go({ 'enter-code': 'code', booked: 'booked' }[s] ?? 'choose', true); if (s === 'they-write-to-you' && innerWidth <= 860) $('.two').classList.add('is-one'); });
+}
+</script>
+</body>
+</html>

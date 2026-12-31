@@ -3,7 +3,7 @@
 
 Raise many prices by a percentage, check old and new side by side, set the start day.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The yearly price increase, or a supplier who got dearer.
@@ -81,3 +81,4 @@ Each product is a block: tick, name and price now on the left, the new price and
 - [Sale price list](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
 - [Price change for existing customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/price-change-migration.md) in Plans and prices setup: Set the new price, then choose who keeps the old one and who moves, and when.
 - [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
+- Alternative to [Follow other sellers within your limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/follow-other-sellers-within-limits.md): Prices of other sellers beside yours, a rule such as 1% below the cheapest, and a floor it never passes.

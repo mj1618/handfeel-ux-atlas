@@ -3,7 +3,7 @@
 
 One quiet line under the chart says where the figures come from and up to which day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chart that leaves the product: in slides, prints, emails, articles

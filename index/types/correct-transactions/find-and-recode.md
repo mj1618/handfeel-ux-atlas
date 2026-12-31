@@ -3,7 +3,7 @@
 
 Search booked transactions, tick them, and give them all a new account or tax rate.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cleaning up after a wrong rule, a new chart of accounts or a year of one supplier in the wrong place.
@@ -79,3 +79,4 @@ Rows become cards with a tick at the left, and “Tick all 8” stands above the
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
 - [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
+- Alternative to [Reverse or void a posted entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/reverse-a-posted-entry.md): The posted entry and its mirror image side by side. Choose the date and a reason, then post.

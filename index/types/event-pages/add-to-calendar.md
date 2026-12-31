@@ -3,7 +3,7 @@
 
 One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything with a date that people have booked or want to remember: events, appointments, webinars, deadlines, deliveries.

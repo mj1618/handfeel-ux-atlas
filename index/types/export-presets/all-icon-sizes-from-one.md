@@ -3,7 +3,7 @@
 
 One picture becomes every icon size a site or app needs, seen in a tab and on a phone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, brand kits and small teams that put a new site or app online

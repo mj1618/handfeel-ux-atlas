@@ -3,7 +3,7 @@
 
 Point at a name in the menu and the picture shows it; click to keep it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/layer-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors for people who know the names, and wherever one button must be enough.

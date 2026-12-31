@@ -4,7 +4,7 @@
 Get every room clean in time and look after the wishes of the guests who stay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: housekeeping board, room status, hotel cleaning list, guest request, concierge request, guest profile, guest history.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: housekeeping board, room status, hotel cleaning list, guest request, concierge request, guest profile, guest history, lost and found, lost and found log, lost and found register, lost property, found items.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If guests ask for towels, a taxi or a wake-up call by themselves: **Guest request menu** (`guest-request-menu`). Eight pictures, one or two questions, and a time when it comes. No call and no language problem.
 - If staff must answer the requests of many rooms, from phone, desk and app: **Guest request queue** (`guest-request-queue`). The most urgent stands first with the minutes left, and a call becomes a line of typing.
 - If you prepare for a guest, or somebody stands at the desk and you want to know them: **Guest profile** (`guest-profile`). Likes from earlier stays turn into things to prepare for this one, with flags on top.
+- If guests call about things they left behind: **Lost and found log** (`lost-and-found`). What they describe is compared with what is in the store, so the answer comes during the call.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rooms per cleaner (assignment board) | Head housekeeper | Who cleans what? | Rooms without a cleaner | Drag, or give to | State of finished rooms | One block per person |
 | Cleaner's own room list | The cleaner | What do I do now? | The room number | Start, then clean | No view of the hotel | Made for it |
 | Guest request queue | Reception and teams | What is most urgent? | How many are late | I take it, then done | No talk with the guest | Three lines per request |
+| Lost and found log | Reception, cleaners add | Did you find my things? | Guests who miss something | Compare, then send message | Needs every find written down | Guests first, then the store |
 | Housekeeping floor plan | Head housekeeper, repairs | Who is near this room? | The corridor with its rooms | Person, or room | One floor at a time | Corridor turned upright |
 
 ## Options
@@ -61,7 +63,12 @@ One room fills the screen: what to do, by when, and one button. The next rooms s
 Open requests with the minutes left, the most urgent first. Type a call in as one line. Best for: Reception and the teams behind it, from about 20 rooms. Avoid when: One person does everything: a notification for each request is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/guest-request-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/guest-request-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/guest-request-queue.html)
 
-### 7. Housekeeping floor plan (`housekeeping-floor-plan`)
+### 7. Lost and found log (`lost-and-found`)
+
+Found things with photo, number and shelf, compared with what guests say they have lost. Best for: Hotels, and also gyms, schools, stations and venues with a lost property desk. Avoid when: A few things a year. A box and a sheet of paper do it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/lost-and-found.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/lost-and-found.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/lost-and-found-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/lost-and-found.html)
+
+### 8. Housekeeping floor plan (`housekeeping-floor-plan`)
 
 The corridor as it is, with rooms on both sides and the cleaners at the door they work on. Best for: Large or winding houses, leaks and noise, new staff. Avoid when: Small houses where everybody knows every door: the board shows all floors at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/housekeeping-floor-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/housekeeping-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/previews/housekeeping-floor-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/hotel-housekeeping-and-guests/housekeeping-floor-plan.html)
@@ -76,6 +83,7 @@ The corridor as it is, with rooms on both sides and the cleaners at the door the
 - Notes about guests that you would not want them to read. They may ask for them
 - Health facts without who said it and when
 - Taking a room out of order without telling reception, who has sold it for tonight
+- A found thing written down without its place. Give it a number and a shelf at once, or it is lost twice.
 
 ## Often used with it
 

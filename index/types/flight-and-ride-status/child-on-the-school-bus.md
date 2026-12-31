@@ -3,7 +3,7 @@
 
 Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools, bus companies, day care and holiday camps that carry children.

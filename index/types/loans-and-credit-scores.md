@@ -4,7 +4,7 @@
 See what you still owe, what it costs to pay slowly, and how lenders judge you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: credit card statement, card statement summary, minimum payment warning, my loan, loan servicing, extra repayment, payoff amount, credit score, credit report, credit file, score dial, credit score gauge, score meter, credit score factors, credit score simulator, dispute a credit report error.
+8 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: credit card statement, card statement summary, minimum payment warning, my loan, loan servicing, extra repayment, payoff amount, credit score, credit report, credit file, score dial, credit score gauge, score meter, credit score factors, credit score simulator, dispute a credit report error, debt payoff planner, debt snowball, debt avalanche, snowball plan, debt-free date, pay down goal, debt pay down goal, debt repayment calculator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask why the score moved: **Credit score history** (`credit-score-history`). Each jump in the line has its cause in the list below.
 - If people plan a loan, a new card or a big payment: **Credit score simulator** (`credit-score-simulator`). They try a step and see the likely range before they take it.
 - If something in the credit file may be wrong: **Credit report with a way to fix errors** (`credit-report-dispute`). The late mark and the button to question it are in the same row.
+- If people owe on several cards and loans at once: **Debt payoff planner** (`which-debt-first`). It puts the debts in order, and one extra sum a month moves the last day of all.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Credit score gauge with what affects it | Is my score good? | Score on a dial | Open a cause | From the credit file | Monthly |
 | Credit card bill | What do I owe, by when? | New balance | Pay | Exact | Monthly |
 | Loan page with extra payments | How much is left? | Amount left | Pay extra | Exact, end date calculated | A few times a year |
+| Debt payoff planner | Which debt first, until when? | The debt-free month | Use this plan | Calculated, no new borrowing | Once, then monthly |
 | Minimum payment: years to clear | How long will this take? | Two lengths of time | Set a monthly amount | Calculated, no new purchases | Once or twice |
 | Credit report with a way to fix errors | Is my file right? | Accounts and late marks | Report an error | What lenders reported | Yearly, or after a refusal |
 | Credit score history | Why did it move? | Change over the period | Pick a month | Past scores | After a change |
@@ -46,22 +48,27 @@ New balance, last day to pay and minimum payment in one box, with Pay beside the
 What is left, the next payment and the rate, with Pay extra and what it would change. Best for: Car, home, student and business loans with fixed payments. Avoid when: The loan is a credit line that is drawn and paid back again and again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/loan-servicing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/loan-servicing-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/loan-servicing-page.html)
 
-### 4. Minimum payment: years to clear (`minimum-payment-payoff`)
+### 4. Debt payoff planner (`which-debt-first`)
+
+All debts in the order you pay them, and one debt-free month that moves as you add more. Best for: People with two to ten cards, loans and pay-later plans who can spare something each month. Avoid when: There is one debt only: show the loan page or the minimum payment page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/which-debt-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/which-debt-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/which-debt-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/which-debt-first.html)
+
+### 5. Minimum payment: years to clear (`minimum-payment-payoff`)
 
 Two lengths of time side by side: only the minimum, and the amount you choose. Best for: Card apps and advice pages for people who carry a balance from month to month. Avoid when: The balance is paid in full each month, or the rate is about to change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/minimum-payment-payoff.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/minimum-payment-payoff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/minimum-payment-payoff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/minimum-payment-payoff.html)
 
-### 5. Credit report with a way to fix errors (`credit-report-dispute`)
+### 6. Credit report with a way to fix errors (`credit-report-dispute`)
 
 Every account with its months, late marks in red, and a button to say it is wrong. Best for: Credit files, and people who were refused or see something they do not know. Avoid when: Only a score is known, not the accounts behind it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-report-dispute.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-report-dispute.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-report-dispute-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/credit-report-dispute.html)
 
-### 6. Credit score history (`credit-score-history`)
+### 7. Credit score history (`credit-score-history`)
 
 A line of monthly scores; pick a point or a cause to see what moved it. Best for: People who work on their score, and after a sudden drop. Avoid when: There are fewer than three months of scores: show the gauge.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/credit-score-history.html)
 
-### 7. Credit score simulator (`credit-score-simulator`)
+### 8. Credit score simulator (`credit-score-simulator`)
 
 Choose a step such as paying off a card, and see the likely new score on a bar. Best for: Before a loan, a new card or a large payment. Avoid when: You cannot base it on the person's own file: a general tip is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-simulator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-simulator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-simulator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/credit-score-simulator.html)
@@ -76,9 +83,11 @@ Choose a step such as paying off a card, and see the likely new score on a bar. 
 - Calling the amount left the amount to pay it off. Interest up to the day comes on top.
 - A list of causes in which everything looks equally important. Put what hurts most first.
 - Hiding the way to correct an error in a help page.
+- A payoff plan that forgets the minimum of a cleared debt. It has to move on to the next one.
+- Recommending one order without its price. Show the first debt gone and the interest beside each.
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Topping up and paying off an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-top-ups.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Topping up and paying off an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-top-ups.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=loans-and-credit-scores. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.json

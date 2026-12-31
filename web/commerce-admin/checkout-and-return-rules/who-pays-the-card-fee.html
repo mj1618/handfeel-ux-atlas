@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who pays the card fee</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } h1 { font-size: 22px; } }
+body { background: var(--bg); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .bar .ui-field { width: 150px; }
+.ways { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .ways > li, .cap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(290px, 1.4fr) 116px 116px; gap: 4px 24px; align-items: center; padding: 16px 20px; } .ways > li + li { border-top: 1px solid var(--line); } .cap { padding-block: 0 8px; font-size: var(--fs-13); color: var(--text-muted); } .cap span:nth-child(n+3) { text-align: right; }
+.nm b { font-weight: var(--fw-strong); display: block; } .fig { text-align: right; font-variant-numeric: tabular-nums; } .fig small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .fig .k { display: none; } .fig b { font-weight: var(--fw-strong); }
+.who .ui-segment { display: flex; } .who .ui-segment button { flex: 1; } .part { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; } .part .ui-control { width: 116px; } .say { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-top: 8px; margin: 0; } .say > span { min-width: 0; flex: 0 1 auto; }
+.part[hidden], .say[hidden] { display: none; }
+.own { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; } .is-same .who, .is-same .part { pointer-events: none; }
+.foot { display: grid; gap: 4px; }
+@media (max-width: 860px) { .cap { display: none; } .ways > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 16px; gap: 10px 16px; } .nm, .who, .part, .say { grid-column: 1 / -1; padding-top: 0; } .fig { text-align: left; } .fig .k { display: block; font-size: var(--fs-13); color: var(--text-muted); } }
+@media (max-width: 640px) { .bar > .ui-segment { display: flex; width: 100%; } .bar > .ui-segment button { flex: 1; } .who .ui-segment button { padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Who pays the card fee?</h1><p class="mute">Decide it for each way to pay. Both sides are shown for one order.</p></div><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></header>
+<div class="bar"><div class="ui-segment" id="place" role="group" aria-label="Place"><button type="button" data-value="all" aria-pressed="true">Everywhere</button><button type="button" data-value="online" aria-pressed="false">Online</button><button type="button" data-value="shop" aria-pressed="false">In the shop</button></div><div class="ui-field"><label class="ui-label" for="amt">For an order of</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="200.00"></div></div></div>
+<label class="ui-choice" id="ownbox" hidden><input class="ui-switch" type="checkbox" role="switch" id="own"><span id="ownt"></span></label>
+<div><div class="cap" aria-hidden="true"><span>Way to pay</span><span>Who pays the fee</span><span>Customer pays</span><span>You get</span></div><ul class="ways" id="ways"></ul></div>
+<div class="foot"><p id="all" role="status"></p><p class="small mute">Example fees and rules. Ask your payment service what you may pass on.</p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (n) => ui.money(n), r2 = (n) => Math.round((n + 1e-9) * 100) / 100, P = { all: 'Everywhere', online: 'Online', shop: 'In the shop' };
+/* what the payment service takes: a share of what is charged, and a fixed part. pass: may the customer pay it? */
+const W = { credit: { name: 'Credit card', pct: 1.9, fix: .3, pass: true }, debit: { name: 'Debit card', pct: .8, fix: .1, pass: false }, later: { name: 'Pay in 30 days', pct: 4.4, fix: .3, pass: true }, bank: { name: 'Bank transfer', pct: 0, fix: .5, pass: true } };
+const start = () => ({ credit: { who: 'them', kind: 'pct', share: 1 }, debit: { who: 'us', kind: 'pct', share: .4 }, later: { who: 'share', kind: 'pct', share: 2 }, bank: { who: 'us', kind: 'fix', share: .5 } });
+let set = { all: start(), online: null, shop: null }, place = 'all', A = 200, saved = '', copy = structuredClone;
+const now = () => set[place] || set.all;
+/* The customer's part is added to the bill, and the service takes its fee from that larger sum too. */
+function sum(k, c = now()[k], a = A) { const w = W[k], fee = (t) => t * w.pct / 100 + w.fix; const most = r2(r2((a + w.fix) / (1 - w.pct / 100)) - a), want = c.who === 'share' ? r2(c.kind === 'pct' ? a * c.share / 100 : c.share) : 0, add = c.who === 'them' ? most : Math.min(want, most), f = r2(fee(a + add)); return { add, fee: f, get: r2(a + add - f), over: want > most }; }
+const rate = (w) => `${w.pct ? `${w.pct.toFixed(1)}%` : ''}${w.pct && w.fix ? ' + ' : ''}${w.fix ? m(w.fix) : ''}`;
+function notes(k) { const c = now()[k], w = W[k], s = sum(k); if (c.who !== 'us' && !w.pass) return ['bad', `Your payment service does not let you pass on the ${w.name.toLowerCase()} fee.`, 'Keep it with us']; if (s.over) return ['mute', `Never more than the fee costs you: ${m(s.add)} on this order.`]; return null; }
+function row(k) { const li = $('w-' + k), c = now()[k], s = sum(k), n = notes(k), ro = place !== 'all' && !set[place]; li.querySelectorAll('.who button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === c.who); b.disabled = ro; });
+  li.querySelector('.part').hidden = c.who !== 'share'; li.querySelectorAll('.part :is(input, select)').forEach((x) => { x.disabled = ro; }); const i = li.querySelector('.part input'); if (document.activeElement !== i) i.value = c.kind === 'pct' ? String(c.share) : c.share.toFixed(2); li.querySelector('select').value = c.kind;
+  li.querySelector('.f1').innerHTML = `<span class="k">Customer pays</span><b>${m(A + s.add)}</b><small>${s.add ? `${m(s.add)} card fee`.replace('card fee', k === 'bank' ? 'transfer fee' : k === 'later' ? 'payment fee' : 'card fee') : 'No fee added'}</small>`; li.querySelector('.f2').innerHTML = `<span class="k">You get</span><b>${m(s.get)}</b><small>${r2(A - s.get) > 0 ? `${m(r2(A - s.get))} fee` : 'Costs you nothing'}</small>`;
+  const say = li.querySelector('.say'), html = n ? `<span class="${n[0]}">${n[1]}</span>${n[2] ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${k}">${n[2]}</button>` : ''}` : ''; if (say.dataset.h !== html) { say.innerHTML = html; say.dataset.h = html; } say.hidden = !n; }
+function draw() { Object.keys(W).forEach(row); const ks = Object.keys(W), bad = Object.values(set).some((s) => s && ks.some((k) => s[k].who !== 'us' && !W[k].pass)), free = ks.filter((k) => now()[k].who === 'us').map((k) => W[k].name.toLowerCase()); $('ownbox').hidden = place === 'all'; $('own').checked = !!set[place] && place !== 'all'; $('ownt').textContent = place === 'online' ? 'Decide differently for online orders' : 'Decide differently in the shop';
+  $('all').className = free.length ? '' : 'warn'; $('all').textContent = free.length === ks.length ? 'Customers never pay a fee.' : free.length ? `Customers pay no fee with ${free.join(' or ')}.` : 'Every way to pay now costs the customer extra. Leave at least one without a fee.';
+  $('save').disabled = bad || JSON.stringify(set) === saved; }
+$('ways').innerHTML = Object.entries(W).map(([k, w]) => `<li id="w-${k}"><div class="nm"><b id="n-${k}">${w.name}</b><span class="small mute">The fee is ${rate(w)}</span></div><div class="who"><div class="ui-segment" data-k="${k}" role="group" aria-labelledby="n-${k}"><button type="button" data-value="us" aria-pressed="false">We pay</button><button type="button" data-value="them" aria-pressed="false">Customer pays</button><button type="button" data-value="share" aria-pressed="false">Shared</button></div></div><div class="fig f1"></div><div class="fig f2"></div><div class="part" data-k="${k}"><span>Customer pays</span><div class="ui-control"><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Customer's part, ${w.name.toLowerCase()}"></div><span class="ui-select"><select aria-label="Counted as, ${w.name.toLowerCase()}"><option value="pct">% of the order</option><option value="fix">dollars per order</option></select></span><span>We pay the rest.</span></div><p class="say" role="status" hidden></p></li>`).join('');
+$('ways').addEventListener('ui:change', (e) => { const g = e.target.closest('.ui-segment'); if (!g) return; now()[g.dataset.k].who = e.detail.value; draw(); });
+$('ways').addEventListener('input', (e) => { if (!e.target.matches('.part input')) return; const n = parseFloat(e.target.value.replace(/[$,%\s]/g, '')); now()[e.target.closest('.part').dataset.k].share = n >= 0 ? n : 0; draw(); });
+$('ways').addEventListener('change', (e) => { const p = e.target.closest('.part'); if (!p) return; const c = now()[p.dataset.k]; if (e.target.matches('select')) { c.kind = e.target.value; c.share = c.kind === 'pct' ? 1 : 1; } draw(); });
+$('ways').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const k = b.dataset.fix; now()[k].who = 'us'; draw(); $('w-' + k).querySelector('.who [aria-pressed=true]').focus(); });
+$('place').addEventListener('ui:change', (e) => { place = e.detail.value; draw(); });
+$('own').addEventListener('change', () => { const was = set[place], p = place; set[p] = $('own').checked ? copy(set.all) : null; draw(); if (!set[p]) ui.toast(`${P[p]} follows the choice for everywhere again`, { action: 'Undo', onAction() { set[p] = was; draw(); } }); });
+$('amt').addEventListener('input', () => { const n = parseFloat($('amt').value.replace(/[$,\s]/g, '')); $('amt').setAttribute('aria-invalid', !(n > 0)); if (n > 0) { A = r2(n); draw(); } }); $('amt').addEventListener('change', () => ui.write($('amt'), ui.money(A, '')));
+$('save').addEventListener('click', () => { saved = JSON.stringify(set); draw(); ui.toast('Saved. It counts for new orders.'); });
+saved = JSON.stringify(set);
+const s = ui.state; if (s === 'we-pay-all') Object.values(set.all).forEach((c) => { c.who = 'us'; }); if (s === 'not-allowed') set.all.debit.who = 'them'; if (s === 'fixed-sum') { set.all.credit = { who: 'share', kind: 'fix', share: 2 }; A = 30; $('amt').value = '30.00'; } if (s === 'own-choice-in-the-shop') { set.shop = copy(set.all); set.shop.credit.who = 'us'; set.shop.later.who = 'us'; place = 'shop'; document.querySelectorAll('#place button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'shop')); }
+draw();
+</script>
+</body>
+</html>

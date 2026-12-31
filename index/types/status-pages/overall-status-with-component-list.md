@@ -3,7 +3,7 @@
 
 One sentence says how things are; below it, a line for each service with its state.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every service: the public page that the footer, the help menu and every message link to.

@@ -3,7 +3,7 @@
 
 Pick an app, a file or a table, test the connection and look at the first rows before you build.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools where people bring their own data: dashboards, analytics, agencies with many clients
@@ -90,3 +90,4 @@ The sources are one list. The four steps stand below each other. The rows scroll
 - [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md) in Integrations, API keys and webhooks: One page per connection: what is synced, which way, how often, and how the last run went.
 - Alternative to [Connect a database](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-database.md) in Integrations, API keys and webhooks: Paste one connection address or fill in the fields. The test names the part that fails.
+- Alternative to [Measures defined once for all reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/measures-defined-once.md): “Net sales” is worked out in one place, tried on real rows, and every report uses it.

@@ -3,7 +3,7 @@
  "name": "Housekeeping and guest requests",
  "section": "calendar-booking",
  "job": "Get every room clean in time and look after the wishes of the guests who stay.",
- "summary": "Room status board, rooms per cleaner, a cleaner's own list, floor plan, guest requests and guest profile.",
+ "summary": "Room board, rooms per cleaner, a cleaner’s list, floor plan, guest requests, guest profile, lost and found.",
  "usefulness": 26,
  "aka": [
   "housekeeping board",
@@ -12,7 +12,12 @@
   "guest request",
   "concierge request",
   "guest profile",
-  "guest history"
+  "guest history",
+  "lost and found",
+  "lost and found log",
+  "lost and found register",
+  "lost property",
+  "found items"
  ],
  "tags": [
   "hotel",
@@ -55,6 +60,11 @@
    "if": "You prepare for a guest, or somebody stands at the desk and you want to know them",
    "use": "guest-profile",
    "because": "Likes from earlier stays turn into things to prepare for this one, with flags on top."
+  },
+  {
+   "if": "Guests call about things they left behind",
+   "use": "lost-and-found",
+   "because": "What they describe is compared with what is in the store, so the answer comes during the call."
   }
  ],
  "compare": {
@@ -122,6 +132,14 @@
     "Tick what is prepared",
     "One guest at a time",
     "One long column"
+   ],
+   "lost-and-found": [
+    "Reception, cleaners add",
+    "Did you find my things?",
+    "Guests who miss something",
+    "Compare, then send message",
+    "Needs every find written down",
+    "Guests first, then the store"
    ]
   }
  },
@@ -132,7 +150,8 @@
   "Floors from top to bottom or the other way",
   "Pictures of the finished room as proof",
   "More or fewer things in the request menu, by time of day",
-  "Loyalty level beside the guest's name"
+  "Loyalty level beside the guest's name",
+  "Days that things are kept, and longer for what is worth a lot"
  ],
  "pitfalls": [
   "Colour alone for the state. Dirty and out of order look alike to many people: write the word",
@@ -142,7 +161,8 @@
   "\"Request received\" without a time. The guest calls reception ten minutes later",
   "Notes about guests that you would not want them to read. They may ask for them",
   "Health facts without who said it and when",
-  "Taking a room out of order without telling reception, who has sold it for tonight"
+  "Taking a room out of order without telling reception, who has sold it for tonight",
+  "A found thing written down without its place. Give it a number and a shelf at once, or it is lost twice."
  ],
  "usedIn": [],
  "goesWith": [
@@ -238,6 +258,30 @@
    "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/40713042191515-Guest-Profile-overview",
    "publisher": "Cloudbeds",
    "howUsed": "Past and coming stays, nights and spending in total, contact details, and deletion on request. Basis for the profile.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Hotel Lost and Found Log: Chain-of-Custody Tracking",
+   "url": "https://www.xenia.team/hospitality-ops/hotel-lost-and-found-log",
+   "publisher": "Xenia",
+   "howUsed": "What each entry holds: photo, exact place, finder, store, how it ended. Common house rules of 30 days, and 90 for what is worth a lot.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Lost and found software for hotels",
+   "url": "https://faundit.com/lost-and-found-software-for-hotels",
+   "publisher": "Faundit",
+   "howUsed": "Guest questions matched with found things, then the guest chooses and pays the postage.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Lost and Found",
+   "url": "https://help.rguest.com/stay/PropertySetup/Lost%20and%20Found.htm",
+   "publisher": "Agilysys",
+   "howUsed": "Dashboard with place found, place stored and age, a Match button for lost things and Release after that.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -818,7 +862,12 @@
     "booking",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "holiday-rental-hosting/cleaning-between-guests",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/hotel-housekeeping-and-guests/cleaner-room-list.html",
    "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/cleaner-room-list.jpg",
    "previewSize": [
@@ -934,7 +983,12 @@
     "property",
     "support"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "hotel-housekeeping-and-guests/lost-and-found",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/hotel-housekeeping-and-guests/guest-request-queue.html",
    "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/guest-request-queue.jpg",
    "previewSize": [
@@ -942,6 +996,126 @@
     760
    ],
    "previewPhone": "web/calendar-booking/hotel-housekeeping-and-guests/previews/guest-request-queue-phone.jpg"
+  },
+  {
+   "id": "lost-and-found",
+   "name": "Lost and found log",
+   "usefulness": 22,
+   "idea": "Found things with photo, number and shelf, compared with what guests say they have lost.",
+   "bestFor": "Hotels, and also gyms, schools, stations and venues with a lost property desk.",
+   "avoidWhen": "A few things a year. A box and a sheet of paper do it.",
+   "tradeoffs": {
+    "gains": [
+     "The match is made by the page, not from memory",
+     "Everything has a place, a number and a last day",
+     "Guests get their things back without five calls"
+    ],
+    "costs": [
+     "Works only if every find is written down",
+     "Descriptions differ, so people still have to look",
+     "Needs a rule for what is not collected"
+    ]
+   },
+   "seenIn": [
+    "Faundit",
+    "Agilysys rGuest Stay",
+    "Xenia"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and Add a found thing",
+     "Left: guests who miss something, with room, day they left and their words. Below each the most likely thing from the store, why, and Compare",
+     "Right: three figures that filter: in the store, time is up, gone",
+     "Found things as rows: picture, what and number, where, when and by whom, shelf, keep until"
+    ],
+    "flow": [
+     "Press Compare. Both descriptions stand side by side, with Same or Look for what, where and when",
+     "Yes, it is this one: choose post or collect, read the message, send",
+     "The thing is marked for the guest. Press Posted or Handed over when it leaves",
+     "Not the same: this pair is not offered again, with Undo",
+     "Add a found thing: photo, what, where. The page gives number, shelf and last day. If a guest asked for it, Compare opens at once"
+    ],
+    "behaviour": [
+     "A match needs the same kind of thing. Room, colour and day decide the order",
+     "Things found long before the guest left are not offered",
+     "Kept 30 days, 90 days for what is worth a lot, which goes into the safe. The hotel sets both",
+     "After that a thing moves to Time is up: give away, one or all",
+     "A thing that waits for a guest never runs out",
+     "Gone things stay in the log with how and when"
+    ],
+    "states": [
+     "Default: three guests, two matches",
+     "Compare: both side by side",
+     "Waits for the guest: row with Posted",
+     "Time is up: two things to give away",
+     "Add a thing: number and shelf",
+     "Empty: what belongs here"
+    ],
+    "keyboard": [
+     "N: add a found thing",
+     "Tab to Compare, Enter opens it",
+     "Arrow left and right: the three figures",
+     "Escape closes"
+    ],
+    "phone": "Guests first, the store below. Rows turn into blocks. Compare comes up from the bottom with both sides still next to each other.",
+    "a11y": [
+     "The comparison is a table with row names",
+     "Pictures have the description beside them",
+     "Number, shelf and last day are read out while adding",
+     "Same is a tick and a word"
+    ],
+    "copy": [
+     "“Looks like LF-231. Same room, same colour”",
+     "“Is it the same thing?” The page suggests, people decide",
+     "Repeat the guest’s own words"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The cleaner takes the photo in the room and writes the number on the bag"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the desk, both columns"
+    },
+    {
+     "formFactor": "desk",
+     "ref": "",
+     "how": "A label printer gives number and last day"
+    }
+   ],
+   "alternatives": [
+    "hotel-housekeeping-and-guests/guest-request-queue",
+    "work-requests",
+    "asset-registers"
+   ],
+   "states": [
+    "default",
+    "compare",
+    "waits-for-the-guest",
+    "time-is-up",
+    "add-a-thing",
+    "empty"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "booking",
+    "property",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/hotel-housekeeping-and-guests/lost-and-found.html",
+   "preview": "web/calendar-booking/hotel-housekeeping-and-guests/previews/lost-and-found.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/calendar-booking/hotel-housekeeping-and-guests/previews/lost-and-found-phone.jpg"
   },
   {
    "id": "housekeeping-floor-plan",

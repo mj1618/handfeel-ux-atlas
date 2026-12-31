@@ -3,7 +3,7 @@
 
 The screen shows a number; press the same number in the app on your phone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: People who have your app and approve often: banks, company sign-in, health records

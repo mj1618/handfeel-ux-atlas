@@ -3,7 +3,7 @@
 
 Two lengths of time side by side: only the minimum, and the amount you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Card apps and advice pages for people who carry a balance from month to month
@@ -72,3 +72,4 @@ The two times stay side by side, the chart is lower, then field, slider and a fu
 - [Year-by-year projection](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 - [Savings goal with date forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md) in Savings goals: A date in large type. Slide the monthly amount and see the day you get there move.
 - [Credit card bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-card-bill.md): New balance, last day to pay and minimum payment in one box, with Pay beside them.
+- Alternative to [Debt payoff planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/which-debt-first.md): All debts in the order you pay them, and one debt-free month that moves as you add more.

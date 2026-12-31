@@ -3,7 +3,7 @@
 
 Everybody gets in: the main job works on a plain page, the rest is left out until a time it names.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rush hours that you know: pay day, a sale, enrolment, the evening before a deadline

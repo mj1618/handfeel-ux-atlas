@@ -3,7 +3,7 @@
 
 The device asks for your fingerprint or face. Its PIN and a security key also work.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A second step on people's own devices, approving payments, and opening an app again after a pause.

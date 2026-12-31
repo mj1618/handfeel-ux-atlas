@@ -3,7 +3,7 @@
 
 Choose a clinic by its first free day, write the question, tick what goes along, send.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors and front desks who refer several times a week to more than one clinic.
@@ -82,3 +82,4 @@ One column. What happens next comes after the button.
 - [Patient referral tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-referral-tracker.md): A row per patient, a date for each step, and the stuck ones on top.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
 - Alternative to [Deal registration form](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-portals/deal-registration-form.md) in Partner portals: Type the customer first and see at once whether they are free. Only then the rest of the form.
+- Alternative to [Patient chooses the hospital](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-chooses-where.md): The patient opens the referral with a code, compares hospitals and books the first visit.

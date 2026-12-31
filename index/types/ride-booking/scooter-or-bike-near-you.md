@@ -3,7 +3,7 @@
 
 Walk to a free scooter or bike, see its charge, unlock it, and end the ride only at an allowed spot.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: City bikes, scooters and shared cars that people drive themselves.

@@ -15,12 +15,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, template-gallery-pages, automation-runs, insurance-agent-tools
+- Screens: customer-profiles, support-inboxes, quotes, crm-screen, template-gallery-pages, automation-runs, case-files, insurance-agent-tools
 - Parts: pipelines, lead-handling, sales-targets, call-centre, automation-steps, target-accounts, tenders, turnaround-reports
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups
+- Screens: help-centres, support-inboxes, team-wiki-pages, help-desk-screen, content-moderation, forum-home-pages, community-groups, case-files
 - Parts: kanban, returns-refunds, call-centre, complaints-and-warranty, on-call-schedules, repair-bookings, duplicate-records, damage-diagrams
 
 ## Projects: tasks, boards, plans
@@ -31,7 +31,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: baskets, local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys
-- Parts: travel-search-forms, ticket-pickers, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
+- Parts: travel-search-forms, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings, hotel-housekeeping-and-guests
 
 ## Banking: accounts, payments, cards
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status
-- Parts: data-tables, trend-charts, share-dialogs, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
+- Parts: trend-charts, share-dialogs, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
 
 ## Content: articles, pages, media
 
@@ -60,7 +60,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: content-moderation, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
+- Screens: event-pages, content-moderation, page-builders, video-pages, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
 - Parts: share-dialogs, media-players, quizzes, student-records, parent-portals, practice-exercises, vocabulary-and-pronunciation, beat-and-song-makers
 
 ## Property: listings, tenants, viewings

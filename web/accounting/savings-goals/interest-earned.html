@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interest earned</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ul, ol, figure { margin: 0; } p { text-wrap: pretty; }
+.page { max-width: 860px; margin-inline: auto; width: 100%; gap: 32px; } .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; } .top > * { min-width: 0; }
+.big { display: block; font: var(--fw-strong) 40px/48px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big i { font-style: normal; font-size: 20px; color: var(--text-muted); letter-spacing: 0; } .nx { border-left: 1px solid var(--line-press); padding-left: 24px; } .nx b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.steps { list-style: none; padding: 0; } .steps li { display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr) 96px; gap: 4px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .steps li > * { min-width: 0; } .steps .rt { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .steps .off { color: var(--text-muted); } .steps .r { text-align: right; } .steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.bar { height: 12px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--primary); }
+.sumr { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-weight: var(--fw-strong); } .hist { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .hist h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+@media (max-width: 640px) { .page { gap: 28px; } .top { grid-template-columns: minmax(0, 1fr); } .nx { border-left: 0; padding: 16px 0 0; border-top: 1px solid var(--line); } .steps li { grid-template-columns: 64px minmax(0, 1fr) auto; } .steps .bw { grid-column: 2 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <h1 class="ui-title">Interest on your savings account</h1>
+  <div id="news" hidden></div>
+  <section class="top" aria-label="Interest now"><div><p id="lab"></p><span class="big" id="tick" role="img"></span><p class="ui-muted" id="per"></p></div><div class="nx" id="nx"></div></section>
+  <section aria-labelledby="s-h"><div class="ui-heading ui-heading--rule"><h2 id="s-h">What each part of your balance earns</h2></div><ol class="steps" id="steps"></ol><p class="sumr"><span id="mix"></span><span class="ui-num" id="now"></span></p></section>
+  <section aria-labelledby="h-h" id="hist" class="ui-stack"><div class="hist"><h2 id="h-h"></h2><span class="ui-segment" role="group" aria-label="Show by" id="seg"><button aria-pressed="true" data-value="month">By month</button><button aria-pressed="false" data-value="year">By year</button></span></div><figure class="ui-chart" id="ch"></figure><div class="foot"><p class="ui-small ui-muted">Interest counts as income in most places.</p><button class="ui-btn" id="pdf">Statement for your tax<i data-ui-icon="download"></i></button></div></section>
+  <p class="ui-small ui-muted">Example data. The rates are made up.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, today = D.today(), M = (n) => ui.money(n), W = (n) => ui.money(n).replace(/\.00$/, ''), MON = D.MONTHS.map((m) => m.slice(0, 3));
+/* each part of the balance has its own rate; only the money above a line gets the rate above it */
+const TIERS = [[0, 5000, 4.5], [5000, 25000, 3], [25000, Infinity, 1]];
+const PAID = [16.1, 14.92, 17.35, 17.6, 19.02, 19.28, 21.4, 22.75, 22.6, 24.38, 24.9], YEARS = [['2024', 61.4], ['2025', 148.25]];
+let bal, fresh, by, start;
+const parts = () => TIERS.map(([a, b, r]) => ({ a, b, r, in: Math.max(0, Math.min(bal, b) - a) })), day = () => parts().reduce((s, p) => s + p.in * p.r / 100 / 365, 0), rnd = (n) => Math.floor(n * 100 + 1e-6) / 100;
+/* full days of the month until midnight, then the part of today that is over (the demo starts at 2:40 pm) */
+const DAYS = () => fresh ? 6 : 27, soFar = () => day() * (DAYS() + .611 + (performance.now() - start) / 864e5), whole = () => rnd(day() * (fresh ? 10 : 31));
+function tick() { const n = soFar(), t = n.toFixed(6), [a, c] = t.split('.'); $('#tick').innerHTML = `$${a}.${c.slice(0, 2)}<i>${c.slice(2)}</i>`; if (tick.said !== t.slice(0, -4)) { tick.said = t.slice(0, -4); $('#tick').setAttribute('aria-label', M(rnd(n))); } }
+function chart() { const m = by === 'month', dec = rnd(soFar()), y = PAID.reduce((s, n) => s + n, 0) + dec, v = m ? [...PAID, dec] : [...YEARS.map((x) => x[1]), y]; $('#h-h').textContent = m ? `${M(y)} in 2026` : `${M(y + YEARS.reduce((s, x) => s + x[1], 0))} since you opened it in 2024`; ui.chart($('#ch'), { type: 'bar', format: 'money', height: 180, labels: m ? MON : [...YEARS.map((x) => x[0]), '2026'], series: [{ name: 'Interest', values: v.map((n) => Math.round(n * 100) / 100) }], ahead: 0 }); $('#ch').setAttribute('aria-label', m ? 'Interest by month in 2026, December is not over yet' : 'Interest by year'); }
+function draw() { const p = parts(), d = day(), eff = d * 36500 / bal; $('#lab').textContent = fresh ? 'Earned since you opened it on 22 December' : 'Earned so far in December'; $('#per').textContent = `About ${M(d)} a day on ${M(bal)}`;
+  $('#nx').innerHTML = `<p>Next payment</p><b>About ${M(whole())} on Friday 1 January</b><p class="ui-muted">It stays in this account and earns interest too.</p>`;
+  $('#steps').innerHTML = p.map((x) => { const full = x.b === Infinity ? Math.max(x.in, 25000) : x.b - x.a; return `<li class="${x.in ? '' : 'off'}"><span class="rt">${x.r.toFixed(2)}%</span><span>${x.a === 0 ? `On the first ${W(x.b)}` : x.b === Infinity ? `On all above ${W(x.a)}` : `From ${W(x.a)} to ${W(x.b)}`}<small>${x.in ? `You have ${M(x.in)} here` : `Starts with another ${M(x.a - bal)}`}</small></span><span class="bw"><span class="bar" style="display:block" role="img" aria-label="${Math.round(x.in / full * 100)}% of this part is filled"><i style="width:${x.in / full * 100}%"></i></span></span><span class="r ui-num">${M(rnd(x.in * x.r / 36500 * (DAYS() + .611)))}<small>so far</small></span></li>`; }).join('');
+  $('#mix').textContent = `Together ${eff.toFixed(2)}% on your whole balance`; $('#now').textContent = M(rnd(soFar()));
+  if (fresh) $('#hist').innerHTML = '<div class="ui-empty"><h3>No interest paid yet</h3><p>The first payment comes on Friday 1 January. From then on you see every month here.</p></div>'; else chart(); tick(); }
+$('#seg').addEventListener('ui:change', (e) => { by = e.detail.value; chart(); });
+$('#pdf').onclick = () => ui.toast('Interest statement 2025 saved as PDF');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!calm) setInterval(() => { if (!document.hidden && !hf.paused) tick(); }, 400);
+document.addEventListener('ui:state', () => { const s = ui.state; start = performance.now(); fresh = s === 'new-account'; bal = fresh ? 3000 : s === 'all-three-rates' ? 28400 : 8530; by = s === 'by-year' ? 'year' : 'month';
+  document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by));
+  if (s === 'rate-goes-down') { $('#news').hidden = false; $('#news').innerHTML = `<div class="ui-alert">${ui.icon('trend-down')}<div class="ui-alert__body"><p class="ui-alert__title">From 15 January the first $5,000 earn 4.25%, not 4.50%</p><p>That is about $1.03 less a month for you. The other rates stay.</p></div></div>`; }
+  queueMicrotask(draw); });
+</script>
+</body>
+</html>

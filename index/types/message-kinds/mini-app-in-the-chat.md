@@ -91,3 +91,4 @@ The card takes the width of the message column. The drawer and the list of dishe
 - [Card with facts and buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/card-with-buttons.md): A message with a question, the facts and buttons; the answer stays in the card.
 - [Send or ask for money in the chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/money-in-the-chat.md): The sum is a message with its own state: asked, paid, declined or taken back.
 - [Open poll with names](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/names-beside-answers.md) in Polls and date polls: Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- Alternative to [Mini apps inside your app](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/mini-apps-from-others.md) in App shells: Small apps by other companies open over your page, under a bar of yours that always closes them.

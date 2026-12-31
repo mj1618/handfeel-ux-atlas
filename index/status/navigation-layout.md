@@ -223,7 +223,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Website in its own window `web-app-window` | screen | 26 | built | `standalone-web-apps` | 4 of 6 | A site opened as an app, without the browser's bars |
 | App without its frame `frameless-page` | layout | 25 | built | `standalone-web-apps` | 3 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
 | Key tips `key-tips` | component | 25 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a letter on every control so it can be pressed by key |
-| Preview of what was just copied `clipboard-chip` | component | 24 | mapped |  | 0 of 0 | Shows the copied text or picture to edit or send |
+| Preview of what was just copied `clipboard-chip` | component | 24 | built | `copy-and-paste` | 1 of 1 | Shows the copied text or picture to edit or send |
 | Customise the toolbar `customise-toolbar` | component | 24 | built | `toolbars` | 1 of 4 | Choose and order the buttons you want in view |
 | Desktop surface `desktop` | screen | 24 | built | `web-desktops` | 1 of 3 | Files and widgets behind the windows |
 | Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
@@ -231,7 +231,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
 | Recently closed `recently-closed` | component | 24 | built | `browser-tabs` | 2 of 3 | Brings back a page or tab you closed |
 | Scroll bar with markers `scrollbar-markers` | component | 24 | built | `scroll-areas` | 1 of 4 | Shows where hits, changes or dates are and says where you are |
-| Suggestions by time and place `suggestion-strip` | component | 24 | mapped |  | 0 of 0 | Next event, travel or weather on the first screen |
+| Suggestions by time and place `suggestion-strip` | component | 24 | built | `app-home-pages` | 1 of 1 | Next event, travel or weather on the first screen |
 | Tab groups `tab-groups` | component | 24 | built | `browser-tabs` | 3 of 4 | Gathers open tabs under a name and colour |
 | Overview of open tabs `tab-overview` | screen | 24 | built | `browser-tabs` | 2 of 3 | All open tabs as small pictures to pick or close |
 | Window snapping `window-snapping` | component | 24 | reviewed | `scrolling-tile-strip` | 0 of 4 | Fills half or a part of the screen with a window |
@@ -239,7 +239,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | App dock `app-dock` | component | 22 | built | `web-desktops` | 2 of 4 | A row of app or tool icons at the bottom or side |
 | Window title bar with own content `app-title-bar` | section | 22 | mapped |  | 0 of 4 | Puts tabs, search or tools in the top strip of a desktop window |
 | Jump menu `jump-menu` | component | 22 | mapped |  | 0 of 3 | A small list that goes straight to a page when you choose |
-| Mini apps inside an app `mini-apps` | screen | 22 | mapped |  | 0 of 3 | Small apps from others that open inside a larger one |
+| Mini apps inside an app `mini-apps` | screen | 22 | built | `app-shells` | 1 of 3 | Small apps from others that open inside a larger one |
 | Open another program? `outside-app-prompt` | component | 22 | built | `in-between-pages` | 1 of 3 | The browser asks before a link starts a program |
 | Phone on the computer `phone-on-computer` | screen | 22 | mapped |  | 0 of 2 | Your phone's screen, notices and pages on a computer |
 | Shared home screen for a household `shared-hub` | screen | 22 | reviewed | `dashboards-on-home` | 0 of 0 | Widgets for everybody on a tablet or wall screen |

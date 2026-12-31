@@ -77,6 +77,7 @@ The flyer on top, then templates and fields. The order button stays at the botto
 ## Also consider
 
 - [Print editor on the product](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/print-editor.md) in Personalised products: Add text and pictures, then drag and size them inside the print area.
-- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation or calendar from ready parts, without being a designer.
+- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.
 - [Have it made for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders/made-for-you.md): Say what it must say, get a draft from a designer, then change it yourself or ask her.
 - Alternative to [Print file check with fixes](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders/print-file-check.md): Your file with numbered faults, what each would look like, and a button that repairs it.
+- Alternative to [Photo book editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers/photo-book.md) in Logo, card, flyer and invitation makers: A pile of photos fills double pages by day. Then you swap, change layouts and add pages.

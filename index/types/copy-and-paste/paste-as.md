@@ -3,7 +3,7 @@
 
 Choose the form before pasting: table, list, plain text, picture, Markdown or JSON, with a preview.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who move tables, lists and text between a spreadsheet, a document and code.

@@ -4,7 +4,7 @@
 Find public tenders that suit your firm, and answer their questions in time without writing everything again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: tender search, tender list, tender notice board, public procurement, bids and tenders, procurement, bids, notice board, contracts finder, RFP, RFP response, answer library, content library, proposal software, security questionnaire, go/no-go, bid management.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: tender search, tender list, tender notice board, public procurement, bids and tenders, procurement, bids, notice board, contracts finder, RFP, RFP response, answer library, content library, proposal software, security questionnaire, go/no-go, bid management, bid board, tender pipeline, bid pipeline, bid calendar, bids by due date, estimating board, proposal tracker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look for work among many public notices: **Tender notice list with filters** (`tender-notice-list`). Buyer, value, lots and closing day in one row, and an email for new ones.
 - If a notice has several lots and several dates: **Tender notice with lots to choose** (`tender-notice-with-lots`). Lots can be ticked, and the closing time stays in view.
 - If every bid takes days and too many are lost: **Bid or no bid score** (`bid-or-no-bid`). Nine quick points before anybody starts to write.
+- If several bids run at once and the same people write them: **Bid board by stage and due date** (`bids-by-due-date`). The weeks on top show two that close together while there is still time to share the work.
 - If many papers, prices and people must come together by one hour: **Bid checklist with a deadline, then send** (`bid-checklist`). It names what is missing, and sends only when nothing is.
 - If each question deserves a good answer, built on an earlier one: **Tender questions with matching past answers** (`questions-with-past-answers`). One question at a time with the closest past answers below.
 - If long questionnaires repeat what you were asked before: **Auto-filled answers to check** (`auto-filled-answers`). All answers are filled in. People look only at the doubtful ones.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Stage | Eye lands on | Best with | Saves | Main risk |
 |---|---|---|---|---|---|
 | Tender notice list with filters | Finding | Title and closing day | Hundreds of notices | Daily searching | Good ones missed by the words |
+| Bid board by stage and due date | All, from deciding to sent | The week with two bids | 5 to 30 running bids | Two bids in one week | Stages nobody keeps up |
 | Tender questions with matching past answers | Writing | Question and best match | 5 to 40 questions | Writing from nothing | Old buyer’s name left in |
 | Tender notice with lots to choose | Choosing | Lots with their value | One notice, 1 to 20 lots | Reading long papers | Changes after publishing |
 | Bid checklist with a deadline, then send | Sending | What is missing | Bids with many papers | Last-hour surprises | Leaving it to the last hour |
@@ -36,32 +38,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Open tenders in rows, the first to close on top. Save the search and get new ones by email. Best for: Portals for public tenders, and firms that look for work every week. Avoid when: Your customers send you tenders directly: start with the questions.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/tender-notice-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/tender-notice-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/tender-notice-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/tender-notice-list.html)
 
-### 2. Tender questions with matching past answers (`questions-with-past-answers`)
+### 2. Bid board by stage and due date (`bids-by-due-date`)
+
+All your bids as cards by stage, and above them the weeks in which they close. Best for: Firms with five to thirty bids on the go and only a few people who write them. Avoid when: You bid once a quarter. Then the checklist of that one bid is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bids-by-due-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bids-by-due-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bids-by-due-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/bids-by-due-date.html)
+
+### 3. Tender questions with matching past answers (`questions-with-past-answers`)
 
 One question at a time. The closest past answers stand below, one press puts them in. Best for: Tenders and requests for proposals with 5 to 40 questions that need thought. Avoid when: Hundreds of short standard questions: fill them all in and check the doubtful ones.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/questions-with-past-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/questions-with-past-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/questions-with-past-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/questions-with-past-answers.html)
 
-### 3. Tender notice with lots to choose (`tender-notice-with-lots`)
+### 4. Tender notice with lots to choose (`tender-notice-with-lots`)
 
 One notice: tick the lots you want, see dates and papers, start the bid beside it. Best for: Tenders split into lots, with a visit, a last day for questions and papers to download. Avoid when: One lot and one date: the drawer of the list is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/tender-notice-with-lots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/tender-notice-with-lots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/tender-notice-with-lots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/tender-notice-with-lots.html)
 
-### 4. Bid checklist with a deadline, then send (`bid-checklist`)
+### 5. Bid checklist with a deadline, then send (`bid-checklist`)
 
 What is missing stands on top, what is ready below. Send the bid when nothing is missing. Best for: Bids with prices per lot, certificates, references and signatures from several people. Avoid when: A bid is one form with one price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bid-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bid-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bid-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/bid-checklist.html)
 
-### 5. Auto-filled answers to check (`auto-filled-answers`)
+### 6. Auto-filled answers to check (`auto-filled-answers`)
 
 All questions come filled in. Ready ones are accepted together, doubtful ones say why. Best for: Security, supplier and insurance questionnaires with dozens of repeated questions. Avoid when: Few questions that decide the tender: write those one by one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/auto-filled-answers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/auto-filled-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/auto-filled-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/auto-filled-answers.html)
 
-### 6. Answer library with owners and check dates (`answer-library`)
+### 7. Answer library with owners and check dates (`answer-library`)
 
 Search past questions on the left, read and copy the checked answer on the right. Best for: Teams that answer the same questions for tenders, audits and customers. Avoid when: Fewer than about 20 answers: a shared document does it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/answer-library.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/answer-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/answer-library-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/answer-library.html)
 
-### 7. Bid or no bid score (`bid-or-no-bid`)
+### 8. Bid or no bid score (`bid-or-no-bid`)
 
 Three must-haves and six points for and against add up to bid, talk it over or do not bid. Best for: Firms that find more tenders than they can answer. Avoid when: You answer three a year and know them all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders/bid-or-no-bid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bid-or-no-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/previews/bid-or-no-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/tenders/bid-or-no-bid.html)
@@ -78,9 +85,10 @@ Three must-haves and six points for and against add up to bid, talk it over or d
 - Accepting all answers with one press, the doubtful ones as well.
 - A word limit that is only checked by the buyer’s form, which cuts the end off.
 - Changes to a notice that only show when it is opened.
+- Running bids listed one by one, so nobody sees that two close on the same day for the same writer.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Grant applications and tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Grant applications and tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=tenders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.json

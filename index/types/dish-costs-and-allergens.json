@@ -3,7 +3,7 @@
  "name": "Dish costs and allergens",
  "section": "commerce-admin",
  "job": "Know what goes into each dish: what it costs to make, what it earns, and who must not eat it.",
- "summary": "Recipe cost sheet, dish margins, ingredient price changes, allergen matrix, allergen check and ingredient swaps.",
+ "summary": "Recipe costs, dish margins, use against recipes, price changes, allergen matrix, allergen check and ingredient swaps.",
  "usefulness": 24,
  "aka": [
   "recipe costing",
@@ -18,7 +18,13 @@
   "allergy chart",
   "allergen checker",
   "ingredient substitution",
-  "sub-recipe"
+  "sub-recipe",
+  "actual vs theoretical food cost",
+  "food cost variance",
+  "ingredient usage report",
+  "theoretical usage",
+  "food stock",
+  "ingredient stock and usage"
  ],
  "tags": [
   "restaurant",
@@ -57,6 +63,11 @@
    "if": "The kitchen replaces a product with another brand",
    "use": "swap-an-ingredient",
    "because": "Money and allergens change together, and the new allergen is seen before the swap."
+  },
+  {
+   "if": "Food costs more than the recipes promise, and nobody knows where it goes",
+   "use": "used-against-recipes",
+   "because": "It puts the ingredient with the dearest gap on top."
   }
  ],
  "compare": {
@@ -116,6 +127,14 @@
     "Chef or buyer",
     "Good",
     "Medium"
+   ],
+   "used-against-recipes": [
+    "The store and the sales",
+    "Where does food go missing?",
+    "No",
+    "Chef and owner, weekly",
+    "Good, a bar per ingredient",
+    "High: counts, deliveries, sales"
    ]
   }
  },
@@ -137,7 +156,8 @@
   "Forgetting the shared fryer and board. They are on no recipe, so the kitchen has to enter them.",
   "Telling a guest a dish is \"safe\" or \"free from\". Say what is in the recipe, and what may be in it.",
   "Raising menu prices by itself when an ingredient gets dearer. Suggest, and let a person tick.",
-  "A printed sheet without the date it was checked."
+  "A printed sheet without the date it was checked.",
+  "Blaming staff for a gap before the count and the recipe are checked."
  ],
  "usedIn": [
   "food-delivery",
@@ -181,6 +201,14 @@
    "url": "https://ascfoodsafety.com/allergen-matrix-restaurant-menu-how-to/",
    "publisher": "ASC Food Safety",
    "howUsed": "Dishes down, allergens across; contains, may contain or blank; unknown is not free from; roll up sub-recipes; date and name of the person who checked; check again when a brand changes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Actual vs. theoretical food cost",
+   "url": "https://www.marketman.com/blog/actual-vs-theoretical-food-cost",
+   "publisher": "MarketMan",
+   "howUsed": "How both numbers are made, why to look every week, and that some gap is normal.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -288,7 +316,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "dish-costs-and-allergens/used-against-recipes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/dish-costs-and-allergens/recipe-cost-sheet.html",
    "preview": "web/commerce-admin/dish-costs-and-allergens/previews/recipe-cost-sheet.jpg",
    "previewSize": [
@@ -602,6 +635,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "dish-costs-and-allergens/used-against-recipes",
+     "as": "alternative"
+    },
+    {
      "ref": "dish-costs-and-allergens/ingredient-price-change",
      "as": "alternative"
     }
@@ -613,6 +650,119 @@
     697
    ],
    "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/dish-margin-table-phone.jpg"
+  },
+  {
+   "id": "used-against-recipes",
+   "name": "Used against what the recipes say",
+   "usefulness": 45,
+   "idea": "What left the store in a week beside what the recipes ask for, the dearest gap on top.",
+   "bestFor": "Kitchens that count their store every week and know what they sold",
+   "avoidWhen": "Nobody counts the store, or half the dishes have no recipe yet",
+   "tradeoffs": {
+    "gains": [
+     "Money that leaks is named by ingredient",
+     "The rows that matter are few and on top",
+     "A wrong count is found and put right in the same place"
+    ],
+    "costs": [
+     "Needs a count at both ends of the week",
+     "Old recipes show gaps that are none",
+     "It says how much, not why"
+    ]
+   },
+   "seenIn": [
+    "MarketMan (actual against theoretical food cost, weekly, by dollars and by percentage)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The gap in money as the headline",
+     "Three figures: recipes say, really used, share of sales with the share by recipe beside it",
+     "A row for each ingredient with a gap: name, bar, recipes say, really used, gap, what the gap costs",
+     "In the bar the grey part is the recipe, the red part what was used on top",
+     "An open row: first count, deliveries, last count as a field, used; beside it the dishes with number sold and amount",
+     "A field for what was thrown away, and what the gap means for each plate",
+     "A button for all that fit"
+    ],
+    "flow": [
+     "Read the first row: the gap that costs most",
+     "Open it and compare the count with the dishes",
+     "Put the last count right, or enter what was thrown away",
+     "The gap, the order of rows and the headline follow",
+     "Show the ones that fit if you want to see them all"
+    ],
+    "behaviour": [
+     "Used = first count + deliveries − last count",
+     "Recipes say = dishes sold × amount in the recipe ÷ usable share, so shells and peel are in it",
+     "Sorted by money, not by percentage. Not counted stands on top",
+     "A row is left out when its gap is within 3% or £1",
+     "Known waste is taken off the gap, not off what was used",
+     "A count above first count plus deliveries is refused",
+     "A change has Undo",
+     "Less than the recipe is a gap too: small portions, or a wrong count"
+    ],
+    "states": [
+     "Default: 11 gaps, prawns first",
+     "row-open: the count and the dishes",
+     "not-counted: no gap can be worked out, the count is asked for",
+     "counted-wrong: a gap that comes from a typing mistake",
+     "less-than-the-recipe: wine below the recipe",
+     "all-close: no row, the kitchen is on target"
+    ],
+    "keyboard": [
+     "Tab: from row to row",
+     "Enter or Space: opens a row",
+     "Enter in a field: takes the number over"
+    ],
+    "phone": "Each ingredient is a block: name and money on top, the bar over the full width, both amounts under it.",
+    "a11y": [
+     "Each row is a button with aria-expanded",
+     "The bars are hidden from screen readers, the same numbers stand in the row",
+     "More and less are said with plus and minus, not only with colour"
+    ],
+    "copy": [
+     "“£138.86 more was used than the recipes say”, not “variance”",
+     "“That is 36 g on each plate sold, if nothing was thrown away.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks with a bar. The last count is typed in the store room"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the kitchen: the first five gaps for the weekly talk"
+    }
+   ],
+   "alternatives": [
+    "recipe-cost-sheet",
+    "dish-margin-table",
+    "stock-control"
+   ],
+   "states": [
+    "default",
+    "row-open",
+    "not-counted",
+    "counted-wrong",
+    "less-than-the-recipe",
+    "all-close"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/dish-costs-and-allergens/used-against-recipes.html",
+   "preview": "web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/commerce-admin/dish-costs-and-allergens/previews/used-against-recipes-phone.jpg"
   },
   {
    "id": "ingredient-price-change",

@@ -3,7 +3,7 @@
 
 A link for the person who waits: when to leave home, where to meet, and a quick answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pick-ups at the airport or station, parents, hosts, hotels and offices.

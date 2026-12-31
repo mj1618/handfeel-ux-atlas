@@ -3,7 +3,7 @@
  "name": "Asset registers",
  "section": "accounting",
  "job": "Know what the business owns, where it is, who has it and what it is worth.",
- "summary": "Fixed asset register, asset list, value year by year, depreciation run, check-out, assets by person and audit.",
+ "summary": "Fixed asset register, asset list, value by year, depreciation run, sale or scrapping, check-out, by person, audit.",
  "usefulness": 41,
  "aka": [
   "asset register",
@@ -20,7 +20,12 @@
   "amortisation table",
   "amortization schedule",
   "depreciation calculator",
-  "compare depreciation methods"
+  "compare depreciation methods",
+  "asset disposal",
+  "dispose of an asset",
+  "retire an asset",
+  "write off an asset",
+  "gain or loss on sale"
  ],
  "tags": [
   "assets",
@@ -65,6 +70,11 @@
    "if": "You choose how a new asset loses value, or explain it",
    "use": "value-year-by-year",
    "because": "It shows every coming year and what another method would do, before anything is posted."
+  },
+  {
+   "if": "An asset is sold, scrapped or lost and the books must follow",
+   "use": "sell-or-scrap-an-asset",
+   "because": "It counts depreciation to that day and shows gain or loss and the entry before anything is booked."
   }
  ],
  "compare": {
@@ -132,6 +142,14 @@
     "At purchase, and at budget time",
     "Good, chart then table",
     "Medium: three methods, part years"
+   ],
+   "sell-or-scrap-an-asset": [
+    "What did we gain or lose?",
+    "Accountant",
+    "One asset that goes",
+    "A few times a year",
+    "Good: form, result, entry",
+    "Medium: posting and undoing"
    ]
   }
  },
@@ -143,7 +161,8 @@
   "QR code or barcode on the label, printed from the register",
   "Depreciation by units used, such as kilometres or hours",
   "Import from a spreadsheet, export for the accountant",
-  "A reminder by email the day before something is due back"
+  "A reminder by email the day before something is due back",
+  "Depreciation in the last month by days, by the full month, or not at all"
  ],
  "pitfalls": [
   "One list for the accountant and the office manager, with fifteen columns. They ask different questions: share the data, not the screen.",
@@ -156,7 +175,8 @@
   "Making people return and then check out again to pass a thing on. Offer \"Hand to someone else\".",
   "Calling everything that was not scanned missing. It may be on the road: let people choose.",
   "A leaver whose list closes while a laptop is still out.",
-  "Choosing a depreciation method by its name. Show the first years and what is left at the end for each."
+  "Choosing a depreciation method by its name. Show the first years and what is left at the end for each.",
+  "Booking the sale and forgetting the depreciation since the last run. The gain or loss is then wrong: count to the day of the sale."
  ],
  "usedIn": [
   "accounting-screen",
@@ -170,7 +190,8 @@
   "team-members",
   "data-tables",
   "imports-exports",
-  "trend-charts"
+  "trend-charts",
+  "line-items"
  ],
  "sources": [
   {
@@ -218,6 +239,14 @@
    "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/general-depreciation-rules-capital-allowances/prime-cost-straight-line-and-diminishing-value-methods",
    "publisher": "Australian Taxation Office",
    "howUsed": "Explains both methods, shows them in one graph for the same asset and points to a tool that compares the results.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dispose of or retire fixed assets",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire",
+   "publisher": "Microsoft",
+   "howUsed": "The disposal value, the gain or loss worked out from it, and disposing of a part of an asset",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -341,6 +370,10 @@
     {
      "ref": "asset-registers/value-year-by-year",
      "as": "alternative"
+    },
+    {
+     "ref": "asset-registers/sell-or-scrap-an-asset",
+     "as": "equivalent"
     }
    ],
    "path": "web/accounting/asset-registers/fixed-asset-register.html",
@@ -965,6 +998,10 @@
      "as": "alternative"
     },
     {
+     "ref": "asset-registers/sell-or-scrap-an-asset",
+     "as": "alternative"
+    },
+    {
      "ref": "recurring-journals/month-end-journal-run",
      "as": "alternative"
     }
@@ -976,6 +1013,123 @@
     657
    ],
    "previewPhone": "web/accounting/asset-registers/previews/depreciation-run-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "sell-or-scrap-an-asset",
+   "name": "Asset disposal (sell, scrap or write off)",
+   "usefulness": 32,
+   "idea": "Say what happened, when and for how much. The gain or loss and its entry are shown before you book.",
+   "bestFor": "Accountants who take an asset off the books and want to check the entry first.",
+   "avoidWhen": "Small things without a book value. Then \"Remove\" in the asset list is enough.",
+   "tradeoffs": {
+    "gains": [
+     "The gain or loss is seen while the price is typed",
+     "Depreciation since the last run is not forgotten",
+     "Nobody has to know the accounts, yet everybody can check them"
+    ],
+    "costs": [
+     "A page for something done a few times a year",
+     "Needs a rule for the last month and for closed months",
+     "The invoice to the buyer is a separate step"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Business Central",
+    "Odoo"
+   ],
+   "spec": {
+    "anatomy": [
+     "Heading, and one line: nothing is booked until you press the button",
+     "Left: asset, how many go (only for sets), what happened (Sold, Scrapped, Lost or stolen), day, amount without GST, note, button",
+     "Right: gain or loss in large figures, then the sum behind it: cost, depreciation booked so far, depreciation to that day, book value, amount received",
+     "Below: \"What gets booked\", a table with account, debit, credit and total"
+    ],
+    "flow": [
+     "Come from the register with the asset chosen, or choose it here",
+     "Say what happened. The labels follow: \"Sold for\" becomes \"Insurance pays\", and goes away for Scrapped",
+     "Give the day and the amount. Result and entry change with every key",
+     "Press \"Record sale\". The form gives way to what was recorded, with the number of the entry",
+     "\"Undo\" takes the entry back and brings the form back filled in"
+    ],
+    "behaviour": [
+     "Book value is cost less depreciation to the chosen day. The last month counts by days",
+     "Gain or loss is the amount received less the book value. The word changes, the figure never has a minus sign",
+     "Fully written off: the whole amount is a gain, and the page says so",
+     "For part of a set, cost and depreciation are taken in proportion, and the rest stays in the register",
+     "A day in a closed month is refused; a day after today cannot be chosen",
+     "Without a price there is no result and no total, only the words \"Type the price\"",
+     "Undo is possible until the month is closed. The asset keeps its history under \"No longer owned\""
+    ],
+    "states": [
+     "Default: a car sold at a loss",
+     "No price yet: the result waits",
+     "Gain: sold above book value",
+     "Scrapped: no amount, all book value is lost",
+     "Lost: the insurance pays part",
+     "Part of a set: 4 of 12 desks",
+     "Written off: book value is zero",
+     "Month closed: error at the day",
+     "Recorded: entry number and Undo"
+    ],
+    "keyboard": [
+     "Tab goes through the form in reading order",
+     "Enter in a field records, or goes to the first field with an error",
+     "After recording the focus is on the heading, after Undo on the button"
+    ],
+    "phone": "One column: form, then result and entry. The gain or loss is repeated right above the button, so nobody records without seeing it.",
+    "a11y": [
+     "The result is a polite live region",
+     "Errors are tied to their field",
+     "Debit and credit are column headings, not signs"
+    ],
+    "copy": [
+     "\"Record sale\", \"Record as scrapped\", \"Record as lost\"",
+     "\"28 of 31 days, booked with this\"",
+     "\"November is closed. Choose a day from 1 December, or ask Priya to open it.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Scan the label, say sold, scrapped or lost, add a photo; the accountant books it later"
+    },
+    {
+     "formFactor": "dialog",
+     "ref": "asset-registers/fixed-asset-register",
+     "how": "The short form inside the register: sold or thrown away, price, gain or loss"
+    }
+   ],
+   "alternatives": [
+    "asset-registers/fixed-asset-register",
+    "asset-registers/depreciation-run",
+    "financial-reports/journal-entry-form"
+   ],
+   "states": [
+    "default",
+    "no-price-yet",
+    "gain",
+    "scrapped",
+    "lost",
+    "part-of-a-set",
+    "written-off",
+    "month-closed",
+    "recorded"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/asset-registers/sell-or-scrap-an-asset.html",
+   "preview": "web/accounting/asset-registers/previews/sell-or-scrap-an-asset.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/accounting/asset-registers/previews/sell-or-scrap-an-asset-phone.jpg"
   },
   {
    "id": "asset-audit-scan",

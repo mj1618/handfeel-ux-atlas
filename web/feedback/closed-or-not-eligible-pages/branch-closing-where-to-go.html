@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch closing: where to go instead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1080px; margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; } main > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+.lead { margin-top: 6px; max-width: 68ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px 40px; align-items: start; } .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; margin-bottom: 8px; } .bar .ui-row { gap: 8px; }
+.inst > li { border-top: 1px solid var(--line); } .inst > li:last-child { border-bottom: 1px solid var(--line); } .r { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 8px; } .r.is-on { background: var(--wash-accent); } .r > div { min-width: 0; display: grid; gap: 2px; } .r b { font-weight: var(--fw-strong); } .r .ui-btn { align-self: center; } .r .ui-link { text-align: left; }
+.dotn { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font: 600 13px/1 var(--font-ui); } .dotn.is-no { background: none; box-shadow: inset 0 0 0 1.5px var(--line-field); color: var(--text-muted); }
+.place { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
+.map { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); aspect-ratio: 1 / .92; } .map > svg { display: block; width: 100%; height: 100%; } .map .st { fill: none; stroke: var(--surface); stroke-width: 9; } .map .st.b { stroke-width: 15; } .map .pk { fill: color-mix(in oklab, var(--good) 15%, var(--surface)); } .map .rv { fill: none; stroke: color-mix(in oklab, var(--accent) 22%, var(--surface)); stroke-width: 16; } .map .go { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; } .map text { font: 400 12px/1 var(--font-ui); fill: var(--text-muted); }
+.pin { position: absolute; translate: -50% -50%; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; padding: 0; } .pin span { box-shadow: 0 0 0 2px var(--surface); width: 28px; height: 28px; } .pin[aria-pressed=true] span { background: var(--accent); color: var(--on-accent); } .pin.is-shut { cursor: default; } .pin.is-shut span { background: var(--surface); color: var(--bad); box-shadow: 0 0 0 1.5px var(--bad); }
+.sel { padding: 14px 0 0; display: grid; gap: 4px; min-height: 96px; align-content: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; } h1 { font-size: 22px; line-height: 28px; } .acts .ui-btn { flex: 1 1 100%; } .r { padding-inline: 0; } .r .ui-btn { grid-column: 2; justify-self: start; margin-top: 6px; } .place { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header id="top"><h1 tabindex="-1" id="h"></h1><p class="lead" id="lead"></p><div class="acts" id="acts"></div></header>
+  <div class="two" id="two">
+    <section aria-labelledby="w-h"><div class="bar"><h2 id="w-h">Where to go instead</h2><span class="ui-row"><label class="q" for="from">Nearest to</label><span class="ui-select ui-select--sm"><select id="from"><option value="old">Fitzroy branch</option><option value="north">Fitzroy North</option><option value="abb">Abbotsford</option><option value="far">Warrandyte</option></select></span></span></div><ul class="inst" id="inst"></ul></section>
+    <section aria-label="Map"><div class="map" id="map"></div><div class="sel" id="sel" aria-live="polite"></div></section>
+  </div>
+  <p class="q" id="more">Rather by phone or online? Call (03) 5550 0142, weekdays 8 am to 8 pm. Your account numbers and cards stay the same.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// Places on a map of 400 by 368; one unit is 6 m.
+const FROM = { old: [200, 170, 'the Fitzroy branch'], north: [170, 62, 'Fitzroy North'], abb: [352, 262, 'Abbotsford'], far: [200, 170, 'Warrandyte'] };
+const DOES = { cash: 'Pay in or take out cash', talk: 'Talk to somebody about your money', mail: 'Pick up cards and letters', coin: 'Coins for your shop' };
+const P = [
+  { n: 'Post office, Smith Street', x: 262, y: 140, hrs: 'Mon to Fri 9 to 5, Sat 9 to 12', does: ['cash', 'mail'], addr: '148 Smith Street' },
+  { n: 'Our Carlton branch', x: 78, y: 214, hrs: 'Mon to Fri 9:30 to 4', does: ['cash', 'talk', 'mail', 'coin'], addr: '301 Lygon Street' },
+  { n: 'Business counter, Collingwood', x: 304, y: 246, hrs: 'Mon, Wed, Fri 8 to 2', does: ['cash', 'coin'], addr: '20 Wellington Street' },
+  { n: 'Our North Fitzroy counter', x: 196, y: 40, hrs: 'Tue and Thu 10 to 3', does: ['cash', 'talk'], addr: '410 St Georges Road' }];
+let from, s, sel;
+const metres = (p) => { const [a, b] = FROM[from]; return Math.round((Math.abs(p.x - a) + Math.abs(p.y - b)) * 6 / 50) * 50; };
+const way = (m) => `${m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km`}, ${Math.max(1, Math.round(m / 80))} min on foot`;
+const near = (k) => P.filter((p) => p.does.includes(k)).sort((a, b) => metres(a) - metres(b))[0];
+// Numbers follow the list from top to bottom, so list and map always agree.
+function used() { const l = []; for (const k in DOES) { const p = near(k); if (!l.includes(p)) l.push(p); } for (const p of P) if (!l.includes(p)) l.push(p); return l; }
+function draw() {
+  const far = from === 'far', l = used();
+  $('inst').innerHTML = far ? [['Pay in or take out cash', 'The bank van stops here', 'Village square, Tuesdays 10 to 12. From 30 March', 'Add to calendar'], ['Talk to somebody about your money', 'We call you, or meet by video', 'Weekdays 8 am to 8 pm, 30 minutes', 'Choose a time'], ['Pick up cards and letters', 'They come to your home', 'By registered post, free', ''], ['Coins for your shop', 'Nothing nearer than 24 km', 'Our Carlton branch, Mon to Fri 9:30 to 4', 'Directions']].map(([a, b, c, d]) => `<li class="r"><span class="dotn is-no" aria-hidden="true">–</span><div><b>${a}</b><span>${b}</span><span class="q">${c}</span></div>${d ? `<button class="ui-btn ui-btn--sm" data-say="${d}: ${b}" aria-label="${d}: ${a}">${d}</button>` : ''}</li>`).join('')
+    : Object.entries(DOES).map(([k, t]) => { const p = near(k); return `<li class="r${p === sel ? ' is-on' : ''}"><span class="dotn" aria-hidden="true">${l.indexOf(p) + 1}</span><div><b>${t}</b><span><button class="place" data-p="${P.indexOf(p)}">${p.n}</button></span><span class="q">${way(metres(p))}</span><span class="q">${p.hrs}</span></div><button class="ui-btn ui-btn--sm" data-say="Opens your maps app: ${p.addr}" aria-label="Directions to ${p.n}">Directions</button></li>`; }).join('');
+  $('inst').innerHTML += `<li class="r"><span class="dotn is-no" aria-hidden="true">–</span><div><b>Safe deposit box</b><span>Not offered any more</span><span class="q">${s === 'closed' ? 'Boxes that were not emptied are kept at our Carlton branch.' : 'Empty yours by Friday 12 March. We write to everybody who has one.'}</span></div></li>`;
+  $('map').parentElement.hidden = far; $('two').style.gridTemplateColumns = far ? 'minmax(0, 720px)' : ''; if (far) return;
+  const [a, b] = FROM[from], dotted = sel ? `<path class="go" d="M${a} ${b}H${sel.x}V${sel.y}"/>` : '';
+  $('map').innerHTML = `<svg viewBox="0 0 400 368" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="pk" d="M0 60h92v96H0zM318 20h82v78h-82z"/><path class="rv" d="M400 150c-26 20-30 60-22 96s-10 70-46 122"/><path class="st" d="M0 40H400M0 108H400M0 214H400M0 318H400M40 0V368M130 0V368M170 0V368M304 0V368M350 0V300"/><path class="st b" d="M0 170H400M200 0V368M262 0V368M0 262H340M78 0V368"/><text x="6" y="140">Gardens</text><text x="206" y="352">Brunswick Street</text>${dotted}</svg>` + l.map((p, i) => `<button class="pin" data-p="${P.indexOf(p)}" aria-pressed="${p === sel}" aria-label="${i + 1}, ${p.n}" style="left:${p.x / 4}%;top:${(p.y - 0) / 3.68}%"><span class="dotn">${i + 1}</span></button>`).join('') + `<span class="pin is-shut" style="left:50%;top:${170 / 3.68}%" title="Fitzroy branch, closing"><span class="dotn">${ui.icon('x', 'sm')}</span></span>`;
+  put(); $('sel').innerHTML = sel ? `<b>${sel.n}</b><span class="q">${sel.addr}. ${sel.hrs}</span><span>${sel.does.map((k) => DOES[k]).join(', ')}</span>` : '<p class="q">Press a number to see everything you can do there.</p>';
+}
+// The map is cut at top and bottom in a flat frame; the pins move with it.
+function put() { const w = $('map').clientWidth, h = $('map').clientHeight; if (!w) return; const k = Math.max(w / 400, h / 368), ox = (w - 400 * k) / 2, oy = (h - 368 * k) / 2; $('map').querySelectorAll('.pin').forEach((e) => { const p = e.dataset.p ? P[e.dataset.p] : { x: 200, y: 170 }; e.style.left = `${ox + p.x * k}px`; e.style.top = `${oy + p.y * k}px`; }); }
+new ResizeObserver(put).observe($('map'));
+document.querySelector('main').addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), t = e.target.closest('[data-say]'); if (p) { const pin = p.classList.contains('pin'), q = P[p.dataset.p]; sel = sel === q && pin ? null : q; draw(); $(pin ? 'map' : 'inst').querySelector(`[data-p="${p.dataset.p}"]`).focus({ preventScroll: true }); } if (t) ui.toast(t.dataset.say); });
+$('from').onchange = () => { from = $('from').value; sel = null; draw(); };
+document.addEventListener('ui:state', () => { s = ui.state; from = s === 'nothing-near' ? 'far' : 'old'; $('from').value = from; sel = s === 'one-place' ? P[1] : null; const moving = s === 'moving'; $('two').hidden = moving;
+  const T = { closed: ['The Fitzroy branch is closed', 'It closed on Friday 26 March 2027. Everything you did there is still possible close by.', ''], moving: ['The Fitzroy branch moves across the road', 'From Monday 29 March 2027 you find us at 219 Brunswick Street, 40 m from here. Everything stays: hours, people and your safe deposit box. We are closed on Friday 26 March for the move.', '<button class="ui-btn ui-btn--primary" data-say="Opens your maps app: 219 Brunswick Street">Show the new address</button>'] }[s] || ['The Fitzroy branch closes on Friday 26 March 2027', 'Half as many people come as four years ago, and the lease ends. Until 4 pm that day everything is as usual, Monday to Friday 9:30 to 4.', `<button class="ui-btn" data-say="The last day is in your calendar">${ui.icon('calendar')}Add the last day to my calendar</button><button class="ui-btn ui-btn--ghost" data-say="Opens the times for a talk before 26 March">Talk to us before then</button>`];
+  $('h').textContent = T[0]; $('lead').textContent = T[1]; $('acts').innerHTML = T[2]; $('acts').hidden = !T[2]; draw(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Paste a text. One line says how it reads, and the parts that sound like AI are marked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A first impression of a finished text: blog posts from outside, applications, reviews, homework.
@@ -82,4 +82,5 @@ One column. The verdict takes two lines, the button goes under it, and the reaso
 - [Sentence-by-sentence AI review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/sentence-review.md): Go through the doubtful sentences one by one and turn them into questions for the writer.
 - [Writing history replay](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/writing-replay.md): Play back how a text was written, with everything that was pasted marked.
 - [AI confidence label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- Alternative to [Similarity report (passages found in other texts)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks/passages-found-elsewhere.md): Marks each passage that also stands in another text, with that text beside it.
 - Alternative to [Highlighted entities in text](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/highlighted-entities.md) in What a model found and why: Names, places, dates and amounts are coloured in the text. The key above filters them.

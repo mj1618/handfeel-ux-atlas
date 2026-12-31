@@ -3,7 +3,7 @@
 
 Only what changed since last month, largest first. Open a row to see since when and why.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The monthly check by finance or a platform team: what is different, and is it wanted?

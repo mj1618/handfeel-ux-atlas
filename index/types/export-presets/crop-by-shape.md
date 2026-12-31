@@ -3,7 +3,7 @@
 
 Set four crops: wide, square, upright, full height. Every place takes the one it fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos and shops with many places: 4 decisions instead of 9 or 20.

@@ -3,7 +3,7 @@
 
 The height along the trail. Slide along it, and a dot shows the same place on the map.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every page about one trail, race or route.
@@ -80,4 +80,5 @@ Map at 300 px with the profile below. Slide a finger sideways to move the dot, u
 - [Elevation profile coloured by slope](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/slope-coloured-profile.md): Steep parts are red on the profile and on the map, and every climb is in a list.
 - [Elevation ahead while walking](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/elevation-ahead.md): You stand still on the profile, and the next 2.5 km slide towards you as you walk.
 - [Measure distance and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/measure-distance-and-area.md) in Measure on maps and plans: Press along the way for its length, or around a field for its area. Drag any point to correct it.
+- Alternative to [Trail page with today’s conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-page-with-conditions.md): The whole page of one trail: open or not, the ground section by section, reports from walkers, the way there.
 - Alternative to [Compare with a trail you know](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/compare-with-a-trail-you-know.md): Name a trail you have walked. Every other one is drawn over it and says how much more it is.

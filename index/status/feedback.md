@@ -170,9 +170,9 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Interface sounds `ui-sounds` | element | 24 | built | `press-feedback` | 1 of 7 | Small sounds for presses, success and errors |
 | Browser and connection error page `browser-error` | page | 23 | built | `browser-warning-pages` | 3 of 3 | The browser cannot reach or open the page |
 | Unsafe site warning `dangerous-site` | page | 23 | built | `browser-warning-pages` | 3 of 4 | Stops people before a dangerous or fake page |
-| Forced update screen `forced-update` | screen | 23 | mapped |  | 0 of 3 | The app must be updated before going on |
+| Forced update screen `forced-update` | screen | 23 | built | `error-pages` | 1 of 4 | The app must be updated before going on |
 | System requirements check `requirements-check` | component | 22 | reviewed | `status-pages` `device-permission-prompts` | 2 of 3 | Tests whether this device and line are good enough |
-| Turn your device `rotate-device` | screen | 22 | mapped |  | 0 of 2 | Asks to turn the phone or make the window larger |
+| Turn your device `rotate-device` | screen | 22 | built | `error-pages` | 1 of 3 | Asks to turn the phone or make the window larger |
 | Battery level `battery-level` | element | 21 | mapped |  | 0 of 0 | Charge left, and a saver mode |
 | Timed out page `timed-out-page` | page | 21 | mapped |  | 0 of 3 | The visit has ended; says what was kept |
 | Buffering indicator `buffering` | element | 20 | mapped |  | 0 of 3 | Film or sound waits for data |

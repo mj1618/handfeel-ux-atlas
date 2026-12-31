@@ -3,7 +3,7 @@
   "name": "Product and variant editors",
   "section": "commerce-admin",
   "job": "Add a product with its pictures, price and versions, keep it right, and stop selling it.",
-  "summary": "A long page, a variant grid, a live preview, steps, a quick row, a photo, a copy, a list of gaps, and phasing out.",
+  "summary": "A long page, a variant grid, a preview, steps, a quick row, a photo, a copy, a kit, a list of gaps, and phasing out.",
   "usefulness": 66,
   "aka": [
     "product form",
@@ -33,7 +33,14 @@
     "PIM score",
     "catalogue health",
     "missing attributes",
-    "channel readiness"
+    "channel readiness",
+    "kit builder",
+    "bundle",
+    "product bundle",
+    "composite item",
+    "gift set",
+    "bill of materials for a kit",
+    "set of products"
   ],
   "tags": [
     "shop",
@@ -91,6 +98,11 @@
       "if": "A product ends, while there is still stock, a set or an order that uses it",
       "use": "stop-selling-a-product",
       "because": "Everything that still uses it is on one page, with what shoppers see instead."
+    },
+    {
+      "if": "Several products are sold together under one price",
+      "use": "kit-from-parts",
+      "because": "You add parts and numbers, and stock and cost follow from them."
     }
   ],
   "compare": {
@@ -174,6 +186,14 @@
         "Forgetting a set or order",
         "Good, button at the bottom",
         "Medium: finding every use"
+      ],
+      "kit-from-parts": [
+        "Products you already have",
+        "A minute or two",
+        "None",
+        "One part missing stops it",
+        "Good, result under the list",
+        "Medium: stock from the parts"
       ]
     }
   },
@@ -189,7 +209,8 @@
     "A date when the product goes on sale",
     "Prices with or without tax, always said beside the field",
     "The gap list as a plain count, a percentage or a bar",
-    "Which fields each channel asks for: a settings page, or fixed by the channel"
+    "Which fields each channel asks for: a settings page, or fixed by the channel",
+    "Kits packed in advance, with their own count beside the parts"
   ],
   "pitfalls": [
     "Asking for everything before anything can be saved. A draft needs a name.",
@@ -204,7 +225,8 @@
     "Filling in suggestions without saying where they come from.",
     "Dragging as the only way to order pictures.",
     "One score for all channels. 80% says nothing: name what is missing, and for which channel.",
-    "Hiding a product at once while a set, a purchase order or a discount still uses it."
+    "Hiding a product at once while a set, a purchase order or a discount still uses it.",
+    "Typing a stock number for a kit. It has to come from the parts."
   ],
   "usedIn": [],
   "goesWith": [
@@ -360,6 +382,32 @@
       "url": "https://help.akeneo.com/187-serenity-follow-your-products-completeness",
       "publisher": "Akeneo",
       "howUsed": "Completeness per channel and language, the list of missing required fields, and a press on one that leads to the field. Basis for missing-before-it-goes-live.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Kits",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.html",
+      "product": "Odoo Manufacturing",
+      "publisher": "Odoo",
+      "howUsed": "A kit as a list of parts, counted and ordered by its parts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Composite items",
+      "url": "https://www.zoho.com/us/inventory/help/items/composite-items.html",
+      "product": "Zoho Inventory",
+      "publisher": "Zoho",
+      "howUsed": "Kits put together on order against assemblies with their own stock.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Bundles configuration",
+      "url": "https://woocommerce.com/document/bundles/bundles-configuration/",
+      "publisher": "WooCommerce",
+      "howUsed": "One price for the bundle, or prices of the parts.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1407,6 +1455,113 @@
       "width": "full",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "id": "kit-from-parts",
+      "name": "Kit made from parts",
+      "usefulness": 47,
+      "idea": "Add products and how many of each; the scarcest part says how many kits you can sell.",
+      "bestFor": "Gift sets, starter packs, tool kits and hampers put together when they are ordered",
+      "avoidWhen": "Kits that are packed in advance and have their own stock",
+      "tradeoffs": {
+        "gains": [
+          "No separate stock to keep for the kit",
+          "Shows the part that runs out first",
+          "Price, saving and what you keep in one place"
+        ],
+        "costs": [
+          "One missing part stops the whole kit",
+          "Returns of a single part need a rule",
+          "Buyers cannot choose their own parts"
+        ]
+      },
+      "seenIn": [
+        "Odoo (kit as a list of components, sold only while every part is in stock)",
+        "Zoho Inventory (kit items: parts tracked one by one, own price for the kit)",
+        "WooCommerce Product Bundles (bundle with its own price)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name and price of the kit",
+          "A row for each part: picture, name, code, number free, how many in one kit, enough for how many kits, what it costs",
+          "The part that runs out first is marked",
+          "A search field to add a part",
+          "At the right, in view: how many kits you can sell now and which part sets that",
+          "Under it: price one by one, what the kit saves, what the parts cost, what you keep",
+          "Put on sale"
+        ],
+        "flow": [
+          "Type a name and a price",
+          "Search for a part and press Enter; it goes into the list with 1",
+          "Change how many go into one kit",
+          "Read how many kits that makes",
+          "Set the price beside the saving and what you keep",
+          "Press Put on sale"
+        ],
+        "behaviour": [
+          "Kits = the smallest of (free ÷ number in the kit), rounded down",
+          "“Free” leaves out what is set aside for open orders",
+          "The number follows every sale, also of a part on its own",
+          "A part stands in the list once; its number goes up instead",
+          "A sold-out part stays in the list and makes the number 0",
+          "Selling below cost, or dearer than the parts one by one, is said but not blocked",
+          "Removing a part has Undo"
+        ],
+        "states": [
+          "Default: 14 kits, the mug runs out first",
+          "empty: no parts yet",
+          "part-sold-out: 0 kits, with the part that is missing",
+          "below-cost: what is lost on each kit",
+          "on-sale: the number goes on following the parts"
+        ],
+        "keyboard": [
+          "Arrow keys and Enter: choose a part in the search",
+          "Arrow up and down in a number: one more, one fewer",
+          "After adding, the focus stays in the search for the next part"
+        ],
+        "phone": "Each part is a block with the number under its name. The result stands under the list.",
+        "a11y": [
+          "The number of kits is announced when it changes",
+          "The number field is named after its part",
+          "“Runs out first” is written, not only coloured"
+        ],
+        "copy": [
+          "“You can sell now: 14 kits”",
+          "“Stoneware mug: 28 free, 2 in each kit.”",
+          "“Runs out first”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks, with a scan button to add a part"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the packing table: the list of parts with a tick for each"
+        }
+      ],
+      "alternatives": [
+        "page-with-side-facts",
+        "production-orders",
+        "options-make-a-grid"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "part-sold-out",
+        "below-cost",
+        "on-sale"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 After a call, press how it went, write a line, and set the next step in one form.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, account and field teams who call or visit the same customers for months, and share them with colleagues

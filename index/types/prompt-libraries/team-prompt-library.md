@@ -3,7 +3,7 @@
 
 A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 3 to 300 who use AI for the same letters, summaries and checks each week.
@@ -85,3 +85,4 @@ List first; a prompt opens as a page with Back, and its blanks stand below each 
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
 - Alternative to [AI tools library](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/ai-tool-library.md) in AI generators: Cards for single jobs, each a short form: answer a review, late order email, job advert.
 - Alternative to [AI action button on an item](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/jobs-that-suit-the-item.md): Each item has a button with the AI job that suits its kind. The arrow beside it lists the others.
+- Alternative to [Ready prompt inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-button-in-a-page.md): The author puts a prompt in the document. One press starts a chat that knows the page.

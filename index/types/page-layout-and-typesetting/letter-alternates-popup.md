@@ -72,4 +72,4 @@ The heading wraps and is smaller, the window opens under the letter.
 ## Also consider
 
 - [OpenType features panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/opentype-feature-panel.md): A list of switches for letter forms and figures. Each shows a word from your own text.
-- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation or calendar from ready parts, without being a designer.
+- [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md): Get a finished logo, card, flyer, invitation, calendar or photo book from ready parts, without being a designer.

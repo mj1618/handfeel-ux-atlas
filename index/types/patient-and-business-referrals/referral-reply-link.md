@@ -3,7 +3,7 @@
 
 The other side opens a link from the email and answers one question. No account.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Referrals to many small clinics or firms that use other software, or none.
@@ -79,3 +79,4 @@ Made for it: one column, buttons over the full width.
 - [Referral inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/referral-inbox.md): New referrals on the left, one open on the right: accept, ask for more, or decline.
 - [Appointment reminder text](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/appointment-reminder-with-reply.md) in Reminders and appointment reminders: A text with day, time and place; answer yes, move or cancel, and the calendar follows.
 - Alternative to [Patient referral tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-referral-tracker.md): A row per patient, a date for each step, and the stuck ones on top.
+- Alternative to [Patient chooses the hospital](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-and-business-referrals/patient-chooses-where.md): The patient opens the referral with a code, compares hospitals and books the first visit.

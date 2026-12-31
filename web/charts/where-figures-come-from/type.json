@@ -3,7 +3,7 @@
   "name": "Where the figures come from",
   "section": "charts",
   "job": "Find out what a number means, how it was counted and how far you can trust it.",
-  "summary": "Metric definitions, source lines, data notes, a glossary of figures and pages on how we count.",
+  "summary": "Definitions, source lines, data notes, a glossary, pages on how we count, and how one person’s amount was worked out.",
   "usefulness": 30,
   "aka": [
     "metric definitions",
@@ -18,7 +18,13 @@
     "how we count",
     "data provenance",
     "source line",
-    "why do the numbers not match"
+    "why do the numbers not match",
+    "benefit calculation breakdown",
+    "award breakdown",
+    "assessment explained",
+    "decision explained",
+    "calculation breakdown",
+    "why did my amount change"
   ],
   "tags": [
     "metrics",
@@ -62,6 +68,11 @@
       "if": "Two reports show two numbers and somebody has to say which is right",
       "use": "figure-difference",
       "because": "It lists the reasons as amounts that add up, instead of a help page with possible causes."
+    },
+    {
+      "if": "One person asks why they get or pay this amount",
+      "use": "how-your-amount-was-worked-out",
+      "because": "It shows the rule with their own facts and the sum, and they can question one line."
     }
   ],
   "compare": {
@@ -129,6 +140,14 @@
         "Every reason with its amount",
         "Bars under each row",
         "High: each reason is computed"
+      ],
+      "how-your-amount-was-worked-out": [
+        "Why do I get this amount?",
+        "A page per person",
+        "The change and its reason",
+        "Every line, with own facts",
+        "One column, lines open",
+        "High: rules in plain words"
       ]
     }
   },
@@ -150,7 +169,8 @@
     "The definition only on hover. Fingers cannot hover, and nobody can press a link in it.",
     "An information sign beside every word on the page. Put it where people have asked.",
     "Two figures with one name in two reports. Rename one of them; a note does not repair that.",
-    "A list of definitions that nobody looks after. Show who does, and when it was last checked."
+    "A list of definitions that nobody looks after. Show who does, and when it was last checked.",
+    "An amount for one person with only the general rule beside it. Put their own facts into the sum."
   ],
   "usedIn": [
     "dashboards",
@@ -163,7 +183,8 @@
     "stat-tiles",
     "chart-cards",
     "chart-parts",
-    "popovers-tooltips"
+    "popovers-tooltips",
+    "pay-runs"
   ],
   "sources": [
     {
@@ -253,6 +274,30 @@
       "product": "Sprout Social",
       "publisher": "Sprout Social",
       "howUsed": "The rows behind a report stand under it, with totals above. Informed the table of sources in about-the-data-note.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Universal credit payments",
+      "url": "https://england.shelter.org.uk/housing_advice/benefits/universal_credit_payments",
+      "publisher": "Shelter England",
+      "howUsed": "What a monthly statement shows, and that people should question it when something looks wrong.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Find out about money taken off your Universal Credit payment",
+      "url": "https://www.gov.uk/guidance/find-out-about-money-taken-off-your-universal-credit-payment",
+      "publisher": "GOV.UK",
+      "howUsed": "Deductions as their own part of the statement, each with a reason.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Write rules as code",
+      "url": "https://openfisca.org/en/",
+      "publisher": "OpenFisca",
+      "howUsed": "Rules kept apart from personal facts, so that a sum can be shown step by step.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -965,6 +1010,118 @@
         "unexplained",
         "same-source",
         "not-comparable"
+      ],
+      "height": 820,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "how-your-amount-was-worked-out",
+      "name": "How your amount was worked out",
+      "usefulness": 23,
+      "idea": "Your own amount, line by line: the rule, your facts and the sum, with a button to question a line.",
+      "bestFor": "Benefits, grants, pay, bonuses, bills and any amount a rule gives to one person",
+      "avoidWhen": "The figure is the same for everybody: a definition is enough",
+      "tradeoffs": {
+        "gains": [
+          "People can check the amount themselves",
+          "The reason for a change is the first thing they read",
+          "A question arrives with the line and the right fact"
+        ],
+        "costs": [
+          "Every rule needs a plain sentence",
+          "The facts used have to be kept for each period",
+          "Shows personal facts, so only behind a sign-in"
+        ]
+      },
+      "seenIn": [
+        "Universal Credit (monthly statement: what you could get, what is taken off, and a message in the journal when something looks wrong)",
+        "OpenFisca (rules written as code, so that a sum can be traced)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The amount, large, with the day it is paid and the last digits of the account",
+          "A switch between the last three months, each with its amount",
+          "One sentence: how much more or less than the month before, and why",
+          "A line for each part of the sum: name, amount, and last month’s amount when it differs",
+          "Under an open line three columns: the rule, your facts, the sum",
+          "A button “Something is wrong here” under each open line",
+          "The total under a double rule"
+        ],
+        "flow": [
+          "Read the amount and the sentence about the change",
+          "The line that changed most is already open",
+          "Press another line to see its rule, facts and sum",
+          "Press Something is wrong here and choose: a fact is wrong, or the rule should not count",
+          "Type the right fact and read what the amount would be",
+          "Send: the line says that you asked, and until when you get an answer"
+        ],
+        "behaviour": [
+          "Lines add up to the total from top to bottom. What is taken off has a minus",
+          "The change compares with the month before and names each line that differs",
+          "A new month opens the line that changed most",
+          "The amount stays as it is until the question is answered",
+          "Sending has Undo",
+          "The same rule sentence for everybody; only the facts are personal",
+          "A total never goes below zero"
+        ],
+        "states": [
+          "Default: December, the line on earnings is open",
+          "asking: the question form is open",
+          "asked: the line shows what was asked and by when the answer comes",
+          "first-month: nothing to compare with, no switch",
+          "nothing-to-pay: $0.00, and the line that caused it"
+        ],
+        "keyboard": [
+          "Tab: months, then each line and its button",
+          "Enter or Space: opens and closes a line",
+          "Arrow keys: choice in the question form",
+          "Enter in the form: sends"
+        ],
+        "phone": "One column. Months stand side by side over the full width, and rule, facts and sum stand below each other.",
+        "a11y": [
+          "Each line is a button with aria-expanded",
+          "The new amount in the form is announced while typing",
+          "After sending, the focus goes back to the line"
+        ],
+        "copy": [
+          "“$168.00 less than in November. Because you earned $420.00 more.”",
+          "The rule in one or two short sentences, with its numbers",
+          "“If that is right, you get $968.00 instead of $800.00.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "“Your December amount is ready: $168.00 less than in November”, with the reason and a link"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The same lines with rule, facts and sum printed out in full"
+        }
+      ],
+      "alternatives": [
+        "dependent-fields/breakdown-with-override",
+        "where-figures-come-from/definition-popover",
+        "pay-runs",
+        "where-figures-come-from/figure-difference"
+      ],
+      "states": [
+        "default",
+        "asking",
+        "asked",
+        "first-month",
+        "nothing-to-pay"
       ],
       "height": 820,
       "width": "container",

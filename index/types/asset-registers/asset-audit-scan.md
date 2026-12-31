@@ -3,7 +3,7 @@
 
 Walk through a room and scan labels. What is on the list but not found is left at the end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The yearly check for insurers and auditors, and after a move. One person with a phone per place.

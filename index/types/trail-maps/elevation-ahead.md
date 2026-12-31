@@ -3,7 +3,7 @@
 
 You stand still on the profile, and the next 2.5 km slide towards you as you walk.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: On the way: walking, running, cycling.
@@ -75,6 +75,7 @@ The sentence on top, then the map edge to edge, then the profile. It can be read
 - voice: Says at the start of a climb how long and how high it is.
 - car: Only for bicycles on a holder: large figures, no touch.
 - phone: On the lock screen while you walk.
+- Equivalent to [Trail page with today’s conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/trail-page-with-conditions.md): The whole page of one trail: open or not, the ground section by section, reports from walkers, the way there.
 
 ## Also consider
 

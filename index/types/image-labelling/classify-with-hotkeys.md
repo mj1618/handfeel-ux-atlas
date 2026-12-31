@@ -3,7 +3,7 @@
 
 One picture or text, a few answers on number keys, and the next one comes by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hundreds of items that need one answer each: kinds of photos, topics of messages, spam or not.

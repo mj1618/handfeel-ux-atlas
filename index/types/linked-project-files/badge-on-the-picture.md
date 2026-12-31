@@ -3,7 +3,7 @@
 
 A badge sits on the picture that changed. Press it to compare old and new, then choose.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person makes the pictures and another decides what goes on the page.

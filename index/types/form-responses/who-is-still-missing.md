@@ -3,7 +3,7 @@
 
 Two lists, not opened and half done. Remind all ticked people at once, or fill it in for them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Time sheets, registers, checks and forms that every person on a list must fill in by a day

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a job to a trade</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul { list-style: none; padding: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1040px; margin-inline: auto; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; } .cols > * { min-width: 0; display: grid; gap: var(--sp-5); } .cols h2, .slim h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .pics { display: flex; flex-wrap: wrap; gap: 8px; } .pic { position: relative; width: 132px; height: 99px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .pic svg:not(.ui-icon) { width: 100%; height: 100%; display: block; } .pic .ui-btn { position: absolute; top: 4px; right: 4px; min-height: 28px; height: 28px; width: 28px; min-width: 28px; background: var(--surface); } .add { width: 132px; height: 99px; display: grid; place-content: center; justify-items: center; gap: 4px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; } .add:hover { background: var(--wash-1); }
+  .tr .ui-choice__text { width: 100%; } .tr .l { display: flex; justify-content: space-between; gap: 12px; } .tr .ui-choice.is-off { color: var(--text-muted); } .warn { color: var(--warn); }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 14px 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { min-width: 0; flex: 1 1 260px; }
+  .slim { max-width: 640px; display: grid; gap: var(--sp-6); } .slim .ui-timeline { margin: 0; } .big { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .big h2 { font-size: var(--fs-20); line-height: 28px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .facts { display: grid; gap: 10px; } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .facts .ui-icon { color: var(--text-muted); }
+  html:has(.foot) { --bar-bottom: 90px; }
+  @media (max-width: 640px) { .ui-pagehead__title { flex: 1 1 100%; } }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .foot .ui-btn { flex: 1 1 100%; } html:has(.foot) { --bar-bottom: 132px; } .acts .ui-btn { flex: 1 1 auto; } .tr .l { flex-wrap: wrap; gap: 0 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead" id="head"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn" id="side"></button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <form id="f" novalidate><div class="cols">
+    <section aria-labelledby="h1"><h2 id="h1">The job</h2>
+      <div class="ui-field"><label class="ui-label" for="what">What is wrong?</label><input class="ui-input" id="what" autocomplete="off"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write what is wrong</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="more">Details <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="more" rows="3"></textarea></div>
+      <div class="ui-field"><span class="ui-label" id="pl">Photos</span><div class="pics" id="pics" role="group" aria-labelledby="pl"></div></div>
+      <div class="ui-field"><label class="ui-label" for="where">Where, and how to get in</label><textarea class="ui-textarea" id="where" rows="2"></textarea></div></section>
+    <section aria-labelledby="h2"><h2 id="h2">Who should come?</h2>
+      <div class="ui-field"><label class="ui-label" for="kind">Trade</label><span class="ui-select"><select id="kind"><option>Plumber</option><option>Electrician</option></select></span></div>
+      <div class="ui-choices ui-choices--list tr" role="radiogroup" aria-label="Approved trades near by" id="tr"></div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="cap">May start up to</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cap" inputmode="numeric" value="350" aria-describedby="cap-h"></div></div><div class="ui-field is-half"><label class="ui-label" for="by">Yes or no by</label><span class="ui-select"><select id="by"><option value="13:00">Today, 1:00 pm</option><option value="15:00" selected>Today, 3:00 pm</option><option value="tomorrow">Tomorrow, 9:00 am</option></select></span></div><p class="ui-help" id="cap-h" style="grid-column:1/-1;margin-top:-12px">With GST. If it costs more, they send you a price first.</p></div></section></div>
+    <div class="foot"><div><b id="sum"></b><p class="ui-small ui-muted" id="then"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Send job</button></div></form>
+  <div class="slim" id="after" hidden></div>
+</main>
+<script>
+{
+  /* Fernhill Homewares has a shop in Geelong with a staff kitchen. Its approved trades, nearest first. */
+  document.documentElement.dataset.uiToasts = 'top center'; // below stands the bar with the button
+  const $ = (id) => document.getElementById(id), esc = ui.escape, m = (n) => ui.money(n).replace('.00', '');
+  const T = { Plumber: [['Bayline Plumbing', 2.1, 'Free today from 1:00 pm', 'On time in 9 of 10 jobs', 128], ['Corio Pipe and Drain', 4.6, 'Free tomorrow morning', 'On time in 7 of 8 jobs', 115], ['Hadley Plumbing and Gas', 7.3, 'Free today from 4:00 pm', '2 jobs so far', 140], ['Otway Waterworks', 3.8, '', 'Insurance ran out on 30 Nov', 0]], Electrician: [['Lightfoot Electrical', 3.2, 'Free today from 2:30 pm', 'On time in 12 of 12 jobs', 135], ['Barwon Switch and Light', 5.9, 'Free on Wednesday', 'On time in 5 of 6 jobs', 120]] };
+  const PIC = [['Water under the sink', '<rect width="132" height="99" fill="#cfd8da"/><rect y="0" width="132" height="22" fill="#eef1f1"/><rect x="28" y="16" width="76" height="12" rx="3" fill="#8d999d"/><path d="M66 28v18q0 10 10 10h6q8 0 8 8v10" fill="none" stroke="#6b777b" stroke-width="9"/><rect x="58" y="40" width="16" height="8" rx="2" fill="#4f5a5e"/><ellipse cx="66" cy="86" rx="46" ry="9" fill="#7fb0c8"/><path d="M66 58q-5 8 0 11q5-3 0-11zM63 72q-3 5 0 7q3-2 0-7z" fill="#4c8fb0"/>'], ['The worn joint, close up', '<rect width="132" height="99" fill="#b9c4c7"/><rect x="46" width="40" height="99" fill="#7b878b"/><rect x="34" y="34" width="64" height="30" rx="4" fill="#59656a"/><path d="M36 58q14 9 28 3t32 2" fill="none" stroke="#9c5a34" stroke-width="5"/><path d="M58 66q-6 11 0 15q6-4 0-15z" fill="#4c8fb0"/>']];
+  const MAN = { 'Bayline Plumbing': 'Joel Tran', 'Corio Pipe and Drain': 'Ines Marsh', 'Hadley Plumbing and Gas': 'Rob Hadley', 'Lightfoot Electrical': 'Mina Lightfoot', 'Barwon Switch and Light': 'Theo Grant' };
+  let when = 'Today, 1:30 pm', kind, pick, pics, st, who, tried, price, cap;
+  const by = () => $('by').selectedOptions[0].textContent.toLowerCase(), list = () => T[kind].filter((x) => x[2]), next = () => list().find((x) => !tried.includes(x[0]) && x[0] !== who);
+  const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  function trades() { $('tr').innerHTML = [...T[kind]].sort((a, b) => !a[2] - !b[2] || a[1] - b[1]).map(([n, km, free, note, fee]) => `<label class="ui-choice${free ? '' : ' is-off'}"><input class="ui-radio" type="radio" name="tr" value="${n}"${n === pick ? ' checked' : ''}${free ? '' : ' disabled'}><span class="ui-choice__text"><span class="l"><b>${n}</b><span class="ui-num ui-muted">${km} km</span></span><span class="ui-small ${free ? 'ui-muted' : 'warn'}">${free ? `${free}. ${note}. Call-out ${m(fee)}` : `${note}, cannot be asked`}</span></span></label>`).join(''); sum(); }
+  function sum() { const n = list().find((x) => x[0] !== pick && !tried.includes(x[0])); $('sum').textContent = `${pick} gets the job by text and email`; $('then').textContent = n ? `No answer by ${lc($('by').selectedOptions[0].textContent)}? Then we ask you if ${n[0]} should get it.` : 'There is no other approved trade near by.'; }
+  function photos() { $('pics').innerHTML = pics.map((i) => `<span class="pic"><svg viewBox="0 0 132 99" role="img" aria-label="${PIC[i][0]}">${PIC[i][1]}</svg><button type="button" class="ui-btn ui-btn--icon" data-x="${i}" aria-label="Remove photo: ${PIC[i][0]}">${ui.icon('x', 'sm')}</button></span>`).join('') + (pics.length < 2 ? `<button type="button" class="add" id="addp">${ui.icon('image')}Add photo</button>` : ''); }
+  const thumbs = () => (pics.length ? `<div class="pics">${pics.map((i) => `<span class="pic"><svg viewBox="0 0 132 99" role="img" aria-label="${PIC[i][0]}">${PIC[i][1]}</svg></span>`).join('')}</div>` : '');
+  const line = (c, t, w) => `<li class="${c}"><span>${t}</span><time>${w}</time></li>`;
+  function draw(focus) {
+    const f = st === 'form', trade = st === 'trade'; $('f').hidden = !f; $('after').hidden = f; $('side').hidden = !(trade || st === 'form' || st === 'sent'); $('side').textContent = trade ? 'Back to your page' : 'See what they get'; const n = next(), log = [line('is-done', `Sent to ${who}`, 'Today, 9:14 am')];
+    const H = {
+      form: ['Send a job to a trade', 'One approved trade gets it, and says yes or no.'],
+      sent: [`Waiting for ${who}`, `They have until ${lc($('by').selectedOptions[0].textContent)} to say yes or no.`],
+      yes: [`${who} comes ${lc(when).replace(',', ' at')}`, `They may start and spend up to ${m(cap)}.`],
+      no: [`${who} cannot come`, 'They wrote: “We are out in Lorne all day, sorry.”'],
+      silent: [`${who} did not answer`, 'The time to answer is over. They cannot say yes any more.'],
+      price: [`${who} asks for ${m(price)}`, `That is ${m(price - cap)} more than they may spend without asking.`],
+      agreed: [`${who} may go on for ${m(price)}`, 'They know, and finish it today.'],
+      stopped: [`${who} leaves it as it is`, `The water is off. The call-out of ${m(128)} is on their bill.`], trade: [esc($('what').value), `From Fernhill Homewares, for ${who}`] }[st];
+    if (H) { $('t').innerHTML = H[0]; $('lead').textContent = H[1]; }
+    const A = $('after'), sendNext = n ? `<button type="button" class="ui-btn ui-btn--primary" data-a="next">Send to ${n[0]}</button>` : '', job = `<section class="facts-w ui-stack"><h2>The job</h2><ul class="facts"><li>${ui.icon('edit')}<span>${esc($('what').value)}</span></li><li>${ui.icon('map-pin')}<span>${esc($('where').value)}</span></li><li>${ui.icon('cash')}<span>May start up to ${m(cap)}</span></li></ul>${thumbs()}</section>`;
+    if (st === 'sent') A.innerHTML = `<ol class="ui-timeline">${log.join('')}${line('is-done', `Opened by ${MAN[who]}`, 'Today, 9:20 am')}<li class="is-now"><b>Yes or no</b><time>${$('by').selectedOptions[0].textContent}</time></li></ol><div class="acts"><button type="button" class="ui-btn" data-a="call">${ui.icon('phone')}Call them</button><button type="button" class="ui-btn ui-btn--danger-quiet" data-a="back">Take the job back</button></div>${job}`;
+    if (st === 'yes') A.innerHTML = `<ol class="ui-timeline">${log.join('')}${line('is-done', `Said yes, ${MAN[who]} comes`, 'Today, 9:31 am')}<li class="is-now"><b>Repair</b><time>${when}</time></li>${line('is-next', 'Photo and bill', '')}</ol><div class="acts"><button type="button" class="ui-btn" data-a="cal">${ui.icon('calendar')}Add to calendar</button><button type="button" class="ui-btn" data-a="call">${ui.icon('phone')}Call them</button></div>${job}`;
+    if (st === 'no' || st === 'silent') A.innerHTML = `${n ? `<div class="big"><h2>Next near by: ${n[0]}</h2><p class="ui-muted">${n[1]} km. ${n[2]}. ${n[3]}. Call-out ${m(n[4])}.</p><p>Same job, same photos, up to ${m(cap)}.</p><div class="acts">${sendNext}<button type="button" class="ui-btn" data-a="edit">Choose somebody else</button></div></div>` : `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No other approved trade near by</p></div><button type="button" class="ui-btn ui-btn--sm" data-a="edit">Change the job</button></div>`}<ol class="ui-timeline">${log.join('')}${line('is-done', st === 'no' ? 'Said no' : 'No answer', st === 'no' ? 'Today, 9:40 am' : $('by').selectedOptions[0].textContent)}</ol>`;
+    if (st === 'price') A.innerHTML = `<div class="big"><dl class="ui-totals"><dt>Call-out and first hour</dt><dd>${m(128)}</dd><dt>New trap and pipe</dt><dd>${m(214)}</dd><dt>Second hour</dt><dd>${m(price - 342)}</dd><div class="ui-totals__sum"><dt>Together, with GST</dt><dd>${m(price)}</dd></div></dl><p class="ui-muted">Joel Tran, 1:52 pm: “The pipe behind the wall is cracked too. The water is off, nothing leaks now.”</p><div class="acts"><button type="button" class="ui-btn ui-btn--primary" data-a="agree">Agree to ${m(price)}</button><button type="button" class="ui-btn" data-a="stop">Do not go on</button></div></div>${job}`;
+    if (st === 'agreed' || st === 'stopped') A.innerHTML = `<ol class="ui-timeline">${log.join('')}${line('is-done', 'Joel Tran arrived', 'Today, 1:34 pm')}${line('is-done', st === 'agreed' ? `You agreed to ${m(price)}` : 'You said not to go on', 'Just now')}${line('is-next', st === 'agreed' ? 'Photo and bill' : 'Bill', '')}</ol>`;
+    if (trade) A.innerHTML = `${thumbs()}<p>${esc($('more').value)}</p><ul class="facts"><li>${ui.icon('map-pin')}<span>${esc($('where').value)}</span></li><li>${ui.icon('cash')}<span><b>You may start up to ${m(cap)}</b>, with GST. If it costs more, send a price first.</span></li><li>${ui.icon('clock')}<span>Answer by ${lc($('by').selectedOptions[0].textContent)}</span></li></ul><div class="big"><div class="ui-field"><label class="ui-label" for="when">When can you be there?</label><span class="ui-select"><select id="when"><option>Today, 1:30 pm</option><option>Today, 4:00 pm</option><option>Tomorrow, 8:00 am</option></select></span></div><div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-a="tyes">Yes, I will come</button><button type="button" class="ui-btn ui-btn--lg" data-a="tno">No, I cannot</button></div></div>`;
+    if (focus) { scrollTo(0, 0); $('t').focus({ preventScroll: true }); if (!f) ui.settle(A); }
+  }
+  const to = (s) => { st = s; draw(true); };
+  $('pics').onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const i = +x.dataset.x; pics = pics.filter((p) => p !== i); photos(); $('addp').focus(); ui.toast('Photo removed', { action: 'Undo', onAction() { pics = [...pics, i].sort(); photos(); } }); } else if (e.target.closest('#addp')) { pics = [...pics, [0, 1].find((i) => !pics.includes(i))].sort(); photos(); ($('addp') || $('pics').querySelector('button')).focus(); } };
+  $('kind').onchange = () => { kind = $('kind').value; tried = []; pick = list()[0][0]; trades(); }; $('tr').onchange = (e) => { pick = e.target.value; sum(); }; $('by').onchange = sum; $('cap').onchange = () => { const v = parseInt($('cap').value.replace(/[^\d]/g, ''), 10) || 0; ui.write($('cap'), String(v)); };
+  $('what').oninput = () => { if ($('what').value.trim()) { $('what-e').hidden = true; $('what').removeAttribute('aria-invalid'); } };
+  $('f').onsubmit = (e) => { e.preventDefault(); if (!$('what').value.trim()) { $('what-e').hidden = false; $('what').setAttribute('aria-invalid', 'true'); return $('what').focus(); } cap = parseInt($('cap').value.replace(/[^\d]/g, ''), 10) || 0; who = pick; to('sent'); };
+  $('side').onclick = () => { if (st === 'trade') { to(back); } else { back = st; cap = parseInt($('cap').value.replace(/[^\d]/g, ''), 10) || 0; if (st === 'form') who = pick; to('trade'); } }; let back = 'form';
+  $('after').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'next') { const n = next(); tried.push(who); who = pick = n[0]; to('sent'); ui.toast(`Sent to ${who}`); } if (a === 'edit') { tried.push(who); const n = next(); if (n) pick = n[0]; trades(); to('form'); } if (a === 'back') { to('form'); ui.toast(`Taken back. ${who} knows.`); } if (a === 'call') ui.toast(`Calling ${who}, 03 5550 0171`); if (a === 'cal') ui.toast(`In your calendar: ${lc(when)}`); if (a === 'agree') to('agreed'); if (a === 'stop') to('stopped'); if (a === 'tyes') { when = $('when').value; to('yes'); } if (a === 'tno') to('no'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; kind = 'Plumber'; tried = []; pick = who = 'Bayline Plumbing'; pics = [0, 1]; price = 520; cap = 350; $('what').value = 'Water under the sink in the staff kitchen'; $('more').value = 'It drips when the tap runs. We put a bucket under it and keep the tap closed.'; $('where').value = '18 Malop Street, Geelong, back door. Priya Nair is there until 5:00 pm.'; photos(); trades(); st = { sent: 'sent', 'said-yes': 'yes', 'said-no': 'no', 'no-answer': 'silent', 'costs-more': 'price', 'what-they-get': 'trade' }[s] || 'form'; draw(); });
+}
+</script>
+</body>
+</html>

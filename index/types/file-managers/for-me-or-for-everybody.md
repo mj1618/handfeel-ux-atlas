@@ -3,7 +3,7 @@
 
 Deleting a shared file asks: only from your files, or for everybody who uses it?.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared files that belong to one person: team drives, client folders, documents, chats with attachments.
@@ -90,3 +90,4 @@ The window comes up from the bottom. The new owner takes the full width, and bot
 - [Shared with me, with properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/shared-with-me.md): What others gave you, newest first or by person, with a panel of facts about each file.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [Shortcut to a file or folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/shortcut-to-a-file.md): One file, reached from several folders. The shortcut shows it points elsewhere and leads there.

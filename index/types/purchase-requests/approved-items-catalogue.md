@@ -3,7 +3,7 @@
 
 Pick from items with agreed prices; under a monthly limit it is ordered at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desk equipment, supplies and work clothes that many people order again and again.
@@ -81,3 +81,4 @@ Items are rows with a small picture. Your list follows below them, and the total
 - [Purchase request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/purchase-request-form.md): Say what you need, why and what it costs; see the budget and who has to agree.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md) in Order entry by staff: All products in one list with an amount box beside each; fill in what you need.
+- Alternative to [Shop at the supplier, basket comes back](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/shop-at-the-supplier.md): Open the supplier’s shop with your prices. The basket comes back as a request, not an order.

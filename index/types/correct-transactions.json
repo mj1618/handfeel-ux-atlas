@@ -2,8 +2,8 @@
  "id": "correct-transactions",
  "name": "Correcting booked transactions",
  "section": "accounting",
- "job": "Put right a payment that is in the wrong category, on the wrong invoice, not placed yet or should not count.",
- "summary": "Recode many at once, undo a match, clear the uncategorised, and leave a payment out of the totals.",
+ "job": "Put right a payment or entry that is wrong, on the wrong invoice, not placed yet or should not count.",
+ "summary": "Recode many, undo a match, reverse a posted entry, clear the uncategorised, leave a payment out of totals.",
  "usefulness": 30,
  "aka": [
   "find and recode",
@@ -20,7 +20,15 @@
   "exclude transaction",
   "ignore transaction",
   "exclude from budget",
-  "hide from reports"
+  "hide from reports",
+  "reversing entry",
+  "reverse journal entry",
+  "void invoice",
+  "void a bill",
+  "void transaction",
+  "storno",
+  "contra entry",
+  "cancel a posted entry"
  ],
  "tags": [
   "accounting",
@@ -28,7 +36,8 @@
   "transactions",
   "corrections",
   "categories",
-  "budget"
+  "budget",
+  "journal"
  ],
  "decide": [
   {
@@ -60,6 +69,11 @@
    "if": "A whole kind of payment is not spending, such as transfers",
    "use": "category-that-never-counts",
    "because": "Decide once for the category; every payment in it stays out by itself."
+  },
+  {
+   "if": "A posted entry is wrong and must not be edited or deleted",
+   "use": "reverse-a-posted-entry",
+   "because": "It adds the mirror image with a date and a reason, also when the month is locked."
   }
  ],
  "compare": {
@@ -112,6 +126,13 @@
     "Budget and charts only",
     "Count it again",
     "Good"
+   ],
+   "reverse-a-posted-entry": [
+    "Bookkeeper",
+    "One entry",
+    "Adds a second, opposite entry",
+    "Take it back the same day",
+    "Good, entries under each other"
    ]
   }
  },
@@ -134,7 +155,9 @@
   "An “Uncategorised” account that grows for a year. Show its total, and tie closing the month to zero.",
   "Asking the owner “Which account?” They know what they bought, not where it is booked.",
   "Leaving a payment out of the budget and hiding it from the list too. It did leave the bank: keep it, with a tag.",
-  "Not saying whether past months change when a category stops counting."
+  "Not saying whether past months change when a category stops counting.",
+  "A Void button that deletes. Keep the entry, add its opposite, and let each name the other.",
+  "Reversing into a locked month. Offer the first open day, and show which month carries what."
  ],
  "usedIn": [
   "transaction-history-pages",
@@ -148,7 +171,8 @@
   "chart-of-accounts",
   "closing-the-books",
   "budgets-forecasts",
-  "bulk-actions"
+  "bulk-actions",
+  "recurring-journals"
  ],
  "sources": [
   {
@@ -229,6 +253,30 @@
    "product": "Copilot Money",
    "publisher": "Copilot Money",
    "howUsed": "Exclude one payment, or make a category of the type Excluded, and look at what was left out.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reverse journal postings and undo receipts/shipments",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-reverse-journal-posting",
+   "publisher": "Microsoft",
+   "howUsed": "Reverse action on a ledger entry, same lines with the opposite sign, only once per entry",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Immutable ledger",
+   "url": "https://docs.frappe.io/erpnext/immutable-ledger-in-erpnext",
+   "publisher": "Frappe",
+   "howUsed": "Original and reversal both stay visible; corrections are follow-up documents",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Credit notes and refunds",
+   "url": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+   "publisher": "Odoo",
+   "howUsed": "Reason and reversal date; reverse only, or reverse and create a new draft",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -437,7 +485,12 @@
    "apps": [
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "correct-transactions/reverse-a-posted-entry",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/correct-transactions/find-and-recode.html",
    "preview": "web/accounting/correct-transactions/previews/find-and-recode.jpg",
    "previewSize": [
@@ -648,7 +701,12 @@
    "apps": [
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "correct-transactions/reverse-a-posted-entry",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/correct-transactions/undo-payment-match.html",
    "preview": "web/accounting/correct-transactions/previews/undo-payment-match.jpg",
    "previewSize": [
@@ -762,6 +820,126 @@
     658
    ],
    "previewPhone": "web/accounting/correct-transactions/previews/questions-for-the-owner-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "id": "reverse-a-posted-entry",
+   "name": "Reverse or void a posted entry",
+   "usefulness": 27,
+   "idea": "The posted entry and its mirror image side by side. Choose the date and a reason, then post.",
+   "bestFor": "Bills, invoices and journals that were posted twice, with the wrong amount or to the wrong company.",
+   "avoidWhen": "Only the category is wrong: recode it. Or part of an invoice goes back: write a credit note.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing disappears, so an audit can follow it",
+     "Works when the month is locked",
+     "You see both entries and both months before posting"
+    ],
+    "costs": [
+     "Two entries where people expected none",
+     "Debit and credit have to be understood",
+     "The right entry must still be made afterwards"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Business Central",
+    "ERPNext",
+    "Odoo"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title “Reverse JE-1184”, with what it was, who posted it, and that the entry stays",
+     "Left box: the posted entry with number, day, “November is locked” if so, and account, debit, credit",
+     "Arrow, then the right box with a dashed edge: the reversal, “Not posted yet”, same accounts with debit and credit swapped",
+     "Date of the reversal: “Same day” (void) or “A later day” with a date box",
+     "Reason: a list of five, the last one opens a text field",
+     "Tick box “Then open a copy to correct”",
+     "Small table for the cost or sales account: what each month carries, and 0.00 together",
+     "“Post reversal”"
+    ],
+    "flow": [
+     "Open an entry, bill or invoice and choose Reverse or Void",
+     "Read the two boxes. Choose the day: the right box and the month table follow at once",
+     "Choose the reason",
+     "“Post reversal”: the dashed box becomes solid and gets a number, and the two entries name each other",
+     "If ticked, open a draft with the same lines to correct",
+     "“Take the reversal back” works until the end of the day"
+    ],
+    "behaviour": [
+     "Accounts and amounts of the reversal cannot be edited. It is always the whole entry",
+     "Same day is chosen when the month is open. In a locked month it is off, with the reason and the person who can open it",
+     "The later day starts at today and cannot be before the first open day. An earlier one says so and is not posted",
+     "Paid bills and invoices cannot be reversed. “Undo the match” is offered above and the button waits",
+     "An entry can be reversed once. The reversal itself has no Reverse button",
+     "The document behind it is marked “Reversed” and leaves the lists of open bills"
+    ],
+    "states": [
+     "Default: the month of the entry is locked",
+     "Open month: same day is chosen, one month in the table",
+     "No reason: an error under the list",
+     "Has a payment: a note with “Undo the match”, button off",
+     "Reversed: both entries with numbers, and a way back"
+    ],
+    "keyboard": [
+     "Arrows between the two dates",
+     "Date box takes “+3” or “4 jan”",
+     "Enter in the form posts",
+     "After posting, the focus is on the title"
+    ],
+    "phone": "The two boxes stand under each other with the arrow pointing down, then date, reason, months and a full-width button.",
+    "a11y": [
+     "Both boxes are named regions with real tables",
+     "The reversal is a live region: a new date is read out",
+     "Debit and credit are columns with heads, not colours"
+    ],
+    "copy": [
+     "“Reverse” for entries, “void” explained as the same day",
+     "“The entry stays as it is; a second one takes it back.”",
+     "Reasons in plain words: “Entered twice”, “Wrong amount”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column, opened from the menu of the entry"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same two boxes side by side"
+    }
+   ],
+   "alternatives": [
+    "correct-transactions/undo-payment-match",
+    "correct-transactions/find-and-recode",
+    "recurring-journals"
+   ],
+   "states": [
+    "default",
+    "open-month",
+    "no-reason",
+    "has-payment",
+    "reversed"
+   ],
+   "height": 880,
+   "linkedFrom": [
+    {
+     "ref": "tax-returns/amend-a-sent-return",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/accounting/correct-transactions/reverse-a-posted-entry.html",
+   "preview": "web/accounting/correct-transactions/previews/reverse-a-posted-entry.jpg",
+   "previewSize": [
+    1200,
+    880
+   ],
+   "previewPhone": "web/accounting/correct-transactions/previews/reverse-a-posted-entry-phone.jpg"
   },
   {
    "id": "category-that-never-counts",

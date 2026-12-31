@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn your phone or make the window larger</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h1, h2, p { margin: 0; }
+  .demo { min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .stage { display: grid; place-items: center; padding: 24px; min-height: 640px; box-sizing: border-box; }
+  .dev { box-sizing: border-box; width: 324px; height: 592px; padding: 10px; border: 1px solid var(--line-press); border-radius: 36px; background: var(--strong); transition: width var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out); } .dev.is-side { width: 640px; height: 330px; } .dev.is-win { padding: 28px 0 0; width: 470px; height: 420px; border-radius: 10px; background: var(--surface-2); resize: both; overflow: hidden; max-width: 100%; }
+  .scr { width: 100%; height: 100%; box-sizing: border-box; border-radius: 27px; overflow: auto; background: var(--surface); container-type: size; display: grid; } .is-win .scr { border-radius: 0; border-top: 1px solid var(--line); }
+  .ask { place-self: center; display: grid; justify-items: center; gap: 10px; padding: 24px; text-align: center; max-width: 340px; box-sizing: border-box; } .ask h1 { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .ask h1:focus { outline: 0; } .ask p { color: var(--text-muted); text-wrap: pretty; } .ask .ui-btn { margin-top: 8px; }
+  .pic { width: 150px; height: 130px; overflow: visible; color: var(--text); } .pic .ph { transform-origin: 75px 65px; animation: turn 2.4s var(--ease-out) 2; transform: rotate(90deg); } .pic .gh { stroke-dasharray: 4 4; color: var(--text-muted); } @keyframes turn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } } @media (prefers-reduced-motion: reduce) { .pic .ph { animation: none; } }
+  .app { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 100%; align-content: start; min-width: 0; } .app header { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px 8px; } .app h1 { font-size: var(--fs-16); line-height: 24px; } .app h1:focus { outline: 0; }
+  .hint { display: flex; gap: 8px; align-items: center; margin: 0 16px 8px; padding: 4px 4px 4px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .hint p { flex: 1; }
+  .m { overflow: auto; padding: 0 16px 12px; } .m > div { display: grid; grid-template-columns: minmax(250px, 1fr) 76px minmax(210px, 1fr); min-width: 536px; } .m > div > * { padding: 7px 0; border-top: 1px solid var(--line); min-height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-13); } .m .hd { min-height: 28px; border: 0; color: var(--text-muted); } .m .mid { justify-content: center; } .m .ui-btn { min-width: 60px; justify-content: center; }
+  .is-small .m > div { grid-template-columns: 196px 72px 220px; min-width: 488px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 12px 16px 20px; color: var(--text-muted); font-size: var(--fs-13); }
+  /* On a real phone there is no drawn phone: the page itself asks, and opens when the phone is turned. */
+  .is-real .stage { padding: 0; min-height: 100dvh; } .is-real .dev { width: 100%; height: 100dvh; padding: 0; border: 0; border-radius: 0; transition: none; } .is-real .scr { border-radius: 0; } .is-real .try { display: none; }
+</style>
+</head>
+<body>
+<main class="demo"><div class="stage"><div class="dev" id="dev"><div class="scr" id="scr"></div></div></div>
+  <div class="try"><span id="l">Try it:</span><span class="ui-segment" role="group" aria-labelledby="l" id="how"><button type="button" aria-pressed="true" data-value="up">Phone upright</button><button type="button" aria-pressed="false" data-value="side">Phone turned</button><button type="button" aria-pressed="false" data-value="win">Small window</button></span></div></main>
+<script>
+  const $ = (id) => document.getElementById(id), NEED = 568;
+  const ROWS = [['Harbour Bakery', '22 Dec', 1240, 'INV-2046'], ['Okafor + Daughters', '21 Dec', 386.1, 'INV-2048'], ['Voltline Wholesale', '19 Dec', -1864.2, 'Bill 8810'], ['Riverside PM Group', '18 Dec', 7425, 'INV-2047'], ['City Fleet Leasing', '17 Dec', -640, 'Bill 0412'], ['Halden Insurance', '16 Dec', -412.75, 'Bill 7730']];
+  let shape = 'up', anyway, hint, soft, done, was;
+  const pic = `<svg class="pic" viewBox="0 0 150 130" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><rect class="gh" x="47" y="12" width="56" height="106" rx="10" stroke-width="1.500"/><g class="ph"><rect x="47" y="12" width="56" height="106" rx="10" style="fill:var(--surface)"/><path d="M69 20h12"/></g><path d="M118 22a52 52 0 0 1 20 26M138 48l2-12M138 48l-11-5" style="stroke:var(--accent)"/></svg>`;
+  const wpic = `<svg class="pic" viewBox="0 0 150 130" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="134" height="86" rx="8" stroke-width="1.500" stroke-dasharray="4 4" style="stroke:var(--text-muted)"/><rect x="8" y="24" width="74" height="86" rx="8" style="fill:var(--surface)"/><path d="M8 40h74"/><path d="M94 68h34M128 68l-9-7M128 68l-9 7" style="stroke:var(--accent)"/></svg>`;
+  const touch = () => document.body.classList.contains('is-real') || shape !== 'win';
+  const ask = () => `<section class="ask">${touch() ? pic : wpic}<h1 tabindex="-1" id="t">${touch() ? 'Turn your phone on its side' : 'Make the window wider'}</h1><p>Bank lines and invoices stand side by side here. ${touch() ? 'It opens by itself when you turn.' : 'It opens by itself when it fits.'}</p>${touch() ? '<p class="ui-small">Nothing happens? Turn off the rotation lock.</p>' : ''}<button class="ui-btn" id="go">Go on ${touch() ? 'upright' : 'like this'}</button></section>`;
+  const page = (small) => `<section class="app${small ? ' is-small' : ''}"><header><h1 tabindex="-1" id="t">Match bank payments</h1><span class="ui-small ui-muted" id="left"></span></header>${small && hint ? `<div class="hint"><p>${touch() ? 'Easier with the phone on its side.' : 'Easier in a wider window.'}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="x" aria-label="Hide this hint">${ui.icon('x', 'sm')}</button></div>` : '<span></span>'}<div class="m" tabindex="0" role="region" aria-label="Bank lines and invoices"><div><span class="hd">In the bank</span><span class="hd"></span><span class="hd">In your books</span>${ROWS.map(([a, d, s, i], n) => `<span><span>${a}<br><span class="ui-muted">${d}</span></span><span class="ui-num">${ui.money(s)}</span></span><span class="mid"><button class="ui-btn ui-btn--sm" data-n="${n}" aria-label="${done.has(n) ? 'Undo the match of' : 'Match'} ${a} with ${i}">${done.has(n) ? ui.icon('check', 'sm') : 'Match'}</button></span><span><span>${i}</span><span class="ui-num">${ui.money(s)}</span></span>`).join('')}</div></div></section>`;
+  const left = () => { const e = $('left'); if (e) e.textContent = done.size < ROWS.length ? `${ROWS.length - done.size} to match` : 'All matched'; };
+  // The real question is the width of this page, not the kind of device and not its orientation.
+  function draw(force) { const fits = $('scr').clientWidth >= NEED, k = fits ? 'page' : anyway || soft ? 'small' : 'ask', key = k + (k === 'ask' ? touch() : '') + hint; if (key === was && !force) return; const before = was; was = key; $('scr').innerHTML = k === 'ask' ? ask() : page(k === 'small'); left(); if (before && k === 'page' && !before.startsWith('page')) ui.say('Match bank payments is open'); }
+  function set(s, now) { shape = s; $('dev').classList.toggle('is-side', s === 'side'); $('dev').classList.toggle('is-win', s === 'win'); $('dev').removeAttribute('style'); document.querySelectorAll('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s)); draw(true); }
+  const real = () => document.body.classList.toggle('is-real', innerWidth <= 640 || innerHeight <= 480); real(); addEventListener('resize', () => { real(); draw(); });
+  new ResizeObserver(() => done && draw()).observe($('scr'));
+  $('how').addEventListener('ui:change', (e) => { anyway = soft = false; hint = true; set(e.detail.value); });
+  $('scr').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'go') { anyway = true; hint = false; draw(); $('t').focus(); ui.settle($('scr')); } if (b.id === 'x') { hint = false; draw(); $('t').focus(); }
+    if (b.dataset.n) { const n = +b.dataset.n; done.has(n) ? done.delete(n) : done.add(n); const [a, , , i] = ROWS[n]; b.innerHTML = done.has(n) ? ui.icon('check', 'sm') : 'Match'; b.setAttribute('aria-label', `${done.has(n) ? 'Undo the match of' : 'Match'} ${a} with ${i}`); left(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; done = new Set(); hint = true; anyway = s === 'go-on-anyway'; soft = s === 'only-a-hint'; if (anyway) hint = false; $('dev').style.transition = 'none'; set(s === 'turned' ? 'side' : s === 'small-window' ? 'win' : 'up'); if (s === 'turned' && document.body.classList.contains('is-real')) { soft = true; hint = false; draw(true); } });
+</script>
+</body>
+</html>

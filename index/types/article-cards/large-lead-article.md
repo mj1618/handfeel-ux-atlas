@@ -3,7 +3,7 @@
 
 One article large, three small ones beside it; the size says which matters most.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a news page, a magazine or a company home page
@@ -75,4 +75,5 @@ The lead picture runs edge to edge at the top, title below. The three follow as 
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
 - [Bento grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 - Alternative to [Most read list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/most-read-list.md): Ten numbered titles in the order of how many people read them, for today, week or year.
+- Alternative to [Opinion kept apart from the news](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/opinion-beside-the-news.md): Opinion has its own column, colour and label, and starts with the face and name of who thinks it.
 - Alternative to [Trending topics list](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/trending-topics.md) in Feed controls: A ranked list of what many people write about now, with a line that says why.

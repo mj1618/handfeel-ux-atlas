@@ -3,7 +3,7 @@
 
 Each enquiry with time limit, conflict and fit already checked, beside Take and Decline.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms and advice centres that get several enquiries a day and must answer each one
@@ -80,4 +80,5 @@ The list first, then one enquiry with Back. The buttons stick to the bottom.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
 - [Legal intake form](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/legal-intake-form.md): One question at a time; the answers decide the next one and whether you can be helped.
+- Alternative to [Open a new case with a conflict check](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/open-a-new-case.md): Names are checked against old cases first; fee, letter and first dates follow on the same page.
 - Alternative to [Cases that share the same facts](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/cases-that-share-facts.md): Other cases with the same address, number or name, each showing which facts match.

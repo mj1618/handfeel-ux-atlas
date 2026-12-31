@@ -3,7 +3,7 @@
 
 All dishes in one table, dearest to make first, with what each one keeps.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look at the menu, before reprinting it
@@ -75,4 +75,5 @@ Each row becomes a card: name and share on top, price and what you keep below. T
 - [Recipe cost sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/recipe-cost-sheet.md): List the ingredients with amounts; the cost of one portion and its share of the price follow.
 - [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Profit by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-profit-list.md) in Job costing and estimates: All jobs in order of profit, with a bar to the left for a loss and the reason one press away.
+- Alternative to [Used against what the recipes say](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/used-against-recipes.md): What left the store in a week beside what the recipes ask for, the dearest gap on top.
 - Alternative to [Ingredient price change](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/ingredient-price-change.md): Enter the new price of one ingredient and see which dishes now cost too much.

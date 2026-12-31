@@ -3,7 +3,7 @@
 
 Cost, requests and tokens as three figures that switch the chart, then each model and what uses it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that build with AI models and pay by token, and products that resell them.

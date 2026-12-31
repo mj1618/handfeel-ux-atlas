@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network map with devices and cables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; } h1:focus, h2:focus { outline: 0; } .ui-page { width: 100%; margin-inline: auto; gap: 20px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 28px; align-items: start; } .pair > * { min-width: 0; }
+  .net { position: relative; } .net > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .net path { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-width: 1.5; } .net path.is-fast { stroke-width: 3; } .net path.is-cut { stroke-dasharray: 3 4; } .net path.is-dead { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; } .net path.is-slow { stroke: var(--warn); stroke-width: 3; } .net path.is-on { stroke: var(--accent); }
+  .band { position: absolute; left: 0; right: 0; border-radius: var(--r-lg); background: var(--wash-1); } .band button { position: absolute; left: 8px; top: 6px; display: inline-flex; gap: 4px; align-items: center; min-height: 28px; padding: 0 8px 0 4px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: 600 14px/20px var(--font-ui); cursor: pointer; } .band button:hover { background: var(--wash-2); } .band button small { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); margin-left: 4px; }
+  .cols span { position: absolute; top: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .nd { position: absolute; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: 500 13px/18px var(--font-ui); text-align: left; cursor: pointer; } .nd:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .nd span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nd > .ui-icon { width: 16px; height: 16px; flex: none; } .nd.is-dead { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); } .nd.is-cut { border-style: dashed; color: var(--text-muted); } .nd.is-slow { border-color: var(--warn); } .nd[aria-pressed=true] { border-color: var(--accent); border-style: solid; box-shadow: 0 0 0 1px var(--accent); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key svg { width: 28px; height: 8px; } .key line { stroke: color-mix(in oklab, var(--text) 45%, var(--surface)); stroke-width: 1.5; }
+  .info { display: grid; gap: 16px; } .info h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .info .acts { display: grid; gap: 8px; } .info ul { margin: 4px 0 0; padding: 0; list-style: none; } .info li { padding: 4px 0; } .info h3 { font-size: var(--fs-14); }
+  .more > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--accent); font-weight: var(--fw-medium); }
+  @media (max-width: 960px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: sticky; bottom: 0; margin: 0 -16px; padding: 16px; background: var(--surface-float); border-top: 1px solid var(--line-press); box-shadow: var(--shadow); max-height: 60vh; overflow: auto; } .cols { display: none; } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .nd { height: 40px; } .info { gap: 8px; } .info .acts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } .band button { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="pair"><div class="ui-stack"><div class="net" id="net" role="group" aria-label="Network map"></div><div class="key" id="key"></div><p class="ui-small ui-muted">Example data.</p></div><aside class="side"><div class="info" id="info" aria-live="polite"></div></aside></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), phone = matchMedia('(max-width: 640px)');
+  const IC = { net: 'globe', router: null, sw: null, wifi: null, till: 'tablet', printer: 'printer', file: 'folder', scan: 'barcode', pc: 'monitor' };
+  const own = { router: '<rect x="3" y="10" width="14" height="6" rx="1.500"/><path d="M6 13h.01M9 13h.01M10 10V7M6.500 6.500a5 5 0 0 1 7 0"/>', sw: '<rect x="2.500" y="6.500" width="15" height="7" rx="1.500"/><path d="M5.500 10h.01M8.500 10h.01M11.500 10h.01M14.500 10h.01"/>', wifi: '<path d="M3.500 8.500a9.200 9.200 0 0 1 13 0M6 11.300a5.700 5.700 0 0 1 8 0M10 14.500h.01"/>' };
+  const icon = (k) => own[k] ? `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${own[k]}</svg>` : ui.icon(IC[k], 'sm');
+  const KIND = { net: 'Internet line', router: 'Router', sw: 'Switch', wifi: 'Wi-Fi point', till: 'Till', printer: 'Printer', file: 'File server', scan: 'Scanner dock', pc: 'Packing table' };
+  // id, name, kind, hangs on, port there, speed, site, column
+  const N = [['net', 'Internet', 'net', '', '', '', '', 0],
+    ['r1', 'Office router', 'router', 'net', 'Fibre line', '1 Gbit', 'Fitzroy office', 1], ['s1', 'Office switch', 'sw', 'r1', 'Port 1', '1 Gbit', 'Fitzroy office', 2], ['w1', 'Office Wi-Fi', 'wifi', 's1', 'Port 2', '1 Gbit', 'Fitzroy office', 4], ['f1', 'File server', 'file', 's1', 'Port 4', '1 Gbit', 'Fitzroy office', 4], ['p1', 'Office printer', 'printer', 's1', 'Port 7', '100 Mbit', 'Fitzroy office', 4],
+    ['r2', 'Shop router', 'router', 'net', 'Fibre line', '500 Mbit', 'Brunswick shop', 1], ['s2', 'Shop switch', 'sw', 'r2', 'Port 1', '1 Gbit', 'Brunswick shop', 2], ['t1', 'Till 1', 'till', 's2', 'Port 2', '100 Mbit', 'Brunswick shop', 4], ['t2', 'Till 2', 'till', 's2', 'Port 3', '100 Mbit', 'Brunswick shop', 4], ['w2', 'Shop Wi-Fi', 'wifi', 's2', 'Port 8', '1 Gbit', 'Brunswick shop', 4],
+    ['r3', 'Depot router', 'router', 'net', 'Fibre line', '500 Mbit', 'Preston depot', 1], ['o1', 'Depot office PC', 'pc', 'r3', 'Port 4', '1 Gbit', 'Preston depot', 4], ['s3', 'Depot switch A', 'sw', 'r3', 'Port 2', '1 Gbit', 'Preston depot', 2], ['c1', 'Scanner dock', 'scan', 's3', 'Port 3', '100 Mbit', 'Preston depot', 4], ['l1', 'Label printer', 'printer', 's3', 'Port 5', '100 Mbit', 'Preston depot', 4], ['s4', 'Depot switch B', 'sw', 's3', 'Port 8', '1 Gbit', 'Preston depot', 3], ['k1', 'Packing table 1', 'pc', 's4', 'Port 1', '1 Gbit', 'Preston depot', 4], ['k2', 'Packing table 2', 'pc', 's4', 'Port 2', '1 Gbit', 'Preston depot', 4], ['w3', 'Depot Wi-Fi', 'wifi', 's4', 'Port 8', '1 Gbit', 'Preston depot', 4]
+  ].map(([id, n, k, up, port, speed, site, col]) => ({ id, n, k, up, port, speed, site, col })), by = (id) => N.find((x) => x.id === id), kids = (id) => N.filter((x) => x.up === id), SITES = ['Fitzroy office', 'Brunswick shop', 'Preston depot'];
+  let dead, slow, cur, shut = new Set(), busy, t, back;
+  const behind = (id) => kids(id).flatMap((x) => [x, ...behind(x.id)]);
+  function cause(x) { for (let p = x; p; p = by(p.up)) if (p.id === dead) return p; return null; }
+  const st = (x) => x.id === dead ? 'dead' : cause(x) ? 'cut' : x.id === slow ? 'slow' : 'ok', WORD = { dead: 'dead', cut: 'cut off', slow: 'slow cable', ok: 'works' };
+  function order(id, d = 0) { return kids(id).flatMap((x) => [[x, d], ...order(x.id, d + 1)]); }
+  function draw(focus) {
+    const W = $('net').clientWidth, ph = W < 640, H = ph ? 48 : 44, pos = {}, bands = []; let y = ph ? 0 : 28; const cw = ph ? 0 : Math.min(146, (W - 24 - 4 * 14) / 5), cx = (c) => ph ? 0 : 12 + c * (W - 24 - cw) / 4;
+    if (ph) { pos.net = [0, 0, W]; y = 56; }
+    for (const s of SITES) { const top = y, list = order('net').filter(([x]) => x.site === s); y += 38;
+      if (!shut.has(s)) { if (ph) for (const [x, d] of list) { pos[x.id] = [12 + d * 20, y, W - 24 - d * 20]; y += H; } else { const place = (x) => { const k = kids(x.id); let at; if (!k.length) { at = y; y += H; } else { const ys = k.map(place); at = (ys[0] + ys.at(-1)) / 2; } pos[x.id] = [cx(x.col), at, cw]; return at; }; list.filter(([, d]) => !d).forEach(([x]) => place(x)); } y += 6; }
+      const bad = list.filter(([x]) => st(x) === 'dead' || st(x) === 'cut').length; bands.push([s, top, y - top, list.length, bad]); y += 12; }
+    y -= 12; if (!ph) { const open = Object.values(pos).map((p) => p[1]); pos.net = [cx(0), bands[0][1] + (y - bands[0][1]) / 2 - 18, cw]; }
+    $('net').style.height = `${y}px`; const h = ph ? 40 : 36, wires = [], seen = new Set(); let c = cur; while (c) { seen.add(c.id); c = by(c.up); }
+    for (const x of N) { if (!x.up) continue; const p = pos[x.id], q = pos[x.up]; if (!q || (!p && x.up !== 'net')) continue; const band = bands.find((b) => b[0] === x.site); let d;
+      if (ph) { if (!p || x.up === 'net') continue; const X = q[0] + 10; d = `M${X} ${q[1] + h}V${p[1] + h / 2}H${p[0]}`; }
+      else { const y1 = q[1] + 18, x1 = q[0] + cw; if (p) { const y2 = p[1] + 18, m = x1 + (cx(1) - cx(0) - cw) / 2; d = `M${x1} ${y1}H${m}V${y2}H${p[0]}`; } else if (x.up === 'net') { const m = x1 + (cx(1) - cw - cx(0)) / 2; d = `M${x1} ${y1}H${m}V${band[1] + 19}H${m + 8}`; } else continue; }
+      const s = st(x), on = seen.has(x.id) && cur !== by('net'); wires.push([`<path class="${s === 'dead' ? 'is-dead' : s === 'cut' ? 'is-cut' : s === 'slow' ? 'is-slow' : /1 Gbit/.test(x.speed) ? 'is-fast' : ''}${on && s === 'ok' ? ' is-on' : ''}" d="${d}"/>`, s === 'dead' || s === 'slow' ? 2 : on ? 1 : 0]); }
+    $('net').innerHTML = bands.map(([s, top, hh, n, bad]) => `<div class="band" style="top:${top}px;height:${hh}px"><button data-site="${s}" aria-expanded="${!shut.has(s)}"${ph ? '' : ` style="left:${cx(1) - 6}px"`}>${ui.icon(shut.has(s) ? 'chevron-right' : 'chevron-down', 'sm')}${s}<small>${bad ? `${bad} of ${n} off` : `${n} devices, all on`}</small></button></div>`).join('')
+      + (ph ? '' : `<div class="cols" aria-hidden="true">${['', 'Routers', 'Switches', '', 'Devices'].map((n, i) => `<span style="left:${cx(i)}px">${n}</span>`).join('')}</div>`)
+      + `<svg aria-hidden="true">${wires.sort((a, b) => a[1] - b[1]).map((w) => w[0]).join('')}</svg>`
+      + [by('net'), ...order('net').map(([x]) => x)].filter((x) => pos[x.id]).map((x) => { const s = st(x), [a, b, w] = pos[x.id]; return `<button class="nd is-${s}" data-id="${x.id}" aria-pressed="${x === cur}" aria-label="${x.n}, ${busy === x.id ? 'starting again' : WORD[s]}" style="left:${a}px;top:${b}px;width:${w}px">${busy === x.id ? '<i class="ui-spinner ui-spinner--sm"></i>' : s === 'dead' ? ui.icon('x-circle', 'sm') : s === 'slow' ? ui.icon('alert', 'sm') : icon(x.k)}<span>${x.n}</span></button>`; }).join('');
+    if (focus) $('net').querySelector(focus)?.focus({ preventScroll: true });
+    const d = by(dead), n = d ? behind(d.id).length : 0; $('h').textContent = d ? `${d.n} is dead` : slow ? `${by(slow).n} hangs on a slow cable` : 'All 19 devices are on';
+    $('lead').textContent = d ? `It cuts off the ${n} devices behind it. The other ${18 - n} work.` : slow ? 'It works, at a tenth of its speed. Everything else is fine.' : back ? `${back} is back since just now.` : 'Checked 20 seconds ago. Nothing was off in the last 9 days.';
+    const L = (c, s) => `<span><svg aria-hidden="true"><line x1="0" x2="28" y1="4" y2="4" style="${c}"/></svg>${s}</span>`;
+    $('key').innerHTML = L('stroke-width:3', '1 Gbit') + L('', 'Slower') + (d ? L('stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4', 'No signal') + L('stroke-dasharray:3 4', 'Cut off, state not known') : '') + (slow ? L('stroke:var(--warn);stroke-width:3', 'Slower than it should be') : '');
+    info();
+  }
+  function info() {
+    const x = cur, s = st(x), up = by(x.up), b = behind(x.id), rows = (r) => `<dl class="ui-dl ui-dl--rows">${r.filter((q) => q[1]).map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')}</dl>`; let h = `<div><p class="ui-small ui-muted">${KIND[x.k]}${x.site ? `, ${x.site}` : ''}</p><h2>${x.n}</h2></div>`;
+    if (busy === x.id) h += `<p>Its power is off and comes back on. That takes about 40 seconds.</p>`;
+    else if (s === 'dead') h += `<p><b style="color:var(--bad)">No answer since 2:05 pm.</b> ${up.k === 'net' ? 'The fibre line itself has a signal.' : `The cable from ${up.n}, ${x.port.toLowerCase()}, has power but no signal.`}</p><div class="acts"><button class="ui-btn ui-btn--primary" id="power">Restart its power</button><button class="ui-btn" id="who">Send somebody</button></div>`;
+    else if (s === 'cut') h += `<p><b>Cut off by ${by(dead).n}.</b> We cannot reach it, so we do not know its state. It may be fine.</p><div class="acts"><button class="ui-btn" data-to="${dead}">Show ${by(dead).n}</button></div>`;
+    else if (s === 'slow') h += `<p><b>The cable gives 100 Mbit, not 1 Gbit</b>, since today, 11:20 am. Often a plug is loose or a cable is bent.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="test">Test the cable</button></div><p id="tested" hidden>Fault at about 12 m from ${up.n}. Change this cable.</p>`;
+    else if (x.k !== 'net') h += '<p>Works. On for 9 days.</p>'; else h += '<p>All three lines have a signal.</p>';
+    const more = rows([['Hangs on', up && up.n], ['Plugged into', x.port], ['Cable', x.speed && (s === 'slow' ? '100 Mbit now' : x.speed)]])
+    + (b.length && x.k !== 'net' ? `<div style="margin-top:12px"><h3>${s === 'dead' ? 'Cut off with it' : 'If it fails, these go too'}: ${b.length}</h3><p class="ui-muted">${b.map((q) => q.n).join(', ')}</p></div>` : '');
+    // Beside the map everything is open. Under it, on a narrow screen, the facts wait behind one press, so that the map stays in view.
+    $('info').innerHTML = h + (matchMedia('(max-width: 960px)').matches ? `<details class="more"><summary>Cable and what hangs on it</summary>${more}</details>` : `<div>${more}</div>`);
+  }
+  const show = (id, f) => { cur = by(id); if (cur.site) shut.delete(cur.site); draw(f && `[data-id="${id}"]`); };
+  $('net').addEventListener('click', (e) => { const d = e.target.closest('[data-id]'), s = e.target.closest('[data-site]'); if (d) show(d.dataset.id, 1); if (s) { const k = s.dataset.site; shut.has(k) ? shut.delete(k) : shut.add(k); draw(`[data-site="${k}"]`); } });
+  $('net').addEventListener('keydown', (e) => { const b = e.target.closest('[data-id]'), k = e.key; if (!b || !/^Arrow/.test(k)) return; e.preventDefault(); const x = by(b.dataset.id), l = [...$('net').querySelectorAll('.nd')].map((q) => q.dataset.id), on = (id) => id && $('net').querySelector(`[data-id="${id}"]`)?.focus(); if (k === 'ArrowLeft') on(x.up); if (k === 'ArrowRight') on(kids(x.id).find((q) => l.includes(q.id))?.id); if (k === 'ArrowDown') on(l[l.indexOf(x.id) + 1]); if (k === 'ArrowUp') on(l[l.indexOf(x.id) - 1]); });
+  $('info').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.to) show(b.dataset.to, 1);
+    if (b.id === 'power') { busy = cur.id; draw(`[data-id="${busy}"]`); t = setTimeout(() => { const x = by(busy), n = behind(x.id).length; busy = ''; dead = ''; back = x.n; draw(); ui.toast(`${x.n} is back, and the ${n} devices behind it`, { kind: 'good' }); }, 2600); }
+    if (b.id === 'who') { b.outerHTML = '<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Malik is told</button>'; ui.say('Malik is told'); }
+    if (b.id === 'test') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!$('tested')) return; b.removeAttribute('aria-busy'); b.textContent = 'Test again'; $('tested').hidden = false; }, 1200); } });
+  let w = 0; new ResizeObserver(() => { const n = $('net').clientWidth; if (n !== w && cur) { w = n; draw(); } }).observe($('net'));
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(t); busy = back = ''; shut = new Set(s === 'sites-folded' ? ['Fitzroy office', 'Brunswick shop'] : []); dead = s === 'all-well' || s === 'slow-cable' ? '' : s === 'router-dead' ? 'r3' : 's3'; slow = s === 'slow-cable' ? 'f1' : ''; if (phone.matches && dead) for (const q of SITES) if (q !== by(dead).site) shut.add(q); cur = by(s === 'cut-off-device' ? 'k1' : dead || slow || 's3'); draw(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Rooms down the side, hours across; press or drag in a gap to book it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Front desks, assistants, and anybody who looks for a gap in a busy day.

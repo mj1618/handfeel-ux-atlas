@@ -3,7 +3,7 @@
   "name": "Opening hours and booking rules",
   "section": "calendar-booking",
   "job": "Let a business say when it is open and when people can book.",
-  "summary": "Weekly hours, special days, services, booking rules, team shifts, and why a time is not offered.",
+  "summary": "Weekly hours, special days, services, booking rules, shifts, parts for each visit, and why a time is not offered.",
   "usefulness": 58,
   "aka": [
     "availability settings",
@@ -25,7 +25,15 @@
     "event types",
     "appointment types",
     "booking types",
-    "service duration and price"
+    "service duration and price",
+    "clinic session template",
+    "clinic template",
+    "scheduling template",
+    "slot release",
+    "slots by appointment type",
+    "overbooking rule",
+    "protected slots",
+    "same-day slots"
   ],
   "tags": [
     "booking",
@@ -35,7 +43,8 @@
     "holidays",
     "shifts",
     "settings",
-    "services"
+    "services",
+    "templates"
   ],
   "decide": [
     {
@@ -77,6 +86,11 @@
       "if": "Hours are already written on a website or a door",
       "use": "typed-hours",
       "because": "Paste one text instead of filling in twenty fields. Keep the form as a second way."
+    },
+    {
+      "if": "Parts of the day are kept for certain visits",
+      "use": "slots-by-visit-type",
+      "because": "Urgent and first visits keep their place, and it opens by itself."
     }
   ],
   "compare": {
@@ -152,6 +166,14 @@
         "One schedule at a time",
         "Good for pasting",
         "Medium: reading the text"
+      ],
+      "slots-by-visit-type": [
+        "Parts of one half day",
+        "Not for this",
+        "In steps of 5 minutes",
+        "One person at a time",
+        "Good: day, then settings",
+        "High: types, opening, extra people"
       ]
     }
   },
@@ -358,6 +380,38 @@
       "publisher": "Fresha",
       "howUsed": "Services with where they are offered and who performs them, variants, add-ons and extra time as separate steps.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Scheduling templates",
+      "url": "https://docs.athelas.com/air_admin/manage_your_practice/scheduling_templates.md",
+      "publisher": "Athelas",
+      "howUsed": "A named weekly pattern of what can be booked in each part of the day, used for a span of dates.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fill the right slot",
+      "url": "https://www.mgma.com/articles/designing-backfill-and-overbooking-by-specialty",
+      "publisher": "MGMA",
+      "howUsed": "Slots keep their type, and overbooking has its own rules.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Epic template build",
+      "url": "https://familyhealthlaclinicadeloscampesinos.freshdesk.com/support/solutions/articles/72000575026-epic-template-build-for-dental-managers-directors",
+      "publisher": "Family Health La Clinica",
+      "howUsed": "Slot length, visit types, openings per slot and overbooking in one template.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Self-book: new slot types in EMIS",
+      "url": "https://support.accurx.com/en/articles/768482-self-book-how-to-set-up-new-slot-types-in-emis",
+      "publisher": "Accurx",
+      "howUsed": "Slots of a certain type that patients can book themselves.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1323,6 +1377,122 @@
         "support",
         "education",
         "hr"
+      ]
+    },
+    {
+      "id": "slots-by-visit-type",
+      "name": "Session template with slots by visit type",
+      "usefulness": 34,
+      "origin": "sourced",
+      "idea": "Say what each part of a half day is for: which visit, from when it opens, and how many extra people.",
+      "bestFor": "Clinics and offices that must keep room for urgent and first visits.",
+      "avoidWhen": "Every visit is the same length and may be booked at any time.",
+      "tradeoffs": {
+        "gains": [
+          "Room for urgent visits is never booked away weeks before",
+          "Shows what patients can book on which day",
+          "The cost of extra bookings is said in minutes"
+        ],
+        "costs": [
+          "Slots can stay empty when few people of that kind call",
+          "More to understand than opening hours",
+          "Has to be looked at again every few months"
+        ]
+      },
+      "seenIn": [
+        "Athelas",
+        "Epic",
+        "EMIS"
+      ],
+      "spec": {
+        "anatomy": [
+          "Head: whose half day it is, and what patients can book weeks, days and hours before",
+          "The half day as a column, each part in the colour of its visit",
+          "Inside a part: its times, dashed while they are not open, +1 where one more fits on top",
+          "Edges between two parts that can be dragged",
+          "Panel: only for, starts, ends, each visit, open to patients, extra people",
+          "Sum: visits, extra people, how late it can get",
+          "Save bar with the days it counts for"
+        ],
+        "flow": [
+          "Press a part and choose the visit it is for. Its usual length comes along.",
+          "Drag the edge or set the time.",
+          "Choose when patients can start to book it.",
+          "Allow an extra person where people often do not come.",
+          "Look at the day as patients see it three weeks and three days before, then save."
+        ],
+        "behaviour": [
+          "A part takes only its visit. Others are offered the next part that fits.",
+          "Until a part opens, only the front desk can book there.",
+          "If the time does not divide by the length, the rest is shown and a length that fits is offered.",
+          "Extra people are put on the last times first.",
+          "When all extras would go into the lunch hour, a warning says so. It can still be saved.",
+          "Visits that are booked stay as they are. New bookings follow the template.",
+          "Taking out a part gives its time to the one before, with Undo."
+        ],
+        "states": [
+          "Default: four parts, all open",
+          "Three weeks before: only first visits are open",
+          "Three days before: same-day visits still closed",
+          "Too many extra: no lunch if all come",
+          "Time left over: 20 minutes that fit no visit",
+          "Saved: no open changes",
+          "Empty: nothing planned, copy another morning"
+        ],
+        "keyboard": [
+          "Tab goes through parts and edges",
+          "Up and down arrows move an edge by 5 minutes, Page keys by 15",
+          "Enter on a part opens it in the panel"
+        ],
+        "phone": "The half day on top, the panel under it. Times are set in lists, and the save bar stays at the bottom edge.",
+        "a11y": [
+          "An edge is a separator with its time",
+          "Closed times have a dashed edge and words in the part",
+          "Colour is always joined by the name of the visit"
+        ],
+        "copy": [
+          "\"Only for\", \"Open to patients\", \"Extra people\"",
+          "\"Ends about 30 minutes late\" instead of \"overbooked\"",
+          "\"Before that only the front desk can book here\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "spreadsheet",
+          "ref": "",
+          "how": "One row for each part: from, to, visit, opens, extra"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The front desk sees only today: what is still kept and for whom"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The week on one page for the staff room"
+        }
+      ],
+      "alternatives": [
+        "bookable-services",
+        "rules-with-preview",
+        "rows-per-day"
+      ],
+      "states": [
+        "default",
+        "three-weeks-before",
+        "three-days-before",
+        "too-many-extra",
+        "time-left-over",
+        "saved",
+        "empty"
+      ],
+      "height": 780,
+      "width": "container",
+      "apps": [
+        "health",
+        "booking",
+        "education"
       ]
     }
   ],

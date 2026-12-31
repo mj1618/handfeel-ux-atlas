@@ -3,7 +3,7 @@
 
 Go through the trip place by place, tick the help you need, then see who confirmed it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, trains, coaches and tours where different teams help at each place
@@ -88,4 +88,5 @@ One column. The box with the button comes last, after the four places. The answe
 - [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md): Add what a booking needs beside the time: how, with what, what it costs and what a late change costs.
 - [Saved travellers](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
 - [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- Alternative to [Take an animal along](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/take-an-animal-along.md): Weight and carrier size decide between cabin, hold or not at all; then price, papers and an answer from staff.
 - Alternative to [Support needs question (help or format)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/help-you-need.md) in Fields for hard-to-type things: Tick an interpreter, large print or step-free access, or write it. Next time you only confirm.

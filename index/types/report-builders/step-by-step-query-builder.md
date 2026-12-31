@@ -3,7 +3,7 @@
 
 Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL.
