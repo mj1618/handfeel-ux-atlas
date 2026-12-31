@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound browser with four knobs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 1120px; margin: 0 auto; padding: var(--sp-6); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.top .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+.knob { display: flex; flex-direction: column; align-items: center; min-width: 0; --k: 76px; }
+.knob__n { font-size: var(--fs-14); font-weight: var(--fw-medium); text-align: center; }
+.knob__d { width: var(--k); height: var(--k); margin-top: var(--sp-2); border-radius: 50%; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.knob__d:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.knob__d svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.knob__d path { fill: none; stroke-width: 7; stroke-linecap: round; stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); }
+.knob__d .on { stroke: var(--accent); }
+.knob__d circle { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; }
+.knob__d line { stroke: var(--text); stroke-width: 5; stroke-linecap: round; }
+.knob__d:hover circle { fill: var(--surface-2); }
+.knob__v { all: unset; box-sizing: border-box; width: 92px; max-width: 100%; min-height: 28px; margin-top: 2px; text-align: center; font-size: var(--fs-14); font-variant-numeric: tabular-nums; color: var(--text-muted); border-radius: var(--r-sm); cursor: text; }
+.knob__v:hover { box-shadow: 0 0 0 1px var(--line-field); }
+.knob__v:focus { box-shadow: 0 0 0 2px var(--accent); color: var(--text); }
+.keys { color-scheme: light; position: relative; display: flex; height: 190px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.key { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: var(--fs-12); }
+.key.w { flex: 1 1 0; min-width: 0; background: Canvas; color: CanvasText; border: 1px solid color-mix(in oklab, CanvasText 32%, Canvas); border-left-width: 0; border-radius: 0 0 6px 6px; }
+.key.w:first-child { border-left-width: 1px; }
+.key.b { position: absolute; top: 0; height: 60%; z-index: 1; background: color-mix(in oklab, CanvasText 84%, Canvas); color: Canvas; border-radius: 0 0 4px 4px; }
+.key.is-down.w { background: color-mix(in oklab, var(--accent) 45%, Canvas); }
+.key.is-down.b { background: color-mix(in oklab, var(--accent) 55%, Canvas); color: CanvasText; }
+.key:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; z-index: 2; }
+@media (max-width: 639px) { main { padding: var(--sp-4); } .knob__v { font-size: var(--fs-16); min-height: 44px; margin-top: 0; } .keys { height: 150px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); } .chips .ui-btn { flex: none; }
+.find { display: flex; flex-wrap: wrap; gap: var(--sp-3); } .find .ui-control { flex: 1 1 160px; min-width: 0; }
+.rows { list-style: none; margin: var(--sp-4) 0 0; padding: 0; height: 472px; overflow: auto; border-top: 1px solid var(--line); overscroll-behavior: contain; }
+.rows li { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .rows .snd { all: unset; box-sizing: border-box; flex: 1; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1.2fr) 70px minmax(0, 1fr); align-items: center; gap: var(--sp-3); min-height: 48px; padding: 0 var(--sp-3); cursor: pointer; font-size: var(--fs-14); }
+.rows .snd b { font-weight: var(--fw-medium); } .rows .snd span { color: var(--text-muted); } .rows .snd:hover { background: var(--wash-1); } .rows .snd:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .rows li.is-on { background: var(--wash-accent); } .rows li.is-on b { font-weight: var(--fw-strong); } .snd .ui-icon { color: var(--accent); visibility: hidden; } .is-on .snd .ui-icon { visibility: visible; }
+.star[aria-pressed=true] { background: none; } .star[aria-pressed=true] svg { fill: currentColor; } .now { padding: var(--sp-5); } .now h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .now .ui-btn--primary { width: 100%; margin-top: var(--sp-4); }
+#mac { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-2); margin-top: var(--sp-6); } #mac .knob { --k: 88px; } .now .rs { display: flex; justify-content: center; min-height: 36px; margin-top: var(--sp-3); }
+.none { padding: var(--sp-10) var(--sp-4); text-align: center; }
+@media (max-width: 859px) { main { padding: var(--sp-4) var(--sp-4) 0; } .two { display: block; } .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding: 2px var(--sp-4); scrollbar-width: none; } .rows { height: auto; overflow: visible; margin-inline: calc(-1 * var(--sp-4)); padding-bottom: var(--sp-4); } .rows .snd { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 56px; gap: 0 var(--sp-3); padding-left: var(--sp-4); } .rows .snd span:last-child { display: none; } .rows li { padding-right: var(--sp-1); }
+  .now { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * var(--sp-4)); border-width: 1px 0 0; border-radius: 0; padding: var(--sp-3) var(--sp-4) var(--sp-2); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--sp-2); box-shadow: var(--shadow); } .now h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .now .ui-btn--primary { width: auto; margin: 0; } .now .rs { grid-column: 2; grid-row: 1; margin: 0; } #play { grid-column: 3; } #mac { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--sp-3); gap: 0; } #mac .knob { --k: 58px; } #mac .knob__v { min-height: 36px; font-size: var(--fs-16); } #mac .knob__n { font-size: var(--fs-13); } #mac .knob__v { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Sounds</h1>
+<div class="two">
+  <section aria-label="Find a sound">
+    <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Search sounds" aria-label="Search sounds"></div><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="star">Starred</button><button aria-pressed="false" data-value="heard">Heard</button></span></div>
+    <div class="chips" role="group" aria-label="Kind" id="kind"></div><div class="chips" role="group" aria-label="Character" id="word"></div>
+    <ul class="rows" id="rows" aria-label="Sounds"></ul><div class="none" id="none" hidden><p class="ui-strong" id="why"></p><button class="ui-btn" id="clear">Show all sounds</button></div>
+  </section>
+  <section class="panel now" aria-label="Chosen sound"><h2 id="nm"></h2><button class="ui-btn ui-btn--primary" id="play"></button><div id="mac"></div><div class="rs"><button class="ui-btn ui-btn--ghost" id="reset" hidden>Reset</button></div></section>
+</div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), PHONE = matchMedia('(max-width: 639px)');
+/* ---- sound: everything you hear is made here, no files are loaded. A browser only lets it start with a press or a key ---- */
+const X = { ctx: null, live: new Set(), wire: null,
+  on() { if (!X.ctx) { try { const c = X.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), m = c.createDynamicsCompressor(); X.bus = c.createGain(); X.out = c.createGain(); X.out.gain.value = 0.5; X.an = c.createAnalyser(); X.an.fftSize = 1024; X.out.connect(m); m.connect(X.an); X.an.connect(c.destination); if (X.wire) X.wire(); else X.bus.connect(X.out); } catch { return false; } } if (X.ctx.state !== 'running') X.ctx.resume(); return true; },
+  waves: new Map(),
+  /* 0 sine, 33 triangle, 66 saw, 100 square, and everything between */
+  part(shape, n) { const s = [n === 1 ? 1 : 0, n % 2 ? 0.81 * (n % 4 === 1 ? 1 : -1) / n ** 2 : 0, 0.6 / n, n % 2 ? 0.75 / n : 0], q = clamp(shape, 0, 100) / 33.334, i = Math.min(2, Math.floor(q)), k = q - i; return s[i] * (1 - k) + s[i + 1] * k; },
+  wave(shape) { const k = Math.round(shape); if (!X.waves.has(k)) { const re = new Float32Array(64), im = new Float32Array(64); for (let n = 1; n < 64; n++) im[n] = X.part(k, n); X.waves.set(k, X.ctx.createPeriodicWave(re, im, { disableNormalization: true })); } return X.waves.get(k); },
+  /* a held note with the sound P. It gives back how to let it go */
+  note(m, P, at) {
+    if (!X.on()) return () => {}; const c = X.ctx, t = at ?? c.currentTime, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(), b = c.createBiquadFilter(), a = Math.max(0.004, P.attack / 1000), d = Math.max(0.01, P.decay / 1000), s = P.sustain / 100, vol = 0.26;
+    const top = () => Math.min(18000, P.cutoff * 2 ** ((P.sweep || 0) / 25)); b.type = 'lowpass'; b.Q.value = P.res; b.frequency.setValueAtTime(P.cutoff, t); b.frequency.linearRampToValueAtTime(top(), t + a); b.frequency.setTargetAtTime(P.cutoff + (top() - P.cutoff) * s, t + a, d / 3);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.setTargetAtTime(vol * s, t + a, d / 3); b.connect(g); g.connect(X.bus);
+    const os = [[1, -1, 1], [1, 1, 0.8], [0.5, 0, (P.sub || 0) / 100]].map(([k, w, v]) => { const o = c.createOscillator(), q = c.createGain(); o.setPeriodicWave(X.wave(P.shape)); o.frequency.value = f * k; o.detune.value = w * P.detune / 2; q.gain.value = v; o.connect(q); q.connect(b); o.start(t); return { o, w, q }; });
+    const V = { b, os, t }; X.live.add(V); let gone = false;
+    return (when) => { if (gone) return; gone = true; const e = Math.max(when ?? c.currentTime, t + 0.01), r = Math.max(0.02, P.release / 1000); g.gain.cancelScheduledValues(e); const now = e < t + a ? vol * (e - t) / a : vol * (s + (1 - s) * Math.exp(-(e - t - a) * 3 / d)); g.gain.setValueAtTime(now, e); g.gain.setTargetAtTime(0.00001, e, r / 4); os.forEach(({ o }) => o.stop(e + r * 1.6 + 0.05)); os[0].o.onended = () => { X.live.delete(V); g.disconnect(); }; };
+  },
+  /* what is sounding follows the controls at once */
+  tweak(P) { if (!X.ctx) return; const t = X.ctx.currentTime; for (const V of X.live) { V.b.frequency.cancelScheduledValues(t); V.b.frequency.setTargetAtTime(P.cutoff * 2 ** ((P.sweep || 0) * P.sustain / 2500), t, 0.03); V.b.Q.setTargetAtTime(P.res, t, 0.03); V.os.forEach(({ o, w, q }, i) => { o.setPeriodicWave(X.wave(P.shape)); o.detune.setTargetAtTime(w * P.detune / 2, t, 0.03); if (i === 2) q.gain.setTargetAtTime((P.sub || 0) / 100, t, 0.03); }); } },
+  /* a short tune that goes round: beat, note, length */
+  tune: [[0, 48, 3.6], [0, 64, 1.4], [0.5, 67, 1], [1, 71, 1.4], [2, 72, 1.6], [3, 67, 0.9], [4, 45, 3.6], [4, 60, 1.4], [4.5, 64, 1], [5, 67, 1.4], [6, 69, 1.6], [7, 64, 0.9], [8, 41, 3.6], [8, 60, 1.4], [8.5, 64, 1], [9, 69, 1.4], [10, 72, 1.6], [11, 69, 0.9], [12, 43, 3.6], [12, 62, 1.4], [12.5, 65, 1], [13, 67, 1.4], [14, 71, 2]],
+  play(P, once) { X.stop(); if (!X.on()) return; const beat = 60 / 96, len = 16, t0 = X.ctx.currentTime + 0.08; let i = 0; const go = () => { while (true) { const n = X.tune.length, r = Math.floor(i / n), [b, m, l] = X.tune[i % n], t = t0 + (r * len + b) * beat; if (once && (r || b >= once)) { if (X.ctx.currentTime > t) X.stop(); return; } if (t > X.ctx.currentTime + 0.25) return; X.note(m, P(), t)(t + l * beat); X.said?.(m, t, l * beat); i++; } }; go(); X.timer = setInterval(go, 60); X.playing = true; X.onplay?.(true); },
+  stop() { clearInterval(X.timer); if (X.playing) { X.playing = false; X.onplay?.(false); } } };
+hf.on('pause', () => X.stop());
+/* ---- effects: each has a way in, a way out and set() ---- */
+const FX = {
+  drive: { name: 'Drive', does: 'Rough and loud', knobs: [['amount', 'Amount', 0, 100, 35, '%'], ['tone', 'Tone', 500, 12000, 4000, 'Hz']], make(c) { const i = c.createGain(), w = c.createWaveShaper(), f = c.createBiquadFilter(), o = c.createGain(); f.type = 'lowpass'; i.connect(w); w.connect(f); f.connect(o); w.oversample = '2x'; return { i, o, set(p) { const k = 1 + p.amount * 0.35, a = new Float32Array(513); for (let n = 0; n < 513; n++) a[n] = Math.tanh((n / 256 - 1) * k) / Math.tanh(k) ; w.curve = a; f.frequency.value = p.tone; o.gain.value = 1 - p.amount * 0.0055; } }; } },
+  chorus: { name: 'Chorus', does: 'Wide and shimmering', knobs: [['speed', 'Speed', 0.1, 8, 0.8, 'per s'], ['depth', 'Depth', 0, 100, 45, '%']], make(c) { const i = c.createGain(), o = c.createGain(), d = c.createDelay(0.1), l = c.createOscillator(), g = c.createGain(), w = c.createGain(); d.delayTime.value = 0.018; w.gain.value = 0.8; i.connect(o); i.connect(d); d.connect(w); w.connect(o); l.connect(g); g.connect(d.delayTime); l.start(); return { i, o, set(p) { l.frequency.value = p.speed; g.gain.value = p.depth * 0.00007; w.gain.value = p.depth ? 0.8 : 0; } }; } },
+  tremolo: { name: 'Tremolo', does: 'Louder and softer in waves', knobs: [['speed', 'Speed', 0.5, 12, 4.5, 'per s'], ['depth', 'Depth', 0, 100, 60, '%']], make(c) { const i = c.createGain(), l = c.createOscillator(), g = c.createGain(); l.connect(g); g.connect(i.gain); l.start(); return { i, o: i, set(p) { l.frequency.value = p.speed; g.gain.value = p.depth / 200; i.gain.value = 1 - p.depth / 200; } }; } },
+  echo: { name: 'Echo', does: 'Repeats that fade away', knobs: [['time', 'Time', 60, 900, 320, 'ms'], ['repeats', 'Repeats', 0, 90, 40, '%'], ['mix', 'Mix', 0, 100, 30, '%']], make(c) { const i = c.createGain(), o = c.createGain(), d = c.createDelay(1), f = c.createGain(), w = c.createGain(); i.connect(o); i.connect(d); d.connect(f); f.connect(d); d.connect(w); w.connect(o); return { i, o, set(p) { d.delayTime.setTargetAtTime(p.time / 1000, c.currentTime, 0.05); f.gain.value = p.repeats / 100; w.gain.value = p.mix / 100; } }; } },
+  reverb: { name: 'Reverb', does: 'The sound of a room or a hall', knobs: [['size', 'Size', 0.3, 8, 2.2, 's'], ['mix', 'Mix', 0, 100, 30, '%']], make(c) { const i = c.createGain(), o = c.createGain(), y = c.createGain(), pre = c.createDelay(0.3), v = c.createConvolver(), lo = c.createBiquadFilter(), hi = c.createBiquadFilter(), w = c.createGain(); lo.type = 'highpass'; hi.type = 'lowpass'; i.connect(y); y.connect(o); i.connect(pre); pre.connect(v); v.connect(lo); lo.connect(hi); hi.connect(w); w.connect(o); let was, tm;
+      const room = (s) => { const n = Math.ceil(c.sampleRate * Math.min(8, s * 1.1)), b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const a = b.getChannelData(k); for (let j = 0; j < n; j++) a[j] = (Math.random() * 2 - 1) * Math.exp(-6.9 * j / (s * c.sampleRate)); } v.buffer = b; };
+      return { i, o, set(p) { if (p.size !== was) { clearTimeout(tm); if (was === undefined) room(p.size); else tm = setTimeout(() => room(p.size), 90); was = p.size; } pre.delayTime.value = (p.pre || 0) / 1000; lo.frequency.value = p.low || 80; hi.frequency.value = p.tone || 7000; w.gain.value = p.mix / 100 * 1.3; y.gain.value = 1 - p.mix / 100 * 0.75; } }; } } };
+/* ---- a knob: drag up or down, arrow keys, double-click for the usual value, or type into the figure below it ---- */
+const UNIT = { Hz: (v) => v >= 1000 ? `${(v / 1000).toFixed(v < 10000 ? 1 : 0)} kHz` : `${Math.round(v)} Hz`, ms: (v) => v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${Math.round(v)} ms`, s: (v) => `${v.toFixed(1)} s`, '%': (v) => `${Math.round(v)}%`, dB: (v) => `${Math.round(v)} dB`, 'per s': (v) => `${v.toFixed(1)} per s`, cents: (v) => `${Math.round(v)} cents` };
+const read = (text, unit) => { const m = String(text).toLowerCase().replace(',', '.').match(/-?\d*\.?\d+/); if (!m) return null; let v = +m[0]; const t = String(text).toLowerCase(); if (unit === 'Hz' && /\dk|\sk/.test(t)) v *= 1000; if (unit === 'ms' && /s/.test(t) && !/ms/.test(t)) v *= 1000; if (unit === 's' && /ms/.test(t)) v /= 1000; return v; };
+const ARC = 'M21.7 78.3A40 40 0 1 1 78.3 78.3';
+function knob([id, name, min, max, def, unit], o = {}) {
+  const el = document.createElement('div'), log = min > 0 && max / min > 12, to = (v) => log ? Math.log(v / min) / Math.log(max / min) : (v - min) / (max - min), from = (p) => log ? min * (max / min) ** p : min + (max - min) * p, say = UNIT[unit]; let v = o.value ?? def;
+  el.className = 'knob'; el.innerHTML = `<span class="knob__n">${name}</span><div class="knob__d" role="slider" tabindex="0" aria-label="${o.of ? o.of + ', ' : ''}${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${ARC}"/><path class="on" d="${ARC}" pathLength="100"/><circle cx="50" cy="50" r="29"/><line x1="50" y1="25" x2="50" y2="36"/></svg></div><input class="knob__v" autocomplete="off" spellcheck="false" aria-label="${o.of ? o.of + ', ' : ''}${name}, type a value">`;
+  const d = $('.knob__d', el), f = $('.knob__v', el), on = $('.on', el), pt = $('line', el);
+  const draw = () => { const p = clamp(to(v), 0, 1); const q = o.mid ? Math.min(p, 0.5) : 0, l = o.mid ? Math.abs(p - 0.5) : p; on.style.strokeDasharray = `${l * 100} 200`; on.style.strokeDashoffset = -q * 100; on.style.visibility = l < 0.004 ? 'hidden' : ''; pt.setAttribute('transform', `rotate(${-135 + 270 * p} 50 50)`); d.setAttribute('aria-valuenow', +v.toFixed(2)); d.setAttribute('aria-valuetext', say(v)); if (document.activeElement !== f) f.value = say(v); };
+  const set = (n, quiet) => { v = clamp(n, min, max); draw(); if (!quiet) o.input?.(v, id); }, done = (later) => o.done?.(later === true);
+  let drag = null; d.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); d.focus({ preventScroll: true }); d.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, p: to(v) }; });
+  d.addEventListener('pointermove', (e) => { if (!drag) return; drag.p += ((drag.y - e.clientY) + (e.clientX - drag.x)) / (e.shiftKey ? 1100 : 190); drag.x = e.clientX; drag.y = e.clientY; set(from(clamp(drag.p, 0, 1))); });
+  for (const n of ['pointerup', 'pointercancel']) d.addEventListener(n, () => { if (drag) { drag = null; done(); } });
+  d.addEventListener('dblclick', () => { set(def); done(); });
+  d.addEventListener('wheel', (e) => { if (document.activeElement !== d) return; e.preventDefault(); set(from(clamp(to(v) - Math.sign(e.deltaY) * 0.02, 0, 1))); done(true); }, { passive: false });
+  d.addEventListener('keydown', (e) => { const s = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key]; let p = to(v); if (s) p += s * (e.shiftKey ? 0.004 : 0.02); else if (e.key === 'Home') p = 0; else if (e.key === 'End') p = 1; else if (e.key === 'Backspace' || e.key === 'Delete') p = to(def); else return; e.preventDefault(); set(from(clamp(p, 0, 1))); done(true); });
+  f.addEventListener('focus', () => f.select()); f.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const n = read(f.value, unit); if (n !== null) { set(n); done(); } f.value = say(v); f.select(); } if (e.key === 'Escape') { f.value = say(v); d.focus(); } });
+  f.addEventListener('blur', () => { const n = read(f.value, unit); if (f.value !== say(v) && n !== null) { set(n); done(); } draw(); });
+  draw(); el.set = (n) => set(n, true); el.id = o.pre ? `${o.pre}-${id}` : `k-${id}`; return el;
+}
+/* ---- steps back and forward: one step for each drag, preset or run of keys ---- */
+function steps(get, set, drawn) { let a = [JSON.stringify(get())], i = 0, tm = 0; const H = { mark(later) { clearTimeout(tm); tm = 0; if (later) { tm = setTimeout(H.mark, 500); return; } const s = JSON.stringify(get()); if (s !== a[i]) { a = a.slice(0, i + 1); a.push(s); i++; } drawn(); }, go(n) { if (tm) H.mark(); if (a[i + n] === undefined) return; i += n; set(JSON.parse(a[i])); drawn(); }, can: (n) => a[i + n] !== undefined };
+  addEventListener('keydown', (e) => { if (e.target.closest('input')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); H.go(-1); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); H.go(1); } }); return H; }
+/* ---- piano keys: fingers, mouse, computer keys A to K, screen reader ---- */
+function keys(root, sound, o = {}) {
+  const N = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], black = (m) => [1, 3, 6, 8, 10].includes(m % 12), ring = new Map(), by = new Map(), low = 60, row = "awsedftgyhujkolp;'";
+  const draw = () => { const W = o.whites?.() ?? (PHONE.matches ? 8 : 15); let m = low, w = 0, h = ''; const u = 100 / W; while (w < W) { const b = black(m), n = `${N[m % 12]}${Math.floor(m / 12) - 1}`; h += `<button class="key ${b ? 'b' : 'w'}" data-n="${m}" tabindex="${m === low ? 0 : -1}" aria-label="${n}"${b ? ` style="left:${w * u - u * 0.3}%;width:${u * 0.6}%"` : ''}>${b || m % 12 ? '' : n}</button>`; if (!b) w++; m++; } root.innerHTML = h; };
+  const press = (n, who) => { if (n == null || !$(`[data-n="${n}"]`, root)) return; const q = ring.get(n); if (q) { q.who.add(who); return; } ring.set(n, { who: new Set([who]), off: X.note(n, sound()) }); $(`[data-n="${n}"]`, root)?.classList.add('is-down'); o.down?.(n); };
+  const free = (n, who) => { const q = ring.get(n); if (!q) return; q.who.delete(who); if (q.who.size) return; q.off(); ring.delete(n); $(`[data-n="${n}"]`, root)?.classList.remove('is-down'); o.up?.(n); };
+  const at = (e) => { const k = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.key'); return k && root.contains(k) ? +k.dataset.n : null; };
+  root.classList.add('keys'); root.setAttribute('role', 'group'); root.setAttribute('aria-label', 'Piano keys');
+  root.addEventListener('pointerdown', (e) => { const n = at(e); if (n === null || e.button) return; e.preventDefault(); root.setPointerCapture(e.pointerId); by.set(e.pointerId, n); press(n, e.pointerId); });
+  root.addEventListener('pointermove', (e) => { if (!by.has(e.pointerId)) return; const n = at(e), was = by.get(e.pointerId); if (n === was) return; if (was !== null) free(was, e.pointerId); by.set(e.pointerId, n); if (n !== null) press(n, e.pointerId); });
+  for (const t of ['pointerup', 'pointercancel']) root.addEventListener(t, (e) => { const n = by.get(e.pointerId); by.delete(e.pointerId); if (n != null) free(n, e.pointerId); });
+  root.addEventListener('keydown', (e) => { const k = e.target.closest('.key'); if (!k) return; const n = +k.dataset.n, d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const q = $(`[data-n="${n + d}"]`, root); if (q) { k.tabIndex = -1; q.tabIndex = 0; q.focus(); } } if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); e.stopPropagation(); press(n, 'enter'); } });
+  root.addEventListener('keyup', (e) => { const k = e.target.closest('.key'); if (k && (e.key === 'Enter' || e.key === ' ')) free(+k.dataset.n, 'enter'); });
+  root.addEventListener('focusout', () => { for (const n of [...ring.keys()]) free(n, 'enter'); });
+  const held = new Map(), typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, .ui-menu, .ui-popover, dialog');
+  addEventListener('keydown', (e) => { if (e.repeat || typing(e) || held.has(e.code)) return; const i = row.indexOf(e.key.toLowerCase()); if (i < 0 || e.key.length > 1) return; held.set(e.code, low + i); press(low + i, e.code); });
+  addEventListener('keyup', (e) => { if (held.has(e.code)) { free(held.get(e.code), e.code); held.delete(e.code); } });
+  const quiet = () => { for (const [n, q] of [...ring]) { q.who.clear(); free(n, ''); } held.clear(); by.clear(); }; addEventListener('blur', quiet); hf.on('pause', quiet); PHONE.addEventListener('change', () => { quiet(); draw(); }); draw(); return { draw, quiet };
+}
+/* the play button, and the space bar when no control has it */
+function playButton(b, sound) { const say = (on) => { b.innerHTML = `${ui.icon(on ? 'stop' : 'play')}${on ? 'Stop' : 'Play'}`; }; X.onplay = say; say(false); b.addEventListener('click', () => X.playing ? X.stop() : X.play(sound)); addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && !e.target.closest('button, input, a, .ui-menu, .ui-popover')) { e.preventDefault(); b.click(); } }); }
+/* name, kind, two words, then shape, detune, sub, cutoff, res, sweep, attack, decay, sustain, release, chorus, echo, room */
+const SOUNDS = [['Warm keys', 'Keys', 'Warm', 'Soft', 20, 8, 25, 1100, 1, 28, 5, 1100, 20, 260, 35, 0, 22], ['Glass piano', 'Keys', 'Bright', 'Clean', 8, 4, 0, 5200, 2, 20, 3, 1400, 5, 420, 15, 12, 30], ['Old organ', 'Keys', 'Warm', 'Full', 6, 14, 60, 3200, 0, 0, 12, 200, 95, 90, 55, 0, 18], ['Dusty electric', 'Keys', 'Dark', 'Soft', 30, 18, 20, 760, 3, 22, 4, 900, 18, 240, 48, 0, 12], ['Clavinet', 'Keys', 'Bright', 'Short', 88, 3, 0, 2400, 7, 26, 2, 260, 10, 60, 0, 0, 6],
+['Slow sunrise', 'Pad', 'Warm', 'Wide', 60, 24, 40, 900, 1, 24, 1200, 2500, 80, 2200, 60, 10, 55], ['Cold air', 'Pad', 'Bright', 'Wide', 72, 30, 0, 3800, 4, 12, 900, 2000, 70, 2600, 70, 20, 62], ['String section', 'Pad', 'Warm', 'Full', 66, 20, 0, 2600, 0, 10, 240, 1200, 85, 700, 62, 0, 34], ['Night bus', 'Pad', 'Dark', 'Wide', 52, 34, 70, 480, 6, 26, 700, 3000, 65, 1800, 40, 26, 48], ['Choir of one', 'Pad', 'Soft', 'Clean', 26, 16, 0, 1500, 8, 6, 380, 1500, 78, 1100, 66, 0, 52],
+['Round bass', 'Bass', 'Warm', 'Clean', 14, 0, 80, 620, 1, 14, 4, 700, 55, 120, 0, 0, 0], ['Rubber bass', 'Bass', 'Dark', 'Short', 66, 6, 70, 340, 13, 44, 3, 320, 12, 90, 0, 0, 4], ['Growl', 'Bass', 'Rough', 'Full', 100, 22, 90, 420, 15, 52, 6, 900, 48, 130, 10, 0, 0], ['Sub floor', 'Bass', 'Dark', 'Soft', 0, 0, 100, 300, 0, 0, 8, 600, 80, 160, 0, 0, 0],
+['Clean lead', 'Lead', 'Bright', 'Clean', 62, 6, 0, 4200, 2, 12, 8, 700, 70, 220, 12, 28, 22], ['Whistle', 'Lead', 'Soft', 'Clean', 2, 3, 0, 6000, 0, 0, 40, 400, 88, 260, 8, 24, 36], ['Sharp saw', 'Lead', 'Rough', 'Wide', 70, 38, 20, 5600, 5, 16, 4, 900, 72, 240, 40, 18, 20], ['Hollow flute', 'Lead', 'Soft', 'Warm', 92, 5, 0, 1300, 1, 8, 70, 500, 82, 200, 14, 0, 30],
+['Music box', 'Bell', 'Bright', 'Short', 4, 2, 0, 8000, 0, 30, 2, 620, 0, 700, 0, 16, 36], ['Temple bell', 'Bell', 'Dark', 'Full', 12, 26, 50, 1700, 9, 34, 2, 2800, 0, 2600, 30, 0, 58], ['Toy glockenspiel', 'Bell', 'Clean', 'Short', 0, 0, 0, 9000, 0, 0, 2, 380, 0, 420, 0, 0, 18], ['Frost', 'Bell', 'Bright', 'Wide', 40, 22, 0, 6400, 11, 30, 3, 1500, 4, 1900, 62, 34, 60]]
+  .map(([name, kind, w1, w2, shape, detune, sub, cutoff, res, sweep, attack, decay, sustain, release, chorus, echo, room]) => ({ name, kind, words: [w1, w2], v: { shape, detune, sub, cutoff, res, sweep, attack, decay, sustain, release, chorus, echo, room, volume: 70 } }));
+const soundOf = (n) => SOUNDS.find((s) => s.name === n);
+/* chorus, echo and room behind the voices */
+const TAIL = { wire() { const c = X.ctx, u = TAIL.u = [FX.chorus.make(c), FX.echo.make(c), FX.reverb.make(c)]; X.bus.connect(u[0].i); u[0].o.connect(u[1].i); u[1].o.connect(u[2].i); u[2].o.connect(X.out); TAIL.set(TAIL.last); }, set(v) { TAIL.last = v; if (!TAIL.u) return; TAIL.u[0].set({ speed: 0.8, depth: v.chorus }); TAIL.u[1].set({ time: 312, repeats: 42, mix: v.echo }); TAIL.u[2].set({ size: 2.6, mix: v.room, tone: 6000 }); X.out.gain.setTargetAtTime(v.volume / 140, X.ctx.currentTime, 0.02); X.tweak(v); } };
+X.wire = TAIL.wire;
+/* ---- this option: hear sounds one after the other, then change the chosen one with four knobs ---- */
+UNIT.rel = (v) => Math.round(v) ? `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))}` : '0';
+const MAC = [['bright', 'Brightness', -50, 50, 0, 'rel'], ['soft', 'Softness', -50, 50, 0, 'rel'], ['move', 'Movement', -50, 50, 0, 'rel'], ['space', 'Space', -50, 50, 0, 'rel']];
+/* each knob moves several controls of the synth at once. 0 is the sound as it was made */
+const made = (s) => { const t = tw(s), v = { ...s.v }, up = (x, k) => clamp(x + k * (k > 0 ? 100 - x : x) / 50, 0, 100); v.cutoff = clamp(v.cutoff * 2 ** (t.bright / 18), 80, 14000); v.res = clamp(v.res + Math.max(0, t.bright) / 14, 0, 20); v.attack = clamp(v.attack * 2 ** (t.soft / 7), 2, 3000); v.release = clamp(v.release * 2 ** (t.soft / 18), 20, 5000); v.chorus = up(v.chorus, t.move); v.detune = clamp(v.detune + t.move * 0.4, 0, 50); v.room = up(v.room, t.space * 0.9); v.echo = up(v.echo, t.space * 0.4); return v; };
+const twk = new Map(), tw = (s) => twk.get(s.name) || { bright: 0, soft: 0, move: 0, space: 0 }, star = new Set(['Warm keys', 'Slow sunrise', 'Music box']), heard = ['Warm keys']; let cur = soundOf('Warm keys'), F = { q: '', kind: '', word: '', show: 'all' };
+const KINDS = [['Keys', 'Keys'], ['Pad', 'Pads'], ['Bass', 'Basses'], ['Lead', 'Leads'], ['Bell', 'Bells']], WORDS = ['Warm', 'Bright', 'Dark', 'Soft', 'Rough', 'Clean', 'Full', 'Wide', 'Short'];
+$('#kind').innerHTML = KINDS.map(([k, n]) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="false" data-v="${k}">${n}</button>`).join(''); $('#word').innerHTML = WORDS.map((k) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="false" data-v="${k}">${k}</button>`).join('');
+$('#rows').innerHTML = SOUNDS.map((s, i) => `<li data-i="${i}"><button class="snd" tabindex="-1">${ui.icon('volume' in ui.icons ? 'volume' : 'play', 'sm')}<b class="ui-truncate">${s.name}</b><span>${KINDS.find(([k]) => k === s.kind)[1]}</span><span class="ui-truncate">${s.words.join(', ')}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon star" aria-pressed="false" aria-label="Star ${s.name}">${ui.icon('star')}</button></li>`).join('');
+const li = SOUNDS.map((s, i) => $(`#rows [data-i="${i}"]`)), fits = (s, f = F) => (!f.kind || s.kind === f.kind) && (!f.word || s.words.includes(f.word)) && ui.matches(`${s.name} ${s.kind} ${s.words.join(' ')}`, f.q) && (f.show === 'all' || (f.show === 'star' ? star.has(s.name) : heard.includes(s.name)));
+const text = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+function draw() { const l = SOUNDS.filter((s) => fits(s)); if (F.show === 'heard') l.sort((a, b) => heard.indexOf(a.name) - heard.indexOf(b.name)); SOUNDS.forEach((s, i) => { li[i].hidden = !l.includes(s); li[i].classList.toggle('is-on', s === cur); const b = $('.snd', li[i]); s === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.tabIndex = s === (l.includes(cur) ? cur : l[0]) ? 0 : -1; $('.star', li[i]).setAttribute('aria-pressed', star.has(s.name)); });
+  const order = l.map((s) => li[SOUNDS.indexOf(s)]), box = $('#rows'); if (order.some((e, i) => box.children[i] !== e)) box.append(...order, ...li.filter((e) => e.hidden)); for (const [id, v] of [['kind', F.kind], ['word', F.word]]) $$(`#${id} button`).forEach((b) => { const on = b.dataset.v === v; b.setAttribute('aria-pressed', on); b.disabled = !on && !SOUNDS.some((s) => fits(s, { ...F, [id]: b.dataset.v })); });
+  $('#rows').hidden = !l.length; $('#none').hidden = !!l.length; text($('#why'), F.show === 'star' && !star.size ? 'No starred sounds yet' : `No sound fits${F.q ? ` "${F.q}"` : ''}`); }
+const kn = {}; for (const d of MAC) { const e = kn[d[0]] = knob(d, { mid: true, input: (v, id) => { twk.set(cur.name, { ...tw(cur), [id]: Math.round(v) }); TAIL.set(made(cur)); side(); } }); $('#mac').append(e); }
+const side = () => { text($('#nm'), cur.name); $('#reset').hidden = !Object.values(tw(cur)).some(Boolean); };
+/* choosing a sound plays one bar of it. If the tune is running, it goes on with the new sound */
+function pick(s, quiet) { cur = s; const i = heard.indexOf(s.name); if (i >= 0) heard.splice(i, 1); heard.unshift(s.name); TAIL.set(made(s)); for (const k in kn) kn[k].set(tw(s)[k]); side(); if (F.show === 'heard') SOUNDS.forEach((q, i) => { li[i].classList.toggle('is-on', q === cur); $('.snd', li[i]).tabIndex = q === cur ? 0 : -1; }); else draw(); if (!quiet && !(X.playing && loop)) { loop = false; X.play(() => made(cur), 4); } }
+let loop = false; const rowOf = (e) => e.target.closest('li[data-i]'); $('#rows').addEventListener('click', (e) => { const r = rowOf(e); if (!r) return; const s = SOUNDS[+r.dataset.i]; if (e.target.closest('.star')) { star.has(s.name) ? star.delete(s.name) : star.add(s.name); if (F.show === 'star') { const next = $$('#rows li:not([hidden])').filter((q) => q !== r)[0]; draw(); (next ? $('.star', next) : $('#clear')).focus(); } else draw(); } else pick(s); });
+$('#rows').addEventListener('keydown', (e) => { const r = rowOf(e), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!r || !d) return; e.preventDefault(); const l = $$('#rows li:not([hidden])'), n = l[l.indexOf(r) + d]; if (n) { $('.snd', n).focus(); pick(SOUNDS[+n.dataset.i]); } });
+for (const id of ['kind', 'word']) $(`#${id}`).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { F[id] = F[id] === b.dataset.v ? '' : b.dataset.v; draw(); } }); $('#q').addEventListener('input', () => { F.q = $('#q').value.trim(); draw(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { const f = $('#rows li:not([hidden]) .snd[tabindex="0"]'); if (f) { e.preventDefault(); f.focus(); } } });
+const showing = (v) => { F.show = v; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); }; $('#show').addEventListener('ui:change', (e) => showing(e.detail.value)); $('#clear').onclick = () => { F = { q: '', kind: '', word: '', show: 'all' }; $('#q').value = ''; showing('all'); $('#q').focus(); };
+$('#reset').onclick = () => { twk.delete(cur.name); for (const k in kn) kn[k].set(0); TAIL.set(made(cur)); side(); $('#play').focus(); };
+playButton($('#play'), () => made(cur)); $('#play').addEventListener('click', () => { loop = X.playing; }); TAIL.set(made(cur)); side(); draw();
+if (ui.state === 'filtered') { F.kind = 'Pad'; F.word = 'Warm'; draw(); } if (ui.state === 'heard') { ['Glass piano', 'Cold air', 'Music box'].forEach((n) => pick(soundOf(n), true)); showing('heard'); } if (ui.state === 'nothing-found') { F.q = $('#q').value = 'accordion'; draw(); }
+</script>
+</body>
+</html>

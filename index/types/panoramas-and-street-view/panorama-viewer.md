@@ -76,6 +76,7 @@ Buttons in one row at the bottom. Turn the phone is the widest and has its words
 - spatial: The photo surrounds you. Look at a point for a second to choose it.
 - phone: Turning with the phone is one press away.
 - tv: Arrow keys of the remote turn, OK zooms.
+- Equivalent to [Labels on the camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/labels-in-the-distance.md) in Augmented reality views: Hold the phone up and every mountain has its name on it. Press one to read more, or search for one.
 
 ## Also consider
 

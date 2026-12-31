@@ -82,3 +82,4 @@ One finger turns, two fingers slide and zoom. The bar is at the bottom within re
 - [Four views: top, front, side and 3D](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/four-views.md): Top, front and side without depth, beside the 3D view. Drag in one and see it in all.
 - [Camera view with frame and shots](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/camera-view.md): Look through the camera: choose lens and picture shape, aim, and keep each shot in a strip.
 - Alternative to [3D scene editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/3d-scene-editor.md): Add things, move them with arrows, set light and camera, and see the final picture in the corner.
+- Alternative to [Perspective guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-aids/perspective-guides.md) in Drawing aids: Lines run to one, two or three vanishing points, and your strokes stick to them.

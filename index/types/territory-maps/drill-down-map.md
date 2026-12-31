@@ -74,3 +74,4 @@ The same map at full width. The path and “Choose all” share the first line.
 - [Clickable region map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/clickable-region-map.md): Press areas on the map to choose them. Press again to remove them.
 - [Region list with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/region-list-with-map.md): Tick areas in a grouped list with a search. The map beside it shows the same choice.
 - [Breadcrumbs](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/breadcrumbs.md) in Breadcrumbs and page contents: One line of links from the top level down to this page.
+- Alternative to [Map series, one page for each area](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-making/map-series.md) in Making and printing maps: Set up one page, and get the same page for every region or district.

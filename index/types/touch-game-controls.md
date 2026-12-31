@@ -74,6 +74,6 @@ Hold an ability and drag: its path appears on the ground. Let go to fire, or dro
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Skill trees, items and game shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Skill trees, items and game shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Game status displays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md), [Level and game editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=touch-game-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.json

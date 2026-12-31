@@ -73,6 +73,6 @@ The bill as it looks on paper, with a number at each part. Press one and it is e
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md), [Switch or move energy, internet and phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=utility-and-phone-bills. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills.json

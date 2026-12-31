@@ -74,3 +74,4 @@ List first, then one question with a way back. The experts come up from the bott
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Data room index with numbered folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/data-room-index.md): A tree of numbered folders beside the papers; type 3.1.2 to go straight to one.
+- Alternative to [Request tracker: asked, given, checked](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-request-lists/request-tracker-asked-given-checked.md) in Document requests and binders: One row per paper with three dates. The empty one shows who has to move next.

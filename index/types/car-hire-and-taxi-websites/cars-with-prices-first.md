@@ -81,4 +81,5 @@ A car is one row: picture at the left, name, price and facts at the right. On th
 
 - [Rental calendar on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-calendar.md) in Trade-in and rental: Press the first and the last day; taken days are crossed out and the total appears.
 - [Car hire website with place and dates first](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/car-hire-place-and-dates-first.md): Say where and when, then see every car with the total for your days. Extras, then reserve.
+- Alternative to [Boat hire website, day first](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/boat-hire-website-day-first.md) in Boat hire, golf, riding and outdoor guide websites: Choose the day, how long and how many. The boats that are free show price and start times.
 - Alternative to [Van hire website by what you move](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/van-hire-by-what-you-move.md): Say what you are moving. The page shows your things in the van that fits, with its price.

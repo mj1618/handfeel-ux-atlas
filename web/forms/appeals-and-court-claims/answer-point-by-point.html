@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer a claim point by point</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  html { --bar-bottom: 80px; } .page { max-width: 920px; margin-inline: auto; gap: 24px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .lead { color: var(--text-muted); margin-top: 4px; }
+  .pts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .pts > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 300px; gap: 10px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; } .no { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .st { font-size: var(--fs-16); line-height: 26px; text-wrap: pretty; }
+  .an { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; } .an label { position: relative; display: grid; place-items: center; min-height: 40px; padding: 4px 6px; text-align: center; font-weight: var(--fw-medium); cursor: pointer; } .an label + label { border-left: 1px solid var(--line); } .an label:hover { background: var(--wash-1); } .an input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .an label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); font-weight: var(--fw-strong); } .an label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .pts li.is-bad .an { border-color: var(--bad); } .fix { grid-column: 2 / -1; } .pts .ui-error { grid-column: 2 / -1; margin: 0; } .mine { grid-column: 2 / -1; } .wd { font-weight: var(--fw-medium); text-align: right; } .end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 2; } .end .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 760px) { .pts > li { grid-template-columns: 28px minmax(0, 1fr); } .an, .fix, .pts .ui-error { grid-column: 1 / -1; } .an label { min-height: 44px; } .wd { grid-column: 2; text-align: left; } .end { margin-inline: -16px; padding-inline: 16px; } .end .btns, .end .btns .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <ol class="pts" id="pts"></ol>
+  <p class="ui-small ui-muted">Example data, not legal advice.</p>
+  <div class="end" id="end" data-ui-foot><p id="left" aria-live="polite"></p><div class="btns" id="btns"></div></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const P = ['Harrow Street Cafe ordered 12 oak shelves on 20 August 2026 for $4,280.', 'All 12 shelves were delivered on 2 September 2026.', 'The shelves were in good condition when they arrived.', 'Invoice 2291 was sent on 2 September, to be paid by 1 October.', 'Bexley Timber sent three reminders by email.', 'Harrow Street Cafe has paid nothing.'].map((t) => ({ t, a: '', fix: '' })), W = { yes: 'True', no: 'Not true', dk: 'I don’t know' };
+  const s = ui.state, set = (l) => l.forEach(([a, f], i) => { P[i].a = a; P[i].fix = f || ''; }); let view = 'write', tried = false;
+  if (s === 'default' || s === 'answer-missing') set([['yes'], ['yes'], ['no', '6 of the 12 had cracks. We sent photos the same day.']]); if (s === 'check' || s === 'sent') { set([['yes'], ['yes'], ['no', '6 of the 12 had cracks. We sent photos the same day.'], ['yes'], ['dk'], ['yes']]); view = s; } if (s === 'answer-missing') { P[2].fix = ''; tried = true; }
+  const miss = (p) => !p.a || (p.a === 'no' && !p.fix.trim()), n = (c, w) => `${c} ${c === 1 ? w : `${w}s`}`, why = (p) => p.a ? 'Say what is right, in a sentence or two.' : 'Choose an answer. What you leave open can count as true.';
+  const li = (p, i) => `<li data-i="${i}"${tried && miss(p) ? ' class="is-bad"' : ''}><span class="no" aria-hidden="true">${i + 1}</span><p class="st" id="s${i}">${p.t}</p>${view === 'write' ? `<div class="an" role="radiogroup" aria-labelledby="s${i}">${Object.entries(W).map(([k, l]) => `<label><input type="radio" name="p${i}" value="${k}"${p.a === k ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div><div class="fix ui-field" id="x${i}"${p.a === 'no' ? '' : ' hidden'}><label class="ui-label" for="f${i}">What is right?</label><textarea class="ui-textarea" id="f${i}" rows="2">${esc(p.fix)}</textarea></div><p class="ui-error" id="e${i}"${tried && miss(p) ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${why(p)}</span></p>` : `<span class="wd">${W[p.a]}</span>${p.a === 'no' ? `<p class="mine"><b>You say:</b> ${esc(p.fix)}</p>` : ''}`}</li>`;
+  function foot() { const open = P.filter(miss).length, no = P.filter((p) => p.a === 'no').length; $('left').innerHTML = view === 'write' ? (open ? `<b>${P.length - open} of ${P.length} answered</b>` : `<b>All ${P.length} answered</b>`) : no ? `<b>${n(no, 'point')} in dispute.</b> The hearing is about ${no === 1 ? 'this' : 'these'} only.` : '<b>You agree with every point.</b>'; $('btns').innerHTML = view === 'write' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-check>Check answers</button>' : '<button class="ui-btn ui-btn--lg" data-edit>Change answers</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-send>Send answers</button>'; $('end').hidden = view === 'sent'; }
+  function draw() { $('h').textContent = { write: `Is it true what Bexley Timber says?`, check: 'Check your answers and send', sent: 'Your answers are sent' }[view]; $('lead').textContent = view === 'sent' ? 'Bexley Timber gets them today and can reply by 25 January. Then the court writes to you both.' : view === 'check' ? 'Points you agree with are settled. You cannot argue about them later.' : 'They claim $4,860. Answer each point by Monday 11 January. Say “I don’t know” instead of guessing.'; const order = P.map((p, i) => [p, i]); if (view !== 'write') order.sort((a, b) => (b[0].a === 'no') - (a[0].a === 'no')); $('pts').innerHTML = order.map(([p, i]) => li(p, i)).join(''); foot(); }
+  const go = (v) => { view = v; draw(); scrollTo(0, 0); $('h').focus(); ui.settle($('end')); }, calm = (i) => { if (!miss(P[i])) { $(`e${i}`).hidden = true; $('pts').children[i].classList.remove('is-bad'); } else $(`e${i}`).querySelector('span').textContent = why(P[i]); foot(); };
+  $('pts').addEventListener('change', (e) => { if (e.target.type !== 'radio') return; const i = +e.target.name.slice(1); P[i].a = e.target.value; $(`x${i}`).hidden = P[i].a !== 'no'; calm(i); });
+  $('pts').addEventListener('click', (e) => { const r = e.target.closest('input[value="no"]'); if (r && e.detail && r.checked) $(`f${r.name.slice(1)}`).focus(); });
+  $('pts').addEventListener('input', (e) => { if (e.target.id.startsWith('f')) { const i = +e.target.id.slice(1); P[i].fix = e.target.value; calm(i); } });
+  $('btns').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('check' in d) { const i = P.findIndex(miss); if (i < 0) { tried = false; return go('check'); } tried = true; draw(); $('pts').children[i].scrollIntoView({ block: 'center' }); (P[i].a ? $(`f${i}`) : document.querySelector(`[name="p${i}"]`)).focus({ preventScroll: true }); } if ('edit' in d) go('write'); if ('send' in d) go('sent'); });
+  draw();
+});
+</script>
+</body>
+</html>

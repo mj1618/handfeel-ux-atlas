@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress claim by percent done</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  @media (max-width: 640px) { html { --bar-bottom: 72px; } } .page { max-width: 1040px; margin-inline: auto; gap: 24px; } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; } .pc { width: 96px; flex: none; } .pc .ui-input { min-width: 0; } .put { display: flex; align-items: center; gap: 10px; } .was { display: none; }
+  .t td { vertical-align: middle; } .t td.d { padding-block: 8px; } .t .zero { color: var(--text-muted); } .t .ui-error { margin-top: 4px; max-width: 220px; white-space: normal; } .t th.d, .t td.d { width: 190px; } .t td.d .put { justify-content: flex-start; } .t .ui-two small { white-space: normal; }
+  .track { position: relative; height: 4px; width: 60px; background: var(--surface-2); border-radius: 2px; overflow: hidden; flex: none; } .track i { position: absolute; inset: 0 auto 0 0; background: var(--text-muted); } .track b { position: absolute; inset-block: 0; background: var(--accent); }
+  .sum { max-width: 420px; margin-left: auto; width: 100%; } .foot { color: var(--text-muted); font-size: var(--fs-13); } .bar { display: none; }
+  @container ui-table (max-width: 640px) { .was { display: block; color: var(--text-muted); } .t tbody tr { align-items: start; } .t td.d { width: auto; } .t .track { display: none; } }
+  @media (max-width: 640px) { .top .ui-btn { display: none; } .sum { max-width: none; } .bar { display: block; position: sticky; bottom: 0; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Jobs</a></li><li><a href="#top">Marlow Dental fit-out</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="top" tabindex="-1">Claim 4, December</h1><span class="ui-badge" id="badge">Draft</span></div></header>
+  <div class="ui-alert ui-alert--good" id="sent" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sent to Joanne Marlow</p><p>She agrees or answers line by line by 14 January. You can still take it back until she opens it.</p></div><button class="ui-btn ui-btn--sm" id="back">Take back</button></div>
+  <div class="top"><div><p class="ui-muted">This claim, without GST</p><p class="big" id="big" aria-live="polite"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-send>Send claim</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow t"><thead><tr><th>Work</th><th class="is-num">Contract</th><th class="is-num">Claimed before</th><th class="d">Done so far</th><th class="is-num">This claim</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <dl class="ui-totals sum" id="sum"></dl>
+  <p class="foot">Example data. Retention here is 5%; yours stands in the contract.</p>
+  <div class="bar" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" data-send>Send claim</button></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const L = [['Site set-up and strip-out', 12000, 100, 100], ['Walls and ceilings', 38000, 60, 90], ['Electrical', 34500, 40, 70], ['Plumbing and gases', 29500, 50, 80], ['Joinery and benches', 42000, 0, 25], ['Floors', 16000, 0, 0], ['Painting and handover', 12000, 0, 0]].map(([n, v, b, d]) => ({ n, v, b, d }));
+  const X = [{ n: 'Extra power points, room 3', s: 'Variation 1, agreed 2 December', v: 1480, b: 0, d: 100 }, { n: 'Lead-lined wall for the X-ray', s: 'Variation 2, agreed 9 December', v: 6200, b: 0, d: 50 }];
+  const all = [...L, ...X], KEEP = 0.05, now = (r) => r.err ? 0 : Math.round(r.v * (r.d - r.b)) / 100, pct = (n) => `${+n.toFixed(1)}`; let sent = false;
+  const s = ui.state; if (s === 'nothing-yet') all.forEach((r) => { r.d = r.b; });
+  const row = (r, i) => `<tr data-i="${i}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(r.n)}</span>${r.s ? `<small>${r.s}</small>` : ''}</span></td><td class="is-num">${money(r.v)}</td><td class="is-num">${r.b}%</td>
+    <td class="d" data-m="status"><div class="put"><div class="ui-control pc"><input class="ui-input ui-input--num" id="p${i}" inputmode="decimal" autocomplete="off" value="${pct(r.d)}" aria-label="${esc(r.n)}, percent done so far" aria-describedby="e${i}"><span class="ui-control__affix">%</span></div><span class="track" aria-hidden="true"><i style="width:${r.b}%"></i><b></b></span><span class="was">${r.b}% before, of ${money(r.v)}</span></div><p class="ui-error" id="e${i}" hidden>${ui.icon('alert', 'sm')}<span></span></p></td><td class="is-num" data-m="end"></td></tr>`;
+  $('rows').innerHTML = L.map(row).join('') + '<tr class="ui-table__group"><td colspan="5"><b>Extra work, agreed</b></td></tr>' + X.map((r, i) => row(r, i + L.length)).join('');
+  function draw() {
+    all.forEach((r, i) => { const tr = $('rows').querySelector(`[data-i="${i}"]`), end = tr.querySelector('[data-m="end"]'), v = now(r); end.textContent = money(v); end.classList.toggle('zero', !v); const b = tr.querySelector('.track b'); b.style.left = `${r.b}%`; b.style.width = r.err ? 0 : `${r.d - r.b}%`;
+      const p = $(`e${i}`); p.hidden = !r.err; p.querySelector('span').textContent = r.err || ''; r.err ? $(`p${i}`).setAttribute('aria-invalid', 'true') : $(`p${i}`).removeAttribute('aria-invalid'); $(`p${i}`).readOnly = sent; });
+    const done = all.reduce((a, r) => a + now(r), 0), keep = Math.round(done * KEEP * 100) / 100, net = done - keep, gst = Math.round(net * 10) / 100;
+    $('big').textContent = money(net); $('sum').innerHTML = `<dt>Work done this month</dt><dd>${money(done)}</dd><dt>Less 5% retention</dt><dd>${money(-keep)}</dd><dt>GST 10%</dt><dd>${money(gst)}</dd><div class="ui-totals__sum"><dt>To pay</dt><dd>${money(net + gst)}</dd></div>`;
+    $('sent').hidden = !sent; $('badge').textContent = sent ? 'Sent' : 'Draft'; document.querySelectorAll('[data-send]').forEach((b) => { b.hidden = sent; }); document.querySelector('.bar').hidden = sent;
+  }
+  function read(i, tidy) {
+    const r = all[i], el = $(`p${i}`), raw = el.value.trim(), cash = raw.startsWith('$'), n = parseFloat(raw.replace(/[$,%\s]/g, '')); let d = cash ? r.b + n / r.v * 100 : n;
+    if (raw === '') d = r.b; r.err = Number.isNaN(d) ? 'Write a number from 0 to 100' : d > 100 + 1e-6 ? 'Not more than 100%. Extra work needs its own variation' : d < r.b - 1e-6 ? `At least ${r.b}%, that was claimed before` : '';
+    if (!r.err) { r.d = d; if (tidy && el.value !== pct(d)) ui.write(el, pct(d)); } draw();
+  }
+  $('rows').addEventListener('input', (e) => { const i = +e.target.id.slice(1), r = all[i], n = parseFloat(e.target.value); if (/^\d+(\.\d*)?$/.test(e.target.value.trim()) && n >= r.b && n <= 100) { r.err = ''; r.d = n; draw(); } });
+  $('rows').addEventListener('change', (e) => read(+e.target.id.slice(1), true));
+  $('rows').addEventListener('keydown', (e) => { const go = { Enter: e.shiftKey ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!go || !e.target.id) return; e.preventDefault(); const n = $(`p${+e.target.id.slice(1) + go}`); if (n) { n.focus(); n.select(); } else e.target.blur(); });
+  document.querySelectorAll('[data-send]').forEach((b) => b.addEventListener('click', () => { all.forEach((r, i) => read(i, true)); const bad = all.findIndex((r) => r.err); if (bad >= 0) return $(`p${bad}`).focus();
+    if (!all.some((r) => now(r))) { ui.toast('Nothing to claim yet. Raise at least one line', { kind: 'warn' }); return $('p1').focus(); } sent = true; draw(); scrollTo(0, 0); $('top').focus(); }));
+  $('back').addEventListener('click', () => { sent = false; draw(); $('top').focus(); ui.toast('Claim 4 is a draft again'); });
+  sent = s === 'sent'; if (s === 'too-much') { $('p2').value = '110'; $('p1').value = '50'; read(2); read(1); } draw();
+});
+</script>
+</body>
+</html>

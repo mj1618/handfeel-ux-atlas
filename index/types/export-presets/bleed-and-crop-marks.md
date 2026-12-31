@@ -81,3 +81,4 @@ The sheet stands on top, the settings below, Save PDF stays at the bottom.
 - [Export settings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets/export-settings-list.md): Pick a thing in the design and list the sizes and formats you want of it.
 - [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md): Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.
 - [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md): Place, line up and write things on a canvas.
+- Alternative to [Soft proof view](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours/soft-proof-view.md) in Colours for print: One picture, split: left as on screen, right as it will be printed. Drag the line.

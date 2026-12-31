@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope gaps, one by one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; } .head { display: grid; gap: 4px; min-width: 0; flex: 1 1 320px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wrapany { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } .q { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .q h1 { font-size: var(--fs-24); line-height: 32px; } .prog { display: grid; gap: 8px; } .oth { display: flex; flex-wrap: wrap; gap: 8px 32px; } .oth div { display: grid; } .oth dt { font-size: var(--fs-13); color: var(--text-muted); } .oth dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .ans { display: grid; gap: 8px; max-width: 520px; } .ans button { justify-content: space-between; min-height: 48px; height: auto; padding: 8px 14px; text-align: left; white-space: normal; } .ans .ui-kbd { flex: none; } .ans .ui-btn--primary .ui-kbd { color: inherit; border-color: currentColor; background: none; }
+  .rank { position: relative; } .rank h2 { padding-bottom: 8px; } .rk { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 10px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums; } .rk b { font-weight: var(--fw-strong); } .rk > span:first-child { color: var(--text-muted); } .rk small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .rk.now { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; }
+  .stop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); max-width: 520px; } .sum li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ans .ui-kbd { display: none; } .rk { padding-block: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="two"><section class="q" id="q"></section><aside class="rank"><h2 class="h">Cheapest so far</h2><div id="rank"></div></aside></div></main>
+<script>
+  const $ = (id) => document.getElementById(id), money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+  // our own estimate per line, then what each firm wrote: a price, 0 = left out, 'in' = inside another price, '?' = unclear
+  const LINES = [['Switchboard and mains', 18500], ['Lighting', 24000], ['Power points and data', 19500], ['Exit and emergency lights', 7200], ['Fire alarm connection', 4800], ['Removing the old wiring', 5600], ['Scissor lift hire', 3400], ['Testing and certificate', 2600]].map(([n, est]) => ({ n, est }));
+  const FIRMS = [
+    { id: 'kerr', n: 'Kerr Electrical', p: [17900, 22400, 18600, 7000, 0, 0, 0, 2400] }, { id: 'osman', n: 'Osman and Daughters', p: [17500, 21900, 18900, 6900, 4300, 4900, 3100, 2300] },
+    { id: 'bright', n: 'Brightline Electrics', p: [18200, 23600, 19100, 7400, 4500, 5200, 0, 2500] }, { id: 'north', n: 'Northside Power', p: [19400, 25800, 20700, 7900, 4900, 6100, 3600, '?'] }];
+  const short = (f) => f.n.split(' ')[0], quoted = (f) => f.p.reduce((a, v) => a + (+v || 0), 0);
+  const Q = FIRMS.flatMap((f) => f.p.map((v, i) => (+v ? null : { f, i, un: v === '?' }))).filter(Boolean).sort((a, b) => LINES[b.i].est - LINES[a.i].est || (a.f.id === 'kerr' ? -1 : 1));
+  let at = 0, fin = false, own = false;
+  const cut = () => new Set(Q.filter((q) => q.a === 'none').map((q) => q.i)), total = (f) => { const c = cut(); return f.p.reduce((a, v, i) => a + (c.has(i) ? 0 : +v || 0), 0) + Q.filter((q) => q.f === f && !c.has(q.i)).reduce((a, q) => a + (q.a === 'add' || q.a === 'ask' ? q.v : 0), 0); }, order = () => [...FIRMS].sort((a, b) => total(a) - total(b)), left = (f) => Q.filter((q) => q.f === f && !q.a && !cut().has(q.i)).length;
+  const settled = () => { const o = order(); return !left(o[0]) && Q.some((q) => q.a); }; // the others can only get dearer
+  const WORD = (q) => q.a === 'add' ? `Added ${money(q.v)}` : q.a === 'ask' ? `Asked, ${money(q.v)} until they answer` : q.a === 'in' ? 'In their price' : q.a === 'none' ? 'Not needed, taken out of all bids' : 'Not looked at';
+  function rank(move) {
+    const old = {}; document.querySelectorAll('.rk').forEach((r) => { old[r.dataset.f] = r.getBoundingClientRect().top; }); const q = Q[at];
+    $('rank').innerHTML = order().map((f, n) => { const l = left(f), t = total(f) - quoted(f); return `<div class="rk ${!fin && q && q.f === f ? 'now' : ''}" data-f="${f.id}"><span>${n + 1}</span><b>${f.n}</b><b>${money(total(f))}</b><small>${l ? `${l} ${l === 1 ? 'gap' : 'gaps'} open` : t ? `quoted ${money(quoted(f))}` : 'Nothing left out'}</small></div>`; }).join('');
+    if (move && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.rk').forEach((r) => { const d = old[r.dataset.f] - r.getBoundingClientRect().top; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+  }
+  function draw(move) {
+    if (fin) { const b = order()[0], ask = Q.filter((q) => q.a === 'ask').length, open = Q.filter((q) => !q.a).length; $('q').innerHTML = `<h1 tabindex="-1">${b.n} is cheapest for the same work, at ${money(total(b))}</h1>${ask ? `<p class="ui-muted">${ask} ${ask === 1 ? 'question is' : 'questions are'} sent. An answer can still change this.</p>` : open ? `<p class="ui-muted">${open} small gaps were not looked at. They cannot change who is cheapest.</p>` : ''}<ul class="plain sum">${Q.map((q, i) => `<li><span class="ui-two ui-two--wrap"><span>${LINES[q.i].n}</span><small>${q.f.n}: ${WORD(q)}</small></span><button class="ui-btn ui-btn--sm" data-go="${i}" aria-label="${q.a ? 'Change' : 'Look at'} ${LINES[q.i].n}, ${q.f.n}">${q.a ? 'Change' : 'Look at it'}</button></li>`).join('')}</ul><div><button class="ui-btn ui-btn--primary" data-win>Choose ${b.n}</button></div>`; return rank(move); }
+    const q = Q[at], l = LINES[q.i], n = short(q.f), others = FIRMS.filter((f) => f !== q.f), done = Q.filter((x) => x.a).length;
+    $('q').innerHTML = `<div class="prog"><span class="ui-small ui-muted">Gap ${at + 1} of ${Q.length}, largest first</span><progress class="ui-progress" max="${Q.length}" value="${at}" aria-label="Gaps looked at"></progress></div>
+      <h1 tabindex="-1">${q.un ? `${q.f.n} is unclear about ${l.n.toLowerCase()}` : `${q.f.n} left out ${l.n.toLowerCase()}`}</h1>${q.un ? '<p class="ui-muted">They wrote “as discussed”, with no price.</p>' : ''}
+      <dl class="oth"><div><dt>Our estimate</dt><dd>${money(l.est)}</dd></div>${others.map((f) => `<div><dt>${short(f)}</dt><dd>${+f.p[q.i] ? money(f.p[q.i]) : 'No price'}</dd></div>`).join('')}</dl>
+      <div class="ans"><button class="ui-btn ui-btn--primary" data-a="add"><span>Add ${money(l.est)} to their price</span><kbd class="ui-kbd">1</kbd></button><button class="ui-btn" data-a="ask"><span>Ask ${n}, and add ${money(l.est)} until they answer</span><kbd class="ui-kbd">2</kbd></button><button class="ui-btn" data-a="in"><span>It is in their price already</span><kbd class="ui-kbd">3</kbd></button><button class="ui-btn" data-a="none"><span>We do not need it, take it out of all four</span><kbd class="ui-kbd">4</kbd></button></div>
+      ${settled() ? `<div class="stop"><span>What is left cannot change who is cheapest.</span><button class="ui-btn ui-btn--sm" data-end>Finish here</button></div>` : ''}${at ? '<div><button class="ui-btn ui-btn--ghost" data-back style="margin-left:-12px"><i data-ui-icon="arrow-left"></i>Back</button></div>' : ''}`; rank(move);
+  }
+  function answer(a) { const q = Q[at], b = order()[0]; q.a = a; q.v = LINES[q.i].est; const c = order()[0]; next(); draw(true); ui.settle($('q')); $('q').querySelector('h1').focus({ preventScroll: true }); if (b !== c) ui.say(`${c.n} is now cheapest`); }
+  const next = () => { const c = cut(); Q.forEach((q) => { if (!q.a && c.has(q.i)) q.a = 'none'; }); const n = Q.findIndex((q) => !q.a); if (n < 0) fin = true; else at = n; };
+  $('q').onclick = (e) => { const w = e.target.closest('[data-win]'); if (w && !w.getAttribute('aria-disabled')) { const n = order()[0].n; w.className = 'ui-btn ui-btn--done'; w.setAttribute('aria-disabled', 'true'); w.textContent = `${n} is chosen`; ui.toast('Chosen. Nobody has been told yet.', { action: 'Undo', onAction() { draw(); } }); return; } const a = e.target.closest('[data-a]'), g = e.target.closest('[data-go]'); if (a) answer(a.dataset.a); if (e.target.closest('[data-end]')) { fin = true; draw(true); $('q').querySelector('h1').focus(); } if (e.target.closest('[data-back]')) { at--; back(); } if (g) { at = +g.dataset.go; fin = false; back(); } };
+  const back = () => { const q = Q[at], was = q.a; if (was === 'none') Q.forEach((x) => { if (x.i === q.i) x.a = ''; }); q.a = ''; draw(true); $('q').querySelector('h1').focus(); };
+  document.addEventListener('keydown', (e) => { const k = '1234'.indexOf(e.key); if (k >= 0 && !fin && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat) answer(['add', 'ask', 'in', 'none'][k]); });
+  document.addEventListener('ui:state', () => { const s = ui.state, set = (n, a) => Q.slice(0, n).forEach((q) => { q.a = a; q.v = LINES[q.i].est; }); Q.forEach((q) => { q.a = ''; }); at = 0; fin = false; if (s === 'can-stop') { set(3, 'add'); at = 3; } if (s === 'done') { set(5, 'add'); Q[4].a = 'ask'; fin = true; } if (s === 'no-gaps') { Q.forEach((q) => { q.a = 'in'; }); fin = true; } draw(); if (s === 'no-gaps') $('q').innerHTML = `<h1 tabindex="-1">All four price the same work</h1><p class="ui-muted">Nothing is left out, so the prices can be compared as they are. ${order()[0].n} is cheapest.</p>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party panel that stays with you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs :is(h1, h2, h3, p, ul, ol, dl) { margin: 0; } .gs :is(ul, ol) { padding: 0; list-style: none; } .gs h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.pan { background: var(--surface); border-radius: 20px; } .big { font-size: var(--fs-16); line-height: 24px; } .ok { color: var(--good); font-weight: var(--fw-strong); } .nm { overflow-wrap: anywhere; min-width: 0; }
+.face { width: 36px; height: 44px; flex: none; overflow: visible; } .face .pip-s { display: none; } .ghost .pip-b { fill: color-mix(in oklab, var(--surface) 45%, transparent); stroke: color-mix(in oklab, var(--text) 55%, transparent); stroke-width: 2.5; stroke-dasharray: 7 6; } .ghost :is(.pip-l, .pip-e, .pip-m, .pip-s) { display: none; }
+@keyframes hop { 50% { transform: translateY(-26px); } } .is-hop .pip-g { animation: hop .7s var(--ease-out) infinite; } @keyframes land { from { transform: translateY(-60px); opacity: 0; } } .is-new .pip-g { animation: land .45s var(--ease-out); }
+.go { position: fixed; inset: 0; z-index: 30; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(14vh, 56px) 24px 24px; text-align: center; } .go[hidden] { display: none; } .go h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .is-hop .pip-g, .is-new .pip-g { animation: none; } }
+.wrap { min-height: 100dvh; box-sizing: border-box; width: min(720px, 100%); margin: 0 auto; padding: 32px 24px; display: grid; align-content: start; gap: 16px; } .wrap h1 { font-size: clamp(30px, 5vw, 44px); } .hd { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; } .hd > div { min-width: 0; }
+.r { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 72px; box-sizing: border-box; padding: 8px 16px 8px 12px; border-radius: 14px; font-size: 16px; line-height: 22px; } .r .face { width: 40px; height: 50px; } .r b { font-weight: 600; } .r small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .r .ui-btn { min-width: 104px; } .lst { padding: 8px; } .lst h2 { padding: 10px 12px 6px; font-size: 16px; line-height: 24px; } .st8 { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .off .face { filter: grayscale(1); }
+@media (max-width: 639px) { .wrap { padding: 20px 12px; gap: 12px; } .r { padding: 8px; gap: 10px; } .r .ui-btn { min-width: 84px; } }
+  /* ---- this option ---- */
+.pp { position: absolute; left: 24px; top: 24px; width: 380px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px; } .pp .hd2 { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; } .pp h1 { font-size: 20px; line-height: 28px; letter-spacing: -.01em; } .pp .r { grid-template-columns: 44px minmax(0, 1fr) auto; min-height: 64px; padding: 6px 6px 6px 10px; } .pp .r .ui-btn { min-width: 0; } .pp .talk .face { outline: 3px solid var(--good); outline-offset: 3px; border-radius: 12px; } .free { width: 100%; border: 0; background: none; font: 600 16px/22px var(--font-ui); color: inherit; cursor: pointer; text-align: left; } .free:hover { background: var(--wash-1); } .free .pl { display: grid; place-items: center; width: 40px; height: 48px; border: 2px dashed var(--line-field); border-radius: 18px 18px 8px 8px; box-sizing: border-box; }
+.gs { --lift: 150px; } .pick { position: absolute; left: 0; right: 0; bottom: 28px; display: grid; justify-items: center; gap: 10px; padding: 0 16px; } .where { padding: 8px 20px; border-radius: 99px; font-weight: 600; } .lv { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.call { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); box-sizing: border-box; padding: 20px 24px; display: grid; gap: 12px; box-shadow: var(--shadow); } .call h2 { font-size: 22px; line-height: 28px; } .call .do { display: flex; gap: 10px; justify-content: end; flex-wrap: wrap; } .bar { height: 6px; border-radius: 9px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 639px) { .gs { --lift: 190px; } .pp { left: 12px; right: 12px; top: 12px; width: auto; } .pp .r { min-height: 56px; } .pp .r .face { width: 34px; height: 42px; } .pick, .call { bottom: 16px; } }
+</style>
+</head>
+<body>
+<div class="gs" id="screen"><main id="main"><aside class="pan pp" aria-label="Your party"><div class="hd2"><h1 id="t"></h1><div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="mic" aria-pressed="true"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="opt" data-ui-align="end" aria-label="More for the party"><i data-ui-icon="more"></i></button></div></div><ul id="list"></ul></aside><div class="pick" id="pick"></div><section class="pan call" id="call" role="status" hidden></section></main></div>
+<div class="ui-menu ui-menu--sheet" id="opt" popover><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" id="along"><i data-ui-icon="check"></i><span>Go along with the leader</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="leave"><i data-ui-icon="logout"></i><span>Leave the party</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label" id="who-n"></div><button class="ui-menu__item" id="lead"><i data-ui-icon="star"></i><span>Make leader</span></button><button class="ui-menu__item" id="mute"><i data-ui-icon="mic"></i><span></span></button><button class="ui-menu__item ui-menu__item--danger" id="out"><i data-ui-icon="x"></i><span>Take out of the party</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="add" popover><div class="ui-menu__label">Invite to the party</div><div id="add-l"></div></div>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+const WHO = { you: ['You', 2], mia: ['Mia', 1], jonas: ['Jonas', 5], aiko: ['Aiko', 3], sam: ['Sam', 6], priya: ['Priya', 4], leo: ['Leo', 1], moss: ['theOneAndOnlyMossyWindmill', 5] };
+const face = (c, cls = '') => `<svg class="face ${cls}" viewBox="-36 -98 72 102" aria-hidden="true" style="--accent-2:var(--c${c});--on-accent-2:var(--surface)">${PIP}</svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+/* one clock for the whole screen; it rests in the picture and while the demo is paused */
+let beat = null; const every = (fn) => { clearInterval(beat); beat = setInterval(() => { if (!hf.preview && !hf.paused) fn(); }, 1000); }, rest = () => clearInterval(beat);
+/* a stand-in for the match, so that every way in leads somewhere */
+function startMatch(title, back) {
+  rest(); let el = $('#go'); if (!el) { el = document.createElement('section'); el.id = 'go'; el.className = 'gs go'; el.setAttribute('aria-label', 'The match'); document.body.append(el); }
+  el.innerHTML = `${scene({ seed: 4, kind: 'mill', pip: 600 })}<p class="big">The match has started</p><h2 tabindex="-1">${title}</h2><button class="ui-btn ui-btn--xl" id="go-back">Leave the match</button>`; $('.gs-pic > g:last-child', el).classList.add('is-hop');
+  el.hidden = false; $('main').inert = true; $$('dialog[open]').forEach((d) => d.close()); $('h2', el).focus(); ui.settle(el);
+  $('#go-back').onclick = () => { el.hidden = true; $('main').inert = false; back(); };
+}
+/* ---- this option ---- */
+const F = { mia: ['Mia', 1], jonas: ['Jonas', 5], priya: ['Priya', 4], aiko: ['Aiko', 3], sam: ['Sam', 6] }, LV = ['Meadow relay', 'Windmill climb', 'Owl Wood race'], KIND = ['bridge', 'mill', 'trees']; let ps, lead, mic = true, along = true, place = 0, call = null, who = null, talk = '', n = 0;
+const crown = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" style="display:inline;width:16px;height:16px;fill:currentColor;stroke:none;vertical-align:-2px"><path d="M2 16V5l4.500 4L10 3l3.500 6L18 5v11z"/></svg>'.replaceAll('.500', '.5');
+const nm = (id) => (id === 'you' ? 'You' : F[id][0]), P = (id, s = 'here') => ({ id, s, mute: false, at: 0 }), boss = () => lead === 'you';
+function where() { $('.gs-pic')?.remove(); $('#screen').insertAdjacentHTML('afterbegin', scene({ seed: place + 3, kind: KIND[place], x: 900, extra: ps.filter((p) => p.s === 'here').map((p, i, l) => `<g transform="translate(${600 + (i - (l.length - 1) / 2) * 88} 634)" style="--accent-2:var(--c${p.id === 'you' ? 2 : F[p.id][1]});--on-accent-2:var(--surface)">${PIP}</g>`).join('') })); }
+function draw() {
+  const foc = document.activeElement?.dataset; $('#t').textContent = ps.length > 1 ? `Party, ${ps.length} of 4` : 'Your party'; $('#mic').innerHTML = ui.icon(mic ? 'mic' : 'off'); $('#mic').setAttribute('aria-pressed', mic); $('#mic').setAttribute('aria-label', mic ? 'Microphone is on' : 'Microphone is off');
+  $('#list').innerHTML = ps.map((p) => `<li class="r ${talk === p.id && !p.mute ? 'talk' : ''}">${face(p.id === 'you' ? 2 : F[p.id][1])}<span class="nm"><b>${nm(p.id)}</b><small>${p.s === 'asked' ? 'Invited' : `${p.id === lead ? `${crown} Leader. ` : ''}${p.s === 'else' ? 'Still in another game' : p.mute ? 'Muted for you' : LV[p.at ?? place]}`}</small></span>${p.id === 'you' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-who="${p.id}" data-ui-menu="who" data-ui-align="end" aria-label="More for ${nm(p.id)}">${ui.icon('more')}</button>`}</li>`).join('') + Array.from({ length: 4 - ps.length }, (_, i) => (i ? '' : `<li><button class="r free" data-ui-menu="add"><span class="pl">${ui.icon('plus')}</span><span>Invite a friend</span></button></li>`)).join('');
+  $('#pick').innerHTML = call ? '' : boss() ? `<span class="pan where">${ps.length > 1 ? 'Choose a game. The party comes with you.' : 'Choose a game'}</span><div class="lv">${LV.map((l, i) => `<button class="ui-btn ui-btn--xl" data-go="${i}" ${i === place ? 'aria-current="true" disabled' : ''}>${l}</button>`).join('')}</div>` : `<span class="pan where">${nm(lead)} chooses the next game</span>`;
+  const c = $('#call'); c.hidden = !call; if (call) { if (!c.children.length) c.innerHTML = `<h2>${boss() ? `The party goes to ${LV[call.to]}` : `${nm(lead)} goes to ${LV[call.to]}`}</h2><p class="big" id="cs"></p><div class="bar"><i></i></div><div class="do"><button class="ui-btn ui-btn--lg" id="stay">${boss() ? 'Cancel' : 'Stay here'}</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="now">Go now</button></div>`; $('#cs').textContent = along || boss() ? `You go along in ${call.t} s` : 'You stay here unless you press Go now'; $('.bar i', c).style.width = `${call.t / 6 * 100}%`; $('.bar', c).hidden = !along && !boss(); $('#stay').onclick = () => { if (boss()) { call = null; return shut(); } const to = call.to; call = null; ps.forEach((p) => { if (p.id !== 'you' && p.s === 'here') p.at = to; }); shut(); ui.toast('You stay here. You are still in the party', { action: 'Follow them', onAction: () => move(to), ms: 15000 }); }; $('#now').onclick = () => move(call.to); }
+  if (foc?.who) $(`[data-who="${foc.who}"]`)?.focus(); }
+const shut = () => { $('#call').innerHTML = ''; draw(); }; function move(to) { place = to; call = null; ps.forEach((p) => { if (p.s === 'here') p.at = to; }); where(); shut(); ui.say(`You are in ${LV[to]}`); } function begin(to) { call = { to, t: 6 }; $('#call').innerHTML = ''; draw(); ui.settle($('#call')); }
+$('#pick').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ps.length > 1 ? begin(+b.dataset.go) : move(+b.dataset.go); }); $('#mic').onclick = () => { mic = !mic; draw(); ui.say(mic ? 'Microphone on' : 'Microphone off'); }; $('#along').onclick = () => { along = !along; $('#along').setAttribute('aria-checked', along); draw(); };
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { who = ps.find((p) => p.id === b.dataset.who); $('#who-n').textContent = nm(who.id); $('#lead').hidden = $('#out').hidden = !boss(); $('#lead').disabled = who.s !== 'here'; $('#mute span').textContent = who.mute ? 'Hear again' : 'Mute for me'; } if (e.target.closest('.free')) $('#add-l').innerHTML = Object.keys(F).filter((k) => !ps.some((p) => p.id === k)).map((k) => `<button class="ui-menu__item" data-add="${k}"><span>${F[k][0]}</span></button>`).join(''); }, true);
+$('#add-l').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const id = b.dataset.add; ps.push({ ...P(id, 'asked'), t: 3 }); draw(); ui.say(`${F[id][0]} was invited`); }); $('#lead').onclick = () => { lead = who.id; draw(); ui.toast(`${nm(lead)} is the leader now`); n = 0; }; $('#mute').onclick = () => { who.mute = !who.mute; draw(); }; $('#out').onclick = () => { const p = who; ps = ps.filter((x) => x !== p); draw(); where(); ui.toast(`${nm(p.id)} is out of the party`, { action: 'Undo', onAction() { ps.push(p); draw(); where(); } }); };
+$('#leave').onclick = () => { const old = [ps, lead]; ps = [P('you')]; ps[0].at = place; lead = 'you'; call = null; shut(); where(); ui.toast('You left the party', { action: 'Undo', onAction() { [ps, lead] = old; shut(); where(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; ps = [P('you'), P('mia'), P('jonas')]; lead = 'you'; place = 0; call = null; along = true; talk = 'mia'; n = 0; $('#call').innerHTML = ''; if (s === 'alone') ps = [P('you')]; if (s === 'friend-leads' || s === 'leader-goes') lead = 'mia'; if (s === 'full') ps.push(P('priya', 'else')); where(); if (s === 'leader-goes') begin(1); draw();
+  every(() => { n++; const a = ps.filter((p) => p.s === 'here' && p.id !== 'you'), t = n % 4 === 0 ? a[(n / 4) % (a.length || 1)]?.id || '' : talk; let ch = t !== talk; talk = t; for (const p of ps) if (p.s === 'asked' && --p.t <= 0) { p.s = 'here'; p.at = place; ch = true; where(); ui.say(`${nm(p.id)} is in the party`); } if (call) { ch = true; if (--call.t <= 0) { if (along || boss()) return move(call.to); $('#stay').click(); return; } } else if (!boss() && n % 12 === 0) { return begin((place + 1) % 3); } if (ch && !$('.ui-menu:popover-open')) draw(); }); });
+</script>
+</body>
+</html>

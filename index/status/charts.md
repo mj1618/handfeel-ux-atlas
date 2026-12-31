@@ -261,8 +261,8 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Tornado chart `tornado-chart` | component | 22 | built | `budgets-forecasts` | 1 of 1 | Which assumption moves the result most, largest on top |
 | Audience overlap diagram `audience-overlap-diagram` | screen | 21 | built | `relationship-charts` | 1 of 1 | Shared people between groups |
 | Cron job monitor `cron-job-monitor` | screen | 21 | built | `alert-watch` | 1 of 1 | Did each nightly job run, and in time |
-| Cycle diagram `cycle-diagram` | component | 21 | mapped |  | 0 of 4 | Steps that go round |
-| Feature adoption report `feature-adoption-report` | component | 21 | mapped |  | 0 of 3 | How many people use each feature, and how often |
+| Cycle diagram `cycle-diagram` | component | 21 | built | `cycle-and-pyramid-diagrams` | 4 of 4 | Steps that go round |
+| Feature adoption report `feature-adoption-report` | component | 21 | built | `product-usage-reports` | 4 of 4 | How many people use each feature, and how often |
 | Market map `market-map` | component | 21 | mapped |  | 0 of 3 | Boxes sized by company value, coloured by change |
 | Performance against a benchmark `performance-against-a-benchmark` | component | 21 | built | `bank-overview-pages` | 1 of 4 | Your result against an index, by period |
 | Trend recorder `trend-recorder` | component | 21 | reviewed | `trend-charts-on-panel` | 0 of 2 | Many live values on one time axis, with lines you add |
@@ -292,7 +292,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Packed bubble chart `packed-bubble-chart` | component | 20 | built | `bar-share-charts` | 1 of 2 | Loose circles sized by value |
 | Pension projection `pension-projection` | component | 20 | mapped |  | 0 of 2 | Income at each age against what is needed |
 | Population pyramid `population-pyramid` | component | 20 | built | `relationship-charts` | 1 of 4 | Age bands of two groups back to back |
-| Pyramid diagram `pyramid-diagram` | component | 20 | mapped |  | 0 of 2 | Levels stacked from base to top |
+| Pyramid diagram `pyramid-diagram` | component | 20 | built | `cycle-and-pyramid-diagrams` | 2 of 2 | Levels stacked from base to top |
 | Rain in the next hour `rain-in-the-next-hour` | component | 20 | built | `weather-forecasts` | 1 of 2 | Minutes until rain starts or stops |
 | RFM grid `rfm-grid` | component | 20 | mapped |  | 0 of 2 | Customers in boxes by how recent, often and much they buy |
 | Risk score scale `risk-score-scale` | component | 20 | built | `start-investing` | 1 of 3 | Puts a score on a low to high line, with what it means |
@@ -302,7 +302,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Statistics release page `statistics-release-page` | page | 20 | mapped |  | 0 of 2 | Main findings, charts and data for an official release |
 | Table relations editor `table-relations-editor` | screen | 20 | built | `database-schema` | 1 of 3 | Say how tables join before you report on them |
 | Trusted report mark `trusted-report-mark` | element | 20 | built | `content-freshness` | 1 of 1 | Shows that a figure or report was checked, and by whom |
-| User growth accounting chart `user-growth-accounting-chart` | component | 20 | mapped |  | 0 of 1 | New, returning, revived and lost users per period |
+| User growth accounting chart `user-growth-accounting-chart` | component | 20 | built | `product-usage-reports` | 1 of 1 | New, returning, revived and lost users per period |
 | Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
 | Consent statistics `consent-statistics` | screen | 19 | built | `privacy-choices` | 1 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
 | Density plot `density-plot` | component | 19 | built | `pattern-charts` | 1 of 3 | Smooth curve of how values are spread |

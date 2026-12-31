@@ -72,3 +72,4 @@ Team as four small cells, then the needed role first and the others below, four 
 ## Also consider
 
 - [Character select grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-grid.md): Small pictures of everybody, one large figure of the chosen one, and a button with its name.
+- Alternative to [Loadout editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/loadout-editor.md) in Game equipment and crafting: Save whole sets of gear under a name and change into one with one press.

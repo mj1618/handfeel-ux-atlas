@@ -82,4 +82,5 @@ The panel is a sheet over the lower half. The legend is a button “Colours” a
 - [Where can I open: map by use](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/where-is-it-allowed.md): Say what you want to open. The map fills every plot where it is allowed.
 - [Parcel viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/parcel-viewer.md): Press a plot of land and see its size, use, value and owner.
 - [Map layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-layers-panel.md) in Map layers and map styles: A list with a tick for each kind of thing. Its sign in the list is its sign on the map.
+- Alternative to [Farm map](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps/farm-map.md) in Maps of fields, trees and street assets: Fields drawn over a satellite picture, coloured by crop or by the next job.
 - Alternative to [Shaded areas: may I do it here?](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps/shaded-areas.md): Allowed, partly and forbidden areas are shaded. Press your spot and get yes or no.

@@ -77,3 +77,4 @@ Each device becomes a heading with its three places as rows: place on the left, 
 
 - [If-then access rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/conditional-access-rule.md): A form that reads as a sentence: if this person, device and place, then ask, limit or block.
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- Alternative to [Firewall zone matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/firewall-and-bot-rules/zone-matrix.md) in Firewall and bot rules: Zones down the side and across the top. Each cell says if one may reach the other.

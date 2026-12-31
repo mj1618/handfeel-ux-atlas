@@ -76,3 +76,5 @@ Rows become cards with the picture at the left and Join at the right. Connection
 - [Finding a match: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/queue-full-screen.md): One screen for the wait: the time in large figures and places that fill up.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- Alternative to [Friends list with Join](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/friends-list.md) in Playing a game with friends: Friends in a game stand on top with what they play and how many places are free. Press Join.
+- Alternative to [Host game setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/host-game.md) in Playing a game with friends: Map on the left, name, players, who can join and rules on the right, then a code to share.

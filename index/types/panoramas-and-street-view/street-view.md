@@ -79,3 +79,4 @@ The same. The arrows stay above the buttons, within reach of the thumb.
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - [Street view beside a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/street-view-with-map.md): Drag yourself along the map, and the street photo beside it follows.
+- Alternative to [Labels on the camera picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/labels-in-the-distance.md) in Augmented reality views: Hold the phone up and every mountain has its name on it. Press one to read more, or search for one.

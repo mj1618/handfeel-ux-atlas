@@ -74,6 +74,8 @@ The host view stacks: code, players, Start at the bottom. The player’s form ha
 - phone: The player’s side: code and name.
 - tv: The host’s side; the pad starts the game.
 - kiosk: A QR code instead of typing.
+- Equivalent to [Couch co-op: press A to join](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/couch-co-op-join.md) in Playing a game with friends: Four places on one screen. Whoever presses A on a controller takes the next one.
+- Equivalent to [Invite link: play in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/invite-link.md) in Playing a game with friends: Send a link. Your friend types a name and plays, without the game and without an account.
 
 ## Also consider
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadth and depth map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: start; justify-content: space-between; } .top > div:first-child { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; }
+.plain { list-style: none; padding: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+.wrap { padding: 0 0 24px 24px; position: relative; } .yl { position: absolute; left: 0; top: 0; bottom: 24px; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; justify-content: space-between; } .xl { display: flex; justify-content: space-between; padding-top: 6px; } .yl, .xl { font-size: var(--fs-13); color: var(--text-muted); }
+.map { position: relative; height: 500px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .q { position: absolute; font-size: var(--fs-13); color: var(--text-muted); padding: 8px 10px; } .map::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--line); } .map::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px solid var(--line); }
+.f { position: absolute; z-index: 1; width: 28px; height: 28px; margin: -14px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; border-radius: 50%; } .f i { position: absolute; inset: 7px; border-radius: 50%; background: var(--c1); } .f:hover i { inset: 5px; } .f span { position: absolute; left: 25px; top: 4px; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .f.is-l span { left: auto; right: 25px; } .f[aria-pressed="true"] { z-index: 2; } .f[aria-pressed="true"] i { inset: 5px; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--c1); } .f[aria-pressed="true"] span { font-weight: var(--fw-strong); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; } .map line { stroke: var(--c1); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+#one { display: grid; gap: var(--sp-4); } #one h2 { font-size: var(--fs-20); line-height: 28px; } .big { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .big b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-13); color: var(--text-muted); display: block; }
+.bar2 { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .map { height: 380px; } } @media (max-width: 640px) { .f { width: 36px; height: 36px; margin: -18px; } .f i { inset: 11px; } .f:hover i, .f[aria-pressed="true"] i { inset: 9px; } .f span { font-size: var(--fs-12); left: 28px; top: 8px; } .f.is-l span { right: 28px; } .f.is-q span { display: none; } .f[aria-pressed="true"] span { display: block; background: var(--surface); } .f[data-id="timeline"] span { left: 4px; top: -10px; } .q { padding: 6px; font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h"></h1><p class="ui-muted">Each dot is a feature. Press one to see what to do about it.</p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="mv"><span>Show where it was in September</span></label></header>
+  <div class="panes"><div class="wrap"><div class="yl" aria-hidden="true"><span>Once a month</span><span>How often</span><span>Every day</span></div><div class="map" id="map" role="group" aria-label="Features by share of people and how often"></div><div class="xl" aria-hidden="true"><span>Nobody</span><span>Share of people who use it</span><span>Everybody</span></div></div>
+    <aside id="one" aria-live="polite"></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented business in every option: a project tool for teams. People active in the 28 days to 28 December 2026.
+const PLAN = [['Free', 1910], ['Team', 1680], ['Business', 650]], ACTIVE = 4240;
+// id, name, launched, share of people by plan (null: not in that plan), times a week per person who uses it, share in the 28 days before, still used after 4 weeks, times a week in September, share in September
+const FEAT = [
+  ['boards', 'Task boards', '', [88, 95, 97], 9.4, 91, 94, 9.1, 90], ['comments', 'Comments', '', [61, 84, 90], 6.8, 73, 88, 6.1, 70], ['files', 'File sharing', '', [42, 71, 83], 2.9, 61, 71, 3.1, 61], ['calendar', 'Calendar', '', [38, 55, 61], 3.6, 50, 66, 3.4, 52],
+  ['time', 'Time tracking', '', [null, 34, 58], 4.9, 40, 81, 4.6, 36], ['templates', 'Templates', '', [21, 30, 34], .4, 27, 38, .5, 30], ['reports', 'Reports', '', [null, 22, 57], 1.1, 35, 62, .8, 33], ['auto', 'Automations', '2026-02-16', [null, 14, 41], 3.2, 19, 77, 2.2, 15],
+  ['guest', 'Guest access', '2026-05-11', [null, 19, 44], .7, 25, 58, .6, 21], ['ai', 'AI summaries', '2026-10-19', [12, 26, 33], 2.2, 11, 52, 0, 0], ['timeline', 'Timeline view', '2026-08-24', [null, 11, 29], 1.3, 16, 34, 1.9, 9], ['forms', 'Request forms', '2026-11-30', [null, 5, 12], 1, 0, 0, 0, 0], ['export', 'Export to a spreadsheet', '', [6, 9, 22], .3, 10, 41, .3, 11]
+].map(([id, name, launched, plan, often, before, kept, oftenSep, sep]) => { const has = plan.reduce((t, p, i) => t + (p === null ? 0 : PLAN[i][1]), 0), users = Math.round(plan.reduce((t, p, i) => t + (p || 0) * PLAN[i][1] / 100, 0)); return { id, name, launched, plan, often, before, kept, oftenSep, sep, has, users, share: Math.round(100 * users / has) }; });
+const feat = id => FEAT.find(f => f.id === id), times = n => n >= .95 ? (n < 9.95 ? n.toFixed(1).replace('.0', '') : n0(n)) + (n < 1.05 ? ' time a week' : ' times a week') : n * 4.3 >= 1.5 ? Math.round(n * 4.3) + ' times a month' : 'once a month';
+const dayText = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const FN = 'Priya Malik Ailsa Tomas Imogen Dmitri Noor Kenji Rosa Oluwaseun Freya Mateo Hana Callum Zainab Leo Ingrid Samir Bridget Anton'.split(' '), LN = 'Raghunathan Osei McKinnon Lindqvist Kerr Volkov Haddad Tanaka Delgado Adeyemi-Whitcombe Moreau Krause Menon Byrne Iqbal Ferraro Solberg Nair Quigley Petrov'.split(' '), CO = ['Bellbird Dental', 'Okafor and Daughters', 'Northgate Joinery', 'Pellrowe Architects', 'Lindqvist Print', 'Harbour Physio', 'Ashgrove Accounting', 'Fernside Primary School', 'Saltbush Interiors', 'Redfern Property Management Group'];
+const person = i => ({ name: FN[(i * 7) % 20] + ' ' + LN[(i * 11 + (i / 20 | 0) * 3) % 20], co: CO[(i * 3 + (i / 10 | 0)) % 10] });
+const who = (i, small) => { const p = person(i); return '<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--' + (1 + i % 6) + '" aria-hidden="true">' + p.name.split(' ').map(x => x[0]).join('') + '</span><span class="ui-two"><span>' + p.name + '</span><small>' + esc(p.co + (small ? '. ' + small : '')) + '</small></span></li>'; };
+const Q = { core: ['Many people, often', 'Keep it fast and working', 'Nearly everybody would notice if it broke. New ideas here are risky.'], few: ['Few people, often', 'Find out who the others are', 'Those who have it rely on it. Others may not know it, or not need it.'], many: ['Many people, seldom', 'Leave it, or give it a reason', 'Fine for things people need now and then. Ask if they would want it more often.'], rare: ['Few people, seldom', 'Improve it, show it, or remove it', 'It costs upkeep and few would miss it. Talk to five people who do use it first.'] };
+let F, on;
+const X = s => 2 + s * .96, Y = o => { const lo = Math.log(.2), hi = Math.log(16); return 100 - 100 * (Math.log(Math.max(.2, o)) - lo) / (hi - lo); }, quad = (s, o) => s >= 50 ? (Y(o) < 50 ? 'core' : 'many') : Y(o) < 50 ? 'few' : 'rare';
+const LEFT = new Set(['boards']), QUIET = new Set(['forms', 'guest', 'auto']);
+function map() { const mv = $('#mv').checked; $('#map').innerHTML = '<span class="q" style="right:0;top:0">' + Q.core[0] + '</span><span class="q" style="left:0;top:0">' + Q.few[0] + '</span><span class="q" style="right:0;bottom:0">' + Q.many[0] + '</span><span class="q" style="left:0;bottom:0">' + Q.rare[0] + '</span>' + (mv ? '<svg aria-hidden="true">' + F.filter(f => f.sep).map(f => '<line x1="' + X(f.sep) + '%" y1="' + Y(f.oftenSep) + '%" x2="' + X(f.share) + '%" y2="' + Y(f.often) + '%"/>').join('') + '</svg>' : '') + F.map(f => '<button class="f' + (LEFT.has(f.id) || f.share > 72 ? ' is-l' : '') + (QUIET.has(f.id) ? ' is-q' : '') + '" data-id="' + f.id + '" aria-pressed="' + (f.id === on) + '" style="left:' + X(f.share) + '%;top:' + Y(f.often) + '%" aria-label="' + f.name + ', ' + f.share + '% of people, ' + times(f.often) + '"><i></i><span aria-hidden="true">' + f.name + '</span></button>').join(''); }
+function one() { const f = feat(on), q = Q[quad(f.share, f.often)], d = f.share - f.sep; $('#one').innerHTML = '<div><h2>' + f.name + '</h2><p class="ui-muted">' + q[0] + '</p></div><div class="big"><div><b>' + f.share + '%</b><small>of the people who have it</small></div><div><b>' + times(f.often).split(' ')[0].replace('once', '1') + '</b><small>' + (/^once/.test(times(f.often)) ? 'time a month' : times(f.often).replace(/^\S+ /, '')) + '</small></div></div><p class="ui-small ui-muted">' + (f.sep ? 'In September: ' + f.sep + '%, ' + times(f.oftenSep) + '.' : 'New since ' + dayText(f.launched) + '. Too early to judge.') + '</p><hr class="ui-divider" style="margin:0"><div class="ui-stack ui-stack--sm"><p class="ui-strong">' + (f.sep ? q[1] : 'Wait for the third month') + '</p><p>' + (f.sep ? q[2] : 'Many try something new once. Where it settles is what counts.') + '</p></div>'; }
+const pick = id => { on = id; $$('.f').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); one(); };
+$('#map').addEventListener('click', e => { const b = e.target.closest('.f'); if (b) return pick(b.dataset.id); const r = $('#map').getBoundingClientRect(); let best; $$('.f').forEach(x => { const q = x.getBoundingClientRect(), d = Math.hypot(e.clientX - q.left - q.width / 2, e.clientY - q.top - q.height / 2); if (d < 44 && (!best || d < best[0])) best = [d, x]; }); if (best) { pick(best[1].dataset.id); best[1].focus(); } });
+$('#map').addEventListener('keydown', e => { const v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], b = e.target.closest('.f'); if (!v || !b) return; e.preventDefault(); const c = x => { const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [bx, by] = c(b); let best; $$('.f').forEach(x => { if (x === b) return; const [px, py] = c(x), al = (px - bx) * v[0] + (py - by) * v[1], ac = Math.abs((px - bx) * v[1]) + Math.abs((py - by) * v[0]); if (al > 2 && (!best || al + 2 * ac < best[0])) best = [al + 2 * ac, x]; }); if (best) { best[1].focus(); pick(best[1].dataset.id); } });
+$('#mv').onchange = map;
+document.addEventListener('ui:state', () => { const s = ui.state; F = s === 'only-three-features' ? ['boards', 'comments', 'files'].map(feat) : FEAT; on = s === 'only-three-features' ? 'boards' : s === 'new-feature' ? 'ai' : 'timeline'; $('#mv').checked = s === 'since-september'; const n = F.filter(f => f.sep && quad(f.share, f.often) === 'rare').length; $('#h').textContent = n ? n + ' of ' + F.length + ' features are used by few people, and seldom' : 'Every feature is used by many people'; map(); one(); });
+</script>
+</body>
+</html>

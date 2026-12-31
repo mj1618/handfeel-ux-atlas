@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket order on the price chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 32px 32px 40px; display: grid; gap: 20px; }
+.head { display: flex; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; } .head h1 { font-size: var(--fs-24); line-height: 32px; } .head b { font-size: var(--fs-20); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+.chart { position: relative; height: 480px; border-block: 1px solid var(--line); } .chart > svg { position: absolute; inset: 0 64px 0 0; width: calc(100% - 64px); height: 100%; } .chart .line { fill: none; stroke: var(--text); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.tick { position: absolute; right: 0; width: 56px; text-align: right; font-size: var(--fs-12); color: var(--text-muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; } .tick.now { color: var(--on-strong); background: var(--strong); border-radius: var(--r-sm); padding: 2px 4px; width: auto; z-index: 1; }
+.lev { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--k); pointer-events: none; } .lev.on { border-top-style: solid; } .lev::after { content: attr(data-p); position: absolute; right: 0; top: calc(-1px + var(--dy, 0px)); transform: translateY(-50%); font-size: var(--fs-12); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--surface); color: var(--k); border: 1px solid var(--k); border-radius: var(--r-sm); padding: 1px 4px; z-index: 2; }
+.grab { position: absolute; left: 12px; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 6px; border: 1.5px solid var(--k); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 var(--fs-14)/20px var(--font-ui); cursor: ns-resize; touch-action: none; user-select: none; z-index: 3; white-space: nowrap; } .grab .ui-icon { color: var(--text-muted); } .grab:hover { background: color-mix(in oklab, var(--k) 8%, var(--surface)); } .grab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .grab span { color: var(--k); font-variant-numeric: tabular-nums; } .grab::after { content: ''; position: absolute; inset: -5px 0; }
+.k-entry { --k: var(--accent); } .k-target { --k: var(--good); } .k-stop { --k: var(--bad); }
+.side { display: grid; gap: 20px; } .side h2 { font-size: var(--fs-20); line-height: 28px; } .out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .out dt { color: var(--text-muted); font-size: var(--fs-13); } .out dd { font-size: var(--fs-24); line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; } .out .g { color: var(--good); } .out .b { color: var(--bad); }
+.side .ui-choice { min-height: 32px; }
+@media (max-width: 860px) { .wrap { padding: 16px 16px 24px; gap: 12px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .chart { height: 340px; } .grab { left: 0; } .side { gap: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><h1>Harbour Foods</h1><b class="ui-num">$24.80</b><span class="ui-muted">Drag a line to set its price</span></header>
+<div class="two"><div class="chart" id="chart" role="group" aria-label="Price of the last three months, with your order lines"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="line" id="path"/></svg><div id="ticks" aria-hidden="true"></div><div id="levels"></div></div>
+<div class="side">
+  <div><h2 id="title"></h2><p class="ui-muted" id="sub" role="status"></p></div>
+  <dl class="out" id="out"></dl>
+  <div class="ui-stack ui-stack--sm" id="set"><div class="ui-field"><label class="ui-label" for="qty">Shares</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer shares"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="96" value="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More shares"><i data-ui-icon="plus sm"></i></button></div></div>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s-target"><span>Take profit</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="s-stop"><span>Stop loss</span></label></div>
+  <p id="cost"></p>
+  <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="main"></button><button class="ui-btn ui-btn--block" id="other"></button></div>
+</div></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<script>
+const $ = id => document.getElementById(id), NOW = 24.8, LO = 22, HI = 28.5, FEE = 5, m = n => ui.money(n), chart = $('chart');
+const top100 = p => (HI - p) / (HI - LO) * 100, r5 = p => Math.round(p * 20) / 20, NAME = { entry: 'Buy', target: 'Take profit', stop: 'Stop loss' };
+let P, on, phase, saved, drag;
+// the same invented prices every time
+{ let s = 7, v = 23.6, d = ''; const N = 66; for (let i = 0; i <= N; i++) { s = (s * 16807) % 2147483647; v += (s / 2147483647 - .5) * .62 + (i < 30 ? .035 : i < 44 ? -.045 : .03); v = Math.min(26.7, Math.max(22.9, v)); if (i > N - 6) v += (NOW - v) * .4; if (i === N) v = NOW; d += (i ? 'L' : 'M') + (i / N * 100).toFixed(1) + ' ' + top100(v).toFixed(1); } $('path').setAttribute('d', d); }
+$('ticks').innerHTML = [23, 24, 25, 26, 27, 28].map(p => `<span class="tick" style="top:${top100(p)}%">${p}.00</span>`).join('') + `<span class="tick now" style="top:${top100(NOW)}%">24.80</span>`;
+$('levels').innerHTML = ['target', 'entry', 'stop'].map(k => `<div class="lev k-${k}" id="l-${k}"></div><button class="grab k-${k}" type="button" role="slider" id="g-${k}" aria-orientation="vertical" aria-label="${NAME[k]} price" aria-valuemin="${LO}" aria-valuemax="${HI}">${ui.icon('up-down', 'sm')}${NAME[k]} <span></span></button>`).join('');
+const keys = () => ['target', 'entry', 'stop'].filter(k => k === 'entry' || on[k]), q = () => Math.max(1, Math.min(96, Math.round(+$('qty').value) || 1));
+const lim = { entry: () => [on.stop ? P.stop + .1 : LO + .1, on.target ? P.target - .1 : HI - .1], target: () => [P.entry + .1, HI - .1], stop: () => [LO + .1, P.entry - .1] };
+function set(k, p) { const [a, b] = lim[k](), n = r5(Math.min(b, Math.max(a, p))); const hit = p > b + .04 || p < a - .04; P[k] = n; if (saved && P[k] !== saved[k]) phase = 'moved'; draw(hit && k !== 'entry' ? `${NAME[k]} stays ${k === 'target' ? 'above' : 'below'} the buy price` : ''); }
+function draw(msg) {
+  const ks = keys(), h = chart.clientHeight, tall = innerWidth < 640 ? 44 : 40;
+  for (const k of ['target', 'entry', 'stop']) { const show = ks.includes(k); $('l-' + k).hidden = $('g-' + k).hidden = !show; if (!show) continue; $('l-' + k).style.top = top100(P[k]) + '%'; $('l-' + k).dataset.p = P[k].toFixed(2); $('l-' + k).classList.toggle('on', phase === 'sent'); }
+  // labels keep apart when lines are close; the lines stay true
+  const y = ks.map(k => top100(P[k]) / 100 * h), e = ks.indexOf('entry'); if (e > 0) y[0] = Math.min(y[0], y[e] - tall); if (e < ks.length - 1) y[e + 1] = Math.max(y[e + 1], y[e] + tall);
+  const up = Math.max(0, 20 - y[0]), dn = Math.max(0, y.at(-1) - (h - 20));
+  const n = q(), win = n * (P.target - P.entry), lose = n * (P.entry - P.stop);
+  ks.forEach((k, i) => { const g = $('g-' + k); g.style.top = y[i] + up - dn + 'px'; g.lastElementChild.textContent = k === 'entry' ? m(P.entry) : k === 'target' ? '+' + m(win) : m(-lose); g.setAttribute('aria-valuenow', P[k]); g.setAttribute('aria-valuetext', m(P[k]) + (k === 'target' ? `, gain ${m(win)}` : k === 'stop' ? `, loss ${m(lose)}` : '')); });
+  const px = k => top100(P[k]) / 100 * h; for (const k of ks) $('l-' + k).style.setProperty('--dy', (k === 'target' ? Math.min(0, px('entry') - 22 - px(k)) : k === 'stop' ? Math.max(0, px('entry') + 22 - px(k)) : 0) + 'px');
+  const taken = [top100(NOW) / 100 * h, ...ks.map(px)]; $('ticks').querySelectorAll('.tick:not(.now)').forEach(e => e.style.visibility = taken.some(y => Math.abs(y - parseFloat(e.style.top) / 100 * h) < 20) ? 'hidden' : '');
+  const kind = P.entry === NOW ? 'now' : P.entry < NOW ? 'limit' : 'stop';
+  $('title').textContent = phase === 'sent' ? 'Waiting to buy' : phase === 'moved' ? 'Change this order?' : phase === 'off' ? 'Order cancelled' : `Buy ${n} shares`;
+  const what = { now: 'At once, at the market price', limit: `When the price falls to ${m(P.entry)} (limit)`, stop: `When the price rises to ${m(P.entry)} (stop)` }[kind];
+  const moved = saved && ks.filter(k => P[k] !== saved[k]).map(k => `${NAME[k]} ${m(saved[k])} to ${m(P[k])}`).join('. ');
+  const text = msg || (phase === 'moved' ? moved || 'Back where it was' : phase === 'off' ? 'Nothing was bought, and there is no fee.' : what); if ($('sub').textContent !== text) $('sub').textContent = text;
+  $('out').innerHTML = (on.target ? `<div><dt>You can gain</dt><dd class="g">${m(win)}</dd></div>` : '') + (on.stop ? `<div><dt>You can lose about</dt><dd class="b">${m(lose)}</dd></div>` : `<div><dt>You can lose</dt><dd>${m(n * P.entry)}</dd></div>`);
+  $('cost').textContent = `${m(n * P.entry + FEE)} with the ${m(FEE)} fee`; $('set').hidden = phase !== 'new'; $('cost').hidden = phase === 'off'; $('out').hidden = phase === 'off'; $('levels').hidden = phase === 'off';
+  $('main').textContent = phase === 'new' ? 'Send buy order' : phase === 'moved' ? 'Save change' : 'New order'; $('main').hidden = phase === 'sent'; $('other').hidden = !['sent', 'moved'].includes(phase); $('other').textContent = phase === 'moved' ? 'Put it back' : 'Cancel order';
+}
+const at = e => { const b = chart.getBoundingClientRect(); return HI - (e.clientY - b.top) / b.height * (HI - LO); };
+for (const k of ['entry', 'target', 'stop']) { const g = $('g-' + k);
+  g.addEventListener('pointerdown', e => { if (e.button) return; g.setPointerCapture(e.pointerId); drag = { k, off: P[k] - at(e) }; });
+  g.addEventListener('pointermove', e => { if (drag?.k === k) set(k, at(e) + drag.off); });
+  for (const t of ['pointerup', 'pointercancel']) g.addEventListener(t, () => drag = null);
+  g.addEventListener('keydown', e => { const s = { ArrowUp: .05, ArrowRight: .05, ArrowDown: -.05, ArrowLeft: -.05, PageUp: .5, PageDown: -.5 }[e.key]; if (s) { e.preventDefault(); set(k, P[k] + s); } }); }
+$('qty').addEventListener('input', () => draw());
+for (const k of ['target', 'stop']) $('s-' + k).onchange = e => { on[k] = e.target.checked; if (on[k]) P[k] = k === 'target' ? Math.min(HI - .1, Math.max(P.entry + .1, r5(P.entry * 1.08))) : Math.max(LO + .1, r5(P.entry * .95)); draw(); };
+$('main').onclick = () => { if (phase === 'off') return start('default'); if (phase === 'moved') ui.toast('Order changed'); phase = 'sent'; saved = { ...P }; draw(); $('title').tabIndex = -1; $('title').focus(); };
+$('other').onclick = () => { if (phase === 'moved') { P = { ...saved }; phase = 'sent'; } else { phase = 'off'; saved = null; } draw(); $('title').tabIndex = -1; $('title').focus(); };
+function start(s) { P = { entry: 24.2, target: 26.4, stop: 23.2 }; on = { target: s !== 'entry-only', stop: s !== 'entry-only' }; saved = null; phase = 'new'; $('qty').value = 40; if (s === 'buy-on-a-rise') P = { entry: 25.6, target: 27.6, stop: 24.6 }; if (s === 'close-together') P = { entry: 24.2, target: 24.4, stop: 24 }; if (s === 'waiting' || s === 'moved-after-sending') { phase = 'sent'; saved = { ...P }; } if (s === 'moved-after-sending') { P.stop = 23.6; phase = 'moved'; } $('s-target').checked = on.target; $('s-stop').checked = on.stop; draw(); }
+addEventListener('resize', () => P && draw()); document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

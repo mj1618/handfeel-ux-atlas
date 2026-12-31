@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle diagram with arrows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fig { margin: 0 auto; padding: var(--sp-8); max-width: 1080px; }
+  .fig :is(h1, h2, p, ol) { margin: 0; padding: 0; } .fig ol { list-style: none; }
+  .fig h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+  .fig { --tint: color-mix(in oklab, var(--accent) 13%, var(--surface)); --arrow: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  .cycle { --r: 190px; --n: 116px; position: relative; height: calc(var(--r) * 2 + var(--n)); margin-top: var(--sp-6); }
+  .fig ol.cycle { margin-top: var(--sp-6); }
+  .cycle.is-many { --r: 212px; --n: 72px; } .cycle.is-three { --r: 170px; }
+  .cycle svg.arcs { position: absolute; top: calc(var(--n) / 2); left: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-left: calc(var(--r) * -1); overflow: visible; }
+  .arcs path { fill: none; stroke: var(--arrow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .node { position: absolute; left: calc(50% + var(--x) * var(--r) - var(--n) / 2); top: calc(var(--r) + var(--y) * var(--r)); width: var(--n); height: var(--n); border-radius: 50%; display: grid; place-content: center; justify-items: center; background: var(--tint); font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); }
+  .node small { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); }
+  li:first-child .node { background: var(--primary); color: var(--on-primary); }
+  .is-number .node { font-size: var(--fs-20); }
+  .say { position: absolute; top: calc(var(--r) + var(--y) * var(--r) + var(--n) / 2); transform: translateY(-50%); width: min(230px, calc(50% - var(--x2) * var(--r) - var(--n) / 2 - 16px)); font-size: var(--fs-16); line-height: 23px; }
+  .say.is-r { left: calc(50% + var(--x) * var(--r) + var(--n) / 2 + 16px); } .say.is-l { right: calc(50% - var(--x) * var(--r) + var(--n) / 2 + 16px); text-align: right; }
+  .say.is-t { transform: translateY(-96%); } .say.is-b { transform: translateY(-4%); } .is-many .say.is-t { transform: translateY(-108%); } .is-many .say.is-b { transform: translateY(8%); }
+  .say b { display: block; font-weight: var(--fw-strong); }
+  .middle { position: absolute; left: 50%; top: calc(var(--r) + var(--n) / 2); transform: translate(-50%, -50%); width: calc(var(--r) * 1.1); text-align: center; color: var(--text-muted); font-size: var(--fs-16); line-height: 22px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-12); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .forms > div { min-width: 0; } .forms h2 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); text-align: center; }
+  .forms ol.cycle { --r: 66px; --n: 40px; margin: var(--sp-8) 0 var(--sp-6); } .forms .node { font-size: var(--fs-14); } .forms .say { font-size: var(--fs-13); line-height: 17px; width: auto; max-width: 104px; } .forms .say.is-r { left: calc(50% + var(--x) * var(--r) + var(--n) / 2 + 6px); } .forms .say.is-l { right: calc(50% - var(--x) * var(--r) + var(--n) / 2 + 6px); } .forms .say b { font-weight: var(--fw-regular); } .forms ol.is-many { --n: 28px; --r: 72px; } .forms .is-many .node { font-size: var(--fs-12); } .forms .say.is-t { transform: translateY(-80%); } .forms .is-many .say.is-t, .forms .is-many .say.is-b { left: 50%; transform: translate(-50%, calc(-50% - 26px)); } .forms .is-many .say.is-b { transform: translate(-50%, calc(-50% + 26px)); }
+  .forms .is-in .node { font-size: var(--fs-13); } .forms ol.is-in { --r: 74px; --n: 64px; } .forms .is-in .node small { display: none; }
+  @media (max-width: 760px) {
+    .fig { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .fig h1 { font-size: 22px; line-height: 28px; }
+    .big { --n: 84px; --r: min(130px, calc((100vw - 32px - 84px) / 2)); height: auto; padding-top: calc(var(--r) * 2 + var(--n) + var(--sp-6)) !important; } .big.is-many { --n: 56px; --r: 136px; }
+    .big .node { font-size: var(--fs-16); line-height: 20px; }
+    .big .say { position: static; transform: none; width: auto; text-align: start; display: grid; grid-template-columns: 24px minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--line); } .big .say::before { content: attr(data-n); grid-row: span 2; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .big .say span { color: var(--text-muted); } .big .say b.ui-sr { position: static; width: auto; height: auto; margin: 0; clip: auto; clip-path: none; overflow: visible; }
+    .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  }
+</style>
+</head>
+<body>
+<main class="fig">
+  <h1>How questions make the product better</h1>
+  <div id="main"></div>
+  <section class="forms" id="forms" aria-label="Other usual forms" hidden></section>
+</main>
+<script>
+const STEPS = [
+  { name: 'Answer', text: 'Reply to every question the same day.', who: 'Support, every day', icon: 'chat' },
+  { name: 'Group', text: 'Put the same questions together.', who: 'Support, on Monday', icon: 'layers' },
+  { name: 'Choose', text: 'Take the one people ask most.', who: 'Support and product, on Tuesday', icon: 'list-check' },
+  { name: 'Fix', text: 'Change the screen, or write a help page.', who: 'Product, by Friday', icon: 'edit' },
+  { name: 'Check', text: 'See if fewer people ask it now.', who: 'Support, a week later', icon: 'chart' }
+];
+const LONG = [
+  { name: 'Answer the customer', text: 'Reply to every question the same day.' },
+  { name: 'Put the same questions together', text: 'One name for each group, so nobody counts twice.' },
+  { name: 'Choose what is asked most', text: 'Support and product decide together.' },
+  { name: 'Change the screen or write a help page', text: 'Whatever is quicker for the customer.' },
+  { name: 'Check whether fewer people ask', text: 'Compare with the week before.' }
+];
+const EIGHT = [['Answer', 'Reply the same day.'], ['Group', 'Same questions together.'], ['Count', 'How often each one comes.'], ['Choose', 'Take the most frequent.'], ['Draft', 'Write down the fix.'], ['Test', 'Try it with two customers.'], ['Release', 'Give it to everybody.'], ['Check', 'See if fewer people ask.']].map(([name, text]) => ({ name, text }));
+const THREE = [{ name: 'Answer', text: 'Reply to every question the same day.' }, { name: 'Fix', text: 'Remove what caused the question.' }, { name: 'Check', text: 'See if fewer people ask it now.' }];
+
+// Points on a circle of radius 100, first step at the top, clockwise.
+const at = (deg, r = 100) => [r * Math.cos((deg - 90) * Math.PI / 180), r * Math.sin((deg - 90) * Math.PI / 180)];
+function arcs(n, gap) { let d = ''; const step = 360 / n; for (let i = 0; i < n; i++) { const a = i * step + gap, b = (i + 1) * step - gap, [x1, y1] = at(a), [x2, y2] = at(b);
+  const back = Math.min(8, (b - a) * .4), p = at(b - back, 107), q = at(b - back, 93); d += `<path d="M${x1} ${y1}A100 100 0 0 1 ${x2} ${y2}"/><path d="M${p}L${x2} ${y2}L${q}"/>`; } return `<svg class="arcs" viewBox="-100 -100 200 200" aria-hidden="true">${d}</svg>`; }
+// Names of up to ten letters stand in the circle. Longer ones stand beside it, with the number in the circle.
+function cycle(steps, { big, names, ratio = .32, cls = '' } = {}) { const n = steps.length, inside = !names && n < 7 && steps.every((s) => s.name.length <= 10), gap = 2 * Math.asin(ratio / 4) * 180 / Math.PI + 3;
+  return `<ol class="cycle ${big ? 'big' : ''} ${n > 6 ? 'is-many' : ''} ${n === 3 ? 'is-three' : ''} ${inside ? 'is-in' : 'is-number'} ${cls}">` + steps.map((s, i) => { const [x, y] = at(i * 360 / n, 1), left = x < -.1, pos = `--x:${x.toFixed(4)};--y:${y.toFixed(4)};--x2:${Math.abs(x).toFixed(4)}`;
+    return `<li><span class="node" style="${pos}" aria-hidden="true">${inside ? `<small>${i + 1}</small>${s.name}` : i + 1}</span><span class="say ${left ? 'is-l' : 'is-r'} ${Math.abs(x) < .1 ? y < 0 ? 'is-t' : 'is-b' : ''}" data-n="${i + 1}" style="${pos}"><b class="${inside ? 'ui-sr' : ''}">${s.name}</b>${big ? `<span>${s.text}</span>` : ''}</span></li>`; }).join('') + `<li role="presentation">${arcs(n, gap)}${big ? '<p class="middle">Again every week</p>' : ''}</li></ol>`; }
+const SETS = { default: STEPS, 'three-steps': THREE, 'eight-steps': EIGHT, 'long-names': LONG };
+document.addEventListener('ui:state', () => { const s = SETS[ui.state] || STEPS; document.getElementById('main').innerHTML = cycle(s, { big: true, ratio: s.length > 6 ? .4 : s === THREE ? .7 : .64 });
+  const f = document.getElementById('forms'); f.hidden = s !== STEPS; if (f.hidden) return;
+  f.innerHTML = `<div><h2>Three steps</h2>${cycle(THREE, { ratio: .8 })}</div><div><h2>Names outside</h2>${cycle(STEPS, { names: true, ratio: .6 })}</div><div><h2>Eight steps</h2>${cycle(EIGHT, { ratio: .4 })}</div>`; });
+
+</script>
+</body>
+</html>

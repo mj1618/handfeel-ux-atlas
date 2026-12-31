@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step row with a return arrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fig { margin: 0 auto; padding: var(--sp-8); max-width: 1080px; }
+  .fig :is(h1, h2, p, ol) { margin: 0; padding: 0; } .fig ol { list-style: none; }
+  .fig h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+  .fig { --tint: color-mix(in oklab, var(--accent) 13%, var(--surface)); --arrow: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  .loopwrap { container-type: inline-size; margin-top: var(--sp-10); }
+  .loop { position: relative; }
+  .no { width: 48px; height: 48px; border-radius: 50%; display: grid; place-content: center; background: var(--tint); font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } li:first-child .no { background: var(--primary); color: var(--on-primary); }
+  .loop h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .loop li p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .line { fill: none; stroke: var(--arrow); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .loop > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .again { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  /* the list: text of any length, the way back at the left */
+  .loop.is-list { max-width: 640px; margin: 0 auto; padding-left: 40px; } .is-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 var(--sp-4); padding-bottom: var(--sp-8); } .is-list li > div { padding-top: 10px; } .is-list li:last-child { padding-bottom: 0; } .is-list .again { padding: var(--sp-5) 0 0 64px; }
+  /* the row: five steps at most */
+  .loop.is-row ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sp-8); } .is-row li > div { padding: var(--sp-4) 0 0; } .is-row li { text-align: center; } .is-row .no { margin: 0 auto; width: 64px; height: 64px; font-size: var(--fs-24); } .is-row .again { width: fit-content; margin: 40px auto 0; padding: 0 var(--sp-4); background: var(--surface); position: relative; z-index: 1; }
+  @media (max-width: 760px) { .fig { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .fig h1 { font-size: 22px; line-height: 28px; } .loopwrap { margin-top: var(--sp-6); } .loop.is-list { padding-left: 24px; } .is-list li { padding-bottom: var(--sp-6); } .loop h2 { font-size: 18px; } }
+</style>
+</head>
+<body>
+<main class="fig">
+  <h1>How questions make the product better</h1>
+  <div class="loopwrap" id="wrap"><div class="loop" id="loop"><ol></ol><p class="again"></p><svg aria-hidden="true"></svg></div></div>
+</main>
+<script>
+const STEPS = [
+  { name: 'Answer', text: 'Reply to every question the same day.', who: 'Support, every day', icon: 'chat' },
+  { name: 'Group', text: 'Put the same questions together.', who: 'Support, on Monday', icon: 'layers' },
+  { name: 'Choose', text: 'Take the one people ask most.', who: 'Support and product, on Tuesday', icon: 'list-check' },
+  { name: 'Fix', text: 'Change the screen, or write a help page.', who: 'Product, by Friday', icon: 'edit' },
+  { name: 'Check', text: 'See if fewer people ask it now.', who: 'Support, a week later', icon: 'chart' }
+];
+const LONG = [
+  { name: 'Answer the customer', text: 'Reply to every question the same day.' },
+  { name: 'Put the same questions together', text: 'One name for each group, so nobody counts twice.' },
+  { name: 'Choose what is asked most', text: 'Support and product decide together.' },
+  { name: 'Change the screen or write a help page', text: 'Whatever is quicker for the customer.' },
+  { name: 'Check whether fewer people ask', text: 'Compare with the week before.' }
+];
+const EIGHT = [['Answer', 'Reply the same day.'], ['Group', 'Same questions together.'], ['Count', 'How often each one comes.'], ['Choose', 'Take the most frequent.'], ['Draft', 'Write down the fix.'], ['Test', 'Try it with two customers.'], ['Release', 'Give it to everybody.'], ['Check', 'See if fewer people ask.']].map(([name, text]) => ({ name, text }));
+const THREE = [{ name: 'Answer', text: 'Reply to every question the same day.' }, { name: 'Fix', text: 'Remove what caused the question.' }, { name: 'Check', text: 'See if fewer people ask it now.' }];
+
+const FULL = ['Reply to every question the same day. If you need longer, say when they will hear from you.', 'Put questions about the same thing under one name. Two people who ask in other words still belong together.', 'Take the one people ask most. If two are close, take the one that is quicker to fix, and leave the other for next week.', 'Change the screen, or write a help page. Then tell everybody who asked that it is done, with a link to the place.', 'Count the same question for one more week. If it still comes as often, the fix did not help.'];
+const loop = document.getElementById('loop'), list = loop.querySelector('ol'), svg = loop.querySelector('svg'); let steps;
+const tip = (x, y, dx, dy) => `M${x - 7 * dx - 7 * dy} ${y - 7 * dy - 7 * dx}L${x} ${y}L${x - 7 * dx + 7 * dy} ${y - 7 * dy + 7 * dx}`;
+function lines() { const w = document.getElementById('wrap').clientWidth, long = steps.some((s) => s.text.length > 60), row = w >= 860 && steps.length <= 5 && !long; loop.className = `loop ${row ? 'is-row' : 'is-list'}`; loop.style.setProperty('--n', steps.length);
+  const o = loop.getBoundingClientRect(), at = [...list.querySelectorAll('.no')].map((e) => { const r = e.getBoundingClientRect(); return { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, r: r.width / 2 }; }), a = at[0], z = at[at.length - 1]; let d = '';
+  at.slice(1).forEach((b, i) => { const p = at[i]; if (row) { const x2 = b.x - b.r - 10; d += `M${p.x + p.r + 10} ${p.y}L${x2} ${b.y}${tip(x2, b.y, 1, 0)}`; } else { const y2 = b.y - b.r - 8, y1 = Math.min(p.y + p.r + 8, y2 - 4); d += `M${p.x} ${y1}L${p.x} ${y2}${tip(p.x, y2, 0, 1)}`; } });
+  if (row) { const t = list.getBoundingClientRect().bottom - o.top + 12, yb = loop.querySelector('.again').getBoundingClientRect().top - o.top + 12; d += `M${z.x} ${t}V${yb - 14}Q${z.x} ${yb} ${z.x - 14} ${yb}H${a.x + 14}Q${a.x} ${yb} ${a.x} ${yb - 14}V${t}${tip(a.x, t, 0, -1)}`; }
+  else { const x = 1.5, e = a.x - a.r - 8; d += `M${z.x - z.r - 8} ${z.y}H${x + 12}Q${x} ${z.y} ${x} ${z.y - 12}V${a.y + 12}Q${x} ${a.y} ${x + 12} ${a.y}H${e}${tip(e, a.y, 1, 0)}`; }
+  svg.innerHTML = `<path class="line" d="${d}"/>`; }
+document.addEventListener('ui:state', () => { const s = ui.state; steps = s === 'three-steps' ? THREE : s === 'eight-steps' ? EIGHT : s === 'long-text' ? STEPS.map((x, i) => ({ ...x, text: FULL[i] })) : STEPS;
+  list.innerHTML = steps.map((x, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><div><h2>${x.name}</h2><p>${x.text}</p></div></li>`).join(''); loop.querySelector('.again').textContent = 'Then back to step 1, every week'; lines(); });
+new ResizeObserver(() => steps && lines()).observe(document.getElementById('wrap')); document.fonts?.ready.then(() => steps && lines());
+
+</script>
+</body>
+</html>

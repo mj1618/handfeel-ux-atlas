@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature adoption table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: start; justify-content: space-between; } .top > div:first-child { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; }
+.plain { list-style: none; padding: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+.r { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) 84px 140px 110px 16px; gap: 0 var(--sp-5); align-items: center; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } .r > * { min-width: 0; } button.r { cursor: pointer; } button.r:hover { background: var(--wash-1); }
+.hd { min-height: 40px; border-bottom: 1px solid var(--line-press); padding-block: 0; } .hd .num { justify-self: end; } .hd .ui-sort { font-size: var(--fs-13); }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; } .bar b { text-align: right; font-variant-numeric: tabular-nums; } .bar i { display: block; height: 12px; border-radius: 3px; background: var(--c1); min-width: 2px; } .bar > span { background: var(--surface-2); border-radius: 3px; }
+.nm small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .r .ui-icon { color: var(--text-muted); } .same { color: var(--text-muted); } .up { font-weight: var(--fw-strong); }
+.sortp, .ch u { display: none; text-decoration: none; } .pl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 12px; align-items: center; } .sel { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 720px) { .hd { display: none; } .sortp { display: block; } .r { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 4px var(--sp-3); padding: 12px 0; } .r .bar { grid-area: 2 / 1 / 3 / 3; } .r .nm { grid-area: 1 / 1 / 2 / 3; } .r .ch { grid-area: 3 / 2; font-size: var(--fs-13); } .r .ch u { display: inline; } .r .of { grid-area: 3 / 1; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .r .kp { display: none; } .r > .ui-icon { grid-area: 1 / 3 / 4 / 4; } .sel { width: 100%; } .sel .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h">Feature adoption</h1><p class="ui-muted" id="p"></p></div><div class="sel"><span class="ui-select"><select id="plan" aria-label="People"><option value="">All plans</option><option value="0">Free</option><option value="1">Team</option><option value="2">Business</option></select></span><span class="ui-select sortp"><select id="sp" aria-label="Sort by"><option value="share">Most used</option><option value="ch">Grew most</option><option value="often">Used most often</option><option value="kept">Kept most</option></select></span></div></header>
+  <div class="ui-alert ui-alert--bad" id="err" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Calendar has sent no figures since 12 December</p><p>Its 50% is from before. People may well use it: the tracking broke with version 8.2.</p></div></div>
+  <section id="tb" aria-label="Features"><div class="r hd"><span class="ui-small ui-muted">Feature</span><button class="ui-sort" data-s="share">Used by</button><button class="ui-sort num" data-s="ch">Change</button><button class="ui-sort num" data-s="often">How often</button><button class="ui-sort num" data-s="kept" data-ui-tip="Still use it 4 weeks after the first time">Keep using</button><span></span></div><div id="rows"></div>
+  <p class="ui-small ui-muted" id="note" style="padding:12px 8px">Share of the people whose plan has the feature, in the 28 days to today.</p></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="search"></i><h3>No feature is being counted yet</h3><p>Add one line of code to a feature, and its first figures are here the next day.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="track('Task boards')">Copy the line</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="o-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg"><p id="o-p"></p><figure class="ui-chart" id="o-c"><figcaption>Used by, week by week</figcaption></figure><section><div class="ui-heading"><h3>By plan</h3></div><div class="pl" id="o-l"></div></section><section id="o-s"><div class="ui-heading"><h3 id="o-t"></h3></div><ul class="ui-list ui-list--flush" id="o-w"></ul><button class="ui-btn ui-btn--ghost ui-btn--sm" id="o-m">Show more</button></section></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented business in every option: a project tool for teams. People active in the 28 days to 28 December 2026.
+const PLAN = [['Free', 1910], ['Team', 1680], ['Business', 650]], ACTIVE = 4240;
+// id, name, launched, share of people by plan (null: not in that plan), times a week per person who uses it, share in the 28 days before, still used after 4 weeks, times a week in September, share in September
+const FEAT = [
+  ['boards', 'Task boards', '', [88, 95, 97], 9.4, 91, 94, 9.1, 90], ['comments', 'Comments', '', [61, 84, 90], 6.8, 73, 88, 6.1, 70], ['files', 'File sharing', '', [42, 71, 83], 2.9, 61, 71, 3.1, 61], ['calendar', 'Calendar', '', [38, 55, 61], 3.6, 50, 66, 3.4, 52],
+  ['time', 'Time tracking', '', [null, 34, 58], 4.9, 40, 81, 4.6, 36], ['templates', 'Templates', '', [21, 30, 34], .4, 27, 38, .5, 30], ['reports', 'Reports', '', [null, 22, 57], 1.1, 35, 62, .8, 33], ['auto', 'Automations', '2026-02-16', [null, 14, 41], 3.2, 19, 77, 2.2, 15],
+  ['guest', 'Guest access', '2026-05-11', [null, 19, 44], .7, 25, 58, .6, 21], ['ai', 'AI summaries', '2026-10-19', [12, 26, 33], 2.2, 11, 52, 0, 0], ['timeline', 'Timeline view', '2026-08-24', [null, 11, 29], 1.3, 16, 34, 1.9, 9], ['forms', 'Request forms', '2026-11-30', [null, 5, 12], 1, 0, 0, 0, 0], ['export', 'Export to a spreadsheet', '', [6, 9, 22], .3, 10, 41, .3, 11]
+].map(([id, name, launched, plan, often, before, kept, oftenSep, sep]) => { const has = plan.reduce((t, p, i) => t + (p === null ? 0 : PLAN[i][1]), 0), users = Math.round(plan.reduce((t, p, i) => t + (p || 0) * PLAN[i][1] / 100, 0)); return { id, name, launched, plan, often, before, kept, oftenSep, sep, has, users, share: Math.round(100 * users / has) }; });
+const feat = id => FEAT.find(f => f.id === id), times = n => n >= .95 ? (n < 9.95 ? n.toFixed(1).replace('.0', '') : n0(n)) + (n < 1.05 ? ' time a week' : ' times a week') : n * 4.3 >= 1.5 ? Math.round(n * 4.3) + ' times a month' : 'once a month';
+const dayText = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const FN = 'Priya Malik Ailsa Tomas Imogen Dmitri Noor Kenji Rosa Oluwaseun Freya Mateo Hana Callum Zainab Leo Ingrid Samir Bridget Anton'.split(' '), LN = 'Raghunathan Osei McKinnon Lindqvist Kerr Volkov Haddad Tanaka Delgado Adeyemi-Whitcombe Moreau Krause Menon Byrne Iqbal Ferraro Solberg Nair Quigley Petrov'.split(' '), CO = ['Bellbird Dental', 'Okafor and Daughters', 'Northgate Joinery', 'Pellrowe Architects', 'Lindqvist Print', 'Harbour Physio', 'Ashgrove Accounting', 'Fernside Primary School', 'Saltbush Interiors', 'Redfern Property Management Group'];
+const person = i => ({ name: FN[(i * 7) % 20] + ' ' + LN[(i * 11 + (i / 20 | 0) * 3) % 20], co: CO[(i * 3 + (i / 10 | 0)) % 10] });
+const who = (i, small) => { const p = person(i); return '<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--' + (1 + i % 6) + '" aria-hidden="true">' + p.name.split(' ').map(x => x[0]).join('') + '</span><span class="ui-two"><span>' + p.name + '</span><small>' + esc(p.co + (small ? '. ' + small : '')) + '</small></span></li>'; };
+let by = 'share', dir = -1, cur, shown;
+const row = f => { const i = $('#plan').value; if (i !== '' && f.plan[i] === null) return null; const share = i === '' ? f.share : f.plan[i], k = share / f.share; return { f, share, was: f.launched > '2026-11-29' ? null : Math.round(f.before * k), often: f.often * (i === '2' ? 1.15 : i === '0' ? .85 : 1), kept: f.kept, users: i === '' ? f.users : Math.round(share * PLAN[i][1] / 100) }; };
+const chg = r => r.was === null ? null : r.share - r.was, bar = v => '<span class="bar"><span><i style="width:' + v + '%"></i></span><b>' + v + '%</b></span>';
+const delta = r => { const c = chg(r); return c === null ? '<span class="ui-badge">New</span>' : c ? '<span class="' + (Math.abs(c) > 4 ? 'up' : '') + '">' + (c > 0 ? '+' : '−') + Math.abs(c) + '<u> ' + (Math.abs(c) === 1 ? 'point' : 'points') + '</u></span>' : '<span class="same">same</span>'; };
+function draw(focus) {
+  const R = FEAT.map(row).filter(Boolean), get = { share: r => r.share, ch: r => chg(r) ?? -999, often: r => r.often, kept: r => r.kept }[by]; R.sort((a, b) => dir * (get(a) - get(b)) || b.share - a.share);
+  $('#rows').innerHTML = R.map(r => '<button class="r" data-id="' + r.f.id + '"><span class="nm ui-strong">' + r.f.name + (r.f.launched > '2026-08' ? '<small>Since ' + dayText(r.f.launched) + '</small>' : '') + '</span>' + bar(r.share) + '<span class="num ch">' + delta(r) + '</span><span class="num of">' + times(r.often) + '</span><span class="num kp">' + (r.kept ? r.kept + '%' : '<span class="same" aria-label="too early">–</span>') + '</span>' + ui.icon('chevron-right', 'sm') + '</button>').join('');
+  $$('.ui-sort').forEach(b => { const on = b.dataset.s === by; b.setAttribute('aria-pressed', on); b.innerHTML = b.textContent.trim() + (on ? ui.icon(dir < 0 ? 'arrow-down' : 'arrow-up', 'sm') : ''); }); $('#sp').value = by;
+  const g = [...R].filter(r => r.was !== null).sort((a, b) => chg(b) - chg(a))[0]; $('#p').textContent = g ? g.f.name + ' grew most: from ' + g.was + '% to ' + g.share + '% of people.' : '';
+}
+$$('.ui-sort').forEach(b => b.onclick = () => { if (by === b.dataset.s) dir = -dir; else { by = b.dataset.s; dir = -1; } draw(); }); $('#sp').onchange = e => { by = e.target.value; dir = -1; draw(); }; $('#plan').onchange = () => draw();
+function open(id) { const f = cur = feat(id), n = 12, since = f.launched ? Math.floor((ui.date.today() - ui.date.fromIso(f.launched)) / 6048e5) : 99, from = Math.max(0, n - since), s0 = f.id === 'forms' ? 0 : f.id === 'ai' ? 0 : f.sep || f.share;
+  $('#o-h').textContent = f.name; $('#o-p').textContent = n0(f.users) + ' of ' + n0(f.has) + ' people used it, ' + times(f.often) + ' each.';
+  const v = Array.from({ length: n }, (_, i) => i < from ? null : i === n - 1 ? f.share : Math.max(0, Math.round((s0 + (f.share - s0) * Math.pow((i - from + 1) / (n - from), .7) + Math.sin(i * 2.1) * (from ? .4 : 1.2)) * 10) / 10)), lab = v.map((_, i) => { const d = ui.date.addDays(ui.date.today(), (i - n + 1) * 7); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); });
+  ui.chart($('#o-c'), { type: 'line', format: 'percent', height: 170, labels: lab.slice(from), series: [{ name: f.name, values: v.slice(from) }] });
+  $('#o-l').innerHTML = PLAN.map((p, i) => '<span>' + p[0] + '</span>' + (f.plan[i] === null ? '<span class="ui-muted">Not in this plan</span>' : bar(f.plan[i]))).join('');
+  const st = Math.round(f.users * (100 - f.kept) / 100 * .3); $('#o-s').hidden = !f.kept; $('#o-t').textContent = n0(st) + ' tried it and stopped'; shown = 5; people(st); ui.open('one', $('[data-id="' + id + '"]')); }
+function people(st) { const o = FEAT.indexOf(cur) * 9; $('#o-w').innerHTML = Array.from({ length: Math.min(shown, st) }, (_, i) => who(o + i, 'Last used ' + (3 + i * 2 % 19) + ' November')).join(''); $('#o-m').hidden = shown >= st; $('#o-m').onclick = () => { shown += 10; people(st); }; }
+$('#rows').addEventListener('click', e => { const b = e.target.closest('.r'); if (b) open(b.dataset.id); });
+document.addEventListener('ui:state', () => { const s = ui.state, none = s === 'nothing-counted'; by = s === 'grew-most' ? 'ch' : 'share'; dir = -1; $('#plan').value = s === 'free-plan' ? '0' : ''; $('#err').hidden = s !== 'tracking-broken'; $('#tb').hidden = none; $('.sel').hidden = none; $('#none').hidden = !none; draw(); if (none) $('#p').textContent = ''; if (s === 'one-feature') queueMicrotask(() => open('timeline')); });
+</script>
+</body>
+</html>

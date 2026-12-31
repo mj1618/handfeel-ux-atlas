@@ -73,6 +73,7 @@ Ages in rows of six, no chart, then the list. The dialog comes up from the botto
 - phone: Ages as a grid of buttons, then the list.
 - tablet: The chart from 860 px, below that the list.
 - email: On a birthday: the classes that open up now.
+- Equivalent to [Riding school website, lessons by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/riding-school-website-lessons-by-level.md) in Boat hire, golf, riding and outdoor guide websites: Say what you can do on a horse. You get the right lesson, its price and the next free dates.
 
 ## Also consider
 

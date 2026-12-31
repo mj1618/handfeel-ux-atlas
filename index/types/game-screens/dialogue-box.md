@@ -88,3 +88,4 @@ The box takes the width less 16 px on each side, letters are 18 px, the face shr
 - [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md): Shows the sign of the button on the device in your hands, and changes when you pick up another.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - [Video titles and caption styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md): Put words over a film so that they suit it and can be read.
+- Alternative to [Scene with portraits](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops/scene-with-portraits.md) in Virtual tabletops for role-playing games: No map: one large picture of the place and the face of whoever is talking.

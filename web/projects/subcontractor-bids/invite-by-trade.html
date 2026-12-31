@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite subcontractors by trade</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; } .head { display: grid; gap: 4px; min-width: 0; flex: 1 1 320px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wrapany { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .wrap { max-width: 1160px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .main, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .side { gap: 20px; border-left: 1px solid var(--line); padding-left: 32px; }
+  .firm { display: flex; align-items: center; gap: 14px; padding: 10px 0; min-height: 56px; border-top: 1px solid var(--line); cursor: pointer; } .firm > .ui-two { flex: 1; min-width: 0; } .firm small.warn { color: var(--warn); } .firm .km { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .grp h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); padding: 0 0 8px; } .grp + .grp { margin-top: 24px; }
+  .paper { display: flex; align-items: center; gap: 10px; min-height: 36px; } .paper .ui-icon { flex: none; color: var(--text-muted); } .paper span { min-width: 0; } .paper small { color: var(--text-muted); font-size: var(--fs-13); }
+  .out { max-width: 640px; } .out li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-height: 56px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { border: 0; padding: 0; } #go { position: sticky; bottom: 12px; z-index: 3; box-shadow: 0 0 0 12px var(--surface); } html { --bar-bottom: 76px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1 id="h" tabindex="-1">Ask firms for a price</h1><p id="lead">40 Mercer Street, office fit-out</p></header>
+  <div class="two" id="form"><section class="main">
+      <div class="ui-tabs" role="tablist" aria-label="Trade" id="tabs"></div>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a firm" placeholder="Find a firm or suburb" data-ui-key="/"></div>
+      <div id="list"></div></section>
+    <aside class="side"><h2 class="h">What they get</h2><div id="papers"></div>
+      <div class="ui-field"><label class="ui-label" for="due">Bids are due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" data-value="2027-01-15" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="4">Work on site starts on 1 February. You can visit on Thursday 7 January, 7 to 9 am. Please price every line, or say that you leave it out.</textarea></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-error" id="ge" hidden><i data-ui-icon="alert sm"></i><span></span></p></aside></div>
+  <section class="out" id="out" hidden><ul class="plain" id="sent"></ul><button class="ui-btn" id="again" style="margin-top:20px">Ask more firms</button></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+  // name, suburb, km, jobs with you, last job, warning
+  const D = { Electrical: [['Osman and Daughters', 'Preston', 9, 6, 'August'], ['Kerr Electrical', 'Brunswick', 5, 4, 'May'], ['Northside Power', 'Coburg', 8, 2, 'March', 'Insurance ended on 30 November'], ['Brightline Electrics', 'Footscray', 7, 0], ['Volt and Co', 'Dandenong', 31, 0]],
+    Plumbing: [['Hale Plumbing', 'Northcote', 6, 9, 'October'], ['Tideline Pipes', 'Williamstown', 11, 3, 'June'], ['Corio Drainage and Water Services', 'Geelong', 74, 0]], Painting: [['Two Coats', 'Thornbury', 7, 5, 'November'], ['Marchetti Painters', 'Carlton', 2, 2, 'July'], ['Fresh Walls', 'Richmond', 3, 0], ['Linden Decorators', 'Kew', 6, 0]], 'Air conditioning': [['Polar Air', 'Altona', 13, 1, 'February'], ['Bayside Cooling', 'Mentone', 22, 0]], Flooring: [['Flatout Floors', 'Reservoir', 12, 4, 'September'], ['Carpet and Co', 'Hawthorn', 6, 0]] };
+  const LINE = { Electrical: 8, Plumbing: 11, Painting: 5, 'Air conditioning': 9, Flooring: 4 };
+  let trade = 'Electrical', pick = {};
+  const all = () => Object.keys(D).flatMap((t) => D[t].filter((f) => pick[t].has(f[0])).map((f) => [t, f])), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  $('tabs').innerHTML = Object.keys(D).map((t, i) => `<button class="ui-tab" role="tab" aria-controls="list" data-value="${t}">${t} <span class="ui-tab__n" id="n${i}"></span></button>`).join('');
+  function list() { const q = $('q').value, l = D[trade].filter((f) => ui.matches(`${f[0]} ${f[1]}`, q)), g = (h, a) => a.length ? `<section class="grp"><h3>${h}</h3>${a.map((f) => `<label class="firm"><input class="ui-check" type="checkbox" value="${f[0]}" ${pick[trade].has(f[0]) || f[6] ? 'checked' : ''} ${f[6] ? 'disabled' : ''}><span class="ui-two ui-two--wrap"><span>${ui.mark(f[0], q)}</span><small class="${f[5] && !f[6] ? 'warn' : ''}">${f[6] ? 'Invited today' : f[5] ? `${f[5]}. The invitation asks for a new one.` : f[3] ? `${plural(f[3], 'job')} with you, last in ${f[4]}` : 'No jobs with you yet, papers checked'}</small></span><span class="km">${ui.mark(f[1], q)}, ${f[2]} km</span></label>`).join('')}</section>` : '';
+    $('list').innerHTML = l.length ? g('Worked with you', l.filter((f) => f[3])) + g('New to you', l.filter((f) => !f[3])) : `<div class="ui-empty"><h3>No ${trade.toLowerCase()} firm fits “${ui.escape(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all ${D[trade].length}</button></div></div>`; }
+  function side() { const a = all(), ts = Object.keys(D).filter((t) => pick[t].size), P = (n, s) => `<li class="paper">${ui.icon('file')}<span>${n} <small>${s}</small></span></li>`; Object.keys(D).forEach((t, i) => { $('n' + i).textContent = pick[t].size || ''; });
+    $('papers').innerHTML = `<ul class="plain">${P('Drawings', '14 pages')}${P('Site rules', '2 pages')}${(ts.length ? ts : [trade]).map((t) => P(`Price form for ${t.toLowerCase()}`, plural(LINE[t], 'line'))).join('')}</ul>${ts.length > 1 ? '<p class="ui-small ui-muted">Each firm gets only the form of its own trade.</p>' : ''}`;
+    $('go').textContent = a.length ? `Send to ${plural(a.length, 'firm')}${ts.length > 1 ? ` in ${ts.length} trades` : ''}` : 'Pick firms to send'; if (a.length) $('ge').hidden = true; }
+  $('tabs').addEventListener('ui:change', (e) => { trade = e.detail.value; $('q').value = ''; list(); side(); }); $('q').oninput = list; $('list').onclick = (e) => { if (e.target.id === 'clear') { $('q').value = ''; list(); $('q').focus(); } };
+  $('list').onchange = (e) => { pick[trade][e.target.checked ? 'add' : 'delete'](e.target.value); side(); };
+  const bad = (t) => { $('ge').hidden = false; $('ge').querySelector('span').textContent = t; };
+  $('go').onclick = () => { if (!all().length) { bad('Tick at least one firm'); $('list').querySelector('input:enabled')?.focus(); return; } if ($('due').getAttribute('aria-invalid') === 'true' || !$('due').value) { bad('Pick the day bids are due'); $('due').focus(); return; } $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); sent(); $('h').focus(); }, 700); };
+  function sent(fail) { const a = all(); $('form').hidden = true; $('out').hidden = false; $('h').textContent = fail ? '1 invitation did not arrive' : `Sent to ${plural(a.length, 'firm')}`; $('lead').textContent = `Bids are due on ${$('due').value || 'Fri 15 Jan 2027'}. We remind who has not answered 3 days before.`;
+    $('sent').innerHTML = a.map(([t, f], i) => `<li><span class="ui-two ui-two--wrap"><span>${f[0]}</span><small>${t}</small></span>${fail && !i ? `<span class="ui-row ui-row--wrap" style="justify-content:flex-end"><span class="ui-badge ui-badge--bad">Address does not work</span><button class="ui-btn ui-btn--sm" id="fix">Use office@osman.example</button></span>` : '<span class="ui-status ui-status--done">Sent</span>'}</li>`).join(''); }
+  const form = () => { $('form').hidden = false; $('out').hidden = true; $('h').textContent = 'Ask firms for a price'; $('lead').textContent = '40 Mercer Street, office fit-out'; list(); side(); };
+  $('again').onclick = () => { all().forEach(([t, f]) => { f[6] = 1; pick[t].delete(f[0]); }); form(); $('h').focus(); };
+  $('sent').onclick = (e) => { if (e.target.id === 'fix') { sent(); $('h').focus(); } };
+  document.addEventListener('ui:state', () => { const s = ui.state; Object.keys(D).forEach((t) => { pick[t] = new Set(); }); if (s !== 'nobody-picked') ['Osman and Daughters', 'Kerr Electrical', 'Brightline Electrics'].forEach((n) => pick.Electrical.add(n)); if (s === 'two-trades') { pick.Plumbing.add('Hale Plumbing'); pick.Plumbing.add('Tideline Pipes'); } $('q').value = s === 'no-match' ? 'Ballarat' : ''; Object.values(D).flat().forEach((f) => { f[6] = 0; }); form(); if (s === 'sent') sent(); if (s === 'one-failed') sent(1); });
+</script>
+</body>
+</html>

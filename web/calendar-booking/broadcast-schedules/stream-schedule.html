@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream schedule for viewers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 96px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { max-width: 800px; } .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; padding: 28px; border-radius: var(--r-lg); background: var(--wash-accent); } .next .nm { font-size: var(--fs-32); line-height: 40px; } .next .at { font-size: var(--fs-16); line-height: 24px; } .next .acts { flex-direction: column; align-items: stretch; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+.d { display: grid; grid-template-columns: 152px 104px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .d.is-none { min-height: 40px; color: var(--text-muted); } .d.is-off .nm, .d.is-off .t { text-decoration: line-through; font-weight: var(--fw-regular); } .zone { display: flex; align-items: center; gap: 8px; } .zone .ui-select { width: 170px; }
+@media (max-width: 640px) { .next { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; } .next .nm { font-size: var(--fs-24); line-height: 32px; } .d { grid-template-columns: 84px minmax(0, 1fr) auto; } .d { gap: 0 16px; align-content: center; } .d > :first-child .fine { display: block; } .d .t { grid-column: 2; align-self: end; } .d .x { align-self: start; } .d > :first-child { grid-row: 1 / 3; align-self: center; } .d.is-none > :first-child { grid-row: auto; } .d.is-none .t { align-self: center; } .d .x { grid-column: 2; } .d .b { grid-column: 3; grid-row: 1 / 3; } .d.is-none .t { grid-column: 2 / -1; } .zone { width: 100%; } .zone .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Harbour FM live video</h1><label class="zone"><span class="fine">Times in</span><span class="ui-select"><select id="zone"><option value="660">Melbourne, yours</option><option value="480">Perth</option><option value="0">London</option><option value="-300">New York</option></select></span></label></header>
+  <section class="next" id="next" aria-label="Next stream"></section>
+  <section><h2 id="wh">This week</h2><div id="week"></div><p class="fine" style="margin-top:16px" id="foot"></p></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* starts are stored in Melbourne time as [day from today, minutes]; the chosen zone moves the clock and, when needed, the day */
+const T = ui.date.today(), NOW = ui.state === 'live' ? 1160 : 620, DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+let S = [{ d: 0, m: 1140, len: 120, t: 'Local Bands Live', by: 'Three bands from Studio 2' }, { d: 2, m: 1200, len: 60, t: 'Ask the presenters', by: 'Your questions, with Ailsa and Tomás' }, { d: 3, m: 1320, len: 150, t: 'New Year Countdown', by: 'Live from the foyer' }, { d: 5, m: 600, len: 120, t: 'Repair a record player', by: 'With Dev Patel', off: 'Cancelled, Dev is ill. New date: 9 January' }];
+if (ui.state === 'on-a-break') S = []; if (ui.state === 'nothing-planned') S = []; let zone = 660, bells = new Set(ui.state === 'reminded' ? ['0-1140'] : []);
+const at = (s, plus = 0) => { const m = s.d * 1440 + s.m + plus + zone - 660; return { d: Math.floor(m / 1440), m: ((m % 1440) + 1440) % 1440 }; }, hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+const nowDay = () => Math.floor((NOW + zone - 660) / 1440), dn = (n) => { const k = n - nowDay(); return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : DAY[ui.date.addDays(T, n).getDay()]; }, key = (s) => `${s.d}-${s.m}`, date = (n) => { const d = ui.date.addDays(T, n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const bell = (s, big) => { const y = bells.has(key(s)); return big ? `<button class="ui-btn ${y ? 'ui-btn--done' : 'ui-btn--primary'} ui-btn--lg" data-bell="${key(s)}" data-f="big" aria-pressed="${y}">${icon(y ? 'check' : 'bell')}${y ? 'Reminder is on' : 'Remind me'}</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--toggle" data-bell="${key(s)}" data-f="b${key(s)}" aria-pressed="${y}" aria-label="Remind me of ${s.t}">${icon('bell')}</button>`; };
+function show() {
+  const up = S.filter((s) => !s.off && s.d * 1440 + s.m + s.len > NOW), n = up[0], live = n && n.d * 1440 + n.m <= NOW;
+  if (!n) draw($('#next'), ui.state === 'on-a-break' ? '<div><p class="nm">Back on Monday 11 January</p><p class="at">We are on a break from 28 December. Thank you for watching.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-bell="back" data-f="big">Tell me when you are back</button></div>' : '<div><p class="nm">No stream planned</p><p class="at">Follow us and you hear when the next one is set.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-bell="back" data-f="big">Follow</button></div>');
+  else { const a = at(n), wait = n.d * 1440 + n.m - NOW, z = at(n, n.len); draw($('#next'), `<div>${live ? '<p class="live">Live now</p>' : `<p>Next stream, in ${Math.floor(wait / 60)} h ${wait % 60} min</p>`}<p class="nm">${n.t}</p><p class="at">${live ? `Until ${hm(z.m)}` : `<b>${dn(a.d)}, ${hm(a.m)}</b> to ${hm(z.m)}`}. ${n.by}</p></div><div class="acts">${live ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-watch data-f="big">${icon('play')}Watch now</button>` : `${bell(n, true)}<button class="ui-btn" data-cal data-f="cal">Add to calendar</button>`}</div>`); }
+  const N = nowDay(); $('#week').hidden = $('#wh').hidden = $('#foot').hidden = !S.length;
+  draw($('#week'), Array.from({ length: 7 }, (_, i) => { const d = N + i, l = S.filter((s) => at(s).d === d && s !== n), had = n && at(n).d === d; const head = `<span><b>${dn(d)}</b> <span class="fine">${date(d)}</span></span>`; if (!l.length) return `<div class="d is-none">${head}<span class="t">${had ? 'See above' : 'No stream'}</span></div>`; return l.map((s) => `<div class="d ${s.off ? 'is-off' : ''}">${head}<span class="t num">${hm(at(s).m)}</span><span class="x"><span class="nm">${s.t}</span><span class="fine ${s.off ? 'warn' : ''}" style="display:block">${s.off || s.by}</span></span><span class="b">${s.off ? '' : bell(s)}</span></div>`).join(''); }).join(''));
+  $('#foot').textContent = `Local Bands Live comes every Monday${zone === 660 ? '' : ', Melbourne time'}.`;
+}
+$('#zone').onchange = (e) => { zone = +e.target.value; show(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-bell]'); if (b) { const k = b.dataset.bell; if (k === 'back') { b.textContent = 'You will hear from us'; b.className = 'ui-btn ui-btn--done ui-btn--lg'; b.setAttribute('aria-disabled', 'true'); return; } const s = S.find((x) => key(x) === k); bells.has(k) ? bells.delete(k) : bells.add(k); show(); ui.toast(bells.has(k) ? `We tell you 10 minutes before ${s.t}, and if it is cancelled` : `No reminder for ${s.t}`); } if (e.target.closest('[data-cal]')) ui.toast('Added to your calendar'); if (e.target.closest('[data-watch]')) ui.toast('The stream opens'); });
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.v { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.v-head { display: flex; align-items: center; gap: var(--sp-4); padding: 12px 24px; border-bottom: 1px solid var(--line); min-height: 60px; }
+.v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.v-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; gap: 10px; min-height: 52px; } .v-head h1 { font-size: 16px; line-height: 24px; } }
+.r { flex: 1; display: grid; grid-template-columns: 240px minmax(0, 1fr) 400px; min-height: 0; } .names { padding: 16px 12px; border-right: 1px solid var(--line); display: grid; gap: 2px; align-content: start; } .names button { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .names button:hover { background: var(--wash-1); } .names button[aria-current] { background: var(--wash-accent); font-weight: 600; } .names span:last-child { color: var(--text-muted); font-weight: 400; }
+.mid { padding: 24px 32px 32px; min-width: 0; } .mid h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; } .rowhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; } .rowhead .ui-btn { margin-left: auto; }
+.t { width: 100%; border-collapse: collapse; } .t td { border-top: 1px solid var(--line); padding: 11px 8px; vertical-align: middle; font-size: 14px; line-height: 20px; } .t td:first-child { width: 72px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; } .t tr.hit td { background: var(--text); color: var(--surface); } .t tr.run td { background: var(--surface-2); } .t tr.gone td { color: var(--text-muted); text-decoration: line-through; } .t .ed { display: flex; gap: 8px; align-items: center; } .t .ed > .ui-input { flex: 1; min-width: 0; } .t .ed .ui-stepper { flex: none; width: 116px; }
+.res { border-left: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; } .die { width: 132px; height: 132px; display: block; margin: 4px auto; } .die polygon { fill: var(--primary); } .die path { fill: none; stroke: var(--on-primary); stroke-width: 1.500; opacity: .45; } .die text { fill: var(--on-primary); font: 700 34px var(--font-ui); text-anchor: middle; font-variant-numeric: tabular-nums; } .res .out { font-size: 22px; line-height: 30px; font-weight: 600; margin: 0; text-wrap: pretty; } .sub { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); } .sub small { display: block; font-size: 13px; color: var(--text-muted); } .roll.on .die { animation: tum .45s var(--ease-out); } @keyframes tum { from { transform: rotate(-200deg) scale(.7); } }
+.res .acts { display: grid; gap: 8px; } .past { margin: auto 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-muted); } .past li { display: flex; gap: 10px; padding: 4px 0; } .past b { width: 24px; color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 1080px) { .r { display: flex; flex-direction: column; } .names { display: flex; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; } .names button { white-space: nowrap; min-height: 44px; align-items: center; } .names span:last-child { display: none; } .mid { padding: 20px 16px 28px; order: 3; } .res { border: 0; border-bottom: 1px solid var(--line); padding: 16px; display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 8px 16px; } .die { width: 88px; height: 88px; } .res .out { font-size: 18px; line-height: 25px; } .sub, .res .acts, .past { grid-column: 1 / -1; } .past { display: none; } .t .ed { flex-wrap: wrap; } .t .ed > .ui-btn { margin-left: auto; } .t .ed > .ui-input { flex: 1 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .roll.on .die { animation: none; } }
+</style>
+</head>
+<body>
+<main class="v"><header class="v-head"><h1>Random tables</h1></header>
+  <div class="r"><nav class="names" id="names" aria-label="Tables"></nav><section class="mid"><div class="rowhead"><h2 id="nm"></h2><button class="ui-btn" id="edit" data-ui-press aria-pressed="false"><i data-ui-icon="edit"></i><span>Edit</span></button></div><table class="t" id="tab"><tbody></tbody></table><p id="add" hidden><button class="ui-btn"><i data-ui-icon="plus"></i>Add a line</button></p></section><section class="res" id="res" aria-label="Result"></section></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const d = (n) => 1 + Math.floor(Math.random() * n), sum = (l) => l.reduce((a, b) => a + b, 0), sign = (n) => (n < 0 ? '−' + -n : '+' + n);
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* each line: how many numbers it gets, the text, and a table to roll on next */
+const TABLES = [
+  { id: 'road', n: 'On the forest road', l: [[4, 'Nothing. Only the wind and your own steps.'], [3, 'A broken cart blocks the way.', 'crate'], [3, 'Fog comes up. Everyone sees 6 metres.'], [3, 'A merchant asks if he may walk with you.', 'name'], [2, 'Two wolves follow you, but keep their distance.'], [2, 'The bridge is out. The river is knee-deep and fast.'], [2, 'Three bandits step out from behind the trees.'], [1, 'The road is not on your map, and it was not there yesterday.']] },
+  { id: 'crate', n: 'What is in the crate', l: [[4, 'Sacks of flour'], [3, 'Ten candles and a tinderbox'], [2, 'A sleeping cat'], [2, '30 silver coins in a boot'], [1, 'A letter with your name on it']] },
+  { id: 'name', n: 'Names for a stranger', l: [[2, 'Harlan Mott'], [2, 'Della Quince'], [2, 'Bram Oakes'], [2, 'Ottilie Varga'], [2, 'Small Pete']] },
+  { id: 'sky', n: 'Weather today', l: [[3, 'Dry and clear'], [2, 'Rain until noon'], [1, 'A storm by evening']] },
+];
+let cur = 'road', now = null, edit = false, noRep = false, busy = 0; const gone = {}, past = [];
+const tab = (id) => TABLES.find((t) => t.id === id), size = (t) => sum(t.l.map((l) => l[0])), spans = (t) => { let a = 1; return t.l.map((l) => { const s = [a, a + l[0] - 1]; a += l[0]; return s; }); }, span = ([a, b]) => (a === b ? `${a}` : `${a}–${b}`), rowOf = (t, n) => spans(t).findIndex(([a, b]) => n >= a && n <= b);
+function names() { $('#names').innerHTML = TABLES.map((t) => `<button type="button" data-id="${t.id}" ${t.id === cur ? 'aria-current="true"' : ''}><span>${t.n}</span><span>d${size(t)}</span></button>`).join(''); }
+function rows() {
+  const t = tab(cur), s = spans(t), hit = now?.id === cur ? now.i : -1; $('#nm').textContent = t.n; $('#add').hidden = !edit;
+  $('#tab tbody').innerHTML = t.l.map((l, i) => `<tr data-i="${i}" class="${i === hit && !edit ? 'hit' : gone[cur]?.has(i) ? 'gone' : ''}"><td>${span(s[i])}</td><td>${edit ? `<div class="ed"><input class="ui-input" data-t="${i}" aria-label="Text of line ${i + 1}" value="${ui.escape(l[1])}"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-w="-1" aria-label="Less likely">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="1" max="20" value="${l[0]}" data-n="${i}" aria-label="How many numbers"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-w="1" aria-label="More likely">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="Delete line ${i + 1}">${ui.icon('trash')}</button></div>` : ui.escape(l[1])}</td></tr>`).join('');
+}
+const relabel = () => { const t = tab(cur), s = spans(t); $$('#tab tr').forEach((r, i) => { r.cells[0].textContent = span(s[i]); }); names(); $('.die text').textContent = now ? now.n : `d${size(t)}`; const b = $('[data-do="roll"] span'); if (b) b.textContent = `Roll d${size(t)}`; };
+function res() {
+  const t = tab(cur), f = $('#res').contains(document.activeElement), left = t.l.length - (gone[cur]?.size || 0);
+  $('#res').className = 'res roll'; $('#res').innerHTML = `<svg class="die" viewBox="0 0 100 100" role="img" aria-label="${now ? now.n : 'Not rolled yet'}"><polygon points="50,3 91,26.500 91,73.500 50,97 9,73.500 9,26.500"/><path d="M50 22 78 70H22zM50 3v19M91 26.500 50 22 9 26.500M22 70 9 26.500M78 70 91 26.500M22 70l28 27 28-27M9 73.500 22 70M91 73.500 78 70"/><text x="50" y="${now ? 65 : 63}" ${now ? '' : 'style="font-size:22px"'}>${now ? now.n : 'd' + size(t)}</text></svg>
+  ${now ? `<p class="out" aria-live="polite">${ui.escape(now.text)}</p>${now.sub ? `<p class="sub"><small>${now.sub.table}, rolled ${now.sub.n}</small>${ui.escape(now.sub.text)}</p>` : ''}` : `<p class="ui-muted" style="margin:0">Only you see the result until you show it.</p>`}
+  <div class="acts">${now ? now.shown ? `<button class="ui-btn ui-btn--done ui-btn--lg" aria-disabled="true">${ui.icon('check')}Players see it</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="show">Show to players</button>` : ''}<button class="ui-btn ui-btn--lg ${now ? '' : 'ui-btn--primary'}" data-do="roll" ${left ? '' : 'disabled'}><span>${now ? 'Roll again' : `Roll d${size(t)}`}</span></button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rep" ${noRep ? 'checked' : ''}><span>Do not repeat a line</span></label>${left ? '' : `<p style="margin:0">Every line has come up. <button class="ui-link" data-do="reset">Put them all back</button></p>`}</div>
+  ${past.length ? `<ol class="past" aria-label="Rolled before">${past.slice(-4).reverse().map((p) => `<li><b>${p.n}</b><span>${ui.escape(p.text)}</span></li>`).join('')}</ol>` : ''}`;
+  if (f) $('[data-do="show"], [data-do="roll"]', $('#res'))?.focus();
+}
+function pull(t) { const g = noRep ? gone[t.id] : null; let n; do n = d(size(t)); while (g?.has(rowOf(t, n))); return n; }
+function roll() {
+  if (busy) return; const t = tab(cur); if (now) past.push(now); const n = pull(t), i = rowOf(t, n), l = t.l[i]; if (edit) setEdit(false);
+  const end = () => { busy = 0; if (noRep) (gone[cur] ??= new Set()).add(i); const s = l[2] && tab(l[2]), m = s && d(size(s)); now = { id: cur, i, n, text: l[1], sub: s ? { table: s.n, n: m, text: s.l[rowOf(s, m)][1] } : null }; rows(); res(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
+  busy = 1; $('#res').classList.add('on'); let k = 0; const tr = $$('#tab tr'); tr.forEach((r) => r.classList.remove('hit')); const tick = setInterval(() => { tr.forEach((r) => r.classList.remove('run')); if (k++ > 7) { clearInterval(tick); end(); } else { tr[d(tr.length) - 1].classList.add('run'); $('.die text').textContent = d(size(t)); } }, 60);
+}
+function setEdit(on) { edit = on; $('#edit').setAttribute('aria-pressed', on); $('#edit span').textContent = on ? 'Done' : 'Edit'; rows(); }
+$('#res').addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do; if (k === 'roll') roll(); if (k === 'show') { now.shown = true; res(); } if (k === 'reset') { delete gone[cur]; rows(); res(); } });
+$('#res').addEventListener('change', (e) => { if (e.target.id === 'rep') { noRep = e.target.checked; if (!noRep) delete gone[cur]; else if (now?.id === cur) gone[cur] = new Set([now.i]); rows(); res(); $('#rep').focus(); } });
+$('#names').addEventListener('click', (e) => { const id = e.target.closest('button')?.dataset.id; if (!id || busy) return; cur = id; now = null; names(); rows(); res(); $(`#names [data-id="${id}"]`).focus(); });
+$('#edit').addEventListener('click', () => setEdit(!edit)); $('#edit').removeAttribute('data-ui-press');
+$('#tab').addEventListener('input', (e) => { const t = tab(cur), i = e.target.dataset; if (i.t) t.l[i.t][1] = e.target.value; if (i.n && +e.target.value > 0) { t.l[i.n][0] = Math.min(20, +e.target.value); now = null; relabel(); } });
+$('#tab').addEventListener('click', (e) => { const w = e.target.closest('[data-w]'), x = e.target.closest('[data-del]'), t = tab(cur); if (w) { const f = $('input', w.parentNode); f.value = Math.max(1, Math.min(20, +f.value + +w.dataset.w)); f.dispatchEvent(new Event('input', { bubbles: true })); } if (x && t.l.length > 1) { const [o] = t.l.splice(+x.dataset.del, 1), at = +x.dataset.del; now = null; delete gone[cur]; rows(); names(); res(); $(`[data-del="${Math.min(at, t.l.length - 1)}"]`).focus(); ui.toast('Line deleted', { action: 'Undo', onAction() { t.l.splice(at, 0, o); rows(); names(); res(); } }); } });
+$('#add button').addEventListener('click', () => { const t = tab(cur); t.l.push([1, '']); now = null; rows(); names(); res(); $(`[data-t="${t.l.length - 1}"]`).focus(); });
+if (ui.state !== 'not-rolled' && ui.state !== 'edit') { now = { id: 'road', i: 1, n: 6, text: TABLES[0].l[1][1], sub: { table: 'What is in the crate', n: 9, text: 'A sleeping cat' } }; past.push({ n: 3, text: TABLES[0].l[0][1] }); }
+if (ui.state === 'shown') now.shown = true; if (ui.state === 'no-repeats') { noRep = true; gone.road = new Set([0, 1, 4]); } if (ui.state === 'edit') setEdit(true); names(); rows(); res();
+</script>
+</body>
+</html>

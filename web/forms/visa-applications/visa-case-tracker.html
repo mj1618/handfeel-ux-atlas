@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa case tracker with steps and receipt numbers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ol, ul { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 72px; align-items: start; }
+.main { display: grid; gap: 32px; } .head { display: grid; gap: 8px; } .head h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .head .lead { font-size: var(--fs-16); line-height: 24px; max-width: 56ch; } .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.ui-timeline { font-size: var(--fs-16); line-height: 24px; } .ui-timeline > li { padding-left: 36px; padding-bottom: 22px; } .ui-timeline > li::before { width: 14px; height: 14px; top: 5px; } .ui-timeline > li::after { left: 11px; top: 23px; } .ui-timeline time, .ui-timeline p { font-size: var(--fs-14); line-height: 20px; } .ui-timeline p { max-width: 52ch; } .ui-timeline .is-now b { font-weight: 600; }
+.wait { max-width: 340px; margin-top: 10px; display: grid; gap: 6px; } .wait p { color: var(--text-muted); font-size: var(--fs-13); }
+.side { display: grid; gap: 12px; } .side h2 { font-size: var(--fs-16); line-height: 24px; } .nums { list-style: none; padding: 0; border-top: 1px solid var(--line); } .nums li { border-bottom: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; } .nums small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .nums b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.end { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 32px; gap: 32px; } .head h1 { font-size: 26px; line-height: 34px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="main"><div class="head" role="status"><p class="ui-muted">Averland visitor visa, Priya Raghunathan</p><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><div class="acts" id="acts"></div></div><ol class="ui-timeline" id="line" aria-label="Steps of this case"></ol></div>
+<aside class="side"><h2>Your numbers</h2><ul class="nums" id="nums"></ul><p class="ui-small ui-muted">Questions? Give the case number: <a class="ui-link" href="mailto:help@visas-averland.example">help@visas-averland.example</a></p></aside>
+<p class="end">Averland is an invented country. Its fees, times and rules are examples.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="up"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send your bank statements</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>October, November and December, with your name on each page. PDF from your bank.</p><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b id="dt">Drop the files here</b><span>or choose them</span><input type="file" multiple aria-label="Choose bank statements"></label><p class="ui-small">Nothing at hand? <button class="ui-link" type="button" id="smp">Use the sample file</button></p><p class="ui-error" id="ue" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Add the statements first</span></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="send">Send to the office</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="move"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Move the interview</h2></div><div class="ui-dialog__body"><fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend>Melbourne, free times</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="Mon 18 January, 10:20 am" checked><span>Mon 18 January, 10:20 am</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="Tue 19 January, 3:20 pm"><span>Tue 19 January, 3:20 pm</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="Thu 21 January, 2:00 pm"><span>Thu 21 January, 2:00 pm</span></label></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep my time</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Move it</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), btn = (t, o = '', p) => `<button class="ui-btn ui-btn--lg${p ? ' ui-btn--primary' : ''}" ${o}>${t}</button>`;
+let slot, file, cur;
+// steps: [title, time, note, bar: [value, from, to, words]]
+const REC = ['Received and paid', 'Mon 7 December'], INT = ['Interview and fingerprints', 'Thu 17 December, Melbourne'], DEC = ['Decision by email', 'About 18 January to 5 February'], BACK = ['Visa to your account', 'The day after the decision'];
+const NUM = [['Case', 'AVL 2612 40718'], ['Payment receipt, $125.00', 'PAY 8820 1146'], ['Fingerprint receipt', 'BIO 3307 5521']];
+const S = {
+  default: () => ['The office is waiting for you', 'Send your last 3 bank statements by Mon 11 January. Your case stands still until then.', btn('Send bank statements', 'data-ui-dialog="up"', 1) + btn('Ask for more time', 'id="time"'), [REC, INT, ['Checks', 'Stopped since Tue 22 December', 'The officer needs to see how the trip is paid for.'], DEC, BACK], 2, 3],
+  'nothing-to-do': () => ['Nothing for you to do now', 'The office is checking your case. You should hear between 18 January and 5 February.', '', [REC, INT, ['Checks', 'Since Tue 22 December', '', [1, 6, 'Week 1. Usually takes 4 to 6']], DEC, BACK], 2, 3],
+  'statements-sent': () => ['Sent. The office has it now', 'Somebody looks at your statements within about 5 working days. Nothing for you to do.', '', [REC, INT, ['Checks', 'Going on again since today', 'Statements received today.', [1, 6, 'Week 1. Usually takes 4 to 6']], DEC, BACK], 2, 3],
+  'interview-booked': () => [`Your interview is on ${slot}`, 'Melbourne office, 200 Collins Street. Bring your passport and the case number. It takes about 15 minutes.', btn('Move it', 'data-ui-dialog="move"'), [['Received and paid', 'Mon 28 December'], ['Interview and fingerprints', slot], ['Checks', 'Usually 4 to 6 weeks'], ['Decision by email', 'About 15 February to 5 March'], BACK], 1, 2],
+  'longer-than-usual': () => ['This takes longer than usual', 'Most cases like yours are checked in 6 weeks. Yours is in week 9. That alone says nothing about the decision.', btn('Ask the office', 'id="asko"', 1), [['Received and paid', 'Mon 12 October'], ['Interview and fingerprints', 'Wed 21 October, Melbourne'], ['Checks', 'Since Mon 26 October', '', [9, 6, 'Week 9. Usually takes 4 to 6']], ['Decision by email', 'No date yet'], BACK], 2, 3],
+  granted: () => ['Your visa is granted', 'For 8 to 29 March 2027, one entry. Show the visa with your passport at the border.', btn('Download the visa', 'id="dl"', 1), [REC, INT, ['Checks', 'Finished Tue 22 December'], ['Granted', 'Today, 9:14 am'], ['Visa in your account', 'Today, 9:14 am']], 9, 3],
+  refused: () => ['Your visa was refused', 'The office could not see how the trip is paid for. You can ask for a second look until Mon 25 January, or apply again at any time.', btn('Ask for a second look', 'id="again"', 1) + btn('Read the letter', 'id="let"'), [REC, INT, ['Checks', 'Finished Tue 22 December'], ['Refused', 'Today, 9:14 am'], ['Second look, if you ask for it', 'Usually 4 weeks']], 4, 3, 1],
+};
+function draw(k, focus) {
+  cur = k; const [h, l, a, steps, now, n, off] = S[k](); $('h').textContent = h; $('lead').textContent = l; $('acts').innerHTML = a; $('acts').hidden = !a;
+  $('line').innerHTML = steps.map((s, i) => { const c = i < now ? 'is-done' : i === now && !off ? 'is-now' : 'is-next', w = s[3]; return `<li class="${c}"${c === 'is-now' ? ' aria-current="step"' : ''}>${c === 'is-now' ? `<b>${s[0]}</b>` : `<span>${s[0]}</span>`}<time>${s[1]}</time>${s[2] ? `<p>${s[2]}</p>` : ''}${w ? `<div class="wait"><progress class="ui-progress${w[0] > w[1] ? ' ui-progress--warn' : ''}" max="${Math.max(w[0], w[1])}" value="${w[0]}" aria-label="Weeks in checks"></progress><p>${w[2]}</p></div>` : ''}</li>`; }).join('');
+  $('nums').innerHTML = NUM.slice(0, n).map(x => `<li><span><small>${x[0]}</small><b>${x[1]}</b></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${x[1].replace(/ /g, '')}" aria-label="Copy ${x[0].split(',')[0].toLowerCase()} number">Copy</button></li>`).join('');
+  if (focus) $('h').focus();
+}
+const have = n => { file = n; $('dt').textContent = n; $('ue').hidden = true; };
+$('drop').addEventListener('ui:files', e => { const f = e.detail.files; if (f.length) have(f.length > 1 ? `${f.length} files chosen` : f[0].name); }); $('smp').onclick = () => { have('statements-oct-to-dec.pdf'); $('send').focus(); };
+$('send').onclick = () => { if (!file) return $('ue').hidden = false; ui.close('up'); setTimeout(() => draw('statements-sent', true)); };
+$('move').addEventListener('close', () => { if ($('move').returnValue === 'yes') { $('move').returnValue = ''; slot = document.querySelector('[name=s]:checked').value; draw('interview-booked', true); ui.toast('Interview moved'); } });
+$('acts').onclick = e => { const b = e.target.closest('button[id]'); if (!b) return; const done = (t, m) => { b.textContent = t; b.setAttribute('aria-disabled', 'true'); b.classList.add('ui-btn--done'); b.classList.remove('ui-btn--primary'); ui.toast(m); }; if (b.getAttribute('aria-disabled')) return;
+  ({ time: () => { $('lead').textContent = 'You asked for 14 more days, until Mon 25 January. The office answers within 2 working days. Until then, 11 January still counts.'; done('Asked for more time', 'Request sent'); }, asko: () => done('Question sent today', 'The office answers within 10 working days'), again: () => done('Second look asked for', 'You hear by email in about 4 weeks'), dl: () => done('Visa downloaded', 'averland-visa-40718.pdf saved'), let: () => ui.toast('The letter opens as a PDF') })[b.id](); };
+document.addEventListener('ui:state', () => { slot = 'Thu 14 January, 9:20 am'; file = ''; draw(S[ui.state] ? ui.state : 'default'); });
+</script>
+</body>
+</html>

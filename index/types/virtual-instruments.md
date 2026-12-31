@@ -81,6 +81,6 @@ The waves of two songs lie on each other. Push one until the beats meet. Best fo
 
 ## Often used with it
 
-[Beat and song makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md), [Sound levels and mixers](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md)
+[Beat and song makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md), [Music libraries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md), [Sound levels and mixers](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-levels.md), [Synthesisers and sound effects](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=virtual-instruments. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments.json

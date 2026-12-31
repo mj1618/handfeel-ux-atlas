@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate and flip the canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 72px; flex-wrap: wrap; gap: 12px 24px; }
+  .sheet { position: relative; min-width: 0; }
+  .art { display: block; width: 100%; height: 520px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dots { display: flex; gap: 2px; }
+  .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .dot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-press); }
+  .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); }
+    .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .ed__top { padding: 8px 8px 8px 16px; } .ed__foot { padding: 12px 16px; }
+    .art { height: min(560px, 64vh); }
+  }
+  @media (max-width: 639px), (pointer: coarse) { .dot { width: 44px; height: 44px; } .dot::before { width: 26px; height: 26px; } }
+  .art { background: var(--surface-2); height: 560px; }
+  .dial { position: absolute; right: 24px; bottom: 24px; width: 168px; height: 168px; border-radius: 50%; touch-action: none; cursor: grab; background: var(--surface-float); box-shadow: var(--shadow); outline-offset: 3px; }
+  .dial:active { cursor: grabbing; } .dial:focus-visible { outline: 3px solid var(--accent); }
+  .dial svg { display: block; width: 100%; height: 100%; } .dial .t { stroke: var(--line-field); stroke-width: 1.5; } .dial .t.big { stroke: var(--text); stroke-width: 2.5; }
+  .dial .page { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .dial .grip { fill: var(--accent); }
+  .dial b { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .said { position: absolute; left: 16px; top: 16px; margin: 0; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); pointer-events: none; } .said[hidden] { display: none; }
+  @media (max-width: 859px) { .ed__foot .ui-kbd { display: none; } .art { height: min(480px, 56vh); } .dial { position: relative; right: auto; bottom: auto; margin: 16px auto 0; box-shadow: none; border: 1px solid var(--line); width: 176px; height: 176px; } .ed__foot { border: 0; justify-content: center; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Rotate and flip the canvas</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+  <div class="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet to draw on" aria-describedby="keys"></canvas>
+    <p class="said" id="said" hidden>Mirrored view</p>
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Turn the canvas" aria-valuemin="-180" aria-valuemax="180"><svg viewBox="-84 -84 168 168" aria-hidden="true" id="face"></svg><b id="deg"></b></div></div>
+  <footer class="ed__foot">
+    <button class="ui-btn ui-btn--toggle" id="flip" type="button" aria-pressed="false" data-ui-key="m"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3v14M7.5 5.5v9H2.5zM12.5 5.5v9h5z"/></svg>Flip to check<kbd class="ui-kbd">M</kbd></button>
+    <button class="ui-btn" id="up" type="button" data-ui-key="0">Upright<kbd class="ui-kbd">0</kbd></button>
+  </footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pen, with Shift faster. Space puts it down and lifts it. The bracket keys turn the canvas by 15 degrees, M flips it, 0 puts it upright. Hold R and drag to turn it by hand.</p>
+</main>
+<script>
+/* ---- a small sheet to draw on: strokes are lists of points, so they can be drawn again at any size, mirrored or turned ---- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+/* The sheet is paper in every theme, so ink and guides keep their colours. */
+const tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, PAPER = [252, 250, 246], GUIDE = [0, 104, 160], HAND = [150, 143, 134], WARM = [196, 74, 40];
+const INK = { Black: [40, 38, 36], Green: [62, 108, 78], Clay: [178, 92, 62], Blue: [44, 92, 132], Yellow: [222, 164, 58] };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/* A soft curve through a few points. Used for the drawings that are already there. */
+function curve(list, step = 3) {
+  const p = list.map(([x, y]) => ({ x, y })), out = []; if (p.length < 2) return p; const at = (i) => p[clamp(i, 0, p.length - 1)];
+  for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [at(i - 1), p[i], p[i + 1], at(i + 2)], n = Math.max(2, Math.round(dist(b, c) / step));
+    for (let j = 0; j < n; j++) { const t = j / n, h = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); out.push({ x: h('x'), y: h('y') }); } }
+  out.push(p.at(-1)); return out;
+}
+/* Thinner where a stroke starts and ends, as a brush pen does. */
+const taper = (pts, w, a = 0.35) => pts.map((p, i) => ({ ...p, w: w * (a + (1 - a) * Math.min(1, Math.sin(Math.PI * clamp((i + 1) / (pts.length + 1), 0, 1)) * 1.6)) }));
+const line = (list, ink = 'Black', w = 3, a) => ({ ink, pts: taper(curve(list), w, a) });
+const area = (list, ink, a = 1) => ({ ink, area: true, a, pts: curve([...list, list[0]]) });
+const poly = (list, ink, a = 1) => ({ ink, area: true, a, pts: list.map(([x, y]) => ({ x, y })) });
+const turnAt = (x, y, ang) => (u, v) => [x + Math.cos(ang) * u - Math.sin(ang) * v, y + Math.sin(ang) * u + Math.cos(ang) * v];
+/* A leaf from its foot (x, y), as a tinted shape, an outline and a middle line. */
+function leaf(x, y, deg, len, wide, w = 2.6, ink = 'Green') {
+  const T = turnAt(x, y, deg * Math.PI / 180), side = (s) => [[0, 0], [len * 0.22, s * wide * 0.42], [len * 0.52, s * wide * 0.5], [len * 0.82, s * wide * 0.26], [len, 0]].map(([u, v]) => T(u, v));
+  return [area([...side(-1), ...side(1).reverse().slice(1, -1)], ink, 0.26), line(side(-1), 'Black', w), line(side(1), 'Black', w), line([T(0, 0), T(len * 0.45, wide * 0.02), T(len * 0.86, 0)], 'Black', w * 0.7)];
+}
+/* o: box [w, h] that must be in view, back(ctx) under the ink, over(ctx) above it, grab(point, event) for handles, start / draw / stop to change what a stroke does */
+function sheet(o) {
+  const art = $('#art'), g = art.getContext('2d'), base = document.createElement('canvas'), b = base.getContext('2d');
+  const P = { art, items: [], ahead: [], live: null, pen: null, ink: 'Black', w: 4, fingers: new Map(), m: [1, 0, 0, 1, 0, 0], W: 1, H: 1, keys: false };
+  let dpr = 1, raf = 0, dirty = true, held = null;
+  const put = (c) => { const m = P.m; c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }; P.k = () => Math.hypot(P.m[0], P.m[1]);
+  P.toScreen = (p, m = P.m) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+  P.toSheet = (p, m = P.m) => { const d = m[0] * m[3] - m[1] * m[2], x = p.x - m[4], y = p.y - m[5]; return { x: (m[3] * x - m[2] * y) / d, y: (m[0] * y - m[1] * x) / d }; };
+  P.fit = () => { const k = Math.min(P.W / o.box[0], P.H / o.box[1]); return [k, 0, 0, k, (P.W - o.box[0] * k) / 2, (P.H - o.box[1] * k) / 2]; };
+  P.path = (c, s, m) => {
+    const go = () => { const p = s.pts; if (!p.length) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = tone(s.rgb || INK[s.ink], s.a ?? 1);
+      if (s.area) { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.fill(); return; }
+      if (p.length === 1) { c.beginPath(); c.arc(p[0].x, p[0].y, (p[0].w || P.w) / 2, 0, TAU); c.fill(); return; }
+      let w = -1; for (let i = 1; i < p.length; i++) { const v = Math.max(0.4, Math.round(((p[i].w || P.w) + (p[i - 1].w || P.w)) * 2) / 4); if (v !== w) { if (w > 0) c.stroke(); w = v; c.lineWidth = v; c.beginPath(); c.moveTo(p[i - 1].x, p[i - 1].y); } c.lineTo(p[i].x, p[i].y); } c.stroke(); };
+    for (const t of m || s.copies || [null]) { c.save(); if (t) c.transform(...t); go(); c.restore(); }
+  };
+  const paint = () => {
+    raf = 0; if (!P.W) return;
+    if (dirty) { dirty = false; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, base.width, base.height); put(b); o.back?.(b); P.items.forEach((s) => (o.item || P.path)(b, s)); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.drawImage(base, 0, 0); put(g); if (P.live) (o.item || P.path)(g, P.live); o.over?.(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); o.top?.(g);
+    $('#undo').disabled = !P.items.length; $('#redo').disabled = !P.ahead.length; $('#clear').disabled = !P.items.length;
+  };
+  P.ask = (all) => { if (all) dirty = true; if (!raf) raf = requestAnimationFrame(paint); };
+  P.size = () => { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); P.W = r.width; P.H = r.height; base.width = art.width = Math.round(r.width * dpr); base.height = art.height = Math.round(r.height * dpr); P.m = P.fit(); o.sized?.(); P.ask(true); };
+  P.set = (list) => { P.items = list; P.ahead = []; P.live = null; P.ask(true); };
+  const spot = (e) => { const r = art.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* a quick hand makes a thinner line; a stylus says how hard it is pressed */
+  let wide = 0; const width = (p, last, e) => { const want = e?.pointerType === 'pen' && e.pressure ? 0.4 + e.pressure : last ? clamp(1.12 - dist(p, last) * P.k() / 60, 0.55, 1.12) : 0.7; wide = last ? wide + (want - wide) * 0.25 : want; return P.w * wide; };
+  P.begin = (p, e) => { P.live = { ink: P.ink, rgb: P.rgb, pts: [{ ...p, w: width(p, null, e) }], ...(o.start?.(p, e) || {}) }; P.ahead = []; P.ask(); };
+  P.go = (p, e) => { if (!P.live) return; if (o.draw) o.draw(P.live, p, e, width); else { const a = P.live.pts.at(-1); if (dist(a, p) * P.k() > 1.2) P.live.pts.push({ ...p, w: width(p, a, e) }); } P.ask(); };
+  P.end = () => { if (!P.live) return; const s = P.live; P.live = null; if (o.stop?.(s) !== false) { P.items.push(s); if (!dirty) { put(b); (o.item || P.path)(b, s); } } P.ask(); o.changed?.(); };
+  art.addEventListener('pointerdown', (e) => { if (e.button) return; const s = spot(e); P.keys = false; P.fingers.set(e.pointerId, s); art.setPointerCapture(e.pointerId);
+    if (P.fingers.size > 1) { if (o.two) { P.live = null; held = null; o.two('start'); } return; }
+    P.pen = P.toSheet(s); held = o.grab?.(s, e) || null; if (!held) P.begin(P.pen, e); P.ask(); });
+  art.addEventListener('pointermove', (e) => { const s = spot(e); if (P.fingers.has(e.pointerId)) P.fingers.set(e.pointerId, s); if (P.fingers.size > 1) { o.two?.('move'); return; }
+    if (held) { P.pen = P.toSheet(s); held.move(s, e); P.ask(); return; }
+    if (P.live && !P.keys) { const all = e.getCoalescedEvents?.() || []; (all.length ? all : [e]).forEach((x) => { P.pen = P.toSheet(spot(x)); P.go(P.pen, x); }); } else if (e.pointerType !== 'touch') { P.keys = false; P.pen = P.toSheet(s); o.hover?.(P.pen, s); art.style.cursor = o.cursor?.(s) || ''; P.ask(); } });
+  const lift = (e) => { const many = P.fingers.size > 1; P.fingers.delete(e.pointerId); if (many) { if (P.fingers.size < 2) o.two?.('end'); return; } if (held) { held.up?.(); held = null; } else if (!P.keys) P.end(); if (e.pointerType === 'touch') { P.pen = null; o.gone?.(); } P.ask(); };
+  art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { if (!P.live && !held) { P.pen = null; o.gone?.(); P.ask(); } });
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (o.key?.(e)) { e.preventDefault(); P.ask(); return; } const d = WAY[e.key];
+    if (d) { e.preventDefault(); const n = e.shiftKey ? 20 : 6, s = P.toScreen(P.pen || P.toSheet({ x: P.W / 2, y: P.H / 2 })), q = P.toSheet({ x: clamp(s.x + d[0] * n, 0, P.W), y: clamp(s.y + d[1] * n, 0, P.H) }); P.pen = q; P.keys = true; if (P.live) P.go(q); else o.hover?.(q, P.toScreen(q)); P.ask(); }
+    if (e.key === ' ') { e.preventDefault(); P.keys = true; P.pen ||= P.toSheet({ x: P.W / 2, y: P.H / 2 }); if (P.live) { P.end(); ui.say('Pen up'); } else { P.begin(P.pen); ui.say('Pen down'); } } });
+  art.addEventListener('blur', () => { if (P.keys) { P.end(); P.keys = false; P.pen = null; P.ask(); } });
+  P.dot = (c) => { if (!P.keys || !P.pen) return; const s = P.toScreen(P.pen); c.beginPath(); c.arc(s.x, s.y, 7, 0, TAU); c.lineWidth = 2; c.strokeStyle = tone(GUIDE); c.stroke(); };
+  $('#undo').onclick = () => { if (P.live) return; const s = P.items.pop(); if (s) { P.ahead.push(s); P.ask(true); o.changed?.(); } }; $('#redo').onclick = () => { const s = P.ahead.pop(); if (s) { P.items.push(s); P.ask(true); o.changed?.(); } };
+  $('#clear').onclick = () => { const was = P.items; P.set([]); o.changed?.(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { P.set([...was, ...P.items]); o.changed?.(); } }); };
+  new ResizeObserver(P.size).observe(art); return P;
+}
+/* a round handle that keeps its size on the screen */
+const knob = (c, p, on, r = 9) => { c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fillStyle = tone(on ? GUIDE : [255, 255, 255]); c.fill(); c.lineWidth = 2.5; c.strokeStyle = tone(on ? [255, 255, 255] : GUIDE); c.stroke(); };
+const inks = (P, list = Object.keys(INK)) => { const el = $('#inks'); el.innerHTML = list.map((n) => `<button class="dot" type="button" aria-label="${n}" aria-pressed="${n === P.ink}" style="--dot:${tone(INK[n])}"></button>`).join(''); el.onclick = (e) => { const d = e.target.closest('.dot'); if (!d) return; P.ink = d.getAttribute('aria-label'); [...el.children].forEach((x) => x.setAttribute('aria-pressed', x === d)); }; };
+/* ---- this option ---- */
+let turn = 0, flipped = false, hold = false, go = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, norm = (d) => ((d + 180) % 360 + 360) % 360 - 180;
+const PW = 460, PH = 420; /* the paper */
+const view = () => { const k = Math.min(P.W / 600, P.H / 590), a = turn * Math.PI / 180, f = flipped ? -1 : 1, c = Math.cos(a) * k, s = Math.sin(a) * k; /* flipped last, so left and right change places on the screen */
+  const m = [c * f, s, -s * f, c]; P.m = [...m, P.W / 2 - m[0] * PW / 2 - m[2] * PH / 2, P.H / 2 - m[1] * PW / 2 - m[3] * PH / 2]; };
+const angle = (s) => Math.atan2(s.y - P.H / 2, s.x - P.W / 2) * 180 / Math.PI;
+let pair = null; const fingers = () => { const [a, b] = [...P.fingers.values()]; return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; };
+const P = sheet({ box: [PW, PH], sized: view,
+  back(c) { c.save(); c.shadowColor = tone([0, 0, 0], 0.22); c.shadowBlur = 18; c.shadowOffsetY = 5; c.fillStyle = tone(PAPER); c.fillRect(0, 0, PW, PH); c.restore(); },
+  item(c, s) { c.save(); c.beginPath(); c.rect(0, 0, PW, PH); c.clip(); P.path(c, s); c.restore(); },
+  grab(s) { if (!hold) return null; let last = angle(s), raw = turn; return { move(q, e) { const a = angle(q); raw += norm(a - last) * (flipped ? -1 : 1); last = a; set(raw, e.shiftKey); } }; }, cursor: () => (hold ? 'grab' : ''),
+  two(w) { if (w === 'end') { pair = null; ui.say(said()); return; } const a = fingers(); if (w === 'start' || !pair) { pair = { a, raw: turn }; return; } pair.raw += norm(a - pair.a) * (flipped ? -1 : 1); pair.a = a; set(pair.raw); },
+  key(e) { if (e.code === 'BracketLeft' || e.code === 'BracketRight') { by(e.code === 'BracketLeft' ? -15 : 15); return true; } return e.key === 'r'; }, top: (c) => P.dot(c),
+}); P.w = 5;
+/* Near a quarter turn it catches, so upright is easy to find again. With Shift it goes in steps of 15. */
+function set(d, step) { const q = Math.round(d / 90) * 90; turn = norm(step ? Math.round(d / 15) * 15 : Math.abs(d - q) < 3 ? q : d); view(); show(); P.ask(true); }
+function glide(to) { cancelAnimationFrame(go); const a = turn, d = norm(to - a), t0 = performance.now(); if (calm) { set(to); return; } const f = (t) => { const k = Math.min(1, (t - t0) / 200), e = 1 - (1 - k) ** 3; turn = norm(k < 1 ? a + d * e : to); view(); show(); P.ask(true); if (k < 1) go = requestAnimationFrame(f); }; go = requestAnimationFrame(f); }
+let goal = 0; const by = (d) => { goal = norm(Math.round((turn + d) / 15) * 15); glide(goal); ui.say(`${goal} degrees`); };
+const said = () => `${Math.round(turn)} degrees${flipped ? ', mirrored' : ''}`;
+$('#face').innerHTML = Array.from({ length: 24 }, (_, i) => `<line class="t${i % 6 ? '' : ' big'}" y1="-76" y2="${i % 6 ? -70 : -66}" transform="rotate(${i * 15})"/>`).join('') + '<g id="hand"><path class="page" d="M-34-31h68v62h-68z"/><path class="grip" d="M0-62l9 15H-9z"/></g>';
+function show() { const d = Math.round(turn); $('#hand').setAttribute('transform', `rotate(${turn})`); $('#deg').textContent = `${String(d).replace('-', '−')}°`; const s = $('#dial'); s.setAttribute('aria-valuenow', d); s.setAttribute('aria-valuetext', `${d} degrees`); $('#flip').setAttribute('aria-pressed', flipped); $('#said').hidden = !flipped; $('#up').disabled = !d && !flipped; }
+{ const el = $('#dial'); let last = null, raw = 0; const a = (e) => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); last = a(e); raw = turn; cancelAnimationFrame(go); }); el.addEventListener('pointermove', (e) => { if (last === null) return; const n = a(e); raw += norm(n - last); last = n; set(raw, e.shiftKey); }); const off = () => { last = null; }; el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off);
+  el.addEventListener('dblclick', () => glide(0)); el.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -15, PageUp: 15 }[e.key]; if (d) { e.preventDefault(); set(norm(turn + d * (e.shiftKey ? 15 : 1) + (Math.abs(turn % 90) < 0.5 && Math.abs(d) === 1 && !e.shiftKey ? d * 2 : 0)), Math.abs(d) > 1 || e.shiftKey); } if (e.key === 'Home') { e.preventDefault(); glide(0); } }); }
+$('#flip').onclick = () => { flipped = !flipped; view(); show(); P.ask(true); ui.say(flipped ? 'Mirrored view' : 'Normal view'); };
+$('#up').onclick = () => { if (flipped) { flipped = false; view(); show(); } glide(0); ui.say('Upright'); };
+addEventListener('keydown', (e) => { if (e.key === 'r' && !e.metaKey && !e.ctrlKey) { hold = true; P.art.style.cursor = 'grab'; } }); addEventListener('keyup', (e) => { if (e.key === 'r') { hold = false; P.art.style.cursor = ''; } }); addEventListener('blur', () => { hold = false; });
+const PLANT = () => [poly([[166, 268], [294, 268], [290, 292], [280, 292], [262, 380], [198, 380], [180, 292], [170, 292]], 'Clay', 0.5), ...leaf(230, 264, -92, 214, 62), ...leaf(226, 268, -124, 176, 60), ...leaf(236, 268, -58, 170, 58), ...leaf(222, 270, -154, 142, 50), ...leaf(240, 270, -24, 150, 50), line([[164, 268], [296, 268]], 'Black', 5, 0.9), line([[164, 268], [168, 293]], 'Black', 5, 0.9), line([[296, 268], [292, 293]], 'Black', 5, 0.9), line([[168, 293], [292, 293]], 'Black', 5, 0.9), line([[179, 293], [198, 382]], 'Black', 5, 0.9), line([[281, 293], [262, 382]], 'Black', 5, 0.9), line([[198, 382], [262, 382]], 'Black', 5, 0.9), line([[70, 382], [198, 382]], 'Black', 3, 0.5), line([[262, 382], [396, 382]], 'Black', 3, 0.5)];
+document.addEventListener('ui:state', () => { const st = ui.state; turn = { upright: 0, quarter: 90, mirrored: 0 }[st] ?? -28; flipped = st === 'mirrored'; P.set(PLANT()); if (P.W) view(); show(); });
+</script>
+</body>
+</html>

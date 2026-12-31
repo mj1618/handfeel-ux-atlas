@@ -81,4 +81,5 @@ Lists stand one below the other. The bar with the sentence and the buttons is fi
 - [Tournament match lobby](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/tournament-match-lobby.md): Two teams check in, take out maps in turns, play and report the score.
 - [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md): Get into the right call on time, with working sound and picture, and share the right thing.
 - Alternative to [Join with a room code](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/join-with-code.md): The big screen shows a short code. Players type it on their phone and appear.
+- Alternative to [Invite friends to your game](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/invite-friends.md) in Playing a game with friends: Free places on top, Invite beside each friend, and the answer comes in the same row.
 - Alternative to [Match found: accept in time (ready check)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/match-found-accept.md): A ring counts down 12 seconds. Accept, and see who else has.

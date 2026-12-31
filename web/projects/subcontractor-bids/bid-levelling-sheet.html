@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid levelling sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; } .head { display: grid; gap: 4px; min-width: 0; flex: 1 1 320px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wrapany { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .wrap { max-width: 1160px; } .lv { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .lv th, .lv td { height: 44px; padding: 0 12px; border-top: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); } .lv tr > :first-child { text-align: left; padding-left: 0; } .lv col:first-child { width: 24%; } .lv col:nth-child(2) { width: 12%; } .lv thead th { border: 0; vertical-align: bottom; padding-bottom: 12px; height: auto; font-weight: var(--fw-strong); } .lv .est { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .lv .best { background: var(--wash-accent); } .lv thead .best { border-radius: var(--r-md) var(--r-md) 0 0; } .low { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text); font-weight: var(--fw-regular); }
+  .gap { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-height: 32px; padding: 4px 8px; margin-right: -9px; border: 1px dashed var(--warn); border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; } .gap:hover { border-style: solid; } .gap small { color: var(--warn); font-size: var(--fs-12); } .gap.set { border: 1px solid var(--line-press); background: none; } .gap.set small { color: var(--text-muted); }
+  .lv tfoot td, .lv tfoot th { border-top: 0; height: 32px; color: var(--text-muted); } .lv tfoot tr:first-child > * { border-top: 2px solid var(--line-field); height: 40px; } .lv tfoot tr.sum > * { height: 52px; color: var(--text); font-size: var(--fs-20); font-weight: var(--fw-strong); } .lv tfoot tr.sum th { font-size: var(--fs-16); } .lv tfoot tr.go > * { height: 60px; border: 0; } .lv tfoot tr.go .best { border-radius: 0 0 var(--r-md) var(--r-md); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; } .pop { width: 320px; display: grid; gap: 12px; } .pop h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .pop .ui-control { max-width: 200px; }
+  .ph { display: none; } .rank { display: grid; } .rank button { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 12px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; font-variant-numeric: tabular-nums; } .rank button[aria-pressed="true"] { background: var(--wash-accent); } .rank b { font-weight: var(--fw-strong); } .rank small { font-size: var(--fs-13); color: var(--text-muted); } .rank small:last-child { text-align: right; }
+  .pl li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .pl .gap { min-height: 44px; margin: 0; align-items: center; } .pl small.e { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .pop { width: auto; } } @media (max-width: 860px) { .dt { display: none; } .ph { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1 id="h" tabindex="-1"></h1><p id="lead" role="status"></p></header>
+  <div class="dt"><table class="lv" aria-label="Electrical work, four bids"><colgroup><col><col><col><col><col><col></colgroup><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+  <div class="ph"><div class="rank" id="rank" role="group" aria-label="Firms, cheapest first"></div><section><h2 class="h" id="pn"></h2><ul class="plain pl" id="pl"></ul></section><button class="ui-btn ui-btn--primary ui-btn--lg" id="pgo"></button></div>
+  <p class="ui-small ui-muted" id="key">A dashed amount is not from the firm. It is what you added so that all four cover the same work. Press it to change it.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><div class="pop"><div><h3 id="pt"></h3><p class="ui-small ui-muted" id="ps"></p></div><div class="ui-choices" role="radiogroup" aria-labelledby="pt" id="pc"></div><button class="ui-btn" id="mail"><i data-ui-icon="mail"></i><span></span></button></div></div>
+<script>
+  const $ = (id) => document.getElementById(id), money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+  // our own estimate per line, then what each firm wrote: a price, 0 = left out, 'in' = inside another price, '?' = unclear
+  const LINES = [['Switchboard and mains', 18500], ['Lighting', 24000], ['Power points and data', 19500], ['Exit and emergency lights', 7200], ['Fire alarm connection', 4800], ['Removing the old wiring', 5600], ['Scissor lift hire', 3400], ['Testing and certificate', 2600]].map(([n, est]) => ({ n, est }));
+  const FIRMS = [
+    { id: 'kerr', n: 'Kerr Electrical', p: [17900, 22400, 18600, 7000, 0, 0, 0, 2400] }, { id: 'osman', n: 'Osman and Daughters', p: [17500, 21900, 18900, 6900, 4300, 4900, 3100, 2300] },
+    { id: 'bright', n: 'Brightline Electrics', p: [18200, 23600, 19100, 7400, 4500, 5200, 0, 2500] }, { id: 'north', n: 'Northside Power', p: [19400, 25800, 20700, 7900, 4900, 6100, 3600, '?'] }];
+  let skip = [], view = 'osman', won = '', at = null; // how each gap is filled: {how:'est'|'high'|'own'|'in'|'none', v, asked}
+  const gaps = (f) => f.p.map((v, i) => (v === 0 || v === '?' ? i : -1)).filter((i) => i >= 0), high = (i) => Math.max(...FIRMS.map((f) => +f.p[i] || 0));
+  const val = (f, i) => { const g = f.g[i]; return g.how === 'est' ? LINES[i].est : g.how === 'high' ? high(i) : g.how === 'own' ? g.v || 0 : 0; }, signed = (n) => n ? (n > 0 ? '+' : '\u2212') + money(Math.abs(n)) : '$0';
+  const quoted = (f) => f.p.reduce((a, v) => a + (+v || 0), 0), added = (f) => gaps(f).reduce((a, i) => a + (skip[i] ? 0 : val(f, i)), 0) - f.p.reduce((a, v, i) => a + (skip[i] ? +v || 0 : 0), 0), total = (f) => quoted(f) + added(f), order = () => [...FIRMS].sort((a, b) => total(a) - total(b));
+  function cell(f, i) { const v = f.p[i]; if (+v) return skip[i] ? `<s class="ui-muted">${money(v)}</s>` : money(v); const g = f.g[i], word = skip[i] ? 'not needed' : g.how === 'in' ? 'in their price' : g.how === 'none' ? 'not needed' : g.asked ? 'asked' : v === '?' ? 'unclear' : 'left out', t = skip[i] || g.how === 'in' ? '' : '+' + money(val(f, i));
+    return `<button class="gap ${skip[i] || g.how === 'in' ? 'set' : ''}" data-f="${f.id}" data-i="${i}" aria-label="${LINES[i].n}, ${f.n}: ${word}${t ? ', ' + t + ' added' : ''}. Change"><small>${word}</small>${t}</button>`; }
+  function draw() {
+    const o = order(), b = o[0], q = [...FIRMS].sort((x, y) => quoted(x) - quoted(y))[0], w = FIRMS.find((f) => f.id === won), cls = (f) => f === b ? 'best' : '';
+    $('h').textContent = w ? `${w.n} gets the electrical work` : `${b.n} is cheapest, at ${money(total(b))}`; $('lead').textContent = w ? `${money(total(w))} when everything is counted.` : b === q ? 'Also before the gaps were filled. Electrical work, 40 Mercer Street.' : `${q.n} quoted ${money(quoted(q))}, but left out ${gaps(q).length} things. Electrical work, 40 Mercer Street.`;
+    $('th').innerHTML = `<tr><th scope="col"><span class="ui-sr">Work</span></th><th scope="col" class="est">Our estimate</th>${FIRMS.map((f) => `<th scope="col" class="${cls(f)}">${f === b ? '<span class="low">Cheapest</span>' : ''}${f.n}</th>`).join('')}</tr>`;
+    $('tb').innerHTML = LINES.map((l, i) => `<tr><th scope="row">${l.n}</th><td class="est">${money(l.est)}</td>${FIRMS.map((f) => `<td class="${cls(f)}">${cell(f, i)}</td>`).join('')}</tr>`).join('');
+    const r = (n, fn, est, c = '') => `<tr class="${c}"><th scope="row">${n}</th><td class="est">${est}</td>${FIRMS.map((f) => `<td class="${cls(f)}">${fn(f)}</td>`).join('')}</tr>`;
+    $('tf').innerHTML = r('They quoted', (f) => money(quoted(f)), '') + r('You added', (f) => signed(added(f)), '') + r('Same work, total', (f) => money(total(f)), `<span style="font-size:var(--fs-14);font-weight:var(--fw-regular);color:var(--text-muted)">${money(LINES.reduce((a, l, i) => a + (skip[i] ? 0 : l.est), 0))}</span>`, 'sum') + r('<span class="ui-sr">Choose</span>', (f) => won === f.id ? '<button class="ui-btn ui-btn--done" data-win="" >Chosen</button>' : `<button class="ui-btn ${f === b && !won ? 'ui-btn--primary' : ''}" data-win="${f.id}" aria-label="Choose ${f.n}">Choose</button>`, '', 'go');
+    $('rank').innerHTML = o.map((f) => `<button aria-pressed="${view === f.id}" data-v="${f.id}"><b>${f.n}</b><b>${money(total(f))}</b><small>${gaps(f).length ? `${gaps(f).length} left out or unclear` : 'Nothing left out'}</small><small>quoted ${money(quoted(f))}</small></button>`).join('');
+    const f = FIRMS.find((x) => x.id === view); $('pn').textContent = f.n; $('pl').innerHTML = LINES.map((l, i) => `<li><span>${l.n}<small class="e">Our estimate ${money(l.est)}</small></span><span>${cell(f, i)}</span></li>`).join(''); $('pgo').textContent = won === f.id ? `${f.n} is chosen` : `Choose ${f.n}`; $('pgo').className = `ui-btn ui-btn--lg ui-btn--wrap ${won === f.id ? 'ui-btn--done' : 'ui-btn--primary'}`;
+  }
+  const btn = () => [...document.querySelectorAll(`.gap[data-f="${at[0].id}"][data-i="${at[1]}"]`)].find((x) => x.offsetParent);
+  function fill(f, i, by) {
+    at = [f, i]; const g = f.g[i], O = [['est', `Our estimate, ${money(LINES[i].est)}`], ['high', `Highest other bid, ${money(high(i))}`], ['own', 'Another amount'], ['in', 'It is in their price already'], ['none', 'We do not need it, from anybody']];
+    $('pt').textContent = `${LINES[i].n}, ${f.n}`; $('ps').textContent = f.p[i] === '?' ? 'They wrote “as discussed”, with no price.' : 'There is no price for it, and they do not say why.';
+    $('pc').innerHTML = O.map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${k}" ${(skip[i] ? 'none' : g.how) === k ? 'checked' : ''}><span>${t}</span></label>`).join('') + `<div class="ui-control" id="ownb" ${g.how === 'own' ? '' : 'hidden'}><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="numeric" aria-label="Amount to add" value="${g.v || ''}"></div>`;
+    ask(g); ui.show($('pop'), by, { align: 'end' });
+  }
+  const ask = (g) => { $('mail').querySelector('span').textContent = g.asked ? 'Asked just now' : `Ask ${at[0].n.split(' ')[0]}`; $('mail').classList.toggle('ui-btn--done', !!g.asked); };
+  document.querySelector('main').onclick = (e) => { const g = e.target.closest('.gap'), w = e.target.closest('[data-win]'), v = e.target.closest('[data-v]'); if (g) fill(FIRMS.find((f) => f.id === g.dataset.f), +g.dataset.i, g); if (v) { view = v.dataset.v; draw(); document.querySelector(`[data-v="${view}"]`).focus(); } if (w) choose(w.dataset.win); if (e.target.id === 'pgo') choose(won === view ? '' : view); };
+  function choose(id) { const was = won; won = id; draw(); $('h').focus({ preventScroll: true }); if (id) { const f = FIRMS.find((x) => x.id === id), n = gaps(f).filter((i) => !skip[i] && f.g[i].how !== 'in').length; ui.toast(n ? `Chosen. ${n} ${n === 1 ? 'gap is' : 'gaps are'} still your guess: agree a price before you sign.` : `${f.n} is chosen. Nobody has been told yet.`, { kind: n ? 'warn' : undefined, action: 'Undo', onAction() { won = was; draw(); } }); } }
+  $('pc').onchange = (e) => { if (e.target.name !== 'how') return; const g = at[0].g[at[1]]; skip[at[1]] = e.target.value === 'none'; if (!skip[at[1]]) g.how = e.target.value; $('ownb').hidden = e.target.value !== 'own'; if (e.target.value === 'own') $('own').focus(); draw(); };
+  $('pc').oninput = (e) => { if (e.target.id === 'own') { at[0].g[at[1]].v = +e.target.value.replace(/[^\d]/g, ''); draw(); } };
+  $('pc').onkeydown = (e) => { if (e.key === 'Enter') ui.hide($('pop')); };
+  $('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && at) requestAnimationFrame(() => { const x = document.activeElement, b = btn(); if (b && (!x || x === document.body || $('pop').contains(x))) b.focus(); }); });
+  $('mail').onclick = () => { const g = at[0].g[at[1]]; if (g.asked) return; g.asked = 1; ask(g); draw(); ui.say('Question sent. Your amount stays until they answer.'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; skip = []; won = s === 'chosen' ? 'osman' : ''; view = s === 'default' || s === 'chosen' ? 'osman' : 'kerr'; FIRMS.forEach((f) => { f.g = {}; gaps(f).forEach((i) => { f.g[i] = { how: s === 'nothing-filled' ? 'own' : 'est', v: 0 }; }); }); if (s === 'asked') gaps(FIRMS[0]).forEach((i) => { FIRMS[0].g[i].asked = 1; }); if (s === 'answered') { gaps(FIRMS[0]).forEach((i) => { FIRMS[0].g[i].how = 'in'; }); } draw(); if (s === 'fill-a-gap') setTimeout(() => { const f = FIRMS[0]; fill(f, 4, [...document.querySelectorAll('.gap')].find((x) => x.offsetParent)); }, 80); });
+</script>
+</body>
+</html>

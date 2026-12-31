@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules as plain sentences</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.act { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: var(--fw-medium); }
+.act .ui-icon { color: var(--text-muted); } .act--block .ui-icon { color: var(--bad); } .act--allow .ui-icon { color: var(--good); }
+.plain { list-style: none; padding: 0; }
+.ui-page { max-width: 860px; }
+.grp h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text-muted); padding-bottom: 6px; border-bottom: 1px solid var(--line-press); }
+.s { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 2px var(--sp-4); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.say { font-size: var(--fs-20); line-height: 34px; }
+.w { font: inherit; font-weight: var(--fw-strong); color: inherit; background: none; border: 0; border-bottom: 2px solid var(--line-field); padding: 0 1px; cursor: pointer; text-align: left; } .w:hover, .w[aria-expanded="true"] { border-color: var(--accent); background: var(--wash-accent); } .w.is-open { color: var(--accent); }
+.nb { white-space: nowrap; }
+.sub { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .s .on, .sug .ui-btn { justify-self: end; } .s .end { justify-self: end; display: flex; gap: var(--sp-2); align-items: center; }
+.sug { display: grid; gap: 0; } .sug button { min-width: 0; }
+@media (max-width: 640px) { .s { grid-template-columns: minmax(0, 1fr) auto; } .say { font-size: 18px; line-height: 38px; } .s { align-items: start; } .s .on { grid-column: 1 / -1; justify-self: start; } .w { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who may visit your shop</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add">Add rule</button></div>
+    <p class="ui-pagehead__lead">Press a word to change it. Everybody else is let in.</p></header>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+  <section id="sug" class="grp"><h2>Worth adding</h2><ul class="plain sug" id="sl"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="words" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented online shop in every option: harrowstreet.example, the last 24 hours before 28 December, 2:40 pm.
+const KIND = { person: 'Person', search: 'Search engine', ai: 'AI crawler', scraper: 'Price scraper', attacker: 'Known attacker', monitor: 'Uptime check', fake: 'Fake browser' };
+const LAND = { AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', US: 'United States', SG: 'Singapore', BR: 'Brazil' };
+const ACT = { allow: 'Allow', check: 'Check', block: 'Block' }, ACTICON = { allow: 'check-circle', check: 'help', block: 'x-circle' };
+const act = a => '<span class="act act--' + a + '">' + ui.icon(ACTICON[a], 'sm') + ACT[a] + '</span>';
+// kind, address, country, page, tries a minute, visits
+const VIS = [
+  ['person', '203.0.113.20', 'AU', '/admin', 1, 310], ['person', '203.0.113.31', 'AU', '/admin/orders', 1, 894],
+  ['person', '198.51.100.14', 'AU', '/', 1, 21840], ['person', '198.51.100.77', 'AU', '/checkout', 1, 3120], ['person', '198.51.100.90', 'AU', '/login', 2, 2210], ['person', '192.0.2.44', 'NZ', '/', 1, 4180], ['person', '192.0.2.130', 'DE', '/', 1, 1460], ['person', '192.0.2.131', 'DE', '/checkout', 1, 122], ['person', '192.0.2.61', 'US', '/', 1, 2940], ['person', '198.51.100.201', 'AU', '/admin', 1, 14],
+  ['attacker', '192.0.2.200', 'BR', '/admin', 40, 1876], ['attacker', '192.0.2.201', 'US', '/login', 85, 1431], ['attacker', '192.0.2.202', 'SG', '/', 12, 611],
+  ['fake', '192.0.2.77', 'SG', '/admin', 6, 398], ['fake', '192.0.2.78', 'US', '/login', 34, 268], ['fake', '192.0.2.79', 'BR', '/', 3, 955],
+  ['scraper', '198.51.100.8', 'US', '/products', 60, 5210], ['scraper', '198.51.100.9', 'DE', '/products', 48, 1520],
+  ['search', '192.0.2.10', 'US', '/products', 4, 2140], ['ai', '192.0.2.15', 'US', '/products', 22, 5310], ['monitor', '192.0.2.5', 'SG', '/', 1, 1440]
+].map(([kind, addr, land, page, rate, n]) => ({ kind, addr, land, page, rate, n }));
+const TOTAL = VIS.reduce((t, v) => t + v.n, 0);
+const low = t => /^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const hit = (c, v) => c.f === 'page' ? (c.op === 'is' ? v.page === c.v : v.page.startsWith(c.v)) : c.f === 'land' ? (v.land === c.v) === (c.op === 'is') : c.f === 'kind' ? (v.kind === c.v) === (c.op === 'is') : c.f === 'rate' ? v.rate > +c.v : c.v.endsWith('/24') ? v.addr.startsWith(c.v.split('.').slice(0, 3).join('.') + '.') : v.addr === c.v;
+const fits = (r, v) => r.if.every(c => hit(c, v));
+const said = c => c.f === 'page' ? 'Page ' + (c.op === 'is' ? 'is ' : 'starts with ') + c.v : c.f === 'land' ? 'Country ' + (c.op === 'is' ? 'is ' : 'is not ') + LAND[c.v] : c.f === 'kind' ? 'Visitor ' + (c.op === 'is' ? 'is ' : 'is not ') + (/^[AU]/.test(KIND[c.v]) ? 'an ' : 'a ') + low(KIND[c.v]) : c.f === 'rate' ? 'More than ' + c.v + ' tries a minute' : c.v.endsWith('/24') ? 'Address in ' + c.v : 'Address is ' + c.v;
+const WHO = { office: ['the office', v => v.addr.startsWith('203.0.113.')], attacker: ['known attackers', v => v.kind === 'attacker'], scraper: ['price scrapers', v => v.kind === 'scraper'], fake: ['fake browsers', v => v.kind === 'fake'], ai: ['AI crawlers', v => v.kind === 'ai'], search: ['search engines', v => v.kind === 'search'], monitor: ['uptime checks', v => v.kind === 'monitor'], fast: ['anybody who tries more than 10 times a minute', v => v.rate > 10], abroad: ['visitors from outside Australia and New Zealand', v => !['AU', 'NZ'].includes(v.land)], all: ['everybody', () => true] };
+const PAGE = { any: ['any page', () => true], admin: ['the admin pages', v => v.page.startsWith('/admin')], login: ['the sign-in page', v => v.page === '/login'], checkout: ['the checkout', v => v.page === '/checkout'], products: ['the product pages', v => v.page === '/products'] };
+const DO = { allow: 'Always let in', check: 'Check that', block: 'Block' }, GROUP = [['allow', 'Always let in'], ['block', 'Blocked'], ['check', 'Has to prove they are human']];
+let R, next, cur, shown;
+const YOU = VIS[0], f = (r, v) => r.who && WHO[r.who][1](v) && PAGE[r.page][1](v);
+const verdict = (rs, v) => { const h = rs.filter(r => r.on && f(r, v)); return ['allow', 'block', 'check'].find(a => h.some(r => r.act === a)) || 'none'; };
+const count = r => { const o = R.filter(x => x !== r).concat({ ...r, on: true }); return VIS.filter(v => f(r, v) && verdict(o, v) === r.act).reduce((t, v) => t + v.n, 0); };
+const word = (r, k, t) => '<button class="w' + (t ? '' : ' is-open') + '" data-ui-menu="words" data-id="' + r.id + '" data-k="' + k + '">' + (t || 'choose who') + '</button>';
+const sentence = r => word(r, 'act', DO[r.act]) + ' ' + word(r, 'who', r.who && WHO[r.who][0]) + (r.act === 'check' ? ' ' + (['office', 'all', 'fast'].includes(r.who) ? 'is' : 'are') + ' human on ' : ' on ') + '<span class="nb">' + word(r, 'page', PAGE[r.page][0]) + '.</span>';
+function sub(r) { if (!r.who) return 'Not on yet'; const n = count(r), d = { allow: 'let in', check: 'checked', block: 'blocked' }[r.act]; return r.on ? (n ? n0(n) + ' visits ' + d + ' in the last 24 hours' : 'No visit in the last 24 hours') : 'Not on yet. Would have ' + (r.act === 'allow' ? 'let in ' : d + ' ') + (n ? n0(n) + ' visits in the last 24 hours' : 'no visit in the last 24 hours'); }
+function draw(focus) {
+  const row = r => '<li class="s"><p class="say">' + sentence(r) + '</p><span class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="' + r.id + '" aria-label="Delete this rule">' + ui.icon('trash') + '</button></span><p class="sub">' + sub(r) + '</p>' + (r.on ? '' : '<button class="ui-btn ui-btn--sm on" data-on="' + r.id + '"' + (r.who ? '' : ' disabled') + '>Turn on</button>') + '</li>';
+  const off = R.filter(r => !r.on);
+  $('#out').innerHTML = (off.length ? '<section class="grp"><h2>Not on yet</h2><ul class="plain">' + off.map(row).join('') + '</ul></section>' : '') + GROUP.map(([a, t]) => { const x = R.filter(r => r.on && r.act === a); return x.length ? '<section class="grp"><h2>' + t + (a === 'allow' && R.some(r => r.on && r.act !== 'allow') ? ', whatever stands below' : '') + '</h2><ul class="plain">' + x.map(row).join('') + '</ul></section>' : ''; }).join('') || '';
+  if (!R.length) $('#out').innerHTML = '<div class="ui-empty"><h3>Everybody can visit every page</h3><p>Add one of these to begin.</p></div>';
+  const S = [['block', 'ai', 'any'], ['check', 'fake', 'any'], ['block', 'attacker', 'any'], ['check', 'fast', 'login']].filter(([, w, p]) => !R.some(r => r.who === w && r.page === p)).slice(0, R.length ? 2 : 4);
+  $('#sug').hidden = !S.length; $('#sl').innerHTML = S.map(([a, w, p]) => { const r = { act: a, who: w, page: p }; return '<li class="s"><span><span>' + DO[a] + ' ' + WHO[w][0] + (a === 'check' ? ' are human' : '') + ' on ' + PAGE[p][0] + '</span><span class="sub" style="display:block">Would have ' + (a === 'check' ? 'checked ' : 'blocked ') + n0(count(r)) + ' visits in the last 24 hours</span></span><button class="ui-btn ui-btn--sm" data-add="' + [a, w, p] + '" aria-label="Add: ' + DO[a] + ' ' + WHO[w][0] + '">Add</button></li>'; }).join('').replace('anybody who tries more than 10 times a minute are', 'anybody who tries more than 10 times a minute is');
+  if (focus) $(focus)?.focus();
+}
+const lock = () => ['block', 'check'].includes(verdict(R, YOU));
+const why = () => ui.toast('Not changed. It would keep you out of the admin pages.', { kind: 'bad', ms: 8000 });
+function attempt(fn, msg, focus) { const was = JSON.stringify(R); fn(); if (lock()) { R = JSON.parse(was); draw(focus); return why(); } draw(focus); if (msg) ui.toast(msg, { action: 'Undo', onAction() { R = JSON.parse(was); draw(); } }); }
+document.addEventListener('click', e => { const w = e.target.closest('.w'); if (!w) return; cur = { id: +w.dataset.id, k: w.dataset.k }; const r = R.find(r => r.id === cur.id), O = cur.k === 'act' ? DO : Object.fromEntries(Object.entries(cur.k === 'who' ? WHO : PAGE).map(([k, v]) => [k, v[0]])); $('#words').setAttribute('aria-label', { act: 'What happens', who: 'Who', page: 'Where' }[cur.k]); $('#words').innerHTML = Object.entries(O).map(([k, t]) => '<button class="ui-menu__item" role="menuitemradio" aria-checked="' + (r[cur.k] === k) + '" data-v="' + k + '">' + ui.icon('check') + '<span>' + t[0].toUpperCase() + t.slice(1) + '</span></button>').join(''); }, true);
+$('#words').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const { id, k } = cur, v = b.dataset.v, r = R.find(r => r.id === id); ui.hide($('#words')); if (r[k] === v) return; attempt(() => { r[k] = v; }, r.on ? 'Changed, and live now' : '', '.w[data-id="' + id + '"][data-k="' + k + '"]'); });
+$('#add').onclick = () => { const r = { id: next++, act: 'block', who: '', page: 'any', on: false }; R.unshift(r); draw('.w[data-id="' + r.id + '"][data-k="who"]'); };
+document.addEventListener('click', e => { const t = e.target, on = t.closest('[data-on]'), del = t.closest('[data-del]'), ad = t.closest('[data-add]');
+  if (on) attempt(() => { R.find(r => r.id === +on.dataset.on).on = true; }, 'Turned on, and live now', '.w[data-id="' + on.dataset.on + '"]');
+  if (del) { const i = R.findIndex(r => r.id === +del.dataset.del); attempt(() => R.splice(i, 1), 'Rule deleted', '#add'); }
+  if (ad) { const [a, w, p] = ad.dataset.add.split(','), id = next++; attempt(() => R.push({ id, act: a, who: w, page: p, on: true }), 'Added, and live now', '.w[data-id="' + id + '"]'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; next = 10; R = s === 'no-rules' ? [] : [['allow', 'office', 'any'], ['allow', 'search', 'any'], ['block', 'attacker', 'any'], ['block', 'all', 'admin'], ['block', 'scraper', 'any'], ['check', 'fast', 'login']].map(([act, who, page], i) => ({ id: i + 1, act, who, page, on: true })); if (s === 'trying-a-new-rule') R.unshift({ id: next++, act: 'block', who: 'abroad', page: 'checkout', on: false }); draw(); });
+</script>
+</body>
+</html>

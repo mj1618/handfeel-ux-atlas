@@ -75,3 +75,4 @@ Arrows and name in the first line, Compare and Save under it. The list comes fro
 
 - [Preset browser with folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/presets-and-copied-settings/preset-browser.md): Looks sorted in folders. Point at one to see it on your picture, press to keep it, then set how strong.
 - [Equaliser presets with bass and treble](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/equaliser-presets.md) in Sound editing: Press a ready sound such as Clear voice and hear it at once. Bass and treble for the rest.
+- Alternative to [Plug-in window with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/plug-in-window.md) in Synthesisers and sound effects: One effect in its own window: pick a preset, turn five knobs, compare two versions.

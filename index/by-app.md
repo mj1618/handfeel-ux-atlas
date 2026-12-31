@@ -11,7 +11,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: approvals, accounting-screen, transaction-history-pages, bank-overview-pages, pay-runs, automation-runs, stock-dashboards, working-with-suppliers
-- Parts: financial-reports, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns
+- Parts: chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns, progress-claims
 
 ## CRM: contacts, deals, quotes
 
@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages, transcription
-- Parts: gantt, project-settings, job-sheets, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
+- Parts: gantt, project-settings, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities, repository-settings
 
 ## Booking: appointments, reservations, calendars
 
@@ -36,7 +36,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
-- Parts: send-money, savings-goals, scheduled-payments, account-top-ups, bank-card-help, start-investing, loans-and-credit-scores, payday-setup
+- Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, payday-setup, trading-orders
 
 ## HR: staff, leave, rosters, pay
 
@@ -66,9 +66,9 @@ For somebody starting a product. These types have options made for that kind of 
 ## Property: listings, tenants, viewings
 
 - Screens: file-viewers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, inspections, job-sheets, model-and-plan-viewers, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms
+- Parts: getting-paid, inspections, job-sheets, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms, subcontractor-bids
 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status
-- Parts: address-fields, stock-control, rosters, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping
+- Parts: stock-control, rosters, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driving-trip-history

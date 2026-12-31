@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a new computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .mono { font-family: var(--font-mono); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 16px 0; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { max-width: 760px; } .ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 20px; } .ask + .ask { margin-top: 12px; } .ask h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .both { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; }
+.code { font: var(--fw-strong) var(--fs-32)/40px var(--font-mono); letter-spacing: .06em; white-space: nowrap; } .c { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 16px; align-items: center; } .c > .ui-icon { color: var(--text-muted); } .part { display: grid; gap: 12px; }
+.other { max-width: 440px; margin: 40px auto; text-align: center; display: grid; gap: 16px; justify-items: center; } .other .code { font-size: 44px; line-height: 56px; padding: 16px 28px; border-radius: var(--r-lg); background: var(--surface-2); }
+@media (max-width: 640px) { .ask { padding: 16px; } .both { grid-template-columns: minmax(0, 1fr); } .ask .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"><h1>Computers that may connect</h1><div id="asks"></div><section class="part"><h2 id="okh" tabindex="-1">Allowed</h2><ul class="rows" id="list"></ul></section></main>
+<main class="wrap" id="other" hidden><div class="other"><i data-ui-icon="laptop"></i><h1>Waiting for Priya to allow this computer</h1><p class="code">7K 42</p><p>Tell her this code. She sees the same one, so she knows it is you.</p><p class="fine">This page goes on by itself. The request ends in 13 minutes.</p><button class="ui-btn" id="stop">Cancel the request</button></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+let A = [{ id: 1, who: 'Malik Osei', pc: 'ThinkPad, Windows', where: 'Geelong', ago: '2 minutes ago', code: '7K 42' }];
+let C = [{ n: 'Priya’s laptop', d: 'Connected now, Melbourne', i: 'laptop', me: true }, { n: 'Malik’s desktop', d: 'Last connected yesterday, Fitzroy office', i: 'monitor' }, { n: 'build-01', d: 'Last connected today, 2:00 am', i: 'plug' }];
+if (ui.state === 'two-waiting') A.push({ id: 2, who: 'Somebody we do not know', pc: 'Linux computer', where: 'outside Australia', ago: '6 minutes ago', code: 'M9 15', odd: true }); if (ui.state === 'nobody-waiting') A = [];
+function show(next) {
+  draw($('#asks'), A.length ? A.map((a) => `<section class="ask" aria-labelledby="t${a.id}" data-id="${a.id}"><div class="both"><div><h2 id="t${a.id}">${a.odd ? 'An unknown computer wants to connect' : `${a.who} wants to connect a new computer`}</h2><p style="margin-top:4px">${a.pc}, from <span class="${a.odd ? 'warn' : ''}">${a.where}</span>, ${a.ago}</p></div><div><p class="fine">Code on ${a.odd ? 'its' : 'his'} screen</p><p class="code">${a.code}</p></div></div><div class="acts"><button class="ui-btn ${a.odd ? '' : 'ui-btn--primary'}" data-do="always" data-f="al${a.id}">The code matches, allow</button><button class="ui-btn" data-do="today" data-f="to${a.id}">Allow for today only</button><button class="ui-btn ${a.odd ? 'ui-btn--danger' : 'ui-btn--danger-quiet'}" data-do="no" data-f="no${a.id}">Refuse</button></div></section>`).join('') : '<p class="fine">Nobody is waiting. A new computer shows up here when somebody signs in on it.</p>', next);
+  draw($('#list'), C.map((c, i) => `<li class="c">${icon(c.i)}<div><p class="nm">${esc(c.n)}</p><p class="fine">${c.d}</p></div>${c.me ? '<span class="fine">You are on it</span>' : `<button class="ui-btn ui-btn--ghost" data-i="${i}" data-f="x${esc(c.n)}" aria-label="Remove ${esc(c.n)}">Remove</button>`}</li>`).join(''));
+}
+$('#asks').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const a = A.find((x) => x.id === +b.closest('.ask').dataset.id), oldA = [...A], oldC = [...C], d = b.dataset.do, n = a.odd ? 'The unknown computer' : `${a.who}’s ThinkPad`; A = A.filter((x) => x !== a); if (d !== 'no') C.unshift({ n: a.odd ? 'Linux computer' : n, d: d === 'today' ? 'Allowed until midnight' : 'Allowed just now', i: 'laptop' }); show(); if (!A.length) $('#okh').focus(); else ui.settle($('#asks')); ui.toast(d === 'no' ? `${n} was refused` : d === 'today' ? `${n} may connect until midnight` : `${n} may connect now`, { kind: d === 'no' ? undefined : 'good', action: 'Undo', onAction() { A = oldA; C = oldC; show(); } }); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const old = [...C], c = C[b.dataset.i]; C = C.filter((x) => x !== c); show(); ui.toast(`${c.n} is cut off`, { action: 'Undo', onAction() { C = old; show(); } }); });
+$('#stop').onclick = () => { $('#other').hidden = true; $('#page').hidden = false; A = []; show(); $('#okh').focus(); };
+if (ui.state === 'on-the-new-computer') { $('#page').hidden = true; $('#other').hidden = false; } show();
+</script>
+</body>
+</html>

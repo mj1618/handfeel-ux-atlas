@@ -76,3 +76,4 @@ The map at full width, smaller dots. The people come as six buttons at the botto
 - [Territory map: assign areas to people](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/assign-areas-to-people.md): Choose a person, then press or drag across areas to give them. Bars show who has how much.
 - [Service area editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Field boundary drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps/draw-field-boundary.md) in Maps of fields, trees and street assets: Press the corners of a field on the satellite picture. Its area and fence length show at once.

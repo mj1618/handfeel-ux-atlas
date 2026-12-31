@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud workspace list with start and stop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .mono { font-family: var(--font-mono); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 16px 0; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.w { display: grid; grid-template-columns: minmax(0, 1fr) 190px 210px; gap: 8px 24px; align-items: center; } .w .acts { justify-content: flex-end; flex-wrap: nowrap; } .w .ui-progress { width: 100%; margin-top: 6px; } .w .ui-alert { grid-column: 1 / -1; }
+@media (max-width: 760px) { .w { grid-template-columns: minmax(0, 1fr) auto; } .w .who { grid-column: 1 / -1; } .w .st { min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Workspaces</h1><button class="ui-btn" id="new" data-ui-dialog="dnew"><i data-ui-icon="plus"></i>New workspace</button></header>
+  <ul class="rows" id="list" aria-label="Workspaces"></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>No workspaces yet</h3><p>A workspace is a computer in the cloud with your project already set up. It takes about 40 seconds.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="dnew">New workspace</button></div></div>
+  <p class="fine" id="foot">A workspace stops by itself after 30 minutes without use. Your files stay.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><div class="ui-menu__label" id="moreh"></div><button class="ui-menu__item" data-ui-menu="sizes"><i data-ui-icon="layers"></i><span>Change size</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<div class="ui-menu" id="sizes" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dnew" aria-labelledby="dnewh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dnewh">New workspace</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="np">Project</label><span class="ui-select"><select id="np" autofocus><option>online-shop</option><option>billing-service</option><option>reports</option><option>stock-import</option></select></span></div><div class="ui-field"><label class="ui-label" for="nb">Branch</label><input class="ui-input" id="nb" value="main" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="ns">Size</label><span class="ui-select"><select id="ns"><option value="Small">Small, 2 cores, $0.18 an hour</option><option value="Medium" selected>Medium, 4 cores, $0.36 an hour</option><option value="Large">Large, 8 cores, $0.72 an hour</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="make">Create and start</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlimit" aria-labelledby="dlimith"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlimith"></h2></div><div class="ui-dialog__body ui-stack"><p>Two can run at the same time. Which one should stop? Its files stay.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Workspace to stop" id="running"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="swap"></button></div></dialog>
+<dialog class="ui-dialog" id="ddel" aria-labelledby="ddelh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ddelh"></h2></div><div class="ui-dialog__body"><p id="ddelp"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="delete">Delete workspace</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+const SIZES = { Small: '2 cores, $0.18 an hour', Medium: '4 cores, $0.36 an hour', Large: '8 cores, $0.72 an hour' };
+let W = [
+  { id: 'a', name: 'online-shop', branch: 'checkout-fix', size: 'Medium', st: 'run', used: 'for 1 h 20 min', files: 3 },
+  { id: 'b', name: 'billing-service', branch: 'main', size: 'Small', st: 'stop', used: 'Used yesterday', files: 0 },
+  { id: 'c', name: 'reports', branch: 'export-to-spreadsheet-with-several-currencies', size: 'Large', st: 'stop', used: 'Used 14 December', files: 5 },
+  { id: 'd', name: 'stock-import', branch: 'main', size: 'Small', st: 'stop', used: 'Used 4 December', files: 0, note: 'Deleted on 3 January if nobody opens it' }];
+let cur = null, want = null, timers = {};
+const get = (id) => W.find((w) => w.id === id), up = (w) => w.st === 'run' || w.st === 'start';
+const files = (w) => w.files ? `${w.files} files only saved here` : '';
+function row(w) {
+  const who = `<div class="who"><p class="nm">${esc(w.name)}</p><p class="fine">${[esc(w.branch), w.size, files(w), w.note && `<span class="warn">${w.note}</span>`].filter(Boolean).join(', ')}</p></div>`;
+  const st = { run: `<span class="ui-badge ui-badge--good">Running</span> <span class="fine">${w.used}</span>`, stop: `<p>Stopped</p><p class="fine">${w.used}</p>`, start: `<p>Starting, about 20 seconds</p><progress class="ui-progress" aria-label="Starting ${esc(w.name)}" max="100" value="${w.p || 8}" data-p="${w.id}"></progress>`, stopping: '<p>Stopping</p>', fail: '<p class="bad">Did not start</p>' }[w.st];
+  const main = { run: `<button class="ui-btn" data-f="go-${w.id}-x" data-do="stop">Stop</button><button class="ui-btn ui-btn--primary" data-f="go-${w.id}" data-do="open">Open</button>`, stop: `<button class="ui-btn" data-f="go-${w.id}" data-do="start">Start</button>`, start: `<button class="ui-btn" data-f="go-${w.id}" data-do="cancel">Cancel</button>`, stopping: `<button class="ui-btn" data-f="go-${w.id}" aria-busy="true">Start</button>`, fail: `<button class="ui-btn" data-f="go-${w.id}" data-do="start">Try again</button>` }[w.st];
+  return `<li class="w" data-id="${w.id}">${who}<div class="st">${st}</div><div class="acts">${main}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-f="more-${w.id}" data-do="more" data-ui-menu="more" data-ui-align="end" aria-label="More for ${esc(w.name)}">${icon('more')}</button></div>${w.st === 'fail' ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No ${w.size.toLowerCase()} machine is free right now</p><p>Your files are safe. Try again in a few minutes, or use a smaller one today.</p></div><button class="ui-btn ui-btn--sm" data-do="smaller">Start as medium</button></div>` : ''}</li>`;
+}
+function show() { draw($('#list'), W.map(row).join('')); $('#none').hidden = W.length > 0; $('#list').hidden = $('#foot').hidden = $('#new').hidden = !W.length; }
+function start(w) {
+  if (W.filter((x) => x !== w && up(x)).length >= 2) { want = w; $('#dlimith').textContent = `Stop one to start ${w.name}?`; const r = W.filter((x) => x !== w && up(x)); $('#running').innerHTML = r.map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${x.id}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${esc(x.name)}</span><span class="ui-small ui-muted">${esc(x.branch)}${x.files ? `, ${x.files} files only saved here` : ''}</span></span></label>`).join(''); label(); ui.open('dlimit'); return; }
+  w.st = 'start'; w.p = 8; delete w.note; show(); ui.say(`${w.name} is starting`);
+  clearInterval(timers[w.id]); timers[w.id] = setInterval(() => { w.p += 12; const bar = $(`[data-p="${w.id}"]`); if (bar) bar.value = w.p; if (w.p >= 100) { clearInterval(timers[w.id]); w.st = 'run'; w.used = 'since just now'; show(); ui.say(`${w.name} is running`); } }, 400);
+}
+function stop(w) { clearInterval(timers[w.id]); w.st = 'stopping'; show(); timers[w.id] = setTimeout(() => { w.st = 'stop'; w.used = 'Used just now'; show(); ui.say(`${w.name} stopped`); }, 1100); }
+const label = () => { const x = get($('#running input:checked').value); $('#swap').textContent = `Stop ${x.name}`; };
+$('#running').addEventListener('change', label);
+$('#swap').onclick = () => { const x = get($('#running input:checked').value); ui.close('dlimit'); clearInterval(timers[x.id]); x.st = 'stop'; x.used = 'Used just now'; start(want); };
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const w = get(b.closest('li').dataset.id), d = b.dataset.do;
+  if (d === 'more') { cur = w; $('#moreh').textContent = w.name; $('#sizes').innerHTML = Object.entries(SIZES).map(([n, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === w.size}" data-size="${n}">${icon('check')}<span>${n}</span><span class="ui-menu__end">${t}</span></button>`).join(''); }
+  if (d === 'open') ui.toast(`${w.name} opened in a new tab`); if (d === 'start') start(w); if (d === 'stop' || d === 'cancel') stop(w); if (d === 'smaller') { w.size = 'Medium'; start(w); } });
+$('#sizes').addEventListener('click', (e) => { const b = e.target.closest('[data-size]'); if (!b || !cur) return; const w = cur, old = w.size; ui.hide($('#sizes')); ui.hide($('#more')); if (b.dataset.size === old) return; w.size = b.dataset.size; show(); ui.toast(w.st === 'run' ? `${w.name} is ${w.size.toLowerCase()} from its next start` : `${w.name} is now ${w.size.toLowerCase()}`, { action: 'Undo', onAction() { w.size = old; show(); } }); });
+$('#del').onclick = () => { ui.hide($('#more')); $('#ddelh').textContent = `Delete ${cur.name}?`; $('#ddelp').textContent = cur.files ? `${cur.files} changed files are saved only in this workspace. They are lost for good. Push them first to keep them.` : 'Everything in it is already in the project, so no work is lost.'; ui.open('ddel'); };
+$('#ddel').addEventListener('close', () => { if ($('#ddel').returnValue !== 'delete') return; clearInterval(timers[cur.id]); W = W.filter((w) => w !== cur); show(); ui.toast(`${cur.name} deleted`); ($('#list button') || $('#none button')).focus(); });
+$('#make').onclick = () => { const w = { id: 'n' + Date.now(), name: $('#np').value, branch: $('#nb').value.trim() || 'main', size: $('#ns').value, st: 'stop', used: 'New', files: 0 }; ui.close('dnew'); W.unshift(w); show(); start(w); };
+if (ui.state === 'empty') W = []; if (ui.state === 'failed') get('c').st = 'fail'; if (ui.state === 'two-running') { get('b').st = 'run'; get('b').used = 'for 12 min'; }
+show(); if (ui.state === 'starting') { get('b').st = 'start'; get('b').p = 44; show(); } if (ui.state === 'two-running') addEventListener('load', () => start(get('c')));
+</script>
+</body>
+</html>

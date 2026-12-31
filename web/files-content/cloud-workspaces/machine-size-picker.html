@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine size picker with your own use</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .mono { font-family: var(--font-mono); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 16px 0; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.size { display: grid; grid-template-columns: 20px minmax(120px, 1fr) minmax(180px, 1.3fr) 150px; gap: 4px 20px; align-items: center; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .size + .size { margin-top: 8px; } .size:hover { background: var(--wash-1); } .size:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .size:has(:disabled) { cursor: default; background: var(--surface-2); }
+.size .use { display: grid; gap: 6px; } .size .ui-progress { width: 100%; } .size .cost { text-align: right; font-variant-numeric: tabular-nums; } .nmline { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.end .ui-segment { justify-self: start; width: max-content; max-width: 100%; } .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 700px) { .size { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 12px; } .size .use { grid-column: 2 / -1; grid-row: 2; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="max-width:820px">
+  <header><h1 id="h"></h1><p class="fine" id="sub" style="margin-top:4px"></p></header>
+  <fieldset id="sizes"><legend class="ui-sr">Machine size</legend></fieldset>
+  <div class="end"><div class="ui-field" id="whenf"><span class="ui-label" id="whenl">When</span><span class="ui-segment" role="group" aria-labelledby="whenl" id="when"><button type="button" aria-pressed="true" data-value="now">Restart now</button><button type="button" aria-pressed="false" data-value="next">At the next start</button></span><p class="ui-help" id="whens"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* the need is what this workspace took in its busiest hour; every size is measured against it */
+const S = [['Small', 2, 8, .18], ['Medium', 4, 16, .36], ['Large', 8, 32, .72], ['Extra large', 16, 64, 1.44]].map(([n, c, m, p]) => ({ n, c, m, p })), PEAK = 15, HOURS = 80;
+const known = ui.state !== 'no-history', limited = ui.state === 'company-limit'; let now = 'Medium', pick = known ? 'Large' : 'Medium', when = 'now';
+const fit = (s) => { const v = Math.round(PEAK / s.m * 100); return v > 100 ? ['Too small for your work', 'bad', 100] : v > 85 ? [`Nearly full: ${PEAK} of ${s.m} GB`, 'warn', v] : v > 35 ? [`Room to spare: ${PEAK} of ${s.m} GB`, '', v] : [`Mostly unused: ${PEAK} of ${s.m} GB`, '', v]; };
+function head() { $('#h').textContent = known ? 'Machine size for online-shop' : 'Size of the new workspace'; $('#sub').textContent = known ? (now === 'Medium' ? 'It ran out of memory twice last week. The bars show your busiest hour.' : `It is ${now.toLowerCase()} now. The bars show your busiest hour.`) : 'Medium suits most projects, and you can change it later. You pay only while it runs.'; }
+function draws() { $('#sizes').innerHTML = '<legend class="ui-sr">Machine size</legend>' + S.map((s) => { const [t, k, v] = fit(s), off = limited && s.c > 8; return `<label class="size"><input class="ui-radio" type="radio" name="size" value="${s.n}" ${s.n === pick ? 'checked' : ''} ${off ? 'disabled' : ''}><span><span class="nmline"><span class="nm">${s.n}</span>${s.n === now && known ? '<span class="ui-badge">Now</span>' : ''}${(known ? s.n === 'Large' : s.n === 'Medium') && s.n !== now || (!known && s.n === 'Medium') ? '<span class="ui-badge ui-badge--accent">Suggested</span>' : ''}</span><span class="fine" style="display:block">${s.c} cores, ${s.m} GB memory</span></span><span class="use">${off ? '<span class="fine">Your company allows up to large. Ask Malik Osei for more.</span>' : known ? `<progress class="ui-progress ${k ? `ui-progress--${k}` : ''}" max="100" value="${v}" aria-label="Memory used in your busiest hour"></progress><span class="fine ${k}">${t}</span>` : `<span class="fine">${{ Small: 'Texts, small fixes', Medium: 'Most projects', Large: 'Large builds, many tests', 'Extra large': 'Video, data, very large projects' }[s.n]}</span>`}</span><span class="cost"><span class="nm">$${s.p.toFixed(2)} an hour</span>${known ? `<span class="fine" style="display:block">$${(s.p * HOURS).toFixed(0)} a month for you</span>` : ''}</span></label>`; }).join(''); }
+function foot() { const same = known && pick === now; $('#whenf').hidden = !known || same; $('#whens').textContent = when === 'now' ? 'Takes a minute. Files stay, running programs stop.' : 'Nothing stops today.'; $('#go').textContent = !known ? `Create ${pick.toLowerCase()} workspace` : same ? `Keep ${now.toLowerCase()}` : `Change to ${pick.toLowerCase()}`; }
+$('#sizes').addEventListener('change', (e) => { pick = e.target.value; foot(); }); $('#when').addEventListener('ui:change', (e) => { when = e.detail.value; foot(); });
+$('#go').onclick = () => { const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; if (known && pick === now) return ui.toast(`online-shop stays ${now.toLowerCase()}`); if (known && when === 'next') return ui.toast(`online-shop is ${pick.toLowerCase()} from its next start`, { kind: 'good' }); b.setAttribute('aria-busy', 'true'); ui.say('Restarting');
+  setTimeout(() => { b.removeAttribute('aria-busy'); if (!known) return ui.toast(`Your ${pick.toLowerCase()} workspace is starting`, { kind: 'good' }); const old = now; now = pick; head(); draws(); foot(); ui.toast(`online-shop runs on ${now.toLowerCase()} now`, { kind: 'good', action: `Back to ${old.toLowerCase()}`, onAction() { now = pick = old; head(); draws(); foot(); } }); }, 1600); };
+if (ui.state === 'changed') now = pick; head(); draws(); foot();
+</script>
+</body>
+</html>

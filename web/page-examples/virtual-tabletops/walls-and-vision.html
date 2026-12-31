@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walls and vision</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.face { display: block; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+body { background: var(--bg); }
+.v { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.v-head { display: flex; align-items: center; gap: var(--sp-4); padding: 12px 24px; border-bottom: 1px solid var(--line); min-height: 60px; }
+.v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.v-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; gap: 10px; min-height: 52px; } .v-head h1 { font-size: 16px; line-height: 24px; } }
+.map { --surface: oklch(0.99 0.003 95); --text: oklch(0.22 0.02 240); --text-muted: oklch(0.46 0.02 240); --accent: oklch(0.44 0.1 236); --bad: oklch(0.5 0.18 21); --good: oklch(0.47 0.13 137); --c1: oklch(0.55 0.11 236); --c2: oklch(0.6 0.16 42); --c3: oklch(0.45 0.13 283); --c4: oklch(0.63 0.12 84); --c5: oklch(0.55 0.14 345); --c6: oklch(0.57 0.13 138); --line-press: oklch(0.7 0.01 240); color: var(--text); } /* the map is a sheet of paper in every theme */
+.v-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 0; }
+.v-side { border-left: 1px solid var(--line); padding: 20px 24px; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.v-side h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; } .v-side p { margin: 0; }
+.v-main { min-width: 0; position: relative; background: var(--surface-2); display: flex; flex-direction: column; }
+.scroll { overflow: auto; padding: 20px; flex: 1; display: grid; align-content: center; justify-content: safe center; }
+.map { --cell: clamp(44px, min(calc((100vw - 380px) / 18), calc((100dvh - var(--used, 180px)) / 12)), 58px); position: relative; width: calc(var(--cell) * 18); height: calc(var(--cell) * 12); user-select: none; -webkit-user-select: none; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map > .over { pointer-events: none; }
+.m-floor { fill: color-mix(in oklab, var(--c4) 7%, var(--surface)); } .m-wood { fill: color-mix(in oklab, var(--c4) 17%, var(--surface)); } .m-stone { fill: color-mix(in oklab, var(--text-muted) 13%, var(--surface)); }
+.m-grid { stroke: color-mix(in oklab, var(--text) 13%, transparent); stroke-width: .02; }
+.m-wall { stroke: var(--text); stroke-width: .16; stroke-linecap: square; fill: none; }
+.m-thing { fill: color-mix(in oklab, var(--c4) 45%, var(--surface)); stroke: color-mix(in oklab, var(--c4) 60%, var(--text)); stroke-width: .05; } .m-rock { fill: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); stroke: var(--text-muted); stroke-width: .06; }
+.m-name { font-size: .3px; fill: var(--text-muted); font-family: var(--font-ui); }
+.tok { position: absolute; z-index: 3; left: calc(var(--cell) * var(--x)); top: calc(var(--cell) * var(--y)); width: var(--cell); height: var(--cell); padding: 3px; border: 0; background: none; border-radius: 50%; cursor: pointer; font: inherit; color: var(--text); transition: left .22s var(--ease-out), top .22s var(--ease-out); }
+.tok .face { width: 100%; height: 100%; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ring, var(--accent)); } .tok.foe { --ring: var(--bad); } .tok.foe .face { border-radius: 24%; } .tok.foe { border-radius: 24%; }
+.tok .nm { position: absolute; top: calc(100% - 3px); left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 4px; background: var(--surface); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+.tok.drag { transition: none; z-index: 6; cursor: grabbing; touch-action: none; } .tok.mine { cursor: grab; touch-action: none; }
+.tok:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .v-body { display: flex; flex-direction: column; } .map { --cell: 44px; } .v-main { flex: 1; min-height: 300px; height: 0; } .scroll { padding: 12px; align-content: start; }
+  .v { height: 100dvh; } .v-side { border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px 16px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .tok { transition: none; } }
+.map { background: oklch(0.24 0.018 245); } .night { fill: oklch(0.24 0.018 245); } .grey { fill: oklch(0.24 0.018 245 / .66); }
+.tok.gone { visibility: hidden; } .edit .tok { pointer-events: none; } .edit .map { cursor: crosshair; }
+.door { position: absolute; z-index: 4; min-height: 32px; padding: 0 12px; transform: translate(-50%, -50%); border-radius: 16px; border: 1px solid var(--text); background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui); cursor: pointer; white-space: nowrap; } .door::after { content: ""; position: absolute; inset: -6px; } .door:hover { background: var(--text); color: var(--surface); }
+.wl { stroke: transparent; stroke-width: .7; cursor: pointer; outline: none; pointer-events: stroke; } .wv { stroke-width: .17; stroke-linecap: round; pointer-events: none; stroke: var(--c2); } .wv.door-k { stroke: var(--c4); } .wv.window-k { stroke: var(--c1); stroke-dasharray: .2 .28; } .wl:focus-visible + .wv, .wv.on { stroke-width: .34; stroke: var(--accent); }
+.wend { fill: var(--surface); stroke: var(--accent); stroke-width: .08; pointer-events: none; } .lamp { position: absolute; z-index: 4; width: 36px; height: 36px; margin: -18px; padding: 0; border-radius: 50%; border: 2px solid var(--c4); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: grab; touch-action: none; } .lamp[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
+.eyes { display: grid; gap: 4px; margin: 0 -10px; } .eyes button { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; min-height: 56px; } .eyes button:hover { background: var(--wash-1); } .eyes button[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .eyes b { display: block; font-weight: 600; } .eyes small { font-size: 13px; color: var(--text-muted); }
+@media (max-width: 860px) { .eyes { grid-template-columns: repeat(3, 1fr); margin: 0; gap: 6px; } .eyes button { flex-direction: column; text-align: center; gap: 4px; padding: 6px 2px; } .eyes .face { width: 32px; height: 32px; } .long { display: none; } }
+</style>
+</head>
+<body>
+<main class="v" id="v" style="--used:110px">
+  <header class="v-head"><h1>The old mill</h1><div class="end"><span class="ui-segment" role="group" aria-label="What you do" id="mode"><button type="button" data-value="play" aria-pressed="true">Play</button><button type="button" data-value="walls" aria-pressed="false">Walls</button><button type="button" data-value="lights" aria-pressed="false">Lights</button></span></div></header>
+  <div class="v-body"><div class="v-main"><div class="scroll" id="scroll"><div class="map" id="map"></div></div></div><aside class="v-side" id="side" aria-label="Sight"></aside></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const d = (n) => 1 + Math.floor(Math.random() * n), sum = (l) => l.reduce((a, b) => a + b, 0), sign = (n) => (n < 0 ? '−' + -n : '+' + n);
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* portraits: drawn once, used on the map, in lists and large in a scene */
+const SKIN = { a: 'oklch(0.83 0.055 65)', b: 'oklch(0.62 0.075 55)', c: 'oklch(0.74 0.07 62)', d: 'oklch(0.47 0.065 50)' }, INK = 'oklch(0.27 0.02 250)';
+const HAIR = {
+  long: (h) => [`<path d="M11 31C9 14 13 6 20 6s11 8 9 25z" fill="${h}"/>`, `<path d="M12.500 17c0-7 4-9.500 8-9.500 4.500 0 7.500 3 7 9.500-3-1-5-3-6-5-2 3-5 4.500-9 5z" fill="${h}"/>`],
+  short: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17c-1-2.500-1.700-4-2.200-5-3 1-8 1-11 0-.5 1-1.200 2.500-2.200 5z" fill="${h}"/>`],
+  beard: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17l-1.500-4c-4 .8-8 .8-12.400 0z" fill="${h}"/><path d="M12.800 18c.5 9 3.500 12 7.200 12s6.700-3 7.200-12c-1 2.500-3 3.200-7.200 3.200S13.800 20.500 12.800 18z" fill="${h}"/>`],
+  bun: (h) => [`<circle cx="20" cy="6" r="4.200" fill="${h}"/>`, `<path d="M12.400 16.500C12 9.500 15.500 7 20 7s8 2.500 7.600 9.500c-1.600-3.500-4.100-5-7.600-5s-6 1.500-7.600 5z" fill="${h}"/>`],
+  hood: (h) => [`<path d="M8 33C8 14 12 4 20 4s12 10 12 29z" fill="${h}"/>`, `<path d="M12 22c-1.500-10 3-14 8-14s9.500 4 8 14c-.8-6-3-9.500-8-9.500S12.800 16 12 22z" fill="${INK}" opacity=".45"/>`],
+};
+const WHO = {
+  mira: { n: 'Mira', role: 'Ranger', by: 'You', c: '--c6', skin: 'c', hair: 'long', h: 'oklch(0.36 0.07 40)', hp: 21, max: 28, ac: 15, hero: true },
+  tobin: { n: 'Tobin', role: 'Fighter', by: 'Jonas', c: '--c1', skin: 'a', hair: 'beard', h: 'oklch(0.55 0.12 50)', hp: 34, max: 38, ac: 17, hero: true },
+  sefa: { n: 'Sefa', role: 'Healer', by: 'Amara', c: '--c4', skin: 'd', hair: 'bun', h: 'oklch(0.25 0.02 40)', hp: 24, max: 24, ac: 14, hero: true },
+  oren: { n: 'Oren', role: 'Wizard', by: 'Dev', c: '--c3', skin: 'b', hair: 'short', h: 'oklch(0.3 0.02 270)', hp: 17, max: 19, ac: 12, hero: true },
+  priya: { n: 'Priya', role: 'Game master', c: '--c5', skin: 'b', hair: 'long', h: 'oklch(0.24 0.02 300)' },
+  harlan: { n: 'Harlan', role: 'The miller', c: '--c4', skin: 'a', hair: 'beard', h: 'oklch(0.78 0.01 90)' },
+  bandit: { n: 'Bandit', role: 'Enemy', c: '--c2', skin: 'a', hair: 'hood', h: 'var(--c2)', hp: 11, max: 11, ac: 12 },
+  guard: { n: 'Lookout', role: 'Enemy', c: '--c5', skin: 'c', hair: 'hood', h: 'var(--c5)', hp: 11, max: 11, ac: 13 },
+  chief: { n: 'Captain', role: 'Enemy', c: '--c2', skin: 'b', hair: 'beard', h: 'oklch(0.3 0.03 30)', hp: 27, max: 27, ac: 15, scar: true },
+};
+function face(id, cls = '') {
+  const f = WHO[id], s = SKIN[f.skin], [back, front] = HAIR[f.hair](f.h);
+  return `<svg class="face ${cls}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="color-mix(in oklab, var(${f.c}) 26%, var(--surface))"/>${back}<path d="M5 40c.8-9 6.500-12 15-12s14.200 3 15 12z" fill="var(${f.c})"/><path d="M16.500 22h7v6.500c-1.500 2.500-5.500 2.500-7 0z" fill="${s}"/><ellipse cx="20" cy="18" rx="7.300" ry="8.300" fill="${s}"/>${front}<g fill="${INK}"><circle cx="17.200" cy="18.300" r="1"/><circle cx="22.800" cy="18.300" r="1"/></g><path d="M17.800 22.600q2.200 1.500 4.400 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>${f.scar ? `<path d="M24.500 14.500l1.200 7" stroke="${INK}" stroke-width=".8"/>` : ''}</svg>`;
+}
+/* the map: 18 by 12 squares of 1.5 m. Walls and doors lie on the lines between squares */
+document.documentElement.dataset.uiToasts = 'left';
+const W = 18, H = 12, M = 1.5;
+const ROOMS = { hall: ['Entrance hall', 0, 6, 6, 6], store: ['Grain store', 0, 0, 6, 6], pass: ['Passage', 6, 0, 2, 12], office: ['Office', 8, 0, 10, 5], works: ['Millstone room', 8, 5, 10, 7] };
+const WALLS = [[0, 0, 18, 0], [18, 0, 18, 12], [0, 12, 18, 12], [0, 0, 0, 12], [6, 0, 6, 2], [6, 3, 6, 8], [6, 9, 6, 12], [0, 6, 6, 6], [8, 0, 8, 2], [8, 3, 8, 9], [8, 10, 8, 12], [8, 5, 15, 5], [16, 5, 18, 5]];
+const DOORS = [{ id: 'hall', n: 'Hall door', s: [6, 8, 6, 9], open: true }, { id: 'store', n: 'Store door', s: [6, 2, 6, 3], open: false }, { id: 'office', n: 'Office door', s: [8, 2, 8, 3], open: false }, { id: 'works', n: 'Millstone room door', s: [8, 9, 8, 10], open: true }, { id: 'back', n: 'Back door', s: [15, 5, 16, 5], open: false }];
+const SOLID = new Set(['12,8', '13,8', '12,9', '13,9', '1,1', '2,1', '1,2', '0,11', '1,11', '12,1', '13,1', '14,1', '17,0']);
+const metres = (sq) => `${(sq * M).toLocaleString('en-AU')} m`;
+const roomAt = (x, y) => Object.keys(ROOMS).find((k) => { const [, a, b, w, h] = ROOMS[k]; return x >= a && x < a + w && y >= b && y < b + h; });
+function mapArt({ doors = DOORS, names = true, walls = WALLS } = {}) {
+  let g = ''; for (let i = 1; i < W; i++) g += `M${i} 0V${H}`; for (let i = 1; i < H; i++) g += `M0 ${i}H${W}`;
+  const crate = (x, y) => `<path class="m-thing" d="M${x + .1} ${y + .1}h.8v.8h-.8zM${x + .1} ${y + .1}l.8.8M${x + .9} ${y + .1}l-.8.8"/>`, barrel = (x, y) => `<circle class="m-thing" cx="${x + .5}" cy="${y + .5}" r=".4"/><circle class="m-thing" cx="${x + .5}" cy="${y + .5}" r=".26"/>`;
+  const grooves = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 + .2; return `M${13 + Math.cos(a) * .32} ${9 + Math.sin(a) * .32}L${13 + Math.cos(a + .25) * .84} ${9 + Math.sin(a + .25) * .84}`; }).join('');
+  return `<rect class="m-floor" width="18" height="12"/><rect class="m-wood" width="6" height="6"/><rect class="m-wood" x="8" width="10" height="5"/><rect class="m-stone" x="8" y="5" width="10" height="7"/>
+  <path class="m-grid" d="${g}"/>${crate(1, 1)}${crate(2, 1)}${crate(1, 2)}${barrel(0, 11)}${barrel(1, 11)}<rect class="m-thing" x="12.080" y="1.100" width="2.840" height=".8" rx=".08"/><path class="m-thing" d="M17.120.2h.76v.66h-.76zM17.120.46h.76"/>
+  <circle class="m-rock" cx="13" cy="9" r=".94"/><path d="${grooves}" stroke="var(--text-muted)" stroke-width=".06"/><circle cx="13" cy="9" r=".2" fill="var(--surface)" stroke="var(--text-muted)" stroke-width=".06"/>
+  ${names ? Object.values(ROOMS).map(([n, x, y, w, h]) => `<text class="m-name" x="${x + (w > 2 ? .25 : .22)}" y="${y + .48}">${n}</text>`).join('') : ''}
+  <path class="m-wall" d="${walls.map((w) => `M${w[0]} ${w[1]}L${w[2]} ${w[3]}`).join('')}"/>${doors.map(doorArt).join('')}`;
+}
+function doorArt(o) {
+  const [a, b, c, e] = o.s, up = a === c;
+  return o.open ? `<path d="${up ? `M${a} ${b}h-.85` : `M${a} ${b}v-.85`}" stroke="var(--c4)" stroke-width=".13" stroke-linecap="square"/>` : `<rect x="${up ? a - .12 : a}" y="${up ? b : b - .12}" width="${up ? .24 : 1}" height="${up ? 1 : .24}" fill="var(--c4)" stroke="var(--text)" stroke-width=".05"/>`;
+}
+/* which steps a wall or a shut door stops */
+function edges(walls, doors) {
+  const s = new Set();
+  for (const [a, b, c, e] of [...walls, ...doors.filter((o) => !o.open).map((o) => o.s)]) {
+    if (a === c) for (let y = Math.min(b, e); y < Math.max(b, e); y++) s.add(`v${a},${y}`);
+    else if (b === e) for (let x = Math.min(a, c); x < Math.max(a, c); x++) s.add(`h${x},${b}`);
+  } return s;
+}
+/* squares within reach, around walls and things; a slanted step counts as one */
+function reach(x, y, max, shut, full = () => false) {
+  const free = (a, b) => a >= 0 && b >= 0 && a < W && b < H && !SOLID.has(`${a},${b}`);
+  const side = (a, b, dx, dy) => free(a + dx, b + dy) && !shut.has(dx ? `v${a + (dx > 0 ? 1 : 0)},${b}` : `h${a},${b + (dy > 0 ? 1 : 0)}`);
+  const out = new Map([[`${x},${y}`, { x, y, n: 0 }]]), q = [out.get(`${x},${y}`)];
+  while (q.length) {
+    const c = q.shift(); if (c.n >= max) continue;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const k = `${c.x + dx},${c.y + dy}`; if (out.has(k) || full(c.x + dx, c.y + dy)) continue;
+      if (dx && dy ? side(c.x, c.y, dx, 0) && side(c.x + dx, c.y, 0, dy) && side(c.x, c.y, 0, dy) && side(c.x, c.y + dy, dx, 0) : side(c.x, c.y, dx, dy)) { const t = { x: c.x + dx, y: c.y + dy, n: c.n + 1, from: c }; out.set(k, t); q.push(t); }
+    }
+  } return out;
+}
+const mapPoint = (map, e) => { const r = map.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+/* in a narrow window the map scrolls: bring a square to the middle */
+const lookAt = (box, x, y, smooth) => { const c = $('.map', box).offsetWidth / W; box.scrollTo({ left: x * c + c / 2 - box.clientWidth / 2 + 12, top: y * c + c / 2 - box.clientHeight / 2 + 12, behavior: smooth ? 'smooth' : 'auto' }); };
+const crosses = (a, b, c, e, p, q, r, s) => { const t = (b - e) * (p - r) - (a - c) * (q - s); if (Math.abs(t) < 1e-9) return false; const u = ((a - p) * (q - s) - (b - q) * (p - r)) / ((a - c) * (q - s) - (b - e) * (p - r)), v = ((a - p) * (b - e) - (b - q) * (a - c)) / ((a - c) * (q - s) - (b - e) * (p - r)); return u > 0 && u < 1 && v >= 0 && v <= 1; };
+/* is there a straight line between two points that no wall or shut door cuts? */
+const sees = (a, b, c, e, walls = WALLS, doors = DOORS) => ![...walls, ...doors.filter((o) => !o.open).map((o) => o.s)].some((w) => crosses(a, b, c, e, ...w));
+const T = [['mira', 3, 9], ['tobin', 2, 8], ['oren', 3, 10], ['bandit', 11, 6], ['guard', 9, 2], ['chief', 15, 10]].map(([id, x, y]) => ({ id, ...WHO[id], x, y }));
+/* radii in squares: light carried, and sight in the dark */
+const EYES = { mira: { lamp: 5, dark: 0, t: 'Carries a torch, 7.5 m' }, tobin: { lamp: 0, dark: 0, t: 'Has no light' }, oren: { lamp: 0, dark: 6, t: 'Sees 9 m in the dark' } };
+let L = [...WALLS.map((s) => ({ k: 'wall', s: [...s] })), ...DOORS.map((o) => ({ k: 'door', s: [...o.s], n: o.n, open: o.open }))], LAMPS = [{ x: 16.5, y: 6.5, r: 4 }, { x: 13.5, y: 3, r: 3.5 }];
+let mode = 'play', who = 'mira', pick = null, spot = null, seen = new Uint8Array(36 * 24), walking = 0, draft = null;
+const by = (id) => T.find((t) => t.id === id), stops = () => L.filter((w) => w.k === 'wall' || (w.k === 'door' && !w.open)).map((w) => w.s);
+/* everything seen from a point: a ray to each end of each wall, a little left and right of it */
+function area(px, py, segs) {
+  const all = [...segs, [-.2, -.2, 18.2, -.2], [18.2, -.2, 18.2, 12.2], [18.2, 12.2, -.2, 12.2], [-.2, 12.2, -.2, -.2]], an = [];
+  all.forEach(([a, b, c, e]) => [[a, b], [c, e]].forEach(([x, y]) => { const t = Math.atan2(y - py, x - px); an.push(t - 1e-4, t, t + 1e-4); }));
+  return an.sort((a, b) => a - b).map((t) => { const dx = Math.cos(t), dy = Math.sin(t); let m = 99; for (const [a, b, c, e] of all) { const den = dx * (e - b) - dy * (c - a); if (Math.abs(den) < 1e-9) continue; const u = ((a - px) * (e - b) - (b - py) * (c - a)) / den, v = ((a - px) * dy - (b - py) * dx) / den; if (u > 1e-6 && u < m && v >= -1e-6 && v <= 1 + 1e-6) m = u; } return [px + dx * m, py + dy * m]; });
+}
+const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+const poly = (p) => p.map((q) => q.map((n) => n.toFixed(3)).join(',')).join(' ');
+$('#map').innerHTML = '<svg viewBox="0 0 18 12" aria-hidden="true" id="art"></svg><svg class="over" viewBox="0 0 18 12" aria-hidden="true" id="dark" style="z-index:2"></svg><svg viewBox="0 0 18 12" id="lines" style="z-index:3" hidden></svg>' + T.map((t) => `<button type="button" class="tok ${t.hero ? '' : 'foe'}" data-id="${t.id}">${face(t.id)}<span class="nm">${t.n}</span></button>`).join('') + '<div id="doors"></div><div id="lamps"></div>';
+function light() {
+  const me = by(who), eye = [me.x + .5, me.y + .5], segs = stops(), V = area(...eye, segs), e = EYES[who], src = LAMPS.map((l) => ({ ...l, p: area(l.x, l.y, segs) }));
+  for (const [id, q] of Object.entries(EYES)) if (q.lamp) { const t = by(id); src.push({ x: t.x + .5, y: t.y + .5, r: q.lamp, p: area(t.x + .5, t.y + .5, segs) }); }
+  const lit = (x, y) => inside(x, y, V) && (Math.hypot(x - eye[0], y - eye[1]) <= Math.max(e.dark, .8) || src.some((s) => Math.hypot(x - s.x, y - s.y) <= s.r && inside(x, y, s.p)));
+  for (let j = 0; j < 24; j++) for (let i = 0; i < 36; i++) if (!seen[j * 36 + i] && lit(i / 2 + .25, j / 2 + .25)) seen[j * 36 + i] = 1;
+  let un = ''; for (let j = 0; j < 24; j++) for (let i = 0; i < 36; i++) if (!seen[j * 36 + i]) { let n = 1; while (i + n < 36 && !seen[j * 36 + i + n]) n++; un += `M${i / 2} ${j / 2}h${n / 2}v.5h${-n / 2}z`; i += n - 1; }
+  const soft = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g)"/>`;
+  $('#dark').innerHTML = `<defs><radialGradient id="g"><stop offset=".6" stop-color="black"/><stop offset="1" stop-color="black" stop-opacity=".35"/></radialGradient><clipPath id="cv"><polygon points="${poly(V)}"/></clipPath>${src.map((s, i) => `<clipPath id="c${i}"><polygon points="${poly(s.p)}"/></clipPath>`).join('')}<mask id="m" maskUnits="userSpaceOnUse" x="-1" y="-1" width="20" height="14"><rect x="-1" y="-1" width="20" height="14" fill="white"/><g clip-path="url(#cv)">${soft(...eye, Math.max(e.dark, .8))}${src.map((s, i) => `<g clip-path="url(#c${i})">${soft(s.x, s.y, s.r)}</g>`).join('')}</g></mask></defs><g ${mode === 'play' ? '' : 'opacity=".45"'}><g mask="url(#m)"><rect class="grey" x="-.1" y="-.1" width="18.200" height="12.200"/><path class="night" d="${un}"/></g></g>`;
+  T.forEach((t) => { const b = $(`.tok[data-id="${t.id}"]`), on = t.id === who || mode !== 'play' || lit(t.x + .5, t.y + .5); b.classList.toggle('gone', !on); b.classList.toggle('mine', t.id === who); b.style.setProperty('--x', t.x); b.style.setProperty('--y', t.y); b.style.zIndex = t.id === who ? 5 : ''; b.setAttribute('aria-label', t.id === who ? `${t.n}. Arrow keys walk` : t.n); });
+  return T.filter((t) => !t.hero && lit(t.x + .5, t.y + .5));
+}
+const near = (o) => { const m = by(who), x = (o.s[0] + o.s[2]) / 2, y = (o.s[1] + o.s[3]) / 2; return Math.hypot(m.x + .5 - x, m.y + .5 - y) < 1.7; };
+function draw() {
+  $('#v').classList.toggle('edit', mode !== 'play');
+  $('#art').innerHTML = mapArt({ walls: L.filter((w) => w.k === 'wall').map((w) => w.s), doors: L.filter((w) => w.k === 'door') }) + L.filter((w) => w.k === 'window').map(({ s }) => `<path d="M${s[0]} ${s[1]}L${s[2]} ${s[3]}" stroke="var(--text)" stroke-width=".2"/><path d="M${s[0]} ${s[1]}L${s[2]} ${s[3]}" stroke="var(--c1)" stroke-width=".1"/>`).join('');
+  const foes = light();
+  $('#doors').innerHTML = mode === 'play' ? L.map((o, i) => o.k === 'door' && near(o) ? `<button type="button" class="door" data-i="${i}" style="left:calc(var(--cell) * ${(o.s[0] + o.s[2]) / 2 + (o.s[0] === o.s[2] ? .95 : 0)});top:calc(var(--cell) * ${(o.s[1] + o.s[3]) / 2 + (o.s[1] === o.s[3] ? .55 : 0)})" aria-label="${o.open ? 'Close' : 'Open'} the ${(o.n || 'door').toLowerCase()}">${o.open ? 'Close door' : 'Open door'}</button>` : '').join('') : '';
+  const ln = $('#lines'); ln.toggleAttribute('hidden', mode !== 'walls'); ln.style.display = mode === 'walls' ? '' : 'none';
+  if (mode === 'walls') ln.innerHTML = L.map((w, i) => `<line class="wl" tabindex="0" role="button" aria-pressed="${pick === w}" aria-label="${w.n || { wall: 'Wall', window: 'Window', door: 'Door' }[w.k]}, ${metres(Math.round(Math.hypot(w.s[2] - w.s[0], w.s[3] - w.s[1])))}" data-i="${i}" x1="${w.s[0]}" y1="${w.s[1]}" x2="${w.s[2]}" y2="${w.s[3]}"/><line class="wv ${w.k}-k ${pick === w ? 'on' : ''}" x1="${w.s[0]}" y1="${w.s[1]}" x2="${w.s[2]}" y2="${w.s[3]}"/>`).join('') + (draft ? `<line class="wv on" x1="${draft[0]}" y1="${draft[1]}" x2="${draft[2]}" y2="${draft[3]}"/>` : '') + (pick ? [[0, 1], [2, 3]].map(([a, b]) => `<circle class="wend" cx="${pick.s[a]}" cy="${pick.s[b]}" r=".2"/>`).join('') : '');
+  const had = document.activeElement?.dataset?.l; $('#lamps').innerHTML = mode === 'lights' ? LAMPS.map((l, i) => `<button type="button" class="lamp" data-l="${i}" aria-pressed="${spot === l}" aria-label="Light ${i + 1}, ${metres(l.r)}. Arrow keys move it" style="left:calc(var(--cell) * ${l.x});top:calc(var(--cell) * ${l.y})">${ui.icon('bulb')}</button>`).join('') : ''; if (had !== undefined) $(`.lamp[data-l="${had}"]`)?.focus();
+  return foes;
+}
+function side() {
+  const s = $('#side');
+  if (mode === 'play') s.innerHTML = `<h2>See as</h2><div class="eyes" role="group" aria-label="See as">${Object.keys(EYES).map((k) => `<button type="button" data-who="${k}" aria-pressed="${k === who}">${face(k)}<span><b>${WHO[k].n}</b><small>${EYES[k].t}</small></span></button>`).join('')}</div><p class="ui-small ui-muted long">Drag ${WHO[who].n}, or press a place to walk there. Doors can be opened from beside them. Grey parts were seen before, but not now.</p>`;
+  if (mode === 'walls') s.innerHTML = pick ? `<h2>This line is a</h2><span class="ui-segment" role="group" aria-label="Kind" id="kind">${[['wall', 'Wall'], ['door', 'Door'], ['window', 'Window']].map(([k, n]) => `<button type="button" data-value="${k}" aria-pressed="${pick.k === k}">${n}</button>`).join('')}</span><p class="ui-small ui-muted">${{ wall: 'Nobody sees or walks through it.', door: 'Works like a wall until somebody opens it.', window: 'People see through it, but cannot walk through.' }[pick.k]}</p><div class="ui-row"><button class="ui-btn" data-do="del">${ui.icon('trash')}Delete</button><button class="ui-btn ui-btn--ghost" data-do="done">Done</button></div>` : `<h2>Walls</h2><p>Drag from corner to corner to draw a wall. Press a line to change it.</p><div><button class="ui-btn" data-do="add">${ui.icon('plus')}Add a wall</button></div>`;
+  if (mode === 'lights') s.innerHTML = spot ? `<h2>Light</h2><div class="ui-field"><label class="ui-label" for="rad">Shines <output class="ui-label__hint" id="rado">${metres(spot.r)}</output></label><input class="ui-range" type="range" id="rad" min="1" max="10" step=".5" value="${spot.r}"></div><div class="ui-row"><button class="ui-btn" data-do="dell">${ui.icon('trash')}Delete</button><button class="ui-btn ui-btn--ghost" data-do="done">Done</button></div>` : `<h2>Lights</h2><p>Press a light to change it, or drag it. Walls stop the light.</p><div><button class="ui-btn" data-do="addl">${ui.icon('plus')}Add a light</button></div>`;
+}
+const all = () => { draw(); side(); };
+/* walking: one square after another, so the light goes along */
+let known = new Set();
+function walk(x, y) {
+  const m = by(who), r = reach(m.x, m.y, 40, edges(L.filter((w) => w.k !== 'door').map((w) => w.s), L.filter((w) => w.k === 'door')), (a, b) => T.some((t) => t !== m && t.x === a && t.y === b)), c = r.get(`${x},${y}`); clearInterval(walking);
+  if (!c) { draw(); ui.toast('There is no open way there'); return; } const path = []; for (let s = c; s.from; s = s.from) path.unshift(s); if (!path.length) { draw(); return; }
+  const step = () => { const s = path.shift(); m.x = s.x; m.y = s.y; const f = draw(); const fresh = f.filter((t) => !known.has(who + t.id)); fresh.forEach((t) => known.add(who + t.id)); if (fresh.length) { ui.toast(`${m.n} sees a ${fresh[0].n.toLowerCase()}`); path.length = 0; } if (innerWidth <= 860) lookAt($('#scroll'), m.x, m.y, true); if (!path.length) clearInterval(walking); };
+  step(); if (path.length) walking = setInterval(step, 130);
+}
+const map = $('#map'), pt = (e) => mapPoint(map, e); let g = null, eat = false;
+map.addEventListener('pointerdown', (e) => {
+  if (e.button) return; const t = e.target.closest('.tok'), l = e.target.closest('.lamp'), [x, y] = pt(e); eat = false;
+  if (mode === 'play' && t?.dataset.id === who) g = { k: 'tok', el: t, x: e.clientX, y: e.clientY }; else if (mode === 'lights' && l) { spot = LAMPS[+l.dataset.l]; g = { k: 'lamp', x: e.clientX, y: e.clientY }; side(); draw(); } else if (mode === 'walls' && e.pointerType === 'mouse') g = { k: 'wall', a: [Math.round(x), Math.round(y)], x: e.clientX, y: e.clientY }; if (g) map.setPointerCapture(e.pointerId);
+});
+map.addEventListener('pointermove', (e) => {
+  if (!g) return; if (!g.on && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5) return; g.on = true; const [x, y] = pt(e), cx = Math.max(0, Math.min(W, x)), cy = Math.max(0, Math.min(H, y));
+  if (g.k === 'tok') { g.el.classList.add('drag'); g.el.style.setProperty('--x', x - .5); g.el.style.setProperty('--y', y - .5); } if (g.k === 'lamp') { spot.x = cx; spot.y = cy; draw(); } if (g.k === 'wall') { draft = [...g.a, Math.round(cx), Math.round(cy)]; draw(); }
+});
+const drop = (e) => { if (!g) return; const o = g, [x, y] = pt(e); g = null; eat = !!o.on; if (o.k === 'tok') { o.el.classList.remove('drag'); if (o.on) walk(Math.floor(x), Math.floor(y)); eat = true; } if (o.k === 'lamp') eat = true; if (o.k === 'wall' && draft) { if (draft[0] !== draft[2] || draft[1] !== draft[3]) { pick = { k: 'wall', s: draft }; L.push(pick); } draft = null; all(); } };
+map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop);
+map.addEventListener('click', (e) => {
+  if (eat) { eat = false; return; } const [x, y] = pt(e), o = e.target.closest('.door');
+  if (o) { const w = L[+o.dataset.i]; w.open = !w.open; const f = draw(); ($(`.door[data-i="${o.dataset.i}"]`))?.focus(); const fresh = f.filter((t) => !known.has(who + t.id)); fresh.forEach((t) => known.add(who + t.id)); if (fresh.length) ui.toast(`${by(who).n} sees a ${fresh[0].n.toLowerCase()}`); return; }
+  if (mode === 'play') { if (!e.target.closest('.tok')) walk(Math.floor(x), Math.floor(y)); }
+  if (mode === 'walls') { const h = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains('wl')); pick = h ? L[+h.dataset.i] : null; all(); }
+  if (mode === 'lights') { spot = e.target.closest('.lamp') ? spot : null; all(); }
+});
+map.addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], w = e.target.closest('.wl'), l = e.target.closest('.lamp');
+  if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick = L[+w.dataset.i]; all(); $('#kind button[aria-pressed="true"]')?.focus(); return; } if (l && e.key === 'Enter') { e.preventDefault(); spot = LAMPS[+l.dataset.l]; all(); $('#rad').focus(); return; } if (!k) return;
+  if (w) { e.preventDefault(); pick = L[+w.dataset.i]; const s = [...pick.s]; if (!e.shiftKey) { s[0] += k[0]; s[1] += k[1]; } s[2] += k[0]; s[3] += k[1]; if (s.every((n, i) => n >= 0 && n <= (i % 2 ? H : W)) && (s[0] !== s[2] || s[1] !== s[3])) pick.s = s; all(); $(`.wl[data-i="${w.dataset.i}"]`)?.focus(); }
+  if (l) { e.preventDefault(); spot = LAMPS[+l.dataset.l]; spot.x = Math.max(0, Math.min(W, spot.x + k[0] / 2)); spot.y = Math.max(0, Math.min(H, spot.y + k[1] / 2)); all(); }
+  if (e.target.closest('.tok')?.dataset.id === who && mode === 'play') { e.preventDefault(); const m = by(who); walk(m.x + k[0], m.y + k[1]); }
+});
+$('#side').addEventListener('click', (e) => {
+  const w = e.target.closest('[data-who]')?.dataset.who, k = e.target.closest('[data-do]')?.dataset.do;
+  if (w) { clearInterval(walking); who = w; seen.fill(0); all(); $(`[data-who="${w}"]`).focus(); if (innerWidth <= 860) lookAt($('#scroll'), by(w).x, by(w).y, true); }
+  if (k === 'add') { pick = { k: 'wall', s: [3, 8, 3, 10] }; L.push(pick); all(); $(`.wl[data-i="${L.length - 1}"]`).focus(); lookAt($('#scroll'), 3, 9, true); } if (k === 'addl') { spot = { x: 3, y: 3, r: 3 }; LAMPS.push(spot); all(); $(`.lamp[data-l="${LAMPS.length - 1}"]`).focus(); lookAt($('#scroll'), 3, 3, true); }
+  if (k === 'del') { const o = pick, i = L.indexOf(o); L.splice(i, 1); pick = null; all(); ui.toast('Line deleted', { action: 'Undo', onAction() { L.splice(i, 0, o); all(); } }); } if (k === 'dell') { const o = spot, i = LAMPS.indexOf(o); LAMPS.splice(i, 1); spot = null; all(); ui.toast('Light deleted', { action: 'Undo', onAction() { LAMPS.splice(i, 0, o); all(); } }); }
+  if (k === 'done') { pick = spot = null; all(); }
+});
+$('#side').addEventListener('ui:change', (e) => { if (e.target.closest('#kind')) { pick.k = e.detail.value; pick.open = false; draw(); $('#side p').textContent = { wall: 'Nobody sees or walks through it.', door: 'Works like a wall until somebody opens it.', window: 'People see through it, but cannot walk through.' }[pick.k]; } });
+$('#side').addEventListener('input', (e) => { if (e.target.id === 'rad') { spot.r = +e.target.value; $('#rado').textContent = metres(spot.r); draw(); } });
+$('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; pick = spot = null; clearInterval(walking); all(); });
+const setMode = (m) => { mode = m; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); };
+/* where Mira has been already */
+if (ui.state === 'no-light') who = 'tobin'; if (ui.state === 'sees-in-the-dark') { who = 'oren'; by('oren').x = 7; by('oren').y = 7; }
+if (who === 'mira') { by('mira').x = 3; light(); by('mira').x = 7; by('mira').y = 9; }
+if (ui.state === 'edit-walls') { setMode('walls'); pick = L.find((w) => w.n === 'Back door'); } if (ui.state === 'edit-lights') { setMode('lights'); spot = LAMPS[0]; }
+light().forEach((t) => known.add(who + t.id)); all(); lookAt($('#scroll'), by(who).x + 1, by(who).y);
+</script>
+</body>
+</html>

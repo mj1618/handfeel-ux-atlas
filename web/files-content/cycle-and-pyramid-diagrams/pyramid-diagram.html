@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramid diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fig { margin: 0 auto; padding: var(--sp-8); max-width: 1080px; }
+  .fig :is(h1, h2, p, ol) { margin: 0; padding: 0; } .fig ol { list-style: none; }
+  .fig h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+  .fig { --tint: color-mix(in oklab, var(--accent) 13%, var(--surface)); --arrow: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  .pyr { --w: 520px; margin: var(--sp-6) auto 0; } .fig ol.pyr { margin-top: var(--sp-6); display: grid; grid-auto-rows: 1fr; }
+  .pyr li { display: grid; grid-template-columns: var(--w) minmax(0, 1fr); gap: var(--sp-8); min-height: 106px; border-top: 1px solid var(--line); } .pyr li:first-child { border-top: 0; }
+  .slice { margin-top: -1px; border-bottom: 5px solid var(--surface); background: var(--tint) padding-box; clip-path: polygon(var(--a) 0, var(--b) 0, var(--c) 100%, var(--d) 100%); display: grid; place-content: center; font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .slice.is-apex { place-content: end center; padding-bottom: 6px; } .slice.is-point { place-content: start center; padding-top: 6px; }
+  .slice.is-base { background: var(--primary) padding-box; color: var(--on-primary); }
+  .what { align-self: center; padding: var(--sp-2) 0; } .what b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .what span { display: block; font-size: var(--fs-16); line-height: 23px; color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-10); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .forms h2 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .forms ol.pyr { --w: 44%; margin-top: var(--sp-3); } .forms .pyr li { min-height: 44px; gap: var(--sp-3); } .forms .what b { font-size: var(--fs-14); line-height: 19px; font-weight: var(--fw-regular); } .forms .slice { border-bottom-width: 3px; font-size: 0; }
+  .forms .is-inside { --w: 100%; } .forms .is-inside li { grid-template-columns: minmax(0, 1fr); border-top: 0; } .forms .is-inside .slice { font-size: var(--fs-13); line-height: 17px; text-align: center; font-weight: var(--fw-medium); } .forms .is-inside li:first-child { min-height: 62px; }
+  @media (max-width: 760px) { .fig { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .fig h1 { font-size: 22px; line-height: 28px; } #main .pyr { --w: 42%; } #main .pyr li { gap: var(--sp-4); min-height: 100px; } #main .what b { font-size: 17px; line-height: 23px; } #main .what span { font-size: 14px; line-height: 20px; } .slice { font-size: var(--fs-20); border-bottom-width: 4px; } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .forms ol.pyr { max-width: 300px; } }
+</style>
+</head>
+<body>
+<main class="fig">
+  <h1 id="t">Who answers a customer’s question</h1>
+  <div id="main"></div>
+  <section class="forms" id="forms" aria-label="Other usual forms" hidden></section>
+</main>
+<script>
+const LEVELS = [ // from the top down
+  { name: 'Engineers', text: 'Only faults in the product itself.' },
+  { name: 'Specialists', text: 'Billing, imports and other hard cases.' },
+  { name: 'Support chat', text: 'A person answers, on working days.' },
+  { name: 'Help pages', text: 'Customers find the answer themselves.' }
+];
+
+const WRITE = [{ name: 'The answer', text: 'One sentence. Many people stop here.' }, { name: 'What to do', text: 'The steps, with the names of the buttons.' }, { name: 'Good to know', text: 'Exceptions, background and links.' }];
+const SIX = [{ name: 'Company goal', text: 'One sentence for the year.' }, { name: 'Team goals', text: 'Three for each team.' }, { name: 'Projects', text: 'What gets a team closer to a goal.' }, { name: 'Tasks', text: 'One person, a few days.' }, { name: 'Habits', text: 'What happens every week.' }, { name: 'Tools and rules', text: 'What everybody can rely on.' }];
+const LONG = [{ name: 'Engineers who built the part that is broken', text: 'Only for faults in the product itself, after a specialist has seen it.' }, { name: 'Specialists for billing, imports and accounts', text: 'Hard cases that need somebody with access to the customer’s data.' }, { name: 'Support chat and email on working days', text: 'A person answers, usually within an hour.' }, { name: 'Help pages, videos and answers in the product', text: 'Customers find the answer themselves, at any hour.' }];
+// Each level is a slice of one triangle: its top is as wide as the bottom of the level above.
+function pyramid(levels, { down, inside, texts = true } = {}) { const n = levels.length; return `<ol class="pyr ${inside ? 'is-inside' : ''}">` + levels.map((l, i) => { const half = (k) => (down ? n - k : k) / n * 50, p = (k, s) => (50 + s * half(k)).toFixed(3) + '%', no = down ? i + 1 : n - i, first = down ? i === 0 : i === n - 1;
+  return `<li><span class="slice ${first ? 'is-base' : ''} ${!down && i === 0 ? 'is-apex' : ''} ${down && i === n - 1 ? 'is-point' : ''}" aria-hidden="${!inside}" style="--a:${p(i, -1)};--b:${p(i, 1)};--c:${p(i + 1, 1)};--d:${p(i + 1, -1)}">${inside ? l.name : no}</span>${inside ? '' : `<span class="what"><b>${l.name}</b>${texts ? `<span>${l.text}</span>` : ''}</span>`}</li>`; }).join('') + '</ol>'; }
+document.addEventListener('ui:state', () => { const s = ui.state, m = document.getElementById('main'), f = document.getElementById('forms');
+  document.getElementById('t').textContent = s === 'upside-down' ? 'Write a help page with the answer first' : s === 'six-levels' ? 'What our goal for the year stands on' : 'Who answers a customer’s question';
+  m.innerHTML = s === 'upside-down' ? pyramid(WRITE, { down: true }) : pyramid(s === 'six-levels' ? SIX : s === 'long-names' ? LONG : LEVELS);
+  f.hidden = !(m.querySelectorAll('li').length === 4 && s !== 'long-names'); if (f.hidden) return;
+  f.innerHTML = `<div><h2>Upside down: most important first</h2>${pyramid(WRITE, { down: true, texts: false })}</div><div><h2>Names inside, when they fit</h2>${pyramid([{ name: 'Year' }, { name: 'Projects' }, { name: 'Tasks for the week' }], { inside: true })}</div><div><h2>Three levels</h2>${pyramid([{ name: 'Goal' }, { name: 'Projects' }, { name: 'Tasks' }], { texts: false })}</div>`; });
+
+</script>
+</body>
+</html>

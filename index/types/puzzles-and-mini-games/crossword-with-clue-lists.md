@@ -76,3 +76,4 @@ No room for both, so there are three tabs: Across, Down, Grid. Each clue has its
 ## Also consider
 
 - [Crossword with a clue bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-bar.md): The grid is the page. One bar shows the clue of the word you are in, with arrows to the next.
+- Alternative to [Word search](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/word-search.md) in Word games: Find the listed words in a square of letters and drag along them.

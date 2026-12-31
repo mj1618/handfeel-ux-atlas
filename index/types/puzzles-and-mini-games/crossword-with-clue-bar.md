@@ -80,3 +80,4 @@ The clue bar moves under the grid, right above the letters. Grid, clue and lette
 - [Crossword with clue lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-lists.md): All clues stand beside the grid as Across and Down. Press one to jump to its squares.
 - [Sudoku grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/sudoku-grid.md): Press a square, then a number. Notes keep small guesses, and equal numbers light up.
 - Alternative to [Guess the word in six tries](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/word-guess-grid.md): Type a word with five letters. Signs and colours show which letters are right. Six tries.
+- Alternative to [Letter wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/letter-wheel.md) in Word games: Swipe over letters in a circle to make words, and fill a small crossword without clues.

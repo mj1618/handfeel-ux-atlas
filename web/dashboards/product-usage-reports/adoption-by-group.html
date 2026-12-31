@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature adoption by group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: start; justify-content: space-between; } .top > div:first-child { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; }
+.plain { list-style: none; padding: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; } th { text-align: left; font-weight: var(--fw-medium); padding: 4px 8px 4px 0; } thead th { font-size: var(--fs-13); text-align: center; padding: 4px; vertical-align: bottom; } thead th small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-12); } thead th:first-child { width: 28%; } .ev { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; text-align: center; }
+.c { width: 100%; min-height: 40px; border: 0; border-radius: 4px; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; background: color-mix(in oklab, var(--c1) calc(var(--v) * .3%), var(--surface)); color: var(--text); } .c:hover { box-shadow: inset 0 0 0 1.5px var(--line-field); } .c.is-gap { box-shadow: 0 0 0 2px var(--text); font-weight: var(--fw-strong); } .no { text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+.ph { display: none; } .pr { display: grid; grid-template-columns: minmax(0, 1fr) 44px 16px; gap: 4px var(--sp-3); align-items: center; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } .pr .b { grid-column: 1 / 3; height: 12px; border-radius: 3px; background: var(--surface-2); position: relative; } .pr .b i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c1); } .pr .b u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+.pr .ui-icon { grid-area: 1 / 3 / 3 / 4; color: var(--text-muted); } .cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+@media (max-width: 720px) { .tb { display: none; } .ph { display: grid; gap: var(--sp-3); } .top .ui-select, .top .ui-segment { max-width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="p"></p></div><span class="ui-select"><select id="g" aria-label="Compare by"></select></span></header>
+  <div class="tb"><table id="t"></table></div>
+  <div class="ph"><span class="ui-segment" role="group" aria-label="Group" id="pg"></span><p class="ui-small ui-muted"><span style="display:inline-block;width:3px;height:12px;background:var(--text);vertical-align:-1px"></span> Everybody</p><div id="pl"></div></div>
+  <p class="ui-small ui-muted">People active in the 28 days to today. Press a figure to see who.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="o-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg"><dl class="cmp" id="o-c"></dl><section><div class="ui-tabs" role="tablist" aria-label="People"><button class="ui-tab" role="tab" aria-controls="o-w" data-value="no" id="t-no"></button><button class="ui-tab" role="tab" aria-controls="o-w" data-value="yes" id="t-yes"></button></div><div id="o-w"><ul class="ui-list ui-list--flush" id="o-l"></ul><button class="ui-btn ui-btn--ghost ui-btn--sm" id="o-m">Show more</button></div></section></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented business in every option: a project tool for teams. People active in the 28 days to 28 December 2026.
+const PLAN = [['Free', 1910], ['Team', 1680], ['Business', 650]], ACTIVE = 4240;
+// id, name, launched, share of people by plan (null: not in that plan), times a week per person who uses it, share in the 28 days before, still used after 4 weeks, times a week in September, share in September
+const FEAT = [
+  ['boards', 'Task boards', '', [88, 95, 97], 9.4, 91, 94, 9.1, 90], ['comments', 'Comments', '', [61, 84, 90], 6.8, 73, 88, 6.1, 70], ['files', 'File sharing', '', [42, 71, 83], 2.9, 61, 71, 3.1, 61], ['calendar', 'Calendar', '', [38, 55, 61], 3.6, 50, 66, 3.4, 52],
+  ['time', 'Time tracking', '', [null, 34, 58], 4.9, 40, 81, 4.6, 36], ['templates', 'Templates', '', [21, 30, 34], .4, 27, 38, .5, 30], ['reports', 'Reports', '', [null, 22, 57], 1.1, 35, 62, .8, 33], ['auto', 'Automations', '2026-02-16', [null, 14, 41], 3.2, 19, 77, 2.2, 15],
+  ['guest', 'Guest access', '2026-05-11', [null, 19, 44], .7, 25, 58, .6, 21], ['ai', 'AI summaries', '2026-10-19', [12, 26, 33], 2.2, 11, 52, 0, 0], ['timeline', 'Timeline view', '2026-08-24', [null, 11, 29], 1.3, 16, 34, 1.9, 9], ['forms', 'Request forms', '2026-11-30', [null, 5, 12], 1, 0, 0, 0, 0], ['export', 'Export to a spreadsheet', '', [6, 9, 22], .3, 10, 41, .3, 11]
+].map(([id, name, launched, plan, often, before, kept, oftenSep, sep]) => { const has = plan.reduce((t, p, i) => t + (p === null ? 0 : PLAN[i][1]), 0), users = Math.round(plan.reduce((t, p, i) => t + (p || 0) * PLAN[i][1] / 100, 0)); return { id, name, launched, plan, often, before, kept, oftenSep, sep, has, users, share: Math.round(100 * users / has) }; });
+const feat = id => FEAT.find(f => f.id === id), times = n => n >= .95 ? (n < 9.95 ? n.toFixed(1).replace('.0', '') : n0(n)) + (n < 1.05 ? ' time a week' : ' times a week') : n * 4.3 >= 1.5 ? Math.round(n * 4.3) + ' times a month' : 'once a month';
+const dayText = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const FN = 'Priya Malik Ailsa Tomas Imogen Dmitri Noor Kenji Rosa Oluwaseun Freya Mateo Hana Callum Zainab Leo Ingrid Samir Bridget Anton'.split(' '), LN = 'Raghunathan Osei McKinnon Lindqvist Kerr Volkov Haddad Tanaka Delgado Adeyemi-Whitcombe Moreau Krause Menon Byrne Iqbal Ferraro Solberg Nair Quigley Petrov'.split(' '), CO = ['Bellbird Dental', 'Okafor and Daughters', 'Northgate Joinery', 'Pellrowe Architects', 'Lindqvist Print', 'Harbour Physio', 'Ashgrove Accounting', 'Fernside Primary School', 'Saltbush Interiors', 'Redfern Property Management Group'];
+const person = i => ({ name: FN[(i * 7) % 20] + ' ' + LN[(i * 11 + (i / 20 | 0) * 3) % 20], co: CO[(i * 3 + (i / 10 | 0)) % 10] });
+const who = (i, small) => { const p = person(i); return '<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--' + (1 + i % 6) + '" aria-hidden="true">' + p.name.split(' ').map(x => x[0]).join('') + '</span><span class="ui-two"><span>' + p.name + '</span><small>' + esc(p.co + (small ? '. ' + small : '')) + '</small></span></li>'; };
+// Weights turn the overall share into shares per group that add up to it again.
+const GROUP = { plan: ['Plan', PLAN], role: ['Role', [['Owners', 980], ['Members', 2790], ['Guests', 470]]], size: ['Company size', [['1 to 10', 1720], ['11 to 50', 1690], ['51 and more', 830]]], age: ['Time with us', [['First month', 468], ['2 to 12 months', 1890], ['Over a year', 1882]]] };
+const W = { role: { reports: [2.6, .55, 0], auto: [2.4, .6, 0], guest: [2.3, .7, 0], export: [2.5, .6, .05], templates: [1.9, .8, .2], time: [.9, 1.15, 0], ai: [1.5, .95, .3], timeline: [1.7, .85, .1], forms: [2.2, .7, 0], files: [1, 1, 1.05], comments: [1, 1, .95], boards: [1.02, 1.03, .8], calendar: [1.1, 1.05, .45] }, size: { reports: [.4, 1.1, 1.9], guest: [.5, 1.2, 1.6], time: [.7, 1.2, 1.2], timeline: [.4, 1, 2.1], auto: [.5, 1, 1.9] }, age: { templates: [2.4, 1, .65], ai: [1.7, 1, .8], reports: [.3, .9, 1.3], auto: [.2, .8, 1.4], guest: [.5, 1, 1.1], time: [.6, 1, 1.1], forms: [.6, 1, 1.1] } };
+let G, SM, FT, cell, tab, shown, col;
+const groups = () => GROUP[G][1].map(([n, c]) => [n, SM ? Math.round(c / 60) : c]), few = c => c < 20;
+function val(f, i) { if (G === 'plan') return f.plan[i]; const g = GROUP[G][1], w = W[G][f.id] || [1, 1, 1], all = 100 * f.users / ACTIVE, k = g.reduce((t, [, c], j) => t + c * w[j], 0) / ACTIVE; return Math.min(98, Math.round(all * w[i] / k)); }
+const share = f => G === 'plan' ? f.share : Math.round(100 * f.users / ACTIVE);
+function draw() {
+  const g = groups(), R = [...FEAT].sort((a, b) => share(b) - share(a)); let best = null;
+  R.forEach(f => { const v = g.map((x, i) => few(x[1]) ? null : val(f, i)); v.forEach((a, i) => v.forEach((b, j) => { if (a === null || b === null || !b || a < 20) return; const s = a - b; if (a / b >= 1.8 && (!best || s > best.s)) best = { f, i, j, a, b, s }; })); });
+  const N = { plan: x => 'people on ' + x, role: x => x.toLowerCase(), size: x => 'companies of ' + x.toLowerCase(), age: x => ({ 'First month': 'people in their first month', '2 to 12 months': 'people after 2 to 12 months', 'Over a year': 'people after a year' })[x] }[G], cap = t => t[0].toUpperCase() + t.slice(1);
+  $('#h').textContent = best ? best.f.name + ': ' + best.a + '% of ' + N(g[best.i][0]) + ', ' + best.b + '% of ' + N(g[best.j][0]) : 'No wide gap between these groups'; $('#p').textContent = SM ? 'Groups with fewer than 20 people are left out.' : best ? 'The widest gap between two groups that both have the feature.' : '';
+  $('#g').innerHTML = Object.entries(GROUP).map(([k, x]) => '<option value="' + k + '"' + (k === G ? ' selected' : '') + '>By ' + x[0].toLowerCase() + '</option>').join('');
+  $('#t').innerHTML = '<caption class="ui-sr">Share of people using each feature, ' + GROUP[G][0].toLowerCase() + '</caption><thead><tr><th scope="col"><span class="ui-sr">Feature</span></th>' + g.map(x => '<th scope="col">' + x[0] + '<small>' + n0(x[1]) + ' people</small></th>').join('') + '<th scope="col">Everybody<small>' + n0(g.reduce((t, x) => t + x[1], 0)) + ' people</small></th></tr></thead><tbody>' + R.map(f => '<tr><th scope="row">' + f.name + '</th>' + g.map((x, i) => { const v = val(f, i); return few(x[1]) ? '<td class="no">Too few</td>' : v === null ? '<td class="no">Not in plan</td>' : '<td><button class="c' + (best && best.f === f && (best.i === i || best.j === i) ? ' is-gap' : '') + '" style="--v:' + v + '" data-f="' + f.id + '" data-i="' + i + '" aria-label="' + f.name + ', ' + x[0] + ': ' + v + '%">' + v + '%</button></td>'; }).join('') + '<td class="ev">' + share(f) + '%</td></tr>').join('') + '</tbody>';
+  if (col >= g.length) col = 0; $('#pg').innerHTML = g.map((x, i) => '<button data-value="' + i + '" aria-pressed="' + (i === col) + '">' + x[0] + '</button>').join(''); phone(R);
+}
+function phone(R = [...FEAT].sort((a, b) => share(b) - share(a))) { const x = groups()[col]; $('#pl').innerHTML = few(x[1]) ? '<p class="ui-muted">Only ' + x[1] + ' people. Too few to say anything.</p>' : R.map(f => { const v = val(f, col); return v === null ? '' : '<button class="pr" data-f="' + f.id + '" data-i="' + col + '"><span>' + f.name + '</span><b class="num">' + v + '%</b><span class="b"><i style="width:' + v + '%"></i><u style="left:' + share(f) + '%"></u></span>' + ui.icon('chevron-right', 'sm') + '</button>'; }).join('') + (G === 'plan' && col === 0 ? '<p class="ui-small ui-muted" style="padding-top:12px">6 more are not in this plan.</p>' : ''); }
+$('#g').onchange = e => { G = e.target.value; draw(); }; $('#pg').addEventListener('ui:change', e => { col = +e.detail.value; phone(); });
+function open(b) { const f = feat(b.dataset.f), i = +b.dataset.i, g = groups(), v = val(f, i), n = g[i][1], y = Math.round(v * n / 100); cell = { f, i, y, n: n - y }; $('#o-h').textContent = f.name + ', ' + g[i][0]; $('#o-c').innerHTML = g.map((x, j) => { const w = few(x[1]) ? null : val(f, j); return '<dt class="' + (j === i ? 'ui-strong' : 'ui-muted') + '">' + x[0] + '</dt><dd class="num ' + (j === i ? 'ui-strong' : 'ui-muted') + '">' + (w === null ? '–' : w + '%') + '</dd>'; }).join(''); $('#t-no').textContent = n0(cell.n) + ' do not use it'; $('#t-yes').textContent = n0(y) + ' use it'; tab = 'no'; shown = 6; people(); ui.open('one', b); $('#t-no').click(); }
+function people() { const n = tab === 'no' ? cell.n : cell.y, o = FEAT.indexOf(cell.f) * 7 + cell.i * 31 + (tab === 'no' ? 0 : 150); $('#o-l').innerHTML = Array.from({ length: Math.min(shown, n) }, (_, k) => who(o + k, tab === 'yes' ? times(cell.f.often * (1.6 - k % 5 * .25)) : '')).join(''); $('#o-m').hidden = shown >= n; }
+$('#o-m').onclick = () => { shown += 10; people(); }; $('#one').addEventListener('ui:change', e => { if (['no', 'yes'].includes(e.detail.value)) { tab = e.detail.value; shown = 6; people(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) open(b); });
+document.addEventListener('ui:state', () => { const s = ui.state; G = s === 'by-role' ? 'role' : s === 'by-time-with-us' ? 'age' : 'plan'; SM = s === 'small-groups'; col = s === 'default' ? 2 : 0; if (SM) col = 2; draw(); });
+</script>
+</body>
+</html>

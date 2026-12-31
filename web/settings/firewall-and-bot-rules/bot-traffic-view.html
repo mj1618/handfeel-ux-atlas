@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot traffic view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.act { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: var(--fw-medium); }
+.act .ui-icon { color: var(--text-muted); } .act--block .ui-icon { color: var(--bad); } .act--allow .ui-icon { color: var(--good); }
+.plain { list-style: none; padding: 0; }
+h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-6); align-items: start; }
+#chart .ui-legend { display: none; }
+.share .ui-shares { height: 20px; } .share .ui-legend { margin-top: var(--sp-3); }
+.g { display: grid; grid-template-columns: 36px minmax(0, 1fr) 110px 210px; gap: 0 var(--sp-4); align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .g > * { min-width: 0; } .gs { border-top: 1px solid var(--line-press); }
+.g small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .g .n { text-align: right; font-variant-numeric: tabular-nums; } .g .ui-segment { justify-self: end; }
+.src { grid-column: 2 / -1; padding: 4px 0 8px; } .src li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 4px 0; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } [aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+@media (max-width: 640px) { h1 { font-size: var(--fs-24); line-height: 32px; } .g { grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-3); padding: 12px 0; } .g .x { grid-area: 2 / 2; justify-self: end; } .g .ui-segment { grid-area: 2 / 1; justify-self: start; } .src { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub" aria-live="polite"></p></div><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="true" data-value="1">24 hours</button><button aria-pressed="false" data-value="7">7 days</button><button aria-pressed="false" data-value="30">30 days</button></span></header>
+  <div class="ui-alert ui-alert--warn" id="spike" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Fake browsers went up 14 times since noon</p><p>They try the sign-in page with 2,300 different email addresses.</p></div><button class="ui-btn ui-btn--sm" id="stop">Block them</button></div>
+  <section class="share" id="share" aria-label="Who visits"></section>
+  <figure class="ui-chart" id="chart"><figcaption>Visits</figcaption></figure>
+  <section><div class="ui-heading"><h2>What bots may do</h2></div><ul class="plain gs" id="gs"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Block search engines?</h2></div><div class="ui-dialog__body"><p>Your shop would drop out of search results within a few weeks. Last week 3,870 visitors came from there.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep them</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Block</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented online shop in every option: harrowstreet.example, the last 24 hours before 28 December, 2:40 pm.
+const KIND = { person: 'Person', search: 'Search engine', ai: 'AI crawler', scraper: 'Price scraper', attacker: 'Known attacker', monitor: 'Uptime check', fake: 'Fake browser' };
+const LAND = { AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', US: 'United States', SG: 'Singapore', BR: 'Brazil' };
+const ACT = { allow: 'Allow', check: 'Check', block: 'Block' }, ACTICON = { allow: 'check-circle', check: 'help', block: 'x-circle' };
+const act = a => '<span class="act act--' + a + '">' + ui.icon(ACTICON[a], 'sm') + ACT[a] + '</span>';
+// kind, address, country, page, tries a minute, visits
+const VIS = [
+  ['person', '203.0.113.20', 'AU', '/admin', 1, 310], ['person', '203.0.113.31', 'AU', '/admin/orders', 1, 894],
+  ['person', '198.51.100.14', 'AU', '/', 1, 21840], ['person', '198.51.100.77', 'AU', '/checkout', 1, 3120], ['person', '198.51.100.90', 'AU', '/login', 2, 2210], ['person', '192.0.2.44', 'NZ', '/', 1, 4180], ['person', '192.0.2.130', 'DE', '/', 1, 1460], ['person', '192.0.2.131', 'DE', '/checkout', 1, 122], ['person', '192.0.2.61', 'US', '/', 1, 2940], ['person', '198.51.100.201', 'AU', '/admin', 1, 14],
+  ['attacker', '192.0.2.200', 'BR', '/admin', 40, 1876], ['attacker', '192.0.2.201', 'US', '/login', 85, 1431], ['attacker', '192.0.2.202', 'SG', '/', 12, 611],
+  ['fake', '192.0.2.77', 'SG', '/admin', 6, 398], ['fake', '192.0.2.78', 'US', '/login', 34, 268], ['fake', '192.0.2.79', 'BR', '/', 3, 955],
+  ['scraper', '198.51.100.8', 'US', '/products', 60, 5210], ['scraper', '198.51.100.9', 'DE', '/products', 48, 1520],
+  ['search', '192.0.2.10', 'US', '/products', 4, 2140], ['ai', '192.0.2.15', 'US', '/products', 22, 5310], ['monitor', '192.0.2.5', 'SG', '/', 1, 1440]
+].map(([kind, addr, land, page, rate, n]) => ({ kind, addr, land, page, rate, n }));
+const TOTAL = VIS.reduce((t, v) => t + v.n, 0);
+const low = t => /^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const hit = (c, v) => c.f === 'page' ? (c.op === 'is' ? v.page === c.v : v.page.startsWith(c.v)) : c.f === 'land' ? (v.land === c.v) === (c.op === 'is') : c.f === 'kind' ? (v.kind === c.v) === (c.op === 'is') : c.f === 'rate' ? v.rate > +c.v : c.v.endsWith('/24') ? v.addr.startsWith(c.v.split('.').slice(0, 3).join('.') + '.') : v.addr === c.v;
+const fits = (r, v) => r.if.every(c => hit(c, v));
+const said = c => c.f === 'page' ? 'Page ' + (c.op === 'is' ? 'is ' : 'starts with ') + c.v : c.f === 'land' ? 'Country ' + (c.op === 'is' ? 'is ' : 'is not ') + LAND[c.v] : c.f === 'kind' ? 'Visitor ' + (c.op === 'is' ? 'is ' : 'is not ') + (/^[AU]/.test(KIND[c.v]) ? 'an ' : 'a ') + low(KIND[c.v]) : c.f === 'rate' ? 'More than ' + c.v + ' tries a minute' : c.v.endsWith('/24') ? 'Address in ' + c.v : 'Address is ' + c.v;
+const G = [['scraper', 'Price scrapers', 'Copy your prices', 'bad'], ['ai', 'AI crawlers', 'Read pages to train AI', 'ai'], ['attacker', 'Known attackers', 'Look for a way in', 'bad'], ['search', 'Search engines', 'Put your shop in search results', 'good'], ['fake', 'Fake browsers', 'Pretend to be people', 'bad'], ['monitor', 'Uptime checks', 'Watch that your site is up', 'good']];
+const PART = [['People', 1, 'person'], ['Useful bots', 3, 'good'], ['AI crawlers', 4, 'ai'], ['Unwanted bots', 2, 'bad']];
+let P, A, open, F = {};
+const day = k => VIS.filter(v => v.kind === k).reduce((t, v) => t + v.n, 0) * (F[k] ?? 1);
+const wob = (k, i) => 1 + .16 * Math.sin(i * 1.7 + k.length) + .05 * Math.cos(i * 3.1), DEC = (i, n) => { const d = ui.date.addDays(ui.date.today(), i - n + 1); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+function series(k) { const n = P === 1 ? 24 : P, b = day(k); let a = Array.from({ length: n }, (_, i) => P === 1 ? (k === 'person' ? 1 + .75 * Math.sin((i - 1) / 24 * 6.283 + 1.9) : wob(k, i)) * (ui.state === 'sudden-rise' && k === 'fake' ? (i > 20 ? 7 : .15) : 1) : wob(k, i + 30 - n) * (1 - .006 * (n - 1 - i)) * (i === n - 1 ? 1 / wob(k, 29) : 1)); if (P === 1) { const s = a.reduce((x, y) => x + y, 0); a = a.map(x => x / s); } return a.map(x => Math.round(x * b)); }
+const sum = a => a.reduce((x, y) => x + y, 0);
+function draw() {
+  const S = Object.fromEntries(['person', ...G.map(g => g[0])].map(k => [k, series(k)])), T = Object.fromEntries(Object.entries(S).map(([k, a]) => [k, P === 1 ? Math.round(day(k)) : sum(a)])), all = sum(Object.values(T)), bots = all - T.person, pc = x => all ? Math.round(100 * x / all) : 0;
+  const through = sum(G.filter(g => A[g[0]] === 'allow').map(g => T[g[0]]));
+  $('#h').textContent = all ? pc(bots) + '% of your visits are bots' : 'No visits yet';
+  $('#sub').textContent = all ? 'Your rules stop ' + (through === bots ? 'none of them.' : 'most of them'.replace('most', (bots - through) / bots > .5 ? 'most' : 'some') + ': ' + n0(bots - through) + ' of ' + n0(bots) + '.') : 'Figures appear about an hour after the first visit.';
+  const by = PART.map(([n, c, p]) => [n, c, p === 'person' ? T.person : sum(G.filter(g => g[3] === p).map(g => T[g[0]])), p]);
+  const pr = by.map(b => pc(b[2])); if (all) pr[0] += 100 - sum(pr);
+  $('#share').hidden = $('#chart').hidden = !all; $('#share').innerHTML = '<div class="ui-shares" role="img" aria-label="' + by.map((b, i) => b[0] + ' ' + pr[i] + '%').join(', ') + '">' + by.map((b, i) => '<span class="ui-s' + b[1] + '" style="--v:' + pr[i] + '"></span>').join('') + '</div><ul class="ui-legend">' + by.map((b, i) => '<li class="ui-s' + b[1] + '">' + b[0] + ' <b>' + pr[i] + '%</b></li>').join('') + '</ul>';
+  const n = S.person.length, lab = Array.from({ length: n }, (_, i) => P === 1 ? ((h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm'))((15 + i) % 24)) : DEC(i, n));
+  if (all) { $('#chart figcaption').textContent = P === 1 ? 'Visits by hour' : 'Visits by day'; ui.chart($('#chart'), { type: 'bar', stacked: true, height: 200, labels: lab, series: PART.map(([nm, c, p]) => ({ name: nm, colour: c, values: lab.map((_, i) => p === 'person' ? S.person[i] : sum(G.filter(g => g[3] === p).map(g => S[g[0]][i]))) })) }); }
+  $('#gs').innerHTML = [...G].sort((a, b) => T[b[0]] - T[a[0]]).map(([k, n, w]) => '<li class="g"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" data-x="' + k + '" aria-expanded="' + (open === k) + '" aria-label="Addresses of ' + n + '">' + ui.icon('chevron-down', 'sm') + '</button><span><span class="ui-strong">' + n + '</span><small>' + w + '</small></span><span class="n">' + n0(T[k]) + '<small>' + (T[k] ? { allow: 'let in', check: 'checked', block: 'blocked' }[A[k]] : 'none') + '</small></span><span class="ui-segment" role="group" aria-label="' + n + '" data-g="' + k + '">' + Object.keys(ACT).map(a => '<button data-value="' + a + '" aria-pressed="' + (A[k] === a) + '">' + ACT[a] + '</button>').join('') + '</span>' + (open === k ? '<ul class="plain src">' + VIS.filter(v => v.kind === k).map(v => '<li><span>' + v.addr + ', ' + LAND[v.land] + ', mostly ' + v.page + '</span><span>' + n0(v.n * (F[k] ?? 1) * P) + '</span></li>').join('') + '</ul>' : '') + '</li>').join('');
+}
+function set(k, a) { const was = A[k]; if (was === a) return; A[k] = a; draw(); $('[data-g="' + k + '"] [data-value="' + a + '"]').focus(); if (k === 'fake' && a !== 'allow') $('#spike').hidden = true; ui.toast(G.find(g => g[0] === k)[1] + ': ' + { allow: 'let in', check: 'checked', block: 'blocked' }[a] + ' from now on', { action: 'Undo', onAction() { A[k] = was; draw(); } }); }
+$('#gs').addEventListener('ui:change', e => { const k = e.target.closest('[data-g]')?.dataset.g; if (!k) return; if (k === 'search' && e.detail.value === 'block') { draw(); return ui.open('sure', $('[data-g="search"] [data-value="block"]')); } queueMicrotask(() => set(k, e.detail.value)); });
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes') set('search', 'block'); $('#sure').returnValue = ''; });
+$('#gs').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { open = open === b.dataset.x ? '' : b.dataset.x; draw(); $('[data-x="' + b.dataset.x + '"]').focus(); } });
+$('#per').addEventListener('ui:change', e => { P = +e.detail.value; draw(); }); $('#stop').onclick = () => set('fake', 'block');
+document.addEventListener('ui:state', () => { const s = ui.state; P = s === 'thirty-days' ? 30 : 1; F = s === 'no-visits-yet' ? Object.fromEntries(['person', ...G.map(g => g[0])].map(k => [k, 0])) : s === 'sudden-rise' ? { fake: 11 } : {}; A = s === 'nothing-blocked' ? Object.fromEntries(G.map(g => [g[0], 'allow'])) : { scraper: 'block', ai: 'allow', attacker: 'block', search: 'allow', fake: s === 'sudden-rise' ? 'allow' : 'check', monitor: 'allow' }; open = ''; $('#spike').hidden = s !== 'sudden-rise'; $$('#per button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === P)); draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented cycle (process wheel)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fig { margin: 0 auto; padding: var(--sp-8); max-width: 1080px; }
+  .fig :is(h1, h2, p, ol) { margin: 0; padding: 0; } .fig ol { list-style: none; }
+  .fig h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+  .fig { --tint: color-mix(in oklab, var(--accent) 13%, var(--surface)); --arrow: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  .wheel { position: relative; width: min(540px, 100%); aspect-ratio: 1; margin: var(--sp-6) auto 0; container-type: inline-size; }
+  .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wheel path { fill: var(--tint); } .wheel path.is-now { fill: var(--primary); }
+  .fig .wheel ol { position: absolute; inset: 0; }
+  .wheel li { position: absolute; left: calc(50% + var(--x) * 50%); top: calc(50% + var(--y) * 50%); transform: translate(-50%, -50%); width: 27%; text-align: center; font-size: clamp(15px, 3.8cqi, 20px); line-height: 1.25; font-weight: var(--fw-strong); overflow-wrap: break-word; }
+  .wheel li b { font-weight: inherit; } .wheel li small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); } .wheel li.is-now { color: var(--on-primary); }
+  .is-long li { font-size: clamp(12.5px, 2.8cqi, 15px); width: 24%; } .is-many li { font-size: clamp(13px, 3cqi, 16px); width: 20%; }
+  .names { display: none; }
+  .goal { position: absolute; inset: 24%; display: grid; place-content: center; text-align: center; } .goal span { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .goal b { font-size: clamp(20px, 5.4cqi, 28px); line-height: 1.2; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  @media (max-width: 760px) { .fig { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .fig h1 { font-size: 22px; line-height: 28px; }
+    .is-long li b { display: none; } .wheel.is-long li small { font-size: 18px; font-weight: var(--fw-strong); } .is-long + .names { display: block; margin-top: var(--sp-5); } .names li { display: grid; grid-template-columns: 24px minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--line); font-size: var(--fs-16); line-height: 22px; } }
+</style>
+</head>
+<body>
+<main class="fig">
+  <h1 id="t">How questions make the product better</h1>
+  <div class="wheel" id="wheel"></div><ol class="names" id="names" aria-hidden="true"></ol>
+</main>
+<script>
+const STEPS = [
+  { name: 'Answer', text: 'Reply to every question the same day.', who: 'Support, every day', icon: 'chat' },
+  { name: 'Group', text: 'Put the same questions together.', who: 'Support, on Monday', icon: 'layers' },
+  { name: 'Choose', text: 'Take the one people ask most.', who: 'Support and product, on Tuesday', icon: 'list-check' },
+  { name: 'Fix', text: 'Change the screen, or write a help page.', who: 'Product, by Friday', icon: 'edit' },
+  { name: 'Check', text: 'See if fewer people ask it now.', who: 'Support, a week later', icon: 'chart' }
+];
+const LONG = [
+  { name: 'Answer the customer', text: 'Reply to every question the same day.' },
+  { name: 'Put the same questions together', text: 'One name for each group, so nobody counts twice.' },
+  { name: 'Choose what is asked most', text: 'Support and product decide together.' },
+  { name: 'Change the screen or write a help page', text: 'Whatever is quicker for the customer.' },
+  { name: 'Check whether fewer people ask', text: 'Compare with the week before.' }
+];
+const EIGHT = [['Answer', 'Reply the same day.'], ['Group', 'Same questions together.'], ['Count', 'How often each one comes.'], ['Choose', 'Take the most frequent.'], ['Draft', 'Write down the fix.'], ['Test', 'Try it with two customers.'], ['Release', 'Give it to everybody.'], ['Check', 'See if fewer people ask.']].map(([name, text]) => ({ name, text }));
+const THREE = [{ name: 'Answer', text: 'Reply to every question the same day.' }, { name: 'Fix', text: 'Remove what caused the question.' }, { name: 'Check', text: 'See if fewer people ask it now.' }];
+
+const P = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; }, f = (p) => p.map((n) => n.toFixed(2)).join(' ');
+// One part: a ring slice with a point at its end and a notch at its start, so the direction is seen without arrows.
+function part(i, n) { const st = 360 / n, gap = 1.1, tip = Math.min(9, st * .13), a = i * st - st / 2 + gap - tip / 2, b = (i + 1) * st - st / 2 - gap - tip / 2, O = 100, I = 56, M = 78;
+  return `M${f(P(a, O))}A${O} ${O} 0 0 1 ${f(P(b, O))}L${f(P(b + tip, M))}L${f(P(b, I))}A${I} ${I} 0 0 0 ${f(P(a, I))}L${f(P(a + tip, M))}Z`; }
+function wheel(steps, goal, now = -1) { const n = steps.length, el = document.getElementById('wheel'); el.className = `wheel ${n > 6 ? 'is-many' : ''} ${steps === LONG ? 'is-long' : ''}`;
+  el.innerHTML = `<svg viewBox="-100 -100 200 200" aria-hidden="true">${steps.map((s, i) => `<path class="${i === now ? 'is-now' : ''}" d="${part(i, n)}"/>`).join('')}</svg><ol>${steps.map((s, i) => { const [x, y] = P(i * 360 / n, .78); return `<li class="${i === now ? 'is-now' : ''}" ${i === now ? 'aria-current="step"' : ''} style="--x:${x.toFixed(4)};--y:${y.toFixed(4)}"><small>${i + 1}</small><b>${s.name}</b></li>`; }).join('')}</ol><p class="goal"><span>${goal[0]}</span><b>${goal[1]}</b></p>`;
+  document.getElementById('names').innerHTML = steps.map((s, i) => `<li><span class="ui-muted">${i + 1}</span><span>${s.name}</span></li>`).join(''); }
+const FOUR = ['Plan', 'Do', 'Check', 'Act'].map((name) => ({ name }));
+document.addEventListener('ui:state', () => { const s = ui.state, goal = ['Goal', 'Fewer questions each month'];
+  document.getElementById('t').textContent = s === 'four-steps' ? 'Plan, do, check, act' : s === 'current-step' ? 'This week’s round' : 'How questions make the product better';
+  if (s === 'current-step') wheel(STEPS, ['Now', 'Fix, until Friday'], 3); else if (s === 'four-steps') wheel(FOUR, ['Goal', 'Better every round']); else if (s === 'eight-steps') wheel(EIGHT, goal); else if (s === 'long-names') wheel(LONG, goal); else wheel(STEPS, goal); });
+
+</script>
+</body>
+</html>

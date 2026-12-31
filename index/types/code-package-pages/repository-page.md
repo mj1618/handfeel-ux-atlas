@@ -78,3 +78,4 @@ What it is and the newest version come first, then files with name and age only,
 - [Coding in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide.md): Write, search, run and test the code of a whole project in one browser window.
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - Alternative to [Code file page with file tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/code-file-page.md) in Find your way in code: One file at its own address: tree beside it, last change on top, and lines you can link to.
+- Alternative to [Open in a workspace from the project page](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces/open-from-project.md) in Cloud workspaces and remote machines: One button on the project page. It continues your workspace, or makes one when there is none.

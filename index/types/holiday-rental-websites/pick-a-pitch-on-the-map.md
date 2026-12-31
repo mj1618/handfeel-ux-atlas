@@ -74,6 +74,7 @@ Fields, then the map, which moves sideways under the finger, then the chosen pit
 - phone: The map opens where you stand, to find the pitch on arrival.
 - kiosk: At the closed reception at night: free pitches, pay, code for the gate.
 - car: The gate opens by number plate, and the way to the pitch is on the screen.
+- Equivalent to [Marina website with a berth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/marina-website-berth-map.md) in Boat hire, golf, riding and outdoor guide websites: Write the length of your boat. A map of the jetties shows which berths are free and fit.
 
 ## Also consider
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect to a machine by its address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .mono { font-family: var(--font-mono); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 16px 0; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { max-width: 720px; padding-top: 56px; } .line { display: flex; gap: 8px; } .line .ui-input { flex: 1; min-width: 0; } .parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); } .parts > div { padding: 12px 16px; border-left: 1px solid var(--line); min-width: 0; } .parts > div:first-child { border-left: 0; } .parts dt { color: var(--text-muted); font-size: var(--fs-13); } .parts dd { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.code { font: var(--fw-strong) var(--fs-20)/32px var(--font-mono); padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); word-spacing: .3em; } .step { display: grid; gap: 16px; }
+@media (max-width: 640px) { .wrap { padding-top: 24px; } .line { flex-direction: column; } .line .ui-input { flex: none; } .parts { grid-template-columns: 1fr; } .parts > div { border-left: 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; } .parts > div:first-child { border-top: 0; } .step .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="step" id="ask" novalidate><h1>Connect to a machine</h1><div class="ui-field"><label class="ui-label" for="addr">Address</label><div class="line"><input class="ui-input ui-input--xl mono" id="addr" aria-describedby="help err" placeholder="name@server.example" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Connect</button></div><p class="ui-help" id="help">You can also paste a whole ssh command.</p><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><dl class="parts" id="parts" hidden></dl></form>
+  <section class="step" id="next" hidden></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* reads name@server:port, a bare server, or a pasted ssh command with -p and -l */
+const box = $('#addr'), ME = 'priya'; let a = null;
+function read(text) { let s = text.trim(), port = '', user = ''; if (/^ssh\s/.test(s)) { s = s.replace(/^ssh\s+/, ''); s = s.replace(/-p\s*(\d+)/, (_, p) => (port = p, '')).replace(/-l\s*(\S+)/, (_, u) => (user = u, '')).replace(/-[io]\s*\S+/g, '').replace(/\s-\w+/g, ' ').trim(); } s = s.replace(/^ssh:\/\//, ''); const m = s.match(/^(?:([^@\s]+)@)?([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?)(?::(\d+))?$/i); if (!m) return null; port = m[3] || port || '22'; if (+port < 1 || +port > 65535) return null; return { user: m[1] || user || ME, host: m[2], port, guessed: !m[1] && !user }; }
+function parts() { a = read(box.value); const p = $('#parts'); p.hidden = !a; if (a) p.innerHTML = `<div><dt>Sign in as</dt><dd>${esc(a.user)}</dd></div><div><dt>Machine</dt><dd>${esc(a.host)}</dd></div><div><dt>Port</dt><dd>${a.port}${a.port === '22' ? ' (usual)' : ''}</dd></div>`; }
+const err = (t) => { $('#err').hidden = !t; $('#err span').textContent = t; if (t) box.setAttribute('aria-invalid', 'true'); else box.removeAttribute('aria-invalid'); };
+const next = (h) => { $('#ask').hidden = !!h; $('#next').hidden = !h; $('#next').innerHTML = h || ''; const t = $('#next h1'); if (t) { t.tabIndex = -1; t.focus(); ui.settle($('#next')); } };
+const name = () => a.host.split('.')[0].match(/^\d+$/) ? a.host : a.host.split('.')[0];
+const first = () => next(`<h1>First time on ${esc(name())}</h1><p>Compare this code with the one the owner of the machine gave you. If they match, nobody stands in between.</p><p class="code">hK7f 2QmX 9sVd Lr4T</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="ok">It matches, connect</button><button class="ui-btn" data-do="back">Do not connect</button></div><p class="fine">No code? Ask whoever runs the machine. You are asked only this once.</p>`);
+const changed = () => next(`<h1>Stop: ${esc(name())} is not the same machine as before</h1><div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p>Either it was set up again, or somebody is pretending to be it. We did not send anything.</p></div></div><p>Last time, 18 December</p><p class="code">hK7f 2QmX 9sVd Lr4T</p><p>Now</p><p class="code">Zp3c Uw81 kNe5 aY6B</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="back">Do not connect</button><button class="ui-btn ui-btn--danger-quiet" data-do="forget">The owner confirmed the new code</button></div>`);
+const done = () => next(`<h1>Connected to ${esc(name())}</h1><p class="fine">${esc(a.user)}@${esc(a.host)}, port ${a.port}</p><div class="ui-field"><label class="ui-label" for="nick">Name in your list</label><div class="line"><input class="ui-input" id="nick" value="${esc(name())}"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="save">Save to my machines</button></div></div><div class="acts"><button class="ui-btn ui-btn--link" data-do="off">Disconnect</button></div>`);
+box.oninput = () => { err(''); parts(); };
+$('#ask').onsubmit = (e) => { e.preventDefault(); parts(); if (!a) { err(box.value.trim() ? 'Write it like priya@server.example or server.example:2222' : 'Type the address of the machine'); box.focus(); return; } const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (/archive|\.14$/.test(a.host)) { err(`${a.host} does not answer on port ${a.port}. Is it switched on, and are you on the office network?`); box.focus(); } else if (/live/.test(a.host)) changed(); else first(); }, 900); };
+$('#next').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'ok' || d === 'forget') done(); if (d === 'back' || d === 'off') { next(''); box.focus(); } if (d === 'save') { const n = $('#nick').value.trim() || name(); ui.toast(`${n} is in your list of machines`, { kind: 'good' }); b.textContent = 'Saved'; b.classList.replace('ui-btn--primary', 'ui-btn--done'); b.setAttribute('aria-disabled', 'true'); } });
+box.value = { default: 'ssh -p 2222 priya@build-01.harrowstreet.example', 'does-not-answer': 'admin@10.2.0.14:2222', 'machine-changed': 'priya@shop-live-01.harrowstreet.example' }[ui.state] ?? (ui.state === 'empty' ? '' : 'ssh -p 2222 priya@build-01.harrowstreet.example'); parts();
+if (ui.state === 'first-time') first(); if (ui.state === 'machine-changed') changed(); if (ui.state === 'connected') done(); if (ui.state === 'does-not-answer') err('10.2.0.14 does not answer on port 2222. Is it switched on, and are you on the office network?');
+</script>
+</body>
+</html>

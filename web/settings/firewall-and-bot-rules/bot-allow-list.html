@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot list with allow or block</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.act { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: var(--fw-medium); }
+.act .ui-icon { color: var(--text-muted); } .act--block .ui-icon { color: var(--bad); } .act--allow .ui-icon { color: var(--good); }
+.plain { list-style: none; padding: 0; }
+.cat { display: grid; } .cat + .cat { margin-top: var(--sp-8); }
+.ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: end; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .ch h2 { font-size: var(--fs-16); line-height: 24px; } .ch p { font-size: var(--fs-13); color: var(--text-muted); }
+.b { display: grid; grid-template-columns: minmax(0, 1fr) 110px 120px 148px; gap: 0 var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .b > *, .cols > * { min-width: 0; } .b small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 110px 120px 148px; gap: 0 var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); margin-bottom: calc(-1 * var(--sp-3)); } .num { text-align: right; font-variant-numeric: tabular-nums; } .num i { font-style: normal; display: none; color: var(--text-muted); } .b .ui-segment { justify-self: end; } .zero { color: var(--text-muted); }
+.warn { grid-column: 1 / -1; padding-top: 6px; display: flex; gap: 6px; font-size: var(--fs-13); } .warn .ui-icon { color: var(--warn); flex: none; }
+@media (max-width: 720px) { .cols { display: none; } .b { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); padding: 12px 0; } .b .nm { grid-column: 1; } .b .ui-segment { grid-area: 1 / 2; } .num { grid-area: 2 / 1; text-align: left; font-size: var(--fs-13); } .num.s { grid-area: 2 / 2; text-align: right; } .num i { display: inline; } .ch { align-items: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Which bots may read your shop</h1></div><p class="ui-pagehead__lead">Compare what each one reads with the visitors it sends you.</p></header>
+  <div class="ui-alert ui-alert--info" id="new" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Gobble Reader is new since yesterday</p><p>It collects text to train AI, so it is blocked like the others in that group.</p></div><button class="ui-btn ui-btn--sm" data-ui-dismiss>OK</button></div>
+  <div class="ui-control" style="max-width:360px" id="find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a bot" placeholder="Find a bot or company" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div class="cols" id="cols" aria-hidden="true"><span></span><span class="num">Pages read</span><span class="num">Visitors sent</span><span></span></div>
+  <div id="out"></div>
+  <p class="ui-small ui-muted" id="foot">Last 30 days. Bots that hide who they are cannot be listed here: use the firewall rules for those.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="all" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented online shop in every option: harrowstreet.example, the last 24 hours before 28 December, 2:40 pm.
+const KIND = { person: 'Person', search: 'Search engine', ai: 'AI crawler', scraper: 'Price scraper', attacker: 'Known attacker', monitor: 'Uptime check', fake: 'Fake browser' };
+const LAND = { AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', US: 'United States', SG: 'Singapore', BR: 'Brazil' };
+const ACT = { allow: 'Allow', check: 'Check', block: 'Block' }, ACTICON = { allow: 'check-circle', check: 'help', block: 'x-circle' };
+const act = a => '<span class="act act--' + a + '">' + ui.icon(ACTICON[a], 'sm') + ACT[a] + '</span>';
+// kind, address, country, page, tries a minute, visits
+const VIS = [
+  ['person', '203.0.113.20', 'AU', '/admin', 1, 310], ['person', '203.0.113.31', 'AU', '/admin/orders', 1, 894],
+  ['person', '198.51.100.14', 'AU', '/', 1, 21840], ['person', '198.51.100.77', 'AU', '/checkout', 1, 3120], ['person', '198.51.100.90', 'AU', '/login', 2, 2210], ['person', '192.0.2.44', 'NZ', '/', 1, 4180], ['person', '192.0.2.130', 'DE', '/', 1, 1460], ['person', '192.0.2.131', 'DE', '/checkout', 1, 122], ['person', '192.0.2.61', 'US', '/', 1, 2940], ['person', '198.51.100.201', 'AU', '/admin', 1, 14],
+  ['attacker', '192.0.2.200', 'BR', '/admin', 40, 1876], ['attacker', '192.0.2.201', 'US', '/login', 85, 1431], ['attacker', '192.0.2.202', 'SG', '/', 12, 611],
+  ['fake', '192.0.2.77', 'SG', '/admin', 6, 398], ['fake', '192.0.2.78', 'US', '/login', 34, 268], ['fake', '192.0.2.79', 'BR', '/', 3, 955],
+  ['scraper', '198.51.100.8', 'US', '/products', 60, 5210], ['scraper', '198.51.100.9', 'DE', '/products', 48, 1520],
+  ['search', '192.0.2.10', 'US', '/products', 4, 2140], ['ai', '192.0.2.15', 'US', '/products', 22, 5310], ['monitor', '192.0.2.5', 'SG', '/', 1, 1440]
+].map(([kind, addr, land, page, rate, n]) => ({ kind, addr, land, page, rate, n }));
+const TOTAL = VIS.reduce((t, v) => t + v.n, 0);
+const low = t => /^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const hit = (c, v) => c.f === 'page' ? (c.op === 'is' ? v.page === c.v : v.page.startsWith(c.v)) : c.f === 'land' ? (v.land === c.v) === (c.op === 'is') : c.f === 'kind' ? (v.kind === c.v) === (c.op === 'is') : c.f === 'rate' ? v.rate > +c.v : c.v.endsWith('/24') ? v.addr.startsWith(c.v.split('.').slice(0, 3).join('.') + '.') : v.addr === c.v;
+const fits = (r, v) => r.if.every(c => hit(c, v));
+const said = c => c.f === 'page' ? 'Page ' + (c.op === 'is' ? 'is ' : 'starts with ') + c.v : c.f === 'land' ? 'Country ' + (c.op === 'is' ? 'is ' : 'is not ') + LAND[c.v] : c.f === 'kind' ? 'Visitor ' + (c.op === 'is' ? 'is ' : 'is not ') + (/^[AU]/.test(KIND[c.v]) ? 'an ' : 'a ') + low(KIND[c.v]) : c.f === 'rate' ? 'More than ' + c.v + ' tries a minute' : c.v.endsWith('/24') ? 'Address in ' + c.v : 'Address is ' + c.v;
+const CAT = [['train', 'AI training', 'Copy your pages to teach an AI. They send nobody.'], ['ask', 'AI assistants', 'Look at a page when somebody asks about it.'], ['find', 'Search engines', 'Put your shop in search results.'], ['tool', 'Tools', 'Check your site or compare it with others.']];
+const BOTS = [['corpus', 'train', 'CorpusBot', 'Corpus Labs', 84200, 0, 1], ['deep', 'train', 'DeepGather', 'Gather Research', 51900, 0, 0], ['mirat', 'train', 'Mira Train', 'Mira', 23100, 12, 0], ['mirau', 'ask', 'Mira Visit', 'Mira', 3480, 640, 0], ['orbit', 'ask', 'Ask Orbit', 'Orbit Systems', 1910, 385, 0], ['findly', 'find', 'Findly Search', 'Findly', 48700, 14620, 0], ['lantern', 'find', 'Lantern', 'Lantern Search Cooperative of Northern Europe', 11300, 1840, 0], ['way', 'find', 'Wayfare Images', 'Wayfare', 4200, 95, 0], ['uptime', 'tool', 'Uptime Hound', 'Used by you', 43200, 0, 0], ['rank', 'tool', 'Rankwise', 'Rankwise', 9600, 0, 0], ['magpie', 'tool', 'PriceMagpie', 'Magpie Compare', 7250, 410, 1]];
+let L, D, X;
+const is = b => X[b[0]] ?? D[b[1]];
+const seg = (id, l, v) => '<span class="ui-segment" role="group" aria-label="' + esc(l) + '" ' + id + '>' + ['allow', 'block'].map(a => '<button data-value="' + a + '" aria-pressed="' + (v === a) + '">' + ACT[a] + '</button>').join('') + '</span>';
+function draw(focus) {
+  const q = $('#q').value, hits = L.filter(b => ui.matches(b[2] + ' ' + b[3], q)); $('#find').hidden = $('#foot').hidden = !L.length; $('#cols').hidden = !hits.length;
+  $('#out').innerHTML = CAT.map(([c, n, w]) => { const a = hits.filter(b => b[1] === c); if (!a.length) return ''; return '<section class="cat" aria-label="' + n + '"><div class="ch"><div><h2>' + n + '</h2><p>' + w + '</p></div>' + (q ? '' : '<button class="ui-btn ui-btn--sm" data-ui-menu="all" data-ui-align="end" data-c="' + c + '" aria-label="' + n + ', new ones too: ' + ACT[D[c]] + '"><span>New ones: ' + ACT[D[c]].toLowerCase() + '</span>' + ui.icon('chevron-down', 'sm') + '</button>') + '</div><ul class="plain">' + a.map(b => '<li class="b"><span class="nm"><span class="ui-strong">' + ui.mark(b[2], q) + '</span><small>' + ui.mark(b[3], q) + (b[6] ? '. Ignores your robots.txt' : '') + '</small></span><span class="num"><i>Read </i>' + n0(b[4]) + '<i> pages</i></span><span class="num s' + (b[5] ? ' ui-strong' : ' zero') + '"><i>Sent </i>' + (b[5] ? n0(b[5]) : 'none') + '<i>' + (b[5] ? ' visitors' : '') + '</i></span>' + seg('data-b="' + b[0] + '"', b[2], is(b)) + (is(b) === 'block' && b[5] > 300 ? '<span class="warn">' + ui.icon('alert', 'sm') + '<span>Blocked: you lose about ' + n0(b[5]) + ' visitors a month' + (b[1] === 'find' ? ', and your pages leave its search results in a few weeks' : '') + '.</span></span>' : '') + '</li>').join('') + '</ul></section>'; }).join('') || (L.length ? '<div class="ui-empty"><h3>No bot called “' + esc(q) + '”</h3><p>It has not read your shop in the last 30 days.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all bots</button></div></div>' : '<div class="ui-empty"><i data-ui-art="search"></i><h3>No bot has come by yet</h3><p>The first ones usually turn up within two days. New AI training bots will be blocked, all others let in.</p></div>');
+  if (focus) $(focus)?.focus();
+}
+let cat; document.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; const n = CAT.find(c => c[0] === cat)[1]; $('#all').innerHTML = [['allow', 'Allow all, and new ones'], ['block', 'Block all, and new ones']].map(([a, t]) => '<button class="ui-menu__item" role="menuitemradio" data-a="' + a + '" aria-checked="' + (D[cat] === a && L.filter(b => b[1] === cat).every(b => is(b) === a)) + '">' + ui.icon('check') + '<span>' + t + '</span></button>').join(''); $('#all').setAttribute('aria-label', n); }, true);
+const doing = (fn, msg, focus) => { const w = JSON.stringify([D, X]); fn(); draw(focus); ui.toast(msg, { action: 'Undo', onAction() { [D, X] = JSON.parse(w); draw(); } }); };
+$('body').addEventListener('click', e => { const a = e.target.closest('#all [data-a]'); if (a) { const c = cat, n = CAT.find(x => x[0] === c)[1]; ui.hide($('#all')); doing(() => { D[c] = a.dataset.a; L.forEach(b => { if (b[1] === c) delete X[b[0]]; }); }, n + ': all ' + (a.dataset.a === 'allow' ? 'let in' : 'blocked'), '[data-c="' + c + '"]'); } if (e.target.closest('#clr')) { $('#q').value = ''; $('#q').dispatchEvent(new Event('input', { bubbles: true })); $('#q').focus(); } });
+$('#out').addEventListener('ui:change', e => { const k = e.target.closest('[data-b]')?.dataset.b; if (!k) return; const b = L.find(b => b[0] === k), v = e.detail.value; if (is(b) === v) return; queueMicrotask(() => doing(() => { X[k] = v; }, b[2] + (v === 'allow' ? ' is let in' : ' is blocked'), '[data-b="' + k + '"] [data-value="' + v + '"]')); });
+$('#q').addEventListener('input', () => draw());
+document.addEventListener('ui:state', () => { const s = ui.state; L = s === 'no-bots-yet' ? [] : s === 'new-bot' ? [['gobble', 'train', 'Gobble Reader', 'Owner unknown', 1240, 0, 1], ...BOTS] : BOTS; D = { train: 'block', ask: 'allow', find: 'allow', tool: 'allow' }; X = { magpie: 'block' }; if (s === 'everything-blocked') { D = { train: 'block', ask: 'block', find: 'block', tool: 'block' }; X = { uptime: 'allow' }; } $('#new').hidden = s !== 'new-bot'; $('#q').value = s === 'no-match' ? 'Bingo' : ''; draw(); });
+</script>
+</body>
+</html>

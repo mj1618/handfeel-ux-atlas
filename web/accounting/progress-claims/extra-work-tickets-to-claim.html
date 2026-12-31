@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra work tickets, signed and claimed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { max-width: 960px; margin-inline: auto; gap: 24px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .lead { color: var(--text-muted); margin-top: 4px; }
+  .gr { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); } .gr h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .gh { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); min-height: 40px; } .gr ul { list-style: none; margin: 0; padding: 0; } .gr li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 110px 150px; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .gr li .e { text-align: right; } .gr label { cursor: pointer; } .gr li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .late { color: var(--bad); font-weight: var(--fw-medium); } .gr li.x { grid-template-columns: minmax(0, 1fr) 110px 150px; }
+  .q li, .q h2 { color: var(--text-muted); } .q li { min-height: 48px; }
+  .go { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 16px; padding-top: 16px; }
+  @media (max-width: 640px) { .gr li, .gr li.x { grid-template-columns: 24px minmax(0, 1fr) auto; } .gr li.x { grid-template-columns: minmax(0, 1fr) auto; } .gr li .e { grid-column: 1 / -1; } .gr li .e .ui-btn { width: 100%; } .gr li .e:empty { display: none; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <section class="gr" id="ready" aria-labelledby="h-r"></section><section class="gr" id="open" aria-labelledby="h-o"></section><section class="gr q" id="in" aria-labelledby="h-i"></section>
+  <p class="ui-small ui-muted">Example data. Amounts are without GST.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const T = [[12, 'Moved the sink pipe in room 2', '28 December', 985, 'ready'], [11, 'Second coat of sealer, wet area', '22 December', 640, 'ready'], [9, 'Took out an old floor drain', '17 December', 1420, 'ready'], [10, 'Night work for the lift delivery', '21 December', 1180, 'open', 7], [7, 'Waited for the switchboard key, 3 people', '9 December', 555, 'open', 19], [8, 'Extra bracing behind the X-ray', '14 December', 870, 'in'], [6, 'Patched the ceiling in the hall', '4 December', 390, 'in']].map(([no, w, d, v, st, age]) => ({ no, w, d, v, st, age, on: true, asked: '' }));
+  const s = ui.state, by = (x) => T.filter((t) => t.st === x), sum = (l) => l.reduce((a, t) => a + t.v, 0), n = (c, w) => `${c} ${c === 1 ? w : `${w}s`}`; if (s === 'added') T.forEach((t) => { if (t.st === 'ready') t.st = 'in'; }); if (s === 'all-claimed') T.forEach((t) => { t.st = 'in'; }); if (s === 'asked') T.forEach((t) => { if (t.st === 'open') t.asked = 'Asked today'; });
+  function draw() {
+    const r = by('ready'), o = by('open'), i = by('in'), on = r.filter((t) => t.on);
+    $('h').textContent = r.length ? `${money(sum(r))} of extra work is ready to claim` : o.length ? `${money(sum(o))} of extra work is not signed` : 'All extra work is claimed'; $('lead').textContent = 'Marlow Dental fit-out.' + (r.length && o.length ? ` Another ${money(sum(o))} waits for a signature.` : o.length ? ' Without a signature the client can refuse to pay it.' : ' Nothing waits for a signature.');
+    $('ready').hidden = !r.length; $('open').hidden = !o.length; $('in').hidden = !i.length;
+    $('ready').innerHTML = `<div class="gh"><h2 id="h-r">Signed, not claimed</h2></div><ul>${r.map((t) => `<li><input class="ui-check" type="checkbox" id="t${t.no}" data-t="${t.no}"${t.on ? ' checked' : ''}><label for="t${t.no}">${t.w}<small>Ticket ${t.no}, ${t.d}</small></label><span class="ui-num" style="text-align:right">${money(t.v)}</span><span class="e"></span></li>`).join('')}</ul><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">${on.length ? `Add ${money(sum(on))} to claim 4` : 'Add to claim 4'}</button></div>`;
+    $('open').innerHTML = `<div class="gh"><h2 id="h-o">Not signed</h2>${o.filter((t) => !t.asked).length > 1 ? '<button class="ui-btn" id="askall">Ask for all signatures</button>' : ''}</div><ul>${o.map((t) => `<li class="x"><div>${t.w}<small>Ticket ${t.no}, ${t.age > 14 ? `<span class="late">open for ${t.age} days</span>` : `open for ${t.age} days`}</small></div><span class="ui-num" style="text-align:right">${money(t.v)}</span><span class="e">${t.asked ? `<span class="ui-status ui-status--part">${t.asked}</span>` : `<button class="ui-btn" data-ask="${t.no}" aria-label="Ask to sign ticket ${t.no}">Ask to sign</button>`}</span></li>`).join('')}</ul>`;
+    $('in').innerHTML = `<div class="gh"><h2 id="h-i">In claim 4</h2><span class="ui-num">${money(sum(i))}</span></div><ul>${i.map((t) => `<li class="x"><div>${t.w}<small>Ticket ${t.no}, ${t.d}</small></div><span class="ui-num" style="text-align:right">${money(t.v)}</span><span class="e"><button class="ui-btn ui-btn--ghost" data-out="${t.no}" aria-label="Take ticket ${t.no} out of the claim">Take out</button></span></li>`).join('')}</ul>`;
+  }
+  const keep = (f, text) => { const old = T.map((t) => ({ ...t })); f(); draw(); $('h').focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', onAction() { old.forEach((o, i) => Object.assign(T[i], o)); draw(); } }); };
+  document.addEventListener('change', (e) => { const no = e.target.dataset.t; if (no) { T.find((t) => t.no === +no).on = e.target.checked; const on = by('ready').filter((t) => t.on); $('add').textContent = on.length ? `Add ${money(sum(on))} to claim 4` : 'Add to claim 4'; } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('main button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'add') { const on = by('ready').filter((t) => t.on); if (!on.length) { ui.toast('Tick at least one ticket', { kind: 'warn' }); return document.querySelector('[data-t]').focus(); } keep(() => on.forEach((t) => { t.st = 'in'; }), `${n(on.length, 'ticket')} added to claim 4`); }
+    if (b.id === 'askall') keep(() => by('open').forEach((t) => { t.asked = 'Asked today'; }), 'Joanne Marlow gets one message with both tickets'); if (d.ask) keep(() => { T.find((t) => t.no === +d.ask).asked = 'Asked today'; }, `Ticket ${d.ask} sent to Joanne Marlow to sign`); if (d.out) keep(() => { const t = T.find((x) => x.no === +d.out); t.st = 'ready'; t.on = false; }, `Ticket ${d.out} taken out of claim 4`); });
+  draw();
+});
+</script>
+</body>
+</html>

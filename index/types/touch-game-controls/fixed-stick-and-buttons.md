@@ -71,6 +71,8 @@ Upright: the game fills the screen, the controls stand 44 px above the bottom ed
 - console: The real stick and buttons. Hide the touch controls as soon as a controller is used. See [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md) in Game screens: Shows the sign of the button on the device in your hands, and changes when you pick up another.
 - tablet: Same size in centimetres, not larger, and higher up at the sides where the hands hold it.
 - desktop: Keys and mouse. No stick on the screen.
+- Equivalent to [Hotbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/hotbar.md) in Game status displays: A row of slots at the bottom. Press its number to take a thing, press again to use it.
+- Equivalent to [Cross hotbar for a controller](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/cross-hotbar.md) in Game status displays: Four slots like the direction buttons. Press a side to go to the next thing of that kind.
 
 ## Also consider
 

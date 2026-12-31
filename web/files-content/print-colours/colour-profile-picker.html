@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour profile picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.art{display:block;width:100%;height:auto;border-radius:2px}
+.art text{font-family:var(--font-ui)}
+.chip{display:inline-block;flex:none;width:32px;height:32px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 22%,transparent)}
+.chips{display:inline-flex;flex:none}.chips .chip:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}.chips .chip:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+@media(max-width:640px){.page{padding:14px 16px 24px}}
+.box{max-width:900px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.hd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:18px 20px 14px}.hd h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;flex:1 1 200px}
+.hd p{margin:0;flex-basis:100%;color:var(--text-muted)}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-top:1px solid var(--line)}
+.l{padding:14px 12px 0;min-width:0;display:flex;flex-direction:column}
+.l .ui-control{margin:0 8px 10px;width:auto}
+.lb{height:432px;overflow:auto;padding:0 0 12px}
+.lb .g{padding:12px 8px 4px;font-size:var(--fs-12);color:var(--text-muted);font-weight:500}
+.o{display:flex;gap:10px;align-items:center;padding:7px 8px;min-height:44px;box-sizing:border-box;border-radius:var(--r-md);cursor:pointer}
+.o:hover{background:var(--wash-1)}.o[aria-selected=true]{background:var(--wash-accent)}
+.o span{min-width:0;flex:1}.o small{display:block;color:var(--text-muted);font-size:var(--fs-13)}.o em{font-style:normal;color:var(--text-muted);font-size:var(--fs-13);white-space:nowrap}
+.lb:focus-visible{outline:none}.lb:focus-visible .o[aria-selected=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.r{border-left:1px solid var(--line);padding:18px 20px;background:var(--surface-2)}
+.r h2{font-size:var(--fs-16);font-weight:600;margin:14px 0 4px}.r p{margin:0 0 12px}
+.r dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:var(--fs-13)}.r dt{color:var(--text-muted)}.r dd{margin:0;text-align:right}
+.ft{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}.ft .s{margin-right:auto}
+@media(max-width:760px){.page{padding:0}.box{border:0;border-radius:0}.bd{grid-template-columns:minmax(0,1fr)}.r{border:0;border-top:1px solid var(--line);order:-1;border-bottom:1px solid var(--line);display:grid;grid-template-columns:112px 1fr;gap:0 14px;padding:12px 16px}.r .pic{grid-row:1/4}.r h2{margin:0}.r p{margin:0;font-size:var(--fs-13)}.r dl{display:none}.lb{height:auto;max-height:none}.ft{position:sticky;bottom:0;background:var(--surface)}.ft .s{margin:0}.ft .ui-btn--primary{flex:1}.note{padding:0 16px 20px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="box"><div class="hd"><h1>Colour profile</h1><span class="ui-segment" role="group" aria-label="Kind of colour" id="mode"><button aria-pressed="false" data-value="rgb">Screen (RGB)</button><button aria-pressed="true" data-value="cmyk">Print (CMYK)</button></span><p id="cur"></p></div>
+<div class="bd"><div class="l"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a profile" placeholder="Name, country or paper" aria-controls="lb"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+<div class="lb" id="lb" role="listbox" tabindex="0" aria-label="Profiles"></div></div>
+<div class="r" id="info" aria-live="polite"></div></div>
+<div class="ft" data-ui-foot><button class="ui-btn s" id="load"><i data-ui-icon="upload"></i>Add a file</button><input type="file" id="file" accept=".icc,.icm" hidden aria-label="Profile file"><button class="ui-btn ui-btn--primary" id="use">Convert flyer</button></div></div>
+<p class="note" style="max-width:900px;margin-inline:auto">The small picture uses example colours, not the real profile.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Colour sums: screen colour -> lightness, colourfulness, hue (OKLCH) and back */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+function toLch([r,g,b]){r=lin(r);g=lin(g);b=lin(b);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+ return [L,Math.hypot(A,B),(Math.atan2(B,A)*180/Math.PI+360)%360]}
+function toRgb([L,C,h]){const A=C*Math.cos(h*Math.PI/180),B=C*Math.sin(h*Math.PI/180);
+ const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(gam)}
+/* Example limits: how colourful ink can be at each hue. Invented, in the usual shape: green and blue lose most */
+const LIMIT=[[0,.225],[28,.22],[45,.185],[70,.17],[105,.18],[150,.15],[200,.12],[238,.14],[265,.15],[285,.155],[320,.18],[345,.215],[360,.225]];
+const limit=h=>{for(let i=1;i<LIMIT.length;i++)if(h<=LIMIT[i][0]){const[a,x]=LIMIT[i-1],[b,y]=LIMIT[i];return x+(y-x)*(h-a)/(b-a)}return .22};
+const PAPERS={
+ coated:{name:'Coated, gloss or silk',short:'Coated',k:1,black:.2,white:.985,tint:[.002,250]},
+ magazine:{name:'Magazine paper',short:'Magazine',k:.84,black:.25,white:.95,tint:[.008,95]},
+ uncoated:{name:'Uncoated, like office paper',short:'Uncoated',k:.7,black:.27,white:.965,tint:[.007,262]},
+ news:{name:'Newspaper',short:'Newspaper',k:.52,black:.13,white:.88,tint:[.018,88]}};
+function proof(rgb,id,paper=true){const p=PAPERS[id],[L,C,h]=toLch(rgb),max=limit(h)*p.k,c=Math.min(C,max),w=paper?p.white:1,b=paper?p.black:Math.min(p.black,.26);
+ const l=b+(w-b)*Math.max(0,(L-.15)/.85),t=paper?p.tint[0]*l:0,x=c*Math.cos(h*Math.PI/180)+t*Math.cos(p.tint[1]*Math.PI/180),y=c*Math.sin(h*Math.PI/180)+t*Math.sin(p.tint[1]*Math.PI/180);
+ return {rgb:toRgb([l,Math.hypot(x,y),(Math.atan2(y,x)*180/Math.PI+360)%360]),out:C>max+.012,loss:C>.03?Math.max(0,1-max/C):0}}
+const css=c=>`rgb(${c.join(' ')})`;
+/* The flyer. Every part is one named colour */
+const INK={
+ orange:{name:'Sale orange',rgb:[255,92,0]},green:{name:'Plant green',rgb:[0,196,84]},blue:{name:'Chair blue',rgb:[38,62,255]},pink:{name:'Cushion pink',rgb:[255,64,150]},
+ yellow:{name:'Lamp yellow',rgb:[255,208,30]},brown:{name:'Floor brown',rgb:[176,122,78]},cream:{name:'Wall cream',rgb:[255,244,226]},ink:{name:'Text black',rgb:[24,24,28]}};
+const SKY=[[70,40,190],[170,50,200],[250,70,120],[255,140,50],[255,215,90]];
+/* col(key) gives a fill; sky(i) one band of the photo on the wall */
+function flyer(col,sky,view='0 0 594 420',extra=''){const f=k=>`style="fill:${col(k)}" data-c="${k}"`;
+ return `<svg class="art" viewBox="${view}" role="img" aria-label="Flyer: Spring sale, 20% off chairs and lamps, 3 to 17 April">
+<rect width="594" height="420" ${f('cream')}/><rect x="226" y="338" width="368" height="82" ${f('brown')}/>
+<g data-c="photo">${SKY.map((_,i)=>`<rect x="262" y="${44+i*20}" width="118" height="20.5" style="fill:${sky(i)}"/>`).join('')}<circle cx="321" cy="118" r="15" style="fill:${sky(4)}"/></g>
+<rect x="258" y="40" width="126" height="108" fill="none" style="stroke:${col('ink')}" stroke-width="4"/>
+<g ${f('green')}><path d="M283 296c-6-40-26-52-42-54 2 28 14 48 42 54z"/><path d="M285 296c2-52-6-76-22-92-8 34 0 70 22 92z"/><path d="M287 296c0-46 12-66 30-78 6 32-4 62-30 78z"/><path d="M288 298c8-34 24-44 40-44-2 24-16 40-40 44z"/></g>
+<path d="M262 296h48l-7 62h-34z" ${f('ink')}/>
+<g ${f('blue')}><path d="M360 210q0-34 34-34h66q34 0 34 34v96H360z"/><rect x="340" y="246" width="40" height="104" rx="18"/><rect x="474" y="246" width="40" height="104" rx="18"/><rect x="366" y="288" width="122" height="62" rx="10"/></g>
+<path d="M356 350h10v20h-8zM488 350h10l-2 20h-8z" ${f('ink')}/>
+<rect x="392" y="222" width="66" height="60" rx="12" transform="rotate(-9 425 252)" ${f('pink')}/>
+<path d="M545 150h5v212h-5zM526 358h43v8h-43z" ${f('ink')}/><path d="M526 84h43l18 68h-79z" ${f('yellow')}/>
+<rect width="226" height="420" ${f('orange')}/>
+<g ${f('ink')}><text x="24" y="92" font-size="50" font-weight="700" letter-spacing="-1.5">Spring</text><text x="24" y="142" font-size="50" font-weight="700" letter-spacing="-1.5">sale</text><text x="24" y="196" font-size="21" font-weight="600">20% off chairs</text><text x="24" y="222" font-size="21" font-weight="600">and lamps</text><text x="24" y="360" font-size="15">3 to 17 April</text><text x="24" y="382" font-size="15">Harrow Street Homewares</text></g>${extra}</svg>`}
+const onScreen=view=>flyer(k=>css(INK[k].rgb),i=>css(SKY[i]),view);
+const inPrint=(p,paper=true,view)=>flyer(k=>css(proof(INK[k].rgb,p,paper).rgb),i=>css(proof(SKY[i],p,paper).rgb),view);
+const word=x=>x>.34?'Much duller':x>.18?'Clearly duller':x>.05?'A little duller':'Stays the same';
+
+const P=[
+ {id:'srgb',m:'rgb',g:'Common',n:'sRGB',w:'Websites, phones, office files',at:'All screens',ink:'',see:null},
+ {id:'p3',m:'rgb',g:'Common',n:'Display P3',w:'Photos from newer phones and laptops',at:'Newer screens',see:null},
+ {id:'adobe',m:'rgb',g:'Photography',n:'Adobe RGB (1998)',w:'Camera photos that will be printed',at:'Photo work',see:null},
+ {id:'pro',m:'rgb',g:'Photography',n:'ProPhoto RGB',w:'Editing raw photos in 16 bit',at:'Photo work',see:null},
+ {id:'f51',m:'cmyk',g:'Asked for by your printer',n:'PSO Coated v3 (FOGRA51)',w:'Flyers and brochures on coated paper',at:'Europe',paper:'Premium coated',ink:'300%',see:'coated'},
+ {id:'f39',m:'cmyk',g:'Europe',n:'Coated FOGRA39 (VIGC 300)',w:'Coated paper, the older standard',at:'Europe',paper:'Type 1 coated',ink:'300%',see:'coated'},
+ {id:'f52',m:'cmyk',g:'Europe',n:'PSO Uncoated v3 (FOGRA52)',w:'Letterheads and books on uncoated paper',at:'Europe',paper:'Uncoated',ink:'300%',see:'uncoated'},
+ {id:'f54',m:'cmyk',g:'Europe',n:'PSO SC-B Paper v3 (FOGRA54)',w:'Magazines and catalogues in large numbers',at:'Europe',paper:'Super calendered',ink:'270%',see:'magazine'},
+ {id:'gr',m:'cmyk',g:'North America',n:'GRACoL 2013 CRPC6',w:'Flyers and brochures on good coated paper',at:'United States',paper:'Coated',ink:'320%',see:'coated'},
+ {id:'sw',m:'cmyk',g:'North America',n:'SWOP 2013 C3 CRPC5',w:'Magazines and adverts',at:'United States',paper:'Grade 3',ink:'300%',see:'magazine'},
+ {id:'gu',m:'cmyk',g:'North America',n:'GRACoL 2013 Uncoated CRPC3',w:'Letterheads on uncoated paper',at:'United States',paper:'Uncoated',ink:'280%',see:'uncoated'},
+ {id:'sn',m:'cmyk',g:'North America',n:'SNAP 2007',w:'Newspapers',at:'United States',paper:'Newsprint',ink:'240%',see:'news'},
+ {id:'jp',m:'cmyk',g:'Japan',n:'Japan Color 2011 Coated',w:'Flyers and brochures on coated paper',at:'Japan',paper:'Type 1 coated',ink:'350%',see:'coated'}];
+let mode='cmyk',cur='srgb',sel='f51',q='';const lb=$('#lb'),by=id=>P.find(p=>p.id===id);
+if(ui.state==='screen')mode='rgb',sel='srgb';if(ui.state==='no-match')q='riso';if(ui.state==='converted')cur='f51';
+const shown=()=>P.filter(p=>p.m===mode&&(!q||ui.matches([p.n,p.w,p.at,p.paper||''].join(' '),q)));
+function list(){const s=shown();if(s.length&&!s.some(p=>p.id===sel))sel=s[0].id;let g='';
+ lb.innerHTML=s.length?s.map(p=>{const h=p.g!==g&&!q?`<div class="g" role="presentation">${p.g}</div>`:'';g=p.g;return h+`<div class="o" role="option" id="o-${p.id}" aria-selected="${p.id===sel}"><span>${ui.mark(p.w,q)}<small>${ui.mark(p.n,q)}</small></span><em>${p.id===cur?'Now':''}</em></div>`}).join(''):
+ `<div class="ui-empty"><h3>No profile called “${ui.escape(q)}”</h3><p>If your printer sent you a profile, add its file.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear search</button></div></div>`;
+ $('#clr')?.addEventListener('click',()=>{q=$('#q').value='';list();$('#q').focus()});mark()}
+function mark(scroll){const s=shown();$$('.o').forEach(o=>o.setAttribute('aria-selected',o.id==='o-'+sel));
+ if(s.length){lb.setAttribute('aria-activedescendant','o-'+sel);if(scroll){const o=$('#o-'+sel),a=o.offsetTop-lb.offsetTop;if(a<lb.scrollTop+30)lb.scrollTop=a-34;else if(a+o.offsetHeight>lb.scrollTop+lb.clientHeight)lb.scrollTop=a+o.offsetHeight-lb.clientHeight}}else lb.removeAttribute('aria-activedescendant');info()}
+function info(){const p=by(sel),none=!shown().length;$('#use').disabled=none||sel===cur;$('#use').textContent=!none&&sel===cur?'Flyer uses this':'Convert flyer';
+ $('#info').hidden=none;$('#info').innerHTML=`<div class="pic">${p.see?inPrint(p.see):onScreen()}</div><h2>${p.n}</h2><p>${p.w}.</p><dl><dt>Used in</dt><dd>${p.at}</dd>${p.paper?`<dt>Paper</dt><dd>${p.paper}</dd><dt>Most ink in one spot</dt><dd class="ui-num">${p.ink}</dd>`:''}</dl>`;
+ $('#cur').innerHTML=`Spring sale flyer now uses <b>${by(cur).n}</b>`}
+const setMode=m=>{mode=m;$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===m));sel=by(cur).m===m?cur:shown()[0]?.id||P.find(p=>p.m===m).id;list();lb.scrollTop=0};
+$('#mode').addEventListener('ui:change',e=>setMode(e.detail.value));
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();list();lb.scrollTop=0});
+const step=e=>{const s=shown(),i=s.findIndex(p=>p.id===sel),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:s.length-1}[e.key];if(n==null||!s.length)return;if(e.target.id==='q'&&/Home|End/.test(e.key))return;e.preventDefault();sel=s[Math.max(0,Math.min(s.length-1,n))].id;mark(true)};
+lb.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===lb)$('#use').click();else step(e)});$('#q').addEventListener('keydown',step);
+lb.addEventListener('click',e=>{const o=e.target.closest('.o');if(o){sel=o.id.slice(2);mark()}});
+$('#use').onclick=()=>{const old=cur;cur=sel;list();ui.toast('Flyer converted to '+by(cur).n,{kind:'good',action:'Undo',onAction(){cur=old;list()}})};
+$('#load').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/\.ic[cm]$/i.test(f.name)){ui.toast('That is not a profile. Choose a file that ends in .icc or .icm',{kind:'bad'});return}
+ const id='own'+P.length;P.unshift({id,m:mode,g:'Added by you',n:f.name.replace(/\.\w+$/,''),w:'Your own profile',at:'This file only',see:mode==='cmyk'?'coated':null});sel=id;q=$('#q').value='';list();lb.scrollTop=0;e.target.value=''};
+$('#q').value=q;setMode(mode);if(ui.state==='default')sel='f51',mark();
+</script>
+</body>
+</html>

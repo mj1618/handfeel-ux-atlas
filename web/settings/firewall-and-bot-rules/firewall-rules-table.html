@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall rules table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.act { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: var(--fw-medium); }
+.act .ui-icon { color: var(--text-muted); } .act--block .ui-icon { color: var(--bad); } .act--allow .ui-icon { color: var(--good); }
+.plain { list-style: none; padding: 0; }
+.rules { border-top: 1px solid var(--line-press); }
+.row { display: grid; grid-template-columns: 32px 28px minmax(0, 1fr) 92px 150px 44px 36px; gap: 0 var(--sp-3); align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+.row > * { min-width: 0; } .head { min-height: 36px; padding: 0; font-size: var(--fs-13); color: var(--text-muted); border: 0; }
+.no { font-variant-numeric: tabular-nums; color: var(--text-muted); text-align: right; } .row .ui-two > * { white-space: normal; overflow-wrap: anywhere; }
+.fit { text-align: right; font-variant-numeric: tabular-nums; } .fit small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.nr small { display: block !important; } .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .row.is-drag { background: var(--wash-2); position: relative; z-index: 1; } .row.is-drag .nr small { display: block !important; } .grip { cursor: grabbing; }
+.row.is-off .ui-two > span, .row.is-off .act { color: var(--text-muted); font-weight: var(--fw-regular); }
+.row.is-hit { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); } .testing .is-past .ui-two > span, .testing .is-past .act { color: var(--text-muted); font-weight: var(--fw-regular); }
+.test { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-3); }
+.test form { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 130px auto; gap: var(--sp-3); align-items: end; }
+.test output { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: block; }
+.cond { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr) 36px; gap: var(--sp-2); align-items: center; }
+.last { color: var(--text-muted); } .chg { display: grid; gap: var(--sp-2); padding-left: 20px; }
+@media (max-width: 720px) {
+  .head { display: none; } .grip { display: none; } .row { grid-template-columns: 20px minmax(0, 1fr) 44px 40px; gap: 2px var(--sp-2); padding: 12px 0; align-items: start; }
+  .row .no { grid-area: 1 / 1; text-align: left; } .row .ui-two { grid-area: 1 / 2; } .row .sw { grid-area: 1 / 3; padding-top: 2px; } .row .more { grid-area: 1 / 4; margin: -8px -8px 0 0; } .row .a { grid-area: 2 / 2; margin-top: 4px; } .row .fit { grid-area: 2 / 2 / 3 / 5; margin-top: 4px; font-size: var(--fs-13); } .fit small { display: inline; } .row.is-hit { padding-inline: 8px; margin-inline: -8px; } .row .fit { white-space: nowrap; } .row .a { grid-area: 2 / 2; } 
+  .test { padding: var(--sp-4); } .test form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .test form > :first-child { grid-column: 1 / -1; }
+  .cond { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px; } .cond > :nth-child(3) { grid-area: 2 / 1 / 3 / 3; } .cond > :nth-child(4) { grid-area: 2 / 3; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Firewall rules</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="try" aria-expanded="false" aria-controls="test">Test a visitor</button><button class="ui-btn ui-btn--primary" id="add">Add rule</button></div>
+    <p class="ui-pagehead__lead">Checked from the top. The first rule that fits decides.</p></header>
+  <div class="ui-alert ui-alert--info" id="ro" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>You can look and test. Ask Imogen Kerr, the owner, to change a rule.</p></div></div>
+  <section class="test" id="test" hidden aria-label="Test a visitor">
+    <form id="tf"><div class="ui-field"><label class="ui-label" for="t-who">Visitor</label><span class="ui-select"><select id="t-who"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="t-page">Page</label><input class="ui-input" id="t-page" value="/admin" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field"><label class="ui-label" for="t-rate">Tries a minute</label><input class="ui-input ui-input--num" id="t-rate" value="1" inputmode="numeric" autocomplete="off"></div>
+      <button class="ui-btn ui-btn--lg" type="button" id="t-x">Close</button></form>
+    <output id="t-out" for="t-who t-page t-rate" aria-live="polite"></output>
+  </section>
+  <div id="box"><div class="row head" aria-hidden="true"><span></span><span></span><span>Rule</span><span>Then</span><span class="fit" id="colh">Last 24 hours</span><span>On</span><span></span></div>
+  <ol class="rules plain" id="list"></ol></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Everybody can visit every page</h3><p>Start with the page that matters most: keep strangers out of /admin.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Protect /admin</button></div></div>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="pub">Review and publish</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-do="top"><i data-ui-icon="arrow-up"></i><span>Move to the top</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="chevron-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="chevron-down"></i><span>Move down</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="edit" data-ui-strict><form id="ef"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="e-h">Add rule</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="e-name">Name</label><input class="ui-input" id="e-name" autocomplete="off" autofocus><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Give the rule a name, so that others know what it is for</span></p></div>
+    <div class="ui-stack ui-stack--sm" role="group" aria-label="If all of these are true"><span class="ui-label">If all of these are true</span><div id="conds" class="ui-stack ui-stack--sm"></div><div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="e-and"><i data-ui-icon="plus sm"></i>And</button></div></div>
+    <div class="ui-field"><span class="ui-label" id="then">Then</span><span class="ui-segment" role="group" aria-labelledby="then" id="e-act" style="justify-self:start"><button type="button" data-value="allow" aria-pressed="false">Allow</button><button type="button" data-value="check" aria-pressed="false">Check</button><button type="button" data-value="block" aria-pressed="true">Block</button></span><p class="ui-help">Check asks the visitor to prove they are human.</p></div>
+    <p id="e-fit" class="ui-strong" aria-live="polite"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="e-ok">Add rule</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="review"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-h"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-alert ui-alert--bad" id="r-lock" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">You would lock yourself out of /admin</p><p>You are at 203.0.113.20. <span id="r-why"></span></p></div></div><ul class="chg" id="r-list"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep editing</button><button class="ui-btn ui-btn--primary" id="r-ok"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented online shop in every option: harrowstreet.example, the last 24 hours before 28 December, 2:40 pm.
+const KIND = { person: 'Person', search: 'Search engine', ai: 'AI crawler', scraper: 'Price scraper', attacker: 'Known attacker', monitor: 'Uptime check', fake: 'Fake browser' };
+const LAND = { AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', US: 'United States', SG: 'Singapore', BR: 'Brazil' };
+const ACT = { allow: 'Allow', check: 'Check', block: 'Block' }, ACTICON = { allow: 'check-circle', check: 'help', block: 'x-circle' };
+const act = a => '<span class="act act--' + a + '">' + ui.icon(ACTICON[a], 'sm') + ACT[a] + '</span>';
+// kind, address, country, page, tries a minute, visits
+const VIS = [
+  ['person', '203.0.113.20', 'AU', '/admin', 1, 310], ['person', '203.0.113.31', 'AU', '/admin/orders', 1, 894],
+  ['person', '198.51.100.14', 'AU', '/', 1, 21840], ['person', '198.51.100.77', 'AU', '/checkout', 1, 3120], ['person', '198.51.100.90', 'AU', '/login', 2, 2210], ['person', '192.0.2.44', 'NZ', '/', 1, 4180], ['person', '192.0.2.130', 'DE', '/', 1, 1460], ['person', '192.0.2.131', 'DE', '/checkout', 1, 122], ['person', '192.0.2.61', 'US', '/', 1, 2940], ['person', '198.51.100.201', 'AU', '/admin', 1, 14],
+  ['attacker', '192.0.2.200', 'BR', '/admin', 40, 1876], ['attacker', '192.0.2.201', 'US', '/login', 85, 1431], ['attacker', '192.0.2.202', 'SG', '/', 12, 611],
+  ['fake', '192.0.2.77', 'SG', '/admin', 6, 398], ['fake', '192.0.2.78', 'US', '/login', 34, 268], ['fake', '192.0.2.79', 'BR', '/', 3, 955],
+  ['scraper', '198.51.100.8', 'US', '/products', 60, 5210], ['scraper', '198.51.100.9', 'DE', '/products', 48, 1520],
+  ['search', '192.0.2.10', 'US', '/products', 4, 2140], ['ai', '192.0.2.15', 'US', '/products', 22, 5310], ['monitor', '192.0.2.5', 'SG', '/', 1, 1440]
+].map(([kind, addr, land, page, rate, n]) => ({ kind, addr, land, page, rate, n }));
+const TOTAL = VIS.reduce((t, v) => t + v.n, 0);
+const low = t => /^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const hit = (c, v) => c.f === 'page' ? (c.op === 'is' ? v.page === c.v : v.page.startsWith(c.v)) : c.f === 'land' ? (v.land === c.v) === (c.op === 'is') : c.f === 'kind' ? (v.kind === c.v) === (c.op === 'is') : c.f === 'rate' ? v.rate > +c.v : c.v.endsWith('/24') ? v.addr.startsWith(c.v.split('.').slice(0, 3).join('.') + '.') : v.addr === c.v;
+const fits = (r, v) => r.if.every(c => hit(c, v));
+const said = c => c.f === 'page' ? 'Page ' + (c.op === 'is' ? 'is ' : 'starts with ') + c.v : c.f === 'land' ? 'Country ' + (c.op === 'is' ? 'is ' : 'is not ') + LAND[c.v] : c.f === 'kind' ? 'Visitor ' + (c.op === 'is' ? 'is ' : 'is not ') + (/^[AU]/.test(KIND[c.v]) ? 'an ' : 'a ') + low(KIND[c.v]) : c.f === 'rate' ? 'More than ' + c.v + ' tries a minute' : c.v.endsWith('/24') ? 'Address in ' + c.v : 'Address is ' + c.v;
+const START = [
+  { id: 1, name: 'Let the office in', if: [{ f: 'addr', op: 'is', v: '203.0.113.0/24' }], then: 'allow', on: true },
+  { id: 2, name: 'Known attackers', if: [{ f: 'kind', op: 'is', v: 'attacker' }], then: 'block', on: true },
+  { id: 3, name: 'Keep everybody else out of admin', if: [{ f: 'page', op: 'starts', v: '/admin' }], then: 'block', on: true },
+  { id: 4, name: 'Too many sign-in attempts', if: [{ f: 'page', op: 'is', v: '/login' }, { f: 'rate', op: 'over', v: '10' }], then: 'check', on: true },
+  { id: 5, name: 'Price scrapers', if: [{ f: 'kind', op: 'is', v: 'scraper' }], then: 'block', on: true },
+  { id: 6, name: 'AI crawlers', if: [{ f: 'kind', op: 'is', v: 'ai' }], then: 'block', on: false }];
+const copy = o => JSON.parse(JSON.stringify(o)), YOU = { kind: 'person', addr: '203.0.113.20', land: 'AU', page: '/admin', rate: 1 };
+const WHO = [['You, at the office', 0], ['Staff member at home', { kind: 'person', addr: '198.51.100.201', land: 'AU' }], ['Customer in Germany', { kind: 'person', addr: '192.0.2.130', land: 'DE' }], ['Search engine', { kind: 'search', addr: '192.0.2.10', land: 'US' }], ['Price scraper', { kind: 'scraper', addr: '198.51.100.8', land: 'US' }], ['Known attacker', { kind: 'attacker', addr: '192.0.2.200', land: 'BR' }]];
+WHO[0][1] = YOU; $('#t-who').innerHTML = WHO.map((w, i) => '<option value="' + i + '">' + w[0] + '</option>').join('');
+let live, rules, next = 7, ro = false, cur = null, testing = false, draft;
+const decide = (rs, v) => rs.findIndex(r => r.on && fits(r, v)), after = rs => i => i < 0 ? 'allow' : rs[i].then;
+const stopped = rs => VIS.reduce((t, v) => t + (after(rs)(decide(rs, v)) === 'allow' ? 0 : v.n), 0);
+function hits(rs) { const h = rs.map(() => 0), by = rs.map(() => ({})); let rest = 0; VIS.forEach(v => { const i = decide(rs, v); if (i < 0) rest += v.n; else h[i] += v.n; rs.forEach((r, j) => { if (r.on && j > i && i >= 0 && fits(r, v)) by[j][i] = (by[j][i] || 0) + v.n; }); }); return { h, by, rest }; }
+const reads = r => r.if.map((c, i) => i ? low(said(c)) : said(c)).join(', and ');
+function fitText(r, i, H) { if (!r.on) return '<span class="ui-muted">Off</span>'; if (H.h[i]) return n0(H.h[i]) + '<small> ' + { allow: 'let in', check: 'checked', block: 'blocked' }[r.then] + '</small>'; const b = Object.entries(H.by[i]).sort((p, q) => q[1] - p[1])[0]; return b ? '<span class="nr"><span class="ui-badge ui-badge--warn">Never reached</span><small> Rule ' + (+b[0] + 1) + ' comes first</small></span>' : '0<small> fitted</small>'; }
+function draw(focus) {
+  const H = hits(rules), dis = ro ? ' disabled' : '';
+  $('#list').innerHTML = rules.map((r, i) => '<li class="row' + (r.on ? '' : ' is-off') + '" data-id="' + r.id + '"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip" aria-label="Move ' + esc(r.name) + ', now ' + (i + 1) + '. Arrow up or down"' + dis + '>' + ui.icon('grip', 'sm') + '</button><span class="no">' + (i + 1) + '</span><span class="ui-two"><span class="ui-strong">' + esc(r.name) + '</span><small>' + esc(reads(r)) + '</small></span><span class="a">' + act(r.then) + '</span><span class="fit">' + fitText(r, i, H) + '</span><span class="sw"><input class="ui-switch" type="checkbox" role="switch" aria-label="' + esc(r.name) + ' on"' + (r.on ? ' checked' : '') + dis + '></span><span class="more">' + (ro ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" aria-label="More for ' + esc(r.name) + '">' + ui.icon('more') + '</button>') + '</span></li>').join('') +
+    '<li class="row last"><span></span><span class="no"></span><span class="ui-two"><span>Everyone else</span><small>No rule fits</small></span><span class="a">' + act('allow') + '</span><span class="fit">' + n0(H.rest) + '<small> let in</small></span><span class="sw"></span><span class="more"></span></li>';
+  const d = diff(); $('#bar').hidden = !d.length || !rules.length && !live.length; const t = d.length + (d.length === 1 ? ' change is' : ' changes are') + ' not live yet'; if ($('#bar-t').textContent !== t) $('#bar-t').textContent = t;
+  $('#box').hidden = !rules.length; $('#none').hidden = !!rules.length; mark();
+  if (focus) { const b = $('[data-id="' + focus[0] + '"] ' + focus[1]); if (b && b.offsetParent) b.focus(); else $('[data-id="' + focus[0] + '"] .more button')?.focus(); }
+}
+function diff() {
+  const out = [], L = new Map(live.map(r => [r.id, r])), now = new Set(rules.map(r => r.id));
+  rules.forEach(r => { const o = L.get(r.id); if (!o) out.push('New: ' + r.name + ' (' + ACT[r.then].toLowerCase() + ')'); else if (o.on !== r.on) out.push(r.name + ' turned ' + (r.on ? 'on' : 'off')); if (o && JSON.stringify([o.name, o.if, o.then]) !== JSON.stringify([r.name, r.if, r.then])) out.push(r.name + ' changed: ' + low(reads(r)) + ', then ' + ACT[r.then].toLowerCase()); });
+  live.forEach(r => { if (!now.has(r.id)) out.push(r.name + ' deleted'); });
+  let a = live.filter(r => now.has(r.id)).map(r => r.id), b = rules.filter(r => L.has(r.id)).map(r => r.id);
+  while (a.join() !== b.join()) { let best = null; a.forEach(x => { const s = Math.abs(a.indexOf(x) - b.indexOf(x)); if (!best || s > best[1]) best = [x, s]; }); out.push(rules.find(r => r.id === best[0]).name + ' moved to ' + (rules.findIndex(r => r.id === best[0]) + 1)); a = a.filter(x => x !== best[0]); b = b.filter(x => x !== best[0]); }
+  return out;
+}
+function mark() {
+  $('#box').classList.toggle('testing', testing); $('#colh').textContent = testing ? 'This visitor' : 'Last 24 hours';
+  if (!testing) return; const page = ($('#t-page').value.trim() || '/').replace(/^(?!\/)/, '/'), v = { ...WHO[$('#t-who').value][1], page, rate: +$('#t-rate').value || 1 }, i = decide(rules, v), a = after(rules)(i);
+  $$('#list .row').forEach((el, j) => { const last = j === rules.length, on = last ? i < 0 : j === i, past = i >= 0 && j > i; el.classList.toggle('is-hit', on); el.classList.toggle('is-past', !on); $('.fit', el).innerHTML = on ? '<b>Decides</b>' : '<span class="ui-muted">' + (past ? 'Not reached' : !last && !rules[j].on ? 'Off' : 'Does not fit') + '</span>'; });
+  const t = { allow: 'Allowed', check: 'Checked: has to prove they are human', block: 'Blocked' }[a] + (i < 0 ? '. No rule fits.' : ' by rule ' + (i + 1) + ', ' + rules[i].name), o = $('#t-out'); if (o.textContent !== t) o.innerHTML = '<span class="act act--' + a + '" style="font-weight:inherit;white-space:normal">' + ui.icon(ACTICON[a]) + '<span>' + esc(t) + '</span></span>';
+}
+function test(on) { testing = on; $('#test').hidden = !on; $('#try').setAttribute('aria-expanded', on); draw(); }
+$('#try').onclick = () => { test(!testing); if (testing) $('#t-who').focus(); }; $('#t-x').onclick = () => { test(false); $('#try').focus(); }; $('#tf').addEventListener('input', mark); $('#tf').onsubmit = e => e.preventDefault();
+function move(id, to, sel) { const i = rules.findIndex(r => r.id === id); to = Math.max(0, Math.min(rules.length - 1, to)); if (i === to) return; rules.splice(to, 0, rules.splice(i, 1)[0]); draw([id, sel]); ui.say(rules[to].name + ', now ' + (to + 1) + ' of ' + rules.length); }
+$('#list').addEventListener('keydown', e => { if (!e.target.closest('.grip')) return; const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault(); const id = +e.target.closest('li').dataset.id; move(id, rules.findIndex(r => r.id === id) + d, '.grip'); });
+$('#list').addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g || g.disabled || e.button) return; const li = g.closest('li'), list = $('#list'); li.classList.add('is-drag'); g.setPointerCapture(e.pointerId);
+  const mv = ev => { const o = $$('li[data-id]', list).filter(x => x !== li), b = o.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; }) || $('.last', list); if (li.nextElementSibling !== b) list.insertBefore(li, b); $$('li[data-id] .no', list).forEach((x, i) => { x.textContent = i + 1; }); };
+  const up = () => { g.removeEventListener('pointermove', mv); g.removeEventListener('lostpointercapture', up); const ids = $$('li[data-id]', list).map(x => +x.dataset.id); rules.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); draw([+li.dataset.id, '.grip']); };
+  g.addEventListener('pointermove', mv); g.addEventListener('lostpointercapture', up); });
+$('#list').addEventListener('change', e => { if (!e.target.matches('.ui-switch')) return; const r = rules.find(r => r.id === +e.target.closest('li').dataset.id); r.on = e.target.checked; draw([r.id, '.ui-switch']); });
+$('#list').addEventListener('click', e => { const b = e.target.closest('.more button'); if (b) { cur = +b.closest('li').dataset.id; const i = rules.findIndex(r => r.id === cur); $('[data-do="up"]').disabled = $('[data-do="top"]').disabled = !i; $('[data-do="down"]').disabled = i === rules.length - 1; } }, true);
+$('#more').addEventListener('click', e => { const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return; const i = rules.findIndex(r => r.id === cur), r = rules[i];
+  if (k === 'edit') openEdit(r); else if (k === 'del') { rules.splice(i, 1); draw(); const nx = rules[Math.min(i, rules.length - 1)]; if (nx) $('[data-id="' + nx.id + '"] .more button').focus(); else $('#first').focus(); ui.toast(r.name + ' deleted, not live yet', { action: 'Undo', onAction() { rules.splice(i, 0, r); draw(); } }); } else if (k === 'copy') { const c = { ...copy(r), id: next++, name: r.name + ' (copy)' }; rules.splice(i + 1, 0, c); draw([c.id, '.more button']); } else move(cur, { top: 0, up: i - 1, down: i + 1 }[k], '.more button'); });
+// ---- one rule
+const FIELD = { page: 'Page', kind: 'Visitor', land: 'Country', addr: 'Address', rate: 'Tries a minute' }, OPS = { page: [['starts', 'starts with'], ['is', 'is']], kind: [['is', 'is'], ['not', 'is not']], land: [['is', 'is'], ['not', 'is not']], addr: [['is', 'is or is in']], rate: [['over', 'more than']] }, FIRST = { page: '/checkout', kind: 'ai', land: 'BR', addr: '192.0.2.0/24', rate: '10' };
+const sel = (k, l, o, v) => '<span class="ui-select"><select data-k="' + k + '" aria-label="' + l + '">' + o.map(([a, b]) => '<option value="' + a + '"' + (a === v ? ' selected' : '') + '>' + b + '</option>').join('') + '</select></span>';
+function drawConds(f) { $('#conds').innerHTML = draft.if.map((c, i) => '<div class="cond" data-i="' + i + '">' + sel('f', 'What', Object.entries(FIELD), c.f) + sel('op', 'How', OPS[c.f], c.op) + (c.f === 'kind' ? sel('v', 'Which visitor', Object.entries(KIND), c.v) : c.f === 'land' ? sel('v', 'Which country', Object.entries(LAND), c.v) : '<input class="ui-input" data-k="v" aria-label="' + FIELD[c.f] + '" value="' + esc(c.v) + '" autocomplete="off" spellcheck="false">') + (draft.if.length > 1 ? '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove this condition">' + ui.icon('x', 'sm') + '</button>' : '<span></span>') + '</div>').join(''); if (f) $(f)?.focus(); fitNow(); }
+function fitNow() { const n = VIS.filter(v => fits(draft, v)).reduce((t, v) => t + v.n, 0), t = n ? 'Fits ' + n0(n) + ' of ' + n0(TOTAL) + ' visits in the last 24 hours.' : 'Fits no visit in the last 24 hours.'; if ($('#e-fit').textContent !== t) $('#e-fit').textContent = t; }
+function setAct(a) { draft.then = a; $$('#e-act button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === a)); }
+function openEdit(r) { draft = r ? copy(r) : { id: 0, name: '', if: [{ f: 'page', op: 'starts', v: '/checkout' }], then: 'block', on: true }; $('#e-h').textContent = r ? 'Edit rule' : 'Add rule'; $('#e-ok').textContent = r ? 'Save rule' : 'Add rule'; $('#e-name').value = draft.name; err(false); setAct(draft.then); drawConds(); ui.open('edit'); }
+const err = on => { $('#e-err').hidden = !on; $('#e-name').toggleAttribute('aria-invalid', on); if (on) $('#e-name').setAttribute('aria-invalid', 'true'); };
+$('#add').onclick = () => openEdit(); $('#e-and').onclick = () => { const f = ['page', 'kind', 'land', 'rate', 'addr'].find(f => !draft.if.some(c => c.f === f)) || 'page'; draft.if.push({ f, op: OPS[f][0][0], v: FIRST[f] }); drawConds('.cond:last-child select'); };
+$('#conds').addEventListener('input', e => { const i = +e.target.closest('.cond').dataset.i, k = e.target.dataset.k, c = draft.if[i]; if (k === 'f') { draft.if[i] = { f: e.target.value, op: OPS[e.target.value][0][0], v: FIRST[e.target.value] }; drawConds('.cond[data-i="' + i + '"] select'); } else { c[k] = e.target.value.trim(); fitNow(); } });
+$('#conds').addEventListener('click', e => { if (e.target.closest('[data-x]')) { draft.if.splice(+e.target.closest('.cond').dataset.i, 1); drawConds('.cond:last-child select'); } });
+$('#e-act').addEventListener('ui:change', e => { draft.then = e.detail.value; }); $('#e-name').addEventListener('input', () => err(false));
+$('#ef').onsubmit = e => { e.preventDefault(); draft.name = $('#e-name').value.trim(); if (!draft.name) { err(true); return $('#e-name').focus(); } if (draft.id) rules[rules.findIndex(r => r.id === draft.id)] = draft; else { draft.id = next++; rules.push(draft); } const id = draft.id; ui.close('edit'); draw(); setTimeout(() => $('[data-id="' + id + '"] .more button')?.focus(), 60); };
+$('#first').onclick = () => { rules = copy(START.filter(r => r.id === 1 || r.id === 3)); draw([1, '.more button']); };
+// ---- live
+$('#undo').onclick = () => { const was = rules; rules = copy(live); draw(); ui.toast('Changes discarded', { action: 'Undo', onAction() { rules = was; draw(); } }); };
+function review() { const d = diff(), a = stopped(live), b = stopped(rules), i = decide(rules, YOU), lock = after(rules)(i) !== 'allow'; $('#r-h').textContent = b === a ? 'Nobody else is stopped' : n0(Math.abs(b - a)) + (b > a ? ' more' : ' fewer') + ' visits a day would be stopped'; $('#r-list').innerHTML = d.map(x => '<li>' + esc(x) + '</li>').join(''); $('#r-lock').hidden = !lock; if (lock) $('#r-why').textContent = 'Rule ' + (i + 1) + ', ' + rules[i].name + ', would stop you.'; $('#r-ok').textContent = lock ? 'Let my address in first' : 'Publish'; $('#r-ok').dataset.lock = lock ? 1 : ''; }
+$('#pub').onclick = () => { review(); ui.open('review'); };
+$('#r-ok').onclick = () => { if ($('#r-ok').dataset.lock) { const i = rules.findIndex(r => r.then === 'allow' && fits(r, YOU)); const r = i >= 0 ? rules.splice(i, 1)[0] : { id: next++, name: 'Let me in', if: [{ f: 'addr', op: 'is', v: YOU.addr }], then: 'allow' }; r.on = true; rules.unshift(r); draw(); if (!diff().length) { ui.close('review'); return ui.toast('Your address is first again. Nothing to publish.'); } review(); return ui.settle($('#review .ui-dialog__foot')); }
+  const was = live; live = copy(rules); ui.close('review'); draw(); setTimeout(() => $('#add').focus(), 60); ui.toast('Published. The new rules are live.', { kind: 'good', action: 'Undo', ms: 10000, onAction() { live = was; rules = copy(was); draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; live = s === 'no-rules' ? [] : copy(START); rules = copy(live); ro = s === 'view-only'; $('#ro').hidden = !ro; $('#add').hidden = ro; testing = s === 'test-a-visitor'; if (testing) $('#t-who').value = 1; if (s === 'rule-never-reached') { rules.push({ id: 7, name: 'Old admin page', if: [{ f: 'page', op: 'starts', v: '/admin/old' }], then: 'check', on: true }); VIS.push({ kind: 'person', addr: '198.51.100.33', land: 'AU', page: '/admin/old', rate: 1, n: 6 }); live = copy(rules); next = 8; } if (s === 'would-lock-you-out') { rules.push(rules.shift()); } $('#test').hidden = !testing; $('#try').setAttribute('aria-expanded', testing); draw(); if (s === 'would-lock-you-out') { review(); queueMicrotask(() => ui.open('review')); } });
+</script>
+</body>
+</html>

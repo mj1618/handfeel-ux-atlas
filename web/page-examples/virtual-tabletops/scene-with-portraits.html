@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene with portraits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.face { display: block; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+/* a picture keeps its own colours in every theme */
+body { background: oklch(0.2 0.03 260); } .s { position: relative; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; --surface: oklch(0.99 0.003 95); --surface-2: oklch(0.93 0.006 90); --text: oklch(0.22 0.02 250); --text-muted: oklch(0.46 0.02 250); color: var(--text); }
+.pic, .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; } .top { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 20px 28px; } .top h1 { margin: 0; padding: 8px 16px; border-radius: 10px; background: var(--surface); font-size: 16px; line-height: 24px; font-weight: 600; } .top .end { margin-left: auto; display: flex; gap: 8px; }
+.radio { position: absolute; right: 28px; top: 76px; width: 300px; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 14px; padding: 10px; border-radius: 14px; background: var(--surface); box-shadow: 0 8px 28px oklch(0.15 0.03 260 / .45); animation: inn .25s var(--ease-out); } .radio[hidden] { display: none; } @keyframes inn { from { transform: translateX(30px); opacity: 0; } } .radio .scr { position: relative; border-radius: 8px; overflow: hidden; align-self: start; } .radio .face { width: 104px; height: 104px; border-radius: 0; filter: saturate(.35) contrast(1.1); } .radio .scr::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(oklch(0.3 0.05 240 / .22) 0 1px, transparent 1px 4px); } .radio b { font-size: 16px; line-height: 22px; } .radio small { color: var(--text-muted); font-size: 13px; display: block; } .radio p { margin: 4px 0 0; font-size: 16px; line-height: 22px; }
+.low { position: relative; margin-top: auto; padding: 0 28px 24px; display: grid; grid-template-columns: 208px minmax(0, 1fr); align-items: end; max-width: 1200px; width: 100%; margin-inline: auto; }
+.who { position: relative; z-index: 2; width: 208px; } .who .face { width: 208px; height: 208px; border-radius: 18px 18px 0 0; box-shadow: 0 0 0 5px var(--surface); } .who .face { transition: transform .2s var(--ease-out); }
+.box { background: var(--surface); border-radius: 0 16px 0 0; padding: 18px 28px 20px; min-height: 148px; display: flex; flex-direction: column; } .box h2 { margin: 0 0 2px; font-size: 16px; line-height: 24px; font-weight: 600; } .box h2 span { font-weight: 400; color: var(--text-muted); } .box p { margin: 0; font-size: 22px; line-height: 31px; text-wrap: pretty; } .box .act { margin-top: 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } .box .act:empty { display: none; }
+.cast { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--surface-2); border-radius: 0 0 16px 16px; box-shadow: 0 0 0 5px var(--surface); } .cast ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; flex: 1; min-width: 0; } .cast li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 24px; font-size: 14px; font-weight: 500; } .cast li.on { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--text); } .cast .face { width: 36px; height: 36px; }
+.mic { touch-action: none; user-select: none; -webkit-user-select: none; min-width: 170px; } .lv { display: inline-flex; gap: 4px; align-items: center; height: 28px; } .lv i { width: 5px; height: 100%; border-radius: 3px; background: var(--text); animation: lv .7s infinite alternate ease-in-out; transform-origin: center; } .lv i:nth-child(2n) { animation-delay: -.3s; } .lv i:nth-child(3n) { animation-delay: -.5s; } @keyframes lv { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+.num { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; } .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .scenes button { padding: 0; border: 1px solid var(--line-press); border-radius: 10px; overflow: hidden; background: none; font: 500 14px/20px var(--font-ui); color: var(--text); cursor: pointer; } .scenes button svg { display: block; width: 100%; aspect-ratio: 16 / 9; } .scenes button span { display: block; padding: 8px; } .scenes button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); } .old { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; } .old li { display: flex; gap: 12px; }
+@media (max-width: 860px) { .top { padding: 12px 16px; } .radio { left: 16px; right: 16px; top: 64px; width: auto; grid-template-columns: 80px minmax(0, 1fr); } .radio .face { width: 80px; height: 80px; } .low { padding: 0 0 0; grid-template-columns: 1fr; } .who, .who .face { width: 120px; height: 120px; } .who { margin-left: 16px; } .box { border-radius: 0; min-height: 190px; padding: 14px 16px; } .box p { font-size: 18px; line-height: 26px; } .cast { border-radius: 0; box-shadow: none; flex-wrap: wrap; padding: 10px 16px 16px; gap: 10px; } .cast ul { flex: 1 0 100%; justify-content: space-between; } .cast li { flex-direction: column; gap: 2px; padding: 4px; font-size: 12px; line-height: 16px; border-radius: 10px; min-width: 56px; } .mic { flex: 1; } .scenes { grid-template-columns: 1fr; } .scenes button { display: flex; align-items: center; } .scenes button svg { width: 120px; } }
+@media (prefers-reduced-motion: reduce) { .lv i { animation: none; transform: scaleY(.6); } }
+</style>
+</head>
+<body>
+<main class="s" id="s">
+  <div class="pic" id="pic"></div>
+  <header class="top"><h1 id="where"></h1><div class="end"><button class="ui-btn" id="chg" data-ui-dialog="scenes" hidden><i data-ui-icon="image"></i>Change scene</button><button class="ui-btn" data-ui-dialog="old"><i data-ui-icon="history"></i>Earlier</button></div></header>
+  <aside class="radio" id="radio" hidden aria-live="polite" aria-label="From far away"></aside>
+  <section class="low"><div class="who" id="who"></div><div class="box" aria-live="polite"><h2 id="name"></h2><p id="line"></p><div class="act" id="act"></div></div>
+    <div class="cast"><ul id="cast" aria-label="At the table"></ul><button class="ui-btn ui-btn--primary ui-btn--xl mic" id="mic" type="button"><i data-ui-icon="mic"></i><span>Hold to talk</span></button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="scenes"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the scene for everyone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="scenes" id="pics"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="old"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Said earlier</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="old" id="olds"></ul></div></dialog>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const d = (n) => 1 + Math.floor(Math.random() * n), sum = (l) => l.reduce((a, b) => a + b, 0), sign = (n) => (n < 0 ? '−' + -n : '+' + n);
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* portraits: drawn once, used on the map, in lists and large in a scene */
+const SKIN = { a: 'oklch(0.83 0.055 65)', b: 'oklch(0.62 0.075 55)', c: 'oklch(0.74 0.07 62)', d: 'oklch(0.47 0.065 50)' }, INK = 'oklch(0.27 0.02 250)';
+const HAIR = {
+  long: (h) => [`<path d="M11 31C9 14 13 6 20 6s11 8 9 25z" fill="${h}"/>`, `<path d="M12.500 17c0-7 4-9.500 8-9.500 4.500 0 7.500 3 7 9.500-3-1-5-3-6-5-2 3-5 4.500-9 5z" fill="${h}"/>`],
+  short: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17c-1-2.500-1.700-4-2.200-5-3 1-8 1-11 0-.5 1-1.200 2.500-2.200 5z" fill="${h}"/>`],
+  beard: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17l-1.500-4c-4 .8-8 .8-12.400 0z" fill="${h}"/><path d="M12.800 18c.5 9 3.500 12 7.200 12s6.700-3 7.200-12c-1 2.500-3 3.200-7.200 3.200S13.800 20.500 12.800 18z" fill="${h}"/>`],
+  bun: (h) => [`<circle cx="20" cy="6" r="4.200" fill="${h}"/>`, `<path d="M12.400 16.500C12 9.500 15.500 7 20 7s8 2.500 7.600 9.500c-1.600-3.500-4.100-5-7.600-5s-6 1.500-7.600 5z" fill="${h}"/>`],
+  hood: (h) => [`<path d="M8 33C8 14 12 4 20 4s12 10 12 29z" fill="${h}"/>`, `<path d="M12 22c-1.500-10 3-14 8-14s9.500 4 8 14c-.8-6-3-9.500-8-9.500S12.800 16 12 22z" fill="${INK}" opacity=".45"/>`],
+};
+const WHO = {
+  mira: { n: 'Mira', role: 'Ranger', by: 'You', c: '--c6', skin: 'c', hair: 'long', h: 'oklch(0.36 0.07 40)', hp: 21, max: 28, ac: 15, hero: true },
+  tobin: { n: 'Tobin', role: 'Fighter', by: 'Jonas', c: '--c1', skin: 'a', hair: 'beard', h: 'oklch(0.55 0.12 50)', hp: 34, max: 38, ac: 17, hero: true },
+  sefa: { n: 'Sefa', role: 'Healer', by: 'Amara', c: '--c4', skin: 'd', hair: 'bun', h: 'oklch(0.25 0.02 40)', hp: 24, max: 24, ac: 14, hero: true },
+  oren: { n: 'Oren', role: 'Wizard', by: 'Dev', c: '--c3', skin: 'b', hair: 'short', h: 'oklch(0.3 0.02 270)', hp: 17, max: 19, ac: 12, hero: true },
+  priya: { n: 'Priya', role: 'Game master', c: '--c5', skin: 'b', hair: 'long', h: 'oklch(0.24 0.02 300)' },
+  harlan: { n: 'Harlan', role: 'The miller', c: '--c4', skin: 'a', hair: 'beard', h: 'oklch(0.78 0.01 90)' },
+  bandit: { n: 'Bandit', role: 'Enemy', c: '--c2', skin: 'a', hair: 'hood', h: 'var(--c2)', hp: 11, max: 11, ac: 12 },
+  guard: { n: 'Lookout', role: 'Enemy', c: '--c5', skin: 'c', hair: 'hood', h: 'var(--c5)', hp: 11, max: 11, ac: 13 },
+  chief: { n: 'Captain', role: 'Enemy', c: '--c2', skin: 'b', hair: 'beard', h: 'oklch(0.3 0.03 30)', hp: 27, max: 27, ac: 15, scar: true },
+};
+function face(id, cls = '') {
+  const f = WHO[id], s = SKIN[f.skin], [back, front] = HAIR[f.hair](f.h);
+  return `<svg class="face ${cls}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="color-mix(in oklab, var(${f.c}) 26%, var(--surface))"/>${back}<path d="M5 40c.8-9 6.500-12 15-12s14.200 3 15 12z" fill="var(${f.c})"/><path d="M16.500 22h7v6.500c-1.500 2.500-5.500 2.500-7 0z" fill="${s}"/><ellipse cx="20" cy="18" rx="7.300" ry="8.300" fill="${s}"/>${front}<g fill="${INK}"><circle cx="17.200" cy="18.300" r="1"/><circle cx="22.800" cy="18.300" r="1"/></g><path d="M17.800 22.600q2.200 1.500 4.400 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>${f.scar ? `<path d="M24.500 14.500l1.200 7" stroke="${INK}" stroke-width=".8"/>` : ''}</svg>`;
+}
+const tree = (x, y, s, c) => `<path d="M${x} ${y}l${22 * s} ${-90 * s} ${22 * s} ${90 * s}z M${x + 4 * s} ${y - 34 * s}l${18 * s} ${-74 * s} ${18 * s} ${74 * s}z" fill="${c}"/>`;
+const sky = (a, b, id) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1600" height="900" fill="url(#${id})"/>`;
+const SCENES = {
+  yard: ['The old mill, evening', (i) => `${sky('oklch(0.36 0.08 275)', 'oklch(0.8 0.12 60)', 's1' + i)}<circle cx="430" cy="430" r="58" fill="oklch(0.92 0.1 85)"/><path d="M0 520q260-130 520-40t560-60 520 40v440H0z" fill="oklch(0.5 0.08 300)"/><path d="M0 600q300-90 640-20t960-60v380H0z" fill="oklch(0.38 0.06 285)"/>
+    ${tree(80, 640, 1.7, 'oklch(0.28 0.05 270)')}${tree(200, 650, 1.3, 'oklch(0.31 0.05 270)')}${tree(1390, 640, 2, 'oklch(0.28 0.05 270)')}${tree(1500, 660, 1.6, 'oklch(0.31 0.05 270)')}
+    <path d="M800 660V360l170-120 170 120v300z" fill="oklch(0.44 0.05 40)"/><path d="M770 380l200-160 200 160-26 26-174-138-174 138z" fill="oklch(0.27 0.05 25)"/><path d="M800 470h340v14H800zM800 566h340v14H800zM962 300h16v360h-16z" fill="oklch(0.31 0.05 35)"/><path d="M850 505h56v46h-56zM1034 505h56v46h-56zM940 330h60v52h-60z" fill="oklch(0.87 0.14 85)"/><path d="M876 505h5v46h-5zM1060 505h5v46h-5z" fill="oklch(0.31 0.05 35)"/><path d="M1020 660v-76h70v76z" fill="oklch(0.22 0.04 30)"/>
+    <g stroke="oklch(0.25 0.04 35)" fill="none"><circle cx="770" cy="590" r="104" stroke-width="16"/><circle cx="770" cy="590" r="66" stroke-width="7"/><path stroke-width="9" d="M770 486v208M666 590h208M697 517l146 146M843 517 697 663"/></g><path d="M0 690q400-40 800-10t800 0v220H0z" fill="oklch(0.36 0.06 250)"/><path d="M300 720h220M600 760h300M1000 730h260M160 800h180M760 830h240" stroke="oklch(0.72 0.1 65)" stroke-width="5" stroke-linecap="round" opacity=".55"/>`],
+  office: ['The miller’s office', (i) => `${sky('oklch(0.34 0.05 50)', 'oklch(0.46 0.07 55)', 's2' + i)}<path d="M0 640h1600v260H0z" fill="oklch(0.3 0.05 45)"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<path d="M${n * 220} 0v640" stroke="oklch(0.29 0.05 45)" stroke-width="6"/>`).join('')}<path d="M640 130h300v260H640z" fill="oklch(0.35 0.08 270)" stroke="oklch(0.26 0.05 40)" stroke-width="18"/><path d="M790 130v260M640 260h300" stroke="oklch(0.26 0.05 40)" stroke-width="12"/><circle cx="860" cy="190" r="26" fill="oklch(0.93 0.05 95)"/>
+    <path d="M1080 120h380v520h-380z" fill="oklch(0.26 0.05 40)"/>${[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((c) => `<path d="M${1100 + c * 38} ${232 + r * 124}v${-60 - ((c * 7 + r * 5) % 4) * 9}h28v${60 + ((c * 7 + r * 5) % 4) * 9}z" fill="oklch(${.5 + (c % 3) * .07} .09 ${(c * 67 + r * 40) % 360})"/>`).join('')).join('')}<path d="M260 520h620v26H260zM300 546h26v170h-26zM814 546h26v170h-26z" fill="oklch(0.22 0.04 40)"/><path d="M430 520v-60h22v60z" fill="oklch(0.94 0.03 90)"/><circle cx="441" cy="440" r="90" fill="oklch(0.88 0.14 80)" opacity=".22"/><path d="M441 420q18 22 0 38-18-16 0-38z" fill="oklch(0.9 0.15 85)"/><path d="M560 520l20-34h150l20 34z" fill="oklch(0.9 0.03 90)"/>`],
+  road: ['Forest road, night', (i) => `${sky('oklch(0.2 0.05 270)', 'oklch(0.38 0.07 250)', 's3' + i)}<circle cx="1180" cy="170" r="54" fill="oklch(0.95 0.04 95)"/>${[...Array(14)].map((_, n) => tree(n * 122 - 40, 640, 2.4 + (n % 3) * .5, 'oklch(0.27 0.05 220)')).join('')}<path d="M0 620h1600v280H0z" fill="oklch(0.24 0.04 200)"/><path d="M760 620h70q90 120 480 280H420q300-150 340-280z" fill="oklch(0.42 0.04 80)"/>${tree(-60, 860, 5, 'oklch(0.16 0.03 230)')}${tree(1400, 880, 5.4, 'oklch(0.16 0.03 230)')}`],
+};
+const art = (k, i = '') => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[k][1](i)}</svg>`;
+const SAY = [
+  { who: 'harlan', t: 'You came at last. Three men have been in my cellar since noon, and I am not going down there.' },
+  { who: 'tobin', t: 'Three we can manage. What do they want with a mill?' },
+  { who: 'oren', far: 'on the roof', t: 'I can see a cart behind the mill. The horse is still in front of it.' },
+  { who: 'sefa', t: 'Then they mean to leave tonight. We should not wait.' },
+  { who: 'priya', t: 'Mira, you hear something below the floor. Roll to listen.', roll: 4 },
+  { who: 'priya', t: '' },
+  { who: 'tobin', t: 'After you. I am right behind.' },
+];
+let i = { 'far-away': 2, 'roll-asked': 4 }[ui.state] || 0, scene = 'yard', timer = 0, talk = 0, t0 = 0, rolled = null; const past = [];
+const OUT = (n) => (n >= 12 ? 'You hear two voices and a chest being dragged. They are right below you.' : 'You hear only the water wheel. Whatever it was, it has stopped.');
+function show() {
+  const l = SAY[i], w = WHO[l.who]; clearTimeout(timer); if (!l.roll && i < SAY.length - 1) timer = setTimeout(next, 2200 + l.t.length * 62); cast(l.who); $('#radio').hidden = !l.far;
+  /* a voice from far away comes in at the side, and the scene stays as it is */
+  if (l.far) { $('#radio').innerHTML = `<div class="scr">${face(l.who)}</div><div><b>${w.n}</b><small>${l.far}</small><p>${l.t}</p></div>`; if ($('#line').textContent && !$('#line .lv')) return; const o = SAY[i - 1]; $('#who').innerHTML = face(o.who); $('#name').innerHTML = `${WHO[o.who].n} <span>${WHO[o.who].role}</span>`; $('#line').textContent = o.t; $('#act').innerHTML = ''; return; }
+  $('#who').innerHTML = face(l.who); $('#name').innerHTML = `${w.n} <span>${w.role}</span>`; $('#line').textContent = l.t; $('#act').innerHTML = l.roll ? `<button class="ui-btn ui-btn--lg" id="roll">Roll to listen, d20 + ${l.roll}</button>` : l.num ? `<span class="num">${l.num}</span><span class="ui-muted">${l.sum}</span>` : '';
+}
+function next() { if (talk) return; past.push(SAY[i]); i++; show(); }
+const cast = (on) => { $('#cast').innerHTML = ['priya', 'mira', 'tobin', 'sefa', 'oren'].map((k) => `<li class="${k === on ? 'on' : ''}">${face(k)}<span>${k === 'mira' ? 'You' : WHO[k].n}</span></li>`).join(''); };
+$('#act').addEventListener('click', (e) => { if (!e.target.closest('#roll')) return; const r = d(20), n = r + 4; past.push(SAY[i]); i++; SAY[i] = { who: 'priya', t: OUT(n), num: n, sum: `${r} + 4` }; show(); });
+/* hold the button or the space bar; a short tap keeps the microphone open until the next one */
+let open = false;
+function start() { if (talk) return; talk = 1; t0 = Date.now(); clearTimeout(timer); $('#radio').hidden = true; $('#who').innerHTML = face('mira'); $('#name').innerHTML = 'You <span>Everyone hears you</span>'; $('#line').innerHTML = `<span class="lv" role="img" aria-label="Microphone is on">${'<i></i>'.repeat(14)}</span>`; $('#act').innerHTML = ''; $('#mic span').textContent = 'Let go to stop'; cast('mira'); }
+function stop() { if (!talk) return; if (Date.now() - t0 < 300 && !open) { open = true; $('#mic span').textContent = 'Press to stop'; return; } open = false; talk = 0; const n = Math.max(1, Math.round((Date.now() - t0) / 1000)); past.push({ who: 'mira', t: `Talked for ${n1(n, 'second')}.` }); $('#mic span').textContent = 'Hold to talk'; show(); }
+const mic = $('#mic'); mic.addEventListener('pointerdown', (e) => { if (e.button) return; mic.setPointerCapture(e.pointerId); if (open) { t0 -= 1000; stop(); } else start(); }); ['pointerup', 'pointercancel'].forEach((n) => mic.addEventListener(n, stop)); mic.addEventListener('contextmenu', (e) => e.preventDefault());
+const busy = (e) => document.querySelector('dialog[open]') || (e.target.closest('button, input') && e.target !== mic);
+document.addEventListener('keydown', (e) => { if (e.key !== ' ' || busy(e)) return; e.preventDefault(); if (!e.repeat) { if (open) { t0 -= 1000; stop(); } else start(); } }); document.addEventListener('keyup', (e) => { if (e.key === ' ' && talk && !busy(e)) { e.preventDefault(); stop(); } });
+mic.addEventListener('click', (e) => { if (e.detail === 0 && e.pointerType === '') { if (talk) { t0 -= 1000; stop(); } else { open = true; start(); $('#mic span').textContent = 'Press to stop'; } } });
+function setScene(k) { scene = k; $('#pic').innerHTML = art(k); $('#where').textContent = SCENES[k][0]; $('#pics').innerHTML = Object.keys(SCENES).map((s) => `<button type="button" data-k="${s}" aria-pressed="${s === k}">${art(s, 'm')}<span>${SCENES[s][0]}</span></button>`).join(''); }
+$('#pics').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; setScene(k); ui.close('scenes'); ui.toast(`Everyone sees: ${SCENES[k][0]}`, { at: 'top' }); });
+$('#old').addEventListener('ui:open', () => { $('#olds').innerHTML = past.length ? past.map((l) => `<li>${face(l.who)}<div><b>${WHO[l.who].n}</b><br>${l.t}</div></li>`).join('') : '<li>Nothing yet.</li>'; });
+setScene('yard'); show(); if (ui.state === 'you-talk') { open = true; start(); $('#mic span').textContent = 'Press to stop'; } if (ui.state === 'game-master') { $('#chg').hidden = false; setScene('office'); }
+</script>
+</body>
+</html>

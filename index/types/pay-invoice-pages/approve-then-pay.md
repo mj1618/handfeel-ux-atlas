@@ -97,6 +97,7 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
 - Alternative to [Card request and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/request-and-approve.md) in Company cards: Staff ask for a card or more money with a reason. The boss approves, changes or declines.
+- Alternative to [Client checks the claim line by line](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/client-checks-claim.md) in Progress claims and extra work on site: Agree to each line, or pay less for it with a reason. The rest is not held up.
 
 ## Tested by agents, not by people
 

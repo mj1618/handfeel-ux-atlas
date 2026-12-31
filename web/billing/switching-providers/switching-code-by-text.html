@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your switching code by text message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .sw { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .sw :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .sw :is(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: 0; }
+  .sw h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .sub { margin-top: var(--sp-1) !important; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .sw h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+  .words button { width: 100%; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 var(--sp-4); text-align: start; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .words li + li { margin-top: var(--sp-2); } .words button:hover { background: var(--wash-1); } .words button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .words button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .words strong { grid-row: span 2; align-self: center; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); } .words b { font-size: var(--fs-16); line-height: 23px; font-weight: var(--fw-strong); } .words small { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .phone { border: 1px solid var(--line-press); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; height: 560px; background: var(--surface); } .phone header { padding: var(--sp-3); text-align: center; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .log { flex: 1; overflow-y: auto; padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); } .log .m { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: var(--fs-16); line-height: 23px; background: var(--surface-2); overflow-wrap: anywhere; } .log .me { align-self: flex-end; background: var(--primary); color: var(--on-primary); } .log .m p + p { margin-top: var(--sp-2) !important; } .log .code { display: block; font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: .03em; font-variant-numeric: tabular-nums; } .log .ui-btn { align-self: flex-start; } .log .blank { margin: auto !important; color: var(--text-muted); font-size: var(--fs-14); text-align: center; }
+  .send { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); padding: var(--sp-3); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .sw { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .sw h1 { font-size: 24px; line-height: 30px; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .words button { padding: 10px 14px; } .phone { height: 540px; }
+  }
+</style>
+</head>
+<body>
+<main class="sw"><h1>Text one word, get your switching code</h1><p class="sub">Free, from the phone you want to switch. You do not have to call anybody.</p>
+  <div class="two"><ul class="words" id="words"></ul>
+  <section class="phone" aria-label="Messages"><header id="to"></header><div class="log" id="log" role="log" aria-label="Conversation" tabindex="0"></div><form class="send" id="f"><input class="ui-input ui-input--xl" id="msg" aria-label="Message" autocomplete="off" autocapitalize="characters" maxlength="60"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form></section></div></main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), gbp = (n, dec = 0) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`, add = (d, n) => D.addDays(d, n), iso = (s) => D.fromIso(s);
+const HOLIDAYS = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29'], works = (d) => d.getDay() % 6 !== 0 && !HOLIDAYS.includes(D.iso(d));
+// A typed day outside the limits: the calendar does not offer it, so say why and keep it out.
+const limit = (id, help, msg) => { const i = $(id), h = $(help); if (msg) i.setAttribute('aria-invalid', 'true'); else if (h.classList.contains('ui-error')) i.removeAttribute('aria-invalid'); h.className = msg ? 'ui-error' : 'ui-help'; if (msg) h.textContent = msg; else h.textContent = h.dataset.text || ''; return !msg; };
+const workdays = (d, n) => { while (n) { d = add(d, 1); if (works(d)) n--; } return d; }, between = (a, b) => Math.round((b - a) / 864e5);
+
+const valid = day(add(today, 30)), W = [{ w: 'PAC', to: '65075', t: 'Keep your number', code: 'NLK 482915' }, { w: 'STAC', to: '75075', t: 'Leave without the number', code: '482915 NLK' }, { w: 'INFO', to: '85075', t: 'Only ask what leaving costs' }]; let at, talk, wait, free;
+const leave = () => free ? 'Leaving costs nothing. Your contract is over since 3 November.' : 'Leaving now costs £64.00: 8 months at £8.00. Your contract runs until 27 August.';
+const reply = (x) => x.code ? `<p>Your code <span class="code">${x.code}</span></p><p>${x.w === 'PAC' ? 'It moves 07700 900142.' : 'It ends your contract. 07700 900142 is then gone for good.'} Valid until ${valid}.</p><p>${leave()}</p><p>Give the code to your new provider. They do the rest.</p>` : `<p>${leave()}</p><p>You also have £4.20 left, which we pay back.</p><p>To leave and keep your number, text PAC to 65075.</p>`;
+function draw() { const x = W[at], b = $('words').children; [...b].forEach((li, i) => li.firstChild.setAttribute('aria-pressed', i === at)); $('to').textContent = x.to; const l = talk[at]; $('log').innerHTML = l.length ? l.map((m) => `<div class="m ${m.me ? 'me' : ''}">${m.me ? ui.escape(m.me) : m.html}</div>${m.code ? `<button class="ui-btn ui-btn--sm" type="button" data-ui-copy="${m.code}"><span>Copy the code</span></button>` : ''}`).join('') : `<p class="blank">Send ${x.w} to ${x.to}</p>`; $('log').scrollTop = 1e6; }
+const open = (i, focus) => { at = i; $('msg').value = talk[i].length ? '' : W[i].w; draw(); if (focus) $('msg').focus(); };
+$('words').innerHTML = W.map((x) => `<li><button type="button" aria-pressed="false"><strong>${x.w}</strong><b>${x.t}</b><small>to ${x.to}</small></button></li>`).join(''); $('words').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; open([...$('words').children].indexOf(b.parentElement), true); if (innerWidth <= 760) document.querySelector('.phone').scrollIntoView({ block: 'nearest' }); };
+$('f').onsubmit = (e) => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) { $('msg').focus(); return; } const i = at, x = W[i], word = t.toUpperCase().replace(/[^A-Z]/g, ''), other = W.find((y) => y.w === word && y !== x); talk[i].push({ me: t }); $('msg').value = ''; draw(); $('msg').focus();
+  setTimeout(() => { talk[i].push(word === x.w ? { html: reply(x), code: x.code } : { html: other ? `<p>Please text ${other.w} to ${other.to}.</p>` : `<p>We did not understand that. Text ${x.w}, nothing else.</p>` }); if (at === i) draw(); ui.say(word === x.w && x.code ? `Your code is ${x.code}` : 'New message'); }, 900); };
+document.addEventListener('ui:state', () => { const s = ui.state, sent = (i) => [{ me: W[i].w }, { html: reply(W[i]), code: W[i].code }]; free = s === 'free-to-leave'; talk = [[], [], []]; const i = s === 'end-without-number' ? 1 : s === 'only-the-costs' ? 2 : 0; if (s !== 'before-sending') talk[i] = sent(i); if (s === 'not-understood') talk[0] = [{ me: 'I want to leave' }, { html: '<p>We did not understand that. Text PAC, nothing else.</p>' }]; open(i); });
+
+</script>
+</body>
+</html>

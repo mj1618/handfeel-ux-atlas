@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User growth accounting chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: start; justify-content: space-between; } .top > div:first-child { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; }
+.plain { list-style: none; padding: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+.k-new { --k: var(--c1); } .k-back { --k: color-mix(in oklab, var(--c1) 60%, var(--surface)); } .k-stay { --k: color-mix(in oklab, var(--text) 14%, var(--surface)); } .k-lost { --k: var(--c2); }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; } .legend { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); font-size: var(--fs-13); } .legend span { display: inline-flex; gap: 6px; align-items: center; }
+.plot { display: grid; grid-template-columns: 48px minmax(0, 1fr); } .axis { position: relative; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .axis span { position: absolute; right: 8px; transform: translateY(-50%); }
+.cols { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: 330px; } .grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); pointer-events: none; } .grid.zero { border-color: var(--text); z-index: 1; }
+.cols button { position: relative; border: 0; background: none; padding: 0; cursor: pointer; border-radius: var(--r-md); min-width: 0; } .cols button:hover { background: var(--wash-1); } .cols [aria-pressed="true"] { background: var(--wash-2); } .seg { position: absolute; left: 50%; width: 56%; max-width: 44px; transform: translateX(-50%); background: var(--k); box-shadow: inset 0 0 0 .5px var(--surface); border-radius: 2px; } .seg.is-open { background: repeating-linear-gradient(135deg, var(--k) 0 2px, var(--surface) 2px 6px); box-shadow: inset 0 0 0 1.5px var(--k); }
+.names { grid-column: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); text-align: center; font-size: var(--fs-13); color: var(--text-muted); padding-top: 6px; } .names .on { color: var(--text); font-weight: var(--fw-strong); }
+.acc { border-top: 1px solid var(--line-press); } .acc summary, .acc .fix { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 16px; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 4px; border-bottom: 1px solid var(--line); list-style: none; } .acc summary { cursor: pointer; } .acc summary::-webkit-details-marker { display: none; } .acc summary:hover { background: var(--wash-1); } .acc [open] summary .ui-icon { transform: rotate(180deg); } .acc .sum { border-bottom: 0; font-weight: var(--fw-strong); } .acc ul { padding-left: 24px; } .acc small { color: var(--text-muted); font-size: var(--fs-13); } .acc details > .ui-btn { margin: 4px 0 12px 24px; } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 640px) { .cols { height: 260px; } .plot { grid-template-columns: 40px minmax(0, 1fr); } .seg { width: 68%; } .axis span { right: 5px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="ui-muted" id="p"></p></div><div class="tools"><span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="week" aria-pressed="false">Weeks</button><button data-value="month" aria-pressed="true">Months</button></span><span class="ui-segment" role="group" aria-label="Show" id="only"><button data-value="all" aria-pressed="true">Everybody</button><button data-value="moves" aria-pressed="false">Only changes</button></span></div></header>
+  <section id="ch" class="ui-stack ui-stack--sm"><div class="legend" id="leg"></div><div class="plot"><div class="axis" id="axis" aria-hidden="true"></div><div class="cols" id="cols" role="group" aria-label="Choose a period"></div><div class="names" id="names" aria-hidden="true"></div></div></section>
+  <section class="acc" id="acc" aria-label="How the number changed"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented business in every option: a project tool for teams. People active in the 28 days to 28 December 2026.
+const PLAN = [['Free', 1910], ['Team', 1680], ['Business', 650]], ACTIVE = 4240;
+// id, name, launched, share of people by plan (null: not in that plan), times a week per person who uses it, share in the 28 days before, still used after 4 weeks, times a week in September, share in September
+const FEAT = [
+  ['boards', 'Task boards', '', [88, 95, 97], 9.4, 91, 94, 9.1, 90], ['comments', 'Comments', '', [61, 84, 90], 6.8, 73, 88, 6.1, 70], ['files', 'File sharing', '', [42, 71, 83], 2.9, 61, 71, 3.1, 61], ['calendar', 'Calendar', '', [38, 55, 61], 3.6, 50, 66, 3.4, 52],
+  ['time', 'Time tracking', '', [null, 34, 58], 4.9, 40, 81, 4.6, 36], ['templates', 'Templates', '', [21, 30, 34], .4, 27, 38, .5, 30], ['reports', 'Reports', '', [null, 22, 57], 1.1, 35, 62, .8, 33], ['auto', 'Automations', '2026-02-16', [null, 14, 41], 3.2, 19, 77, 2.2, 15],
+  ['guest', 'Guest access', '2026-05-11', [null, 19, 44], .7, 25, 58, .6, 21], ['ai', 'AI summaries', '2026-10-19', [12, 26, 33], 2.2, 11, 52, 0, 0], ['timeline', 'Timeline view', '2026-08-24', [null, 11, 29], 1.3, 16, 34, 1.9, 9], ['forms', 'Request forms', '2026-11-30', [null, 5, 12], 1, 0, 0, 0, 0], ['export', 'Export to a spreadsheet', '', [6, 9, 22], .3, 10, 41, .3, 11]
+].map(([id, name, launched, plan, often, before, kept, oftenSep, sep]) => { const has = plan.reduce((t, p, i) => t + (p === null ? 0 : PLAN[i][1]), 0), users = Math.round(plan.reduce((t, p, i) => t + (p || 0) * PLAN[i][1] / 100, 0)); return { id, name, launched, plan, often, before, kept, oftenSep, sep, has, users, share: Math.round(100 * users / has) }; });
+const feat = id => FEAT.find(f => f.id === id), times = n => n >= .95 ? (n < 9.95 ? n.toFixed(1).replace('.0', '') : n0(n)) + (n < 1.05 ? ' time a week' : ' times a week') : n * 4.3 >= 1.5 ? Math.round(n * 4.3) + ' times a month' : 'once a month';
+const dayText = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const FN = 'Priya Malik Ailsa Tomas Imogen Dmitri Noor Kenji Rosa Oluwaseun Freya Mateo Hana Callum Zainab Leo Ingrid Samir Bridget Anton'.split(' '), LN = 'Raghunathan Osei McKinnon Lindqvist Kerr Volkov Haddad Tanaka Delgado Adeyemi-Whitcombe Moreau Krause Menon Byrne Iqbal Ferraro Solberg Nair Quigley Petrov'.split(' '), CO = ['Bellbird Dental', 'Okafor and Daughters', 'Northgate Joinery', 'Pellrowe Architects', 'Lindqvist Print', 'Harbour Physio', 'Ashgrove Accounting', 'Fernside Primary School', 'Saltbush Interiors', 'Redfern Property Management Group'];
+const person = i => ({ name: FN[(i * 7) % 20] + ' ' + LN[(i * 11 + (i / 20 | 0) * 3) % 20], co: CO[(i * 3 + (i / 10 | 0)) % 10] });
+const who = (i, small) => { const p = person(i); return '<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--' + (1 + i % 6) + '" aria-hidden="true">' + p.name.split(' ').map(x => x[0]).join('') + '</span><span class="ui-two"><span>' + p.name + '</span><small>' + esc(p.co + (small ? '. ' + small : '')) + '</small></span></li>'; };
+const KIND = { stay: 'Stayed', new: 'New', back: 'Came back', lost: 'Left' }, KEYS = ['stay', 'back', 'new'];
+const build = (now, N, B, L) => { const out = []; for (let i = 11; i >= 0; i--) { const prev = now - N[i] - B[i] + L[i]; out[i] = { i, active: now, prev, new: N[i], back: B[i], lost: L[i], stay: prev - L[i] }; now = prev; } return out; };
+const MONTH = build(4240, [410, 395, 452, 430, 476, 498, 388, 421, 530, 512, 486, 468], [88, 80, 95, 90, 101, 112, 84, 131, 158, 120, 98, 151], [341, 352, 370, 398, 389, 402, 468, 371, 395, 408, 716, 481]);
+const WEEK = build(2210, [131, 138, 129, 126, 119, 98, 92, 121, 134, 127, 102, 9], [201, 188, 194, 210, 187, 171, 180, 214, 226, 199, 141, 22], [262, 270, 281, 258, 312, 398, 341, 266, 259, 281, 402, 611]);
+let per, only, at, open, shown;
+const D = () => per === 'month' ? MONTH : WEEK, M = ui.date.MONTHS, nm = (i, long) => { if (per === 'month') return long ? M[i] : M[i].slice(0, 3); const d = ui.date.addDays(ui.date.today(), -7 * (11 - i)); return (long ? 'the week of ' : '') + d.getDate() + ' ' + (long ? M[d.getMonth()] : M[d.getMonth()].slice(0, 3)); }, run = i => i === 11, sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + n0(Math.abs(n));
+const EARLY = () => ui.state === 'first-months', first = () => EARLY() ? 9 : 0;
+const val = (x, k) => EARLY() ? (x.i < 9 ? 0 : { 9: { new: 38, stay: 0, back: 0, lost: 0 }, 10: { new: 61, stay: 29, back: 0, lost: 9 }, 11: { new: 47, stay: 66, back: 4, lost: 24 } }[x.i][k]) : x[k], act = x => EARLY() ? val(x, 'new') + val(x, 'stay') + val(x, 'back') : x.active, prev = x => x.i === first() && EARLY() ? 0 : EARLY() ? act(D()[x.i - 1]) : x.prev;
+function chart() {
+  const d = D(), ks = only === 'all' ? KEYS : ['back', 'new'], up = Math.max(...d.map(x => ks.reduce((t, k) => t + val(x, k), 0))), dn = Math.max(...d.map(x => val(x, 'lost'))), step = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(s => (up + dn) / s <= 7), hi = Math.ceil(up / step) * step, lo = -Math.ceil(dn / step) * step, y = v => 100 * (hi - v) / (hi - lo);
+  $('#leg').innerHTML = (only === 'all' ? ['new', 'back', 'stay', 'lost'] : ['new', 'back', 'lost']).map(k => '<span class="k-' + k + '"><i class="dot"></i>' + KIND[k] + '</span>').join('') + '<span class="k-lost"><i class="dot seg is-open" style="position:static;transform:none;width:10px"></i>Not back yet</span>';
+  let t = '', g = ''; for (let v = lo; v <= hi; v += step) { t += '<span style="top:' + y(v) + '%">' + (v < 0 ? '−' : '') + n0(Math.abs(v)) + '</span>'; g += '<div class="grid' + (v ? '' : ' zero') + '" style="top:' + y(v) + '%"></div>'; } $('#axis').innerHTML = t;
+  $('#cols').innerHTML = g + d.map(x => { let a = 0, s = ''; ks.forEach(k => { const v = val(x, k); if (v) s += '<span class="seg k-' + k + '" style="top:' + y(a + v) + '%;height:' + 100 * v / (hi - lo) + '%"></span>'; a += v; }); const l = val(x, 'lost'); if (l) s += '<span class="seg k-lost' + (run(x.i) ? ' is-open' : '') + '" style="top:' + y(0) + '%;height:' + 100 * l / (hi - lo) + '%"></span>'; return '<button data-i="' + x.i + '" aria-pressed="' + (x.i === at) + '"' + (x.i < first() ? ' disabled' : '') + ' aria-label="' + nm(x.i, 1) + (run(x.i) ? ' so far' : '') + ': ' + n0(act(x)) + ' active, ' + val(x, 'new') + ' new, ' + val(x, 'back') + ' came back, ' + l + (run(x.i) ? ' not back yet' : ' left') + '">' + s + '</button>'; }).join(''); names();
+}
+function names() { const w = innerWidth < 640; $('#names').innerHTML = D().map(x => '<span class="' + (x.i === at ? 'on' : '') + '">' + (per === 'month' ? (w ? nm(x.i)[0] : nm(x.i)) : w && (11 - x.i) % 3 ? '' : nm(x.i)) + '</span>').join(''); }
+const fold = (k, label, v, note, list) => v ? '<details class="k-' + k + '" data-k="' + k + '"' + (open === k ? ' open' : '') + '><summary><span class="dot"></span><span>' + label + ' <small>' + note + '</small></span><b class="num">' + list + '</b>' + ui.icon('chevron-down', 'sm') + '</summary><ul class="ui-list ui-list--flush" data-l="' + k + '"></ul></details>' : '<p class="fix k-' + k + '"><span class="dot"></span><span>' + label + '</span><span class="ui-muted">None</span><span></span></p>';
+function month() {
+  const x = D()[at], r = run(at), p = prev(x), a = act(x), n = a - p, P = at > first() ? nm(at - 1, 1) : '', cap = t => t[0].toUpperCase() + t.slice(1), g = val(x, 'new') + val(x, 'back'), l = val(x, 'lost');
+  $('#h').textContent = p && r && per === 'week' ? cap(nm(at, 1)) + ' so far: ' + n0(a) + ' active' : p ? cap(nm(at, 1)) + (r ? ' so far' : '') + ': ' + n0(a) + ' active, ' + (n ? n0(Math.abs(n)) + (n > 0 ? ' more' : ' fewer') : 'the same') + ' than ' + (per === 'month' ? 'in ' + P : 'the week before') : cap(nm(at, 1)) + ': your first ' + n0(a) + ' people';
+  $('#p').textContent = !p ? 'From next month you can see who comes back.' : r ? (per === 'month' ? '3 days are left. ' : 'The week has only begun. ') + n0(l) + ' people from ' + (per === 'month' ? P : 'last week') + ' have not been back yet.' : n0(g) + ' came and ' + n0(l) + ' left: ' + (g / l).toFixed(1) + ' came for each one who left.' + (per === 'month' && at === 10 && !EARLY() ? ' Prices went up on 2 November.' : '');
+  $('#acc').innerHTML = (p ? '<p class="fix"><span></span><span>Active in ' + (per === 'month' ? P : 'the week before') + '</span><b class="num">' + n0(p) + '</b><span></span></p>' + fold('lost', r ? 'Not back yet' : 'Left', l, r ? 'may still come' : 'active before, not in this ' + per, sg(-l)) : '') + fold('back', 'Came back', val(x, 'back'), 'after a ' + per + ' or more away', sg(val(x, 'back'))) + fold('new', 'New', val(x, 'new'), 'first time ever', sg(val(x, 'new'))) + '<p class="fix sum"><span></span><span>Active in ' + nm(at, 1) + (r ? ' so far' : '') + '</span><b class="num">' + n0(a) + '</b><span></span></p>'; people();
+}
+function people() { const u = $('[data-l="' + open + '"]'); if (!u) return; const x = D()[at], v = val(x, open), o = at * 13 + { lost: 0, back: 70, new: 140 }[open], f = i => FEAT[(i * 5) % 9].name; u.innerHTML = Array.from({ length: Math.min(shown, v) }, (_, i) => who(o + i, open === 'new' ? 'First used ' + f(i) : open === 'back' ? 'Came back to ' + f(i) : 'Last used ' + f(i))).join(''); u.parentNode.querySelector('.ui-btn')?.remove(); if (v > shown) u.insertAdjacentHTML('afterend', '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-more>Show 10 more of ' + n0(v) + '</button>'); }
+function choose(i, focus) { at = i; shown = 5; $$('#cols button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === at)); names(); month(); if (focus) $('#cols [data-i="' + i + '"]').focus(); }
+$('#cols').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(+b.dataset.i); }); $('#cols').addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); choose(Math.max(first(), Math.min(11, at + d)), true); } });
+$('#acc').addEventListener('toggle', e => { const d = e.target; if (d.open && open !== d.dataset.k) { open = d.dataset.k; shown = 5; $$('#acc details').forEach(x => { if (x !== d) x.open = false; }); people(); } else if (!d.open && open === d.dataset.k) open = ''; }, true); $('#acc').addEventListener('click', e => { if (e.target.closest('[data-more]')) { shown += 10; people(); $('[data-more]')?.focus(); } });
+const press = (id, v) => $$('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+document.addEventListener('ui:change', e => { if (e.target.closest('#per')) { per = e.detail.value; at = per === 'week' ? 10 : 11; chart(); choose(at); } if (e.target.closest('#only')) { only = e.detail.value; chart(); } }); let ph = innerWidth < 640; addEventListener('resize', () => { if (ph !== innerWidth < 640) { ph = !ph; names(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; per = s === 'by-week' ? 'week' : 'month'; only = s === 'only-changes' ? 'moves' : 'all'; at = s === 'month-with-a-loss' || s === 'by-week' ? 10 : 11; open = s === 'month-with-a-loss' ? 'lost' : ''; press('per', per); press('only', only); $('#per').hidden = s === 'first-months'; chart(); choose(at); });
+</script>
+</body>
+</html>

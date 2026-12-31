@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.face { display: block; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+body { background: var(--bg); }
+.v { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.v-head { display: flex; align-items: center; gap: var(--sp-4); padding: 12px 24px; border-bottom: 1px solid var(--line); min-height: 60px; }
+.v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.v-head .end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; gap: 10px; min-height: 52px; } .v-head h1 { font-size: 16px; line-height: 24px; } }
+.v-head .face { width: 64px; height: 64px; margin: 4px 0; } .v-head h1 { font-size: 24px; line-height: 32px; } .v-head p { margin: 0; color: var(--text-muted); }
+.c { flex: 1; display: grid; grid-template-columns: 290px minmax(0, 1fr) 400px; } .c > * { padding: 24px 28px; min-width: 0; } .c > * + * { border-left: 1px solid var(--line); } .c h2 { margin: 0 0 10px; font-size: 16px; line-height: 24px; font-weight: 600; } .c section + section, .c section + form { margin-top: 28px; }
+.hp b { font-size: 56px; line-height: 60px; font-weight: 600; font-variant-numeric: tabular-nums; } .hp span { font-size: 20px; color: var(--text-muted); } .barh { height: 12px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; margin: 8px 0 14px; } .barh i { display: block; height: 100%; background: var(--good); border-radius: 6px; transition: width .25s; } .barh i.low { background: var(--bad); }
+.amt { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 6px; } .amt .ui-btn { padding-inline: 4px; } .three { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0 0; gap: 8px; } .three div { text-align: center; padding: 10px 4px; border-radius: var(--r-md); background: var(--surface-2); } .three dt { font-size: 13px; } .three dd { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ab { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .ab button { padding: 10px 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 13px/18px var(--font-ui); cursor: pointer; } .ab b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums; } .ab button:hover, .ln button.go:hover { border-color: var(--text); background: var(--wash-1); }
+.sk { columns: 2; column-gap: 24px; } .sk button { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 40px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; break-inside: avoid; } .sk button:hover { background: var(--wash-1); } .sk b { margin-left: auto; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; } .sk i { width: 8px; height: 8px; border-radius: 50%; border: 1.500px solid var(--text-muted); } .sk i.on { background: var(--text); border-color: var(--text); }
+.ln { margin: 0; padding: 0; list-style: none; } .ln li { display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1px solid var(--line); } .ln li:first-child { border-top: 0; } .ln .ui-two { flex: 1; } .ln li .ui-btn { flex: none; min-width: 92px; } .pips { display: inline-flex; gap: 4px; vertical-align: middle; } .pips i { width: 10px; height: 10px; border-radius: 50%; border: 1.500px solid var(--text); } .pips i.on { background: var(--text); }
+.out { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 12px 28px; border-top: 1px solid var(--line); background: var(--surface-float); min-height: 76px; } .out .tot { font-size: 40px; line-height: 48px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 56px; text-align: center; } .out .tot:empty { display: none; } .out .ui-two { flex: 1; min-width: 0; font-size: 16px; } .out .ui-segment { flex: none; } .pop { animation: pop .25s var(--ease-out); } @keyframes pop { from { transform: scale(.5); opacity: 0; } }
+.down { display: grid; gap: 12px; } .down p { margin: 0; } #tabs { display: none; }
+@media (max-width: 1100px) { .c { grid-template-columns: 260px minmax(0, 1fr); } .c > .gear { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } .ab { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) { .v-head h1 { font-size: 20px; line-height: 26px; } .v-head .face { width: 48px; height: 48px; } .c { display: block; } .c > * { padding: 16px; } .c > * + * { border-left: 0; } .hp { display: flex; align-items: baseline; gap: 6px; } .hp b { font-size: 40px; line-height: 44px; } .three { margin-top: 14px; } .three div { padding: 6px 4px; } #tabs { display: flex; margin: 0 16px; } #tabs button { flex: 1; } .c > .skills, .c > .gear { display: none; } .c[data-tab="skills"] > .skills, .c[data-tab="attacks"] > .gear, .c[data-tab="gear"] > .gear { display: block; } .c[data-tab="attacks"] .bag, .c[data-tab="gear"] .att { display: none; } .c section.bag { margin-top: 0; } .sk { columns: 1; } .sk button { min-height: 46px; } .out { padding: 10px 16px 14px; gap: 10px; flex-wrap: wrap; } .out .tot { min-width: 48px; font-size: 32px; line-height: 40px; } .out .ui-segment { flex: 1 0 100%; } .out .ui-segment button { flex: 1; padding-inline: 4px; } .ui-btn .w { display: none; } }
+</style>
+</head>
+<body>
+<main class="v">
+  <header class="v-head"><span id="pic"></span><div><h1>Mira</h1><p>Ranger, level 5</p></div><div class="end"><button class="ui-btn" id="rest" data-ui-menu="rests"><i data-ui-icon="moon"></i>Rest</button></div></header>
+  <div class="ui-menu" id="rests" popover><button class="ui-menu__item" data-r="short"><span>One hour: heal up to 13</span></button><button class="ui-menu__item" data-r="long"><span>A whole night: everything back</span></button></div>
+  <div class="c" id="c" data-tab="attacks">
+    <div class="body"><section id="health"></section><dl class="three"><div><dt>Armour</dt><dd id="ac"></dd></div><div><dt>Speed</dt><dd>9 m</dd></div><div><dt>Level</dt><dd>5</dd></div></dl></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="tabs"><button type="button" data-value="attacks" aria-pressed="true">Attacks</button><button type="button" data-value="skills" aria-pressed="false">Skills</button><button type="button" data-value="gear" aria-pressed="false">Gear</button></span>
+    <div class="skills"><section><h2>Abilities</h2><div class="ab" id="ab"></div></section><section><h2>Skills</h2><div class="sk" id="sk"></div></section></div>
+    <div class="gear"><section class="att"><h2>Attacks and spells</h2><ul class="ln" id="at"></ul></section><section class="bag"><h2>Gear</h2><ul class="ln" id="ge"></ul><p class="ui-small ui-muted" id="kg" style="margin:10px 0 0"></p></section></div>
+  </div>
+  <div class="out" data-ui-foot><span class="tot" id="tot" aria-hidden="true"></span><span class="ui-two" id="what" aria-live="polite"></span><span class="ui-segment" role="group" aria-label="How to roll" id="how"><button type="button" data-value="low" aria-pressed="false">Worst of 2</button><button type="button" data-value="one" aria-pressed="true">One d20</button><button type="button" data-value="top" aria-pressed="false">Best of 2</button></span></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const d = (n) => 1 + Math.floor(Math.random() * n), sum = (l) => l.reduce((a, b) => a + b, 0), sign = (n) => (n < 0 ? '−' + -n : '+' + n);
+const n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* portraits: drawn once, used on the map, in lists and large in a scene */
+const SKIN = { a: 'oklch(0.83 0.055 65)', b: 'oklch(0.62 0.075 55)', c: 'oklch(0.74 0.07 62)', d: 'oklch(0.47 0.065 50)' }, INK = 'oklch(0.27 0.02 250)';
+const HAIR = {
+  long: (h) => [`<path d="M11 31C9 14 13 6 20 6s11 8 9 25z" fill="${h}"/>`, `<path d="M12.500 17c0-7 4-9.500 8-9.500 4.500 0 7.500 3 7 9.500-3-1-5-3-6-5-2 3-5 4.500-9 5z" fill="${h}"/>`],
+  short: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17c-1-2.500-1.700-4-2.200-5-3 1-8 1-11 0-.5 1-1.200 2.500-2.200 5z" fill="${h}"/>`],
+  beard: (h) => ['', `<path d="M12.300 17C11.500 9 15.500 6.500 20 6.500S28.500 9 27.700 17l-1.500-4c-4 .8-8 .8-12.400 0z" fill="${h}"/><path d="M12.800 18c.5 9 3.500 12 7.200 12s6.700-3 7.200-12c-1 2.500-3 3.200-7.200 3.200S13.800 20.500 12.800 18z" fill="${h}"/>`],
+  bun: (h) => [`<circle cx="20" cy="6" r="4.200" fill="${h}"/>`, `<path d="M12.400 16.500C12 9.500 15.500 7 20 7s8 2.500 7.600 9.500c-1.600-3.500-4.100-5-7.600-5s-6 1.500-7.600 5z" fill="${h}"/>`],
+  hood: (h) => [`<path d="M8 33C8 14 12 4 20 4s12 10 12 29z" fill="${h}"/>`, `<path d="M12 22c-1.500-10 3-14 8-14s9.500 4 8 14c-.8-6-3-9.500-8-9.500S12.800 16 12 22z" fill="${INK}" opacity=".45"/>`],
+};
+const WHO = {
+  mira: { n: 'Mira', role: 'Ranger', by: 'You', c: '--c6', skin: 'c', hair: 'long', h: 'oklch(0.36 0.07 40)', hp: 21, max: 28, ac: 15, hero: true },
+  tobin: { n: 'Tobin', role: 'Fighter', by: 'Jonas', c: '--c1', skin: 'a', hair: 'beard', h: 'oklch(0.55 0.12 50)', hp: 34, max: 38, ac: 17, hero: true },
+  sefa: { n: 'Sefa', role: 'Healer', by: 'Amara', c: '--c4', skin: 'd', hair: 'bun', h: 'oklch(0.25 0.02 40)', hp: 24, max: 24, ac: 14, hero: true },
+  oren: { n: 'Oren', role: 'Wizard', by: 'Dev', c: '--c3', skin: 'b', hair: 'short', h: 'oklch(0.3 0.02 270)', hp: 17, max: 19, ac: 12, hero: true },
+  priya: { n: 'Priya', role: 'Game master', c: '--c5', skin: 'b', hair: 'long', h: 'oklch(0.24 0.02 300)' },
+  harlan: { n: 'Harlan', role: 'The miller', c: '--c4', skin: 'a', hair: 'beard', h: 'oklch(0.78 0.01 90)' },
+  bandit: { n: 'Bandit', role: 'Enemy', c: '--c2', skin: 'a', hair: 'hood', h: 'var(--c2)', hp: 11, max: 11, ac: 12 },
+  guard: { n: 'Lookout', role: 'Enemy', c: '--c5', skin: 'c', hair: 'hood', h: 'var(--c5)', hp: 11, max: 11, ac: 13 },
+  chief: { n: 'Captain', role: 'Enemy', c: '--c2', skin: 'b', hair: 'beard', h: 'oklch(0.3 0.03 30)', hp: 27, max: 27, ac: 15, scar: true },
+};
+function face(id, cls = '') {
+  const f = WHO[id], s = SKIN[f.skin], [back, front] = HAIR[f.hair](f.h);
+  return `<svg class="face ${cls}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="color-mix(in oklab, var(${f.c}) 26%, var(--surface))"/>${back}<path d="M5 40c.8-9 6.500-12 15-12s14.200 3 15 12z" fill="var(${f.c})"/><path d="M16.500 22h7v6.500c-1.500 2.500-5.500 2.500-7 0z" fill="${s}"/><ellipse cx="20" cy="18" rx="7.300" ry="8.300" fill="${s}"/>${front}<g fill="${INK}"><circle cx="17.200" cy="18.300" r="1"/><circle cx="22.800" cy="18.300" r="1"/></g><path d="M17.800 22.600q2.200 1.500 4.400 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>${f.scar ? `<path d="M24.500 14.500l1.200 7" stroke="${INK}" stroke-width=".8"/>` : ''}</svg>`;
+}
+const AB = [['Strength', 1], ['Agility', 4], ['Stamina', 2], ['Wits', 0], ['Senses', 3], ['Charm', -1]], P = 3;
+/* skill, ability it uses, trained or not: a trained one adds 3 */
+const SK = [['Acrobatics', 1, 0], ['Animals', 4, 1], ['Climbing', 0, 1], ['Hiding', 1, 1], ['History', 3, 0], ['Listening', 4, 1], ['Medicine', 4, 0], ['Persuading', 5, 0], ['Searching', 3, 1], ['Tracking', 4, 1]];
+const AT = [{ n: 'Longbow', hit: 7, dice: [1, 8, 4], t: '45 m', uses: 'arrows' }, { n: 'Short sword', hit: 7, dice: [1, 6, 4], t: 'Next to you' }, { n: 'Healing touch', heal: [1, 8, 3], t: 'A spell', slot: true }];
+const s = { hp: 21, max: 28, slots: 3, arrows: 18, ropes: 1, potions: 2, shield: false, saves: [0, 0] }; let how = 'one', last = null;
+const GE = () => [{ n: 'Leather armour', t: 'Worn, 5 kg', kg: 5 }, { n: 'Shield', t: `${s.shield ? 'In your hand' : 'On your back'}, 3 kg`, kg: 3, do: 'shield', b: s.shield ? 'Put away' : 'Take up' }, { n: `Healing potion, ${s.potions}`, t: 'Gives back 2d4 + 2', kg: s.potions * .3, do: s.potions ? 'potion' : null, b: 'Drink' }, { n: `Arrows, ${s.arrows}`, t: 'Longbow uses one a shot', kg: s.arrows * .05 }, { n: 'Rope, 15 metres', t: '4 kg', kg: 4 }];
+$('#pic').outerHTML = face('mira');
+const upd = (el, h) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = h; if (k) ($(`[data-k="${k}"]`, el) || $('button', el))?.focus(); };
+function health() {
+  const el = $('#health');
+  if (s.hp <= 0 && !$('.down', el)) el.innerHTML = '<h2>Mira is down</h2><div class="down"><p>Each turn, roll a d20. 10 or more is a success. Three successes and she is stable.</p><p>Successes <span class="pips" id="ok"></span></p><p>Failures <span class="pips" id="no"></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" data-k="save">Roll to hold on</button><button class="ui-btn" data-k="help">Somebody heals her</button></div>';
+  if (s.hp > 0 && !$('.amt', el)) el.innerHTML = `<h2>Health</h2><div class="hp"><b id="hp"></b><span>of ${s.max}</span></div><div class="barh"><i id="hb"></i></div><form class="amt" id="amt"><input class="ui-input ui-input--num" id="am" inputmode="numeric" maxlength="3" value="5" aria-label="How much"><button class="ui-btn ui-btn--lg" name="d" value="hurt">Damage</button><button class="ui-btn ui-btn--lg" type="button" data-k="heal">Heal</button></form>`;
+  if (s.hp > 0) { $('#hp').textContent = s.hp; $('#hb').style.width = s.hp / s.max * 100 + '%'; $('#hb').classList.toggle('low', s.hp <= s.max / 3); } else { $('#ok').innerHTML = [0, 1, 2].map((i) => `<i class="${i < s.saves[0] ? 'on' : ''}"></i>`).join(''); $('#no').innerHTML = [0, 1, 2].map((i) => `<i class="${i < s.saves[1] ? 'on' : ''}"></i>`).join(''); const b = $('[data-k="save"]'), end = s.saves[0] > 2 || s.saves[1] > 2; b.hidden = end; $('#health h2').textContent = s.saves[0] > 2 ? 'Mira is stable' : s.saves[1] > 2 ? 'Mira has died' : 'Mira is down'; }
+}
+function draw() {
+  health(); $('#ac').textContent = 15 + (s.shield ? 2 : 0);
+  upd($('#at'), AT.map((a, i) => `<li><span class="ui-two"><span>${a.n}</span><small>${a.slot ? `<span class="pips" role="img" aria-label="${s.slots} of 3 left">${[0, 1, 2].map((j) => `<i class="${j < s.slots ? 'on' : ''}"></i>`).join('')}</span> ` : ''}${a.heal ? `1d8 + 3 health` : `${a.dice[0]}d${a.dice[1]} + ${a.dice[2]}, ${a.t}`}</small></span><button class="ui-btn" data-k="a${i}" ${(a.uses && !s.arrows) || (a.slot && !s.slots) || s.hp <= 0 ? 'disabled' : ''} aria-label="${a.heal ? 'Cast' : 'Roll to hit with'} ${a.n}">${a.heal ? 'Cast' : `${sign(a.hit)} to hit`}</button></li>`).join(''));
+  const g = GE(); upd($('#ge'), g.map((x) => `<li><span class="ui-two"><span>${x.n}</span><small>${x.t}</small></span>${x.do ? `<button class="ui-btn" data-k="${x.do}">${x.b}</button>` : ''}</li>`).join('')); $('#kg').textContent = `${sum(g.map((x) => x.kg)).toFixed(1)} kg of the 45 kg you can carry`;
+}
+$('#ab').innerHTML = AB.map(([n, v], i) => `<button type="button" data-i="${i}" aria-label="Roll ${n}, ${sign(v)}"><b>${sign(v)}</b>${n}</button>`).join('');
+$('#sk').innerHTML = SK.map(([n, a, t], i) => `<button type="button" data-i="${i}" aria-label="Roll ${n}, ${sign(AB[a][1] + (t ? P : 0))}${t ? ', trained' : ''}"><i class="${t ? 'on' : ''}" title="${t ? 'Trained' : 'Not trained'}"></i>${n}<b>${sign(AB[a][1] + (t ? P : 0))}</b></button>`).join('');
+function show(tot, title, sub) { const t = $('#tot'); t.textContent = tot; t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); $('#what').innerHTML = `<span>${title}</span><small>${sub}</small>`; }
+function d20() { const r = how === 'one' ? [d(20)] : [d(20), d(20)], v = how === 'low' ? Math.min(...r) : Math.max(...r); if (how !== 'one') { how = 'one'; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'one')); } return { v, t: r.length > 1 ? `${r.join(' and ')}, took ${v}` : `${v}` }; }
+const plus = (n) => (n < 0 ? ` − ${-n}` : ` + ${n}`);
+function check(n, m) { const r = d20(); show(r.v + m, `${n}: ${r.v + m}`, `Rolled ${r.t}${plus(m)}`); }
+$('#ab').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) check(...AB[b.dataset.i]); });
+$('#sk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const [n, a, t] = SK[b.dataset.i]; check(n, AB[a][1] + (t ? P : 0)); } });
+$('#at').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (!k) return; const a = AT[+k[1]]; if (a.heal) { const r = d(8), n = r + 3, was = { ...s }; s.slots--; s.hp = Math.min(s.max, s.hp + n); draw(); show(`+${s.hp - was.hp}`, `Healed ${s.hp - was.hp}`, `Rolled ${r} + 3. ${n1(s.slots, 'spell')} left today`); return; } const r = d20(), top = r.v === 20, l = Array.from({ length: top ? 2 : 1 }, () => d(a.dice[1])), n = sum(l) + a.dice[2]; if (a.uses) s.arrows--; draw(); show(r.v + a.hit, r.v === 1 ? `${a.n} misses` : `${r.v + a.hit} to hit, ${n} damage`, `${top ? 'A 20, so the damage die counts twice. ' : ''}Rolled ${r.t} + ${a.hit}, then ${l.join(' + ')} + ${a.dice[2]}`); });
+$('#ge').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'shield') { s.shield = !s.shield; draw(); ui.say(`Armour ${15 + (s.shield ? 2 : 0)}`); } if (k === 'potion') { const l = [d(4), d(4)], h = Math.min(s.max - s.hp, sum(l) + 2); s.potions--; s.saves = [0, 0]; s.hp += h; draw(); show(`+${h}`, `Healed ${h}`, `Rolled ${l.join(' + ')} + 2`); } });
+const amount = () => { const n = parseInt($('#am').value, 10); $('#am').setAttribute('aria-invalid', !(n > 0)); return n > 0 ? n : 0; };
+function change(n) { const o = { ...s, saves: [...s.saves] }; s.hp = Math.max(0, Math.min(s.max, s.hp + n)); if (s.hp === o.hp) return; draw(); if (!s.hp) $('[data-k="save"]').focus(); ui.toast(n < 0 ? `${o.hp - s.hp} damage` : `${s.hp - o.hp} healed`, { action: 'Undo', onAction() { Object.assign(s, o); draw(); } }); }
+$('#health').addEventListener('submit', (e) => { e.preventDefault(); change(-amount()); });
+$('#health').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'heal') change(amount()); if (k === 'help') { s.hp = 6; s.saves = [0, 0]; draw(); $('#am').focus(); } if (k === 'save') { const r = d(20); s.saves[r >= 10 ? 0 : 1] += r === 1 ? 2 : 1; draw(); show(r, r >= 10 ? 'Success' : 'Failure', r >= 10 ? '10 or more' : 'Less than 10'); if (s.saves[0] > 2 || s.saves[1] > 2) $('[data-k="help"]').focus(); } });
+$('#rests').addEventListener('click', (e) => { const r = e.target.closest('[data-r]')?.dataset.r; if (!r) return; ui.hide($('#rests')); const o = { ...s, saves: [...s.saves] }; if (r === 'long') Object.assign(s, { hp: s.max, slots: 3, saves: [0, 0] }); else s.hp = Math.min(s.max, s.hp + d(10) + 3); draw(); ui.toast(r === 'long' ? 'Rested. Health and spells are full' : `Rested one hour, ${s.hp - o.hp} healed`, { action: 'Undo', onAction() { Object.assign(s, o); draw(); } }); });
+$('#how').addEventListener('ui:change', (e) => { how = e.detail.value; }); $('#tabs').addEventListener('ui:change', (e) => { $('#c').dataset.tab = e.detail.value; });
+if (ui.state === 'down') { s.hp = 0; s.saves = [1, 1]; } if (ui.state === 'nothing-left') Object.assign(s, { arrows: 0, slots: 0, potions: 0, hp: 6 }); draw();
+if (ui.state === 'best-of-two') { how = 'top'; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'top')); }
+if (ui.state === 'rolled') { $('#tot').textContent = 19; $('#what').innerHTML = '<span>Listening: 19</span><small>Rolled 13 + 6</small>'; } else $('#what').innerHTML = '<span>Press any number to roll it</span>';
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New repository form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } p, h1, h2, h3, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top span { color: var(--text-muted); }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .plain { list-style: none; padding: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-16); } h1 { font-size: 22px; line-height: 28px; } }
+.page { max-width: 640px; padding-top: var(--sp-6); } form { margin-top: var(--sp-5); display: grid; gap: var(--sp-5); } .addr { display: flex; align-items: center; gap: 6px; min-height: 20px; } .addr .ui-icon { color: var(--good); flex: none; } .vis { border: 0; padding: 0; margin: 0; } .vis legend, .with legend { font-weight: var(--fw-strong); padding: 0 0 var(--sp-2); } .vis .ui-choice { min-height: 56px; } .with { border: 0; padding: 0; margin: 0; display: grid; gap: var(--sp-3); } .with__two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .with__two > * { min-width: 0; } .act { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.done { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .done .ui-row { flex-wrap: wrap; } .files { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .files li { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 14px; } .files li + li { border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .with__two { grid-template-columns: 1fr; } .act .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Harrow Street</b><span>Repositories</span></header>
+<main class="page">
+  <section id="make"><h1>New repository</h1>
+    <form id="f" novalidate>
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="120" autofocus aria-describedby="nm-s"><div class="ui-help addr" id="nm-s" aria-live="polite"></div></div>
+      <div class="ui-field"><label class="ui-label" for="ds">What it is for <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ds" maxlength="200" placeholder="Reminds customers about unpaid invoices"></div>
+      <fieldset class="vis"><legend>Who can see it</legend><div class="ui-choices ui-choices--list" id="vis">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="private" checked><span class="ui-choice__text"><span>Private</span><span class="ui-small ui-muted">Only people you invite</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="company"><span class="ui-choice__text"><span>Company</span><span class="ui-small ui-muted">All 42 people at Harrow Street can read it</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="public"><span class="ui-choice__text"><span>Public</span><span class="ui-small ui-muted">Anyone on the internet can read and copy it</span></span></label></div></fieldset>
+      <fieldset class="with"><legend>Start with</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="rd" checked><span class="ui-choice__text"><span>A README</span><span class="ui-small ui-muted">A first page that says what this is. Leave it out if the code is already on your computer</span></span></label>
+        <button class="ui-btn ui-btn--link" type="button" id="more" style="justify-self:start">Add a licence or files to ignore</button><div class="with__two" id="two" hidden><div class="ui-field"><label class="ui-label" for="ig">Files to ignore</label><span class="ui-select"><select id="ig"><option value="">None</option><option>Node</option><option>Python</option><option>Go</option><option>Java</option></select></span></div><div class="ui-field"><label class="ui-label" for="li">Licence</label><span class="ui-select"><select id="li"><option value="">None</option><option>MIT</option><option>Apache 2.0</option><option>GPL 3.0</option></select></span></div></div><p class="ui-small ui-muted" id="lic" hidden>Without a licence, others may read the code but not use it.</p></fieldset>
+      <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create repository</button></div>
+    </form></section>
+  <section class="done" id="done" hidden aria-live="polite"><div><h1 id="dh" tabindex="-1"></h1><p class="ui-muted" id="dp"></p></div>
+    <div id="has"><ul class="files plain" id="files" aria-label="Files"></ul></div>
+    <div><h2>On your computer</h2><p class="ui-small ui-muted" id="how" style="margin-bottom:8px"></p><div class="ui-code"><div class="ui-code__head">Terminal<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#cmd">Copy</button></div><pre id="cmd" tabindex="0"><code></code></pre></div></div>
+    <div class="ui-row"><button class="ui-btn" type="button" id="again">New repository</button></div></section>
+  <div class="ui-empty" id="no" hidden><h3>You cannot make repositories here</h3><p>Harrow Street lets only maintainers do that. Imogen Kerr and Malik Osei can make one for you.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="askb">Ask Imogen</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, first = (n) => n.split(' ')[0];
+const PEOPLE = { 'Malik Osei': 2, 'Priya Raghunathan': 5, 'Ana Ferreira': 3, 'Imogen Kerr': 1, 'Tomasz Lis': 4 }, TEAMS = { 'Payments team': 3, 'Design team': 4, 'Platform team': 5 };
+const face = (n, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ${TEAMS[n] ? 'ui-avatar--square' : ''} ui-avatar--${PEOPLE[n] || 6}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</span>`;
+/* a repository name: what people type becomes what is allowed, and the page says so */
+const TAKEN = ['invoice-app', 'customer-portal', 'price-import'], slug = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+/* ---------- This option: one short form, then the place to go on ---------- */
+let timer; const nm = $('#nm'), say = $('#nm-s');
+function name(final) { clearTimeout(timer); const s = slug(nm.value), set = (h, bad) => { nm.toggleAttribute('aria-invalid', !!bad); if (bad) nm.setAttribute('aria-invalid', 'true'); say.className = bad ? 'ui-error addr' : 'ui-help addr'; say.innerHTML = h; };
+  if (!s) { set(final ? `${ic('alert', 'sm')}<span>Give it a name</span>` : '<span>Short and plain, like invoice-reminders</span>', final); return false; }
+  const taken = TAKEN.includes(s), ok = () => (taken ? set(`${ic('alert', 'sm')}<span>${esc(s)} already exists. <button class="ui-link" type="button" id="use">Use ${esc(s)}-2</button></span>`, true) : set(`${ic('check', 'sm').replace('ui-icon', 'ui-icon is-ok')}<span>${s === nm.value.trim() ? '' : 'Will be called '}<span class="mono">harrow-street/${esc(s)}</span></span>`));
+  if (final) ok(); else timer = setTimeout(ok, 300); return !taken; }
+nm.oninput = () => name(); say.addEventListener('click', (e) => { if (e.target.id === 'use') { ui.write(nm, `${slug(nm.value)}-2`); name(true); nm.focus(); } });
+const unfold = () => { $('#two').hidden = false; $('#more').hidden = true; }; $('#more').onclick = () => { unfold(); $('#ig').focus(); };
+$('#vis').onchange = () => { const p = $('[name=v]:checked').value === 'public'; if (p) unfold(); $('#lic').hidden = !p || !!$('#li').value; }; $('#li').onchange = $('#vis').onchange;
+function done(s) { const v = $('[name=v]:checked').value, files = [...($('#ig').value ? ['.gitignore'] : []), ...($('#li').value ? ['LICENSE'] : []), ...($('#rd').checked ? ['README.md'] : [])], any = files.length; $('#make').hidden = true; $('#done').hidden = false; $('#dh').textContent = `${s} is ready`; $('#dp').textContent = { private: 'Private. Only you can see it so far.', company: 'All 42 people at Harrow Street can read it.', public: 'Public. Anyone on the internet can read it.' }[v];
+  $('#has').hidden = !any; $('#files').innerHTML = files.map((f) => `<li>${ic('file')}<span class="mono">${f}</span></li>`).join(''); $('#how').textContent = any ? 'Copy it to your computer and start.' : 'It is empty. Send the code you already have.'; const url = `git@code.harrowstreet.example:${s}.git`; $('#cmd code').textContent = any ? `git clone ${url}\ncd ${s}` : `git remote add origin ${url}\ngit branch -M main\ngit push -u origin main`; $('#dh').focus(); scrollTo(0, 0); }
+$('#f').onsubmit = (e) => { e.preventDefault(); if (!name(true)) { nm.focus(); return; } const s = slug(nm.value), b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(s); }, 700); };
+$('#again').onclick = () => { $('#done').hidden = true; $('#make').hidden = false; $('#f').reset(); $('#two').hidden = true; $('#more').hidden = false; $('#lic').hidden = true; name(); nm.focus(); }; $('#askb').onclick = (e) => { e.target.setAttribute('aria-disabled', 'true'); e.target.classList.replace('ui-btn--primary', 'ui-btn--done'); e.target.innerHTML = `${ic('check')}Asked Imogen`; };
+/* demo states */
+{ const s = ui.state; name(); if (s === 'name-taken') { nm.value = 'Invoice app'; name(true); } if (s === 'public') { nm.value = 'Address lookup'; name(true); $('[value=public]').checked = true; $('#vis').onchange(); } if (s === 'created' || s === 'created-empty') { $('#rd').checked = s === 'created'; if (s === 'created') $('#ig').value = 'Node'; done('invoice-reminders'); } if (s === 'not-allowed') { $('#make').hidden = true; $('#no').hidden = false; } }
+</script>
+</body>
+</html>

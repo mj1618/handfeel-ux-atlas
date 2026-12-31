@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papers for your audit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+body { background: var(--surface); } .pg { width: min(720px, 100% - 32px); margin: 0 auto; padding: 40px 0 72px; } .pg h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .pg > p { margin-top: 6px; } .ui-progress { margin: 20px 0; }
+.it { padding: 16px 0; border-top: 1px solid var(--line); } .it .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; } .it h2 { font-size: 16px; line-height: 24px; font-weight: 600; } .it .a { display: flex; gap: 8px; } .it .up { position: relative; } .it .up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; } .it .up:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .it .bad { color: var(--bad); margin-top: 4px; } .it form { margin-top: 12px; display: grid; gap: 12px; }
+.sent li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .sent li > .ui-icon { color: var(--good); flex: none; } .sent .ui-two { flex: 1; min-width: 0; } h2.h { font-size: 18px; line-height: 26px; margin: 32px 0 8px; }  #drop { flex-wrap: wrap; } #m .ui-dialog__body { display: grid; gap: 16px; } #m .ui-field span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { #drop { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; text-align: center; } #drop .ui-icon { display: none; } .pg { padding-top: 20px; } .pg h1 { font-size: 26px; line-height: 32px; } .it .r { grid-template-columns: minmax(0, 1fr); } .it .a .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="s"></p><progress class="ui-progress" id="p" max="9" aria-label="Papers sent"></progress><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Add all your files at once</b><span>we put each one in its place</span><input type="file" multiple aria-label="Choose files, we put each one in its place"></label><div id="open" style="margin-top:20px"></div><h2 class="h" id="sh">Sent</h2><ul class="sent" id="sent"></ul></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="m" data-ui-strict></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today(), st = ui.state;
+const ddm = (n) => { const d = D.addDays(TODAY, n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 || d.getFullYear() === 2027 && d.getMonth() < 3 ? '' : ` ${d.getFullYear()}`}`; }, few = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+
+const L = [
+  { id: 'bank', t: 'Bank statements for December', d: 'Every account, all pages', w: 'bank statement', due: 4 },
+  { id: 'stock', t: 'Stock count on 31 December', d: 'The signed count sheets', w: 'stock count inventory', due: 9 },
+  { id: 'loan', t: 'Loan agreement, Harbour Bank', d: 'With the change from March', w: 'loan harbour agreement', due: 4, back: 'Page 7 with the signatures is missing.' },
+  { id: 'pay', t: 'Payroll report for the year', d: 'Total by month is enough', w: 'payroll wages salary', due: 9 },
+  { id: 'cars', t: 'Lease for the delivery vans', d: 'All vans you had in 2026', w: 'lease van car', due: 9 },
+  { id: 'min', t: 'Minutes of board meetings', d: '2026', w: 'minutes board', f: ['Board minutes 2026.pdf'], when: 'Tue 22 Dec', ok: 1 },
+  { id: 'acc', t: 'Trial balance', d: 'On 30 November', w: 'trial balance', f: ['Trial balance Nov.xlsx'], when: 'Tue 22 Dec', ok: 1 },
+  { id: 'reg', t: 'List of assets', d: 'With prices and dates', w: 'asset register', f: ['Assets 2026.xlsx'], when: 'Yesterday' },
+  { id: 'ins', t: 'Insurance policies', d: '2026', w: 'insurance policy', f: ['Policies 2026.pdf'], when: 'Yesterday' }];
+L.forEach((x) => { x.due = x.due || 9; }); const done = (x) => x.f || x.none, MAX = 20e6, TYPES = /\.(pdf|xlsx?|csv|docx?|jpe?g|png|zip)$/i; let asking = null, err = {};
+if (st === 'all-sent') L.forEach((x) => { if (!done(x)) { x.f = [`${x.t}.pdf`]; x.when = 'Today'; x.back = ''; } }); if (st === 'wrong-file') err.bank = '“Statements.pages” cannot be opened here. Send it as a PDF, a picture or a sheet.'; if (st === 'do-not-have-it') asking = 'cars';
+function draw() { const o = L.filter((x) => !done(x)), s = L.filter(done); $('#h').textContent = o.length ? `Please send us ${few(o.length, 'more paper')}` : 'We have everything. Thank you'; $('#s').textContent = o.length ? 'For the audit of Pellrowe Foods. Priya Raghunathan at Tolland Audit reads them.' : 'Priya looks at the papers this week and writes if something is missing.'; $('#p').value = s.length; $('#p').max = L.length; $('#drop').hidden = !o.length;
+  $('#open').innerHTML = o.map((x) => `<section class="it" data-id="${x.id}" aria-label="${x.t}"><div class="r"><div><h2>${x.t}</h2><p class="${x.back ? 'bad' : 'ui-muted'}">${x.back ? `Please send it again. ${x.back}` : `${x.d}. By ${ddm(x.due)}.`}</p></div>${asking === x.id ? '' : `<div class="a"><button type="button" class="ui-btn ui-btn--ghost" data-no="${x.id}">We don’t have it</button><label class="ui-btn up">Choose file<input type="file" multiple data-up="${x.id}" aria-label="Choose file: ${x.t}"></label></div>`}</div>${err[x.id] ? `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>${esc(err[x.id])}</span></p>` : ''}${asking === x.id ? `<form data-form="${x.id}" novalidate><div class="ui-field"><label class="ui-label" for="why">Tell Priya why</label><input class="ui-input" id="why" placeholder="We bought the vans in 2024"></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Send this answer</button><button type="button" class="ui-btn" id="keep">Back</button></div></form>` : ''}</section>`).join('');
+  $('#sh').textContent = `Sent, ${s.length} of ${L.length}`; $('#sent').innerHTML = s.map((x) => `<li>${ui.icon('check')}<span class="ui-two ui-two--wrap"><span>${x.t}</span><small>${x.none ? `Your answer: ${esc(x.none)}` : `${x.f.map(esc).join(', ')}, ${x.when}`}${x.ok ? '. Checked' : ''}</small></span>${x.ok ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-take="${x.id}" aria-label="Take back: ${x.t}">Take back</button>`}</li>`).join(''); }
+const bad = (f) => !TYPES.test(f.name) ? `“${f.name}” cannot be opened here. Send it as a PDF, a picture or a sheet.` : f.size > MAX ? `“${f.name}” is larger than 20 MB. Send it in two parts.` : '';
+function put(id, files) { const x = L.find((y) => y.id === id), was = { ...x }; delete err[id]; x.f = files; x.when = 'Today'; x.back = ''; return () => { Object.assign(x, was); if (!was.f) delete x.f; }; }
+const said = (n, back) => { draw(); ui.toast(n, { action: 'Undo', onAction: () => { back.forEach((b) => b()); draw(); } }); const nx = $('#open [data-up]'); (nx || $('#h')).focus({ preventScroll: true }); };
+document.addEventListener('change', (e) => { const id = e.target.dataset.up; if (!id || !e.target.files.length) return; const fs = [...e.target.files], b = fs.map(bad).find(Boolean); if (b) { err[id] = b; draw(); $(`[data-up="${id}"]`).focus(); return; } said(`Sent: ${L.find((x) => x.id === id).t}`, [put(id, fs.map((f) => f.name))]); });
+/* several files at once: the words in the name decide, and a person says yes */
+const guess = (n) => { const w = n.toLowerCase(); return L.filter((x) => !done(x)).map((x) => [x, x.w.split(' ').filter((k) => w.includes(k)).length]).sort((a, b) => b[1] - a[1]).find((p) => p[1])?.[0].id || ''; };
+let batch = [], turned = [];
+function match(files) { turned = files.filter(bad).map(bad); batch = files.filter((f) => !bad(f)).map((f) => f.name); $('#drop').classList.toggle('is-bad', !batch.length); if (!batch.length) { ui.toast(turned[0] || 'No file came through', { kind: 'bad' }); return; }
+  $('#m').innerHTML = `<form id="mf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Is each file in the right place?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${batch.map((n, i) => { const g = guess(n); return `<div class="ui-field"><label class="ui-label" for="g${i}"><span>${esc(n)}</span></label><span class="ui-select"><select id="g${i}">${`<option value="">Leave out</option>`}${L.filter((x) => !done(x)).map((x) => `<option value="${x.id}" ${x.id === g ? 'selected' : ''}>${x.t}</option>`).join('')}</select></span>${g ? '' : '<p class="ui-help">We could not tell from the name. Please choose.</p>'}</div>`; }).join('')}${turned.map((t) => `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(t)}</span></p>`).join('')}</div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Send ${few(batch.length, 'file')}</button></div></form>`; ui.enhance($('#m')); const c = () => { const k = $$('#mf select').filter((s) => s.value).length, b = $('#mf .ui-btn--primary'); b.textContent = `Send ${few(k, 'file')}`; b.disabled = !k; }; c(); $('#mf').onchange = c; if (!$('#m').open) ui.open('m');
+  $('#mf').onsubmit = (e) => { e.preventDefault(); const to = {}; $$('#mf select').forEach((s, i) => { if (s.value) (to[s.value] ||= []).push(batch[i]); }); const u = Object.entries(to).map(([id, f]) => put(id, f)); ui.close('m'); said(`${few(u.length, 'paper')} sent`, u); }; }
+$('#drop').addEventListener('ui:files', (e) => match([...e.detail.files]));
+document.addEventListener('click', (e) => { const n = e.target.closest('[data-no]'), t = e.target.closest('[data-take]'); if (n) { asking = n.dataset.no; draw(); $('#why').focus(); } if (e.target.closest('#keep')) { const a = asking; asking = null; draw(); $(`[data-no="${a}"]`).focus(); } if (t) { const x = L.find((y) => y.id === t.dataset.take); delete x.f; delete x.none; draw(); $(`[data-up="${x.id}"]`).focus(); ui.toast(`${x.t} is no longer sent`); } });
+document.addEventListener('submit', (e) => { const id = e.target.dataset.form; if (!id) return; e.preventDefault(); const v = $('#why').value.trim(); if (!v) { $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); ui.say('Write why'); return; } const x = L.find((y) => y.id === id); x.none = v; asking = null; said('Your answer is sent', [() => { delete x.none; }]); });
+draw(); if (st === 'files-dropped') match([{ name: 'Harbour Bank statement Dec 2026.pdf', size: 1 }, { name: 'payroll_2026_total.xlsx', size: 1 }, { name: 'Scan 0114.pdf', size: 1 }]);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen takeover: a message on all screens now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 96px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.sl { display: flex; flex-direction: column; justify-content: center; gap: .3em; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: var(--r-sm); background: var(--k, var(--strong)); color: var(--f, var(--on-strong)); text-align: left; } .sl b { display: block; padding: 0 7cqw; font-size: 9cqw; line-height: 1.12; font-weight: var(--fw-strong); text-wrap: balance; } .sl i { display: block; padding: 0 7cqw; font-style: normal; font-size: 5cqw; line-height: 1.35; white-space: pre-line; } .sl.is-small { justify-content: center; } .sl.is-small i { display: none; } .sl.is-small b { font-size: 13cqw; }
+.sl-paper { --k: var(--surface-2); --f: var(--text); border: 1px solid var(--line); } .sl-accent { --k: var(--primary); --f: var(--on-primary); } .sl-off { --k: var(--surface); --f: var(--text-muted); border: 1px dashed var(--line-field); } .sl-urgent { --k: var(--bad); --f: var(--surface); }
+.wrap { max-width: 1120px; } .cols { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px; align-items: start; } .cols > * { min-width: 0; } .form { display: grid; gap: 20px; } .wall { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .scr { display: grid; gap: 8px; cursor: pointer; } .scr .cap { display: flex; align-items: flex-start; gap: 10px; } .scr:has(:focus-visible) .sl { outline: 2px solid var(--accent); outline-offset: 2px; } .form .ui-segment { justify-self: start; max-width: 100%; } .now { padding: 20px; border: 2px solid var(--accent); border-radius: var(--r-lg); display: grid; gap: 12px; }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .wall { gap: 16px 12px; } .form > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="h">Show a message now</h1>
+  <div class="cols"><section class="form" id="side" aria-label="What to show"></section><section aria-label="Screens"><div class="wall" id="wall"></div></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* what a screen shows: a coloured slide with a title and a few lines, drawn at any size */
+const SL = { welcome: ['accent', 'Welcome to Harbour FM', 'Reception is on your left'], onair: ['dark', 'On air today', '10:00 Morning Records\n12:00 News Hour\n13:00 Lunch Requests'], breakfast: ['paper', 'Breakfast', 'Porridge $9\nEggs on toast $14\nFruit bowl $11'], lunch: ['paper', 'Lunch menu', 'Pumpkin soup $13\nFish roll $16\nGreen salad $12'], cake: ['paper', 'Cake and coffee', 'Lemon cake $7\nFlat white $5'], band: ['accent', 'Local Bands Live', 'Tonight at 7 pm in Studio 2'], park: ['dark', 'Car park closed on Friday', 'Please use Wharf Street'], xmas: ['paper', 'Carols in the foyer', '24 December, 5 pm'], off: ['off', 'Off', ''] };
+const slide = (k, small, text) => { const [c, t, s] = k === 'text' || k === 'urgent' ? [k === 'urgent' ? 'urgent' : 'accent', text, ''] : SL[k]; return `<span class="sl sl-${c} ${small ? 'is-small' : ''}" aria-hidden="true"><b>${esc(t)}</b>${s ? `<i>${esc(s)}</i>` : ''}</span>`; };
+/* the pictures are what the screens really show at this moment; they change only when a screen has answered */
+const S = [{ n: 'Café', k: 'lunch' }, { n: 'Foyer', k: 'welcome' }, { n: 'Street window', k: 'onair' }, { n: 'Studio corridor', k: 'onair' }].map((s) => ({ ...s, on: true }));
+const READY = [['Café closes early', 'The café closes at 2 pm today'], ['Event has moved', 'Local Bands Live is in the foyer tonight'], ['Leave the building', 'Please leave the building now by the nearest exit', true]];
+let text = READY[0][1], urgent = false, until = '60', run = null; if (ui.state === 'one-offline') { S[2].dead = true; S[2].on = false; }
+const picked = () => S.filter((s) => s.on), cnt = (n) => n === 1 ? '1 screen' : `${n} screens`, end = () => ({ 30: 'until 10:50', 60: 'until 11:20', x: 'until you end it' })[until];
+function wall() { draw($('#wall'), S.map((s, i) => { const o = run && run.done.has(i); return `<label class="scr">${slide(o ? (run.urgent ? 'urgent' : 'text') : s.dead ? 'off' : s.k, false, run?.text)}<span class="cap">${run ? '' : `<input class="ui-check" type="checkbox" data-i="${i}" data-f="c${i}" ${s.on ? 'checked' : ''} ${s.dead ? 'disabled' : ''}>`}<span><span class="nm">${s.n}</span><span class="fine ${s.dead ? 'warn' : ''}" style="display:block">${s.dead ? 'No connection since 8:05 am' : o ? 'Shows your message' : run && s.on ? 'Waiting for the screen' : 'As planned'}</span></span></span></label>`; }).join('')); }
+function form() { $('#h').textContent = run ? 'Your message is on' : 'Show a message now'; if (run) { const n = run.done.size, all = picked().length; draw($('#side'), `<div class="now"><p class="nm" style="font-size:var(--fs-20);line-height:28px">On ${n} of ${cnt(all)} ${end()}</p><p>“${esc(run.text)}”</p><p class="fine">Afterwards each screen goes back to its plan by itself.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="end">End it now</button></div></div>`); return; }
+  draw($('#side'), `<div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="3" maxlength="90"></textarea><p class="ui-help" id="left"></p></div><div class="ui-field"><span class="ui-label" id="rl">Or a ready one</span><div class="acts" role="group" aria-labelledby="rl">${READY.map((r, i) => `<button class="ui-btn ui-btn--sm" type="button" data-ready="${i}" data-f="r${i}">${r[0]}</button>`).join('')}</div></div><div class="ui-field"><span class="ui-label" id="ul">How long</span><span class="ui-segment" role="group" aria-labelledby="ul" id="until">${[['30', '30 min'], ['60', '1 hour'], ['x', 'Until I end it']].map(([v, l]) => `<button type="button" data-value="${v}" aria-pressed="${until === v}">${l}</button>`).join('')}</span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button>`); $('#msg').value = text; go(); }
+function go() { const n = picked().length, b = $('#go'); if (!b) return; $('#left').textContent = `${90 - text.length} letters left. Short is read from further away.`; b.textContent = n ? `Show on ${cnt(n)} now` : 'Choose a screen'; b.classList.toggle('ui-btn--danger', urgent); b.classList.toggle('ui-btn--primary', !urgent); b.disabled = !n || !text.trim(); }
+function start(fast) { run = { text: text.trim(), urgent, done: new Set() }; form(); wall(); ui.settle($('#side')); $('#end').focus(); picked().forEach((s, k) => { const f = () => { if (!run) return; run.done.add(S.indexOf(s)); form(); wall(); if (run.done.size === picked().length) ui.say(`On all ${cnt(run.done.size)}`); }; fast ? f() : setTimeout(f, 700 + k * 500); }); }
+$('#side').addEventListener('input', (e) => { if (e.target.id === 'msg') { text = e.target.value; urgent = false; go(); } }); $('#side').addEventListener('ui:change', (e) => { if (e.target.closest('#until')) until = e.detail.value; });
+$('#side').addEventListener('click', (e) => { const r = e.target.closest('[data-ready]'); if (r) { const x = READY[r.dataset.ready]; text = x[1]; urgent = !!x[2]; ui.write($('#msg'), text); if (urgent) { S.forEach((s) => { s.on = !s.dead; }); until = 'x'; $$('#until button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'x')); wall(); } urgent = !!x[2]; text = x[1]; go(); } if (e.target.closest('#go')) start(); if (e.target.closest('#end')) { run = null; form(); wall(); $('#msg').focus(); ui.toast('All screens are back to their plan'); } });
+$('#wall').addEventListener('change', (e) => { S[e.target.dataset.i].on = e.target.checked; go(); });
+form(); wall(); if (ui.state === 'showing') start(true); if (ui.state === 'evacuation') $('[data-ready="2"]').click();
+</script>
+</body>
+</html>

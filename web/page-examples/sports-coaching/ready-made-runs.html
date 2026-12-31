@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made runs, the route tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:16px 24px 24px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.pitch{display:block;width:100%;height:auto;border-radius:var(--r-lg);user-select:none;-webkit-user-select:none;touch-action:none;--grass:color-mix(in oklab,var(--good) 20%,var(--surface));--chalk:color-mix(in oklab,var(--good) 48%,var(--surface));font-family:var(--font-ui)}
+.pitch .grass{fill:var(--grass)}.pitch .chalk{fill:none;stroke:var(--chalk);stroke-width:.35}.pitch .spot{fill:var(--chalk)}
+.pl{outline:none}.pl.drag{cursor:grab}.pl .hit{fill:transparent}.pl .disc{stroke:var(--surface);stroke-width:.3}
+.pl.home .disc{fill:var(--primary)}.pl.home .no{fill:var(--on-primary)}
+.pl.away .disc{fill:var(--surface);stroke:var(--text);stroke-width:.32}.pl.away .no{fill:var(--text)}
+.pl .no{font-weight:600;text-anchor:middle;dominant-baseline:central}
+.pl .nm{fill:var(--text);text-anchor:middle;font-weight:500;paint-order:stroke;stroke:var(--grass);stroke-width:.55}
+.pl.sel .ring,.pl:focus-visible .ring{fill:none;stroke:var(--text);stroke-width:.4}.pl .ring{fill:none;stroke:none}
+.ball{fill:var(--text);stroke:var(--surface);stroke-width:.35}
+.ln{fill:none;stroke:var(--text);stroke-linecap:round;stroke-linejoin:round}.tip{fill:var(--text)}
+@media(max-width:640px){.page{padding:12px 16px 20px}.pitch{border-radius:var(--r-md)}}
+.pitch.half{max-height:640px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.pl{cursor:pointer}.pl.away .disc{stroke:var(--chalk);stroke-width:.45}.pl.away{cursor:default}.pl.home.has .disc{fill:var(--primary)}.pl.home:not(.has) .disc{fill:var(--surface);stroke:var(--primary);stroke-width:.45}.pl.home:not(.has) .no{fill:var(--text)}
+.fan{cursor:pointer}.fan .ln{stroke:color-mix(in oklab,var(--text) 45%,var(--grass))}.fan .end{fill:var(--surface);stroke:var(--text);stroke-width:.2}.fan text{font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--text)}
+.fan:hover .ln,.fan.hot .ln,.fan.on .ln{stroke:var(--accent)}.fan:hover .end,.fan.hot .end,.fan.on .end{fill:var(--accent);stroke:var(--accent)}.fan:hover text,.fan.hot text,.fan.on text{fill:var(--on-accent)}
+.runs{display:grid;gap:2px;margin:0 -8px}
+.runs label{display:flex;gap:12px;align-items:center;min-height:40px;padding:2px 8px;border-radius:var(--r-md);cursor:pointer}.runs label:hover{background:var(--wash-1)}.runs label:has(:checked){background:var(--wash-accent)}
+.runs .n{width:24px;height:24px;border-radius:var(--r-sm);border:1px solid var(--line-press);display:grid;place-items:center;font-size:var(--fs-13);font-weight:600;flex:none}.runs label:has(:checked) .n{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.runs label:has(:focus-visible){outline:2px solid var(--accent)}
+.len{margin:14px 0 0}
+.who{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}.who li{padding:3px 0}.who ul{list-style:none;margin:0;padding:0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:700px){.top{flex-wrap:nowrap;gap:8px}.top h1{flex:1;min-width:0;font-size:var(--fs-16)}.pitch{max-height:60dvh;width:auto;margin:0 auto;aspect-ratio:71/109;max-width:100%}.runs{grid-template-columns:1fr 1fr}.runs label{min-height:44px;gap:8px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Attack down the right</h1><button class="ui-btn" id="mirror">Mirror</button><button class="ui-btn ui-btn--primary" id="go"><i data-ui-icon="play"></i>Run it</button></div>
+<div class="grid"><svg class="pitch" id="p" role="group" aria-label="Pitch. We attack to the right"></svg>
+<aside><div class="ui-heading"><h2 id="h"></h2></div><div class="runs" role="radiogroup" id="runs"></div>
+<div class="len"><span class="ui-segment" role="group" aria-label="How far" id="len"><button aria-pressed="false" data-value="0.65">Short</button><button aria-pressed="true" data-value="1">Normal</button><button aria-pressed="false" data-value="1.35">Long</button></span></div>
+<div class="who"><p class="ui-strong" style="margin:0 0 6px">In this play</p><ul id="who"></ul></div></aside></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* One team, one opponent, one pitch of 105 by 68 metres. We attack towards x = 105 */
+const SQUAD=[[1,'Hana Kovac','GK'],[2,'Ella Novak','RB'],[4,'Ruth Adeyemi','CB'],[5,'Sofia Lind','CB'],[3,'Amy Walsh','LB'],[6,'Zoe Martin','CM'],[8,'Leila Haddad','CM'],[10,'Clara Weiss','CM'],[7,'Nina Costa','RW'],[9,'Mia Torres','ST'],[11,'Kaya Demir','LW']].map(([no,name,pos])=>({id:'h'+no,no,name,pos,first:name.split(' ')[0]}));
+const FORM={'4-3-3':[[6,34],[27,58],[21,43],[21,25],[27,10],[36,34],[50,49],[50,19],[71,59],[75,34],[71,9]],
+ '4-4-2':[[6,34],[27,58],[21,43],[21,25],[27,10],[43,27],[43,42],[50,10],[50,58],[69,41],[69,27]],
+ '4-2-3-1':[[6,34],[27,58],[21,43],[21,25],[27,10],[38,26],[38,42],[57,34],[62,57],[75,34],[62,11]],
+ '3-5-2':[[6,34],[44,60],[21,48],[19,34],[21,20],[36,34],[48,44],[48,24],[69,42],[69,27],[44,8]]};
+const AWAY=[[99,34],[82,12],[84,27],[84,42],[82,57],[61,9],[63,26],[63,43],[61,59],[43,26],[43,43]];
+const at=(f,i)=>({x:FORM[f][i][0],y:FORM[f][i][1]});
+/* Draws the pitch. On a phone it stands upright and we attack upwards */
+function Pitch(svg,{half=false}={}){
+ const up=()=>innerWidth<700;let s=8,vert=up();svg.classList.toggle('half',half);
+ const T=(x,y)=>vert?[y,105-x]:[x,y],inv=(a,b)=>vert?[105-b,a]:[a,b];
+ function size(){vert=up();const x0=half?48:-2,vb=vert?[-1.5,-2,71,half?59:109]:[x0,-1.5,half?59:109,71];svg.setAttribute('viewBox',vb.join(' '));svg.style.maxHeight='';
+  const r=svg.getBoundingClientRect();s=Math.min(r.width/vb[2],r.height/vb[3])||8;
+  const R=(x,y,w,h)=>{const[a,b]=T(x,y),[c,d]=T(x+w,y+h);return `<rect class="chalk" x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}"/>`},
+   C=(x,y,r,k='chalk')=>{const[a,b]=T(x,y);return `<circle class="${k}" cx="${a}" cy="${b}" r="${r}"/>`};
+  const[m1,n1]=T(52.5,0),[m2,n2]=T(52.5,68);
+  svg.querySelector('.field').innerHTML=`<rect class="grass" x="-200" y="-200" width="500" height="500"/>`+R(0,0,105,68)+`<path class="chalk" d="M${m1} ${n1}L${m2} ${n2}"/>`+C(52.5,34,9.15)+R(0,13.84,16.5,40.32)+R(88.5,13.84,16.5,40.32)+R(0,24.84,5.5,18.32)+R(99.5,24.84,5.5,18.32)+R(105,30.34,1.4,7.32)+R(-1.4,30.34,1.4,7.32)+C(94,34,.5,'spot')+C(11,34,.5,'spot')+C(52.5,34,.5,'spot')}
+ svg.innerHTML='<g class="field"></g><g class="under"></g><g class="over"></g>';size();
+ const px=v=>v/s,point=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const[x,y]=inv(p.x,p.y);return{x:Math.max(0,Math.min(105,x)),y:Math.max(0,Math.min(68,y))}};
+ /* A player as markup. Sizes are in screen pixels, so numbers stay readable on any pitch */
+ const man=(p,{team='home',name=true,drag=true,tag='button',sel=false,label=''}={})=>{const[a,b]=T(p.x,p.y),r=px(vert?14:16);
+  return `<g class="pl ${team} ${drag?'drag':''} ${sel?'sel':''}" ${tag?`role="button" tabindex="0" aria-label="${label||(p.name?p.no+' '+p.name:'Opponent '+p.no)}"`:'aria-hidden="true"'} data-id="${p.id}" transform="translate(${a} ${b})"><circle class="hit" r="${px(22)}"/><circle class="ring" r="${r+px(4)}"/><circle class="disc" r="${r}"/><text class="no" font-size="${px(vert?13:14)}">${p.no}</text>${name&&p.first?`<text class="nm" y="${r+px(13)}" font-size="${px(12.5)}">${p.first}</text>`:''}</g>`};
+ const ball=(p,extra='')=>{const[a,b]=T(p.x,p.y);return `<g ${extra} transform="translate(${a} ${b})"><circle r="${px(20)}" fill="transparent"/><circle class="ball" r="${px(6.5)}"/></g>`};
+ return {svg,setHalf(h){half=h;svg.classList.toggle('half',h);size()},T,inv,px,point,man,ball,size,get s(){return s},get vert(){return vert},over:svg.querySelector('.over'),under:svg.querySelector('.under')}}
+/* A line on the pitch: run (dashed), pass (solid) or dribble (wavy), with an arrow at the end */
+function lineOf(P,type,a,b,bend,{gapA=0,gapB=0,cls=''}={}){
+ let A=P.T(a.x,a.y),B=P.T(b.x,b.y),M=bend?P.T(bend.x,bend.y):[(A[0]+B[0])/2,(A[1]+B[1])/2],Q=bend?[2*M[0]-(A[0]+B[0])/2,2*M[1]-(A[1]+B[1])/2]:M;
+ const q=t=>[(1-t)**2*A[0]+2*t*(1-t)*Q[0]+t*t*B[0],(1-t)**2*A[1]+2*t*(1-t)*Q[1]+t*t*B[1]],n=60;let pts=[...Array(n+1)].map((_,i)=>q(i/n));
+ const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);pts=pts.filter(p=>D(p,A)>=gapA&&D(p,B)>=gapB);if(pts.length<3)return '';
+ const w=P.px(2.4),h=P.px(11),e=pts[pts.length-1],k=pts.findLast(p=>D(p,e)>=h)||pts[0],an=Math.atan2(e[1]-k[1],e[0]-k[0]);let body=pts.filter(p=>D(p,e)>=h*.8);if(body.length<2)body=[pts[0],k];
+ if(type==='dribble'){let L=0;const o=[];body.forEach((p,i)=>{if(i)L+=D(p,body[i-1])});const N=Math.max(12,Math.round(L/P.px(2)));let acc=[0];for(let i=1;i<body.length;i++)acc[i]=acc[i-1]+D(body[i],body[i-1]);
+  for(let j=0;j<=N;j++){const d=L*j/N;let i=acc.findIndex(v=>v>=d);if(i<1)i=1;const f=(d-acc[i-1])/((acc[i]-acc[i-1])||1),p=body[i-1],r=body[i],x=p[0]+(r[0]-p[0])*f,y=p[1]+(r[1]-p[1])*f,t=Math.atan2(r[1]-p[1],r[0]-p[0]),z=Math.sin(d/P.px(20)*Math.PI*2)*P.px(4)*Math.min(1,(L-d)/P.px(10));o.push([x-Math.sin(t)*z,y+Math.cos(t)*z])}body=o}
+ const d='M'+body.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'),pt=(x,y)=>[(e[0]+x*Math.cos(an)-y*Math.sin(an)).toFixed(2),(e[1]+x*Math.sin(an)+y*Math.cos(an)).toFixed(2)].join(' ');
+ return `<path class="ln ${cls}" d="${d}" stroke-width="${w}" ${type==='run'?`stroke-dasharray="${P.px(7)} ${P.px(6)}"`:''}/><path class="tip ${cls}" d="M${pt(0,0)}L${pt(-h,-h*.48)}L${pt(-h,h*.48)}z"/>`}
+const near=(p,list,d)=>list.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)<d).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y))[0];
+/* An arrow key moves the way it points on the screen, also on the upright pitch */
+const arrow=(e,P)=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return null;const n=e.shiftKey?5:1;return P.vert?{x:-d[1]*n,y:d[0]*n}:{x:d[0]*n,y:d[1]*n}};
+const clamp=p=>{p.x=Math.max(0,Math.min(105,p.x));p.y=Math.max(0,Math.min(68,p.y));return p};
+let rz;const onResize=f=>addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(f,80)});
+
+/* Each run as metres forward and outwards (towards the nearer touchline), with a bend */
+const RUN=[['deep','In behind',[24,0],null],['out','Wide',[9,14],null],['in','Cut inside',[9,-14],null],['over','Overlap',[20,10],[8,12.5]],['drop','Come short',[-10,0],null],['cross','Across the box',[20,-12],[13,-1.5]],['stay','Hold',[0,0],null]];
+const P=Pitch($('#p'));const men=SQUAD.map((p,i)=>({...p,...at('4-3-3',i)}));const man=id=>men.find(m=>m.id===id);Object.assign(man('h2'),{x:48,y:56});Object.assign(man('h7'),{x:72,y:62});Object.assign(man('h9'),{x:66,y:34});AWAY[2]=[79,27];AWAY[3]=[79,41];AWAY[7]=[57,43];AWAY[4]=[84,60];AWAY[8]=[60,50];
+let A={h2:['over',1.35],h7:['drop',1],h11:['in',1]},sel='h9',run=false,prog=0,hot=null,flip=false;if(ui.state==='empty')A={};if(ui.state==='chosen')A.h9=['cross',1];
+function path(m,k,l){const r=RUN.find(r=>r[0]===k),o=m.y>=34?1:-1,f=v=>v&&clamp({x:m.x+v[0]*l,y:m.y+v[1]*l*o});return{a:m,b:f(r[2]),c:f(r[3])}}
+const along=({a,b,c},t)=>{if(!c)return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};const q={x:2*c.x-(a.x+b.x)/2,y:2*c.y-(a.y+b.y)/2};return{x:(1-t)**2*a.x+2*t*(1-t)*q.x+t*t*b.x,y:(1-t)**2*a.y+2*t*(1-t)*q.y+t*t*b.y}};
+function draw(){const f=document.activeElement?.closest?.('svg [data-id]')?.dataset.id;let u='',o='';
+ for(const m of men){const a=A[m.id];if(a&&a[0]!=='stay'&&(m.id!==sel||run)){const p=path(m,...a);u+=lineOf(P,'run',p.a,p.b,p.c,{gapA:P.px(20)})}}
+ if(sel&&!run){const m=man(sel),l=A[sel]?.[1]||1;RUN.forEach(([k,n],i)=>{if(k==='stay')return;const p=path(m,k,l),[x,y]=P.T(p.b.x,p.b.y);u+=`<g class="fan ${A[sel]?.[0]===k?'on':''} ${hot===k?'hot':''}" data-k="${k}">${lineOf(P,'pass',p.a,p.b,p.c,{gapA:P.px(20)}).replace(/<path class="tip.*$/,'')}<circle r="${P.px(20)}" cx="${x}" cy="${y}" fill="transparent"/><rect class="end" x="${x-P.px(12)}" y="${y-P.px(12)}" width="${P.px(24)}" height="${P.px(24)}" rx="${P.px(5)}"/><text x="${x}" y="${y}" font-size="${P.px(13)}">${i+1}</text></g>`})}
+ P.under.innerHTML=u;
+ P.over.innerHTML=[...AWAY.map(([x,y],i)=>P.man({id:'a'+i,no:'',x,y},{team:'away',tag:'',drag:false})),...men.map(m=>{const a=A[m.id],p=run&&a?along(path(m,...a),prog):m;return P.man({...m,x:p.x,y:p.y},{sel:m.id===sel&&!run,label:`${m.no} ${m.name}, ${a?RUN.find(r=>r[0]===a[0])[1]:'no run yet'}`}).replace('home','home '+(a||m.id===sel?'has':''))})].join('');
+ if(f)$(`svg [data-id="${f}"]`)?.focus({preventScroll:true})}
+function side(){const m=man(sel);$('#h').textContent=`${m.first}’s run`;$('#runs').setAttribute('aria-label',m.name+', run');
+ $('#runs').innerHTML=RUN.map(([k,n],i)=>`<label data-k="${k}"><input class="ui-sr" type="radio" name="r" value="${k}" ${A[sel]?.[0]===k?'checked':''}><span class="n">${i+1}</span><span>${n}</span></label>`).join('');
+ lens();who()}
+const lens=()=>{const l=String(A[sel]?.[1]||1);$$('#len button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===l))};
+const who=()=>{const e=Object.entries(A);$('#who').innerHTML=e.map(([id,[k,l]])=>`<li><span class="ui-strong">${man(id).first}</span> ${RUN.find(r=>r[0]===k)[1].toLowerCase()}${k==='stay'||l===1?'':l<1?', short':', long'}</li>`).join('')||'<li class="ui-muted">Nobody moves yet.</li>';$('#go').disabled=!e.some(x=>x[1][0]!=='stay')};
+function set(k){const l=A[sel]?.[1]||1;A[sel]=[k,l];$(`#runs input[value=${k}]`).checked=true;who();draw();ui.say(man(sel).first+': '+RUN.find(r=>r[0]===k)[1])}
+const pickMan=id=>{sel=id;side();draw()};
+P.svg.addEventListener('click',e=>{if(run)return;const f=e.target.closest('.fan'),g=e.target.closest('[data-id]');if(g&&g.dataset.id[0]==='h')pickMan(g.dataset.id);else if(f)set(f.dataset.k)});
+P.svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-id]');if(!g||run)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pickMan(g.dataset.id);($('#runs input:checked')||$('#runs input')).focus()}else if(/^[1-7]$/.test(e.key)){pickMan(g.dataset.id);set(RUN[e.key-1][0])}else if((e.key==='Delete'||e.key==='Backspace')&&A[g.dataset.id]){delete A[g.dataset.id];pickMan(g.dataset.id)}});
+$('#runs').addEventListener('change',e=>set(e.target.value));
+$('#runs').addEventListener('pointerover',e=>{const k=e.target.closest('label')?.dataset.k;if(k!==hot&&e.pointerType==='mouse'){hot=k;draw()}});$('#runs').addEventListener('pointerleave',()=>{hot=null;draw()});
+$('#runs').addEventListener('keydown',e=>{if(/^[1-7]$/.test(e.key))set(RUN[e.key-1][0])});
+$('#len').addEventListener('ui:change',e=>{if(!A[sel]){ui.toast('Choose a run for '+man(sel).first+' first');lens();return}A[sel][1]=+e.detail.value;who();draw()});
+$('#mirror').onclick=()=>{for(const m of men)m.y=68-m.y;for(const a of AWAY)a[1]=68-a[1];flip=!flip;$('h1').textContent=flip?'Attack down the left':'Attack down the right';draw();ui.say('The play is mirrored')};
+$('#go').onclick=()=>{if(run)return;run=true;prog=0;const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;const tick=n=>{const u=Math.max(0,Math.min(1,(n-t0)/1800));prog=still?1:u<.5?2*u*u:1-(-2*u+2)**2/2;draw();if(u<1)requestAnimationFrame(tick);else setTimeout(()=>{run=false;prog=0;draw()},900)};requestAnimationFrame(tick)};
+side();draw();onResize(()=>{P.size();draw()});requestAnimationFrame(()=>{P.size();draw()});
+</script>
+</body>
+</html>

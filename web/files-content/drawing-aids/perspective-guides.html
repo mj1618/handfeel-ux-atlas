@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective guides</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 72px; flex-wrap: wrap; gap: 12px 24px; }
+  .sheet { position: relative; min-width: 0; }
+  .art { display: block; width: 100%; height: 520px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dots { display: flex; gap: 2px; }
+  .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .dot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-press); }
+  .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); }
+    .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .ed__top { padding: 8px 8px 8px 16px; } .ed__foot { padding: 12px 16px; }
+    .art { height: min(560px, 64vh); }
+  }
+  @media (max-width: 639px), (pointer: coarse) { .dot { width: 44px; height: 44px; } .dot::before { width: 26px; height: 26px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Perspective guides</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+  <div class="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet with perspective guides" aria-describedby="keys"></canvas></div>
+  <footer class="ed__foot">
+    <span class="ui-segment" id="n" role="group" aria-label="Vanishing points"><button data-value="1" aria-pressed="false">1 point</button><button data-value="2" aria-pressed="true">2 points</button><button data-value="3" aria-pressed="false">3 points</button></span>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="stick" checked><span>Stick to the guides</span></label>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="grid" checked><span>Show guides</span></label>
+  </footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pen, with Shift faster. Space puts it down and lifts it. 1, 2 and 3 choose a vanishing point, then the arrow keys move it. Escape goes back to the pen.</p>
+</main>
+<script>
+/* ---- a small sheet to draw on: strokes are lists of points, so they can be drawn again at any size, mirrored or turned ---- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+/* The sheet is paper in every theme, so ink and guides keep their colours. */
+const tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, PAPER = [252, 250, 246], GUIDE = [0, 104, 160], HAND = [150, 143, 134], WARM = [196, 74, 40];
+const INK = { Black: [40, 38, 36], Green: [62, 108, 78], Clay: [178, 92, 62], Blue: [44, 92, 132], Yellow: [222, 164, 58] };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/* A soft curve through a few points. Used for the drawings that are already there. */
+function curve(list, step = 3) {
+  const p = list.map(([x, y]) => ({ x, y })), out = []; if (p.length < 2) return p; const at = (i) => p[clamp(i, 0, p.length - 1)];
+  for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [at(i - 1), p[i], p[i + 1], at(i + 2)], n = Math.max(2, Math.round(dist(b, c) / step));
+    for (let j = 0; j < n; j++) { const t = j / n, h = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); out.push({ x: h('x'), y: h('y') }); } }
+  out.push(p.at(-1)); return out;
+}
+/* Thinner where a stroke starts and ends, as a brush pen does. */
+const taper = (pts, w, a = 0.35) => pts.map((p, i) => ({ ...p, w: w * (a + (1 - a) * Math.min(1, Math.sin(Math.PI * clamp((i + 1) / (pts.length + 1), 0, 1)) * 1.6)) }));
+const line = (list, ink = 'Black', w = 3, a) => ({ ink, pts: taper(curve(list), w, a) });
+const area = (list, ink, a = 1) => ({ ink, area: true, a, pts: curve([...list, list[0]]) });
+const poly = (list, ink, a = 1) => ({ ink, area: true, a, pts: list.map(([x, y]) => ({ x, y })) });
+const turnAt = (x, y, ang) => (u, v) => [x + Math.cos(ang) * u - Math.sin(ang) * v, y + Math.sin(ang) * u + Math.cos(ang) * v];
+/* A leaf from its foot (x, y), as a tinted shape, an outline and a middle line. */
+function leaf(x, y, deg, len, wide, w = 2.6, ink = 'Green') {
+  const T = turnAt(x, y, deg * Math.PI / 180), side = (s) => [[0, 0], [len * 0.22, s * wide * 0.42], [len * 0.52, s * wide * 0.5], [len * 0.82, s * wide * 0.26], [len, 0]].map(([u, v]) => T(u, v));
+  return [area([...side(-1), ...side(1).reverse().slice(1, -1)], ink, 0.26), line(side(-1), 'Black', w), line(side(1), 'Black', w), line([T(0, 0), T(len * 0.45, wide * 0.02), T(len * 0.86, 0)], 'Black', w * 0.7)];
+}
+/* o: box [w, h] that must be in view, back(ctx) under the ink, over(ctx) above it, grab(point, event) for handles, start / draw / stop to change what a stroke does */
+function sheet(o) {
+  const art = $('#art'), g = art.getContext('2d'), base = document.createElement('canvas'), b = base.getContext('2d');
+  const P = { art, items: [], ahead: [], live: null, pen: null, ink: 'Black', w: 4, fingers: new Map(), m: [1, 0, 0, 1, 0, 0], W: 1, H: 1, keys: false };
+  let dpr = 1, raf = 0, dirty = true, held = null;
+  const put = (c) => { const m = P.m; c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }; P.k = () => Math.hypot(P.m[0], P.m[1]);
+  P.toScreen = (p, m = P.m) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+  P.toSheet = (p, m = P.m) => { const d = m[0] * m[3] - m[1] * m[2], x = p.x - m[4], y = p.y - m[5]; return { x: (m[3] * x - m[2] * y) / d, y: (m[0] * y - m[1] * x) / d }; };
+  P.fit = () => { const k = Math.min(P.W / o.box[0], P.H / o.box[1]); return [k, 0, 0, k, (P.W - o.box[0] * k) / 2, (P.H - o.box[1] * k) / 2]; };
+  P.path = (c, s, m) => {
+    const go = () => { const p = s.pts; if (!p.length) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = tone(s.rgb || INK[s.ink], s.a ?? 1);
+      if (s.area) { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.fill(); return; }
+      if (p.length === 1) { c.beginPath(); c.arc(p[0].x, p[0].y, (p[0].w || P.w) / 2, 0, TAU); c.fill(); return; }
+      let w = -1; for (let i = 1; i < p.length; i++) { const v = Math.max(0.4, Math.round(((p[i].w || P.w) + (p[i - 1].w || P.w)) * 2) / 4); if (v !== w) { if (w > 0) c.stroke(); w = v; c.lineWidth = v; c.beginPath(); c.moveTo(p[i - 1].x, p[i - 1].y); } c.lineTo(p[i].x, p[i].y); } c.stroke(); };
+    for (const t of m || s.copies || [null]) { c.save(); if (t) c.transform(...t); go(); c.restore(); }
+  };
+  const paint = () => {
+    raf = 0; if (!P.W) return;
+    if (dirty) { dirty = false; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, base.width, base.height); put(b); o.back?.(b); P.items.forEach((s) => (o.item || P.path)(b, s)); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.drawImage(base, 0, 0); put(g); if (P.live) (o.item || P.path)(g, P.live); o.over?.(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); o.top?.(g);
+    $('#undo').disabled = !P.items.length; $('#redo').disabled = !P.ahead.length; $('#clear').disabled = !P.items.length;
+  };
+  P.ask = (all) => { if (all) dirty = true; if (!raf) raf = requestAnimationFrame(paint); };
+  P.size = () => { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); P.W = r.width; P.H = r.height; base.width = art.width = Math.round(r.width * dpr); base.height = art.height = Math.round(r.height * dpr); P.m = P.fit(); o.sized?.(); P.ask(true); };
+  P.set = (list) => { P.items = list; P.ahead = []; P.live = null; P.ask(true); };
+  const spot = (e) => { const r = art.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* a quick hand makes a thinner line; a stylus says how hard it is pressed */
+  let wide = 0; const width = (p, last, e) => { const want = e?.pointerType === 'pen' && e.pressure ? 0.4 + e.pressure : last ? clamp(1.12 - dist(p, last) * P.k() / 60, 0.55, 1.12) : 0.7; wide = last ? wide + (want - wide) * 0.25 : want; return P.w * wide; };
+  P.begin = (p, e) => { P.live = { ink: P.ink, rgb: P.rgb, pts: [{ ...p, w: width(p, null, e) }], ...(o.start?.(p, e) || {}) }; P.ahead = []; P.ask(); };
+  P.go = (p, e) => { if (!P.live) return; if (o.draw) o.draw(P.live, p, e, width); else { const a = P.live.pts.at(-1); if (dist(a, p) * P.k() > 1.2) P.live.pts.push({ ...p, w: width(p, a, e) }); } P.ask(); };
+  P.end = () => { if (!P.live) return; const s = P.live; P.live = null; if (o.stop?.(s) !== false) { P.items.push(s); if (!dirty) { put(b); (o.item || P.path)(b, s); } } P.ask(); o.changed?.(); };
+  art.addEventListener('pointerdown', (e) => { if (e.button) return; const s = spot(e); P.keys = false; P.fingers.set(e.pointerId, s); art.setPointerCapture(e.pointerId);
+    if (P.fingers.size > 1) { if (o.two) { P.live = null; held = null; o.two('start'); } return; }
+    P.pen = P.toSheet(s); held = o.grab?.(s, e) || null; if (!held) P.begin(P.pen, e); P.ask(); });
+  art.addEventListener('pointermove', (e) => { const s = spot(e); if (P.fingers.has(e.pointerId)) P.fingers.set(e.pointerId, s); if (P.fingers.size > 1) { o.two?.('move'); return; }
+    if (held) { P.pen = P.toSheet(s); held.move(s, e); P.ask(); return; }
+    if (P.live && !P.keys) { const all = e.getCoalescedEvents?.() || []; (all.length ? all : [e]).forEach((x) => { P.pen = P.toSheet(spot(x)); P.go(P.pen, x); }); } else if (e.pointerType !== 'touch') { P.keys = false; P.pen = P.toSheet(s); o.hover?.(P.pen, s); art.style.cursor = o.cursor?.(s) || ''; P.ask(); } });
+  const lift = (e) => { const many = P.fingers.size > 1; P.fingers.delete(e.pointerId); if (many) { if (P.fingers.size < 2) o.two?.('end'); return; } if (held) { held.up?.(); held = null; } else if (!P.keys) P.end(); if (e.pointerType === 'touch') { P.pen = null; o.gone?.(); } P.ask(); };
+  art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { if (!P.live && !held) { P.pen = null; o.gone?.(); P.ask(); } });
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (o.key?.(e)) { e.preventDefault(); P.ask(); return; } const d = WAY[e.key];
+    if (d) { e.preventDefault(); const n = e.shiftKey ? 20 : 6, s = P.toScreen(P.pen || P.toSheet({ x: P.W / 2, y: P.H / 2 })), q = P.toSheet({ x: clamp(s.x + d[0] * n, 0, P.W), y: clamp(s.y + d[1] * n, 0, P.H) }); P.pen = q; P.keys = true; if (P.live) P.go(q); else o.hover?.(q, P.toScreen(q)); P.ask(); }
+    if (e.key === ' ') { e.preventDefault(); P.keys = true; P.pen ||= P.toSheet({ x: P.W / 2, y: P.H / 2 }); if (P.live) { P.end(); ui.say('Pen up'); } else { P.begin(P.pen); ui.say('Pen down'); } } });
+  art.addEventListener('blur', () => { if (P.keys) { P.end(); P.keys = false; P.pen = null; P.ask(); } });
+  P.dot = (c) => { if (!P.keys || !P.pen) return; const s = P.toScreen(P.pen); c.beginPath(); c.arc(s.x, s.y, 7, 0, TAU); c.lineWidth = 2; c.strokeStyle = tone(GUIDE); c.stroke(); };
+  $('#undo').onclick = () => { if (P.live) return; const s = P.items.pop(); if (s) { P.ahead.push(s); P.ask(true); o.changed?.(); } }; $('#redo').onclick = () => { const s = P.ahead.pop(); if (s) { P.items.push(s); P.ask(true); o.changed?.(); } };
+  $('#clear').onclick = () => { const was = P.items; P.set([]); o.changed?.(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { P.set([...was, ...P.items]); o.changed?.(); } }); };
+  new ResizeObserver(P.size).observe(art); return P;
+}
+/* a round handle that keeps its size on the screen */
+const knob = (c, p, on, r = 9) => { c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fillStyle = tone(on ? GUIDE : [255, 255, 255]); c.fill(); c.lineWidth = 2.5; c.strokeStyle = tone(on ? [255, 255, 255] : GUIDE); c.stroke(); };
+const inks = (P, list = Object.keys(INK)) => { const el = $('#inks'); el.innerHTML = list.map((n) => `<button class="dot" type="button" aria-label="${n}" aria-pressed="${n === P.ink}" style="--dot:${tone(INK[n])}"></button>`).join(''); el.onclick = (e) => { const d = e.target.closest('.dot'); if (!d) return; P.ink = d.getAttribute('aria-label'); [...el.children].forEach((x) => x.setAttribute('aria-pressed', x === d)); }; };
+/* ---- this option ---- */
+const START = { 1: [[320, 190]], 2: [[-130, 150], [770, 150]], 3: [[-130, 120], [770, 120], [320, 760]] };
+let n = 2, vp = [], stick = true, grid = true, chosen = -1, free = false;
+const place = (k) => { n = k; vp = START[k].map(([x, y]) => ({ x, y })); chosen = -1; };
+/* The ways a straight line may run from a point: to each vanishing point, and upright or level where the drawing has no point for it. */
+const ways = (p) => { const out = vp.map((v, i) => { const d = dist(p, v) || 1; return { i, x: (v.x - p.x) / d, y: (v.y - p.y) / d }; }); if (n < 3) out.push({ i: -1, x: 0, y: 1 }); if (n === 1) out.push({ i: -2, x: 1, y: 0 }); return out; };
+/* A point out of sight waits at the edge of the sheet and can be dragged there. */
+const shown = (v) => { const s = P.toScreen(v), x = clamp(s.x, 20, P.W - 20), y = clamp(s.y, 20, P.H - 20); return { x, y, away: Math.hypot(s.x - x, s.y - y) > 1, a: Math.atan2(s.y - y, s.x - x) }; };
+const over = (s) => vp.findIndex((v) => { const q = shown(v); return Math.hypot(q.x - s.x, q.y - s.y) < 24; });
+const move = (i, dx, dy) => { vp[i].x = clamp(vp[i].x + dx, -2400, 3000); if (i < 2) { const y = clamp(vp[i].y + dy, 20, 460); vp.slice(0, 2).forEach((v) => { v.y = y; }); } else vp[2].y = clamp(vp[2].y + dy, -2400, 3000); };
+const P = sheet({ box: [640, 480],
+  back(c) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tone(PAPER); c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); },
+  grab(s) { const i = over(s); chosen = i; if (i < 0) return null; let last = s; return { move(q) { move(i, (q.x - last.x) / P.k(), (q.y - last.y) / P.k()); last = q; } }; },
+  cursor: (s) => (over(s) >= 0 ? 'grab' : ''),
+  start: (p, e) => { free = !!e?.altKey; return { from: p, way: null, pts: [{ ...p, w: P.w }] }; },
+  /* The first few pixels say which way is meant. From then on the line runs straight on that guide. */
+  draw(s, p, e, width) { if (!stick || free) { const a = s.pts.at(-1); if (dist(a, p) * P.k() > 1.2) s.pts.push({ ...p, w: width(p, a, e) }); return; }
+    const d = { x: p.x - s.from.x, y: p.y - s.from.y }, l = Math.hypot(d.x, d.y); if (!s.way || l * P.k() < 14) { if (l * P.k() < 6) return; s.way = ways(s.from).reduce((a, b) => (Math.abs(b.x * d.x + b.y * d.y) > Math.abs(a.x * d.x + a.y * d.y) ? b : a)); }
+    const t = s.way.x * d.x + s.way.y * d.y; s.pts = [{ ...s.from, w: P.w }, { x: s.from.x + s.way.x * t, y: s.from.y + s.way.y * t, w: P.w }]; },
+  stop: (s) => s.pts.length > 1,
+  key(e) { const i = +e.key - 1; if (i >= 0 && i < n) { chosen = i; ui.say(`Vanishing point ${i + 1}. Arrow keys move it`); return true; } if (chosen < 0) return false; if (e.key === 'Escape') { chosen = -1; ui.say('Pen'); return true; }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { const k = (e.shiftKey ? 40 : 8) / P.k(); move(chosen, d[0] * k, d[1] * k); return true; } return false; },
+  over(c) { const a = P.toSheet({ x: 0, y: 0 }), b = P.toSheet({ x: P.W, y: P.H }), k = P.k(), seg = (p, q) => { c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); };
+    if (grid) { vp.forEach((v) => { c.strokeStyle = tone(GUIDE, 0.17); c.lineWidth = 1 / k; for (let i = 0; i < 48; i++) { const t = i * TAU / 48 + 0.0654; seg({ x: v.x + Math.cos(t) * 26 / k, y: v.y + Math.sin(t) * 26 / k }, { x: v.x + Math.cos(t) * 5000, y: v.y + Math.sin(t) * 5000 }); } });
+      c.strokeStyle = tone(GUIDE, 0.8); c.lineWidth = 1.5 / k; seg({ x: a.x, y: vp[0].y }, { x: b.x, y: vp[0].y }); }
+    const p = P.live?.from || P.pen; if (!p || !stick || chosen >= 0) return; for (const w of ways(p)) { const on = P.live?.way?.i === w.i; if (P.live?.way && !on) continue; c.strokeStyle = tone(GUIDE, on ? 1 : 0.75); c.lineWidth = (on ? 2 : 1.5) / k; c.setLineDash(on ? [] : [7 / k, 5 / k]); const f = w.i >= 0 && !on ? dist(p, vp[w.i]) : 4000; seg({ x: p.x - (on ? w.x * 4000 : 0), y: p.y - (on ? w.y * 4000 : 0) }, w.i < 0 && !on ? { x: p.x - w.x * 60 / k, y: p.y - w.y * 60 / k } : { x: p.x + w.x * f, y: p.y + w.y * f }); } c.setLineDash([]); },
+  top(c) { vp.forEach((v, i) => { const s = shown(v); knob(c, s, i === chosen, 11); c.fillStyle = tone(i === chosen ? [255, 255, 255] : GUIDE); if (s.away) { c.save(); c.translate(s.x, s.y); c.rotate(s.a); c.beginPath(); c.moveTo(5, 0); c.lineTo(-3, -5); c.lineTo(-3, 5); c.fill(); c.restore(); } else { c.beginPath(); c.arc(s.x, s.y, 3.5, 0, TAU); c.fill(); } });
+    if (P.pen && !P.live && posed) { const p = P.toScreen(P.pen); c.beginPath(); c.arc(p.x, p.y, 5, 0, TAU); c.fillStyle = tone(INK.Black); c.fill(); } P.dot(c); },
+  hover() { posed = false; },
+}); P.w = 4;
+/* A long planter box on a table, made from the same vanishing points. */
+const at = (p, v, t) => mix(p, v, t), cross = (a, b, c, d) => { const u = { x: b.x - a.x, y: b.y - a.y }, w = { x: d.x - c.x, y: d.y - c.y }, t = ((c.x - a.x) * w.y - (c.y - a.y) * w.x) / (u.x * w.y - u.y * w.x); return { x: a.x + u.x * t, y: a.y + u.y * t }; };
+const bar = (p, q, w = 4) => ({ ink: 'Black', pts: [{ ...p, w }, { ...q, w }] }), pack = (...l) => l.map((p) => [p.x, p.y]), slab = (l, ink, a) => ({ ink, area: true, a, pts: l });
+function planter(all = true) {
+  const [L, R] = START[2].map(([x, y]) => ({ x, y })), A = { x: 300, y: 256 }, B = { x: 300, y: 352 }, l = at(A, L, 0.24), lb = at(B, L, 0.24), r = at(A, R, 0.42), rb = at(B, R, 0.42), back = cross(l, R, r, L);
+  const T0 = { x: 288, y: 410 }, tl = at(T0, L, 0.5), tr = at(T0, R, 0.52), tb = cross(tl, R, tr, L); const lf = (t, ang, len, wide) => { const p = mix(mix(l, A, 0.6), mix(back, r, 0.6), t); return leaf(p.x, p.y, ang, len, wide, 2.6); };
+  const out = [slab([T0, tr, tb, tl], 'Yellow', 0.14), slab([A, B, lb, l], 'Clay', 0.62), slab([A, B, rb, r], 'Clay', 0.4), slab([A, r, back, l], 'Black', 0.16), bar(T0, tl), bar(T0, tr), bar(tl, cross(tl, R, l, lb), 3), ...lf(0.2, -112, 112, 42), ...lf(0.24, -72, 128, 44), ...lf(0.5, -100, 122, 44), ...lf(0.56, -58, 104, 40), ...lf(0.8, -112, 96, 38), ...lf(0.86, -66, 104, 38), bar(A, B), bar(A, l), bar(l, lb), bar(A, r), bar(r, rb), bar(B, lb)];
+  if (all) out.push(bar(B, rb)); return { out, B, rb };
+}
+let posed = false; function pose() { if (!P.W) return; posed = true; const s = planter(false); P.pen = s.B; P.ask(); }
+function show() { $$('#n button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === n)); $('#stick').checked = stick; $('#grid').checked = grid; P.ask(); }
+$('#n').addEventListener('ui:change', (e) => { place(+e.detail.value); posed = false; P.pen = null; show(); }); $('#stick').onchange = (e) => { stick = e.target.checked; show(); }; $('#grid').onchange = (e) => { grid = e.target.checked; show(); };
+document.addEventListener('ui:state', () => { const st = ui.state; stick = st !== 'free'; grid = st !== 'guides-hidden'; place(st === 'one-point' ? 1 : st === 'three-points' ? 3 : 2); posed = false; P.pen = null;
+  if (st === 'one-point') { const V = { x: 320, y: 190 }, f = [[196, 270], [444, 270], [444, 380], [196, 380]].map(([x, y]) => ({ x, y })), g = f.map((p) => at(p, V, 0.42)); P.set([slab(f, 'Clay', 0.5), slab([f[0], f[1], g[1], g[0]], 'Black', 0.16), ...leaf(270, 262, -108, 130, 46), ...leaf(320, 256, -84, 150, 48), ...leaf(372, 262, -64, 126, 44), ...f.map((p, i) => bar(p, f[(i + 1) % 4])), bar(f[0], g[0]), bar(f[1], g[1]), bar(g[0], g[1])]); }
+  else if (st === 'three-points') { const [L, R, D] = START[3].map(([x, y]) => ({ x, y })), A = { x: 316, y: 176 }, B = at(A, D, 0.36), l = at(A, L, 0.3), r = at(A, R, 0.34), lb = cross(l, D, B, L), rb = cross(r, D, B, R), k = cross(l, R, r, L); P.set([slab([A, B, lb, l], 'Clay', 0.62), slab([A, B, rb, r], 'Clay', 0.4), slab([A, r, k, l], 'Clay', 0.2), bar(A, B), bar(A, l), bar(A, r), bar(l, lb), bar(r, rb), bar(B, lb), bar(B, rb), bar(l, k), bar(r, k)]); }
+  else { const s = planter(st !== 'drawing' && st !== 'default'); if (st === 'free') s.out.push({ ink: 'Blue', pts: Array.from({ length: 90 }, (_, i) => { const u = i / 89; return { x: 372 + 214 * u + 34 * Math.sin(u * 15), y: 372 + 44 * u + 30 * Math.cos(u * 15), w: 5 }; }) }); /* a hose, drawn by free hand */ P.set(st === 'empty' ? [] : s.out); if (st === 'default') pose(); if (st === 'drawing') { const w = ways(s.B).find((x) => x.i === 1), d = dist(s.B, s.rb) * 0.72; P.live = { ink: 'Black', from: s.B, way: w, pts: [{ ...s.B, w: 4 }, { x: s.B.x + w.x * d, y: s.B.y + w.y * d, w: 4 }] }; } }
+  show(); });
+</script>
+</body>
+</html>

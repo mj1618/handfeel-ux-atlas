@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested reviewers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } p, h1, h2, h3, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top span { color: var(--text-muted); }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .plain { list-style: none; padding: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-16); } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); } .fl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); align-items: center; } .fl small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .fl .ui-num { font-size: var(--fs-13); } .add { color: var(--good); } .del { color: var(--bad); }
+.rev { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .grp h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .grp li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 8px 0; min-height: 40px; } .grp li + li { border-top: 1px solid var(--line); } .grp b { font-weight: var(--fw-medium); display: block; } .grp small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .need { display: flex; gap: var(--sp-2); align-items: center; } .need .ui-icon { flex: none; color: var(--text-muted); } .need.is-ok .ui-icon { color: var(--good); }
+@media (max-width: 859px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-4); } .rev { order: -1; padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><b>invoice-app</b><span>Pull request 318</span></header>
+<main class="page"><h1>Round every invoice line to whole cents</h1><p class="ui-muted">By you, into <span class="mono">main</span></p>
+  <div class="wrap"><section aria-labelledby="fh"><h2 id="fh" style="margin-bottom:8px">4 files changed</h2><ul class="plain fl" id="fl"></ul></section>
+    <section class="rev" aria-label="Reviewers"><h2>Who looks at this?</h2><div class="grp" id="asked"></div><div class="grp" id="sug"></div><button class="ui-btn" type="button" data-ui-menu="who" style="justify-self:start">Somebody else<i data-ui-icon="chevron-down sm"></i></button><p class="need ui-small" id="need" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></section></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Add a reviewer"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a person" aria-label="Find a person"></label><div role="menu" aria-label="People" id="whol"></div><p class="ui-menu__none" hidden>Nobody by that name</p></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, first = (n) => n.split(' ')[0];
+const PEOPLE = { 'Malik Osei': 2, 'Priya Raghunathan': 5, 'Ana Ferreira': 3, 'Imogen Kerr': 1, 'Tomasz Lis': 4 }, TEAMS = { 'Payments team': 3, 'Design team': 4, 'Platform team': 5 };
+const face = (n, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ${TEAMS[n] ? 'ui-avatar--square' : ''} ui-avatar--${PEOPLE[n] || 6}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</span>`;
+/* a repository name: what people type becomes what is allowed, and the page says so */
+const TAKEN = ['invoice-app', 'customer-portal', 'price-import'], slug = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+/* ---------- This option: the product reads who owns and who knows the changed lines, and proposes people with the reason ---------- */
+Object.assign(PEOPLE, { 'Yusuf Demir': 6, 'Lena Hoffmann': 2 });
+const FL = [['src/invoices/total.ts', 24, 9, 'Malik Osei'], ['src/invoices/pdf/layout.ts', 6, 6, 'Malik Osei'], ['src/payments/refund.ts', 12, 3, 'Payments team'], ['tests/total.test.ts', 41, 0, null]];
+const WHY = { 'Malik Osei': ['Owns src/invoices', 'free today'], 'Payments team': ['Owns src/payments', 'one of 3 people is enough'], 'Priya Raghunathan': ['Wrote most of the changed lines', '1 review waiting'], 'Ana Ferreira': ['Changed refund.ts last week', '6 reviews waiting'], 'Imogen Kerr': ['Knows invoices', 'away until 4 January'], 'Yusuf Demir': ['', ''], 'Lena Hoffmann': ['', ''], 'Tomasz Lis': ['', ''] };
+let must = ['Malik Osei', 'Payments team'], extra = [], sent = false, ok = []; if (ui.state === 'no-owners') must = [];
+if (ui.state === 'asked' || ui.state === 'one-approved') { extra = ['Priya Raghunathan']; sent = true; } if (ui.state === 'one-approved') ok = ['Malik Osei'];
+$('#fl').innerHTML = FL.map((f) => `<li><span class="mono">${f[0]}</span><span class="ui-num"><span class="add">+${f[1]}</span> <span class="del">\u2212${f[2]}</span></span><small>${must.length && f[3] ? `Owned by ${f[3]}` : 'No owner'}</small></li>`).join('');
+const row = (n, end, why = WHY[n].filter(Boolean).join(', ')) => `<li>${face(n, 'sm')}<span><b>${n}</b>${why ? `<small>${why}</small>` : ''}</span>${end}</li>`;
+function draw() { const say = (n) => (ok.includes(n) ? '<span class="ui-badge ui-badge--good">Approved</span>' : sent ? '<span class="ui-small ui-muted">Asked</span>' : null), sug = ['Priya Raghunathan', 'Ana Ferreira', 'Imogen Kerr'].filter((n) => !extra.includes(n)), rest = 'aria-label';
+  $('#asked').hidden = !must.length && !extra.length; $('#asked').innerHTML = `<h3>${sent ? 'Asked' : 'Will be asked'}</h3><ul class="plain">${must.map((n) => row(n, say(n) || '<span class="ui-small ui-muted">Has to</span>')).join('')}${extra.map((n) => row(n, say(n) || `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-out="${n}" ${rest}="Take ${n} off">${ic('x', 'sm')}</button>`)).join('')}</ul>`;
+  $('#sug').hidden = !sug.length; $('#sug').innerHTML = `<h3>Suggested</h3><ul class="plain">${sug.map((n) => row(n, `<button class="ui-btn ui-btn--sm" type="button" data-in="${n}" ${rest}="Add ${n}">Add</button>`)).join('')}</ul>`;
+  const all = [...must, ...extra], left = must.filter((n) => !ok.includes(n)), e = $('#need'); e.classList.toggle('is-ok', sent && !left.length); e.innerHTML = must.length ? (left.length === must.length ? `${ic('lock', 'sm')}<span>Goes in when both owners have approved</span>` : `${ic('lock', 'sm')}<span>${left.join(' and ')} still has to approve</span>`) : `${ic('info', 'sm')}<span>These files have no owner. One approval from anybody is enough</span>`;
+  const b = $('#go'); b.hidden = sent; b.disabled = !all.length; b.textContent = all.length ? `Ask ${all.length === 1 ? first(all[0]) : `${all.length} reviewers`}` : 'Choose a reviewer'; $('#whol').innerHTML = ['Priya Raghunathan', 'Ana Ferreira', 'Imogen Kerr', 'Lena Hoffmann', 'Tomasz Lis', 'Yusuf Demir'].filter((n) => !all.includes(n)).map((n) => `<button class="ui-menu__item" type="button" data-n="${n}">${face(n)}<span>${n}</span></button>`).join(''); }
+const addP = (n) => { extra.push(n); draw(); if (sent) ui.toast(`${n} asked`, { action: 'Undo', onAction() { extra = extra.filter((x) => x !== n); draw(); } }); (($(`[data-out="${n}"]`)) || $('#sug button') || $('#go')).focus(); };
+document.addEventListener('click', (e) => { const i = e.target.closest('[data-in]'), o = e.target.closest('[data-out]'), m = e.target.closest('[data-n]'); if (i) { const n = i.dataset.in; if (WHY[n][1].startsWith('away')) ui.toast(`${first(n)} is ${WHY[n][1]}, so this may wait`, { kind: 'warn' }); addP(n); } else if (o) { extra = extra.filter((x) => x !== o.dataset.out); draw(); ($(`[data-in="${o.dataset.out}"]`) || $('#go')).focus(); } else if (m) { ui.hide($('#who')); addP(m.dataset.n); } });
+$('#go').onclick = () => { sent = true; const n = must.length + extra.length; draw(); $('[data-ui-menu]').focus(); ui.toast(n === 1 ? `${first([...must, ...extra][0])} was asked` : `${n} reviewers were asked`, { action: 'Take back', onAction() { sent = false; draw(); $('#go').focus(); } }); };
+draw();
+</script>
+</body>
+</html>

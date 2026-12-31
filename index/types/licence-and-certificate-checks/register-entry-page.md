@@ -77,3 +77,4 @@ One column: verdict, what they may do, filings, people, due, address. The day st
 - [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md): Give out cards, set limits, collect receipts and stop a card.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- Alternative to [Provider credentialing file](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-request-lists/provider-credentialing-file.md) in Document requests and binders: One page per doctor: may start or not, each paper with who confirmed it, and approvals by hospital.

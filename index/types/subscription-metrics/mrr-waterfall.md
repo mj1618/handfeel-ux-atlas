@@ -72,3 +72,4 @@ The steps lie down: one row per step with name, bar and amount, from top to bott
 
 - [MRR movement chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/mrr-movement-chart.md): Bars per month: new and upgraded revenue above zero, downgraded and cancelled below.
 - [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md): Put a chart on a page so that it can be understood on its own.
+- Alternative to [User growth accounting chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports/user-growth-accounting-chart.md) in Product usage and user growth reports: Bars per month: new, returning and revived people above zero, lost ones below.

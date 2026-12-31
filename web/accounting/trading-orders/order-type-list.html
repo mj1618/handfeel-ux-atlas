@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order type list with pictures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ul { margin: 0; padding: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 36px 32px 48px; display: grid; gap: 24px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; } .head h1 { font-size: var(--fs-24); line-height: 32px; }
+.two { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.types { list-style: none; display: grid; } .types > li { border-top: 1px solid var(--line); } .types > li:last-child { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding: 12px; cursor: pointer; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row:has(:checked) { background: var(--wash-accent); } .row b { font-weight: 600; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.pic { position: relative; height: 48px; } .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pic path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; } .p { stroke: var(--text-muted); stroke-width: 1.75; } .l { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
+.big .pic { height: 200px; margin: 20px 0 8px; } .big .p { stroke-width: 2.25; stroke: var(--text); } .big .dot { width: 14px; height: 14px; margin: -7px; }
+.tag { position: absolute; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; background: var(--surface); padding: 0 4px; transform: translateY(-50%); } .tag.lev { left: 0; color: var(--accent); font-weight: 500; } .tag.at { font-weight: 600; transform: translate(-50%, 12px); }
+.panel { display: grid; gap: 20px; } .panel h2 { font-size: var(--fs-20); line-height: 28px; } .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+.pay { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; } .pay b { display: block; font-size: var(--fs-20); line-height: 28px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 32px; } .two { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 12px; padding: 12px 8px; } .types .panel { padding: 12px 8px 24px; } .big .pic { height: 150px; } .pay .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>How do you want to <span id="verb">buy</span>?</h1><p class="ui-muted">Harbour Foods, now $24.80</p></div><span class="ui-segment" role="group" aria-label="Buy or sell" id="side"><button type="button" aria-pressed="true" data-value="buy">Buy</button><button type="button" aria-pressed="false" data-value="sell">Sell</button></span></header>
+<div class="two" id="two"><ul class="types" role="radiogroup" aria-label="Order type" id="list"></ul>
+<form class="panel" id="panel" novalidate aria-live="off"><div class="big"><h2 id="say" role="status"></h2><div id="bigpic"></div></div><p class="ui-muted" id="risk"></p><div class="fields" id="fields"></div><p class="ui-error" id="bad" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="pay"><p><span class="ui-muted" id="pl"></span><b class="ui-num" id="ps"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div></form></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at"></h2></div><div class="ui-dialog__body"><p id="ab"></p><dl class="ui-dl ui-dl--rows" id="al" style="margin-top:12px"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Change</button><button class="ui-btn ui-btn--primary" data-ui-close="send" id="yes"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), NOW = 24.8, FEE = 5, CASH = 2400, OWN = 120, m = n => ui.money(n), W = { buy: 'Buys', sell: 'Sells' };
+// p: price path, l: dashed levels [path, field, where its label stands], d: where it buys or sells. All for buying, 0-100; selling is the same upside down.
+const PIC = {
+  market: { p: 'M0 62L10 54L20 60L32 46L42 50L56 38L68 44L82 30L100 34', l: [], d: [[42, 50]] },
+  limit: { p: 'M0 26L12 34L22 28L36 48L46 44L62 74L74 58L86 62L100 40', l: [['M0 74H100', 'price', 74]], d: [[62, 74]] },
+  stop: { p: 'M0 70L12 62L24 72L38 56L48 62L66 28L78 34L88 16L100 20', l: [['M0 28H100', 'price', 28]], d: [[66, 28]] },
+  stoplimit: { p: 'M0 76L12 68L24 78L38 60L48 66L64 36L72 26L84 30L100 8', l: [['M0 36H100', 'price', 36], ['M0 14H100', 'limit', 14]], d: [[72, 26]] },
+  trailing: { p: 'M0 24L14 36L24 30L40 60L50 54L62 80L78 52L88 44L100 24', l: [['M0 0L14 8L24 8L40 32L50 32L62 52H100', 'trail', 4]], d: [[78, 52]] },
+  bracket: { p: 'M0 60L10 54L22 58L34 46L48 60L58 40L68 46L84 16L100 22', l: [['M0 16H100', 'target', 16], ['M0 84H100', 'stop', 84]], d: [[22, 58], [84, 16]] } };
+const T = {
+  market: { n: 'Market', f: [], s: x => `${W[x.side]} now, at the best price`, c: () => 'Now, at the best price', r: () => 'The price can move a little before the order is filled.' },
+  limit: { n: 'Limit', f: ['price'], s: x => `${W[x.side]} if the price ${x.b ? 'falls' : 'rises'} to ${m(x.price)}`, c: b => b ? 'At your price or lower' : 'At your price or higher', r: x => `You never ${x.b ? 'pay more' : 'get less'} than that. It may not ${x.side} at all.` },
+  stop: { n: 'Stop', f: ['price'], s: x => `${W[x.side]} once the price ${x.b ? 'rises' : 'falls'} to ${m(x.price)}`, c: b => b ? 'Once it rises to your price' : 'Once it falls to your price', r: x => `Then it takes the next price, which can be ${x.b ? 'higher' : 'lower'} than ${m(x.price)}.` },
+  stoplimit: { n: 'Stop-limit', f: ['price', 'limit'], s: x => `${W[x.side]} once it ${x.b ? 'rises' : 'falls'} to ${m(x.price)}, but never ${x.b ? 'above' : 'below'} ${m(x.limit)}`, c: b => b ? 'After a rise, up to a highest price' : 'After a fall, down to a lowest price', r: x => `If the price jumps past ${m(x.limit)}, nothing is ${x.b ? 'bought' : 'sold'}.` },
+  trailing: { n: 'Trailing stop', f: ['trail'], s: x => `${W[x.side]} when it ${x.b ? 'climbs' : 'drops'} ${m(x.trail)} from its ${x.b ? 'lowest' : 'highest'} point`, c: b => b ? 'Follows it down, buys on the turn' : 'Follows it up, sells on the turn', r: x => `Today that is ${m(x.b ? NOW + x.trail : NOW - x.trail)}. The line moves along by itself, only in your favour.` },
+  bracket: { n: 'Bracket', f: ['target', 'stop'], s: x => x.b ? `Buys now, then sells at ${m(x.target)} or ${m(x.stop)}` : `Sells at ${m(x.target)} or ${m(x.stop)}, whichever comes first`, c: b => b ? 'Buys, with a target and a stop' : 'A target and a stop together', r: x => x.b ? `About ${m(x.q * (x.target - NOW))} gain or ${m(x.q * (NOW - x.stop))} loss. When one sells, the other is cancelled.` : 'When one sells, the other is cancelled. The stop can sell lower than its price.' } };
+const L = { price: ['Limit price', 'Stop price'], limit: ['Highest price', 'Lowest price'], trail: ['Distance', 'Distance'], target: ['Take profit at', 'Take profit at'], stop: ['Stop loss at', 'Stop loss at'] };
+let side = 'buy', type = 'limit', v = {}, id = 0; const small = matchMedia('(max-width: 860px)');
+const base = () => v = side === 'buy' ? { q: 40, price: type === 'limit' ? 24 : 26, limit: 26.4, trail: 1, target: 28, stop: 23 } : { q: 40, price: type === 'limit' ? 26 : 23, limit: 22.6, trail: 1, target: 28, stop: 23 };
+const X = () => ({ ...v, side, b: side === 'buy' });
+function pic(t, big) {
+  const up = side === 'buy' || t === 'bracket', y = n => up ? n : 100 - n, d = up ? '' : ' transform="matrix(1 0 0 -1 0 100)"', g = PIC[t], dots = t === 'bracket' && side === 'sell' ? g.d.slice(1) : g.d;
+  let h = `<div class="pic" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g${d}>${g.l.map(l => `<path class="l" d="${l[0]}"/>`).join('')}<path class="p" d="${g.p}"/></g></svg>${dots.map(p => `<span class="dot" style="left:${p[0]}%;top:${y(p[1])}%"></span>`).join('')}`;
+  if (big) h += g.l.map(l => `<span class="tag lev" style="top:${y(l[2])}%">${l[1] === 'trail' ? m(v.trail) + ' away' : m(v[l[1]])}</span>`).join('') + dots.map((p, i) => `<span class="tag at" style="left:${Math.min(86, p[0])}%;top:${y(p[1])}%">${t === 'bracket' && (i || side === 'sell') ? 'Sells' : W[side]}</span>`).join('');
+  return h + '</div>';
+}
+function rows() { $('list').innerHTML = Object.keys(T).map(t => `<li data-t="${t}"><label class="row">${pic(t)}<span><b>${T[t].n}</b><small>${T[t].c(side === 'buy')}</small></span><input class="ui-radio" type="radio" name="type" value="${t}"${t === type ? ' checked' : ''}></label></li>`).join(''); }
+function home() { const li = $('list').querySelector(`[data-t="${type}"]`); (small.matches ? li : $('two')).append($('panel')); }
+function fields() {
+  const one = (k, l, pre) => `<div class="ui-field"><label class="ui-label" for="f-${k}">${l}</label><div class="ui-control">${pre ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="f-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${pre ? v[k].toFixed(2) : v[k]}"></div></div>`;
+  $('fields').innerHTML = one('q', 'Shares') + T[type].f.map(k => one(k, k === 'price' ? L.price[type === 'limit' ? 0 : 1] : L[k][side === 'buy' ? 0 : 1], 1)).join('');
+}
+function problem() {
+  const x = X(), b = x.b; for (const k of ['q', ...T[type].f]) if (!(v[k] > 0)) return [k, k === 'q' ? 'Write a number of shares' : 'Write a price above zero'];
+  if (v.q % 1) return ['q', 'Whole shares only'];
+  if (type === 'limit' && (b ? v.price >= NOW : v.price <= NOW)) return ['price', `The price now is ${m(NOW)}: this would ${side} at once. Choose Market for that, or write a ${b ? 'lower' : 'higher'} price.`];
+  if (/^stop/.test(type) && (b ? v.price <= NOW : v.price >= NOW)) return ['price', `This stop has to be ${b ? 'above' : 'below'} ${m(NOW)}. To ${b ? 'buy cheaper' : 'sell higher'}, choose Limit.`];
+  if (type === 'stoplimit' && (b ? v.limit < v.price : v.limit > v.price)) return ['limit', `This has to be ${b ? 'above' : 'below'} the stop price.`];
+  if (type === 'trailing' && v.trail >= NOW) return ['trail', 'The distance is larger than the price.'];
+  if (type === 'bracket' && v.target <= NOW) return ['target', `Take profit has to be above ${m(NOW)}.`]; if (type === 'bracket' && v.stop >= NOW) return ['stop', `Stop loss has to be below ${m(NOW)}.`];
+  if (b && cost() > CASH) return ['q', `${m(cost())} is more than your ${m(CASH)}. You can buy up to ${Math.floor((CASH - FEE) / unit())}.`]; if (!b && v.q > OWN) return ['q', `You own ${OWN} shares.`];
+}
+const unit = () => ({ market: NOW, limit: v.price, stop: v.price, stoplimit: v.limit, trailing: side === 'buy' ? NOW + v.trail : NOW - v.trail, bracket: side === 'buy' ? NOW : v.stop })[type], cost = () => side === 'buy' ? v.q * unit() + FEE : v.q * unit() - FEE;
+const capt = () => side === 'buy' ? (/limit/.test(type) ? 'You pay at most' : 'You pay about') : (/limit/.test(type) ? 'You get at least' : type === 'bracket' ? 'At the stop you get about' : 'You get about');
+function draw() {
+  const x = X(), ok = ['q', ...T[type].f].every(k => v[k] > 0); if (ok) { $('say').textContent = T[type].s(x); $('risk').textContent = T[type].r(x); $('bigpic').innerHTML = pic(type, true); }
+  $('pl').textContent = capt(); $('ps').textContent = ok ? m(cost()) : ''; $('send').textContent = 'Review order'; $('verb').textContent = side;
+}
+function show(p) { $('bad').hidden = !p; $('bad').lastElementChild.textContent = p ? p[1] : ''; $('fields').querySelectorAll('input').forEach(i => p && i.dataset.k === p[0] ? (i.setAttribute('aria-invalid', 'true'), i.setAttribute('aria-describedby', 'bad')) : i.removeAttribute('aria-invalid')); }
+$('list').addEventListener('change', e => { if (e.target.name !== 'type') return; type = e.target.value; const q = v.q; base(); if (q > 0) v.q = q; fields(); show(); draw(); home(); });
+$('side').addEventListener('ui:change', e => { side = e.detail.value; base(); $('two').append($('panel')); rows(); fields(); show(); draw(); home(); });
+$('fields').addEventListener('input', e => { const t = e.target.value.replace(/[$,\s]/g, ''); v[e.target.dataset.k] = /^\d*\.?\d+$|^\d+\.$/.test(t) ? +t : NaN; show(); draw(); });
+$('fields').addEventListener('change', () => setTimeout(() => show(problem()), 250));
+$('panel').onsubmit = e => { e.preventDefault(); const p = problem(); show(p); if (p) return $('f-' + p[0]).focus(); $('at').textContent = `${side === 'buy' ? 'Buy' : 'Sell'} ${v.q} shares of Harbour Foods?`; $('ab').textContent = T[type].s(X()) + '. ' + T[type].r(X()); $('al').innerHTML = `<div><dt>Order type</dt><dd>${T[type].n}</dd></div><div><dt>Fee</dt><dd>${m(FEE)}</dd></div><div><dt>${capt()}</dt><dd class="ui-num"><b>${m(cost())}</b></dd></div>`; $('yes').textContent = `Send ${side} order`; ui.open('ask'); };
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'send') { $('ask').returnValue = ''; ui.toast(type === 'market' ? `Order sent. ${v.q} shares, not filled yet` : `${T[type].n} order sent. It waits until 27 January`, { action: 'Cancel order', ms: 10000, onAction() { ui.toast('Order cancelled. No fee'); } }); } });
+small.addEventListener('change', home);
+document.addEventListener('ui:state', () => { const s = ui.state; $('two').append($('panel')); side = s === 'sell' ? 'sell' : 'buy'; type = { market: 'market', 'stop-limit': 'stoplimit', 'trailing-stop': 'trailing', bracket: 'bracket', sell: 'stop', 'wrong-side': 'stop' }[s] || 'limit'; base(); if (s === 'wrong-side') v.price = 24; $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === side)); rows(); fields(); show(s === 'wrong-side' ? problem() : null); draw(); home(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference image panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 72px; flex-wrap: wrap; gap: 12px 24px; }
+  .sheet { position: relative; min-width: 0; }
+  .art { display: block; width: 100%; height: 520px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dots { display: flex; gap: 2px; }
+  .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .dot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-press); }
+  .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); }
+    .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .ed__top { padding: 8px 8px 8px 16px; } .ed__foot { padding: 12px 16px; }
+    .art { height: min(560px, 64vh); }
+  }
+  @media (max-width: 639px), (pointer: coarse) { .dot { width: 44px; height: 44px; } .dot::before { width: 26px; height: 26px; } }
+  .art { height: 560px; } .sheet { container-type: inline-size; }
+  .ref { position: absolute; left: calc(100% - 396px); top: 16px; width: 380px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: clip; display: flex; flex-direction: column; }
+  .ref__bar { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; } .ref__bar b { flex: 1; min-width: 0; font-weight: var(--fw-strong); }
+  .pic { position: relative; height: 300px; flex: none; } .pic canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline-offset: -3px; } .pic canvas:focus-visible { outline: 3px solid var(--accent); }
+  .zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
+  .rail { display: flex; gap: 8px; padding: 8px 12px 12px; overflow-x: auto; } .rail button { flex: none; width: 64px; height: 48px; padding: 0; border: 0; border-radius: var(--r-md); overflow: clip; cursor: pointer; background: var(--surface-2); color: var(--text); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .rail canvas { width: 100%; height: 100%; display: block; } .rail [aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ref.is-folded > :not(.ref__bar) { display: none; } .ref.is-folded { width: 220px; }
+  .size { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; cursor: nwse-resize; touch-action: none; } .size::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 8px; height: 8px; border: solid var(--line-field); border-width: 0 2px 2px 0; }
+  .now { display: flex; align-items: center; gap: 10px; } .now i { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-press); }
+  .lay { flex: 1 1 280px; max-width: 420px; display: grid; grid-template-columns: auto minmax(0, 1fr) 3em; gap: 12px; align-items: center; margin-left: auto; } .lay output { text-align: right; }
+  @media (max-width: 859px) { .sheet { display: flex; flex-direction: column-reverse; } .art { height: min(380px, 42vh); } .ref, .ref.is-folded { position: static; width: auto !important; box-shadow: none; border-radius: 0; border-bottom: 1px solid var(--line); } .ref__bar { cursor: default; touch-action: auto; padding-left: 16px; } .pic { height: min(260px, 30vh) !important; } .rail { padding: 8px 16px 12px; } .size { display: none; } .lay { margin: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Reference image panel</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+  <div class="sheet" id="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Your drawing" aria-describedby="keys"></canvas>
+    <section class="ref" id="ref" aria-label="Reference pictures">
+      <header class="ref__bar" id="bar"><b>References</b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="flip" type="button" aria-pressed="false" aria-label="Flip the picture"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3v14M7.5 5.5v9H2.5zM12.5 5.5v9h5z"/></svg></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--fold" id="fold" type="button" aria-expanded="true" aria-label="Fold the panel"><i data-ui-icon="chevron-up"></i></button></header>
+      <div class="pic" id="pic"><canvas id="big" tabindex="0" role="application" aria-label="Reference picture. Press it to take a colour" aria-describedby="keys2"></canvas><div class="zoom"><button class="ui-btn ui-btn--icon ui-btn--sm" id="out" type="button" aria-label="Zoom out"><i data-ui-icon="minus sm"></i></button><button class="ui-btn ui-btn--icon ui-btn--sm" id="in" type="button" aria-label="Zoom in"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="rail" id="rail" role="group" aria-label="Pictures"></div><span class="size" id="size" aria-hidden="true"></span>
+    </section><input type="file" id="file" accept="image/*" multiple hidden aria-label="Add pictures">
+  </div>
+  <footer class="ed__foot"><span class="now"><i id="now"></i><span id="nowtext">Press the picture to take a colour</span></span>
+    <div class="lay"><label for="see">Lay over the drawing</label><input class="ui-range" type="range" id="see" min="0" max="80" step="5" value="0"><output class="ui-num" id="seeval">Off</output></div></footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pen, with Shift faster. Space puts it down and lifts it.</p><p class="ui-sr" id="keys2">Arrow keys move the ring, Enter takes the colour, plus and minus zoom.</p>
+</main>
+<script>
+/* ---- a small sheet to draw on: strokes are lists of points, so they can be drawn again at any size, mirrored or turned ---- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+/* The sheet is paper in every theme, so ink and guides keep their colours. */
+const tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, PAPER = [252, 250, 246], GUIDE = [0, 104, 160], HAND = [150, 143, 134], WARM = [196, 74, 40];
+const INK = { Black: [40, 38, 36], Green: [62, 108, 78], Clay: [178, 92, 62], Blue: [44, 92, 132], Yellow: [222, 164, 58] };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/* A soft curve through a few points. Used for the drawings that are already there. */
+function curve(list, step = 3) {
+  const p = list.map(([x, y]) => ({ x, y })), out = []; if (p.length < 2) return p; const at = (i) => p[clamp(i, 0, p.length - 1)];
+  for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [at(i - 1), p[i], p[i + 1], at(i + 2)], n = Math.max(2, Math.round(dist(b, c) / step));
+    for (let j = 0; j < n; j++) { const t = j / n, h = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); out.push({ x: h('x'), y: h('y') }); } }
+  out.push(p.at(-1)); return out;
+}
+/* Thinner where a stroke starts and ends, as a brush pen does. */
+const taper = (pts, w, a = 0.35) => pts.map((p, i) => ({ ...p, w: w * (a + (1 - a) * Math.min(1, Math.sin(Math.PI * clamp((i + 1) / (pts.length + 1), 0, 1)) * 1.6)) }));
+const line = (list, ink = 'Black', w = 3, a) => ({ ink, pts: taper(curve(list), w, a) });
+const area = (list, ink, a = 1) => ({ ink, area: true, a, pts: curve([...list, list[0]]) });
+const poly = (list, ink, a = 1) => ({ ink, area: true, a, pts: list.map(([x, y]) => ({ x, y })) });
+const turnAt = (x, y, ang) => (u, v) => [x + Math.cos(ang) * u - Math.sin(ang) * v, y + Math.sin(ang) * u + Math.cos(ang) * v];
+/* A leaf from its foot (x, y), as a tinted shape, an outline and a middle line. */
+function leaf(x, y, deg, len, wide, w = 2.6, ink = 'Green') {
+  const T = turnAt(x, y, deg * Math.PI / 180), side = (s) => [[0, 0], [len * 0.22, s * wide * 0.42], [len * 0.52, s * wide * 0.5], [len * 0.82, s * wide * 0.26], [len, 0]].map(([u, v]) => T(u, v));
+  return [area([...side(-1), ...side(1).reverse().slice(1, -1)], ink, 0.26), line(side(-1), 'Black', w), line(side(1), 'Black', w), line([T(0, 0), T(len * 0.45, wide * 0.02), T(len * 0.86, 0)], 'Black', w * 0.7)];
+}
+/* o: box [w, h] that must be in view, back(ctx) under the ink, over(ctx) above it, grab(point, event) for handles, start / draw / stop to change what a stroke does */
+function sheet(o) {
+  const art = $('#art'), g = art.getContext('2d'), base = document.createElement('canvas'), b = base.getContext('2d');
+  const P = { art, items: [], ahead: [], live: null, pen: null, ink: 'Black', w: 4, fingers: new Map(), m: [1, 0, 0, 1, 0, 0], W: 1, H: 1, keys: false };
+  let dpr = 1, raf = 0, dirty = true, held = null;
+  const put = (c) => { const m = P.m; c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }; P.k = () => Math.hypot(P.m[0], P.m[1]);
+  P.toScreen = (p, m = P.m) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+  P.toSheet = (p, m = P.m) => { const d = m[0] * m[3] - m[1] * m[2], x = p.x - m[4], y = p.y - m[5]; return { x: (m[3] * x - m[2] * y) / d, y: (m[0] * y - m[1] * x) / d }; };
+  P.fit = () => { const k = Math.min(P.W / o.box[0], P.H / o.box[1]); return [k, 0, 0, k, (P.W - o.box[0] * k) / 2, (P.H - o.box[1] * k) / 2]; };
+  P.path = (c, s, m) => {
+    const go = () => { const p = s.pts; if (!p.length) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = tone(s.rgb || INK[s.ink], s.a ?? 1);
+      if (s.area) { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.fill(); return; }
+      if (p.length === 1) { c.beginPath(); c.arc(p[0].x, p[0].y, (p[0].w || P.w) / 2, 0, TAU); c.fill(); return; }
+      let w = -1; for (let i = 1; i < p.length; i++) { const v = Math.max(0.4, Math.round(((p[i].w || P.w) + (p[i - 1].w || P.w)) * 2) / 4); if (v !== w) { if (w > 0) c.stroke(); w = v; c.lineWidth = v; c.beginPath(); c.moveTo(p[i - 1].x, p[i - 1].y); } c.lineTo(p[i].x, p[i].y); } c.stroke(); };
+    for (const t of m || s.copies || [null]) { c.save(); if (t) c.transform(...t); go(); c.restore(); }
+  };
+  const paint = () => {
+    raf = 0; if (!P.W) return;
+    if (dirty) { dirty = false; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, base.width, base.height); put(b); o.back?.(b); P.items.forEach((s) => (o.item || P.path)(b, s)); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.drawImage(base, 0, 0); put(g); if (P.live) (o.item || P.path)(g, P.live); o.over?.(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); o.top?.(g);
+    $('#undo').disabled = !P.items.length; $('#redo').disabled = !P.ahead.length; $('#clear').disabled = !P.items.length;
+  };
+  P.ask = (all) => { if (all) dirty = true; if (!raf) raf = requestAnimationFrame(paint); };
+  P.size = () => { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); P.W = r.width; P.H = r.height; base.width = art.width = Math.round(r.width * dpr); base.height = art.height = Math.round(r.height * dpr); P.m = P.fit(); o.sized?.(); P.ask(true); };
+  P.set = (list) => { P.items = list; P.ahead = []; P.live = null; P.ask(true); };
+  const spot = (e) => { const r = art.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* a quick hand makes a thinner line; a stylus says how hard it is pressed */
+  let wide = 0; const width = (p, last, e) => { const want = e?.pointerType === 'pen' && e.pressure ? 0.4 + e.pressure : last ? clamp(1.12 - dist(p, last) * P.k() / 60, 0.55, 1.12) : 0.7; wide = last ? wide + (want - wide) * 0.25 : want; return P.w * wide; };
+  P.begin = (p, e) => { P.live = { ink: P.ink, rgb: P.rgb, pts: [{ ...p, w: width(p, null, e) }], ...(o.start?.(p, e) || {}) }; P.ahead = []; P.ask(); };
+  P.go = (p, e) => { if (!P.live) return; if (o.draw) o.draw(P.live, p, e, width); else { const a = P.live.pts.at(-1); if (dist(a, p) * P.k() > 1.2) P.live.pts.push({ ...p, w: width(p, a, e) }); } P.ask(); };
+  P.end = () => { if (!P.live) return; const s = P.live; P.live = null; if (o.stop?.(s) !== false) { P.items.push(s); if (!dirty) { put(b); (o.item || P.path)(b, s); } } P.ask(); o.changed?.(); };
+  art.addEventListener('pointerdown', (e) => { if (e.button) return; const s = spot(e); P.keys = false; P.fingers.set(e.pointerId, s); art.setPointerCapture(e.pointerId);
+    if (P.fingers.size > 1) { if (o.two) { P.live = null; held = null; o.two('start'); } return; }
+    P.pen = P.toSheet(s); held = o.grab?.(s, e) || null; if (!held) P.begin(P.pen, e); P.ask(); });
+  art.addEventListener('pointermove', (e) => { const s = spot(e); if (P.fingers.has(e.pointerId)) P.fingers.set(e.pointerId, s); if (P.fingers.size > 1) { o.two?.('move'); return; }
+    if (held) { P.pen = P.toSheet(s); held.move(s, e); P.ask(); return; }
+    if (P.live && !P.keys) { const all = e.getCoalescedEvents?.() || []; (all.length ? all : [e]).forEach((x) => { P.pen = P.toSheet(spot(x)); P.go(P.pen, x); }); } else if (e.pointerType !== 'touch') { P.keys = false; P.pen = P.toSheet(s); o.hover?.(P.pen, s); art.style.cursor = o.cursor?.(s) || ''; P.ask(); } });
+  const lift = (e) => { const many = P.fingers.size > 1; P.fingers.delete(e.pointerId); if (many) { if (P.fingers.size < 2) o.two?.('end'); return; } if (held) { held.up?.(); held = null; } else if (!P.keys) P.end(); if (e.pointerType === 'touch') { P.pen = null; o.gone?.(); } P.ask(); };
+  art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { if (!P.live && !held) { P.pen = null; o.gone?.(); P.ask(); } });
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (o.key?.(e)) { e.preventDefault(); P.ask(); return; } const d = WAY[e.key];
+    if (d) { e.preventDefault(); const n = e.shiftKey ? 20 : 6, s = P.toScreen(P.pen || P.toSheet({ x: P.W / 2, y: P.H / 2 })), q = P.toSheet({ x: clamp(s.x + d[0] * n, 0, P.W), y: clamp(s.y + d[1] * n, 0, P.H) }); P.pen = q; P.keys = true; if (P.live) P.go(q); else o.hover?.(q, P.toScreen(q)); P.ask(); }
+    if (e.key === ' ') { e.preventDefault(); P.keys = true; P.pen ||= P.toSheet({ x: P.W / 2, y: P.H / 2 }); if (P.live) { P.end(); ui.say('Pen up'); } else { P.begin(P.pen); ui.say('Pen down'); } } });
+  art.addEventListener('blur', () => { if (P.keys) { P.end(); P.keys = false; P.pen = null; P.ask(); } });
+  P.dot = (c) => { if (!P.keys || !P.pen) return; const s = P.toScreen(P.pen); c.beginPath(); c.arc(s.x, s.y, 7, 0, TAU); c.lineWidth = 2; c.strokeStyle = tone(GUIDE); c.stroke(); };
+  $('#undo').onclick = () => { if (P.live) return; const s = P.items.pop(); if (s) { P.ahead.push(s); P.ask(true); o.changed?.(); } }; $('#redo').onclick = () => { const s = P.ahead.pop(); if (s) { P.items.push(s); P.ask(true); o.changed?.(); } };
+  $('#clear').onclick = () => { const was = P.items; P.set([]); o.changed?.(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { P.set([...was, ...P.items]); o.changed?.(); } }); };
+  new ResizeObserver(P.size).observe(art); return P;
+}
+/* a round handle that keeps its size on the screen */
+const knob = (c, p, on, r = 9) => { c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fillStyle = tone(on ? GUIDE : [255, 255, 255]); c.fill(); c.lineWidth = 2.5; c.strokeStyle = tone(on ? [255, 255, 255] : GUIDE); c.stroke(); };
+const inks = (P, list = Object.keys(INK)) => { const el = $('#inks'); el.innerHTML = list.map((n) => `<button class="dot" type="button" aria-label="${n}" aria-pressed="${n === P.ink}" style="--dot:${tone(INK[n])}"></button>`).join(''); el.onclick = (e) => { const d = e.target.closest('.dot'); if (!d) return; P.ink = d.getAttribute('aria-label'); [...el.children].forEach((x) => x.setAttribute('aria-pressed', x === d)); }; };
+/* ---- this option ---- */
+/* Three pictures, painted here. A product shows the pictures somebody adds. */
+function shot(f) { const c = document.createElement('canvas'); c.width = 760; c.height = 600; const x = c.getContext('2d', { willReadFrequently: true }); f(x, 760, 600); return c; }
+const ramp = (x, a, b, ...s) => { const g = x.createLinearGradient(...a, ...b); s.forEach((c, i) => g.addColorStop(i / (s.length - 1), tone(c))); return g; };
+function blade(x, X, Y, deg, len, wide, dark, light) { x.save(); x.translate(X, Y); x.rotate(deg * Math.PI / 180); const half = (s, c, d) => { x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(len * 0.18, s * wide * 0.7, len * 0.72, s * wide * 0.62, len, 0); x.quadraticCurveTo(len * 0.5, s * wide * 0.08, 0, 0); x.fillStyle = ramp(x, [0, 0], [len, s * wide * 0.4], c, d, c); x.fill(); };
+  half(-1, dark, light); half(1, dark.map((v) => v * 0.78), light.map((v) => v * 0.82)); x.strokeStyle = tone(light.map((v) => Math.min(255, v + 44)), 0.7); x.lineWidth = Math.max(1.5, len / 110); x.beginPath(); x.moveTo(0, 0); x.lineTo(len * 0.95, 0); for (let i = 1; i < 8; i++) for (const s of [-1, 1]) { const u = len * i / 9; x.moveTo(u, 0); x.quadraticCurveTo(u + len * 0.06, s * wide * 0.2, u + len * 0.13, s * wide * 0.36 * Math.sin(Math.PI * (i + 1.4) / 10)); } x.save(); x.lineWidth *= 0.6; x.globalAlpha = 0.6; x.stroke(); x.restore(); x.restore(); }
+const G1 = [38, 78, 54], G2 = [104, 152, 92];
+const PICS = [
+  { name: 'Plant by the window', c: shot((x, w, h) => { x.fillStyle = ramp(x, [0, 0], [w, h * 0.7], [236, 222, 200], [208, 188, 164]); x.fillRect(0, 0, w, h); x.save(); x.globalAlpha = 0.5; x.fillStyle = tone([252, 242, 220]); x.beginPath(); x.moveTo(60, 0); x.lineTo(330, 0); x.lineTo(520, 440); x.lineTo(250, 440); x.fill(); x.restore(); x.fillStyle = ramp(x, [0, 440], [0, h], [158, 112, 74], [112, 74, 46]); x.fillRect(0, 440, w, 160);
+    x.save(); x.filter = 'blur(14px)'; x.fillStyle = tone([60, 36, 20], 0.6); x.beginPath(); x.ellipse(450, 522, 170, 24, 0, 0, TAU); x.fill(); x.restore(); [[-158, 230, 62], [-24, 236, 62], [-134, 280, 74], [-50, 276, 72], [-112, 330, 78], [-74, 336, 78], [-94, 368, 80]].forEach(([d, l, v], i) => blade(x, 380, 330, d, l * 0.9, v, i % 2 ? G1 : [46, 92, 62], i % 2 ? G2 : [124, 170, 98]));
+    x.fillStyle = ramp(x, [270, 0], [490, 0], [214, 128, 88], [188, 100, 64], [112, 54, 34]); x.beginPath(); x.moveTo(284, 372); x.lineTo(476, 372); x.lineTo(446, 524); x.quadraticCurveTo(380, 538, 314, 524); x.fill(); x.fillStyle = ramp(x, [260, 0], [500, 0], [230, 146, 104], [200, 112, 74], [126, 62, 40]); x.beginPath(); x.roundRect(266, 326, 228, 50, 8); x.fill(); }) },
+  { name: 'Leaf close up', c: shot((x, w, h) => { x.fillStyle = ramp(x, [0, 0], [w, h], [222, 226, 206], [178, 190, 164]); x.fillRect(0, 0, w, h); x.save(); x.filter = 'blur(18px)'; x.globalAlpha = 0.35; blade(x, 96, 520, -33, 760, 330, [40, 60, 40], [40, 60, 40]); x.restore(); blade(x, 80, 500, -33, 770, 330, G1, [128, 176, 100]); }) },
+  { name: 'Colours', c: shot((x, w, h) => { x.fillStyle = tone([238, 232, 222]); x.fillRect(0, 0, w, h); [[196, 108, 70], [226, 164, 112], [62, 104, 74], [132, 170, 104], [44, 74, 88], [232, 206, 160]].forEach((c, i) => { const X = 40 + (i % 3) * 232, Y = 40 + (i / 3 | 0) * 266; x.fillStyle = ramp(x, [X, Y], [X + 216, Y + 254], c.map((v) => Math.min(255, v + 8)), c.map((v) => v - 8)); x.fillRect(X, Y, 216, 254); }); }) },
+];
+const big = $('#big'), bx = big.getContext('2d'), V = { i: 0, z: 1, x: 0.5, y: 0.5, flip: false, ring: null }; let laid = 0; const pic = () => PICS[V.i].c, dp = Math.min(2, devicePixelRatio || 1);
+const lay = () => { const c = pic(), w = big.clientWidth, h = big.clientHeight, k = Math.max(w / c.width, h / c.height) * V.z, mx = Math.max(0, 0.5 - w / k / c.width / 2), my = Math.max(0, 0.5 - h / k / c.height / 2); V.x = clamp(V.x, 0.5 - mx, 0.5 + mx); V.y = clamp(V.y, 0.5 - my, 0.5 + my); return { w, h, k, ox: w / 2 - V.x * c.width * k, oy: h / 2 - V.y * c.height * k }; };
+function drawBig() { const l = lay(), c = pic(); if (!l.w) return; if (big.width !== Math.round(l.w * dp) || big.height !== Math.round(l.h * dp)) { big.width = l.w * dp; big.height = l.h * dp; } bx.setTransform(dp, 0, 0, dp, 0, 0); if (V.flip) { bx.translate(l.w, 0); bx.scale(-1, 1); } bx.drawImage(c, l.ox, l.oy, c.width * l.k, c.height * l.k);
+  if (V.ring) { bx.setTransform(dp, 0, 0, dp, 0, 0); const { x, y, rgb } = V.ring; bx.beginPath(); bx.arc(x, y, 18, 0, TAU); bx.lineWidth = 7; bx.strokeStyle = tone(rgb); bx.stroke(); for (const r of [14, 22]) { bx.beginPath(); bx.arc(x, y, r, 0, TAU); bx.lineWidth = 1.5; bx.strokeStyle = tone([255, 255, 255]); bx.stroke(); } } $('#out').disabled = V.z <= 1; $('#in').disabled = V.z >= 6; }
+const colourAt = (x, y) => { const l = lay(), c = pic(), u = ((V.flip ? l.w - x : x) - l.ox) / l.k, v = (y - l.oy) / l.k; return [...c.getContext('2d', { willReadFrequently: true }).getImageData(clamp(Math.round(u), 1, c.width - 4) - 1, clamp(Math.round(v), 1, c.height - 4) - 1, 3, 3).data].reduce((a, k, i) => { if (i % 4 < 3) a[i % 4] += k / 9; return a; }, [0, 0, 0]).map(Math.round); };
+const isLight = (c) => c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1 > 235;
+function take(x, y, done) { const rgb = colourAt(x, y); V.ring = { x, y, rgb }; P.rgb = rgb; $('#now').style.background = tone(rgb); $('#nowtext').textContent = isLight(rgb) ? 'Almost white: hard to see on paper' : 'Drawing with this colour'; drawBig(); if (done) ui.say('Colour taken'); }
+function zoom(k, cx, cy) { const l = lay(), z = clamp(V.z * k, 1, 6), c = pic(); if (z === V.z) return; const X = V.flip && cx !== undefined ? l.w - cx : cx ?? l.w / 2, Y = cy ?? l.h / 2, u = (X - l.ox) / l.k / c.width, v = (Y - l.oy) / l.k / c.height, r = z / V.z; V.z = z; V.x = u + (V.x - u) / r; V.y = v + (V.y - v) / r; V.ring = null; drawBig(); }
+{ const f = new Map(); let start = null, moved = false, gap = 0; const at = (e) => { const r = big.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  big.addEventListener('pointerdown', (e) => { if (e.button) return; big.setPointerCapture(e.pointerId); f.set(e.pointerId, at(e)); start = at(e); moved = f.size > 1; gap = 0; });
+  big.addEventListener('pointermove', (e) => { if (!f.has(e.pointerId)) return; const p = at(e), q = f.get(e.pointerId); if (!moved && dist(p, start) < 5) return; moved = true; f.set(e.pointerId, p); if (f.size > 1) { const [a, b] = [...f.values()], d = dist(a, b); if (gap) zoom(d / gap, (a.x + b.x) / 2, (a.y + b.y) / 2); gap = d; return; } const l = lay(); V.x -= (p.x - q.x) * (V.flip ? -1 : 1) / l.k / pic().width; V.y -= (p.y - q.y) / l.k / pic().height; V.ring = null; drawBig(); });
+  big.addEventListener('pointerup', (e) => { f.delete(e.pointerId); if (!moved && start) take(start.x, start.y, true); }); big.addEventListener('pointercancel', (e) => f.delete(e.pointerId));
+  big.addEventListener('wheel', (e) => { e.preventDefault(); const p = at(e); zoom(Math.exp(clamp(-e.deltaY, -80, 80) * 0.004), p.x, p.y); }, { passive: false });
+  big.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const n = e.shiftKey ? 30 : 8, r = V.ring || { x: big.clientWidth / 2, y: big.clientHeight / 2 }, x = clamp(r.x + d[0] * n, 0, big.clientWidth - 1), y = clamp(r.y + d[1] * n, 0, big.clientHeight - 1); V.ring = { x, y, rgb: colourAt(x, y) }; drawBig(); } if (e.key === 'Enter') { e.preventDefault(); const r = V.ring || { x: big.clientWidth / 2, y: big.clientHeight / 2 }; take(r.x, r.y, true); } if (e.key === '+' || e.key === '=') zoom(1.4); if (e.key === '-') zoom(1 / 1.4); }); }
+const P = sheet({ box: [640, 480],
+  back(c) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tone(PAPER); c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); },
+  sized() { if (P.W > 800) { const k = P.H / 480; P.m = [k, 0, 0, k, (P.W - 400) / 2 - 320 * k, 0]; } },
+  over(c) { if (!laid) return; const p = pic(), h = 480, w = h * p.width / p.height; c.save(); c.globalAlpha = laid / 100; if (V.flip) { c.translate(640, 0); c.scale(-1, 1); } c.drawImage(p, 320 - w / 2, 0, w, h); c.restore(); }, top: (c) => P.dot(c),
+}); P.w = 8;
+function rail() { const el = $('#rail'); el.replaceChildren(...PICS.map((p, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); b.type = 'button'; b.setAttribute('aria-label', p.name); b.setAttribute('aria-pressed', i === V.i); c.width = 128; c.height = 96; const k = Math.max(128 / p.c.width, 96 / p.c.height); c.getContext('2d').drawImage(p.c, 64 - p.c.width * k / 2, 48 - p.c.height * k / 2, p.c.width * k, p.c.height * k); b.append(c); b.onclick = () => choose(i); return b; }));
+  const a = document.createElement('button'); a.type = 'button'; a.setAttribute('aria-label', 'Add pictures'); a.innerHTML = ui.icon('plus'); a.onclick = () => $('#file').click(); el.append(a); }
+function choose(i) { Object.assign(V, { i, z: 1, x: 0.5, y: 0.5, ring: null }); [...$('#rail').children].forEach((b, j) => b.hasAttribute('aria-pressed') && b.setAttribute('aria-pressed', j === i)); drawBig(); P.ask(); }
+function add(files) { for (const f of files) { if (!f.type.startsWith('image/')) { ui.toast(`${f.name} is not a picture`, { kind: 'bad' }); continue; } const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(4, im.width * k); c.height = Math.max(4, im.height * k); c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); PICS.push({ name: f.name, c }); rail(); choose(PICS.length - 1); }; im.onerror = () => { URL.revokeObjectURL(u); ui.toast(`${f.name} cannot be opened`, { kind: 'bad' }); }; im.src = u; } }
+$('#file').onchange = (e) => { add(e.target.files); e.target.value = ''; }; addEventListener('paste', (e) => { if (e.clipboardData?.files.length) add(e.clipboardData.files); });
+const sh = $('#sheet'), ref = $('#ref'); sh.addEventListener('dragover', (e) => e.preventDefault()); sh.addEventListener('drop', (e) => { e.preventDefault(); add(e.dataTransfer.files); });
+function fold(on) { ref.classList.toggle('is-folded', on); const b = $('#fold'); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Open the panel' : 'Fold the panel'); b.innerHTML = ui.icon(on ? 'chevron-down' : 'chevron-up'); $('#flip').hidden = on; if (!on) drawBig(); }
+$('#fold').onclick = () => fold(!ref.classList.contains('is-folded')); $('#flip').onclick = (e) => { V.flip = !V.flip; V.ring = null; e.currentTarget.setAttribute('aria-pressed', V.flip); drawBig(); P.ask(); }; $('#in').onclick = () => zoom(1.5); $('#out').onclick = () => zoom(1 / 1.5);
+const see = (v) => { laid = v; $('#see').value = v; $('#seeval').textContent = v ? v + '%' : 'Off'; P.ask(); }; $('#see').oninput = (e) => see(+e.target.value);
+/* moving and sizing the panel; it never leaves the sheet */
+const wide = () => innerWidth > 859; function drag(el, f) { el.addEventListener('pointerdown', (e) => { if (e.button || !wide() || e.target.closest('button')) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const s = { x: e.clientX, y: e.clientY, l: ref.offsetLeft, t: ref.offsetTop, w: ref.offsetWidth, h: $('#pic').offsetHeight }, m = (v) => f(v.clientX - s.x, v.clientY - s.y, s), u = () => { el.removeEventListener('pointermove', m); }; el.addEventListener('pointermove', m); el.addEventListener('pointerup', u, { once: true }); el.addEventListener('pointercancel', u, { once: true }); }); }
+drag($('#bar'), (dx, dy, s) => { ref.style.left = clamp(s.l + dx, 0, sh.clientWidth - ref.offsetWidth) + 'px'; ref.style.top = clamp(s.t + dy, 0, sh.clientHeight - ref.offsetHeight) + 'px'; });
+drag($('#size'), (dx, dy, s) => { ref.style.left = s.l + 'px'; ref.style.width = clamp(s.w + dx, 240, sh.clientWidth - s.l) + 'px'; $('#pic').style.height = clamp(s.h + dy, 140, sh.clientHeight - s.t - 130) + 'px'; });
+new ResizeObserver(() => { if (wide() && ref.style.left) ref.style.left = clamp(parseFloat(ref.style.left), 0, Math.max(0, sh.clientWidth - ref.offsetWidth)) + 'px'; drawBig(); }).observe($('#pic'));
+const MINE = () => [{ ...poly([[250, 262], [396, 262], [394, 296], [380, 296], [360, 418], [286, 418], [266, 296], [252, 296]], 'Clay', 1), rgb: [190, 104, 68] }, ...[[-94, 210, 62], [-124, 176, 60], [-60, 170, 58]].flatMap(([d, l, w]) => leaf(323, 260, d, l, w, 3).map((s) => (s.area ? { ...s, a: 1, rgb: [104, 152, 92] } : s))), ...[[-156, 146, 48], [-24, 148, 48]].flatMap(([d, l, w]) => leaf(323, 260, d, l, w, 3).slice(1)), line([[250, 262], [396, 262]], 'Black', 5, 0.9), line([[250, 262], [252, 296], [394, 296], [396, 262]].map((p) => p).slice(0, 2), 'Black', 5, 0.9), line([[252, 296], [394, 296]], 'Black', 5, 0.9), line([[396, 262], [394, 296]], 'Black', 5, 0.9), line([[266, 296], [286, 418]], 'Black', 5, 0.9), line([[380, 296], [360, 418]], 'Black', 5, 0.9), line([[286, 418], [360, 418]], 'Black', 5, 0.9)];
+$('#now').style.background = tone(INK.Black); rail();
+document.addEventListener('ui:state', () => { const st = ui.state; PICS.length = 3; ref.style.cssText = ''; $('#pic').style.height = ''; V.flip = false; $('#flip').setAttribute('aria-pressed', false); rail(); P.set(st === 'empty' ? [] : MINE()); fold(st === 'folded'); see(st === 'laid-over' ? 50 : 0); choose(st === 'colours' ? 2 : st === 'close' ? 1 : 0);
+  requestAnimationFrame(() => { if (st === 'close') zoom(2.6); if (st === 'default' || st === 'colours') take(big.clientWidth * (st === 'colours' ? 0.5 : 0.44), big.clientHeight * (st === 'colours' ? 0.75 : 0.72)); }); });
+</script>
+</body>
+</html>

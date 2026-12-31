@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa status check by receipt number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ul { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 48px 32px; display: grid; gap: 32px; } .ask { display: grid; gap: 24px; } .ask h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: start; } .go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; } #num { font-size: 22px; height: 52px; font-variant-numeric: tabular-nums; letter-spacing: .02em; } .go .ui-btn { height: 52px; padding-inline: 24px; }
+.letter { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 20px; display: grid; gap: 12px; } .letter i { display: block; height: 6px; border-radius: 3px; background: var(--wash-3); } .letter .no { border: 2px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; } .letter .no small { display: block; color: var(--text-muted); } .letter .no b { font-variant-numeric: tabular-nums; } .fig { margin: 0; display: grid; gap: 8px; } .fig figcaption { font-weight: 500; }
+.res { display: grid; gap: 20px; max-width: 600px; } .res h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; } .res .what { font-size: var(--fs-16); line-height: 24px; }
+.mail { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 8px; } .mail > div:last-of-type { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.old { display: grid; gap: 8px; max-width: 588px; } .old h2 { font-size: var(--fs-16); line-height: 24px; } .old ul { list-style: none; padding: 0; border-top: 1px solid var(--line); } .old li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); } .old li > button:first-child { all: unset; cursor: pointer; padding: 10px 0; min-height: 24px; } .old li > button:first-child:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); } .old li > button:first-child:hover b { text-decoration: underline; } .old b { font-weight: 500; font-variant-numeric: tabular-nums; display: block; } .old small { color: var(--text-muted); font-size: var(--fs-13); }
+.end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .wrap { padding: 24px 16px 32px; gap: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ask h1, .res h1 { font-size: 26px; line-height: 34px; } }
+@media (max-width: 480px) { .go, .mail > div:last-of-type { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="ask" id="ask"><h1 id="ah" tabindex="-1">Where is your visa?</h1><div class="ui-alert ui-alert--warn" id="down" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The status service is not answering</p><p>Your case goes on as normal. Try again in a few minutes.</p></div></div>
+<div class="two"><form class="ui-stack" id="f" novalidate><div class="go"><div class="ui-field"><label class="ui-label" for="num">Case number</label><input class="ui-input" id="num" placeholder="AVL 0000 00000" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="nh ne"></div><button class="ui-btn ui-btn--primary" id="go">Check status</button></div><p class="ui-error" id="ne" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="nh">No account needed. It shows the status only, no names.</p></form>
+<figure class="fig"><figcaption>It is at the top of your receipt</figcaption><div class="letter" role="img" aria-label="A receipt letter with the case number in a box at the top right"><i style="width:45%"></i><div class="no"><small>Case number</small><b>AVL 2612 40718</b></div><i></i><i></i><i style="width:70%"></i></div></figure></div></div>
+<section class="res" id="res" hidden><div><p class="ui-muted" id="rn"></p><h1 id="rh" tabindex="-1"></h1></div><p class="what" id="rw"></p><dl class="ui-dl ui-dl--rows ui-dl--start" id="rd"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="act"></button><button class="ui-btn" id="new">Check another number</button></div>
+<form class="mail" id="mail" novalidate><label class="ui-label" for="em">Email me when this changes</label><div><input class="ui-input" id="em" type="email" placeholder="name@company.example" autocomplete="off" aria-describedby="ee"><button class="ui-btn ui-btn--lg">Email me</button></div><p class="ui-error" id="ee" hidden><i data-ui-icon="alert sm"></i><span>Write a full email address</span></p></form><p id="mok" role="status" hidden></p></section>
+<section class="old" id="old" hidden><h2>Checked on this device</h2><ul id="ol"></ul></section>
+<p class="end">Averland is an invented country. Its numbers, times and rules are examples.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// status, what it means, [facts], button
+const C = {
+  AVL261240718: ['The office is waiting for you', 'It asked for more documents. Sign in to see which ones and to send them.', [['Answer by', 'Mon 11 January'], ['Asked on', 'Tue 22 December']], 'Sign in and answer'],
+  AVL261131190: ['Granted', 'The visa is in the account it was applied from.', [['Decided on', 'Fri 18 December']], 'Sign in to download'],
+  AVL261250226: ['Received, not opened yet', 'It waits in the queue. Nothing to do now.', [['Received on', 'Tue 22 December'], ['Next', 'Checks, usually from the 2nd week']], ''],
+  AVL261038844: ['In checks', 'An officer is working on it. Nothing to do now.', [['Since', 'Wed 25 November'], ['Usually decided by', 'About 8 January']], ''],
+  AVL261020957: ['Decided', 'The answer was sent by letter and is in the account. For your privacy it is not shown here.', [['Decided on', 'Mon 14 December']], 'Sign in to read it'] };
+let old, cur, down;
+const clean = s => { s = s.toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.slice(0, 3) + s.slice(3).replace(/O/g, '0').replace(/[IL]/g, '1'); }, show = s => [s.slice(0, 3), s.slice(3, 7), s.slice(7)].filter(Boolean).join(' ');
+function err(t) { $('ne').hidden = !t; $('nh').hidden = !!t; $('ne').lastElementChild.textContent = t || ''; t ? $('num').setAttribute('aria-invalid', 'true') : $('num').removeAttribute('aria-invalid'); }
+$('num').addEventListener('input', e => { err(); if (e.inputType?.startsWith('history')) return; const i = $('num'), at = clean(i.value.slice(0, i.selectionStart)).length, v = show(clean(i.value).slice(0, 12)); if (v !== i.value) { ui.write(i, v); let p = 0, n = 0; while (n < at && p < v.length) if (v[p++] !== ' ') n++; i.setSelectionRange(p, p); } });
+function problem(s) { if (!s) return 'Write the number from your receipt'; if (!/^[A-Z]{3}/.test(s)) return 'It starts with three letters, such as AVL'; if (/[^0-9]/.test(s.slice(3))) return 'After the three letters there are only digits'; if (s.length < 12) return `${12 - s.length === 1 ? 'One digit is' : `${12 - s.length} digits are`} missing. After the letters there are 9`; }
+function check(raw, focus) { const s = clean(raw), p = problem(s); if (p) { err(p); return $('num').focus(); }
+  if (down) { $('down').hidden = false; return $('go').focus(); }
+  if (!C[s]) { err(`We do not know ${show(s)}. Compare it with your receipt. A new number works after about 2 days.`); return $('num').focus(); }
+  cur = s; const c = C[s]; if (!old.includes(s)) old.unshift(s); $('ask').hidden = true; $('res').hidden = false; $('rn').textContent = show(s); $('rh').textContent = c[0]; $('rw').textContent = c[1]; $('rd').innerHTML = c[2].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join(''); $('act').hidden = !c[3]; $('act').textContent = c[3]; $('mail').hidden = /Granted|Decided/.test(c[0]); $('mok').hidden = true; $('em').value = ''; $('ee').hidden = true; list(); if (focus) { $('rh').focus(); scrollTo(0, 0); ui.settle($('res')); } }
+function list() { const l = old.filter(s => s !== cur); $('old').hidden = !l.length; $('ol').innerHTML = l.map(s => `<li><button type="button" data-n="${s}"><b>${show(s)}</b><small>${C[s][0]}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${s}" aria-label="Forget ${show(s)}">${ui.icon('x', 'sm')}</button></li>`).join(''); }
+$('f').onsubmit = e => { e.preventDefault(); check($('num').value, true); };
+$('ol').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.n) return check(b.dataset.n, true); const s = b.dataset.x, i = old.indexOf(s); old.splice(i, 1); list(); ui.toast(`${show(s)} forgotten`, { action: 'Undo', onAction() { old.splice(i, 0, s); list(); } }); ($('ol').querySelector('button') || (cur ? $('new') : $('num'))).focus(); };
+$('new').onclick = () => { home(); $('num').value = ''; $('num').focus(); }; $('act').onclick = () => ui.toast('Sign-in opens here');
+$('mail').onsubmit = e => { e.preventDefault(); const v = $('em').value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); $('ee').hidden = ok; $('em').toggleAttribute('aria-invalid', false); if (!ok) { $('em').setAttribute('aria-invalid', 'true'); return $('em').focus(); } $('mail').hidden = true; $('mok').hidden = false; $('mok').textContent = `We email ${v} when it changes. The email does not say what changed.`; };
+function home() { cur = ''; $('ask').hidden = false; $('res').hidden = true; err(); $('down').hidden = true; list(); }
+document.addEventListener('ui:state', () => { const s = ui.state; old = s === 'several-numbers' ? ['AVL261240718', 'AVL261038844', 'AVL261131190'] : []; down = false; home(); $('num').value = ''; if (s === 'waiting-for-you') check('AVL261240718'); if (s === 'nothing-to-do') check('AVL261038844'); const say = (v, d) => { down = d; $('num').value = show(v); const p = problem(v); d ? $('down').hidden = false : err(p || `We do not know ${show(v)}. Compare it with your receipt. A new number works after about 2 days.`); }; if (s === 'digit-missing') say('AVL26124071'); if (s === 'not-found') say('AVL261249999'); if (s === 'service-down') say('AVL261240718', true); });
+</script>
+</body>
+</html>

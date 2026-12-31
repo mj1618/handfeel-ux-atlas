@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch protection rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } p, h1, h2, h3, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top span { color: var(--text-muted); }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .plain { list-style: none; padding: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-16); } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-12); align-items: start; margin-top: var(--sp-5); } .set { display: grid; gap: 0; } .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); min-height: 28px; } .row > label:first-child, .row > .l { font-weight: var(--fw-medium); } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); } .sub { grid-column: 1 / -1; display: grid; gap: var(--sp-3); padding: 6px 0 2px; } .sub .ui-row { justify-content: space-between; } .set h2 { margin: var(--sp-6) 0 var(--sp-3); } .match { color: var(--text-muted); }
+.sum { position: sticky; top: var(--sp-6); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-3); } .sum ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .sum hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); } .sum p { font-size: var(--fs-13); line-height: 20px; }
+.new { animation: flash 1.2s var(--ease-out); } @keyframes flash { from { background: color-mix(in oklab, var(--accent) 26%, transparent); } }
+@media (max-width: 859px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .sum { position: static; order: -1; } }
+</style>
+</head>
+<body>
+<header class="top"><b>invoice-app</b><span>Settings</span></header>
+<main class="page"><h1>Protect a branch</h1>
+  <form class="wrap" id="f" data-ui-dirty="bar" novalidate><div class="set">
+    <div class="ui-field"><label class="ui-label" for="pat">Branch</label><input class="ui-input" id="pat" value="main" autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="pat-s"><p class="ui-help" id="pat-s" aria-live="polite"></p></div>
+    <h2>Before a change may go in</h2>
+    <div class="row"><label for="ap">People approve it</label><input class="ui-switch" type="checkbox" role="switch" id="ap" checked><div class="sub" id="ap-s"><div class="ui-row"><label for="n">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="6" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="ow" checked><span>One of them owns the changed files</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="st" checked><span>New commits need a new approval</span></label></div></div>
+    <div class="row"><label for="ch">Checks pass</label><input class="ui-switch" type="checkbox" role="switch" id="ch" checked><div class="sub" id="ch-s"><div class="ui-combo" data-ui-combo data-ui-multi id="checks"><div class="ui-control"><input class="ui-input" id="ci" aria-label="Which checks" placeholder="Add a check"></div><div class="ui-listbox" role="listbox" aria-label="Checks"><div class="ui-option" role="option" aria-selected="true" data-value="Tests"><span>Tests</span></div><div class="ui-option" role="option" aria-selected="true" data-value="Code style"><span>Code style</span></div><div class="ui-option" role="option" data-value="Security scan"><span>Security scan</span></div><div class="ui-option" role="option" data-value="Preview build"><span>Preview build</span></div></div></div><p class="ui-error" id="ch-e" hidden>Choose at least one check, or turn this off</p></div></div>
+    <div class="row"><label for="co">Every comment is settled</label><input class="ui-switch" type="checkbox" role="switch" id="co"></div>
+    <h2>Never allowed</h2>
+    <div class="row"><label for="pu">Changing the branch directly<small>Every change goes through a pull request</small></label><input class="ui-switch" type="checkbox" role="switch" id="pu" checked></div>
+    <div class="row"><label for="fo">Rewriting its history<small>Force pushes</small></label><input class="ui-switch" type="checkbox" role="switch" id="fo" checked></div>
+    <div class="row"><label for="de">Deleting the branch</label><input class="ui-switch" type="checkbox" role="switch" id="de" checked></div>
+    <h2>Exceptions</h2>
+    <div class="row"><label for="ex">Who may skip these rules<small>Each time is written down in the history</small></label><span class="ui-select"><select id="ex"><option value="">Nobody</option><option value="Maintainers">Maintainers (2)</option><option value="Imogen Kerr">Imogen Kerr</option></select></span></div>
+    <div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save rule</button></div></div>
+    <aside class="sum" aria-label="In short" id="sum"></aside></form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, first = (n) => n.split(' ')[0];
+const PEOPLE = { 'Malik Osei': 2, 'Priya Raghunathan': 5, 'Ana Ferreira': 3, 'Imogen Kerr': 1, 'Tomasz Lis': 4 }, TEAMS = { 'Payments team': 3, 'Design team': 4, 'Platform team': 5 };
+const face = (n, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ${TEAMS[n] ? 'ui-avatar--square' : ''} ui-avatar--${PEOPLE[n] || 6}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</span>`;
+/* a repository name: what people type becomes what is allowed, and the page says so */
+const TAKEN = ['invoice-app', 'customer-portal', 'price-import'], slug = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+/* ---------- This option: one form for one branch, and what it means in a few sentences beside it ---------- */
+const BR = ['main', 'release/2.8', 'release/2.9', 'fix-late-reminders', 'new-tax-rates', 'redesign-pdf'], on = (id) => $(`#${id}`).checked; let old = null;
+const hits = () => { const p = $('#pat').value.trim(); if (!p) return []; const re = new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`); return BR.filter((b) => re.test(b)); };
+const checks = () => { const c = $('#checks'); return (c.uiValue ? [].concat(c.uiValue) : c.uiValue === undefined ? ['Tests', 'Code style'] : []).flatMap((x) => String(x).split(',')).filter(Boolean); };
+function draw() { const p = $('#pat').value.trim(), h = hits(), e = $('#pat-s'), n = Math.max(1, +$('#n').value || 1);
+  e.textContent = !p ? 'A name, or a pattern: release/* means all that start with release/' : h.length === 1 && h[0] === p ? 'One branch. Write release/* for all that start with release/' : h.length ? `Now: ${h.join(', ')}. Later ones too` : 'No branch has this name yet. The rule waits for it';
+  $('#ap-s').hidden = !on('ap'); $('#ch-s').hidden = !on('ch'); $('#ch-e').hidden = !on('ch') || !!checks().length;
+  const must = []; if (on('ap')) { must.push(`${n === 1 ? (on('ow') ? 'an owner of the files' : 'one other person') + ' has' : `${n} other people have`} approved it${on('ow') && n > 1 ? ', one of them an owner of the files' : ''}`); if (on('st')) must.push('nothing changed since the approval'); } if (on('ch') && checks().length) must.push(`${checks().join(', ').replace(/, ([^,]*)$/, ' and $1').toLowerCase().replace(/^./, (c) => c.toUpperCase())} passed`); if (on('co')) must.push('every comment is settled');
+  const no = [on('pu') && 'change it directly', on('fo') && 'rewrite its history', on('de') && 'delete it'].filter(Boolean), ex = $('#ex').value, name = `<span class="mono">${esc(p || 'the branch')}</span>`;
+  const html = `<h2>${must.length ? `A change goes into ${name} when` : `Any change may go into ${name}`}</h2>${must.length ? `<ol>${must.map((m) => `<li>${m}</li>`).join('')}</ol>` : ''}${no.length ? `<hr><p>Nobody can ${no.length > 1 ? `${no.slice(0, -1).join(', ')} or ${no.at(-1)}` : no[0]}${ex ? `, except ${ex === 'Maintainers' ? 'maintainers' : ex}` : ''}.</p>` : ''}${ex && !no.length ? `<hr><p>${ex} may skip this.</p>` : ''}`;
+  if (html === old) return; const was = new Set($$('#sum li').map((l) => l.textContent)); $('#sum').innerHTML = html; if (old !== null) $$('#sum li').forEach((l) => { if (!was.has(l.textContent)) l.classList.add('new'); }); old = html; }
+const f = $('#f'); f.addEventListener('input', draw); f.addEventListener('change', draw); f.addEventListener('ui:change', () => setTimeout(draw)); f.addEventListener('reset', () => setTimeout(() => { $('#checks').uiSet(['Tests', 'Code style']); draw(); }));
+f.onsubmit = (e) => { e.preventDefault(); if (!$('#pat').value.trim()) { $('#pat').setAttribute('aria-invalid', 'true'); $('#pat').focus(); setTimeout(() => { $('#bar').hidden = false; }); return; } if (on('ch') && !checks().length) { $('#ci').focus(); setTimeout(() => { $('#bar').hidden = false; }); return; } $('#pat').removeAttribute('aria-invalid'); ui.toast(`Saved. ${hits().length === 1 ? `${hits()[0]} is protected` : `${hits().length} branches are protected`}`, { kind: 'good' }); };
+/* demo states */
+if (ui.state === 'pattern') $('#pat').value = 'release/*'; if (ui.state === 'everything-off') ['ap', 'ch', 'pu', 'fo', 'de'].forEach((x) => { $(`#${x}`).checked = false; }); if (ui.state === 'not-saved') addEventListener('load', () => { $('#n').value = 2; $('#n').dispatchEvent(new Event('input', { bubbles: true })); }); draw(); addEventListener('load', draw);
+</script>
+</body>
+</html>

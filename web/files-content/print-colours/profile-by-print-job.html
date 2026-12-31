@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a profile by print job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.art{display:block;width:100%;height:auto;border-radius:2px}
+.art text{font-family:var(--font-ui)}
+.chip{display:inline-block;flex:none;width:32px;height:32px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 22%,transparent)}
+.chips{display:inline-flex;flex:none}.chips .chip:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}.chips .chip:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+@media(max-width:640px){.page{padding:14px 16px 24px}}
+.page{max-width:920px}
+h1{font-size:var(--fs-24);line-height:var(--lh-24);margin:0 0 20px;font-weight:600}
+fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}legend{font-weight:600;font-size:var(--fs-16);padding:0;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--line-press);border-radius:var(--r-md);padding:10px 12px;min-height:52px;box-sizing:border-box;cursor:pointer}
+.pick label:hover{background:var(--wash-1)}.pick label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--wash-accent)}
+.pick span{min-width:0}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center;background:var(--surface-2);border-radius:var(--r-lg);padding:22px 24px}
+.ans p{margin:0 0 14px}.ans .big{font-size:var(--fs-24);line-height:var(--lh-24);font-weight:600;margin:0 0 6px;overflow-wrap:anywhere}
+.alt{margin:16px 0 0}
+@media(max-width:700px){h1{font-size:var(--fs-20);margin-bottom:14px}.pick{grid-template-columns:1fr 1fr;gap:8px}.pick label{padding:8px 10px;gap:8px}fieldset{margin-bottom:18px}.ans{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}.ans .pic{order:-1;max-width:220px}.ans .ui-btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Where will the flyer be printed?</h1>
+<form id="f">
+<fieldset><legend>Who prints it</legend><div class="pick" id="who"></div></fieldset>
+<fieldset id="pf"><legend>On what paper</legend><div class="pick" id="pap"></div></fieldset>
+</form>
+<section class="ans" aria-live="polite" id="ans"></section>
+<p class="alt"><button class="ui-btn ui-btn--link" data-ui-dialog="named">My printer gave me a profile name</button></p>
+<p class="note">The small picture uses example colours, not the real profile.</p>
+<dialog class="ui-dialog ui-dialog--sm" id="named"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Profile from your printer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nm">Name or number they gave you</label><input class="ui-input" id="nm" autofocus aria-describedby="nh ne" autocomplete="off"><p class="ui-help" id="nh">For example FOGRA39 or GRACoL</p><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>No profile has that name. Check the spelling in their email.</span></p></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="go">Find it</button></div></dialog>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Colour sums: screen colour -> lightness, colourfulness, hue (OKLCH) and back */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+function toLch([r,g,b]){r=lin(r);g=lin(g);b=lin(b);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+ return [L,Math.hypot(A,B),(Math.atan2(B,A)*180/Math.PI+360)%360]}
+function toRgb([L,C,h]){const A=C*Math.cos(h*Math.PI/180),B=C*Math.sin(h*Math.PI/180);
+ const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(gam)}
+/* Example limits: how colourful ink can be at each hue. Invented, in the usual shape: green and blue lose most */
+const LIMIT=[[0,.225],[28,.22],[45,.185],[70,.17],[105,.18],[150,.15],[200,.12],[238,.14],[265,.15],[285,.155],[320,.18],[345,.215],[360,.225]];
+const limit=h=>{for(let i=1;i<LIMIT.length;i++)if(h<=LIMIT[i][0]){const[a,x]=LIMIT[i-1],[b,y]=LIMIT[i];return x+(y-x)*(h-a)/(b-a)}return .22};
+const PAPERS={
+ coated:{name:'Coated, gloss or silk',short:'Coated',k:1,black:.2,white:.985,tint:[.002,250]},
+ magazine:{name:'Magazine paper',short:'Magazine',k:.84,black:.25,white:.95,tint:[.008,95]},
+ uncoated:{name:'Uncoated, like office paper',short:'Uncoated',k:.7,black:.27,white:.965,tint:[.007,262]},
+ news:{name:'Newspaper',short:'Newspaper',k:.52,black:.13,white:.88,tint:[.018,88]}};
+function proof(rgb,id,paper=true){const p=PAPERS[id],[L,C,h]=toLch(rgb),max=limit(h)*p.k,c=Math.min(C,max),w=paper?p.white:1,b=paper?p.black:Math.min(p.black,.26);
+ const l=b+(w-b)*Math.max(0,(L-.15)/.85),t=paper?p.tint[0]*l:0,x=c*Math.cos(h*Math.PI/180)+t*Math.cos(p.tint[1]*Math.PI/180),y=c*Math.sin(h*Math.PI/180)+t*Math.sin(p.tint[1]*Math.PI/180);
+ return {rgb:toRgb([l,Math.hypot(x,y),(Math.atan2(y,x)*180/Math.PI+360)%360]),out:C>max+.012,loss:C>.03?Math.max(0,1-max/C):0}}
+const css=c=>`rgb(${c.join(' ')})`;
+/* The flyer. Every part is one named colour */
+const INK={
+ orange:{name:'Sale orange',rgb:[255,92,0]},green:{name:'Plant green',rgb:[0,196,84]},blue:{name:'Chair blue',rgb:[38,62,255]},pink:{name:'Cushion pink',rgb:[255,64,150]},
+ yellow:{name:'Lamp yellow',rgb:[255,208,30]},brown:{name:'Floor brown',rgb:[176,122,78]},cream:{name:'Wall cream',rgb:[255,244,226]},ink:{name:'Text black',rgb:[24,24,28]}};
+const SKY=[[70,40,190],[170,50,200],[250,70,120],[255,140,50],[255,215,90]];
+/* col(key) gives a fill; sky(i) one band of the photo on the wall */
+function flyer(col,sky,view='0 0 594 420',extra=''){const f=k=>`style="fill:${col(k)}" data-c="${k}"`;
+ return `<svg class="art" viewBox="${view}" role="img" aria-label="Flyer: Spring sale, 20% off chairs and lamps, 3 to 17 April">
+<rect width="594" height="420" ${f('cream')}/><rect x="226" y="338" width="368" height="82" ${f('brown')}/>
+<g data-c="photo">${SKY.map((_,i)=>`<rect x="262" y="${44+i*20}" width="118" height="20.5" style="fill:${sky(i)}"/>`).join('')}<circle cx="321" cy="118" r="15" style="fill:${sky(4)}"/></g>
+<rect x="258" y="40" width="126" height="108" fill="none" style="stroke:${col('ink')}" stroke-width="4"/>
+<g ${f('green')}><path d="M283 296c-6-40-26-52-42-54 2 28 14 48 42 54z"/><path d="M285 296c2-52-6-76-22-92-8 34 0 70 22 92z"/><path d="M287 296c0-46 12-66 30-78 6 32-4 62-30 78z"/><path d="M288 298c8-34 24-44 40-44-2 24-16 40-40 44z"/></g>
+<path d="M262 296h48l-7 62h-34z" ${f('ink')}/>
+<g ${f('blue')}><path d="M360 210q0-34 34-34h66q34 0 34 34v96H360z"/><rect x="340" y="246" width="40" height="104" rx="18"/><rect x="474" y="246" width="40" height="104" rx="18"/><rect x="366" y="288" width="122" height="62" rx="10"/></g>
+<path d="M356 350h10v20h-8zM488 350h10l-2 20h-8z" ${f('ink')}/>
+<rect x="392" y="222" width="66" height="60" rx="12" transform="rotate(-9 425 252)" ${f('pink')}/>
+<path d="M545 150h5v212h-5zM526 358h43v8h-43z" ${f('ink')}/><path d="M526 84h43l18 68h-79z" ${f('yellow')}/>
+<rect width="226" height="420" ${f('orange')}/>
+<g ${f('ink')}><text x="24" y="92" font-size="50" font-weight="700" letter-spacing="-1.5">Spring</text><text x="24" y="142" font-size="50" font-weight="700" letter-spacing="-1.5">sale</text><text x="24" y="196" font-size="21" font-weight="600">20% off chairs</text><text x="24" y="222" font-size="21" font-weight="600">and lamps</text><text x="24" y="360" font-size="15">3 to 17 April</text><text x="24" y="382" font-size="15">Harrow Street Homewares</text></g>${extra}</svg>`}
+const onScreen=view=>flyer(k=>css(INK[k].rgb),i=>css(SKY[i]),view);
+const inPrint=(p,paper=true,view)=>flyer(k=>css(proof(INK[k].rgb,p,paper).rgb),i=>css(proof(SKY[i],p,paper).rgb),view);
+const word=x=>x>.34?'Much duller':x>.18?'Clearly duller':x>.05?'A little duller':'Stays the same';
+
+const WHO=[['eu','Printer in Europe'],['us','Printer in North America'],['jp','Printer in Japan'],['office','Our own printer'],['web','Not printed']],PAP=[['coated','Shiny or silky'],['uncoated','Like office paper'],['magazine','Magazine'],['news','Newspaper']];
+const A={'eu-coated':'PSO Coated v3 (FOGRA51)','eu-uncoated':'PSO Uncoated v3 (FOGRA52)','eu-magazine':'PSO SC-B Paper v3 (FOGRA54)','us-coated':'GRACoL 2013 CRPC6','us-uncoated':'GRACoL 2013 Uncoated CRPC3','us-magazine':'SWOP 2013 C3 CRPC5','us-news':'SNAP 2007','jp-coated':'Japan Color 2011 Coated'};
+const NAMES={'fogra39':['Coated FOGRA39 (VIGC 300)','coated'],'fogra51':[A['eu-coated'],'coated'],'psocoated':[A['eu-coated'],'coated'],'fogra52':[A['eu-uncoated'],'uncoated'],'psouncoated':[A['eu-uncoated'],'uncoated'],'fogra54':[A['eu-magazine'],'magazine'],'gracol':[A['us-coated'],'coated'],'swop':[A['us-magazine'],'magazine'],'snap':[A['us-news'],'news'],'japancolor':[A['jp-coated'],'coated'],'srgb':['sRGB',null]};
+let own=null,used='';const radios=(n,l,v)=>l.map(([k,t])=>`<label><input class="ui-radio" type="radio" name="${n}" value="${k}" ${k===v?'checked':''}><span>${t}</span></label>`).join('');
+const S={'no-standard':['eu','news'],'not-printed':['web','coated'],office:['office','uncoated']}[ui.state]||['eu','coated'];
+$('#who').innerHTML=radios('w',WHO,S[0]);$('#pap').innerHTML=radios('p',PAP,S[1]);
+const v=n=>$(`input[name=${n}]:checked`)?.value;
+function answer(){const w=v('w'),p=v('p');if(own)return {n:own[0],why:'The one your printer named.',see:own[1]};
+ if(w==='web')return {n:'sRGB',why:'Looks right on every screen, in email and on websites.',see:null};
+ if(w==='office')return {n:'sRGB',why:'Office printers change the colours themselves. Leave the file as it is.',see:p};
+ const n=A[w+'-'+p];return n?{n,why:`The usual standard for ${PAPERS[p].short.toLowerCase()} paper in ${{eu:'Europe',us:'North America',jp:'Japan'}[w]}.`,see:p}:{ask:1,see:p}}
+function draw(){const a=answer();$('#pf').hidden=v('w')==='web'&&!own;
+ $('#ans').innerHTML=(a.ask?`<div><p class="big">Ask the printer</p><p>There is no usual profile for this paper there. Send them this question:</p><p id="qq">“Which colour profile should the PDF for our flyer have?”</p><button class="ui-btn ui-btn--primary" data-ui-copy="#qq">Copy question</button></div>`:
+ `<div><p class="ui-small ui-muted" style="margin:0 0 2px">Use this profile</p><p class="big">${a.n}</p><p>${a.why}</p><button class="ui-btn ${used===a.n?'ui-btn--done':'ui-btn--primary'}" id="use" ${used===a.n?'aria-disabled="true"':''}>${used===a.n?ui.icon('check')+'Flyer uses it':'Use for the flyer'}</button></div>`)+`<div class="pic">${a.see?inPrint(a.see):onScreen()}</div>`}
+$('#f').addEventListener('change',()=>{own=null;draw()});$('#f').onsubmit=e=>e.preventDefault();
+$('#ans').addEventListener('click',e=>{if(!e.target.closest('#use')||used===answer().n)return;const old=used;used=answer().n;draw();$('#use').focus();ui.toast('Flyer now uses '+used,{kind:'good',action:'Undo',onAction(){used=old;draw()}})});
+const bad=b=>{$('#ne').hidden=!b;$('#nm').setAttribute('aria-invalid',b)};
+$('#nm').oninput=()=>bad(false);$('#nm').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#go').click()}};
+$('#go').onclick=()=>{const t=$('#nm').value.toLowerCase().replace(/[^a-z0-9]/g,''),k=t.length>2&&Object.keys(NAMES).find(k=>t.includes(k)||k.startsWith(t));if(!k){bad(true);$('#nm').focus();return}
+ own=NAMES[k];$$('#f input').forEach(i=>i.checked=false);ui.close('named');draw()};
+draw();
+</script>
+</body>
+</html>

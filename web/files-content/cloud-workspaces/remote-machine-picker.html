@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote machine picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .mono { font-family: var(--font-mono); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: 16px 0; } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 96px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+body { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; } .wrap { width: 100%; max-width: 680px; align-content: start; padding-top: 32px; gap: 16px; }
+.box { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .box .ui-listbox { max-height: 484px; } .box .ui-option { min-height: 52px; } .box .ui-option__end { text-align: right; }
+.on { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--surface-2); min-height: 56px; position: sticky; bottom: 0; } .on p { flex: 1; min-width: 180px; } .on.is-live { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); border-top: 2px solid var(--bad); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; }
+@media (max-width: 640px) { .box .ui-listbox { max-height: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="h">Where do you want to work?</h1>
+  <div id="bad" role="alert"></div>
+  <div class="box ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find a machine or type an address" placeholder="Find a machine or type an address" autocomplete="off" spellcheck="false"></div><div class="ui-listbox" id="list" role="listbox" aria-label="Machines"></div></div>
+</main>
+<footer class="on" id="on" role="status"></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* order: used most recently first, inside three groups; the machine you are on is marked */
+let M = [
+  { g: 'Recent', i: 'cloud', n: 'online-shop, checkout-fix', a: 'Cloud workspace, medium', w: '12 minutes ago' },
+  { g: 'Recent', i: 'plug', n: 'build-01', a: 'priya@build-01.harrowstreet.example', w: 'Yesterday' },
+  { g: 'Recent', i: 'plug', n: 'shop-live-01', a: 'priya@shop-live-01.harrowstreet.example', w: '18 December', live: true },
+  { g: 'Other machines', i: 'plug', n: 'photo-archive', a: 'admin@10.2.0.14, port 2222', w: 'Never', dead: true },
+  { g: 'Other machines', i: 'box', n: 'postgres-test', a: 'Container on this computer', w: '2 December' },
+  { g: 'Other machines', i: 'cloud', n: 'billing-service, main', a: 'Cloud workspace, small, starts in 10 seconds', w: '30 November' }];
+const HERE = { g: 'This computer', i: 'laptop', n: 'This computer', a: 'Priya’s laptop', w: '' };
+if (ui.state === 'many') for (let i = 2; i <= 40; i++) M.push({ g: 'Other machines', i: 'plug', n: `shop-test-${String(i).padStart(2, '0')}`, a: `priya@shop-test-${String(i).padStart(2, '0')}.harrowstreet.example`, w: 'Never' });
+let on = HERE, busy = null, t = 0; const q = $('#q'), list = $('#list');
+const opt = (m) => `<div class="ui-option" role="option" data-n="${esc(m.n)}" aria-selected="${m === on}">${icon(m.i)}<span class="ui-two"><span>${ui.mark(m.n, q.value)}${m.live ? ' <span class="ui-badge ui-badge--bad">Live shop</span>' : ''}</span><small>${ui.mark(m.a, q.value)}</small></span><span class="ui-option__end">${busy === m ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Connecting"></span>' : m === on ? '<b>You are here</b>' : m.w}</span></div>`;
+function show() { const s = q.value.trim(), all = [...M, HERE].filter((m) => ui.matches(m.n + ' ' + m.a, s)); let g = '', h = ''; for (const m of all) { if (m.g !== g) { g = m.g; h += `<div class="ui-listbox__label">${g}</div>`; } h += opt(m); } if (s && !all.some((m) => m.n === s)) h += `${all.length ? '<div class="ui-listbox__label">New</div>' : ''}<div class="ui-option" role="option" data-new="${esc(s)}">${icon('plus')}<span class="ui-two"><span>Connect to “${esc(s)}”</span><small>${all.length ? 'As a new address' : 'No saved machine has this name'}</small></span></div>`; const top = list.scrollTop; list.innerHTML = h; list.scrollTop = top; nav?.refresh(); }
+function bar() { const b = $('#on'); b.classList.toggle('is-live', !!on.live); b.innerHTML = on === HERE ? `<p>You are working on <b>this computer</b></p>` : `<p><span class="dot"></span>You are working on <b>${esc(on.n)}</b>${on.live ? '. Customers use this machine.' : ''}</p><button class="ui-btn" id="off">Disconnect</button>`; }
+function connect(m) { if (busy) { clearTimeout(t); busy = null; } $('#bad').innerHTML = ''; if (m === on) return show(); busy = m; show(); ui.say(`Connecting to ${m.n}`); t = setTimeout(() => { busy = null; if (m.dead) { dead(m); show(); return; } on = m; m.w = 'Just now'; q.value = ''; show(); bar(); }, 1100); }
+function dead(m) { $('#bad').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(m.n)} does not answer</p><p>It may be switched off, or you are outside the office network.</p></div><button class="ui-btn ui-btn--sm" id="retry" data-n="${esc(m.n)}">Try again</button></div>`; }
+let nav = null; show(); nav = ui.listbox(q, list, { first: true, pick(o) { if (o.dataset.new) { const m = { g: 'Recent', i: 'plug', n: o.dataset.new, a: 'Added just now', w: 'Never' }; M.unshift(m); connect(m); } else connect([...M, HERE].find((m) => m.n === o.dataset.n)); } });
+q.oninput = show; document.addEventListener('click', (e) => { if (e.target.closest('#off')) { on = HERE; bar(); show(); q.focus(); } const r = e.target.closest('#retry'); if (r) { connect(M.find((m) => m.n === r.dataset.n)); q.focus(); } });
+if (ui.state === 'on-live-server') on = M[2]; if (ui.state === 'no-answer') dead(M[3]); if (ui.state === 'no-match') q.value = 'warehouse-printer'; show(); bar();
+</script>
+</body>
+</html>

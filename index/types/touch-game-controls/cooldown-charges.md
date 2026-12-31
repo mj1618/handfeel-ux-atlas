@@ -67,9 +67,11 @@ Three buttons of 76 px. Dots of 14 px.
 - console: The same, beside the picture of the button that uses it.
 - watch: Dots along the rim.
 - tablet: As on the phone, a little larger.
+- Equivalent to [Ammo counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/ammo-counter.md) in Game status displays: Shots loaded in large figures, spare ones small beside them, and a word when to reload.
 
 ## Also consider
 
 - [Cooldown as a clock wipe](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-sweep.md): After use the button goes dark, and a clock hand wipes it bright again until it is ready.
 - [Cooldown with seconds](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-number.md): The button goes dark and counts down in large figures: 1:34, 36, then 2.4 at the end.
 - [Talent grid with ranks](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/talent-grid-with-ranks.md) in Skill trees, items and game shops: Press a card to put a point in, minus to take it out. Deeper rows open after enough points.
+- Alternative to [Hotbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/hotbar.md) in Game status displays: A row of slots at the bottom. Press its number to take a thing, press again to use it.

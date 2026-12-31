@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa case list for advisers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, dl, dd, ol { margin: 0; } [hidden] { display: none !important; }
+.ui-page { padding-block: 28px 48px; } .n { font-variant-numeric: tabular-nums; } td .late { color: var(--bad); font-weight: 600; } .open { all: unset; cursor: pointer; font-weight: 500; padding: 3px 0; } .open:hover { text-decoration: underline; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); } tbody tr { cursor: pointer; }
+.d { display: grid; gap: 24px; } .d h3 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .need { display: grid; gap: 4px; } .need b { font-size: var(--fs-16); line-height: 24px; } .end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wf > span { display: none; } .wf small::before { content: attr(data-w); } .ui-toolbar .ui-control { flex: 1 1 100%; } .ui-page { padding-block: 20px 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Visa cases</h1></div></header>
+<div class="ui-figs" role="tablist" aria-label="Who has to act" id="figs"></div>
+<div id="panel" class="ui-stack"><div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a case" placeholder="Name or receipt number"></div></div>
+<div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="rem">Remind the client</button></div>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy" data-ui-select="bulk" id="tb"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Client</th><th>Waiting for</th><th>Step</th><th>Receipt number</th><th class="is-num">Next date</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="ui-empty" id="none" hidden><h3 id="nt"></h3><p id="np"></p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all cases</button></div></div></div>
+<p class="end">Averland is an invented country. Its times and rules are examples.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dn"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dn"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body d" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="da"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), ISO = d => d.slice(0, 10), T = '2026-12-28';
+// name, visa, who has to act (us, client, office), step 0-4, what for, date, what the date is, receipt number
+const D = [
+  ['Tomasz Wieczorek', 'Work visa', 'us', 2, 'Answer the office’s question on salary', '2026-12-24', 'Answer was due', 'AVL 2611 33582'],
+  ['Priya Raghunathan', 'Visitor visa', 'client', 2, 'Bank statements, last 3 months', '2027-01-11', 'Answer due', 'AVL 2612 40718'],
+  ['Amara Okonkwo-Fitzgerald', 'Work visa', 'us', 0, 'Check the form and send it', '2026-12-31', 'Work starts 1 February', ''],
+  ['Daniel Hsu', 'Work visa, extension', 'client', 0, 'Signed contract', '2027-01-08', 'Visa runs out', ''],
+  ['Leila Haddad', 'Family visa', 'office', 2, 'Checks', '2027-01-15', 'Usually decided by', 'AVL 2611 29047'],
+  ['Marek Novotny', 'Work visa', 'office', 1, 'Interview', '2027-01-14', 'Interview, 9:20 am', 'AVL 2612 41265'],
+  ['Sofia Lindqvist', 'Student visa', 'client', 0, 'New photo, the last one was refused', '2027-01-20', 'Course starts 1 March', ''],
+  ['Rohan Mehta', 'Work visa', 'office', 2, 'Checks', '2026-12-18', 'Usually decided by', 'AVL 2610 22816'],
+  ['Grace Tuilagi', 'Family visa', 'office', 2, 'Checks', '2027-01-22', 'Usually decided by', 'AVL 2612 38090'],
+  ['Yusuf Demir', 'Visitor visa', 'office', 1, 'Interview', '2027-01-18', 'Interview, 10:20 am', 'AVL 2612 42003'],
+  ['Hannah Becker', 'Work visa', 'us', 3, 'Tell the client: granted', '2026-12-28', 'Decided today', 'AVL 2610 19774'],
+  ['Chen Wei', 'Student visa', 'office', 2, 'Checks', '2027-02-02', 'Usually decided by', 'AVL 2612 41950'] ].map((r, i) => ({ i, n: r[0], v: r[1], w: r[2], s: r[3], f: r[4], d: r[5], dl: r[6], r: r[7] }));
+const WHO = { us: 'Us', client: 'Client', office: 'Office' }, STEP = ['Preparing', 'Interview', 'Checks', 'Decision', 'Finished']; let tab = 'us', all, cur;
+const day = s => { const d = ui.date.fromIso(s); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+function figs() { const c = k => all.filter(x => x.s < 4 && (k === 'all' || x.w === k)).length; $('figs').innerHTML = [['us', 'Waiting for us'], ['client', 'Waiting for the client'], ['office', 'With the office'], ['all', 'All open cases']].map(f => `<button class="ui-fig" role="tab" aria-controls="panel" data-value="${f[0]}" aria-selected="${f[0] === tab}" tabindex="${f[0] === tab ? 0 : -1}"><b>${c(f[0])}</b><span>${f[1]}</span></button>`).join(''); }
+const shown = () => { const q = $('q').value; return all.filter(x => x.s < 4 && (q.trim() || tab === 'all' || x.w === tab) && ui.matches(`${x.n} ${x.r} ${x.r.replace(/ /g, '')}`, q)).sort((a, b) => a.d < b.d ? -1 : 1); };
+function rows() { const l = shown(), q = $('q').value.trim(); $('rows').innerHTML = l.map(x => `<tr data-i="${x.i}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${x.n}"></td><td data-m="title"><span class="ui-two"><span><button class="open" type="button">${ui.mark(x.n, q)}</button></span><small>${x.v}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap wf"><span>${WHO[x.w]}</span><small data-w="${WHO[x.w]}: ">${x.f}</small></span></td><td>${STEP[x.s]}</td><td class="n">${x.r ? ui.mark(x.r, q) : '<span class="ui-muted">Not sent yet</span>'}</td><td class="is-num" data-m="end"><span class="ui-two"><span${x.d < T ? ' class="late"' : ''}>${day(x.d)}</span><small>${x.dl}</small></span></td></tr>`).join('');
+  $('tb').parentElement.hidden = !l.length; $('none').hidden = !!l.length; if (!l.length) { $('nt').textContent = q ? `No case with “${q}”` : { us: 'Nothing waits for you', client: 'No client has to act', office: 'No case is with the office', all: 'No open cases' }[tab]; $('np').textContent = q ? 'Searched all open cases by name and receipt number.' : 'New work turns up here by itself.'; } $('bulk').hidden = true; }
+$('figs').addEventListener('ui:change', e => { tab = e.detail.value; $('q').value = ''; rows(); }); $('q').oninput = rows; $('clr').onclick = () => { tab = 'all'; $('q').value = ''; figs(); rows(); $('q').focus(); };
+$('rows').onclick = e => { if (e.target.closest('.is-check')) return; const r = e.target.closest('tr'); if (r) show(+r.dataset.i, r.querySelector('.open')); };
+const ACT = { us: x => x.s === 3 ? 'Tell the client' : x.s === 0 ? 'Mark as sent' : 'Mark as answered', client: () => 'Remind the client', office: () => 'Ask the office' };
+function show(i, by) { const x = cur = all.find(y => y.i === i); $('dn').textContent = x.n; const last = { us: 'We have to act', client: 'The client has to act', office: 'The office has it' }[x.w];
+  $('db').innerHTML = `<div class="need"><p class="ui-muted">${last}</p><b>${x.f}</b><p${x.d < T ? ' class="ui-error"' : ''}>${x.dl} ${day(x.d)}</p></div><div><h3>Steps</h3><ol class="ui-timeline">${STEP.slice(0, 4).map((s, k) => `<li class="${k < x.s ? 'is-done' : k === x.s ? 'is-now' : 'is-next'}">${k === x.s ? `<b>${s}</b>` : `<span>${s}</span>`}</li>`).join('')}</ol></div><div><h3>Numbers</h3><dl class="ui-dl ui-dl--rows"><div><dt>Receipt number</dt><dd class="n">${x.r || 'After sending'}</dd></div><div><dt>Visa</dt><dd>${x.v}</dd></div></dl></div>`; $('da').textContent = ACT[x.w](x); ui.open('dr', by); }
+$('da').onclick = () => { const x = cur, was = { ...x }; ui.close('dr'); if (x.w !== 'us') return ui.toast(x.w === 'client' ? `Reminder sent to ${x.n}` : 'Question sent to the office'); if (x.s === 3) x.s = 4; else { if (!x.s) { x.r = 'AVL 2612 43118'; x.s = 1; x.f = 'Interview'; } else x.f = 'Checks'; x.w = 'office'; x.d = '2027-01-19'; x.dl = 'Usually decided by'; } const t = x.s === 4 ? `${x.n} told. Case closed` : `${x.n} is now with the office`; figs(); rows(); ui.toast(t, { action: 'Undo', onAction() { Object.assign(x, was); figs(); rows(); } }); };
+$('rem').onclick = () => { const l = [...$('rows').querySelectorAll('tr')].filter(r => r.querySelector('input').checked).map(r => all.find(x => x.i === +r.dataset.i)), c = l.filter(x => x.w === 'client'); rows(); ui.toast(c.length ? `${c.length === 1 ? 'Reminder' : c.length + ' reminders'} sent${l.length > c.length ? `. ${l.length - c.length} skipped: not waiting for the client` : ''}` : 'Nothing sent. None of these waits for the client'); };
+document.addEventListener('ui:state', () => { const s = ui.state; all = D.map(x => ({ ...x })); if (s === 'nothing-for-us') all = all.filter(x => x.w !== 'us'); tab = { 'waiting-for-client': 'client', 'all-cases': 'all' }[s] || 'us'; $('q').value = s === 'nothing-found' ? 'AVL 9999' : ''; figs(); rows(); if (s === 'case-open') setTimeout(() => show(1)); });
+</script>
+</body>
+</html>

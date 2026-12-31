@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client checks a claim line by line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  html { --bar-bottom: 80px; } @media (max-width: 720px) { html { --bar-bottom: 132px; } } .page { max-width: 1000px; margin-inline: auto; gap: 24px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .lead { color: var(--text-muted); margin-top: 4px; }
+  .ls { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .ls > li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 210px; gap: 8px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; } .ls b { font-weight: var(--fw-medium); } .ls small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .am { text-align: right; } .am s { display: block; color: var(--text-muted); font-size: var(--fs-13); } .do { display: flex; gap: 6px; justify-content: flex-end; }
+  .ok { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; } .low { grid-column: 1 / -1; display: grid; gap: 16px; grid-template-columns: 130px minmax(0, 1fr); padding: 16px; background: var(--surface-2); border-radius: var(--r-lg); } .low .ui-field:nth-child(3), .low .acts { grid-column: 1 / -1; } .acts { display: flex; gap: 8px; } .why { grid-column: 1 / -1; font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 2; } .end .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .end .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 720px) { .ls > li { grid-template-columns: minmax(0, 1fr) auto; } .do { grid-column: 1 / -1; justify-content: flex-start; } .do .ui-btn:not(.ui-btn--ghost) { flex: 1; } .low { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn, .end .btns, .end .btns .ui-btn { flex: 1 1 auto; } .end { margin-inline: -16px; padding-inline: 16px; } .end .big { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <ul class="ls" id="ls" aria-label="Lines of the claim"></ul>
+  <p class="ui-small ui-muted" id="note">Example data, not legal advice.</p>
+  <div class="end" id="end" data-ui-foot><div><p class="ui-small ui-muted" id="left"></p><p class="big" id="big" aria-live="polite"></p></div><div class="btns"><button class="ui-btn ui-btn--lg" id="rest">Agree to the rest</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send answer</button></div></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const L = [['Walls and ceilings', 38000, 60, 90, 'Rooms 1 to 4 closed on 18 December'], ['Electrical', 34500, 40, 70, 'Cables in, inspected on 16 December'], ['Plumbing and gases', 29500, 50, 80, 'Pipes in, pressure test on 22 December'], ['Joinery and benches', 42000, 0, 25, 'Benches built in the workshop, not on site yet'], ['Extra power points, room 3', 1480, 0, 100, 'Variation 1, you signed it on 2 December'], ['Lead-lined wall for the X-ray', 6200, 0, 50, 'Variation 2, you signed it on 9 December']].map(([n, v, b, d, p]) => ({ n, v, b, d, p, a: null, why: '', note: '' }));
+  const WHY = ['Not done yet', 'Needs to be put right', 'Not what was agreed', 'Not on site yet'], amt = (r, d = r.d) => r.v * (d - r.b) / 100; let open = -1, sent = false, tried = false; const s = ui.state;
+  if (s === 'one-lowered' || s === 'sent') { L.forEach((r) => { r.a = r.d; }); Object.assign(L[3], { a: 10, why: WHY[3], note: 'We saw the benches in the workshop. The rest when they are fixed here.' }); if (s === 'sent') sent = true; else L[4].a = L[5].a = null; }
+  if (s === 'all-agreed') L.forEach((r) => { r.a = r.d; }); if (s === 'reason-missing') { open = 3; tried = true; }
+  const NET = 0.95, net = (x) => Math.round(x * NET * 100) / 100, claim = net(L.reduce((t, r) => t + amt(r), 0)), agreed = () => net(L.reduce((t, r) => t + (r.a === null ? 0 : amt(r, r.a)), 0));
+  const form = (r, i) => `<form class="low" data-low="${i}" novalidate><div class="ui-field"><label class="ui-label" for="pc">Done so far</label><div class="ui-control"><input class="ui-input ui-input--num" id="pc" inputmode="decimal" autocomplete="off" value="${r.a ?? ''}" aria-describedby="pc-e" placeholder="${r.d}"><span class="ui-control__affix">%</span></div></div><div class="ui-field"><label class="ui-label" for="why">Why less?</label><span class="ui-select"><select id="why" aria-describedby="pc-e"><option value="">Choose a reason</option>${WHY.map((w) => `<option${r.why === w ? ' selected' : ''}>${w}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="nt">What must happen first <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nt" autocomplete="off" value="${esc(r.note)}"></div><p class="ui-error" id="pc-e" style="grid-column:1/-1" hidden>${ui.icon('alert', 'sm')}<span></span></p><div class="acts"><button class="ui-btn ui-btn--primary">Save lower amount</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  function draw() {
+    const todo = L.filter((r) => r.a === null).length, low = L.filter((r) => r.a !== null && r.a < r.d).length, sum = agreed();
+    $('h').textContent = sent ? `You agreed to pay ${money(sum)}` : `Pell and Rowe claim ${money(claim)}`; $('lead').textContent = sent ? `Pell and Rowe have your answer${low ? ' and your reasons' : ''}. Payment is due by 28 January.` : 'Claim 4 for the Marlow Dental fit-out, after 5% retention and without GST. Answer by Thursday 14 January, or the full sum is due.';
+    $('ls').innerHTML = L.map((r, i) => { const is = r.a === null ? '' : r.a < r.d ? 'low' : 'ok'; return `<li data-i="${i}"><div><b>${r.n}</b><small>${r.b}% before, ${r.d}% now. ${r.p}</small></div><div class="am ui-num">${is === 'low' ? `<s><span class="ui-sr">Claimed </span>${money(amt(r))}</s>` : ''}${money(amt(r, is ? r.a : r.d))}</div><div class="do">${sent ? `<span class="ok">${is === 'low' ? 'Lowered' : `${ui.icon('check', 'sm')}Agreed`}</span>` : open === i ? '' : is ? `<span class="ok">${is === 'low' ? `<b>Lowered to ${r.a}%</b>` : `${ui.icon('check', 'sm')}Agreed`}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo aria-label="Change ${r.n}">Change</button>` : `<button class="ui-btn" data-ok aria-label="Agree: ${r.n}">Agree</button><button class="ui-btn" data-less aria-label="Pay less for ${r.n}">Pay less</button>`}</div>${open === i ? form(r, i) : is === 'low' ? `<p class="why"><b>${r.why}.</b> ${esc(r.note)}</p>` : ''}</li>`; }).join('');
+    $('end').hidden = sent; $('left').textContent = todo ? `${todo} of ${L.length} lines to answer. Agreed so far, after 5% retention` : low ? `You pay less for ${low} ${low === 1 ? 'line' : 'lines'}. Agreed, after 5% retention` : 'All agreed, after 5% retention'; $('big').textContent = money(sum); $('rest').hidden = !todo; $('rest').textContent = todo === L.length ? 'Agree to all' : `Agree to the other ${todo}`; $('send').classList.toggle('ui-btn--primary', !todo);
+  }
+  const err = (t, id) => { $('pc-e').hidden = false; $('pc-e').querySelector('span').textContent = t; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); }, line = (i) => $('ls').children[i];
+  const next = (i) => { const j = L.findIndex((r, k) => k > i && r.a === null); j >= 0 ? line(j).querySelector('[data-ok]').focus() : $(L.some((r) => r.a === null) ? 'rest' : 'send').focus(); };
+  $('ls').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('li').dataset.i, d = b.dataset;
+    if ('ok' in d) { L[i].a = L[i].d; draw(); ui.settle(line(i)); next(i); } if ('less' in d) { open = i; draw(); $('pc').focus(); } if ('undo' in d) { if (L[i].a < L[i].d) { open = i; draw(); $('pc').focus(); } else { L[i].a = null; draw(); line(i).querySelector('[data-ok]').focus(); } } if ('cancel' in d) { open = -1; draw(); line(i).querySelector('.do button').focus(); } });
+  $('ls').addEventListener('submit', (e) => { e.preventDefault(); const i = +e.target.dataset.low, r = L[i], n = parseFloat($('pc').value), why = $('why').value; ['pc', 'why'].forEach((x) => $(x).removeAttribute('aria-invalid'));
+    if (Number.isNaN(n) || n < r.b || n > r.d) return err(`Write a figure from ${r.b} to ${r.d}, the share that was claimed.`, 'pc'); if (n < r.d && !why) return err('Choose a reason. Without one the full amount can fall due.', 'why');
+    Object.assign(r, { a: n, why: n < r.d ? why : '', note: $('nt').value.trim() }); open = -1; draw(); next(i); });
+  $('rest').addEventListener('click', () => { const old = L.map((r) => r.a), n = L.filter((r) => r.a === null).length; open = -1; L.forEach((r) => { if (r.a === null) r.a = r.d; }); draw(); $('send').focus(); ui.settle($('end')); ui.toast(`Agreed to ${n} ${n === 1 ? 'line' : 'lines'}`, { action: 'Undo', onAction() { L.forEach((r, k) => { r.a = old[k]; }); draw(); } }); });
+  $('send').addEventListener('click', () => { const i = L.findIndex((r) => r.a === null); if (i >= 0) { ui.toast('Answer every line first', { kind: 'warn' }); line(i).scrollIntoView({ block: 'center' }); return (line(i).querySelector('[data-ok]') || $('pc')).focus(); } sent = true; draw(); scrollTo(0, 0); $('h').focus(); });
+  draw(); if (tried) { $('pc').value = 10; err('Choose a reason. Without one the full amount can fall due.', 'why'); }
+});
+</script>
+</body>
+</html>

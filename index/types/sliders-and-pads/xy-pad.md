@@ -78,3 +78,4 @@ Photo on top, 210 px at most, then the pad over nearly the whole width, then the
 - [Fill slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/fill-slider.md): A tall bar you fill up or down with your finger, for light or sound.
 - Alternative to [Nine-position picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/nine-position-picker.md): Pick one of nine places: corners, edges or the middle.
 - Alternative to [Triangle mix pad](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads/triangle-mix-pad.md): Drag a point between three corners to share 100% among them.
+- Alternative to [Drag the curves](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/drag-the-curves.md) in Synthesisers and sound effects: The wave, the filter and the course of the note are pictures. Pull their points instead of turning knobs.

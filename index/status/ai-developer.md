@@ -359,7 +359,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Access policy editor `access-policy-editor` | screen | 21 | built | `permissions` | 1 of 4 | Who may do what to which thing |
 | Zoom from summary to detail `answer-zoom` | component | 21 | reviewed | `pinch-to-fold-summary` | 0 of 3 | Slide between one line and the full story |
 | Branches and tags list `branch-list` | screen | 21 | built | `code-history-and-branches` | 1 of 3 | Which branches live, which can go |
-| Cloud workspace launcher `cloud-workspace-launcher` | screen | 21 | mapped |  | 0 of 2 | Start, stop and size a ready work machine |
+| Cloud workspace launcher `cloud-workspace-launcher` | screen | 21 | built | `cloud-workspaces` | 3 of 3 | Start, stop and size a ready work machine |
 | Code that changes step by step `code-step-story` | component | 21 | reviewed | `code-blocks` `docs-pages` | 2 of 2 | Explain code by showing how it grows |
 | Code coverage `coverage-view` | screen | 21 | mapped |  | 0 of 3 | Which lines no test touched |
 | Data quality monitor `data-freshness-monitor` | screen | 21 | built | `data-catalogues` | 1 of 4 | Late, missing or odd data before people notice |
@@ -370,17 +370,17 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Page inspector `element-inspector` | screen | 21 | built | `browser-dev-tools` | 1 of 4 | The page as a tree, with styles and sizes |
 | Trail before an error `event-breadcrumbs` | component | 21 | built | `error-tracking` | 1 of 3 | What someone did just before it broke |
 | Extension on a page `extension-page-overlay` | component | 21 | mapped |  | 0 of 3 | What an add-on shows inside another site |
-| Firewall rules `firewall-rules` | screen | 21 | mapped |  | 0 of 2 | Who may reach what, in order |
+| Firewall rules `firewall-rules` | screen | 21 | built | `firewall-and-bot-rules` | 4 of 4 | Who may reach what, in order |
 | Function editor in the browser `function-editor` | screen | 21 | built | `code-editors` | 1 of 3 | Small code that runs on an event, with a test |
 | Labelling queue `labelling-queue` | screen | 21 | built | `image-labelling` | 1 of 1 | Next task with keys, guide and progress |
 | AI model on this device `local-model-download` | component | 21 | mapped |  | 0 of 2 | Fetch a model, see its size, and ask it offline |
 | Migration list `migration-list` | screen | 21 | mapped |  | 0 of 0 | Applied and waiting changes in order |
-| New project form `new-repository` | flow | 21 | mapped |  | 0 of 3 | Name, who can see it and what it starts with |
+| New project form `new-repository` | flow | 21 | built | `repository-settings` | 3 of 3 | Name, who can see it and what it starts with |
 | Risky command guard `paste-guard` | component | 21 | mapped |  | 0 of 2 | Stop a harmful or many-line paste before it runs |
 | Go to and peek at a definition `peek-definition` | component | 21 | built | `code-navigation` | 1 of 3 | Look at the source of a name without losing your place |
 | Quality score list `quality-score-list` | component | 21 | built | `data-catalogues` | 1 of 1 | Check rows one by one |
 | Query fields `query-parameters` | component | 21 | built | `code-editors` | 1 of 3 | Values readers can change without touching the query |
-| SSH keys `ssh-keys` | screen | 21 | mapped |  | 0 of 1 | Which computers may connect, and remove one |
+| SSH keys `ssh-keys` | screen | 21 | built | `cloud-workspaces` | 2 of 2 | Which computers may connect, and remove one |
 | Input and output of a step `step-data-panes` | layout | 21 | built | `automation-steps` | 1 of 3 | Data in, settings, data out side by side |
 | Send a review `submit-review` | component | 21 | built | `code-reviews` | 1 of 3 | One verdict and note for all remarks |
 | Delivery figures of a team `team-delivery-metrics` | screen | 21 | built | `turnaround-reports` | 1 of 3 | How often and how safely changes go live |
@@ -390,12 +390,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Node graph for AI media `ai-media-node-graph` | screen | 20 | mapped |  | 0 of 2 | Wire models, prompts and pictures into a repeatable recipe |
 | Security alert triage `alert-triage` | screen | 20 | built | `triage-queues` | 0 of 0 | Alert, facts, then close or raise |
 | Block coding `block-coding` | screen | 20 | mapped |  | 0 of 3 | Build a program from pieces that fit together |
-| Bot traffic view `bot-traffic` | screen | 20 | mapped |  | 0 of 0 | Share of robots, and rules to block |
-| Branch protection rules `branch-protection` | screen | 20 | mapped |  | 0 of 2 | What must be true before a change may go in |
+| Bot traffic view `bot-traffic` | screen | 20 | built | `firewall-and-bot-rules` | 2 of 2 | Share of robots, and rules to block |
+| Branch protection rules `branch-protection` | screen | 20 | built | `repository-settings` | 2 of 2 | What must be true before a change may go in |
 | Status badge for a readme `build-badge` | element | 20 | mapped |  | 0 of 2 | Small picture with build state or version |
 | Cache purge and rules `cdn-cache` | screen | 20 | built | `storage-and-backups` | 1 of 1 | Clear by path and see the hit rate |
 | Code minimap `code-minimap` | component | 20 | built | `code-navigation` | 1 of 2 | Tiny picture of the file with marks to jump to |
-| Code owners and reviewers `code-owners` | component | 20 | mapped |  | 0 of 2 | Who must look at which files |
+| Code owners and reviewers `code-owners` | component | 20 | built | `repository-settings` | 2 of 2 | Who must look at which files |
 | Column masking rules `column-masking-rules` | component | 20 | built | `permissions` | 1 of 1 | Who sees full, part or none |
 | Commit page `commit-page` | page | 20 | built | `code-history-and-branches` | 1 of 2 | One change with its message and files |
 | Connection colour label `connection-colour-label` | element | 20 | mapped |  | 0 of 0 | Colour that says live or test |
@@ -448,7 +448,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Performance recording `performance-recording` | screen | 19 | mapped |  | 0 of 2 | Lanes of work over time, to find the slow part |
 | Pipeline editor `pipeline-editor` | screen | 19 | mapped |  | 0 of 2 | Write build steps and see if they are right |
 | Plug-in panel `plugin-panel` | component | 19 | mapped |  | 0 of 3 | An outside tool in a frame of the host |
-| Remote machine picker `remote-connection-picker` | component | 19 | mapped |  | 0 of 2 | Choose which machine to work on |
+| Remote machine picker `remote-connection-picker` | component | 19 | built | `cloud-workspaces` | 2 of 2 | Choose which machine to work on |
 | Start a run with values `run-pipeline-form` | flow | 19 | mapped |  | 0 of 2 | Choose branch and values, then run |
 | Schema compare `schema-compare` | screen | 19 | mapped |  | 0 of 0 | Differences of two databases with a script |
 | Leaked keys list `secret-scan-results` | screen | 19 | mapped |  | 0 of 1 | Keys found where they should not be, and what to do |

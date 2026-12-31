@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rope stabiliser (lazy brush)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 72px; flex-wrap: wrap; gap: 12px 24px; }
+  .sheet { position: relative; min-width: 0; }
+  .art { display: block; width: 100%; height: 520px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dots { display: flex; gap: 2px; }
+  .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .dot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-press); }
+  .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); }
+    .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .ed__top { padding: 8px 8px 8px 16px; } .ed__foot { padding: 12px 16px; }
+    .art { height: min(560px, 64vh); }
+  }
+  @media (max-width: 639px), (pointer: coarse) { .dot { width: 44px; height: 44px; } .dot::before { width: 26px; height: 26px; } }
+  .rope { flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 4.2em; align-items: center; gap: 16px; }
+  .rope label { font-weight: var(--fw-strong); } .rope output { text-align: right; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Rope stabiliser (lazy brush)</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+  <div class="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet to draw on" aria-describedby="keys"></canvas></div>
+  <footer class="ed__foot">
+    <div class="rope"><label for="len">Rope length</label><input class="ui-range" type="range" id="len" min="0" max="120" step="5"><output class="ui-num" id="val"></output></div>
+  </footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pointer, with Shift faster. The brush follows when the rope is tight. Space puts the brush down and lifts it.</p>
+</main>
+<script>
+/* ---- a small sheet to draw on: strokes are lists of points, so they can be drawn again at any size, mirrored or turned ---- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+/* The sheet is paper in every theme, so ink and guides keep their colours. */
+const tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, PAPER = [252, 250, 246], GUIDE = [0, 104, 160], HAND = [150, 143, 134], WARM = [196, 74, 40];
+const INK = { Black: [40, 38, 36], Green: [62, 108, 78], Clay: [178, 92, 62], Blue: [44, 92, 132], Yellow: [222, 164, 58] };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/* A soft curve through a few points. Used for the drawings that are already there. */
+function curve(list, step = 3) {
+  const p = list.map(([x, y]) => ({ x, y })), out = []; if (p.length < 2) return p; const at = (i) => p[clamp(i, 0, p.length - 1)];
+  for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [at(i - 1), p[i], p[i + 1], at(i + 2)], n = Math.max(2, Math.round(dist(b, c) / step));
+    for (let j = 0; j < n; j++) { const t = j / n, h = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); out.push({ x: h('x'), y: h('y') }); } }
+  out.push(p.at(-1)); return out;
+}
+/* Thinner where a stroke starts and ends, as a brush pen does. */
+const taper = (pts, w, a = 0.35) => pts.map((p, i) => ({ ...p, w: w * (a + (1 - a) * Math.min(1, Math.sin(Math.PI * clamp((i + 1) / (pts.length + 1), 0, 1)) * 1.6)) }));
+const line = (list, ink = 'Black', w = 3, a) => ({ ink, pts: taper(curve(list), w, a) });
+const area = (list, ink, a = 1) => ({ ink, area: true, a, pts: curve([...list, list[0]]) });
+const poly = (list, ink, a = 1) => ({ ink, area: true, a, pts: list.map(([x, y]) => ({ x, y })) });
+const turnAt = (x, y, ang) => (u, v) => [x + Math.cos(ang) * u - Math.sin(ang) * v, y + Math.sin(ang) * u + Math.cos(ang) * v];
+/* A leaf from its foot (x, y), as a tinted shape, an outline and a middle line. */
+function leaf(x, y, deg, len, wide, w = 2.6, ink = 'Green') {
+  const T = turnAt(x, y, deg * Math.PI / 180), side = (s) => [[0, 0], [len * 0.22, s * wide * 0.42], [len * 0.52, s * wide * 0.5], [len * 0.82, s * wide * 0.26], [len, 0]].map(([u, v]) => T(u, v));
+  return [area([...side(-1), ...side(1).reverse().slice(1, -1)], ink, 0.26), line(side(-1), 'Black', w), line(side(1), 'Black', w), line([T(0, 0), T(len * 0.45, wide * 0.02), T(len * 0.86, 0)], 'Black', w * 0.7)];
+}
+/* o: box [w, h] that must be in view, back(ctx) under the ink, over(ctx) above it, grab(point, event) for handles, start / draw / stop to change what a stroke does */
+function sheet(o) {
+  const art = $('#art'), g = art.getContext('2d'), base = document.createElement('canvas'), b = base.getContext('2d');
+  const P = { art, items: [], ahead: [], live: null, pen: null, ink: 'Black', w: 4, fingers: new Map(), m: [1, 0, 0, 1, 0, 0], W: 1, H: 1, keys: false };
+  let dpr = 1, raf = 0, dirty = true, held = null;
+  const put = (c) => { const m = P.m; c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }; P.k = () => Math.hypot(P.m[0], P.m[1]);
+  P.toScreen = (p, m = P.m) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+  P.toSheet = (p, m = P.m) => { const d = m[0] * m[3] - m[1] * m[2], x = p.x - m[4], y = p.y - m[5]; return { x: (m[3] * x - m[2] * y) / d, y: (m[0] * y - m[1] * x) / d }; };
+  P.fit = () => { const k = Math.min(P.W / o.box[0], P.H / o.box[1]); return [k, 0, 0, k, (P.W - o.box[0] * k) / 2, (P.H - o.box[1] * k) / 2]; };
+  P.path = (c, s, m) => {
+    const go = () => { const p = s.pts; if (!p.length) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = tone(s.rgb || INK[s.ink], s.a ?? 1);
+      if (s.area) { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.fill(); return; }
+      if (p.length === 1) { c.beginPath(); c.arc(p[0].x, p[0].y, (p[0].w || P.w) / 2, 0, TAU); c.fill(); return; }
+      let w = -1; for (let i = 1; i < p.length; i++) { const v = Math.max(0.4, Math.round(((p[i].w || P.w) + (p[i - 1].w || P.w)) * 2) / 4); if (v !== w) { if (w > 0) c.stroke(); w = v; c.lineWidth = v; c.beginPath(); c.moveTo(p[i - 1].x, p[i - 1].y); } c.lineTo(p[i].x, p[i].y); } c.stroke(); };
+    for (const t of m || s.copies || [null]) { c.save(); if (t) c.transform(...t); go(); c.restore(); }
+  };
+  const paint = () => {
+    raf = 0; if (!P.W) return;
+    if (dirty) { dirty = false; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, base.width, base.height); put(b); o.back?.(b); P.items.forEach((s) => (o.item || P.path)(b, s)); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.drawImage(base, 0, 0); put(g); if (P.live) (o.item || P.path)(g, P.live); o.over?.(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); o.top?.(g);
+    $('#undo').disabled = !P.items.length; $('#redo').disabled = !P.ahead.length; $('#clear').disabled = !P.items.length;
+  };
+  P.ask = (all) => { if (all) dirty = true; if (!raf) raf = requestAnimationFrame(paint); };
+  P.size = () => { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); P.W = r.width; P.H = r.height; base.width = art.width = Math.round(r.width * dpr); base.height = art.height = Math.round(r.height * dpr); P.m = P.fit(); o.sized?.(); P.ask(true); };
+  P.set = (list) => { P.items = list; P.ahead = []; P.live = null; P.ask(true); };
+  const spot = (e) => { const r = art.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* a quick hand makes a thinner line; a stylus says how hard it is pressed */
+  let wide = 0; const width = (p, last, e) => { const want = e?.pointerType === 'pen' && e.pressure ? 0.4 + e.pressure : last ? clamp(1.12 - dist(p, last) * P.k() / 60, 0.55, 1.12) : 0.7; wide = last ? wide + (want - wide) * 0.25 : want; return P.w * wide; };
+  P.begin = (p, e) => { P.live = { ink: P.ink, rgb: P.rgb, pts: [{ ...p, w: width(p, null, e) }], ...(o.start?.(p, e) || {}) }; P.ahead = []; P.ask(); };
+  P.go = (p, e) => { if (!P.live) return; if (o.draw) o.draw(P.live, p, e, width); else { const a = P.live.pts.at(-1); if (dist(a, p) * P.k() > 1.2) P.live.pts.push({ ...p, w: width(p, a, e) }); } P.ask(); };
+  P.end = () => { if (!P.live) return; const s = P.live; P.live = null; if (o.stop?.(s) !== false) { P.items.push(s); if (!dirty) { put(b); (o.item || P.path)(b, s); } } P.ask(); o.changed?.(); };
+  art.addEventListener('pointerdown', (e) => { if (e.button) return; const s = spot(e); P.keys = false; P.fingers.set(e.pointerId, s); art.setPointerCapture(e.pointerId);
+    if (P.fingers.size > 1) { if (o.two) { P.live = null; held = null; o.two('start'); } return; }
+    P.pen = P.toSheet(s); held = o.grab?.(s, e) || null; if (!held) P.begin(P.pen, e); P.ask(); });
+  art.addEventListener('pointermove', (e) => { const s = spot(e); if (P.fingers.has(e.pointerId)) P.fingers.set(e.pointerId, s); if (P.fingers.size > 1) { o.two?.('move'); return; }
+    if (held) { P.pen = P.toSheet(s); held.move(s, e); P.ask(); return; }
+    if (P.live && !P.keys) { const all = e.getCoalescedEvents?.() || []; (all.length ? all : [e]).forEach((x) => { P.pen = P.toSheet(spot(x)); P.go(P.pen, x); }); } else if (e.pointerType !== 'touch') { P.keys = false; P.pen = P.toSheet(s); o.hover?.(P.pen, s); art.style.cursor = o.cursor?.(s) || ''; P.ask(); } });
+  const lift = (e) => { const many = P.fingers.size > 1; P.fingers.delete(e.pointerId); if (many) { if (P.fingers.size < 2) o.two?.('end'); return; } if (held) { held.up?.(); held = null; } else if (!P.keys) P.end(); if (e.pointerType === 'touch') { P.pen = null; o.gone?.(); } P.ask(); };
+  art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { if (!P.live && !held) { P.pen = null; o.gone?.(); P.ask(); } });
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (o.key?.(e)) { e.preventDefault(); P.ask(); return; } const d = WAY[e.key];
+    if (d) { e.preventDefault(); const n = e.shiftKey ? 20 : 6, s = P.toScreen(P.pen || P.toSheet({ x: P.W / 2, y: P.H / 2 })), q = P.toSheet({ x: clamp(s.x + d[0] * n, 0, P.W), y: clamp(s.y + d[1] * n, 0, P.H) }); P.pen = q; P.keys = true; if (P.live) P.go(q); else o.hover?.(q, P.toScreen(q)); P.ask(); }
+    if (e.key === ' ') { e.preventDefault(); P.keys = true; P.pen ||= P.toSheet({ x: P.W / 2, y: P.H / 2 }); if (P.live) { P.end(); ui.say('Pen up'); } else { P.begin(P.pen); ui.say('Pen down'); } } });
+  art.addEventListener('blur', () => { if (P.keys) { P.end(); P.keys = false; P.pen = null; P.ask(); } });
+  P.dot = (c) => { if (!P.keys || !P.pen) return; const s = P.toScreen(P.pen); c.beginPath(); c.arc(s.x, s.y, 7, 0, TAU); c.lineWidth = 2; c.strokeStyle = tone(GUIDE); c.stroke(); };
+  $('#undo').onclick = () => { if (P.live) return; const s = P.items.pop(); if (s) { P.ahead.push(s); P.ask(true); o.changed?.(); } }; $('#redo').onclick = () => { const s = P.ahead.pop(); if (s) { P.items.push(s); P.ask(true); o.changed?.(); } };
+  $('#clear').onclick = () => { const was = P.items; P.set([]); o.changed?.(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { P.set([...was, ...P.items]); o.changed?.(); } }); };
+  new ResizeObserver(P.size).observe(art); return P;
+}
+/* a round handle that keeps its size on the screen */
+const knob = (c, p, on, r = 9) => { c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fillStyle = tone(on ? GUIDE : [255, 255, 255]); c.fill(); c.lineWidth = 2.5; c.strokeStyle = tone(on ? [255, 255, 255] : GUIDE); c.stroke(); };
+const inks = (P, list = Object.keys(INK)) => { const el = $('#inks'); el.innerHTML = list.map((n) => `<button class="dot" type="button" aria-label="${n}" aria-pressed="${n === P.ink}" style="--dot:${tone(INK[n])}"></button>`).join(''); el.onclick = (e) => { const d = e.target.closest('.dot'); if (!d) return; P.ink = d.getAttribute('aria-label'); [...el.children].forEach((x) => x.setAttribute('aria-pressed', x === d)); }; };
+/* ---- this option ---- */
+let rope = 60, brush = null, showing = false; /* rope in pixels on the screen, so it feels the same at every zoom */
+/* The pointer pulls the brush by a rope. While the rope is slack the brush stands still. */
+function pull(p) { if (!brush) { brush = { ...p }; return; } const d = dist(brush, p), r = rope / P.k(); if (d > r) brush = mix(brush, p, (d - r) / d); }
+const P = sheet({ box: [640, 480],
+  back(c) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tone(PAPER); c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); },
+  hover: (p) => { showing = false; pull(p); }, gone: () => { brush = null; },
+  start: (p, e) => { showing = false; if (e?.pointerType === 'touch' || !brush) brush = { ...p }; return { pts: [{ ...brush, w: P.w }] }; },
+  draw(s, p) { pull(p); const a = s.pts.at(-1); if (dist(a, brush) * P.k() > 0.8) s.pts.push({ ...brush, w: P.w }); },
+  top(c) {
+    if (!P.pen || !brush) return; const b = P.toScreen(brush), h = P.toScreen(P.pen), d = dist(b, h), slack = Math.sqrt(Math.max(0, rope * rope - d * d)) * 0.5;
+    if (rope) { c.setLineDash([5, 5]); c.lineWidth = 1.5; c.strokeStyle = tone(GUIDE, 0.6); c.fillStyle = tone(GUIDE, 0.06); c.beginPath(); c.arc(b.x, b.y, rope, 0, TAU); c.fill(); c.stroke(); c.setLineDash([]);
+      c.lineWidth = 2.5; c.strokeStyle = tone(GUIDE); c.beginPath(); c.moveTo(b.x, b.y); c.quadraticCurveTo((b.x + h.x) / 2, (b.y + h.y) / 2 + slack, h.x, h.y); c.stroke(); }
+    c.fillStyle = tone(INK.Black); c.beginPath(); c.arc(b.x, b.y, Math.max(5, P.w * P.k() / 2 + 1), 0, TAU); c.fill(); knob(c, h, true, 7);
+  },
+}); P.w = 7;
+const flat = (list) => { const out = []; list.forEach(([x, y], i) => { if (!i) { out.push({ x, y, w: 7 }); return; } const a = { ...out.at(-1) }, n = Math.round(dist(a, { x, y }) / 4); for (let j = 1; j <= n; j++) out.push({ ...mix(a, { x, y }, j / n), w: 7 }); }); return { ink: 'Black', pts: out }; };
+/* A plant pot: straight lines and hard corners, which is what the rope is good at. */
+const POT = [flat([[196, 176], [444, 176], [444, 228], [196, 228], [196, 176]]), flat([[218, 228], [246, 408]])];
+const LAST = flat([[246, 408], [394, 408], [409, 312]]);
+function show() { $('#len').value = rope; $('#val').textContent = rope ? rope + ' px' : 'Off'; $('#len').setAttribute('aria-valuetext', rope ? rope + ' pixels' : 'Off'); }
+$('#len').oninput = (e) => { rope = +e.target.value; if (brush && P.pen && dist(brush, P.pen) * P.k() > rope) brush = mix(P.pen, brush, rope / P.k() / dist(brush, P.pen)); show(); P.ask(); };
+document.addEventListener('ui:state', () => {
+  const st = ui.state; rope = st === 'short-rope' ? 20 : st === 'long-rope' ? 110 : st === 'off' ? 0 : 60; P.set(st === 'empty' ? [] : [...POT, LAST]); show(); pose();
+});
+/* The picture somebody sees first: a line half drawn, the rope tight, or slack while they aim at the next corner. */
+function pose() { if (ui.state === 'empty' || !P.W) return; brush = { x: 409, y: 312 }; const d = rope / P.k(), a = ui.state === 'slack' ? { x: 0.42, y: 0.1 } : { x: 0.15, y: -0.988 }; P.pen = { x: brush.x + a.x * d, y: brush.y + a.y * d }; showing = true; P.ask(); }
+new ResizeObserver(() => requestAnimationFrame(() => { if (showing) pose(); })).observe(P.art);
+</script>
+</body>
+</html>

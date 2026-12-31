@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appeal case page with the next deadline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { max-width: 960px; margin-inline: auto; gap: 32px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .lead { color: var(--text-muted); } .top { display: grid; gap: 8px; justify-items: start; } .top .big { font-size: var(--fs-16); line-height: 24px; max-width: 60ch; } .go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .lad { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .lad li { border-top: 3px solid var(--line-press); padding-top: 10px; display: grid; gap: 2px; align-content: start; color: var(--text-muted); } .lad li b { color: var(--text); } .lad .is-now { border-color: var(--accent); color: var(--text); } .lad .is-later b { color: var(--text-muted); font-weight: var(--fw-medium); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } .pp { display: grid; gap: 20px; align-content: start; } .pl { list-style: none; margin: 0; padding: 0; } .pl li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .pl li > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; } .pl h3, .pp h3 { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); padding-bottom: 6px; border-bottom: 1px solid var(--line-press); } .pick { position: relative; overflow: hidden; justify-self: start; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 760px) { .page { gap: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .lad { grid-template-columns: minmax(0, 1fr); gap: 0; } .lad li { border-top: 0; border-left: 3px solid var(--line-press); padding: 4px 0 16px 14px; } .go { width: 100%; } .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <section class="top"><p class="lead">Appeal AP-7042, outdoor tables for Harrow Street Cafe</p><h1 id="h" tabindex="-1"></h1><p class="big" id="big"></p><div class="go" id="go"></div></section>
+  <ol class="lad" id="lad" aria-label="Where the case is"></ol>
+  <div class="two"><section class="pp"><h2 id="hh">Hearing</h2><dl class="ui-dl ui-dl--rows" id="hear"></dl><div id="move"></div></section>
+    <section class="pp"><h2>Papers</h2><div><h3 id="p-c">From the council</h3><ul class="pl" id="theirs" aria-labelledby="p-c"></ul></div><div><h3 id="p-y">From you</h3><ul class="pl" id="yours" aria-labelledby="p-y"></ul></div><label class="ui-btn pick" id="add"><i data-ui-icon="upload"></i>Send a paper<input type="file" id="file" aria-label="Send a paper"></label></section></div>
+  <p class="ui-small ui-muted">Example data, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="other"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask for another day</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="keep"></p><div class="ui-choices" role="radiogroup" aria-label="New day"><label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="Tuesday 26 January, 2:00 pm" checked><span>Tuesday 26 January, 2:00 pm</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="day" value="Thursday 4 February, 10:30 am"><span>Thursday 4 February, 10:30 am</span></label></div><div class="ui-field"><label class="ui-label" for="why">Why can you not come?</label><input class="ui-input" id="why" autocomplete="off" aria-describedby="why-e"><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Say why in a few words. The panel needs a reason.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask">Ask for this day</button></div></dialog>
+<dialog class="ui-dialog" id="read"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="read-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="read-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const s = ui.state, DAY = 'Thursday 21 January, 10:30 am'; let st = { 'hearing-soon': 'soon', 'panel-said-no': 'no', 'panel-said-yes': 'yes', 'taken-further': 'further', closed: 'closed' }[s] || 'reply', ask = s === 'asked-for-another-day' ? 'Tuesday 26 January, 2:00 pm' : '';
+  const THEIRS = [{ n: 'Answer to your appeal', t: 'We measured the path at 1.6 m beside the tree and 2.4 m elsewhere. The tables were drawn beside the tree. If they stand to the left of the door, 1.8 m stays free.', on: st !== 'reply' }, { n: 'Plan of the path', t: 'The plan shows the tree, the door and both widths: 1.6 m and 2.4 m.', on: st !== 'reply' }], YOURS = [['Your appeal', '14 December'], ['Path measured, with tape.jpg', '14 December']]; if (st !== 'reply') YOURS.push(['Tables moved to the left.pdf', '4 January']);
+  const V = { reply: ['Answer the council by Friday 8 January', 'They wrote to you on 23 December. Read their answer, then send what you want to say to it. The hearing goes ahead if you send nothing.', '<button class="ui-btn ui-btn--primary ui-btn--lg" data-read="0">Read their answer</button><label class="ui-btn ui-btn--lg pick">Send your reply<input type="file" id="reply" aria-label="Send your reply"></label>'],
+    soon: ['Your hearing is on Thursday 21 January, 10:30 am', 'By video, about 30 minutes. You have nothing left to send. The link works from 10:15 am.', '<button class="ui-btn ui-btn--primary ui-btn--lg" data-test>Test sound and camera</button>'],
+    no: ['The panel said no. You can go on until Thursday 18 February', 'They found that the tree leaves too little room. The Tribunal can look at it again, but only if the panel used the rules wrongly. It costs $120.', '<button class="ui-btn ui-btn--primary ui-btn--lg" data-on>Go to the Tribunal</button><button class="ui-btn ui-btn--lg" data-leave>Leave it</button>'],
+    yes: ['You won. You can put the tables out from 1 February', 'The panel changed the decision: 6 tables, to the left of the door. The council sends the permit by 29 January.', '<button class="ui-btn ui-btn--lg" data-read="2">Read the decision</button>'],
+    further: ['Your case goes to the Tribunal', 'They have it since today. You hear from them within 21 days. Nothing to do until then.', '<button class="ui-btn ui-btn--lg" data-return>Take it back</button>'], closed: ['You left it at the panel’s decision', 'The no stands. You can still change your mind until Thursday 18 February.', '<button class="ui-btn ui-btn--lg" data-return>Open it again</button>'] };
+  const DEC = { n: 'Decision of the panel', t: 'The appeal is allowed. Harrow Street Cafe may put out 6 tables to the left of the door. 1.8 m of the path must stay free at all times.' };
+  function draw() {
+    const [h, t, b] = V[st], end = !['reply', 'soon'].includes(st); $('h').textContent = h; $('big').textContent = t; $('go').innerHTML = b;
+    const L = [['Council', 'No, on 8 December', 'done'], ['Appeal panel', { reply: 'Papers until 8 January', soon: 'Hearing on 21 January', yes: 'Yes, on 21 January' }[st] || 'No, on 21 January', st === 'further' || st === 'closed' ? 'done' : 'now'], ['Tribunal', st === 'further' ? 'Since today' : st === 'closed' ? 'Possible until 18 February' : st === 'yes' ? 'Not needed' : st === 'no' ? 'Ask by 18 February' : 'Only if the panel says no', st === 'further' ? 'now' : 'later']];
+    $('lad').innerHTML = L.map(([n, x, k]) => `<li class="is-${k}"${k === 'now' ? ' aria-current="step"' : ''}><b>${n}</b><span>${x}</span></li>`).join('');
+    $('hear').innerHTML = [['Day', end ? 'Held on 21 January' : DAY], ['How', 'By video'], ['Who decides', 'Three people from outside the council']].concat(end ? [] : [['With you', 'You may bring somebody']]).map(([a, x]) => `<div><dt>${a}</dt><dd>${x}</dd></div>`).join('');
+    $('move').innerHTML = end ? '' : ask ? `<p><b>You asked for ${ask}.</b> ${DAY.split(',')[0]} counts until the panel agrees.</p>` : '<button class="ui-btn" data-ui-dialog="other" id="cant">I cannot come that day</button>';
+    $('theirs').innerHTML = THEIRS.map((p, i) => `<li>${ui.icon('file')}<span>${p.n}</span>${p.on ? '' : '<span class="ui-badge ui-badge--accent">New</span>'}<button class="ui-btn ui-btn--ghost" data-read="${i}" aria-label="Read: ${p.n}">Read</button></li>`).join(''); $('yours').innerHTML = YOURS.map(([n, d]) => `<li>${ui.icon('file')}<span>${esc(n)}</span><span class="ui-muted ui-small">${d}</span></li>`).join(''); $('add').hidden = end;
+  }
+  const to = (x) => { st = x; draw(); scrollTo(0, 0); $('h').focus(); ui.settle($('go')); }; const BASE = { further: 'no', closed: 'no' };
+  document.addEventListener('click', (e) => { const b = e.target.closest('main button'); if (!b) return; const d = b.dataset; if (d.read) { const p = d.read === '2' ? DEC : THEIRS[d.read]; $('read-h').textContent = p.n; $('read-t').textContent = p.t; ui.open('read', b); if (!p.on) { p.on = true; draw(); } } if ('on' in d) to('further'); if ('leave' in d) to('closed'); if ('return' in d) to(BASE[st]); if ('test' in d) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Sound and camera work', { kind: 'good' }); }, 900); } });
+  document.addEventListener('change', (e) => { if (e.target.type === 'file' && e.target.files.length) { const own = e.target.id === 'reply'; YOURS.push([e.target.files[0].name, 'Today']); if (own) { THEIRS.forEach((p) => { p.on = true; }); to('soon'); ui.toast('Your reply is with the panel', { kind: 'good' }); } else { draw(); e.target.value = ''; ui.toast('Paper sent. The council gets a copy', { kind: 'good' }); } } });
+  $('other').addEventListener('ui:open', () => { $('keep').textContent = `${DAY.split(',')[0]} counts until the panel agrees to another day.`; }); $('why').addEventListener('input', () => { $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); });
+  $('ask').addEventListener('click', () => { if (!$('why').value.trim()) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } ask = document.querySelector('[name="day"]:checked').value; ui.close('other'); draw(); $('h').focus({ preventScroll: true }); ui.toast('The panel answers within 3 working days'); });
+  draw();
+});
+</script>
+</body>
+</html>

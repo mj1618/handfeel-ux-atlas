@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier switch tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .sw { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .sw :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .sw :is(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: 0; }
+  .sw h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .sub { margin-top: var(--sp-1) !important; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .sw h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .when { position: relative; } .when li { position: relative; padding: 0 0 var(--sp-5) 28px; font-size: var(--fs-16); line-height: 24px; } .when li:last-child { padding-bottom: 0; } .when li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); z-index: 1; } .when li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: -8px; border-left: 1px solid var(--line-press); }
+  .when li.is-key::before { background: var(--primary); border-color: var(--primary); } .when li.is-done::before { background: var(--line-field); } .when b { display: block; font-weight: var(--fw-strong); } .when span { display: block; font-size: var(--fs-14); line-height: 21px; color: var(--text-muted); }
+  .sw { max-width: 900px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; } .two h2 { margin-bottom: var(--sp-4); }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); max-width: 520px; } .meters .ui-input { font-size: 24px; letter-spacing: .06em; font-variant-numeric: tabular-nums; } .act { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-2); } .big { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .txt { font-size: var(--fs-16); line-height: 24px; } .txt + .txt { margin-top: var(--sp-3) !important; }
+  @media (max-width: 760px) { .sw { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .sw h1 { font-size: 24px; line-height: 30px; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); } .meters { gap: var(--sp-3); } .act .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="sw"><h1 id="t" tabindex="-1"></h1><p class="sub" id="s"></p><div class="two"><div id="now"></div><section aria-label="All steps"><h2>From Northlake to Fennwick</h2><ol class="when" id="when"></ol></section></div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="stop"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel the switch?</h2></div><div class="ui-dialog__body"><p>You stay with Northlake on the plan you have. It costs nothing.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the switch</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Cancel the switch</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="last"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Last bill from Northlake</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-totals"><dt>Electricity to 42,107 kWh</dt><dd>£64.68</dd><dt>Gas to 7,388 m³</dt><dd>£59.12</dd><dt>Paid ahead</dt><dd>−£172.00</dd><div class="ui-totals__sum"><dt>Comes back to you</dt><dd>£48.20</dd></div></dl></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="msg"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Message to Northlake</h2></div><div class="ui-dialog__body"><p>I left on 13 November with the readings 42,107 (electricity) and 7,388 (gas). My last bill was due by 25 December and has not come. Please send it, and tell me what you pay for the delay.</p><p style="margin-top:var(--sp-3)">Priya Raman, 14 Alder Street</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), gbp = (n, dec = 0) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`, add = (d, n) => D.addDays(d, n), iso = (s) => D.fromIso(s);
+const HOLIDAYS = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29'], works = (d) => d.getDay() % 6 !== 0 && !HOLIDAYS.includes(D.iso(d));
+// A typed day outside the limits: the calendar does not offer it, so say why and keep it out.
+const limit = (id, help, msg) => { const i = $(id), h = $(help); if (msg) i.setAttribute('aria-invalid', 'true'); else if (h.classList.contains('ui-error')) i.removeAttribute('aria-invalid'); h.className = msg ? 'ui-error' : 'ui-help'; if (msg) h.textContent = msg; else h.textContent = h.dataset.text || ''; return !msg; };
+const workdays = (d, n) => { while (n) { d = add(d, 1); if (works(d)) n--; } return d; }, between = (a, b) => Math.round((b - a) / 864e5);
+
+// The same page through the whole switch: on top the one thing for today, at the side every step with its day.
+const LAST = { e: 41862, g: 7305 }, AT = { default: 1, 'before-the-switch': 0, 'waiting-for-the-last-bill': 2, 'money-back': 3, 'last-bill-late': 4, finished: 5 }; let at, SW, read, asked;
+const S = { 0: () => [`Fennwick takes over in ${between(today, SW)} days`, `On ${wday(SW)}. Until then nothing changes.`, `<p class="txt">Nothing to do now. We write to you on the morning of the switch, so you can read your meters.</p><p class="txt">You can change your mind until 11 January. It costs nothing.</p><div class="act"><button class="ui-btn ui-btn--lg" id="cancel">Cancel the switch</button></div>`],
+  1: () => ['Read your meters today', 'Fennwick has taken over. With today’s numbers nobody charges you twice.', `<form id="f" novalidate><div class="meters">${[['e', 'Electricity', 'kWh', 5], ['g', 'Gas', 'm³', 4]].map(([k, t, u, n]) => `<div class="ui-field"><label class="ui-label" for="${k}">${t}</label><div class="ui-control ui-control--xl"><input class="ui-input" id="${k}" inputmode="numeric" autocomplete="off" maxlength="${n + 3}" aria-describedby="${k}H"><span class="ui-control__affix">${u}</span></div><p class="ui-help" id="${k}H">Last time ${LAST[k].toLocaleString('en-GB')}</p></div>`).join('')}</div><p class="ui-help" style="margin-top:var(--sp-3)">Only the black digits, not the red ones.</p><div class="act"><button class="ui-btn ui-btn--primary ui-btn--xl">Send both readings</button></div></form>`],
+  2: () => ['Northlake is writing your last bill', `It comes by ${wday(add(SW, 42))}. Nothing to do until then.`, `<p class="txt">${read ? `Your readings: electricity ${read.e.toLocaleString('en-GB')}, gas ${read.g.toLocaleString('en-GB')}. The last bill must stop at these.` : ''}</p><p class="txt">Keep paying Fennwick only. Leave your bank payment to Northlake in place until the last bill is paid.</p>`],
+  3: () => ['Northlake owes you £48.20', `It reaches your account by ${wday(workdays(add(SW, 35), 10))}.`, `<p class="txt">You had paid ahead. It goes to the account you paid from, ending 4471.</p><div class="act"><button class="ui-btn ui-btn--lg" id="bill">See the last bill</button></div>`],
+  4: () => ['Your last bill is late', `Northlake had until ${wday(add(SW, 42))}. You may be owed money for the delay.`, `<p class="txt">Ask Northlake first. We have written the message for you, with your readings and the day of the switch.</p><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ask" ${asked ? 'disabled' : ''}>${asked ? 'Message sent today' : 'Send it to Northlake'}</button><button class="ui-btn ui-btn--lg" data-ui-dialog="msg">Read it first</button></div>`],
+  5: () => ['The switch is finished', 'Your last bill is paid and your money is back. Only Fennwick is left.', '<p class="txt">Your first bill from Fennwick comes in about a month.</p>'] };
+function draw() { const [t, s, h] = S[at](); $('t').textContent = t; $('s').textContent = s; $('now').innerHTML = h; ui.enhance($('now')); const L = [['You agreed', wday(add(SW, at ? -11 : -8))], ['Fennwick takes over', wday(SW)], ['Your meter readings', at > 1 ? 'Sent' : `On ${day(SW)}`], ['Last bill from Northlake', at > 2 && at !== 4 ? `Came on ${wday(add(SW, 35))}` : `By ${day(add(SW, 42))}`], ['Money back, if they owe you', at === 5 ? '£48.20 came back' : 'Within 10 working days after the bill']], done = [1, 2, 3, 4, 3, 5][at], key = done;
+  $('when').innerHTML = L.map(([b, w], i) => `<li class="${i < done ? 'is-done' : i === key ? 'is-key' : ''}" ${i === key ? 'aria-current="step"' : ''}><b>${b}</b><span>${w}</span></li>`).join(''); }
+const go = (n) => { at = n; draw(); $('t').focus(); ui.settle($('now')); };
+function bad(k, msg) { const i = $(k), h = $(k + 'H'); i.setAttribute('aria-invalid', !!msg); h.className = msg ? 'ui-error' : 'ui-help'; h.textContent = msg || 'Last time ' + LAST[k].toLocaleString('en-GB'); return !msg; }
+const val = (k) => { const t = $(k).value.replace(/[\s,.]/g, ''); return /^\d+$/.test(t) ? +t : NaN; }, test = (k) => { const v = val(k); return bad(k, isNaN(v) ? 'Write the number on the meter' : v < LAST[k] ? `Lower than last time (${LAST[k].toLocaleString('en-GB')}). Look again.` : v > LAST[k] + { e: 1500, g: 600 }[k] ? 'Much higher than usual. Look again.' : ''); };
+$('now').addEventListener('submit', (e) => { e.preventDefault(); const ok = ['e', 'g'].map(test); if (ok.includes(false)) { $(ok[0] ? 'g' : 'e').focus(); return; } read = { e: val('e'), g: val('g') }; go(2); ui.toast('Readings sent to both suppliers', { kind: 'good', action: 'Undo', ms: 10000, onAction() { const r = read; go(1); $('e').value = r.e; $('g').value = r.g; } }); });
+$('now').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'cancel') ui.open('stop'); if (b?.id === 'bill') ui.open('last'); if (b?.id === 'ask') send(); });
+const send = () => { asked = true; draw(); ui.toast('Message sent to Northlake', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { at = AT[ui.state] ?? 1; asked = false; SW = add(today, at === 0 ? 8 : at === 1 ? 0 : at === 2 ? -9 : at === 3 ? -37 : at === 4 ? -45 : -60); read = at > 1 ? { e: 42107, g: 7388 } : null; draw(); });
+document.addEventListener('close', (e) => { if (e.target.id === 'msg' && e.target.returnValue === 'send') send(); if (e.target.id === 'stop' && e.target.returnValue === 'stop') { $('t').textContent = 'The switch is cancelled'; $('s').textContent = 'You stay with Northlake on the plan you have.'; $('now').innerHTML = '<div class="act"><button class="ui-btn ui-btn--lg" id="back">Switch after all</button></div>'; $('when').parentElement.hidden = true; $('back').onclick = () => { $('when').parentElement.hidden = false; go(0); }; } }, true);
+
+</script>
+</body>
+</html>

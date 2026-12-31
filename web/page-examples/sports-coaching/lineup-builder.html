@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:16px 24px 24px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.pitch{display:block;width:100%;height:auto;border-radius:var(--r-lg);user-select:none;-webkit-user-select:none;touch-action:none;--grass:color-mix(in oklab,var(--good) 20%,var(--surface));--chalk:color-mix(in oklab,var(--good) 48%,var(--surface));font-family:var(--font-ui)}
+.pitch .grass{fill:var(--grass)}.pitch .chalk{fill:none;stroke:var(--chalk);stroke-width:.35}.pitch .spot{fill:var(--chalk)}
+.pl{outline:none}.pl.drag{cursor:grab}.pl .hit{fill:transparent}.pl .disc{stroke:var(--surface);stroke-width:.3}
+.pl.home .disc{fill:var(--primary)}.pl.home .no{fill:var(--on-primary)}
+.pl.away .disc{fill:var(--surface);stroke:var(--text);stroke-width:.32}.pl.away .no{fill:var(--text)}
+.pl .no{font-weight:600;text-anchor:middle;dominant-baseline:central}
+.pl .nm{fill:var(--text);text-anchor:middle;font-weight:500;paint-order:stroke;stroke:var(--grass);stroke-width:.55}
+.pl.sel .ring,.pl:focus-visible .ring{fill:none;stroke:var(--text);stroke-width:.4}.pl .ring{fill:none;stroke:none}
+.ball{fill:var(--text);stroke:var(--surface);stroke-width:.35}
+.ln{fill:none;stroke:var(--text);stroke-linecap:round;stroke-linejoin:round}.tip{fill:var(--text)}
+@media(max-width:640px){.page{padding:12px 16px 20px}.pitch{border-radius:var(--r-md)}}
+.pitch.half{max-height:640px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.pl.empty .disc{fill:var(--grass);stroke:var(--text);stroke-dasharray:1 .7;stroke-width:.3}.pl.empty .no{fill:var(--text)}.pl.off .disc{fill:var(--surface);stroke:var(--warn);stroke-width:.6}.pl.off .no{fill:var(--text)}
+.pl{cursor:pointer}.pl.over .ring{stroke:var(--text);stroke-width:.6}
+.bench{list-style:none;margin:0;padding:0}.bench li{border-top:1px solid var(--line)}
+.p{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 8px;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:grab;border-radius:var(--r-md);touch-action:pan-y}
+.p:hover{background:var(--wash-1)}.p[aria-disabled=true]{cursor:default;color:var(--text-muted)}
+.p .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-press);display:grid;place-items:center;font-size:var(--fs-13);font-weight:600;flex:none}
+.p .t{flex:1;min-width:0}.p small{display:block;color:var(--text-muted);font-size:var(--fs-13)}
+.sub{display:flex;gap:8px;align-items:center;margin:0 0 10px;min-height:32px}
+.ghost{position:fixed;z-index:50;pointer-events:none;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:600;box-shadow:var(--shadow)}
+.note2{display:flex;gap:8px;margin:12px 0 0;align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:700px){.top{flex-wrap:nowrap;gap:8px}.top h1{flex:1;min-width:0;font-size:var(--fs-16)}.pitch{max-height:56dvh;width:auto;margin:0 auto;aspect-ratio:71/109;max-width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Saturday v Northside</h1><span class="ui-select"><select id="form" aria-label="Formation"></select></span><button class="ui-btn ui-btn--primary" id="save"></button></div>
+<div class="grid"><div><svg class="pitch" id="p" role="group" aria-label="Lineup on the pitch"></svg><p class="note2 ui-small" id="warn" hidden></p></div>
+<aside><div class="ui-heading"><h2 id="h"></h2><button class="ui-btn ui-btn--sm" id="fill">Fill for me</button><button class="ui-btn ui-btn--sm" id="cancel" hidden>Cancel</button></div><ul class="bench" id="bench"></ul></aside></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* One team, one opponent, one pitch of 105 by 68 metres. We attack towards x = 105 */
+const SQUAD=[[1,'Hana Kovac','GK'],[2,'Ella Novak','RB'],[4,'Ruth Adeyemi','CB'],[5,'Sofia Lind','CB'],[3,'Amy Walsh','LB'],[6,'Zoe Martin','CM'],[8,'Leila Haddad','CM'],[10,'Clara Weiss','CM'],[7,'Nina Costa','RW'],[9,'Mia Torres','ST'],[11,'Kaya Demir','LW']].map(([no,name,pos])=>({id:'h'+no,no,name,pos,first:name.split(' ')[0]}));
+const FORM={'4-3-3':[[6,34],[27,58],[21,43],[21,25],[27,10],[36,34],[50,49],[50,19],[71,59],[75,34],[71,9]],
+ '4-4-2':[[6,34],[27,58],[21,43],[21,25],[27,10],[43,27],[43,42],[50,10],[50,58],[69,41],[69,27]],
+ '4-2-3-1':[[6,34],[27,58],[21,43],[21,25],[27,10],[38,26],[38,42],[57,34],[62,57],[75,34],[62,11]],
+ '3-5-2':[[6,34],[44,60],[21,48],[19,34],[21,20],[36,34],[48,44],[48,24],[69,42],[69,27],[44,8]]};
+const AWAY=[[99,34],[82,12],[84,27],[84,42],[82,57],[61,9],[63,26],[63,43],[61,59],[43,26],[43,43]];
+const at=(f,i)=>({x:FORM[f][i][0],y:FORM[f][i][1]});
+/* Draws the pitch. On a phone it stands upright and we attack upwards */
+function Pitch(svg,{half=false}={}){
+ const up=()=>innerWidth<700;let s=8,vert=up();svg.classList.toggle('half',half);
+ const T=(x,y)=>vert?[y,105-x]:[x,y],inv=(a,b)=>vert?[105-b,a]:[a,b];
+ function size(){vert=up();const x0=half?48:-2,vb=vert?[-1.5,-2,71,half?59:109]:[x0,-1.5,half?59:109,71];svg.setAttribute('viewBox',vb.join(' '));svg.style.maxHeight='';
+  const r=svg.getBoundingClientRect();s=Math.min(r.width/vb[2],r.height/vb[3])||8;
+  const R=(x,y,w,h)=>{const[a,b]=T(x,y),[c,d]=T(x+w,y+h);return `<rect class="chalk" x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}"/>`},
+   C=(x,y,r,k='chalk')=>{const[a,b]=T(x,y);return `<circle class="${k}" cx="${a}" cy="${b}" r="${r}"/>`};
+  const[m1,n1]=T(52.5,0),[m2,n2]=T(52.5,68);
+  svg.querySelector('.field').innerHTML=`<rect class="grass" x="-200" y="-200" width="500" height="500"/>`+R(0,0,105,68)+`<path class="chalk" d="M${m1} ${n1}L${m2} ${n2}"/>`+C(52.5,34,9.15)+R(0,13.84,16.5,40.32)+R(88.5,13.84,16.5,40.32)+R(0,24.84,5.5,18.32)+R(99.5,24.84,5.5,18.32)+R(105,30.34,1.4,7.32)+R(-1.4,30.34,1.4,7.32)+C(94,34,.5,'spot')+C(11,34,.5,'spot')+C(52.5,34,.5,'spot')}
+ svg.innerHTML='<g class="field"></g><g class="under"></g><g class="over"></g>';size();
+ const px=v=>v/s,point=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const[x,y]=inv(p.x,p.y);return{x:Math.max(0,Math.min(105,x)),y:Math.max(0,Math.min(68,y))}};
+ /* A player as markup. Sizes are in screen pixels, so numbers stay readable on any pitch */
+ const man=(p,{team='home',name=true,drag=true,tag='button',sel=false,label=''}={})=>{const[a,b]=T(p.x,p.y),r=px(vert?14:16);
+  return `<g class="pl ${team} ${drag?'drag':''} ${sel?'sel':''}" ${tag?`role="button" tabindex="0" aria-label="${label||(p.name?p.no+' '+p.name:'Opponent '+p.no)}"`:'aria-hidden="true"'} data-id="${p.id}" transform="translate(${a} ${b})"><circle class="hit" r="${px(22)}"/><circle class="ring" r="${r+px(4)}"/><circle class="disc" r="${r}"/><text class="no" font-size="${px(vert?13:14)}">${p.no}</text>${name&&p.first?`<text class="nm" y="${r+px(13)}" font-size="${px(12.5)}">${p.first}</text>`:''}</g>`};
+ const ball=(p,extra='')=>{const[a,b]=T(p.x,p.y);return `<g ${extra} transform="translate(${a} ${b})"><circle r="${px(20)}" fill="transparent"/><circle class="ball" r="${px(6.5)}"/></g>`};
+ return {svg,setHalf(h){half=h;svg.classList.toggle('half',h);size()},T,inv,px,point,man,ball,size,get s(){return s},get vert(){return vert},over:svg.querySelector('.over'),under:svg.querySelector('.under')}}
+/* A line on the pitch: run (dashed), pass (solid) or dribble (wavy), with an arrow at the end */
+function lineOf(P,type,a,b,bend,{gapA=0,gapB=0,cls=''}={}){
+ let A=P.T(a.x,a.y),B=P.T(b.x,b.y),M=bend?P.T(bend.x,bend.y):[(A[0]+B[0])/2,(A[1]+B[1])/2],Q=bend?[2*M[0]-(A[0]+B[0])/2,2*M[1]-(A[1]+B[1])/2]:M;
+ const q=t=>[(1-t)**2*A[0]+2*t*(1-t)*Q[0]+t*t*B[0],(1-t)**2*A[1]+2*t*(1-t)*Q[1]+t*t*B[1]],n=60;let pts=[...Array(n+1)].map((_,i)=>q(i/n));
+ const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);pts=pts.filter(p=>D(p,A)>=gapA&&D(p,B)>=gapB);if(pts.length<3)return '';
+ const w=P.px(2.4),h=P.px(11),e=pts[pts.length-1],k=pts.findLast(p=>D(p,e)>=h)||pts[0],an=Math.atan2(e[1]-k[1],e[0]-k[0]);let body=pts.filter(p=>D(p,e)>=h*.8);if(body.length<2)body=[pts[0],k];
+ if(type==='dribble'){let L=0;const o=[];body.forEach((p,i)=>{if(i)L+=D(p,body[i-1])});const N=Math.max(12,Math.round(L/P.px(2)));let acc=[0];for(let i=1;i<body.length;i++)acc[i]=acc[i-1]+D(body[i],body[i-1]);
+  for(let j=0;j<=N;j++){const d=L*j/N;let i=acc.findIndex(v=>v>=d);if(i<1)i=1;const f=(d-acc[i-1])/((acc[i]-acc[i-1])||1),p=body[i-1],r=body[i],x=p[0]+(r[0]-p[0])*f,y=p[1]+(r[1]-p[1])*f,t=Math.atan2(r[1]-p[1],r[0]-p[0]),z=Math.sin(d/P.px(20)*Math.PI*2)*P.px(4)*Math.min(1,(L-d)/P.px(10));o.push([x-Math.sin(t)*z,y+Math.cos(t)*z])}body=o}
+ const d='M'+body.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'),pt=(x,y)=>[(e[0]+x*Math.cos(an)-y*Math.sin(an)).toFixed(2),(e[1]+x*Math.sin(an)+y*Math.cos(an)).toFixed(2)].join(' ');
+ return `<path class="ln ${cls}" d="${d}" stroke-width="${w}" ${type==='run'?`stroke-dasharray="${P.px(7)} ${P.px(6)}"`:''}/><path class="tip ${cls}" d="M${pt(0,0)}L${pt(-h,-h*.48)}L${pt(-h,h*.48)}z"/>`}
+const near=(p,list,d)=>list.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)<d).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y))[0];
+/* An arrow key moves the way it points on the screen, also on the upright pitch */
+const arrow=(e,P)=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return null;const n=e.shiftKey?5:1;return P.vert?{x:-d[1]*n,y:d[0]*n}:{x:d[0]*n,y:d[1]*n}};
+const clamp=p=>{p.x=Math.max(0,Math.min(105,p.x));p.y=Math.max(0,Math.min(68,p.y));return p};
+let rz;const onResize=f=>addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(f,80)});
+
+const ROLE={'4-3-3':['GK','RB','CB','CB','LB','CM','CM','CM','RW','ST','LW'],'4-4-2':['GK','RB','CB','CB','LB','CM','CM','LW','RW','ST','ST'],'4-2-3-1':['GK','RB','CB','CB','LB','CM','CM','CM','RW','ST','LW'],'3-5-2':['GK','RW','CB','CB','CB','CM','CM','CM','ST','ST','LW']};
+const WORD={GK:'goalkeeper',RB:'right-back',CB:'centre-back',LB:'left-back',CM:'midfield',RW:'right wing',LW:'left wing',ST:'striker'};
+const ALSO={h2:['RW'],h4:['RB'],h5:['LB'],h3:['LW'],h6:['CB'],h8:[],h10:['ST'],h7:['LW'],h9:[],h11:['ST','RW']};
+const ALL=[...SQUAD.map(p=>({...p,can:[p.pos,...(ALSO[p.id]||[])]})),...[[12,'Priya Nair',['GK']],[14,'Ines Moreau',['CB','LB']],[15,'Tess Baker',['CM']],[16,'Maren Olsen',['RB','RW']],[17,'Jo Lindqvist',['ST','LW'],'Injured until 9 January'],[18,'Bea Fontaine-Castellanos',['LW','ST']]].map(([no,name,can,out])=>({id:'h'+no,no,name,first:name.split(' ')[0],can,out}))];
+const P=Pitch($('#p'));let f='4-3-3',L=ALL.slice(0,11).map(p=>p.id),pick=null,saved=false;const by=id=>ALL.find(p=>p.id===id),fits=(id,i)=>by(id).can.includes(ROLE[f][i]);
+if(ui.state==='empty')L=Array(11).fill(null);if(ui.state==='wrong-place'){[L[1],L[9]]=[L[9],L[1]]}if(ui.state==='choosing'){L[9]=null}if(ui.state==='choosing')pick=9;
+$('#form').innerHTML=Object.keys(ROLE).map(k=>`<option>${k}</option>`).join('');
+/* Shape the formation to fill the pitch: the back line near our goal, the striker near theirs */
+const spot=i=>{const[x,y]=FORM[f][i];return{x:6+(x-6)*1.28,y}};
+const slot=i=>{const a=spot(i),p=L[i]&&by(L[i]),r=ROLE[f][i],bad=p&&!fits(p.id,i);
+ return P.man({id:'s'+i,x:a.x,y:a.y,no:p?p.no:'+',first:p?p.first:WORD[r][0].toUpperCase()+WORD[r].slice(1)},{sel:pick===i,label:p?`${p.no} ${p.name}, ${WORD[r]}${bad?', not her usual place':''}`:`Choose ${WORD[r]}`}).replace('class="pl home','class="pl home '+(p?bad?'off':'':'empty'))};
+function draw(){const fid=document.activeElement?.closest?.('[data-id]')?.dataset.id;P.over.innerHTML=ROLE[f].map((_,i)=>slot(i)).join('');if(fid)$(`[data-id="${fid}"]`)?.focus({preventScroll:true});
+ const n=L.filter(Boolean).length,role=pick!=null&&ROLE[f][pick],free=ALL.filter(p=>!L.includes(p.id));
+ $('#h').textContent=role?'Choose '+WORD[role]:`On the bench (${free.length})`;$('#cancel').hidden=pick==null;$('#fill').hidden=pick!=null||n===11;
+ const rank=p=>p.out?9:role&&p.can.includes(role)?0:1;const rows=[...free].sort((a,b)=>rank(a)-rank(b)||a.no-b.no);
+ $('#bench').innerHTML=(role&&L[pick]?`<li><button class="p" data-off><span class="n">${ui.icon('minus','sm')}</span><span class="t">Take ${by(L[pick]).first} off</span></button></li>`:'')+(rows.map(p=>`<li><button class="p" data-p="${p.id}" ${p.out?'aria-disabled="true"':''}><span class="n">${p.no}</span><span class="t">${p.name}<small>${p.out||p.can.map(c=>WORD[c]).join(', ').replace(/^./,c=>c.toUpperCase())}</small></span>${role&&rank(p)===0?'<span class="ui-badge">Fits</span>':''}</button></li>`).join('')||'<li class="ui-small ui-muted" style="padding:12px 0">Everybody is on the pitch.</li>');
+ const bad=L.map((id,i)=>id&&!fits(id,i)?`${by(id).first} is not used to ${WORD[ROLE[f][i]]}`:0).filter(Boolean);$('#warn').hidden=!bad.length;$('#warn').innerHTML=ui.icon('alert','sm')+`<span>${bad.join('. ')}.</span>`;
+ const b=$('#save');b.textContent=saved?'Sent':n===11?'Send to team':`${n} of 11 chosen`;b.disabled=n<11;b.className='ui-btn '+(saved?'ui-btn--done':'ui-btn--primary');$('#form').value=f}
+const change=(fn,msg)=>{const o=[...L],of=f;fn();saved=false;draw();if(msg)ui.toast(msg,{action:'Undo',onAction(){L=o;f=of;pick=null;draw()}})};
+function put(id,i){change(()=>{const j=L.indexOf(id),old=L[i];if(j>=0)L[j]=old;L[i]=id;pick=null},old2(id,i))}
+const old2=(id,i)=>{const j=L.indexOf(id),o=L[i];return j>=0?(o&&o!==id?`${by(id).first} and ${by(o).first} changed places`:''):o?`${by(id).first} in for ${by(o).first}`:''};
+function choose(i){if(pick!=null&&pick!==i&&L[pick]){const a=pick;if(L[i]){put(L[a],i);return}put(L[a],i);return}pick=pick===i?null:i;draw();if(pick!=null){ui.say($('#h').textContent);if(innerWidth<860)$('#h').scrollIntoView({block:'nearest'})}}
+/* Drag from the pitch or from the bench. Under 6 pixels it is a press */
+function drag(e,id,from,tap){const sx=e.clientX,sy=e.clientY;let g=null,over=null;const hit=v=>{const q=P.point(v),r=P.svg.getBoundingClientRect();if(v.clientX<r.left||v.clientX>r.right||v.clientY<r.top||v.clientY>r.bottom)return null;const n=near(q,ROLE[f].map((_,i)=>({i,...spot(i)})),P.px(46));return n?n.i:null};
+ const m=v=>{if(!g){if(!id||Math.hypot(v.clientX-sx,v.clientY-sy)<6)return;g=document.createElement('div');g.className='ghost';g.textContent=by(id).no;document.body.append(g)}g.style.left=v.clientX+'px';g.style.top=v.clientY+'px';over=hit(v);$$('.pl').forEach((x,i)=>x.classList.toggle('over',i===over));v.preventDefault()};
+ const u=v=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);if(!g){if(v.type==='pointerup')tap?.();return}g.remove();dragged=true;setTimeout(()=>dragged=false);if(v.type==='pointercancel'){draw();return}
+  if(over!=null&&over!==from)put(id,over);else if(over==null&&from!=null){const r=$('#bench').getBoundingClientRect();if(v.clientX>r.left&&v.clientY>r.top)change(()=>{L[from]=null},by(id).first+' is on the bench');else draw()}else draw()};
+ addEventListener('pointermove',m,{passive:false});addEventListener('pointerup',u);addEventListener('pointercancel',u)}
+let dragged=false;
+P.svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-id]');if(!g||e.button)return;const i=+g.dataset.id.slice(1);e.preventDefault();g.focus({preventScroll:true});drag(e,L[i],i,()=>choose(i))});
+P.svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-id]');if(!g)return;const i=+g.dataset.id.slice(1);if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);if(pick!=null)$('#bench .p')?.focus()}else if((e.key==='Delete'||e.key==='Backspace')&&L[i]){e.preventDefault();const n=by(L[i]).first;change(()=>L[i]=null,n+' is on the bench')}else if(e.key==='Escape'){pick=null;draw()}});
+$('#bench').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-p]');if(b&&!e.button&&e.pointerType!=='touch'&&b.getAttribute('aria-disabled')!=='true')drag(e,b.dataset.p,null)});
+$('#bench').addEventListener('click',e=>{if(dragged)return;const b=e.target.closest('.p');if(!b)return;if(b.hasAttribute('data-off')){const i=pick,n=by(L[i]).first;pick=null;change(()=>L[i]=null,n+' is on the bench');return}
+ const p=by(b.dataset.p);if(p.out){ui.toast(p.first+': '+p.out.toLowerCase());return}
+ let i=pick;if(i==null)i=ROLE[f].findIndex((r,j)=>!L[j]&&p.can.includes(r));if(i==null||i<0)i=L.indexOf(null);if(i<0){ui.toast('The pitch is full. Press the player who goes off first.');return}put(p.id,i);$(`[data-id="s${i}"]`).focus({preventScroll:true})});
+$('#bench').addEventListener('keydown',e=>{if(e.key==='Escape'&&pick!=null){const i=pick;pick=null;draw();$(`[data-id="s${i}"]`).focus()}});
+$('#cancel').onclick=()=>{const i=pick;pick=null;draw();$(`[data-id="s${i}"]`).focus()};
+/* Everybody gets a place she knows, if there is one: the people already on the pitch first */
+function best(ids){const r=ROLE[f],out=Array(11).fill(null),left=[...ids];for(const k of [0,1,2])r.forEach((q,i)=>{if(out[i])return;const j=left.findIndex(id=>k===0?by(id).can[0]===q:k===1?by(id).can.includes(q):true);if(j>=0)out[i]=left.splice(j,1)[0]});return out}
+$('#fill').onclick=()=>change(()=>{const r=ROLE[f],free=ALL.filter(p=>!L.includes(p.id)&&!p.out);for(const k of [0,1])r.forEach((q,i)=>{if(L[i])return;const j=free.findIndex(p=>k||p.can.includes(q));if(j>=0)L[i]=free.splice(j,1)[0].id})},'Empty places filled');
+$('#form').onchange=e=>{const v=e.target.value;change(()=>{const ids=L.filter(Boolean);f=v;pick=null;L=best(ids)},'Everybody moved to '+v)};
+$('#save').onclick=()=>{if(saved)return;saved=true;draw();ui.toast('Lineup sent to 17 players',{kind:'good'})};
+draw();onResize(()=>{P.size();draw()});requestAnimationFrame(()=>{P.size();draw()});
+</script>
+</body>
+</html>

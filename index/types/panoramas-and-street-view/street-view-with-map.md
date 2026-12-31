@@ -70,3 +70,4 @@ Photo on top, 58% of the height, map below. The dot has a target of 52 px.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md): Choose what a map shows: streets or satellite, which kinds of things, and where there is much or little of something.
 - [Street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/street-view.md): Stand in front of an address, look around, and walk along the street with arrows.
+- Alternative to [Walking arrows on the street](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/walking-arrows.md) in Augmented reality views: Arrows lie on the pavement and stand at the corner where you turn, with a small map beside them.

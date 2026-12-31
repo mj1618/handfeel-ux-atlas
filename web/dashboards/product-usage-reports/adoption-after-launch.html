@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adoption after launch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: start; justify-content: space-between; } .top > div:first-child { flex: 1 1 340px; min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; }
+.plain { list-style: none; padding: 0; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+.plot { position: relative; height: 340px; margin: 0 132px 0 40px; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .plot path { fill: none; stroke: var(--line-field); stroke-width: 2; vector-effect: non-scaling-stroke; } .plot path.on { stroke: var(--c1); stroke-width: 3.5; } .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .gl span { position: absolute; right: calc(100% + 8px); top: -9px; font-size: var(--fs-12); color: var(--text-muted); }
+.end { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-size: var(--fs-13); line-height: 16px; min-height: 24px; color: var(--text-muted); white-space: nowrap; border: 0; background: none; padding: 2px 4px; cursor: pointer; font-family: inherit; border-radius: 4px; } .end:hover { background: var(--wash-1); } .end.on { color: var(--text); font-weight: var(--fw-strong); }
+.at { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--text); pointer-events: none; } .dot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); pointer-events: none; } .dot.on { border-color: var(--c1); background: var(--c1); }
+.slide { margin: 0 132px 0 40px; } .slide input { width: calc(100% + 20px); margin-inline: -10px; display: block; } .slide .sc { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); } .slide label { display: block; padding-top: 8px; }
+.l { display: grid; grid-template-columns: 24px minmax(0, 1fr) repeat(3, 88px); gap: 0 var(--sp-4); align-items: center; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } button.l { cursor: pointer; } button.l:hover { background: var(--wash-1); } .l[aria-pressed="true"] { background: var(--wash-accent); } .l small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .l > * { min-width: 0; } .hd { min-height: 36px; font-size: var(--fs-13); color: var(--text-muted); border-bottom-color: var(--line-press); } .key { width: 18px; height: 3px; border-radius: 2px; background: var(--line-field); } [aria-pressed="true"] .key { background: var(--c1); height: 4px; }
+@media (max-width: 720px) { .plot { height: 260px; margin: 0 8px 0 32px; } .slide { margin: 0 8px 0 32px; } .end { display: none; } .l { grid-template-columns: 18px minmax(0, 1fr) repeat(3, 48px); gap: 0 var(--sp-2); padding-inline: 4px; font-size: var(--fs-13); min-height: 56px; } .key { width: 14px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="p"></p></div><span class="ui-segment" role="group" aria-label="Count" id="m"><button aria-pressed="true" data-value="tried">Tried it</button><button aria-pressed="false" data-value="kept">Still use it</button></span></header>
+  <section id="cw"><div class="plot" id="plot"></div><div class="slide"><input class="ui-range" type="range" id="day" min="0" max="84" value="28" aria-label="Days after launch"><div class="sc" aria-hidden="true"><span>Launch</span><span>4 weeks</span><span>8 weeks</span><span>12 weeks</span></div></div></section>
+  <section id="list" aria-label="Launches"></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No launch to compare yet</h3><p>Give a feature its launch day, and its curve starts there.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add">Request forms: launched 30 November</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented business in every option: a project tool for teams. People active in the 28 days to 28 December 2026.
+const PLAN = [['Free', 1910], ['Team', 1680], ['Business', 650]], ACTIVE = 4240;
+// id, name, launched, share of people by plan (null: not in that plan), times a week per person who uses it, share in the 28 days before, still used after 4 weeks, times a week in September, share in September
+const FEAT = [
+  ['boards', 'Task boards', '', [88, 95, 97], 9.4, 91, 94, 9.1, 90], ['comments', 'Comments', '', [61, 84, 90], 6.8, 73, 88, 6.1, 70], ['files', 'File sharing', '', [42, 71, 83], 2.9, 61, 71, 3.1, 61], ['calendar', 'Calendar', '', [38, 55, 61], 3.6, 50, 66, 3.4, 52],
+  ['time', 'Time tracking', '', [null, 34, 58], 4.9, 40, 81, 4.6, 36], ['templates', 'Templates', '', [21, 30, 34], .4, 27, 38, .5, 30], ['reports', 'Reports', '', [null, 22, 57], 1.1, 35, 62, .8, 33], ['auto', 'Automations', '2026-02-16', [null, 14, 41], 3.2, 19, 77, 2.2, 15],
+  ['guest', 'Guest access', '2026-05-11', [null, 19, 44], .7, 25, 58, .6, 21], ['ai', 'AI summaries', '2026-10-19', [12, 26, 33], 2.2, 11, 52, 0, 0], ['timeline', 'Timeline view', '2026-08-24', [null, 11, 29], 1.3, 16, 34, 1.9, 9], ['forms', 'Request forms', '2026-11-30', [null, 5, 12], 1, 0, 0, 0, 0], ['export', 'Export to a spreadsheet', '', [6, 9, 22], .3, 10, 41, .3, 11]
+].map(([id, name, launched, plan, often, before, kept, oftenSep, sep]) => { const has = plan.reduce((t, p, i) => t + (p === null ? 0 : PLAN[i][1]), 0), users = Math.round(plan.reduce((t, p, i) => t + (p || 0) * PLAN[i][1] / 100, 0)); return { id, name, launched, plan, often, before, kept, oftenSep, sep, has, users, share: Math.round(100 * users / has) }; });
+const feat = id => FEAT.find(f => f.id === id), times = n => n >= .95 ? (n < 9.95 ? n.toFixed(1).replace('.0', '') : n0(n)) + (n < 1.05 ? ' time a week' : ' times a week') : n * 4.3 >= 1.5 ? Math.round(n * 4.3) + ' times a month' : 'once a month';
+const dayText = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const FN = 'Priya Malik Ailsa Tomas Imogen Dmitri Noor Kenji Rosa Oluwaseun Freya Mateo Hana Callum Zainab Leo Ingrid Samir Bridget Anton'.split(' '), LN = 'Raghunathan Osei McKinnon Lindqvist Kerr Volkov Haddad Tanaka Delgado Adeyemi-Whitcombe Moreau Krause Menon Byrne Iqbal Ferraro Solberg Nair Quigley Petrov'.split(' '), CO = ['Bellbird Dental', 'Okafor and Daughters', 'Northgate Joinery', 'Pellrowe Architects', 'Lindqvist Print', 'Harbour Physio', 'Ashgrove Accounting', 'Fernside Primary School', 'Saltbush Interiors', 'Redfern Property Management Group'];
+const person = i => ({ name: FN[(i * 7) % 20] + ' ' + LN[(i * 11 + (i / 20 | 0) * 3) % 20], co: CO[(i * 3 + (i / 10 | 0)) % 10] });
+const who = (i, small) => { const p = person(i); return '<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--' + (1 + i % 6) + '" aria-hidden="true">' + p.name.split(' ').map(x => x[0]).join('') + '</span><span class="ui-two"><span>' + p.name + '</span><small>' + esc(p.co + (small ? '. ' + small : '')) + '</small></span></li>'; };
+// name, share reached in the end, days to get two thirds of the way, bump at day, its size, share of those who stay
+const CURVE = { ai: [18.5, 17, 33, 3.4, .52], auto: [17, 34, 0, 0, .77], timeline: [17.5, 12, 0, 0, .34], guest: [22, 40, 0, 0, .58], forms: [10.4, 24, 0, 0, .8] }, IDS = ['ai', 'timeline', 'guest', 'auto', 'forms'];
+let on, mode, day, ids;
+const age = id => Math.round((ui.date.today() - ui.date.fromIso(feat(id).launched)) / 864e5), last = id => Math.min(84, age(id));
+const at = (id, d) => { if (d > last(id)) return null; const [m, t, b, s, k] = CURVE[id], v = m * (1 - Math.exp(-d / t)) + (b && d > b ? s * (1 - Math.exp(-(d - b) / 5)) : 0); return mode === 'tried' ? v : v * (k + (1 - k) * Math.exp(-d / 15)); };
+const pc = v => v === null ? '–' : v < 9.95 ? v.toFixed(1).replace('.0', '') + '%' : Math.round(v) + '%', D = d => d % 7 ? d + (d === 1 ? ' day' : ' days') : d / 7 + (d === 7 ? ' week' : ' weeks');
+const X = d => 100 * d / 84, Y = v => 100 - 100 * v / 25;
+function plot() {
+  const path = id => { let p = ''; for (let d = 0; d <= last(id); d++) p += (d ? 'L' : 'M') + X(d).toFixed(2) + ' ' + Y(at(id, d)).toFixed(2); return '<path class="' + (id === on ? 'on' : '') + '" d="' + p + '"/>'; }, order = [...ids].sort((a, b) => (a === on) - (b === on));
+  const ends = ids.filter(id => last(id) === 84 || true).map(id => ({ id, d: last(id), y: Y(at(id, last(id))) })).filter(e => e.d > 60).sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 7.2) e.y = ends[i - 1].y + 7.2; });
+  $('#plot').innerHTML = [0, 5, 10, 15, 20, 25].map(v => '<div class="gl" style="top:' + Y(v) + '%"><span>' + v + '%</span></div>').join('') + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + order.map(path).join('') + '</svg><div class="at" id="at"></div><div id="dots"></div>' + ends.map(e => '<button class="end' + (e.id === on ? ' on' : '') + '" data-id="' + e.id + '" tabindex="-1" style="top:' + e.y + '%">' + feat(e.id).name + '</button>').join('') + ids.filter(id => last(id) <= 60).map(id => '<button class="end' + (id === on ? ' on' : '') + '" data-id="' + id + '" tabindex="-1" style="left:' + (X(last(id)) + 1) + '%;top:' + Y(at(id, last(id))) + '%">' + feat(id).name + '</button>').join('');
+}
+function text() {
+  $('#at').style.left = X(day) + '%'; $('#dots').innerHTML = ids.map(id => { const v = at(id, day); return v === null ? '' : '<span class="dot' + (id === on ? ' on' : '') + '" style="left:' + X(day) + '%;top:' + Y(v) + '%"></span>'; }).join('');
+  const v = at(on, day), f = feat(on), R = ids.filter(id => at(id, day) !== null).sort((a, b) => at(b, day) - at(a, day)), i = R.indexOf(on), h = v === null ? f.name + ' is only ' + D(last(on)) + ' old' : f.name + ': ' + pc(v) + (mode === 'tried' ? ' tried it' : ' still used it') + ' after ' + D(day);
+  if ($('#h').textContent !== h) $('#h').textContent = h; const other = R.find(x => x !== on); $('#p').textContent = v === null ? 'Move the slider back to compare it with the others.' : R.length < 2 ? 'No other launch to compare with yet.' : i === 0 ? 'More than any other launch this year. Next: ' + feat(other).name + ', ' + pc(at(other, day)) + '.' : 'Number ' + (i + 1) + ' of ' + R.length + '. ' + feat(R[0]).name + ' was at ' + pc(at(R[0], day)) + ' by then.';
+  $('#day').setAttribute('aria-valuetext', D(day) + ' after launch');
+}
+function list() { const S = [...ids].sort((a, b) => feat(b).launched.localeCompare(feat(a).launched)); $('#list').innerHTML = '<div class="l hd" aria-hidden="true"><span></span><span>Launch</span><span class="num">1 week</span><span class="num">4 weeks</span><span class="num">12 weeks</span></div>' + S.map(id => '<button class="l" data-id="' + id + '" aria-pressed="' + (id === on) + '"><span class="key"></span><span><span class="ui-strong">' + feat(id).name + '</span><small>' + dayText(feat(id).launched) + '</small></span>' + [7, 28, 84].map(d => { const v = at(id, d); return '<span class="num' + (v === null ? ' ui-muted' : '') + '">' + (v === null ? '<span aria-label="not yet">–</span>' : pc(v)) + '</span>'; }).join('') + '</button>').join(''); }
+const pick = id => { on = id; plot(); text(); list(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; pick(b.dataset.id); $('.l[data-id="' + on + '"]').focus({ preventScroll: true }); });
+$('#day').addEventListener('input', e => { day = Math.max(1, +e.target.value); text(); }); $('#m').addEventListener('ui:change', e => { mode = e.detail.value; plot(); text(); list(); });
+$('#plot').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const go = ev => { const r = $('#plot').getBoundingClientRect(); day = Math.max(1, Math.min(84, Math.round(84 * (ev.clientX - r.left) / r.width))); $('#day').value = day; $('#day').dispatchEvent(new Event('input', { bubbles: true })); }; go(e); const up = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', go); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+$('#add').onclick = () => { ids = ['forms']; show(); pick('forms'); $('.l[data-id]').focus(); };
+function show() { const e = !ids.length; $('#none').hidden = !e; $('#cw').hidden = $('#list').hidden = $('#m').hidden = e; }
+document.addEventListener('ui:state', () => { const s = ui.state; ids = s === 'no-launches' ? [] : s === 'first-launch' ? ['forms'] : IDS; on = s === 'first-launch' ? 'forms' : s === 'tried-but-not-kept' ? 'timeline' : s === 'just-launched' ? 'forms' : 'ai'; mode = s === 'tried-but-not-kept' ? 'kept' : 'tried'; day = s === 'first-launch' ? 21 : s === 'just-launched' || s === 'tried-but-not-kept' ? 56 : 28; $$('#m button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('#day').value = day; show(); if (ids.length) pick(on); else { $('#h').textContent = 'Adoption after launch'; $('#p').textContent = ''; } });
+</script>
+</body>
+</html>

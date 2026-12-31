@@ -90,3 +90,4 @@ Health top left and a smaller map top right, the goal under the health. The item
 - [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md): Shows the sign of the button on the device in your hands, and changes when you pick up another.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
 - Alternative to [Corner minimap](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/corner-minimap.md) in Game maps and waypoints: A small round map in the corner turns with you and draws the way to the goal.
+- Alternative to [Quest tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/quest-tracker.md) in Game status displays: The next thing to do stands in a corner, with how far you are and how far away it is.

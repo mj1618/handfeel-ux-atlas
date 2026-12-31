@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key positions, still pictures in a row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1000px;margin:0 auto;padding:16px 24px 20px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.shot{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2)}
+.shot canvas{display:block;width:100%;height:auto}
+.day{position:absolute;left:10px;top:10px;background:var(--strong);color:var(--on-strong);border-radius:var(--r-sm);padding:3px 8px;font-size:var(--fs-13);font-weight:600}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:14px}
+.ctl .ui-range{flex:1;min-width:0}.when{min-width:148px;text-align:right;color:var(--text-muted);font-size:var(--fs-13)}
+.track{position:relative;flex:1;min-width:0;display:flex;align-items:center}.track .tick{position:absolute;top:50%;width:2px;height:20px;margin:-10px 0 0 -1px;background:var(--text);pointer-events:none}
+.big{border-radius:50%;width:48px;height:48px;padding:0;flex:none}
+.note{margin:14px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+@media(max-width:640px){.page{padding:12px 16px 20px}.ctl{flex-wrap:wrap;gap:8px 10px}.track{order:-1;flex:1 0 100%}.when{order:-1;flex:1 0 100%;text-align:center}.ctl .ui-segment{margin-left:auto}}
+.page{max-width:1160px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.col{min-width:0;border-radius:var(--r-lg);padding:8px;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.col:hover{background:var(--wash-1)}.col[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent);background:var(--wash-accent)}
+.col h2,.col .h{display:block;font-size:var(--fs-14);font-weight:600;margin:2px 2px 8px}
+.col canvas{display:block;width:100%;height:auto;border-radius:var(--r-md)}.im{display:block;position:relative}.im+.im{margin-top:6px}.im .day{left:6px;top:6px}
+.fact{display:block;padding:8px 2px 2px;font-size:var(--fs-13)}.fact b{display:block;font-size:var(--fs-16);font-weight:600}
+.rows{display:none;font-size:var(--fs-13)}
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end;margin-top:16px}
+.nudge{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;align-items:center}.nudge .ui-row{gap:6px}
+.nav{display:none}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.col{display:none;box-shadow:none;background:none!important;padding:0;cursor:default}.col[aria-pressed=true]{display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:none;margin:0 -12px}.col .h{display:none}.im+.im{margin:0}.im .day{display:none}.col.one[aria-pressed=true]{grid-template-columns:1fr;margin:0 auto;max-width:260px}.fact{grid-column:1/-1;padding:10px 12px 0;font-size:var(--fs-14)}.fact b{font-size:var(--fs-20);line-height:var(--lh-20)}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}.nav b{flex:1;text-align:center;font-size:var(--fs-16);font-weight:600}.nav small{display:block;color:var(--text-muted);font-weight:400;font-size:var(--fs-13)}.rows{display:flex;justify-content:space-between;margin:0 0 6px}.under{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Mia’s free kick, then and now</h1></div>
+<div class="nav"><button class="ui-btn ui-btn--icon" id="pv" aria-label="Position before"><i data-ui-icon="chevron-left"></i></button><b id="nn" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="nx" aria-label="Next position"><i data-ui-icon="chevron-right"></i></button></div>
+<div class="rows"><span id="r1"><b>2 November</b></span><span><b>Today</b></span></div>
+<div class="cols" id="cols" role="group" aria-label="Positions"></div>
+<div class="nudge" id="nudge"></div>
+<div class="under"><div class="ui-field"><label class="ui-label" for="say" id="sl"></label><input class="ui-input" id="say" autocomplete="off" maxlength="120"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send to Mia</button></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Two clips of the same free kick, drawn from joint angles. Angles in degrees from straight down, forwards is plus.
+   k: [seconds from contact, kicking thigh, kicking knee, standing thigh, standing knee, upper body, near arm, far arm, elbows] */
+const CLIPS={
+ now:{day:'Today',c:.95,len:1.75,zoom:1,dx:0,light:1,shirt:[208,60,52],k:[[-.9,30,20,-24,46,8,-34,34,50],[-.62,2,60,12,18,9,-6,8,46],[-.42,-22,34,34,34,6,30,-28,40],[-.2,-34,72,30,30,2,38,-52,24],[-.09,-14,98,16,30,5,22,-60,20],[0,20,24,2,27,9,-6,-52,24],[.14,62,8,-10,13,3,-38,-14,30],[.42,46,42,-14,10,7,-30,20,40]]},
+ old:{day:'2 November',c:.72,len:1.6,zoom:.95,dx:.05,light:.86,shirt:[44,78,150],k:[[-.9,30,20,-24,46,6,-34,34,50],[-.62,2,56,12,16,4,-6,8,46],[-.42,-18,30,34,30,0,26,-22,40],[-.2,-26,54,32,8,-9,30,-34,24],[-.09,-10,66,24,8,-14,18,-36,20],[0,26,34,14,6,-19,-2,-30,24],[.14,54,14,0,4,-20,-26,-8,30],[.42,38,34,-8,8,-6,-22,16,40]]}};
+const D=Math.PI/180,LEG=.43,TH=.44,FOOT=.17,TORSO=.5;
+function angles(c,u){const k=c.k;if(u<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(u<=k[i][0]){const a=k[i-1],b=k[i];let f=(u-a[0])/(b[0]-a[0]);f=f*f*(3-2*f)*.6+f*.4;return a.slice(1).map((v,j)=>v+(b[j+1]-v)*f)}return k[k.length-1].slice(1)}
+/* Joints in metres, the ground is y = 0, the standing foot lands at x = 0 */
+function body(c,u){const[kt,kk,pt,pk,tr,a1,a2,el]=angles(c,u),go=(p,a,l)=>[p[0]+Math.sin(a*D)*l,p[1]-Math.cos(a*D)*l];
+ const leg=(h,t,k)=>{const n=go(h,t,TH),a=go(n,t-k,LEG);return{n,a,toe:go(a,t-k+80,FOOT)}};let P=leg([0,0],pt,pk),K=leg([0,0],kt,kk);
+ const low=Math.min(P.a[1],P.toe[1],K.a[1],K.toe[1]),y=-low+.05,TL=-.2;let x;if(u>=TL)x=-P.a[0];else{const[, ,p2,k2]=angles(c,TL),q=leg([0,0],p2,k2);x=-q.a[0]+(u-TL)*2.4}
+ const hip=[x,y],mv=o=>({n:[o.n[0]+x,o.n[1]+y],a:[o.a[0]+x,o.a[1]+y],toe:[o.toe[0]+x,o.toe[1]+y]});P=mv(P);K=mv(K);
+ const sh=[x+Math.sin(tr*D)*TORSO,y+Math.cos(tr*D)*TORSO],head=[sh[0]+Math.sin((tr+8)*D)*.24,sh[1]+Math.cos((tr+8)*D)*.24],arm=a=>{const e=go(sh,a,.28);return{e,w:go(e,a+el,.25)}};
+ return{hip,sh,head,P,K,A:arm(a1),B:arm(a2),lean:tr,knee:180-kk,stand:180-pk}}
+const VW=2.5,VH=3.1,GY=.62;
+/* World to picture, in 0..100 across and 0..124 down */
+const view=(c,p)=>[((p[0]+c.dx-.12)*c.zoom+VW/2)/VW*100,(VH-GY-p[1]*c.zoom)/VW*100];
+function paint(cv,c,u,{alpha=1,clear=true,bg=true,tint=null,tf=null}={}){const g=cv.getContext('2d'),W=cv.width,S=W/100,H=cv.height,L=c.light,q=(r,a=1)=>`rgb(${r.map(v=>Math.round(v*L)).join(' ')} / ${a})`;
+ if(clear)g.clearRect(0,0,W,H);g.save();g.globalAlpha=alpha;if(tf){g.translate(W/2+tf.x*S,H/2+tf.y*S);g.scale((tf.flip?-1:1)*tf.z,tf.z);g.translate(-W/2,-H/2)}
+ const V=p=>{const[a,b]=view(c,p);return[a*S,b*S]},z=c.zoom/VW*100*S,hz=(VH-GY)/VW*100*S;
+ if(bg){const s=g.createLinearGradient(0,0,0,hz);s.addColorStop(0,q([168,200,222]));s.addColorStop(1,q([226,234,232]));g.fillStyle=s;g.fillRect(-W,-H,3*W,3*H);
+  g.fillStyle=q([104,138,112]);for(let i=-3;i<14;i++){g.beginPath();g.ellipse(i*W*.13+(c.dx?W*.05:0),hz-W*.36,W*.1,W*(.15+.035*((i*7+30)%4)),0,0,7);g.fill()}
+  g.fillStyle=q([84,116,96]);g.fillRect(-W,hz-W*.32,3*W,W*.2);g.fillStyle=q([232,232,226]);g.fillRect(-W,hz-W*.22,3*W,W*.018);for(let i=-3;i<14;i++)g.fillRect(i*W*.16,hz-W*.22,W*.012,W*.11);
+  const t=g.createLinearGradient(0,hz-W*.13,0,H);t.addColorStop(0,q([118,164,96]));t.addColorStop(1,q([78,130,66]));g.fillStyle=t;g.fillRect(-W,hz-W*.13,3*W,2*H);
+  g.fillStyle=q([240,244,238],.75);g.fillRect(-W,hz+W*.13,3*W,W*.012)}
+ const b=body(c,u),B0=body(c,0),line=(pts,w,col)=>{g.strokeStyle=tint?`rgb(${tint.join(' ')})`:q(col);g.lineWidth=w*z;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>{const[x,y]=V(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()},dot=(p,r,col)=>{const[x,y]=V(p);g.fillStyle=tint?`rgb(${tint.join(' ')})`:q(col);g.beginPath();g.arc(x,y,r*z,0,7);g.fill()};
+ const[gx,gy]=V([b.hip[0],0]);g.fillStyle='rgb(20 40 20 / .22)';g.beginPath();g.ellipse(gx,gy+.02*z,.42*z,.05*z,0,0,7);if(!tint)g.fill();
+ const ball0=[B0.K.toe[0]+.07,.11],ft=Math.max(0,u),bp=[ball0[0]+ft*13,ball0[1]+ft*(c===CLIPS.old?6.5:2.6)];
+ const skin=[222,170,136],dk=[190,140,110],sock=[240,240,240],shorts=[34,40,54],boot=[30,30,34],sh2=c.shirt.map(v=>v*.78);
+ const mid=(p,r,f)=>[p[0]+(r[0]-p[0])*f,p[1]+(r[1]-p[1])*f];
+ const leg=(l,far)=>{line([b.hip,l.n],.155,far?dk:skin);line([l.n,l.a],.105,far?dk:skin);line([mid(l.n,l.a,.35),l.a],.115,far?[205,205,205]:sock);line([l.a,l.toe],.085,boot);line([b.hip,mid(b.hip,l.n,.62)],.2,far?[24,28,40]:shorts)};
+ line([b.sh,b.B.e],.085,dk);line([b.B.e,b.B.w],.065,dk);line([b.sh,mid(b.sh,b.B.e,.6)],.11,sh2);
+ leg(b.P,true);line([b.sh,mid(b.sh,b.head,.6)],.09,skin);line([mid(b.hip,b.sh,.05),mid(b.hip,b.sh,.93)],.27,c.shirt);
+ const pony=[b.head[0]-.2,b.head[1]-.06+Math.sin(u*9)*.03];line([[b.head[0]-.07,b.head[1]+.05],pony],.06,[92,56,34]);dot(b.head,.115,skin);dot([b.head[0]-.025,b.head[1]+.035],.115,[92,56,34]);dot([b.head[0]+.035,b.head[1]-.025],.088,skin);
+ leg(b.K,false);line([b.sh,b.A.e],.09,skin);line([b.A.e,b.A.w],.07,skin);line([b.sh,mid(b.sh,b.A.e,.62)],.125,c.shirt);
+ dot(bp,.11,[250,250,250]);if(!tint){dot(bp,.04,[40,40,44])}g.restore();return b}
+function fit(cv,w=560){cv.width=w;cv.height=Math.round(w*VH/VW)}
+const FR=1/60,near0=v=>Math.abs(v)<FR/2;
+const when=u=>near0(u)?'Foot meets ball':`${Math.abs(u).toFixed(2)} s ${u<0?'before':'after'} contact`;
+/* Plays from "from" to "to" at a speed and calls back with the time */
+function Player(cb,end){let raf,on=false;const o={get on(){return on},stop(){if(!on)return;on=false;cancelAnimationFrame(raf);end()},start(u,to,speed){on=true;let last=performance.now();const t=n=>{if(!on)return;u+=Math.max(0,Math.min(50,n-last))/1000*speed();last=n;if(u>=to){cb(to);o.stop();return}cb(u);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}};return o}
+const deg=([a,b,c])=>{let d=Math.abs(Math.atan2(a[1]-b[1],a[0]-b[0])-Math.atan2(c[1]-b[1],c[0]-b[0]))/D;return Math.round(d>180?360-d:d)};
+
+const W=v=>Math.abs(v)<1?'upright':`${Math.abs(v)}° ${v<0?'back':'forward'}`,leanOf=b=>Math.round(b.lean);
+const POS=[['Last step',-.42,'Upper body',leanOf,W],['Foot down',-.2,'Standing knee',b=>Math.round(b.stand),v=>v+'°'],['Leg back',-.09,'Kicking knee',b=>Math.round(b.knee),v=>v+'°'],['Foot meets ball',0,'Upper body',leanOf,W],['Follow through',.14,'Upper body',leanOf,W]];
+const SAY=['','Land beside the ball, knee soft','','Chest over the ball when you hit it',''];
+let sel=3,nud=POS.map(()=>[0,0]),say=[...SAY],sent=false;if(ui.state==='wrong-moment'){sel=2;nud[2]=[0,6]}if(ui.state==='first-position')sel=0;
+const old=ui.state!=='one-video',CS=old?['old','now']:['now'];if(!old){$('#r1').hidden=true;$('h1').textContent='Mia’s free kick'}
+$('#cols').innerHTML=POS.map(([n],i)=>`<button class="col ${old?'':'one'}" data-i="${i}"><span class="h">${n}</span>${CS.map(id=>`<span class="im"><canvas aria-hidden="true"></canvas>${i?'':`<span class="day">${CLIPS[id].day}</span>`}</span>`).join('')}<span class="fact"></span></button>`).join('');
+/* Only the middle of each picture: the body, not the sky */
+function still(cv,id,u){const o=document.createElement('canvas');fit(o,420);paint(o,CLIPS[id],u);const y=o.height*.2,h=o.height*.68,phone=innerWidth<=760;cv.width=420;cv.height=phone?o.height*.86:h;cv.getContext('2d').drawImage(o,0,phone?o.height*.1:y,420,cv.height,0,0,420,cv.height)}
+function draw(){$$('.col').forEach((c,i)=>{const[n,u,lab,f,w]=POS[i],v=CS.map(id=>f(body(CLIPS[id],u+nud[i][id==='old'?0:1]*FR)));$$('canvas',c).forEach((cv,j)=>still(cv,CS[j],u+nud[i][CS[j]==='old'?0:1]*FR));
+  $('.fact',c).innerHTML=`${lab}<b>${old?(w(v[0])===w(v[1])?w(v[0]):w(v[0]).replace(/ (back|forward)$/,(m)=>w(v[1]).endsWith(m)?'':m)+' → '+w(v[1])):w(v[0])}</b>`});mark()}
+function mark(){$$('.col').forEach((c,i)=>c.setAttribute('aria-pressed',i===sel));const n=POS[sel][0];$('#nn').innerHTML=`${n}<small>${sel+1} of 5</small>`;$('#sl').textContent=`What to work on: ${n.toLowerCase()}`;if($('#say').value!==say[sel])$('#say').value=say[sel];$('#pv').disabled=!sel;$('#nx').disabled=sel===4;
+ $('#nudge').innerHTML='<span class="ui-muted ui-small">Wrong moment?</span>'+CS.map(id=>`<span class="ui-row"><button class="ui-btn ui-btn--sm" data-n="${id}:-1" aria-label="${CLIPS[id].day}, one frame earlier">${ui.icon('chevron-left','sm')}</button><span class="ui-small">${CLIPS[id].day}</span><button class="ui-btn ui-btn--sm" data-n="${id}:1" aria-label="${CLIPS[id].day}, one frame later">${ui.icon('chevron-right','sm')}</button></span>`).join('');sendBtn()}
+const sendBtn=()=>{const n=say.filter(s=>s.trim()).length,b=$('#send');b.disabled=!n;b.className='ui-btn ui-btn--lg '+(sent?'ui-btn--done':'ui-btn--primary');b.textContent=sent?'Sent to Mia':'Send to Mia'};
+const go=i=>{sel=Math.max(0,Math.min(4,i));mark()};
+$('#cols').onclick=e=>{const c=e.target.closest('.col');if(c)go(+c.dataset.i)};$('#cols').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(sel+d);$$('.col')[sel].focus()}};
+$('#pv').onclick=()=>go(sel-1);$('#nx').onclick=()=>go(sel+1);
+let sx=null;$('#cols').addEventListener('pointerdown',e=>sx=e.clientX);$('#cols').addEventListener('pointerup',e=>{if(innerWidth<=760&&sx!=null&&Math.abs(e.clientX-sx)>40)go(sel+(e.clientX<sx?1:-1));sx=null});$('#cols').style.touchAction='pan-y';
+$('#nudge').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const[id,d]=b.dataset.n.split(':');nud[sel][id==='old'?0:1]+=+d;sent=false;draw();$(`[data-n="${id}:${d}"]`).focus()};
+$('#say').oninput=e=>{say[sel]=e.target.value;sent=false;sendBtn()};
+$('#send').onclick=()=>{if(sent)return;const n=say.filter(s=>s.trim()).length;sent=true;sendBtn();ui.toast(`Sent to Mia: 5 positions and ${n} thing${n>1?'s':''} to work on`,{kind:'good'})};
+draw();let ph=innerWidth<=760;addEventListener('resize',()=>{if(ph!==(innerWidth<=760)){ph=!ph;draw()}});
+</script>
+</body>
+</html>

@@ -84,3 +84,4 @@ Cost, end and button stay in a bar at the bottom. While it runs, the time left i
 
 - [New server on one page with price](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/new-server-with-price.md): Region, size and system on one page. The price beside them changes with every choice.
 - [Ready-made sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/ready-made-server.md): Choose what the server will run, such as a website or a shop. Size and software follow.
+- Alternative to [Machine size picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces/machine-size-picker.md) in Cloud workspaces and remote machines: Four sizes with price, each with a bar that shows how full your own work would make it.

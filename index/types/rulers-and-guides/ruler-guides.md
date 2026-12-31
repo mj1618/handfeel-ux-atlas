@@ -75,3 +75,4 @@ Rulers are 34 px, guides can be grabbed 33 px wide. Add guide is the easy way th
 - [Column guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/column-guides.md): Type how many columns, the gap and the margin. All lines appear at once.
 - [Snap menu with a magnet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/snap-menu.md): The magnet switches snapping on or off. Its list says what things stick to.
 - [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- Alternative to [Perspective guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-aids/perspective-guides.md) in Drawing aids: Lines run to one, two or three vanishing points, and your strokes stick to them.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft proof view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.art{display:block;width:100%;height:auto;border-radius:2px}
+.art text{font-family:var(--font-ui)}
+.chip{display:inline-block;flex:none;width:32px;height:32px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 22%,transparent)}
+.chips{display:inline-flex;flex:none}.chips .chip:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}.chips .chip:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+@media(max-width:640px){.page{padding:14px 16px 24px}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.stage{position:relative;background:var(--surface-2);border-radius:var(--r-lg);padding:44px 28px 28px;touch-action:pan-y}
+.pics{position:relative}.pics>#b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at))}
+.stage[data-view=screen] .pics>#b{visibility:hidden}.stage[data-view=print] .pics>#b{clip-path:none}
+.bar{position:absolute;top:-10px;bottom:-10px;left:var(--at);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border-radius:6px}
+.bar::before{content:"";position:absolute;left:20.5px;width:3px;top:0;bottom:0;background:var(--strong)}
+.bar::after{content:"\2039\2009\203A";position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--strong);color:var(--on-strong);display:grid;place-items:center;font-size:20px;line-height:1;padding-bottom:3px;box-sizing:border-box}
+.stage:not([data-view=split]) .bar{display:none}
+.tag{position:absolute;top:12px;font-weight:600}.tag.l{left:28px}.tag.r{right:28px}
+.stage[data-view=screen] .tag.r,.stage[data-view=print] .tag.l{display:none}
+.opts{display:grid;gap:14px;margin:0 0 20px}
+.list{list-style:none;margin:0;padding:0}.list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-md);padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.list button:hover{background:var(--wash-1)}.list button[aria-pressed=true]{background:var(--wash-accent)}
+.list small{display:block;color:var(--text-muted);font-size:var(--fs-13)}
+.mark{stroke:var(--strong);stroke-width:4;stroke-dasharray:9 6;paint-order:stroke}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}.stage{padding:36px 12px 14px;margin:0 -16px;border-radius:0}.tag{top:8px}.tag.l{left:16px}.tag.r{right:16px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Spring sale flyer</h1>
+<span class="ui-segment" role="group" aria-label="Show" id="view"><button aria-pressed="false" data-value="screen">Screen</button><button aria-pressed="true" data-value="split">Both</button><button aria-pressed="false" data-value="print">Print</button></span></div>
+<div class="grid">
+<section class="stage" data-view="split" style="--at:72%" aria-label="Flyer on screen and in print"><span class="tag l">On screen</span><span class="tag r">In print</span>
+<div class="pics"><div id="a"></div><div id="b"></div><div class="bar" role="slider" tabindex="0" aria-label="Divider between screen and print" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"></div></div></section>
+<aside>
+<div class="opts"><div class="ui-field"><label class="ui-label" for="paper">Printed on</label><span class="ui-select"><select id="paper"></select></span></div>
+<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tint" checked><span>Show paper and ink</span></label>
+<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="mark"><span>Mark what cannot be printed</span></label></div>
+<div class="ui-heading"><h2 id="sum"></h2></div>
+<ul class="list" id="list"></ul>
+</aside></div>
+<p class="note">Example colours, worked out without a real print profile.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Colour sums: screen colour -> lightness, colourfulness, hue (OKLCH) and back */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+function toLch([r,g,b]){r=lin(r);g=lin(g);b=lin(b);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+ return [L,Math.hypot(A,B),(Math.atan2(B,A)*180/Math.PI+360)%360]}
+function toRgb([L,C,h]){const A=C*Math.cos(h*Math.PI/180),B=C*Math.sin(h*Math.PI/180);
+ const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(gam)}
+/* Example limits: how colourful ink can be at each hue. Invented, in the usual shape: green and blue lose most */
+const LIMIT=[[0,.225],[28,.22],[45,.185],[70,.17],[105,.18],[150,.15],[200,.12],[238,.14],[265,.15],[285,.155],[320,.18],[345,.215],[360,.225]];
+const limit=h=>{for(let i=1;i<LIMIT.length;i++)if(h<=LIMIT[i][0]){const[a,x]=LIMIT[i-1],[b,y]=LIMIT[i];return x+(y-x)*(h-a)/(b-a)}return .22};
+const PAPERS={
+ coated:{name:'Coated, gloss or silk',short:'Coated',k:1,black:.2,white:.985,tint:[.002,250]},
+ magazine:{name:'Magazine paper',short:'Magazine',k:.84,black:.25,white:.95,tint:[.008,95]},
+ uncoated:{name:'Uncoated, like office paper',short:'Uncoated',k:.7,black:.27,white:.965,tint:[.007,262]},
+ news:{name:'Newspaper',short:'Newspaper',k:.52,black:.13,white:.88,tint:[.018,88]}};
+function proof(rgb,id,paper=true){const p=PAPERS[id],[L,C,h]=toLch(rgb),max=limit(h)*p.k,c=Math.min(C,max),w=paper?p.white:1,b=paper?p.black:Math.min(p.black,.26);
+ const l=b+(w-b)*Math.max(0,(L-.15)/.85),t=paper?p.tint[0]*l:0,x=c*Math.cos(h*Math.PI/180)+t*Math.cos(p.tint[1]*Math.PI/180),y=c*Math.sin(h*Math.PI/180)+t*Math.sin(p.tint[1]*Math.PI/180);
+ return {rgb:toRgb([l,Math.hypot(x,y),(Math.atan2(y,x)*180/Math.PI+360)%360]),out:C>max+.012,loss:C>.03?Math.max(0,1-max/C):0}}
+const css=c=>`rgb(${c.join(' ')})`;
+/* The flyer. Every part is one named colour */
+const INK={
+ orange:{name:'Sale orange',rgb:[255,92,0]},green:{name:'Plant green',rgb:[0,196,84]},blue:{name:'Chair blue',rgb:[38,62,255]},pink:{name:'Cushion pink',rgb:[255,64,150]},
+ yellow:{name:'Lamp yellow',rgb:[255,208,30]},brown:{name:'Floor brown',rgb:[176,122,78]},cream:{name:'Wall cream',rgb:[255,244,226]},ink:{name:'Text black',rgb:[24,24,28]}};
+const SKY=[[70,40,190],[170,50,200],[250,70,120],[255,140,50],[255,215,90]];
+/* col(key) gives a fill; sky(i) one band of the photo on the wall */
+function flyer(col,sky,view='0 0 594 420',extra=''){const f=k=>`style="fill:${col(k)}" data-c="${k}"`;
+ return `<svg class="art" viewBox="${view}" role="img" aria-label="Flyer: Spring sale, 20% off chairs and lamps, 3 to 17 April">
+<rect width="594" height="420" ${f('cream')}/><rect x="226" y="338" width="368" height="82" ${f('brown')}/>
+<g data-c="photo">${SKY.map((_,i)=>`<rect x="262" y="${44+i*20}" width="118" height="20.5" style="fill:${sky(i)}"/>`).join('')}<circle cx="321" cy="118" r="15" style="fill:${sky(4)}"/></g>
+<rect x="258" y="40" width="126" height="108" fill="none" style="stroke:${col('ink')}" stroke-width="4"/>
+<g ${f('green')}><path d="M283 296c-6-40-26-52-42-54 2 28 14 48 42 54z"/><path d="M285 296c2-52-6-76-22-92-8 34 0 70 22 92z"/><path d="M287 296c0-46 12-66 30-78 6 32-4 62-30 78z"/><path d="M288 298c8-34 24-44 40-44-2 24-16 40-40 44z"/></g>
+<path d="M262 296h48l-7 62h-34z" ${f('ink')}/>
+<g ${f('blue')}><path d="M360 210q0-34 34-34h66q34 0 34 34v96H360z"/><rect x="340" y="246" width="40" height="104" rx="18"/><rect x="474" y="246" width="40" height="104" rx="18"/><rect x="366" y="288" width="122" height="62" rx="10"/></g>
+<path d="M356 350h10v20h-8zM488 350h10l-2 20h-8z" ${f('ink')}/>
+<rect x="392" y="222" width="66" height="60" rx="12" transform="rotate(-9 425 252)" ${f('pink')}/>
+<path d="M545 150h5v212h-5zM526 358h43v8h-43z" ${f('ink')}/><path d="M526 84h43l18 68h-79z" ${f('yellow')}/>
+<rect width="226" height="420" ${f('orange')}/>
+<g ${f('ink')}><text x="24" y="92" font-size="50" font-weight="700" letter-spacing="-1.5">Spring</text><text x="24" y="142" font-size="50" font-weight="700" letter-spacing="-1.5">sale</text><text x="24" y="196" font-size="21" font-weight="600">20% off chairs</text><text x="24" y="222" font-size="21" font-weight="600">and lamps</text><text x="24" y="360" font-size="15">3 to 17 April</text><text x="24" y="382" font-size="15">Harrow Street Homewares</text></g>${extra}</svg>`}
+const onScreen=view=>flyer(k=>css(INK[k].rgb),i=>css(SKY[i]),view);
+const inPrint=(p,paper=true,view)=>flyer(k=>css(proof(INK[k].rgb,p,paper).rgb),i=>css(proof(SKY[i],p,paper).rgb),view);
+const word=x=>x>.34?'Much duller':x>.18?'Clearly duller':x>.05?'A little duller':'Stays the same';
+
+const stage=$('.stage'),bar=$('.bar'),sel=$('#paper');let at=72,pick='';
+sel.innerHTML=Object.entries(PAPERS).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
+const st=ui.state;if(st==='newspaper')sel.value='news';if(st==='marked')$('#mark').checked=true;
+function setAt(v){at=Math.min(100,Math.max(0,v));stage.style.setProperty('--at',at+'%');bar.setAttribute('aria-valuenow',Math.round(at));bar.setAttribute('aria-valuetext',Math.round(at)+'% screen, '+Math.round(100-at)+'% print')}
+function setView(v){stage.dataset.view=v;$$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===v))}
+function marks(){$$('.mark').forEach(e=>e.classList.remove('mark'));
+ const on=$('#mark').checked,id=sel.value;
+ for(const root of [$('#a'),$('#b')])$$('[data-c]',root).forEach(e=>{const k=e.dataset.c;if(k===pick||(on&&!pick&&INK[k]&&proof(INK[k].rgb,id).out))e.classList.add('mark')})}
+function draw(){const id=sel.value,t=$('#tint').checked;$('#a').innerHTML=onScreen();$('#b').innerHTML=inPrint(id,t);$('#b svg').setAttribute('aria-label','The same flyer as it looks in print');
+ const rows=Object.entries(INK).map(([k,c])=>({k,c,p:proof(c.rgb,id,t)})).filter(r=>r.p.loss>.05).sort((x,y)=>y.p.loss-x.p.loss);
+ $('#sum').textContent=rows.length+' colours get duller';
+ $('#list').innerHTML=rows.map(r=>`<li><button aria-pressed="${r.k===pick}" data-k="${r.k}"><span class="chips"><span class="chip" style="background:${css(r.c.rgb)}"></span><span class="chip" style="background:${css(r.p.rgb)}"></span></span><span>${r.c.name}<small>${word(r.p.loss)}</small></span></button></li>`).join('');marks()}
+sel.onchange=()=>{pick='';draw();ui.say($('#sum').textContent)};$('#tint').onchange=draw;$('#mark').onchange=()=>{if(pick){pick='';$$('#list button').forEach(b=>b.setAttribute('aria-pressed','false'))}marks()};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=pick===b.dataset.k?'':b.dataset.k;$$('#list button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===pick));marks()};
+$('#view').addEventListener('ui:change',e=>setView(e.detail.value));
+const move=e=>{const r=$('.pics').getBoundingClientRect();setAt((e.clientX-r.left)/r.width*100)};
+bar.onpointerdown=e=>{bar.setPointerCapture(e.pointerId);bar.onpointermove=move};bar.onpointerup=bar.onpointercancel=()=>bar.onpointermove=null;
+$('.pics').addEventListener('click',e=>{if(!e.target.closest('.bar')&&stage.dataset.view==='split')move(e)});
+bar.onkeydown=e=>{const d={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2,PageDown:-10,PageUp:10}[e.key];if(d)setAt(at+d);else if(e.key==='Home')setAt(0);else if(e.key==='End')setAt(100);else return;e.preventDefault()};
+document.addEventListener('keydown',e=>{if(ui.isKey(e,'mod+y')){e.preventDefault();setView(stage.dataset.view==='print'?'screen':'print')}});
+if(st==='print-only')setView('print');
+draw();setAt(at);
+</script>
+</body>
+</html>

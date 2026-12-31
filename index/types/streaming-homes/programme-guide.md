@@ -70,6 +70,7 @@ No grid. A list of channels, each with what is on, a bar, what is left, and what
 - phone: Now and next for each channel.
 - tablet: The grid, two hours wide.
 - voice: “What is on Channel One at nine?”.
+- Equivalent to [Radio schedule: day list with now marked](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/day-list-with-now.md) in Schedules for radio, streams and public screens: The day as a list. The show on air is the largest row, with the time left and Listen live.
 
 ## Also consider
 

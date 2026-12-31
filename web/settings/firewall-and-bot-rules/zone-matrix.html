@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall zone matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; }
+.act { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: var(--fw-medium); }
+.act .ui-icon { color: var(--text-muted); } .act--block .ui-icon { color: var(--bad); } .act--allow .ui-icon { color: var(--good); }
+.plain { list-style: none; padding: 0; }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+table { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; } th { font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; padding: 6px 4px; overflow-wrap: anywhere; } thead th { vertical-align: bottom; } .corner { color: var(--text-muted); font-weight: var(--fw-regular); }
+.c { width: 100%; min-height: 52px; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 4px; }
+.c--allow { background: color-mix(in oklab, var(--good) 14%, var(--surface)); } .c--some { background: color-mix(in oklab, var(--good) 5%, var(--surface)); border-color: color-mix(in oklab, var(--good) 45%, var(--surface)); border-style: dashed; } .c--block { background: var(--surface-2); color: var(--text-muted); } .c:hover { border: 1px solid var(--line-press); } .c[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.c .ui-icon { color: var(--warn); } .self { text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+#one .ui-card__body { display: grid; gap: var(--sp-4); } #one h2 { font-size: var(--fs-16); line-height: 24px; } #one .ui-segment { justify-self: start; } .ph { display: none; }
+.to { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: var(--sp-3); align-items: center; width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; padding: 0; } .to .v { display: inline-flex; gap: 6px; align-items: center; } .to .v .ui-icon { color: var(--warn); }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .grid, .panes > #one { display: none; } .ph { display: grid; gap: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What can reach what</h1></div><p class="ui-pagehead__lead">Read across: from the left, to the top.</p></header>
+  <div class="ui-alert ui-alert--warn" id="risk" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Anybody on the internet can open your cameras</p><p>Opened on 12 December by Malik Osei. 86 strangers tried in the last 24 hours.</p></div><button class="ui-btn ui-btn--sm" id="fix">Block it</button></div>
+  <div class="panes"><div class="grid"><table id="tab"><caption class="ui-sr">Firewall zones, from rows to columns</caption></table></div>
+    <aside class="ui-card" id="one" aria-label="Chosen connection"></aside>
+    <div class="ph"><div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div><div><p class="ui-label">can reach</p><ul class="plain" id="tos"></ul></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Chosen connection"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="in"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, n0 = n => Math.round(n).toLocaleString('en-AU');
+// ---- The same invented online shop in every option: harrowstreet.example, the last 24 hours before 28 December, 2:40 pm.
+const KIND = { person: 'Person', search: 'Search engine', ai: 'AI crawler', scraper: 'Price scraper', attacker: 'Known attacker', monitor: 'Uptime check', fake: 'Fake browser' };
+const LAND = { AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', US: 'United States', SG: 'Singapore', BR: 'Brazil' };
+const ACT = { allow: 'Allow', check: 'Check', block: 'Block' }, ACTICON = { allow: 'check-circle', check: 'help', block: 'x-circle' };
+const act = a => '<span class="act act--' + a + '">' + ui.icon(ACTICON[a], 'sm') + ACT[a] + '</span>';
+// kind, address, country, page, tries a minute, visits
+const VIS = [
+  ['person', '203.0.113.20', 'AU', '/admin', 1, 310], ['person', '203.0.113.31', 'AU', '/admin/orders', 1, 894],
+  ['person', '198.51.100.14', 'AU', '/', 1, 21840], ['person', '198.51.100.77', 'AU', '/checkout', 1, 3120], ['person', '198.51.100.90', 'AU', '/login', 2, 2210], ['person', '192.0.2.44', 'NZ', '/', 1, 4180], ['person', '192.0.2.130', 'DE', '/', 1, 1460], ['person', '192.0.2.131', 'DE', '/checkout', 1, 122], ['person', '192.0.2.61', 'US', '/', 1, 2940], ['person', '198.51.100.201', 'AU', '/admin', 1, 14],
+  ['attacker', '192.0.2.200', 'BR', '/admin', 40, 1876], ['attacker', '192.0.2.201', 'US', '/login', 85, 1431], ['attacker', '192.0.2.202', 'SG', '/', 12, 611],
+  ['fake', '192.0.2.77', 'SG', '/admin', 6, 398], ['fake', '192.0.2.78', 'US', '/login', 34, 268], ['fake', '192.0.2.79', 'BR', '/', 3, 955],
+  ['scraper', '198.51.100.8', 'US', '/products', 60, 5210], ['scraper', '198.51.100.9', 'DE', '/products', 48, 1520],
+  ['search', '192.0.2.10', 'US', '/products', 4, 2140], ['ai', '192.0.2.15', 'US', '/products', 22, 5310], ['monitor', '192.0.2.5', 'SG', '/', 1, 1440]
+].map(([kind, addr, land, page, rate, n]) => ({ kind, addr, land, page, rate, n }));
+const TOTAL = VIS.reduce((t, v) => t + v.n, 0);
+const low = t => /^AI/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const hit = (c, v) => c.f === 'page' ? (c.op === 'is' ? v.page === c.v : v.page.startsWith(c.v)) : c.f === 'land' ? (v.land === c.v) === (c.op === 'is') : c.f === 'kind' ? (v.kind === c.v) === (c.op === 'is') : c.f === 'rate' ? v.rate > +c.v : c.v.endsWith('/24') ? v.addr.startsWith(c.v.split('.').slice(0, 3).join('.') + '.') : v.addr === c.v;
+const fits = (r, v) => r.if.every(c => hit(c, v));
+const said = c => c.f === 'page' ? 'Page ' + (c.op === 'is' ? 'is ' : 'starts with ') + c.v : c.f === 'land' ? 'Country ' + (c.op === 'is' ? 'is ' : 'is not ') + LAND[c.v] : c.f === 'kind' ? 'Visitor ' + (c.op === 'is' ? 'is ' : 'is not ') + (/^[AU]/.test(KIND[c.v]) ? 'an ' : 'a ') + low(KIND[c.v]) : c.f === 'rate' ? 'More than ' + c.v + ' tries a minute' : c.v.endsWith('/24') ? 'Address in ' + c.v : 'Address is ' + c.v;
+const Z = ['Internet', 'Office', 'Tills', 'Guest Wi-Fi', 'Cameras', 'Servers'], IN = ['the internet', 'the office', 'the tills', 'the guest Wi-Fi', 'the cameras', 'the servers'];
+const SERV = ['Web pages', 'Card payments', 'Printing', 'File sharing', 'Remote access', 'Database'], WORD = { allow: 'Allowed', some: 'Some', block: 'Blocked' };
+const START = ['-bbbas', 'a-asaa', 'sb-bbs', 'abb-bb', 'bbbb-s', 'sbbbb-'], SOME = { '0-5': [0], '1-3': [2], '2-0': [1], '2-5': [0, 5], '4-5': [3], '5-0': [0] }, TRY = { '0-1': 1204, '0-2': 388, '0-3': 52, '0-4': 86, '0-5': 45717, '3-2': 214, '3-1': 97, '3-5': 31, '3-0': 8420, '1-0': 22140, '1-5': 6310, '2-5': 3120, '2-0': 640, '4-5': 1440 };
+let M, S, at, mob = matchMedia('(max-width: 860px)');
+const k = () => at.join('-'), val = (i, j) => M[i][j], cap = t => t[0].toUpperCase() + t.slice(1), risky = (i, j) => i === 0 && j !== 5 && val(i, j) !== 'block' || i === 3 && j > 0 && val(i, j) !== 'block';
+const word = (i, j) => { const v = val(i, j), n = (S[i + '-' + j] || []).length; return v === 'some' ? (n === 1 ? SERV[S[i + '-' + j][0]] : n + ' services') : WORD[v]; };
+function table() { $('#tab').innerHTML = '<caption class="ui-sr">Firewall zones, from rows to columns</caption><thead><tr><th class="corner" scope="col">From \\ To</th>' + Z.map(z => '<th scope="col">' + z + '</th>').join('') + '</tr></thead><tbody>' + Z.map((z, i) => '<tr><th scope="row">' + z + '</th>' + Z.map((y, j) => i === j ? '<td class="self" aria-label="Same zone">–</td>' : '<td><button class="c c--' + val(i, j) + '" data-i="' + i + '" data-j="' + j + '" tabindex="' + (at[0] === i && at[1] === j ? 0 : -1) + '" aria-pressed="' + (at[0] === i && at[1] === j) + '" aria-label="' + z + ' to ' + y + ': ' + word(i, j) + (risky(i, j) ? ', risky' : '') + '">' + (risky(i, j) ? ui.icon('alert', 'sm') : '') + '<span>' + word(i, j) + '</span></button></td>').join('') + '</tr>').join('') + '</tbody>'; $('#risk').hidden = val(0, 4) === 'block';
+  const i = at[0]; $('#from').innerHTML = Z.map((z, x) => '<option value="' + x + '"' + (x === i ? ' selected' : '') + '>' + z + '</option>').join(''); $('#tos').innerHTML = Z.map((z, j) => i === j ? '' : '<li><button class="to" data-j="' + j + '"><span>' + z + '</span><span class="v ' + (val(i, j) === 'block' ? 'ui-muted' : 'ui-strong') + '">' + (risky(i, j) ? ui.icon('alert', 'sm') : '') + word(i, j) + '</span>' + ui.icon('chevron-right', 'sm') + '</button></li>').join(''); }
+function one() { const [i, j] = at, v = val(i, j), n = TRY[k()] || 0, s = S[k()] || [];
+  const html = '<h2>' + Z[i] + ' to ' + Z[j] + '</h2><span class="ui-segment" role="group" aria-label="' + Z[i] + ' to ' + Z[j] + '">' + [['allow', 'Allow'], ['some', 'Some'], ['block', 'Block']].map(([a, t]) => '<button data-value="' + a + '" aria-pressed="' + (v === a) + '">' + t + '</button>').join('') + '</span>' + (v === 'some' ? '<fieldset class="ui-choices"><legend>Only these</legend>' + SERV.map((t, x) => '<label class="ui-choice"><input class="ui-check" type="checkbox" data-s="' + x + '"' + (s.includes(x) ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</fieldset>' : '') +
+    '<p>' + { allow: cap(IN[i]) + ' can open everything in ' + IN[j] + '.', some: 'Everything else is blocked.', block: cap(IN[i]) + ' cannot start a connection to ' + IN[j] + '. Answers still come back.' }[v] + '</p><p class="ui-small ui-muted">' + (n ? n0(n) + (n === 1 ? ' try' : ' tries') : 'No tries') + ' in the last 24 hours</p>';
+  $('#one').innerHTML = '<div class="ui-card__body">' + html + '</div>'; $('#in').innerHTML = '<div class="ui-stack">' + html + '</div>'; }
+const pick = (i, j, f) => { at = [i, j]; table(); one(); if (f) $('.c[tabindex="0"]').focus(); };
+function change(v) { const [i, j] = at, key = k(), was = val(i, j); if (v === was) return false; if (i === 1 && j === 5 && v !== 'allow') { one(); ui.toast('Not changed. You are in the office, and it would lock you out of the servers.', { kind: 'bad', ms: 8000 }); return true; } M[i][j] = v; if (v === 'some' && !(S[key] || []).length) S[key] = [0]; table(); one(); ui.toast(Z[i] + ' to ' + Z[j] + ': ' + word(i, j).toLowerCase(), { action: 'Undo', onAction() { M[i][j] = was; table(); one(); } }); return true; }
+$('#tab').addEventListener('click', e => { const b = e.target.closest('.c'); if (b) pick(+b.dataset.i, +b.dataset.j, true); });
+$('#tab').addEventListener('keydown', e => { const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); let [i, j] = at; do { i += d[0]; j += d[1]; } while (i === j); if (i < 0 || j < 0 || i > 5 || j > 5) return; pick(i, j, true); });
+[$('#one'), $('#in')].forEach(box => { box.addEventListener('ui:change', e => { const v = e.detail.value; if (!e.target.closest('.ui-segment')) return; queueMicrotask(() => { if (change(v)) $('.ui-segment [aria-pressed="true"]', box).focus(); }); });
+  box.addEventListener('change', e => { const x = e.target.dataset.s; if (x === undefined) return; const s = S[k()] || [], n = e.target.checked ? [...s, +x].sort() : s.filter(y => y !== +x); if (!n.length) { e.target.checked = true; return ui.toast('One has to stay. To stop everything, press Block.'); } S[k()] = n; table(); }); });
+$('#from').addEventListener('change', e => { const i = +e.target.value; pick(i, i ? 0 : 1); }); $('#tos').addEventListener('click', e => { const b = e.target.closest('.to'); if (!b) return; const j = +b.dataset.j; pick(at[0], j); ui.open('sheet', $('.to[data-j="' + j + '"]')); });
+$('#fix').onclick = () => { at = [0, 4]; change('block'); if (!mob.matches) $('.c[tabindex="0"]').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; M = START.map(r => [...r].map(c => ({ a: 'allow', b: 'block', s: 'some' })[c] || '')); S = JSON.parse(JSON.stringify(SOME)); at = [0, 4]; if (s === 'all-safe') { M[0][4] = 'block'; at = [3, 2]; } if (s === 'some-services') { M[0][4] = 'block'; at = [2, 5]; } if (s === 'everything-blocked') M = M.map((r, i) => r.map((v, j) => i === j ? '' : i === 1 && j === 5 ? 'allow' : 'block')); table(); one(); if (s === 'some-services' && mob.matches) queueMicrotask(() => ui.open('sheet')); });
+</script>
+</body>
+</html>

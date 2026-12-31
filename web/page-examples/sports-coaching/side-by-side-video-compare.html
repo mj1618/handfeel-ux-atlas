@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side-by-side video compare</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1000px;margin:0 auto;padding:16px 24px 20px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.shot{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2)}
+.shot canvas{display:block;width:100%;height:auto}
+.day{position:absolute;left:10px;top:10px;background:var(--strong);color:var(--on-strong);border-radius:var(--r-sm);padding:3px 8px;font-size:var(--fs-13);font-weight:600}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:14px}
+.ctl .ui-range{flex:1;min-width:0}.when{min-width:148px;text-align:right;color:var(--text-muted);font-size:var(--fs-13)}
+.track{position:relative;flex:1;min-width:0;display:flex;align-items:center}.track .tick{position:absolute;top:50%;width:2px;height:20px;margin:-10px 0 0 -1px;background:var(--text);pointer-events:none}
+.big{border-radius:50%;width:48px;height:48px;padding:0;flex:none}
+.note{margin:14px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+@media(max-width:640px){.page{padding:12px 16px 20px}.ctl{flex-wrap:wrap;gap:8px 10px}.track{order:-1;flex:1 0 100%}.when{order:-1;flex:1 0 100%;text-align:center}.ctl .ui-segment{margin-left:auto}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:940px;margin:0 auto}
+.two.linked .own{display:none}
+.shot svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.dl{stroke:rgb(255 255 255);stroke-width:1.5;stroke-linecap:round;fill:none}.du{stroke:rgb(24 24 28);stroke-width:2.6;stroke-linecap:round;fill:none;stroke-opacity:.55}
+.dw{fill:rgb(255 255 255);fill-opacity:.3}
+.dn{fill:rgb(255 255 255);font-weight:600;font-family:var(--font-ui);text-anchor:middle;dominant-baseline:central}.db{fill:rgb(24 24 28)}
+.hd{fill:rgb(255 255 255);stroke:rgb(24 24 28);cursor:grab;outline:none}.hd:focus-visible,.hd:hover{fill:var(--accent);stroke:rgb(255 255 255)}
+.own{margin-top:8px}
+.foot{max-width:940px;margin:0 auto}
+.pick{display:grid;place-content:center;gap:10px;text-align:center;aspect-ratio:2.5/3.1;padding:16px;box-sizing:border-box}
+.top{max-width:940px;margin-inline:auto}
+.two canvas{max-height:none}
+@media(min-width:641px){.two{max-width:830px}.top,.foot{max-width:830px}}
+@media(max-width:640px){.two{gap:4px;margin:0 -12px}.shot{border-radius:var(--r-md)}.day{left:6px;top:auto;bottom:6px;padding:2px 6px}.top .ui-btn{flex:1}.top h1{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Mia’s free kick</h1><button class="ui-btn" id="line">Line</button><button class="ui-btn" id="angle">Angle</button><button class="ui-btn ui-btn--ghost" id="clear">Clear</button></div>
+<div class="two linked" id="two"></div>
+<div class="foot">
+<div class="ctl" id="joint"><button class="ui-btn ui-btn--primary big" id="play" aria-label="Play both"><i data-ui-icon="play"></i></button><button class="ui-btn ui-btn--icon" id="b" data-ui-tip="One frame back" data-ui-tip-key=","><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="f" data-ui-tip="One frame on" data-ui-tip-key="."><i data-ui-icon="chevron-right"></i></button>
+<div class="track"><span class="tick" id="tick"></span><input class="ui-range" type="range" id="t" step="any" aria-label="Moment in both videos"></div><span class="when ui-num" id="when"></span>
+<span class="ui-segment" role="group" aria-label="Speed" id="sp"><button aria-pressed="true" data-value="0.25">¼</button><button aria-pressed="false" data-value="0.5">½</button><button aria-pressed="false" data-value="1">1</button></span></div>
+<p class="note"><button class="ui-btn ui-btn--sm" id="link"></button> <span id="ln" style="margin-left:8px"></span></p></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Two clips of the same free kick, drawn from joint angles. Angles in degrees from straight down, forwards is plus.
+   k: [seconds from contact, kicking thigh, kicking knee, standing thigh, standing knee, upper body, near arm, far arm, elbows] */
+const CLIPS={
+ now:{day:'Today',c:.95,len:1.75,zoom:1,dx:0,light:1,shirt:[208,60,52],k:[[-.9,30,20,-24,46,8,-34,34,50],[-.62,2,60,12,18,9,-6,8,46],[-.42,-22,34,34,34,6,30,-28,40],[-.2,-34,72,30,30,2,38,-52,24],[-.09,-14,98,16,30,5,22,-60,20],[0,20,24,2,27,9,-6,-52,24],[.14,62,8,-10,13,3,-38,-14,30],[.42,46,42,-14,10,7,-30,20,40]]},
+ old:{day:'2 November',c:.72,len:1.6,zoom:.95,dx:.05,light:.86,shirt:[44,78,150],k:[[-.9,30,20,-24,46,6,-34,34,50],[-.62,2,56,12,16,4,-6,8,46],[-.42,-18,30,34,30,0,26,-22,40],[-.2,-26,54,32,8,-9,30,-34,24],[-.09,-10,66,24,8,-14,18,-36,20],[0,26,34,14,6,-19,-2,-30,24],[.14,54,14,0,4,-20,-26,-8,30],[.42,38,34,-8,8,-6,-22,16,40]]}};
+const D=Math.PI/180,LEG=.43,TH=.44,FOOT=.17,TORSO=.5;
+function angles(c,u){const k=c.k;if(u<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(u<=k[i][0]){const a=k[i-1],b=k[i];let f=(u-a[0])/(b[0]-a[0]);f=f*f*(3-2*f)*.6+f*.4;return a.slice(1).map((v,j)=>v+(b[j+1]-v)*f)}return k[k.length-1].slice(1)}
+/* Joints in metres, the ground is y = 0, the standing foot lands at x = 0 */
+function body(c,u){const[kt,kk,pt,pk,tr,a1,a2,el]=angles(c,u),go=(p,a,l)=>[p[0]+Math.sin(a*D)*l,p[1]-Math.cos(a*D)*l];
+ const leg=(h,t,k)=>{const n=go(h,t,TH),a=go(n,t-k,LEG);return{n,a,toe:go(a,t-k+80,FOOT)}};let P=leg([0,0],pt,pk),K=leg([0,0],kt,kk);
+ const low=Math.min(P.a[1],P.toe[1],K.a[1],K.toe[1]),y=-low+.05,TL=-.2;let x;if(u>=TL)x=-P.a[0];else{const[, ,p2,k2]=angles(c,TL),q=leg([0,0],p2,k2);x=-q.a[0]+(u-TL)*2.4}
+ const hip=[x,y],mv=o=>({n:[o.n[0]+x,o.n[1]+y],a:[o.a[0]+x,o.a[1]+y],toe:[o.toe[0]+x,o.toe[1]+y]});P=mv(P);K=mv(K);
+ const sh=[x+Math.sin(tr*D)*TORSO,y+Math.cos(tr*D)*TORSO],head=[sh[0]+Math.sin((tr+8)*D)*.24,sh[1]+Math.cos((tr+8)*D)*.24],arm=a=>{const e=go(sh,a,.28);return{e,w:go(e,a+el,.25)}};
+ return{hip,sh,head,P,K,A:arm(a1),B:arm(a2),lean:tr,knee:180-kk,stand:180-pk}}
+const VW=2.5,VH=3.1,GY=.62;
+/* World to picture, in 0..100 across and 0..124 down */
+const view=(c,p)=>[((p[0]+c.dx-.12)*c.zoom+VW/2)/VW*100,(VH-GY-p[1]*c.zoom)/VW*100];
+function paint(cv,c,u,{alpha=1,clear=true,bg=true,tint=null,tf=null}={}){const g=cv.getContext('2d'),W=cv.width,S=W/100,H=cv.height,L=c.light,q=(r,a=1)=>`rgb(${r.map(v=>Math.round(v*L)).join(' ')} / ${a})`;
+ if(clear)g.clearRect(0,0,W,H);g.save();g.globalAlpha=alpha;if(tf){g.translate(W/2+tf.x*S,H/2+tf.y*S);g.scale((tf.flip?-1:1)*tf.z,tf.z);g.translate(-W/2,-H/2)}
+ const V=p=>{const[a,b]=view(c,p);return[a*S,b*S]},z=c.zoom/VW*100*S,hz=(VH-GY)/VW*100*S;
+ if(bg){const s=g.createLinearGradient(0,0,0,hz);s.addColorStop(0,q([168,200,222]));s.addColorStop(1,q([226,234,232]));g.fillStyle=s;g.fillRect(-W,-H,3*W,3*H);
+  g.fillStyle=q([104,138,112]);for(let i=-3;i<14;i++){g.beginPath();g.ellipse(i*W*.13+(c.dx?W*.05:0),hz-W*.36,W*.1,W*(.15+.035*((i*7+30)%4)),0,0,7);g.fill()}
+  g.fillStyle=q([84,116,96]);g.fillRect(-W,hz-W*.32,3*W,W*.2);g.fillStyle=q([232,232,226]);g.fillRect(-W,hz-W*.22,3*W,W*.018);for(let i=-3;i<14;i++)g.fillRect(i*W*.16,hz-W*.22,W*.012,W*.11);
+  const t=g.createLinearGradient(0,hz-W*.13,0,H);t.addColorStop(0,q([118,164,96]));t.addColorStop(1,q([78,130,66]));g.fillStyle=t;g.fillRect(-W,hz-W*.13,3*W,2*H);
+  g.fillStyle=q([240,244,238],.75);g.fillRect(-W,hz+W*.13,3*W,W*.012)}
+ const b=body(c,u),B0=body(c,0),line=(pts,w,col)=>{g.strokeStyle=tint?`rgb(${tint.join(' ')})`:q(col);g.lineWidth=w*z;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>{const[x,y]=V(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()},dot=(p,r,col)=>{const[x,y]=V(p);g.fillStyle=tint?`rgb(${tint.join(' ')})`:q(col);g.beginPath();g.arc(x,y,r*z,0,7);g.fill()};
+ const[gx,gy]=V([b.hip[0],0]);g.fillStyle='rgb(20 40 20 / .22)';g.beginPath();g.ellipse(gx,gy+.02*z,.42*z,.05*z,0,0,7);if(!tint)g.fill();
+ const ball0=[B0.K.toe[0]+.07,.11],ft=Math.max(0,u),bp=[ball0[0]+ft*13,ball0[1]+ft*(c===CLIPS.old?6.5:2.6)];
+ const skin=[222,170,136],dk=[190,140,110],sock=[240,240,240],shorts=[34,40,54],boot=[30,30,34],sh2=c.shirt.map(v=>v*.78);
+ const mid=(p,r,f)=>[p[0]+(r[0]-p[0])*f,p[1]+(r[1]-p[1])*f];
+ const leg=(l,far)=>{line([b.hip,l.n],.155,far?dk:skin);line([l.n,l.a],.105,far?dk:skin);line([mid(l.n,l.a,.35),l.a],.115,far?[205,205,205]:sock);line([l.a,l.toe],.085,boot);line([b.hip,mid(b.hip,l.n,.62)],.2,far?[24,28,40]:shorts)};
+ line([b.sh,b.B.e],.085,dk);line([b.B.e,b.B.w],.065,dk);line([b.sh,mid(b.sh,b.B.e,.6)],.11,sh2);
+ leg(b.P,true);line([b.sh,mid(b.sh,b.head,.6)],.09,skin);line([mid(b.hip,b.sh,.05),mid(b.hip,b.sh,.93)],.27,c.shirt);
+ const pony=[b.head[0]-.2,b.head[1]-.06+Math.sin(u*9)*.03];line([[b.head[0]-.07,b.head[1]+.05],pony],.06,[92,56,34]);dot(b.head,.115,skin);dot([b.head[0]-.025,b.head[1]+.035],.115,[92,56,34]);dot([b.head[0]+.035,b.head[1]-.025],.088,skin);
+ leg(b.K,false);line([b.sh,b.A.e],.09,skin);line([b.A.e,b.A.w],.07,skin);line([b.sh,mid(b.sh,b.A.e,.62)],.125,c.shirt);
+ dot(bp,.11,[250,250,250]);if(!tint){dot(bp,.04,[40,40,44])}g.restore();return b}
+function fit(cv,w=560){cv.width=w;cv.height=Math.round(w*VH/VW)}
+const FR=1/60,near0=v=>Math.abs(v)<FR/2;
+const when=u=>near0(u)?'Foot meets ball':`${Math.abs(u).toFixed(2)} s ${u<0?'before':'after'} contact`;
+/* Plays from "from" to "to" at a speed and calls back with the time */
+function Player(cb,end){let raf,on=false;const o={get on(){return on},stop(){if(!on)return;on=false;cancelAnimationFrame(raf);end()},start(u,to,speed){on=true;let last=performance.now();const t=n=>{if(!on)return;u+=Math.max(0,Math.min(50,n-last))/1000*speed();last=n;if(u>=to){cb(to);o.stop();return}cb(u);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}};return o}
+const deg=([a,b,c])=>{let d=Math.abs(Math.atan2(a[1]-b[1],a[0]-b[0])-Math.atan2(c[1]-b[1],c[0]-b[0]))/D;return Math.round(d>180?360-d:d)};
+
+const ids=['old','now'],two=$('#two');let has={old:ui.state!=='one-video',now:true},linked=ui.state!=='not-lined-up',u=0,own={old:.3,now:.62},off={old:CLIPS.old.c,now:CLIPS.now.c},speed=.25,draw={old:[],now:[]};
+if(ui.state==='start')u=-.42;
+const T=id=>linked?off[id]+u:own[id],pt=(id,p)=>view(CLIPS[id],p);
+/* The angle starts on the upper body: straight up from the hip, the hip, the shoulder */
+function lean(id){const c=CLIPS[id],b=body(c,T(id)-c.c),h=pt(id,b.hip),s=pt(id,[b.sh[0]+(b.sh[0]-b.hip[0])*.75,b.sh[1]+(b.sh[1]-b.hip[1])*.75]);return{k:'angle',at:T(id),p:[[h[0],h[1]-Math.hypot(s[0]-h[0],s[1]-h[1])],h,s]}}
+if(linked&&has.old&&ui.state!=='start')ids.forEach(id=>draw[id].push(lean(id)));
+two.innerHTML=ids.map(id=>`<div data-c="${id}">${has[id]?`<div class="shot"><canvas role="img"></canvas><svg viewBox="0 0 100 124"></svg><span class="day">${CLIPS[id].day}</span></div><div class="ctl own"><input class="ui-range" type="range" min="0" max="${CLIPS[id].len}" step="any" aria-label="Moment in ${CLIPS[id].day}"></div>`:''}</div>`).join('');
+function build(id){const el=$(`[data-c=${id}]`),cv=$('canvas',el);fit(cv);cv.setAttribute('aria-label',`Video from ${CLIPS[id].day}: Mia kicks the ball, seen from the side`);$('.own input',el).oninput=e=>{own[id]=+e.target.value;player.stop();show()};pen(id,$('svg',el))}
+function empty(){const el=$('[data-c=old]');el.innerHTML=`<div class="shot pick"><b>Compare with</b><button class="ui-btn ui-btn--primary" id="po">Mia, 2 November</button><label class="ui-btn">Another video<input type="file" accept="video/*" class="ui-sr" id="fi"></label></div>`;$('#po').onclick=()=>{has.old=true;el.innerHTML=`<div class="shot"><canvas role="img"></canvas><svg viewBox="0 0 100 124"></svg><span class="day">${CLIPS.old.day}</span></div><div class="ctl own"><input class="ui-range" type="range" min="0" max="${CLIPS.old.len}" step="any" aria-label="Moment in ${CLIPS.old.day}"></div>`;build('old');linked=true;off={old:CLIPS.old.c,now:CLIPS.now.c};lim();show();$('#play').focus();ui.toast('Both videos start from the moment the foot meets the ball')};$('#fi').onchange=e=>{if(e.target.files[0])ui.toast('This demo only has the video from 2 November',{kind:'info'});e.target.value=''}}
+function lim(){const t=$('#t'),a=Math.max(...ids.map(i=>-off[i])),b=Math.min(...ids.map(i=>CLIPS[i].len-off[i]));t.min=Math.max(a,-.72);t.max=b;$('#tick').style.left=(0-t.min)/(t.max-t.min)*100+'%'}
+function marks(id){const s=$(`[data-c=${id}] svg`);if(!s)return;const w=s.getBoundingClientRect().width||380,r=100/w;const old=document.activeElement?.closest?.('.hd'),key=old&&s.contains(old)?old.dataset.h:null;
+ s.innerHTML=player.on?'':draw[id].map((d,i)=>{if(d.k==='angle'&&Math.abs(d.at-T(id))>FR*1.5)return '';const p=d.p,m=p.map(a=>a.map(v=>v.toFixed(1)).join(' '));let g;
+  if(d.k==='line')g=`<path class="du" d="M${m[0]}L${m[1]}"/><path class="dl" d="M${m[0]}L${m[1]}"/>`;
+  else{const n=deg(p),mx=(p[0][0]+p[2][0])/2,my=Math.min(p[0][1],p[2][1])-19*r;g=`<path class="dw" d="M${m[0]}L${m[1]}L${m[2]}z"/><path class="du" d="M${m[0]}L${m[1]}L${m[2]}"/><path class="dl" d="M${m[0]}L${m[1]}L${m[2]}"/><rect class="db" x="${mx-24*r}" y="${my-15*r}" width="${48*r}" height="${30*r}" rx="${6*r}"/><text class="dn" x="${mx}" y="${my}" font-size="${19*r}">${n}°</text>`}
+  return g+p.map((a,j)=>`<g class="hd" data-h="${i}-${j}" tabindex="0" role="button" aria-label="${d.k==='line'?'Line end':'Angle point'} ${j+1}, ${CLIPS[id].day}. Arrow keys move it"><circle cx="${a[0]}" cy="${a[1]}" r="${20*r}" fill="transparent" stroke="none"/><circle cx="${a[0]}" cy="${a[1]}" r="${5.5*r}" stroke-width="${2*r}"/></g>`).join('')}).join('');
+ if(key)$(`[data-h="${key}"]`,s)?.focus({preventScroll:true})}
+function pen(id,s){s.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(!h)return;e.preventDefault();h.focus({preventScroll:true});s.setPointerCapture(e.pointerId);const[i,j]=h.dataset.h.split('-'),m=v=>{const r=s.getBoundingClientRect();draw[id][i].p[j]=[Math.max(0,Math.min(100,(v.clientX-r.left)/r.width*100)),Math.max(0,Math.min(124,(v.clientY-r.top)/r.height*124))];marks(id)};s.onpointermove=m;s.onpointerup=s.onpointercancel=()=>s.onpointermove=null});
+ s.addEventListener('keydown',e=>{const h=e.target.closest('[data-h]');if(!h)return;const[i,j]=h.dataset.h.split('-'),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){const p=draw[id][i].p[j];p[0]+=d[0];p[1]+=d[1]}else if(e.key==='Delete'||e.key==='Backspace')draw[id].splice(i,1);else return;e.preventDefault();marks(id);show()})}
+function show(){for(const id of ids)if(has[id]){const c=CLIPS[id],el=$(`[data-c=${id}]`),t=Math.max(0,Math.min(c.len,T(id)));paint($('canvas',el),c,t-c.c);const r=$('.own input',el);r.value=t;marks(id)}
+ two.classList.toggle('linked',linked);$('#joint').hidden=!linked&&has.old;if(!has.old)$('#t').disabled=false;$('#t').value=u;$('#when').textContent=when(u);
+ $('#link').hidden=!has.old;$('#link').textContent=linked?'Line up again':'Line up here';$('#ln').textContent=!has.old?'':linked?'Both videos meet at the kick.':'Move each video to the same moment, for example when the foot meets the ball.';
+ $('#clear').disabled=!ids.some(i=>draw[i].length)}
+const btn=()=>{$('#play').innerHTML=ui.icon(player.on?'pause':'play');$('#play').setAttribute('aria-label',player.on?'Pause':'Play both')};
+const player=Player(v=>{u=v;show()},()=>{btn();show()});
+$('#play').onclick=()=>{if(player.on)player.stop();else{const t=$('#t');player.start(u>=t.max-.01?+t.min:u,+t.max,()=>speed);btn()}};
+const step=d=>{player.stop();u=Math.max(+$('#t').min,Math.min(+$('#t').max,Math.round((u+d*FR)/FR)*FR));show()};
+$('#b').onclick=()=>step(-1);$('#f').onclick=()=>step(1);
+$('#t').oninput=e=>{player.stop();u=+e.target.value;if(Math.abs(u)<.012)u=0;show()};$('#t').onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();step(d)}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button,.hd')&&e.key===' ')return;if(!linked)return;if(e.key===','||e.key==='.')step(e.key===','?-1:1);else if(e.key===' '){e.preventDefault();$('#play').click()}});
+$('#sp').addEventListener('ui:change',e=>speed=+e.detail.value);
+const add=k=>{player.stop();ids.forEach(id=>{if(!has[id])return;if(k==='angle'){const l=lean(id);draw[id]=draw[id].filter(d=>!(d.k==='angle'&&Math.abs(d.at-T(id))<=FR*1.5&&JSON.stringify(d.p)===JSON.stringify(l.p)));draw[id].push(l)}else{const b=body(CLIPS[id],T(id)-CLIPS[id].c),h=pt(id,b.hip);draw[id].push({k,p:[[h[0],18],[h[0],112]]})}});show();ui.say(k==='angle'?'Angle added to both videos. Drag its points':'Line added to both videos. Drag its ends');const h=$$('[data-c=now] .hd');h[h.length-1]?.focus({preventScroll:true})};
+$('#line').onclick=()=>add('line');$('#angle').onclick=()=>add('angle');
+$('#clear').onclick=()=>{const o=draw;draw={old:[],now:[]};show();ui.toast('Drawings cleared',{action:'Undo',onAction(){draw=o;show()}})};
+$('#link').onclick=()=>{player.stop();if(linked){own={old:off.old+u,now:off.now+u};linked=false}else{off={...own};u=0;linked=true;lim();ui.say('Both videos now move together from here')}show()};
+ids.forEach(id=>has[id]&&build(id));if(!has.old)empty();lim();show();addEventListener('resize',()=>ids.forEach(marks));requestAnimationFrame(show);
+</script>
+</body>
+</html>

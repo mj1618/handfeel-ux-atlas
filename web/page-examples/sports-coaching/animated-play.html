@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated play, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:16px 24px 24px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0;margin-right:auto}
+.pitch{display:block;width:100%;height:auto;border-radius:var(--r-lg);user-select:none;-webkit-user-select:none;touch-action:none;--grass:color-mix(in oklab,var(--good) 20%,var(--surface));--chalk:color-mix(in oklab,var(--good) 48%,var(--surface));font-family:var(--font-ui)}
+.pitch .grass{fill:var(--grass)}.pitch .chalk{fill:none;stroke:var(--chalk);stroke-width:.35}.pitch .spot{fill:var(--chalk)}
+.pl{outline:none}.pl.drag{cursor:grab}.pl .hit{fill:transparent}.pl .disc{stroke:var(--surface);stroke-width:.3}
+.pl.home .disc{fill:var(--primary)}.pl.home .no{fill:var(--on-primary)}
+.pl.away .disc{fill:var(--surface);stroke:var(--text);stroke-width:.32}.pl.away .no{fill:var(--text)}
+.pl .no{font-weight:600;text-anchor:middle;dominant-baseline:central}
+.pl .nm{fill:var(--text);text-anchor:middle;font-weight:500;paint-order:stroke;stroke:var(--grass);stroke-width:.55}
+.pl.sel .ring,.pl:focus-visible .ring{fill:none;stroke:var(--text);stroke-width:.4}.pl .ring{fill:none;stroke:none}
+.ball{fill:var(--text);stroke:var(--surface);stroke-width:.35}
+.ln{fill:none;stroke:var(--text);stroke-linecap:round;stroke-linejoin:round}.tip{fill:var(--text)}
+@media(max-width:640px){.page{padding:12px 16px 20px}.pitch{border-radius:var(--r-md)}}
+.pitch.half{max-height:640px}
+.wrap{max-width:840px;margin:0 auto}
+.ghost{fill:none;stroke:var(--primary);stroke-dasharray:.9 .7;stroke-width:.3}
+.trail .ln{stroke:color-mix(in oklab,var(--primary) 70%,var(--text))}.trail .tip{fill:color-mix(in oklab,var(--primary) 70%,var(--text))}
+.bar{display:flex;gap:12px;align-items:center;margin-top:12px}
+.steps{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px;margin:-4px;scrollbar-width:thin}
+.steps button{flex:1 0 96px;max-width:190px;text-align:left;border:1px solid var(--line-press);background:var(--surface);color:inherit;border-radius:var(--r-md);padding:8px 10px;font:inherit;min-height:52px;cursor:pointer;position:relative;overflow:hidden}
+.steps button:hover{background:var(--wash-1)}.steps button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--wash-accent)}
+.steps b{display:block;font-weight:600}.steps span{display:block;font-size:var(--fs-13);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps i{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0}
+.say{display:flex;gap:10px;align-items:center;margin-top:12px}.say .ui-input{flex:1}
+.big{border-radius:50%;width:52px;height:52px;padding:0;flex:none}
+@media(max-width:700px){.pitch{max-height:calc(100dvh - 330px);width:auto;margin:0 auto;aspect-ratio:71/109;max-width:100%}.bar{flex-wrap:wrap;justify-content:space-between}.steps{order:3;flex:1 0 100%}.steps button{flex:0 0 112px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="wrap">
+<div class="top"><h1>Attack down the right</h1><span class="ui-segment" role="group" aria-label="Speed" id="sp"><button aria-pressed="false" data-value="0.5">Slow</button><button aria-pressed="true" data-value="1">Normal</button></span></div>
+<svg class="pitch" id="p" role="group" aria-label="Pitch. We attack to the right"></svg>
+<div class="bar"><button class="ui-btn ui-btn--primary big" id="play" aria-label="Play"><i data-ui-icon="play"></i></button><div class="steps" id="steps" role="group" aria-label="Steps"></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Step</button></div>
+<div class="say"><input class="ui-input" id="txt" aria-label="What happens in this step" placeholder="What happens in this step" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="del" data-ui-tip="Delete this step"><i data-ui-icon="trash"></i></button></div>
+</div></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* One team, one opponent, one pitch of 105 by 68 metres. We attack towards x = 105 */
+const SQUAD=[[1,'Hana Kovac','GK'],[2,'Ella Novak','RB'],[4,'Ruth Adeyemi','CB'],[5,'Sofia Lind','CB'],[3,'Amy Walsh','LB'],[6,'Zoe Martin','CM'],[8,'Leila Haddad','CM'],[10,'Clara Weiss','CM'],[7,'Nina Costa','RW'],[9,'Mia Torres','ST'],[11,'Kaya Demir','LW']].map(([no,name,pos])=>({id:'h'+no,no,name,pos,first:name.split(' ')[0]}));
+const FORM={'4-3-3':[[6,34],[27,58],[21,43],[21,25],[27,10],[36,34],[50,49],[50,19],[71,59],[75,34],[71,9]],
+ '4-4-2':[[6,34],[27,58],[21,43],[21,25],[27,10],[43,27],[43,42],[50,10],[50,58],[69,41],[69,27]],
+ '4-2-3-1':[[6,34],[27,58],[21,43],[21,25],[27,10],[38,26],[38,42],[57,34],[62,57],[75,34],[62,11]],
+ '3-5-2':[[6,34],[44,60],[21,48],[19,34],[21,20],[36,34],[48,44],[48,24],[69,42],[69,27],[44,8]]};
+const AWAY=[[99,34],[82,12],[84,27],[84,42],[82,57],[61,9],[63,26],[63,43],[61,59],[43,26],[43,43]];
+const at=(f,i)=>({x:FORM[f][i][0],y:FORM[f][i][1]});
+/* Draws the pitch. On a phone it stands upright and we attack upwards */
+function Pitch(svg,{half=false}={}){
+ const up=()=>innerWidth<700;let s=8,vert=up();svg.classList.toggle('half',half);
+ const T=(x,y)=>vert?[y,105-x]:[x,y],inv=(a,b)=>vert?[105-b,a]:[a,b];
+ function size(){vert=up();const x0=half?48:-2,vb=vert?[-1.5,-2,71,half?59:109]:[x0,-1.5,half?59:109,71];svg.setAttribute('viewBox',vb.join(' '));svg.style.maxHeight='';
+  const r=svg.getBoundingClientRect();s=Math.min(r.width/vb[2],r.height/vb[3])||8;
+  const R=(x,y,w,h)=>{const[a,b]=T(x,y),[c,d]=T(x+w,y+h);return `<rect class="chalk" x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}"/>`},
+   C=(x,y,r,k='chalk')=>{const[a,b]=T(x,y);return `<circle class="${k}" cx="${a}" cy="${b}" r="${r}"/>`};
+  const[m1,n1]=T(52.5,0),[m2,n2]=T(52.5,68);
+  svg.querySelector('.field').innerHTML=`<rect class="grass" x="-200" y="-200" width="500" height="500"/>`+R(0,0,105,68)+`<path class="chalk" d="M${m1} ${n1}L${m2} ${n2}"/>`+C(52.5,34,9.15)+R(0,13.84,16.5,40.32)+R(88.5,13.84,16.5,40.32)+R(0,24.84,5.5,18.32)+R(99.5,24.84,5.5,18.32)+R(105,30.34,1.4,7.32)+R(-1.4,30.34,1.4,7.32)+C(94,34,.5,'spot')+C(11,34,.5,'spot')+C(52.5,34,.5,'spot')}
+ svg.innerHTML='<g class="field"></g><g class="under"></g><g class="over"></g>';size();
+ const px=v=>v/s,point=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const[x,y]=inv(p.x,p.y);return{x:Math.max(0,Math.min(105,x)),y:Math.max(0,Math.min(68,y))}};
+ /* A player as markup. Sizes are in screen pixels, so numbers stay readable on any pitch */
+ const man=(p,{team='home',name=true,drag=true,tag='button',sel=false,label=''}={})=>{const[a,b]=T(p.x,p.y),r=px(vert?14:16);
+  return `<g class="pl ${team} ${drag?'drag':''} ${sel?'sel':''}" ${tag?`role="button" tabindex="0" aria-label="${label||(p.name?p.no+' '+p.name:'Opponent '+p.no)}"`:'aria-hidden="true"'} data-id="${p.id}" transform="translate(${a} ${b})"><circle class="hit" r="${px(22)}"/><circle class="ring" r="${r+px(4)}"/><circle class="disc" r="${r}"/><text class="no" font-size="${px(vert?13:14)}">${p.no}</text>${name&&p.first?`<text class="nm" y="${r+px(13)}" font-size="${px(12.5)}">${p.first}</text>`:''}</g>`};
+ const ball=(p,extra='')=>{const[a,b]=T(p.x,p.y);return `<g ${extra} transform="translate(${a} ${b})"><circle r="${px(20)}" fill="transparent"/><circle class="ball" r="${px(6.5)}"/></g>`};
+ return {svg,setHalf(h){half=h;svg.classList.toggle('half',h);size()},T,inv,px,point,man,ball,size,get s(){return s},get vert(){return vert},over:svg.querySelector('.over'),under:svg.querySelector('.under')}}
+/* A line on the pitch: run (dashed), pass (solid) or dribble (wavy), with an arrow at the end */
+function lineOf(P,type,a,b,bend,{gapA=0,gapB=0,cls=''}={}){
+ let A=P.T(a.x,a.y),B=P.T(b.x,b.y),M=bend?P.T(bend.x,bend.y):[(A[0]+B[0])/2,(A[1]+B[1])/2],Q=bend?[2*M[0]-(A[0]+B[0])/2,2*M[1]-(A[1]+B[1])/2]:M;
+ const q=t=>[(1-t)**2*A[0]+2*t*(1-t)*Q[0]+t*t*B[0],(1-t)**2*A[1]+2*t*(1-t)*Q[1]+t*t*B[1]],n=60;let pts=[...Array(n+1)].map((_,i)=>q(i/n));
+ const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);pts=pts.filter(p=>D(p,A)>=gapA&&D(p,B)>=gapB);if(pts.length<3)return '';
+ const w=P.px(2.4),h=P.px(11),e=pts[pts.length-1],k=pts.findLast(p=>D(p,e)>=h)||pts[0],an=Math.atan2(e[1]-k[1],e[0]-k[0]);let body=pts.filter(p=>D(p,e)>=h*.8);if(body.length<2)body=[pts[0],k];
+ if(type==='dribble'){let L=0;const o=[];body.forEach((p,i)=>{if(i)L+=D(p,body[i-1])});const N=Math.max(12,Math.round(L/P.px(2)));let acc=[0];for(let i=1;i<body.length;i++)acc[i]=acc[i-1]+D(body[i],body[i-1]);
+  for(let j=0;j<=N;j++){const d=L*j/N;let i=acc.findIndex(v=>v>=d);if(i<1)i=1;const f=(d-acc[i-1])/((acc[i]-acc[i-1])||1),p=body[i-1],r=body[i],x=p[0]+(r[0]-p[0])*f,y=p[1]+(r[1]-p[1])*f,t=Math.atan2(r[1]-p[1],r[0]-p[0]),z=Math.sin(d/P.px(20)*Math.PI*2)*P.px(4)*Math.min(1,(L-d)/P.px(10));o.push([x-Math.sin(t)*z,y+Math.cos(t)*z])}body=o}
+ const d='M'+body.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'),pt=(x,y)=>[(e[0]+x*Math.cos(an)-y*Math.sin(an)).toFixed(2),(e[1]+x*Math.sin(an)+y*Math.cos(an)).toFixed(2)].join(' ');
+ return `<path class="ln ${cls}" d="${d}" stroke-width="${w}" ${type==='run'?`stroke-dasharray="${P.px(7)} ${P.px(6)}"`:''}/><path class="tip ${cls}" d="M${pt(0,0)}L${pt(-h,-h*.48)}L${pt(-h,h*.48)}z"/>`}
+const near=(p,list,d)=>list.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)<d).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y))[0];
+/* An arrow key moves the way it points on the screen, also on the upright pitch */
+const arrow=(e,P)=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return null;const n=e.shiftKey?5:1;return P.vert?{x:-d[1]*n,y:d[0]*n}:{x:d[0]*n,y:d[1]*n}};
+const clamp=p=>{p.x=Math.max(0,Math.min(105,p.x));p.y=Math.max(0,Math.min(68,p.y));return p};
+let rz;const onResize=f=>addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(f,80)});
+
+const P=Pitch($('#p')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base={};SQUAD.forEach((p,i)=>{const a=at('4-3-3',i);base[p.id]=[a.x,a.y]});AWAY.forEach((a,i)=>base['a'+(i+1)]=[...a]);
+Object.assign(base,{h2:[42,60],h8:[55,47],h7:[73,62],a5:[82,54],a9:[63,57],ball:'h2'});
+const step=(prev,t,o)=>({...JSON.parse(JSON.stringify(prev)),...o,t});
+let F=[{...base,t:'Ella has the ball'}];
+F.push(step(F[0],'Pass to Nina, wide',{ball:'h7',a5:[79,58],h9:[79,34],h2:[50,60]}));
+F.push(step(F[1],'Leila runs into the space',{h8:[84,49],a5:[79,55],a8:[70,43],h9:[86,32],h7:[74,62]}));
+F.push(step(F[2],'Nina plays her in',{ball:'h8',h8:[91,48],h9:[93,32],h11:[90,20],a4:[90,43],a3:[91,29]}));
+let cur=2,playing=false,t=0,speed=1,raf,drag=null;
+if(ui.state==='start')cur=0;if(ui.state==='one-step'){F=[{...base,t:''}];cur=0}
+const xy=(f,k)=>{const v=f[k];return typeof v==='string'?{x:f[v][0]+2.2,y:f[v][1]+2}:{x:v[0],y:v[1]}},ids=[...SQUAD.map(p=>p.id),...AWAY.map((_,i)=>'a'+(i+1))],info=id=>SQUAD.find(p=>p.id===id)||{no:+id.slice(1)};
+const ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
+function draw(){const f=document.activeElement?.closest?.('[data-id]')?.dataset.id;let pos;
+ if(playing){const i=Math.min(F.length-2,Math.floor(t)),u=ease(Math.min(1,t-i));pos=k=>{const a=xy(F[i],k),b=xy(F[i+1],k);return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u}};P.under.innerHTML=''}
+ else{pos=k=>xy(F[cur],k);let g='';if(cur){for(const k of [...ids,'ball']){const a=xy(F[cur-1],k),b=xy(F[cur],k);if(Math.hypot(a.x-b.x,a.y-b.y)<1.5)continue;const own=k[0]!=='a',[x,y]=P.T(a.x,a.y);
+   if(k==='ball'){if(F[cur-1].ball!==F[cur].ball)g+=lineOf(P,'pass',a,b,null,{gapB:P.px(8)})}else if(own)g+=`<circle class="ghost" cx="${x}" cy="${y}" r="${P.px(15)}"/><g class="trail">${lineOf(P,'run',a,b,null,{gapA:P.px(16),gapB:P.px(20)})}</g>`}}P.under.innerHTML=g}
+ P.over.innerHTML=[...ids.slice(11),...ids.slice(0,11)].map(k=>P.man({id:k,...info(k),...pos(k)},{team:k[0]==='h'?'home':'away',tag:!playing,drag:!playing})).join('')+P.ball(pos('ball'),playing?'':'class="pl drag" data-id="ball" role="button" tabindex="0" aria-label="Ball. Enter gives it to the next player"');
+ if(f)$(`[data-id="${f}"]`)?.focus({preventScroll:true})}
+function bar(){$('#steps').innerHTML=F.map((f,i)=>`<button aria-pressed="${i===cur}" data-i="${i}"><b>${i+1}</b><span>${ui.escape(f.t)||'No words yet'}</span><i></i></button>`).join('');$('#txt').value=F[cur].t;$('#del').disabled=F.length<2;$('#play').disabled=F.length<2;$('#steps').children[cur].scrollIntoView({block:'nearest',inline:'nearest'})}
+const go=i=>{stop();cur=i;bar();draw()};
+function btn(){$('#play').innerHTML=ui.icon(playing?'pause':'play');$('#play').setAttribute('aria-label',playing?'Pause':'Play')}
+function stop(){if(!playing)return;playing=false;cancelAnimationFrame(raf);cur=Math.min(F.length-1,Math.round(t));btn();bar();draw()}
+function play(){if(F.length<2)return;t=cur>=F.length-1?0:cur;playing=true;btn();let last=performance.now(),hold=0;
+ const tick=n=>{const dt=Math.max(0,Math.min(60,n-last))/1000;last=n;if(!playing)return;if(hold>0)hold-=dt;else{const a=Math.floor(t);t+=still?(hold=1.2,1):dt*speed/1.5;if(Math.floor(t)>a){t=a+1;hold=still?1.2:.35/speed}}
+  const i=Math.min(F.length-1,Math.floor(t+.001));$$('#steps button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===Math.min(F.length-1,Math.ceil(t)));$('i',b).style.width=j<=i?'100%':j===i+1?(t-i)*100+'%':'0'});$('#txt').value=F[Math.min(F.length-1,Math.ceil(t))].t;
+  if(t>=F.length-1){t=F.length-1;draw();stop();$('#play').focus({preventScroll:true});return}draw();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+$('#play').onclick=()=>playing?stop():play();
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;go(i);$('#steps').children[i].focus()}};
+$('#steps').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&F[cur+d]){e.preventDefault();go(cur+d);$('#steps').children[cur].focus()}};
+$('#add').onclick=()=>{stop();F.splice(cur+1,0,step(F[cur],'',{}));go(cur+1);$('#txt').focus();ui.say('Step '+(cur+1)+' added. Move the players to where they are now')};
+$('#del').onclick=()=>{const old=F.map(f=>f),was=cur;F.splice(cur,1);go(Math.max(0,cur-1));$('#steps').children[cur].focus();ui.toast('Step '+(was+1)+' deleted',{action:'Undo',onAction(){F=old;go(was)}})};
+$('#txt').oninput=e=>{F[cur].t=e.target.value;$('#steps').children[cur].querySelector('span').textContent=e.target.value||'No words yet'};
+$('#txt').onfocus=()=>{if(playing){stop();$('#txt').focus()}};
+$('#sp').addEventListener('ui:change',e=>speed=+e.detail.value);
+const drop=p=>{const m=near(p,ids.map(k=>({id:k,...xy(F[cur],k)})),P.px(34));F[cur].ball=m?m.id:[p.x,p.y]};
+P.svg.addEventListener('pointerdown',e=>{if(playing){stop();return}const g=e.target.closest('[data-id]');if(!g||e.button)return;const k=g.dataset.id;g.focus({preventScroll:true});e.preventDefault();P.svg.setPointerCapture(e.pointerId);const s=P.point(e),o=xy(F[cur],k);let moved=0;
+ const m=v=>{moved=1;const q=P.point(v),n=clamp({x:o.x+q.x-s.x,y:o.y+q.y-s.y});F[cur][k]=[n.x,n.y];draw()},u=()=>{for(const t of ['pointermove','pointerup','pointercancel'])P.svg.removeEventListener(t,t==='pointermove'?m:u);if(k==='ball'&&moved)drop(xy(F[cur],'ball'));draw()};
+ P.svg.addEventListener('pointermove',m);P.svg.addEventListener('pointerup',u);P.svg.addEventListener('pointercancel',u)});
+P.svg.addEventListener('keydown',e=>{const k=e.target.closest('[data-id]')?.dataset.id;if(!k)return;const d=arrow(e,P);if(k==='ball'&&e.key==='Enter'){const i=ids.indexOf(F[cur].ball),n=SQUAD[(i+1)%11];F[cur].ball=n.id;ui.say('Ball to '+n.name);e.preventDefault();draw()}
+ else if(d&&k!=='ball'){const n=clamp({x:F[cur][k][0]+d.x,y:F[cur][k][1]+d.y});F[cur][k]=[n.x,n.y];e.preventDefault();draw()}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,input')){e.preventDefault();playing?stop():play()}});
+bar();draw();onResize(()=>{P.size();draw()});requestAnimationFrame(()=>{P.size();draw();if(ui.state==='playing'){cur=0;play()}});
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ Height leaves the row of figures because the profile shows it. The view choice s
 - [Elevation profile under the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/trail-maps/elevation-profile.md) in Hiking and cycling trails: The height along the trail. Slide along it, and a dot shows the same place on the map.
 - [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md): See where people got stuck on a page.
 - Alternative to [Follow a route and track back](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers/follow-and-track-back.md): Shows the next turn, warns when you leave the route, and leads you back the way you came.
+- Alternative to [Trip replay](https://mj1618.github.io/handfeel-ux-atlas/index/types/driving-trip-history/trip-replay.md) in Driving trip history and replay: Press Play and the van drives its day again, with speed and stops on one time line.

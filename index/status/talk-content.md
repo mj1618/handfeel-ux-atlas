@@ -614,10 +614,10 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Correct a mass email already sent `correct-a-sent-mass-email` | flow | 21 | built | `campaigns` | 1 of 2 | See the error, mend the link, write again to those hit, or decide to leave it |
 | Press kit builder `press-kit-builder` | screen | 21 | built | `press-pages` | 1 of 1 | Photos, facts, quotes |
 | Cook with what I have `recipe-finder` | flow | 21 | built | `meal-planners` | 1 of 4 | Find a recipe from what is in the house |
-| Screen playlist planner `signage-scheduler` | screen | 21 | mapped |  | 0 of 0 | Decide what public screens show and when |
+| Screen playlist planner `signage-scheduler` | screen | 21 | built | `broadcast-schedules` | 3 of 3 | Decide what public screens show and when |
 | Audio description track switch `audio-description-track-switch` | element | 20 | built | `media-players` | 1 of 1 | Turns on a spoken description of scenes |
 | Numbered captions `automatic-captions-with-numbers` | component | 20 | mapped |  | 0 of 2 | Gives figures and tables a caption whose number stays right when things move |
-| Radio or show schedule `broadcast-schedule` | page | 20 | mapped |  | 0 of 1 | When each show is on |
+| Radio or show schedule `broadcast-schedule` | page | 20 | built | `broadcast-schedules` | 2 of 2 | When each show is on |
 | Call forwarding settings `call-forwarding` | component | 20 | mapped |  | 0 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
 | Embedded chat community `embedded-community` | component | 20 | mapped |  | 0 of 0 | Show who is online in a room elsewhere and join |
 | Embedded design file `embedded-design-file` | component | 20 | built | `embeds` | 1 of 1 | A live design file in the page |

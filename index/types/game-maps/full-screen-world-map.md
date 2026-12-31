@@ -89,4 +89,5 @@ Same map with drag and pinch. The card lies over the full width at the bottom, a
 - [Map with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/map-with-filters.md): Switch kinds of things on and off, see how many you have found, and tick them on the map.
 - [Level map with a path](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-map.md) in Game screens: Levels stand along a path and your figure walks to the one you choose.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Fog of war](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops/fog-of-war.md) in Virtual tabletops for role-playing games: The leader’s map is covered. Press a room and all players see it.
 - Alternative to [Map with floors](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/map-with-floors.md): One floor at a time, with a list of floors that says where you are and where the goal is.

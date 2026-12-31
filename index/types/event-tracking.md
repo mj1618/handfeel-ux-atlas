@@ -73,6 +73,6 @@ Do each thing on your site once and watch it being ticked off, or see what is mi
 
 ## Often used with it
 
-[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md)
+[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Product usage and user growth reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=event-tracking. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-tracking.json

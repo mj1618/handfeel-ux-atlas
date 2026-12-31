@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid invitation board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; } .head { display: grid; gap: 4px; min-width: 0; flex: 1 1 320px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wrapany { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .wrap { max-width: 1240px; } .bd { width: 100%; border-collapse: collapse; table-layout: fixed; } .bd th, .bd td { text-align: left; vertical-align: top; padding: 12px 8px; border-top: 1px solid var(--line); font-weight: var(--fw-regular); } .bd thead th { border: 0; padding: 0 8px 8px 16px; font-size: var(--fs-13); color: var(--text-muted); } .bd tr > :first-child { width: 25%; padding-left: 0; }
+  .tr { display: grid; gap: 2px; justify-items: start; } .tr b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tr small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .tr .bad { color: var(--bad); font-weight: var(--fw-medium); } .tr .ui-btn { margin-top: 6px; }
+  .f { display: block; width: 100%; min-height: 32px; margin-bottom: 6px; padding: 6px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .f:hover { background: var(--wash-1); } .f.in { background: color-mix(in oklab, var(--good) 10%, var(--surface)); border-color: color-mix(in oklab, var(--good) 45%, var(--surface)); font-weight: var(--fw-medium); } .f.no { border-color: transparent; color: var(--text-muted); }
+  .ph { display: none; } .pc { border-top: 1px solid var(--line); padding: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .pc .f { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-regular); } .pc .f span:last-child { flex: none; font-size: var(--fs-13); }
+  .pop { width: 300px; display: grid; gap: 14px; } .pop h3 { font-size: var(--fs-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pop .ui-row .ui-btn { flex: 1; } .pop fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  @media (max-width: 860px) { .dt { display: none; } .ph { display: block; } } @media (max-width: 640px) { .pop { width: auto; } #all { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="head"><h1 id="h" tabindex="-1"></h1><p id="lead"></p></div><button class="ui-btn ui-btn--primary" id="all"></button></header>
+  <table class="bd dt"><thead><tr><th scope="col">Trade</th><th scope="col">Sent</th><th scope="col">Opened</th><th scope="col">Will bid</th><th scope="col">Bid is in</th><th scope="col">Not bidding</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="ph" id="ph"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="firm" popover aria-labelledby="fn"><div class="pop"><div><h3 id="fn"></h3><p class="ui-small ui-muted" id="fc"></p></div><ol class="ui-timeline" id="fh"></ol><fieldset id="fa"><legend class="ui-small ui-muted">They told you on the phone</legend><div class="ui-row"><button class="ui-btn" data-to="will">Will bid</button><button class="ui-btn" data-to="no">Not bidding</button></div></fieldset><button class="ui-btn" id="nudge"><i data-ui-icon="mail"></i>Send a reminder</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="more" popover aria-labelledby="mn"><div class="pop"><h3 id="mn"></h3><div class="ui-choices" id="ml"></div><button class="ui-btn ui-btn--primary" id="mgo"></button></div></div>
+<script>
+  const $ = (id) => document.getElementById(id), money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+  const COL = ['sent', 'open', 'will', 'in', 'no'], WORD = { sent: 'Sent', open: 'Opened', will: 'Will bid', in: 'Bid is in', no: 'Not bidding' }, NEED = 3;
+  const T0 = () => [
+    { id: 'air', n: 'Air conditioning', due: 'Fri 8 Jan', days: 11, f: [['Polar Air', 'sent'], ['Coolwell Mechanical Services', 'no'], ['Aird and Sons', 'no']], more: ['Bayside Cooling', 'Northern Air and Heat', 'Vent and Duct Co'] },
+    { id: 'pai', n: 'Painting', due: 'Fri 15 Jan', days: 18, f: [['Fresh Walls', 'sent'], ['Linden Decorators', 'open'], ['Two Coats', 'will'], ['Marchetti Painters', 'no']], more: ['Corner to Corner', 'Hughes Painting'] },
+    { id: 'flo', n: 'Flooring', due: 'Fri 22 Jan', days: 25, f: [['Stonewright', 'sent'], ['Carpet and Co', 'open'], ['Flatout Floors', 'will']], more: ['Oak and Lime', 'Underfoot'] },
+    { id: 'plu', n: 'Plumbing', due: 'Fri 15 Jan', days: 18, f: [['Corio Drainage', 'open'], ['Tideline Pipes', 'will'], ['Hale Plumbing', 'in']], more: ['Bent Pipe Plumbing'] },
+    { id: 'car', n: 'Carpentry', due: 'Fri 15 Jan', days: 18, f: [['Orr and Daughter', 'will'], ['Joinery Works', 'in'], ['Plumb Line Carpentry', 'in']], more: ['Dovetail'] },
+    { id: 'ele', n: 'Electrical', due: 'Fri 15 Jan', days: 18, f: [['Kerr Electrical', 'in'], ['Osman and Daughters', 'in'], ['Brightline Electrics', 'in'], ['Northside Power', 'in']], more: ['Volt and Co'] }
+  ].map((t) => ({ ...t, f: t.f.map(([n, s]) => ({ n, s, r: 0 })) }));
+  let T = T0(), cur = null;
+  const have = (t) => t.f.filter((x) => x.s === 'in' || x.s === 'will').length, quiet = () => T.flatMap((t) => t.f.filter((x) => (x.s === 'sent' || x.s === 'open') && !x.r));
+  const key = (t, x) => `${t.id}|${x.n}`, order = () => [...T].sort((a, b) => (have(a) >= NEED) - (have(b) >= NEED) || Math.min(have(a), NEED) - Math.min(have(b), NEED) || a.days - b.days);
+  const info = (t) => { const got = t.f.filter((x) => x.s === 'in').length, w = have(t) - got, short = have(t) < NEED; return `<div class="tr"><b>${t.n}</b><small class="${have(t) ? '' : 'bad'}">${!t.f.length ? 'Nobody invited' : have(t) ? `${got} in${w ? `, ${w} coming` : ''}${short ? `, ${NEED - have(t)} short` : ''}` : 'Nobody will bid yet'}</small><small>Due ${t.due}</small>${short ? `<button class="ui-btn ui-btn--sm" data-more="${t.id}" aria-label="Invite more for ${t.n}">${t.f.length ? 'Invite more' : 'Invite firms'}</button>` : ''}</div>`; };
+  function draw() {
+    const o = order(), bare = o.filter((t) => !have(t)), short = o.filter((t) => have(t) < NEED), q = quiet().length, none = T.every((t) => !t.f.length);
+    $('h').textContent = none ? 'Nobody is invited yet' : bare.length === 1 ? `Nobody will bid on ${bare[0].n.toLowerCase()} yet` : bare.length ? `${bare.length} trades have no bidder` : short.length ? `${short.length} ${short.length === 1 ? 'trade needs' : 'trades need'} more bids` : 'Every trade has 3 bids or more'; $('lead').textContent = `40 Mercer Street, ${T.length} trades. You want ${NEED} bids for each.`;
+    $('all').hidden = !q; $('all').textContent = `Remind ${q} who ${q === 1 ? 'has' : 'have'} not answered`;
+    $('tb').innerHTML = o.map((t) => `<tr><th scope="row">${info(t)}</th>${COL.map((c) => `<td>${t.f.filter((x) => x.s === c).map((x) => `<button class="f ${c}" data-f="${ui.escape(key(t, x))}">${x.n}</button>`).join('')}</td>`).join('')}</tr>`).join('');
+    $('ph').innerHTML = o.map((t) => `<section class="pc">${info(t)}${[...t.f].sort((a, b) => COL.indexOf(a.s) - COL.indexOf(b.s)).map((x) => `<button class="f ${x.s}" data-f="${ui.escape(key(t, x))}"><span>${x.n}</span><span>${WORD[x.s]}</span></button>`).join('')}</section>`).join('');
+  }
+  const seen = (k, v) => [...document.querySelectorAll(`[data-${k}]`)].find((b) => b.dataset[k] === v && b.offsetParent);
+  function firm(k, by) { const t = T.find((x) => x.id === k.split('|')[0]), x = t.f.find((y) => key(t, y) === k); cur = [t, x]; $('fn').textContent = x.n; $('fc').textContent = `${t.n}, due ${t.due}`; const st = [['Invitation sent', x.fresh ? 'Just now' : 'Mon 14 Dec']]; if (!x.fresh && x.s !== 'sent') st.push(['Opened the papers', 'Tue 15 Dec']); if (x.s === 'will' || x.s === 'in') st.push(['Said they will bid', x.told ? 'On the phone, today' : 'Thu 17 Dec']); if (x.s === 'in') st.push(['Bid received', 'Wed 23 Dec']); if (x.s === 'no') st.push(['Not bidding', x.told ? 'On the phone, today' : 'Too busy, Fri 18 Dec']); if (x.r) st.push(['Reminded', 'Today']);
+    $('fh').innerHTML = st.map(([a, b], i) => `<li class="${i === st.length - 1 ? 'is-now' : 'is-done'}"><span>${a}</span><time>${b}</time></li>`).join(''); $('fa').hidden = x.s === 'in'; $('fa').querySelectorAll('[data-to]').forEach((b) => { b.hidden = b.dataset.to === x.s; }); $('nudge').hidden = x.s === 'in' || x.s === 'no' || x.r; ui.show($('firm'), by); }
+  function more(id, by) { const t = T.find((x) => x.id === id); cur = [t]; $('mn').textContent = `Invite for ${t.n.toLowerCase()}`; const l = t.more.filter((n) => !t.f.some((x) => x.n === n)); $('ml').innerHTML = l.length ? l.map((n, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${n}" ${i < NEED - have(t) ? 'checked' : ''}><span>${n}</span></label>`).join('') : '<p class="ui-muted">You have invited every firm you know for this trade.</p>'; count(); ui.show($('more'), by); }
+  const picked = () => [...$('ml').querySelectorAll('input:checked')].map((x) => x.value), count = () => { const n = picked().length; $('mgo').hidden = !$('ml').querySelector('input'); $('mgo').disabled = !n; $('mgo').textContent = n ? `Send ${n} ${n === 1 ? 'invitation' : 'invitations'}` : 'Pick a firm'; };
+  document.querySelector('main').onclick = (e) => { const f = e.target.closest('[data-f]'), m = e.target.closest('[data-more]'); if (f) firm(f.dataset.f, f); if (m) more(m.dataset.more, m); };
+  $('fa').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const [t, x] = cur, was = { ...x }; x.s = b.dataset.to; x.told = 1; ui.hide($('firm')); draw(); const c = seen('f', key(t, x)); if (c) c.focus(); ui.toast(`${x.n}: ${WORD[x.s].toLowerCase()}`, { action: 'Undo', onAction() { Object.assign(x, was); x.told = was.told; draw(); } }); };
+  $('nudge').onclick = () => { const [t, x] = cur; x.r = 1; ui.hide($('firm')); draw(); const c = seen('f', key(t, x)); if (c) c.focus(); ui.toast(`Reminder sent to ${x.n}`); };
+  $('ml').onchange = count; $('mgo').onclick = () => { const t = cur[0], l = picked(); l.forEach((n) => t.f.push({ n, s: 'sent', r: 1, fresh: 1 })); ui.hide($('more')); draw(); const c = seen('f', `${t.id}|${l[0]}`); if (c) c.focus(); ui.toast(`${l.length} ${l.length === 1 ? 'invitation' : 'invitations'} sent for ${t.n.toLowerCase()}`); };
+  $('all').onclick = () => { const q = quiet(); q.forEach((x) => { x.r = 1; }); draw(); $('h').focus(); ui.toast(`${q.length} reminders sent`); };
+  document.addEventListener('ui:state', () => { const s = ui.state; T = T0(); if (s === 'nobody-invited') T.forEach((t) => { t.more = [...t.f.map((x) => x.n), ...t.more]; t.f = []; }); if (s === 'all-covered') T.forEach((t) => { t.f.forEach((x) => { if (x.s !== 'no') x.s = 'in'; }); while (have(t) < NEED) t.f.push({ n: t.more.shift(), s: 'will', r: 1 }); }); draw(); if (s === 'firm-open') setTimeout(() => firm('pai|Linden Decorators', seen('f', 'pai|Linden Decorators')), 80); if (s === 'invite-more') setTimeout(() => more('air', seen('more', 'air')), 80); });
+</script>
+</body>
+</html>

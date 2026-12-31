@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage payments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .lead { color: var(--text-muted); margin-top: 4px; }
+  .st { list-style: none; margin: 0; padding: 0; } .st > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; } .st > li:first-child { border-top: 1px solid var(--line); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-field); display: grid; place-items: center; margin-top: 1px; } .is-paid .dot { background: var(--surface-2); border-color: transparent; color: var(--text-muted); } .is-claimed .dot, .is-now .dot { border-color: var(--accent); border-width: 2px; } .is-claimed .dot { background: var(--accent); color: var(--on-accent); }
+  .nm { font-weight: var(--fw-medium); line-height: 24px; } .st small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .amt { text-align: right; line-height: 24px; font-variant-numeric: tabular-nums; } .is-paid .nm, .is-paid .amt, .is-later .nm, .is-later .amt { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .is-now { padding-block: 24px !important; } .is-now .nm { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .is-now .amt b { font-size: var(--fs-20); line-height: 26px; }
+  .need { grid-column: 2 / -1; display: grid; gap: 0; margin-top: 12px; grid-template-columns: minmax(0, 1fr); } .need h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .n { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 0; min-height: 52px; } .n + .n { border-top: 1px solid var(--line); } .n .pf { grid-column: 1 / -1; padding-left: 28px; display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } .go { grid-column: 2 / -1; margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } .go .ui-error { margin: 0; flex-basis: 100%; }
+  @media (max-width: 560px) { .wrap { padding: 20px 16px 32px; } .is-now > .need, .is-now > .go { grid-column: 1 / -1; } .go .ui-btn { width: 100%; } .n { grid-template-columns: minmax(0, 1fr); } .n > .pick { justify-self: start; margin-left: 32px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <ol class="st" id="st" aria-label="Payment stages"></ol>
+  <p class="ui-small ui-muted">Example data. The share for each stage stands in the contract, and in some places in the law.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
+  const SUM = 184000, S = [['Deposit', 10], ['Strip-out finished', 15], ['Walls and services in', 35], ['Joinery fitted', 25], ['Handover', 15]].map(([n, p]) => ({ n, p, v: SUM * p / 100 }));
+  const NEED = [['Walls and ceilings are closed', 'Photos of rooms 1 to 4.zip'], ['Electrical has passed the inspection', 'Electrical certificate.pdf'], ['Pipes are pressure tested', '']], LATER = [['Benches and cupboards are fixed', ''], ['Sinks are connected', '']];
+  let at = 2, claimed = false, tried = false, need; const s = ui.state, make = (x) => x.map(([t, f]) => ({ t, f, ok: !!f })); need = make(NEED);
+  if (s === 'finished') need[2] = { t: NEED[2][0], f: 'Pressure test, 22 December.pdf', ok: true }; if (s === 'claimed') { claimed = true; need[2] = { t: NEED[2][0], f: 'Pressure test, 22 December.pdf', ok: true }; } if (s === 'proof-missing') tried = true; if (s === 'paid') { at = 3; need = make(LATER); }
+  const PAID = ['Paid 2 October', 'Paid 6 November', 'Paid 23 December'], left = () => need.filter((n) => !n.ok || !n.f).length;
+  function draw() {
+    const now = S[at], open = left(); $('h').textContent = claimed ? `${money(now.v)} claimed` : open ? `${open} ${open === 1 ? 'thing' : 'things'} left before you can claim ${money(now.v)}` : `You can claim ${money(now.v)}`;
+    $('lead').textContent = 'Marlow Dental fit-out, ' + money(SUM) + ' without GST. ' + money(S.slice(0, at).reduce((a, x) => a + x.v, 0)) + ' paid so far.';
+    $('st').innerHTML = S.map((x, i) => { const st = i < at ? 'paid' : i > at ? 'later' : claimed ? 'claimed' : 'now', note = st === 'paid' ? PAID[i] : st === 'claimed' ? 'Sent today. Joanne Marlow checks it by 11 January' : st === 'now' ? '' : '';
+      return `<li class="is-${st}"${st === 'now' ? ' aria-current="step"' : ''}><span class="dot" aria-hidden="true">${st === 'paid' || st === 'claimed' ? ui.icon('check', 'sm') : ''}</span><div><span class="nm">${x.n}</span>${note ? `<small>${note}</small>` : ''}</div><div class="amt"><b${st === 'now' || st === 'claimed' ? '' : ' style="font-weight:inherit"'}>${money(x.v)}</b><small>${x.p}%</small></div>${st === 'now' ? body(x) : st === 'claimed' ? '<div class="go"><button class="ui-btn ui-btn--sm" data-back>Take the claim back</button></div>' : ''}</li>`; }).join('');
+  }
+  const body = (x) => `<div class="need"><h2>Finished means</h2>${need.map((n, i) => `<div class="n"><label class="ui-choice"><input class="ui-check" type="checkbox" id="c${i}" data-c="${i}"${n.ok ? ' checked' : ''}${tried && !n.ok ? ' aria-invalid="true"' : ''}><span>${n.t}</span></label>${n.f ? '' : `<label class="ui-btn ui-btn--sm pick">${ui.icon('image', 'sm')}Add photo or paper<input type="file" id="f${i}" data-f="${i}" aria-label="Add a photo or paper: ${n.t}"></label>`}${n.f ? `<span class="pf">${ui.icon('paperclip', 'sm')}<span>${esc(n.f)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-off="${i}" aria-label="Remove ${esc(n.f)}">Remove</button></span>` : ''}</div>`).join('')}</div>
+    <div class="go">${tried && left() ? `<p class="ui-error" id="err">${ui.icon('alert', 'sm')}<span>Tick each point and add its proof. Missing: ${need.filter((n) => !n.ok || !n.f).map((n) => n.t.toLowerCase()).join(', ')}.</span></p>` : ''}<button class="ui-btn ${left() ? '' : 'ui-btn--primary'}" data-claim>Claim ${money(x.v)}</button></div>`;
+  $('st').addEventListener('change', (e) => { const d = e.target.dataset; if (d.c) { need[d.c].ok = e.target.checked; draw(); $(`c${d.c}`).focus(); } if (d.f && e.target.files[0]) { const n = need[d.f]; n.f = e.target.files[0].name; n.ok = true; draw(); $(`c${d.f}`).focus(); ui.say('Proof added'); } });
+  $('st').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.off) { const n = need[d.off], old = { ...n }; n.f = ''; n.ok = false; draw(); $(`f${d.off}`).focus(); ui.toast('Proof removed', { action: 'Undo', onAction() { Object.assign(n, old); draw(); } }); }
+    if ('claim' in d) { tried = true; if (left()) { draw(); const i = need.findIndex((n) => !n.ok || !n.f); return (need[i].f ? $(`c${i}`) : $(`f${i}`)).focus(); } claimed = true; draw(); scrollTo(0, 0); $('h').focus(); ui.settle($('st')); }
+    if ('back' in d) { claimed = false; draw(); $('h').focus(); ui.toast('The claim is taken back'); } });
+  draw();
+});
+</script>
+</body>
+</html>

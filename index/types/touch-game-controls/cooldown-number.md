@@ -73,3 +73,4 @@ Four buttons of 68 px. The figure is 40 % of the button height, 27 px, and 33 px
 
 - [Cooldown as a clock wipe](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-sweep.md): After use the button goes dark, and a clock hand wipes it bright again until it is ready.
 - [Ability with charges](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-charges.md): Dots show how many uses are left, and a ring around the button fills up the next one.
+- Alternative to [Buff and debuff icons](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/buff-and-debuff-icons.md) in Game status displays: An icon for every effect on you, with the time left: round ones help, square ones harm.

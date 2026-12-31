@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start, stop or move a utility service</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .sw { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  .sw :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .sw :is(ul, ol) { list-style: none; } h1[tabindex="-1"]:focus { outline: 0; }
+  .sw h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .sub { margin-top: var(--sp-1) !important; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .sw h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sw { max-width: 760px; } .what { margin-top: var(--sp-5); } .what .ui-segment { display: flex; } .what .ui-segment button { flex: 1; min-height: 44px; font-size: var(--fs-16); }
+  .homes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); margin-top: var(--sp-8); } .homes.is-one { grid-template-columns: minmax(0, 420px); } .homes fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--sp-4); align-content: start; } .homes legend { padding: 0; margin-bottom: var(--sp-3); font-size: 18px; line-height: 25px; font-weight: var(--fw-strong); } .fixed b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .fixed { font-size: var(--fs-16); line-height: 24px; min-height: 62px; }
+  .span { margin-top: var(--sp-8); } .span .sum { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .span .sum + p { font-size: var(--fs-14); line-height: 21px; color: var(--text-muted); } .span.is-gap .sum { color: var(--bad); }
+  .bars { position: relative; display: grid; gap: 4px; margin-bottom: var(--sp-3); overflow: hidden; border-radius: var(--r-md); } .bars i { font-style: normal; height: 40px; display: flex; align-items: center; padding: 0 var(--sp-3); font-size: var(--fs-14); white-space: nowrap; transition: width .3s var(--ease-out), margin .3s var(--ease-out); } .bars .o { width: var(--o); background: var(--surface-2); } .bars .n { margin-left: var(--n); background: var(--primary); color: var(--on-primary); }
+  .both { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); border-inline: 1px dashed var(--text); pointer-events: none; }
+  [id$=H]:empty { display: none; } .end { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .end .ui-field { max-width: 420px; } .go { margin-top: var(--sp-6); }   .when { position: relative; } .when li { position: relative; padding: 0 0 var(--sp-5) 28px; font-size: var(--fs-16); line-height: 24px; } .when li:last-child { padding-bottom: 0; } .when li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); z-index: 1; } .when li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: -8px; border-left: 1px solid var(--line-press); }
+  .when li.is-key::before { background: var(--primary); border-color: var(--primary); } .when li.is-done::before { background: var(--line-field); } .when b { display: block; font-weight: var(--fw-strong); } .when span { display: block; font-size: var(--fs-14); line-height: 21px; color: var(--text-muted); }
+
+  @media (max-width: 760px) { .sw { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .sw h1 { font-size: 24px; line-height: 30px; }
+    .homes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-6); } .fixed { min-height: 0; } .go .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="sw" id="form"><h1 id="t">What do you need for your energy?</h1>
+  <div class="what"><span class="ui-segment" role="group" aria-label="What do you need" id="kind"><button aria-pressed="true" data-value="move">Move home</button><button aria-pressed="false" data-value="start">Start</button><button aria-pressed="false" data-value="stop">Stop</button></span></div>
+  <form id="f" novalidate><div class="homes" id="homes">
+    <fieldset id="old"><legend>Old home</legend><div class="fixed"><b>Address</b>14 Alder Street, Marlow Bridge</div><div class="ui-field"><label class="ui-label" for="last">Last day you pay here</label><div class="ui-control" data-ui-date id="lastB"><input class="ui-input" id="last" data-min="2026-12-29" data-value="2027-01-31"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="lastH" ></p></div></fieldset>
+    <fieldset id="new"><legend>New home</legend><div class="ui-field"><label class="ui-label" for="addr">Address</label><input class="ui-input" id="addr" autocomplete="off" value="3 Weir Cottages, Marlow Bridge"><p class="ui-error" id="addrE" hidden><i data-ui-icon="alert sm"></i><span>Write the street and the town</span></p></div><div class="ui-field"><label class="ui-label" for="first">First day you pay there</label><div class="ui-control" data-ui-date id="firstB"><input class="ui-input" id="first" data-min="2026-12-29" data-value="2027-01-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="firstH" ></p></div></fieldset></div>
+  <div class="span" id="span" aria-live="polite"><div class="bars" aria-hidden="true"><i class="o">Old home</i><i class="n">New home</i><span class="both"></span></div><p class="sum" id="sum"></p><p id="why"></p></div>
+  <div class="end"><div class="ui-field"><label class="ui-label" for="mail" id="mailL">Send the last bill to</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@raman.example"><p class="ui-error" id="mailE" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@home.example</span></p></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button></div></div></form></main>
+<main class="sw" id="done" hidden><h1 tabindex="-1" id="dt"></h1><p class="sub">We write to you on each day below. You do not have to remember them.</p><ol class="when" id="when" style="margin-top:var(--sp-6)"></ol><div style="margin-top:var(--sp-6)"><button class="ui-btn ui-btn--lg" id="again">Change the days</button></div></main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), gbp = (n, dec = 0) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, wday = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`, add = (d, n) => D.addDays(d, n), iso = (s) => D.fromIso(s);
+const HOLIDAYS = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29'], works = (d) => d.getDay() % 6 !== 0 && !HOLIDAYS.includes(D.iso(d));
+// A typed day outside the limits: the calendar does not offer it, so say why and keep it out.
+const limit = (id, help, msg) => { const i = $(id), h = $(help); if (msg) i.setAttribute('aria-invalid', 'true'); else if (h.classList.contains('ui-error')) i.removeAttribute('aria-invalid'); h.className = msg ? 'ui-error' : 'ui-help'; if (msg) h.textContent = msg; else h.textContent = h.dataset.text || ''; return !msg; };
+const workdays = (d, n) => { while (n) { d = add(d, 1); if (works(d)) n--; } return d; }, between = (a, b) => Math.round((b - a) / 864e5);
+
+let kind = 'move'; const val = (id) => { const v = $(id + 'B').uiValue; return v && iso(v) > today ? iso(v) : null; }, dayWord = (n) => n === 1 ? '1 day' : n + ' days';
+function show() { const o = val('last'), n = val('first'), both = kind === 'move' && o && n; $('span').hidden = !both; $('old').hidden = kind === 'start'; $('new').hidden = kind === 'stop'; $('homes').classList.toggle('is-one', kind !== 'move'); $('mailL').textContent = kind === 'start' ? 'Send bills to' : 'Send the last bill to';
+  $('go').textContent = kind === 'move' ? 'Move my energy' : kind === 'start' ? n ? `Start on ${day(n)}` : 'Start my energy' : o ? `Stop after ${day(o)}` : 'Stop my energy'; if (!both) return;
+  // The picture runs from ten days before the earlier change to ten days after the later one.
+  const over = between(n, o) + 1, a = add(o < n ? o : n, -10), z = add(o > n ? o : n, 10), all = between(a, z), pc = (d) => between(a, d) / all * 100, s = $('span').style, L = Math.min(pc(n), pc(add(o, 1))), R = Math.max(pc(n), pc(add(o, 1))); s.setProperty('--o', pc(add(o, 1)) + '%'); s.setProperty('--n', pc(n) + '%'); s.setProperty('--l', L + '%'); s.setProperty('--w', R - L + '%'); $('span').classList.toggle('is-gap', over < 0);
+  $('sum').textContent = over > 0 ? `You pay for both homes for ${dayWord(over)}` : over === 0 ? 'No gap and no double bill' : `${dayWord(-over)} are missing between the homes`;
+  $('why').textContent = over > 0 ? `From ${wday(n)} to ${wday(o)}. Fine if you have both keys then.` : over === 0 ? `The new home starts the day after the old one ends.` : `From ${wday(add(o, 1))} to ${wday(add(n, -1))} neither home is on your account. If you have the new keys earlier, choose that day.`; }
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; show(); }); ['last', 'first'].forEach((id) => $(id + 'B').addEventListener('ui:change', (e) => { if (!e.detail.bad) limit(id, id + 'H', e.detail.value && iso(e.detail.value) <= today ? `The first possible day is ${day(add(today, 1))}.` : ''); show(); }));
+const check = (id, ok) => { $(id).setAttribute('aria-invalid', !ok); $(id + 'E').hidden = ok; return ok; };
+$('addr').onblur = () => setTimeout(() => $('addr').value && check('addr', $('addr').value.trim().length > 6), 250); $('mail').onblur = () => setTimeout(() => $('mail').value && check('mail', /^\S+@\S+\.\S+$/.test($('mail').value.trim())), 250);
+$('f').onsubmit = (e) => { e.preventDefault(); const wrong = []; if (kind !== 'start' && !val('last')) wrong.push('last'); if (kind !== 'stop') { if (!check('addr', $('addr').value.trim().length > 6)) wrong.push('addr'); if (!val('first')) wrong.push('first'); } if (!check('mail', /^\S+@\S+\.\S+$/.test($('mail').value.trim()))) wrong.push('mail'); if (wrong.length) { $(wrong[0]).focus(); return; }
+  const o = val('last'), n = val('first'), L = []; if (kind !== 'start') L.push([o, wday(o), 'Read the meters in the old home', 'When you hand over the keys. Take a photo.'], [add(o, 42), `By ${day(add(o, 42))}`, 'Last bill for the old home', `To ${$('mail').value.trim()}`]); if (kind !== 'stop') L.push([n, wday(n), 'Read the meters in the new home', 'Before you switch anything on. You pay from these numbers.']);
+  $('when').innerHTML = L.sort((a, b) => a[0] - b[0]).map(([, w, t, s]) => `<li><b>${t}</b><span>${w}</span><span>${ui.escape(s)}</span></li>`).join(''); $('dt').textContent = kind === 'move' ? 'Your energy moves with you' : kind === 'start' ? `Your energy starts on ${wday(n)}` : `Your energy stops after ${wday(o)}`; $('form').hidden = true; $('done').hidden = false; $('dt').focus(); scrollTo(0, 0); ui.settle($('done')); };
+$('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; $(kind === 'start' ? 'first' : 'last').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'start' || s === 'stop' ? s : 'move'; [...$('kind').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); $('form').hidden = false; $('done').hidden = true; });
+const ready = () => { $('firstB').uiSet(ui.state === 'days-missing' ? '2027-02-05' : ui.state === 'no-overlap' ? '2027-02-01' : '2027-01-28'); show(); if (ui.state === 'done') $('f').requestSubmit(); }; document.readyState === 'complete' ? ready() : addEventListener('load', () => setTimeout(ready)); document.addEventListener('ui:state', () => document.readyState === 'complete' && ready());
+
+</script>
+</body>
+</html>

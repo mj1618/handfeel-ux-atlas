@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive circle with text in the middle</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fig { margin: 0 auto; padding: var(--sp-8); max-width: 1080px; }
+  .fig :is(h1, h2, p, ol) { margin: 0; padding: 0; } .fig ol { list-style: none; }
+  .fig h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+  .fig { --tint: color-mix(in oklab, var(--accent) 13%, var(--surface)); --arrow: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+  .circle { --r: 214px; --n: 100px; position: relative; width: calc(var(--r) * 2 + var(--n)); height: calc(var(--r) * 2 + var(--n)); margin: var(--sp-6) auto 0; }
+  .circle.is-many { --n: 84px; } .track { position: absolute; inset: calc(var(--n) / 2); border: 2px solid var(--line-press); border-radius: 50%; }
+  .stop { position: absolute; left: calc(50% + var(--x) * var(--r) - var(--n) / 2); top: calc(50% + var(--y) * var(--r) - var(--n) / 2); width: var(--n); height: var(--n); padding: 0; border: 2px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 2px; transition: background var(--dur-1), border-color var(--dur-1); }
+  .stop:hover { background: var(--tint); border-color: var(--accent); } .stop[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .stop:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .text { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(var(--r) * 2 - var(--n) - 48px); max-width: 290px; text-align: center; } .text:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-md); }
+  .text h2 { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .text p { margin-top: var(--sp-2); font-size: 18px; line-height: 26px; text-wrap: balance; } .text p + p { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .is-below .text p + p { margin-top: var(--sp-3); }
+  @media (max-width: 760px) { .fig { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .fig h1 { font-size: 22px; line-height: 28px; }
+    .circle { --n: 76px; --r: min(139px, calc((100vw - 32px - 76px) / 2)); } .circle.is-many { --n: 60px; --r: min(146px, calc((100vw - 32px - 60px) / 2)); } .stop { font-size: 14px; line-height: 18px; } .is-many .stop { font-size: 12.5px; } .is-many .stop .ui-icon { display: none; }
+    .text { width: calc(var(--r) * 2 - var(--n) - 26px); } .text h2 { font-size: 22px; line-height: 28px; } .text p { font-size: var(--fs-16); line-height: 22px; } .text p + p { font-size: 13px; line-height: 18px; }
+    .is-below { margin-bottom: 0; height: auto; padding-top: calc(var(--r) * 2 + var(--n) + var(--sp-5)); } .is-below .track { bottom: auto; height: calc(var(--r) * 2); } .is-below .stop { top: calc(var(--r) + var(--y) * var(--r)); } .is-below .text { position: static; transform: none; width: auto; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="fig">
+  <h1 id="t">How questions make the product better</h1>
+  <div class="circle" id="c"><span class="track"></span><div role="tablist" aria-labelledby="t" id="stops"></div><div class="text" role="tabpanel" id="text" tabindex="0"><h2></h2><p></p><p></p></div></div>
+</main>
+<script>
+const STEPS = [
+  { name: 'Answer', text: 'Reply to every question the same day.', who: 'Support, every day', icon: 'chat' },
+  { name: 'Group', text: 'Put the same questions together.', who: 'Support, on Monday', icon: 'layers' },
+  { name: 'Choose', text: 'Take the one people ask most.', who: 'Support and product, on Tuesday', icon: 'list-check' },
+  { name: 'Fix', text: 'Change the screen, or write a help page.', who: 'Product, by Friday', icon: 'edit' },
+  { name: 'Check', text: 'See if fewer people ask it now.', who: 'Support, a week later', icon: 'chart' }
+];
+const LONG = [
+  { name: 'Answer the customer', text: 'Reply to every question the same day.' },
+  { name: 'Put the same questions together', text: 'One name for each group, so nobody counts twice.' },
+  { name: 'Choose what is asked most', text: 'Support and product decide together.' },
+  { name: 'Change the screen or write a help page', text: 'Whatever is quicker for the customer.' },
+  { name: 'Check whether fewer people ask', text: 'Compare with the week before.' }
+];
+const EIGHT = [['Answer', 'Reply the same day.'], ['Group', 'Same questions together.'], ['Count', 'How often each one comes.'], ['Choose', 'Take the most frequent.'], ['Draft', 'Write down the fix.'], ['Test', 'Try it with two customers.'], ['Release', 'Give it to everybody.'], ['Check', 'See if fewer people ask.']].map(([name, text]) => ({ name, text }));
+const THREE = [{ name: 'Answer', text: 'Reply to every question the same day.' }, { name: 'Fix', text: 'Remove what caused the question.' }, { name: 'Check', text: 'See if fewer people ask it now.' }];
+
+const MORE = STEPS.map((s, i) => ({ ...s, text: ['Reply to every question the same day, even if the answer is that you need until tomorrow. Say when they will hear from you.', 'Put questions about the same thing under one name. Two people who ask in other words still belong together.', 'Take the one people ask most. If two are close, take the one that is quicker to fix.', 'Change the screen, or write a help page. Tell everybody who asked that it is done.', 'Count the same question for one more week. If it still comes as often, start again from the top.'][i] }));
+const box = document.getElementById('c'), stops = document.getElementById('stops'), panel = document.getElementById('text'); let steps, now;
+function pick(i, focus) { now = (i + steps.length) % steps.length; const s = steps[now]; [...stops.children].forEach((b, k) => { b.setAttribute('aria-selected', k === now); b.tabIndex = k === now ? 0 : -1; }); panel.setAttribute('aria-labelledby', 'stop' + now);
+  panel.children[0].textContent = `${now + 1}. ${s.name}`; panel.children[1].textContent = s.text; panel.children[2].textContent = s.who || ''; if (focus) stops.children[now].focus(); }
+stops.onclick = (e) => { const b = e.target.closest('.stop'); if (b) pick([...stops.children].indexOf(b)); };
+stops.onkeydown = (e) => { const to = { ArrowRight: now + 1, ArrowDown: now + 1, ArrowLeft: now - 1, ArrowUp: now - 1, Home: 0, End: steps.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); pick(to, true); } };
+document.addEventListener('ui:state', () => { const s = ui.state; steps = s === 'eight-steps' ? EIGHT : s === 'long-text' ? MORE : STEPS;
+  box.className = `circle ${steps.length > 6 ? 'is-many' : ''} ${steps.some((x) => x.text.length > 60) ? 'is-below' : ''}`;
+  stops.innerHTML = steps.map((x, i) => { const a = (i * 360 / steps.length - 90) * Math.PI / 180; return `<button class="stop" role="tab" id="stop${i}" aria-controls="text" style="--x:${Math.cos(a).toFixed(4)};--y:${Math.sin(a).toFixed(4)}">${x.icon ? ui.icon(x.icon) : `<small aria-hidden="true">${i + 1}</small>`}${x.name}</button>`; }).join(''); pick(s === 'last-step' ? steps.length - 1 : 0); });
+
+</script>
+</body>
+</html>

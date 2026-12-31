@@ -78,3 +78,4 @@ Each row becomes a card: company, what they get, difference, then time, fee and 
 
 - [Fee and rate breakdown (stacked sum)](https://mj1618.github.io/handfeel-ux-atlas/index/types/international-transfers/fee-and-rate-breakdown.md): A sum from top to bottom: you send, minus fees, times the rate, is what they get.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Swap routes compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/swap-route-compare.md) in Buy, sell and swap: trading orders: Every route in one list, by what you get after fees. The chosen one shows its path.

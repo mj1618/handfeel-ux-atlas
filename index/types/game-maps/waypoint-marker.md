@@ -75,3 +75,4 @@ The same. Drag the picture to look around, hold the round buttons to walk. The s
 - [Compass bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/compass-bar.md): A strip at the top with N, E, S and W that slides as you turn. The goal hangs on it with its distance.
 - [Guide path on the ground](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/path-on-the-ground.md): Arrows on the road lead to the goal. Leave them on, or press Q to see them for a few seconds.
 - [Arrows at the screen edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/off-screen-arrows.md): What lies outside the picture gets a round sign at the edge that points to it, with the distance.
+- Alternative to [Quest tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/quest-tracker.md) in Game status displays: The next thing to do stands in a corner, with how far you are and how far away it is.

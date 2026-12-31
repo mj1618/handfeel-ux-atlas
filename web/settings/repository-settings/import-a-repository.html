@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import a repository</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } p, h1, h2, h3, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top span { color: var(--text-muted); }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .plain { list-style: none; padding: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-16); } h1 { font-size: 22px; line-height: 28px; } }
+.page { max-width: 680px; } .box { margin-top: var(--sp-6); display: grid; gap: var(--sp-5); } .url { display: flex; gap: var(--sp-2); } .url .ui-input { flex: 1; min-width: 0; } .found { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .found > div:first-child p { color: var(--text-muted); } .t2 { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: var(--sp-3); }
+.st { display: grid; gap: var(--sp-3); } .st li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 28px; color: var(--text-muted); } .st li.is-on, .st li.is-ok { color: var(--text); } .st li.is-ok .ui-icon { color: var(--good); } .st .o { width: 14px; height: 14px; margin: 3px; border: 1.5px solid var(--line-field); border-radius: 50%; box-sizing: border-box; }
+.ppl li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 230px); gap: var(--sp-2) var(--sp-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .ppl li:first-child { border-top: 1px solid var(--line); }
+@media (max-width: 560px) { .url { flex-direction: column; } .url .ui-input { flex: none; } .t2 { grid-template-columns: minmax(0, 1fr); } .ppl li { grid-template-columns: minmax(0, 1fr); } .found { padding: var(--sp-4); } .box .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Harrow Street</b><span>Repositories</span></header>
+<main class="page">
+  <section id="s1"><h1>Import a repository</h1><p class="ui-muted">Branches, tags and the whole history come along. The old one stays as it is.</p>
+    <form class="box" id="f" novalidate><div class="ui-field"><label class="ui-label" for="u">Address of the old repository</label><div class="url"><input class="ui-input" id="u" type="url" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="https://" aria-describedby="u-s"><button class="ui-btn ui-btn--primary ui-btn--lg" id="chk">Check address</button></div><p class="ui-help" id="u-s" aria-live="polite">The address you use to clone it</p></div>
+      <div class="ui-field" id="key" hidden><label class="ui-label" for="k">Access token</label><input class="ui-input" id="k" type="password" autocomplete="off" aria-describedby="k-s"><p class="ui-help" id="k-s">Make one on the old site that may only read. It is used once and not kept.</p></div></form>
+    <form class="box found" id="g" hidden novalidate><div><h2 id="fh" tabindex="-1"></h2><p id="fp"></p></div><div class="ui-alert ui-alert--warn" id="big"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">2 files are too large and stay behind</p><p><span class="mono">backup-2023.sql</span> 412 MB and <span class="mono">demo.mov</span> 130 MB. The limit is 100 MB a file.</p></div></div><div class="t2"><div class="ui-field"><label class="ui-label" for="nm">Name here</label><input class="ui-input" id="nm" autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="nm-s"><p class="ui-error" id="nm-s" hidden></p></div><div class="ui-field"><label class="ui-label" for="v">Who can see it</label><span class="ui-select"><select id="v"><option>Private</option><option>Company</option><option>Public</option></select></span></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Import 1,284 commits</button></div></form></section>
+  <section id="s2" hidden><h1 id="ph" tabindex="-1"></h1><p class="ui-muted">You can close this page. We send you an email when it is done.</p><div class="box"><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Import"></progress><ul class="plain st" id="st"></ul><div><button class="ui-btn" type="button" id="stop">Stop the import</button></div></div></section>
+  <section id="s3" hidden><h1 id="dh" tabindex="-1"></h1><p class="ui-muted" id="dp"></p><div class="box"><div><h2>Who are these people?</h2><p class="ui-small ui-muted" style="margin-bottom:12px">3 of 5 authors were found by their email. Say who the others are, and their commits get the right name.</p><ul class="plain ppl" id="ppl"></ul></div><div><button class="ui-btn ui-btn--primary" type="button" id="open">Open the repository</button></div></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, first = (n) => n.split(' ')[0];
+const PEOPLE = { 'Malik Osei': 2, 'Priya Raghunathan': 5, 'Ana Ferreira': 3, 'Imogen Kerr': 1, 'Tomasz Lis': 4 }, TEAMS = { 'Payments team': 3, 'Design team': 4, 'Platform team': 5 };
+const face = (n, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ${TEAMS[n] ? 'ui-avatar--square' : ''} ui-avatar--${PEOPLE[n] || 6}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</span>`;
+/* a repository name: what people type becomes what is allowed, and the page says so */
+const TAKEN = ['invoice-app', 'customer-portal', 'price-import'], slug = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+/* ---------- This option: one address in, everything else is found out, then the authors are matched ---------- */
+const u = $('#u'), us = $('#u-s'), show = (id) => { ['s1', 's2', 's3'].forEach((x) => { $(`#${x}`).hidden = x !== id; }); scrollTo(0, 0); };
+const err = (t) => { us.className = t ? 'ui-error' : 'ui-help'; us.textContent = t || 'The address you use to clone it'; if (t) u.setAttribute('aria-invalid', 'true'); else u.removeAttribute('aria-invalid'); };
+function found() { const n = slug(u.value.replace(/\/+$/, '').split('/').pop().replace(/\.git$/, '')) || 'orders'; $('#g').hidden = false; $('#fh').textContent = `Found ${n}`; $('#fp').textContent = '6 branches, 14 tags, 1,284 commits, 86 MB. Last change 2 December.'; $('#nm').value = n; $('#nm').oninput(); }
+u.oninput = () => { err(''); $('#g').hidden = true; $('#key').hidden = true; $('#chk').hidden = false; $('#k').value = ''; };
+$('#f').onsubmit = (e) => { e.preventDefault(); const v = u.value.trim(), b = $('#chk'); if (!/^(https?:\/\/|git@)[^\s/]+[/:].+/.test(v)) { err(v ? 'This is not a full address. It looks like https://code.example/team/orders.git' : 'Paste the address first'); u.focus(); return; }
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (/missing/.test(v)) { err('Nothing found at this address. Check it for a typing mistake'); u.focus(); return; } if (/private/.test(v) && !$('#k').value) { $('#key').hidden = false; us.textContent = 'This one is private, so we need a token to read it'; $('#k').focus(); return; } found(); ui.settle($('#g')); $('#fh').focus(); }, 800); };
+$('#nm').oninput = () => { const s = slug($('#nm').value), bad = !s ? 'Give it a name' : TAKEN.includes(s) ? `${s} already exists here` : ''; $('#nm-s').hidden = !bad; $('#nm-s').textContent = bad; if (bad) $('#nm').setAttribute('aria-invalid', 'true'); else $('#nm').removeAttribute('aria-invalid'); return !bad; };
+const ST = [['Commits', 1284, 58], ['Branches and tags', 20, 70], ['Large files', 38, 88], ['Search', 1, 100]]; let p = 0, run = 0, nameIs = 'orders';
+function steps() { let from = 0; $('#bar').value = p; const h = ST.map(([n, all, to]) => { const f = Math.max(0, Math.min(1, (p - from) / (to - from))), s = f >= 1 ? 'is-ok' : f > 0 ? 'is-on' : ''; from = to; return `<li class="${s}">${s === 'is-ok' ? ic('check') : s ? '<span class="ui-spinner ui-spinner--sm"></span>' : '<span class="o"></span>'}<span>${n}</span><span class="ui-num ui-small">${s === 'is-on' && all > 1 ? `${Math.round(f * all).toLocaleString('en-AU')} of ${all.toLocaleString('en-AU')}` : s && all > 1 ? all.toLocaleString('en-AU') : ''}</span></li>`; }).join(''); $('#st').innerHTML = h; }
+function start(at = 0, still) { p = at; $('#ph').textContent = `Importing ${nameIs}`; show('s2'); steps(); $('#ph').focus(); clearInterval(run); if (!still) run = setInterval(() => { if (window.hf?.paused) return; p += 1.6; steps(); if (p >= 100) { clearInterval(run); finish(); } }, 90); }
+$('#g').onsubmit = (e) => { e.preventDefault(); if (!$('#nm').oninput()) { $('#nm').focus(); return; } nameIs = slug($('#nm').value); start(); };
+$('#stop').onclick = () => { clearInterval(run); show('s1'); $('#fh').focus(); ui.toast('Import stopped. Nothing was kept here', { action: 'Start again', onAction() { start(); } }); };
+const AU = [['m.osei', 'malik.o@oldmail.example', 402], ['Buildbot', 'build@old-server.example', 96]];
+function finish() { $('#dh').textContent = `${nameIs} is here`; $('#dp').textContent = '1,284 commits, 6 branches and 14 tags. 2 large files stayed behind.'; $('#ppl').innerHTML = AU.map((a, i) => `<li><span class="ui-two ui-two--wrap"><span>${a[0]}</span><small>${a[1]}, ${a[2]} commits</small></span><span class="ui-select"><select aria-label="Who is ${a[0]}?" data-i="${i}"><option value="">Leave as it is</option>${Object.keys(PEOPLE).map((n) => `<option>${n}</option>`).join('')}</select></span></li>`).join(''); show('s3'); $('#dh').focus(); }
+$('#ppl').onchange = (e) => { const a = AU[e.target.dataset.i]; ui.toast(e.target.value ? `${a[2]} commits now carry the name ${e.target.value}` : `${a[0]} stays as it is`); }; $('#open').onclick = () => ui.toast(`${nameIs} opens here`);
+/* demo states */
+{ const s = ui.state, A = 'https://code.oldhost.example/harrow/orders.git'; if (s === 'default') { u.value = A; found(); } if (s === 'private') { u.value = 'https://code.oldhost.example/harrow/private-orders.git'; $('#key').hidden = false; us.textContent = 'This one is private, so we need a token to read it'; } if (s === 'not-found') { u.value = 'https://code.oldhost.example/harrow/missing-orders.git'; err('Nothing found at this address. Check it for a typing mistake'); } if (s === 'running') start(37, true); if (s === 'done') finish(); }
+</script>
+</body>
+</html>

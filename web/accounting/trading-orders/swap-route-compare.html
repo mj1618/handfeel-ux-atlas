@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap routes compared</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ol, ul { margin: 0; padding: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 36px 32px 48px; display: grid; gap: 24px; }
+.ask { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; } .ask .ui-field { flex: 0 1 180px; } .ask .ui-field + .ui-field { flex-basis: 220px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .bar h1 { font-size: var(--fs-20); line-height: 28px; }
+.rt { list-style: none; border-top: 1px solid var(--line); } .rt > li { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 16px; padding: 16px 12px; align-items: center; cursor: pointer; } .row:hover { background: var(--wash-1); } li:has(> .row :checked) { background: var(--wash-accent); } .row b { font-weight: 600; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row .amt { text-align: right; font-variant-numeric: tabular-nums; } .row .amt b { font-size: var(--fs-20); line-height: 28px; white-space: nowrap; }
+.more { padding: 0 12px 20px 48px; display: grid; gap: 16px; } .legs { list-style: none; display: grid; gap: 10px; } .leg { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; } .leg > b { font-variant-numeric: tabular-nums; text-align: right; }
+.hop { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; } .coin { border: 1px solid var(--line-press); background: var(--surface); border-radius: 99px; padding: 3px 10px; font-weight: 500; font-size: var(--fs-13); line-height: 18px; } .via { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; display: inline-flex; align-items: center; gap: 6px; }
+.cost { max-width: 380px; } .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; } .foot .ui-btn { min-width: 220px; }
+@media (max-width: 640px) { .wrap { padding: 16px 16px 24px; gap: 20px; } .ask .ui-field, .ask .ui-field + .ui-field { flex: 1 1 130px; min-width: 0; } .row { padding: 14px 8px; gap: 12px; } .more { padding: 0 8px 16px 8px; } .foot .ui-btn { width: 100%; } .row .amt b { font-size: var(--fs-16); line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<form class="ask" id="ask" novalidate><div class="ui-field"><label class="ui-label" for="amt">Swap</label><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">ETH</span></div></div><div class="ui-field"><label class="ui-label" for="to">Into</label><span class="ui-select"><select id="to"><option value="USDX">USDX, Dollar coin</option><option value="AUDX">AUDX, Aussie coin</option><option value="LNT">LNT, Lantern</option></select></span></div></form>
+<div class="ui-stack"><div class="bar"><h1 id="h" role="status"></h1><span class="ui-segment" role="group" aria-label="Order" id="sort"><button type="button" aria-pressed="true" data-value="most">Most back</button><button type="button" aria-pressed="false" data-value="fast">Fastest</button></span></div>
+<div class="ui-alert ui-alert--warn" id="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="alt"></p></div></div>
+<ul class="rt" id="list" role="radiogroup" aria-label="Routes"></ul><div class="ui-empty" id="none" hidden><h3 id="nh"></h3><p id="np"></p></div></div>
+<div class="foot" id="foot"><p class="ui-muted" id="age"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dlg" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="dd"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Swap</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = { USDX: [3120, 2], AUDX: [4727.27, 2], LNT: [7428.57, 0] };
+// legs: [share, [coin, pool, coin, pool, coin]]; lose: share lost to pool fees and price change per ETH; net: network fee in dollars; sec
+const R = [
+  { id: 'split', name: 'Split over three pools', legs: [[60, ['ETH', 'Northgate', '*']], [25, ['ETH', 'Millpond', 'BTC', 'Northgate', '*']], [15, ['ETH', 'Tidewell', '*']]], fee: .0022, move: .0004, net: 6.4, sec: 45 },
+  { id: 'direct', name: 'Direct', legs: [[100, ['ETH', 'Northgate', '*']]], fee: .003, move: .0019, net: 1.8, sec: 15 },
+  { id: 'btc', name: 'Through BTC', legs: [[100, ['ETH', 'Millpond', 'BTC', 'Northgate', '*']]], fee: .0035, move: .0012, net: 3.1, sec: 30 },
+  { id: 'desk', name: 'Fixed price from a dealer', legs: [[100, ['ETH', 'Calder desk', '*']]], fee: .0095, move: 0, net: 0, sec: 8 } ];
+let sort, sel, state, age, tick, shift = 1, touched; const num = s => { s = s.replace(/[,\s]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : 0; };
+const to = () => $('to').value, f = n => n.toLocaleString('en-AU', { minimumFractionDigits: D[to()][1], maximumFractionDigits: D[to()][1] }), d2 = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',');
+const usd = () => 3120, back = (r, x) => { const thin = to() === 'LNT' ? 9 : 1; return Math.max(0, (x * usd() * (1 - r.fee - r.move * thin * x / 2) - r.net) / usd() * D[to()][0] * shift); };
+const avail = () => state === 'no-route' ? [] : state === 'one-route' ? R.slice(1, 2) : R;
+function list() { const x = num($('amt').value), l = avail().map(r => ({ r, y: back(r, x) })).filter(o => o.y > 0); return l.sort((p, q) => sort === 'fast' ? p.r.sec - q.r.sec : q.y - p.y); }
+function hops(l) { return l.map((c, i) => i % 2 ? `<span class="via">${ui.icon('arrow-right', 'sm')}<span>${c}</span>${ui.icon('arrow-right', 'sm')}</span>` : `<span class="coin">${c === '*' ? to() : c}</span>`).join(''); }
+function draw() {
+  const x = num($('amt').value), l = list(), best = Math.max(0, ...l.map(o => o.y)), load = state === 'loading';
+  if (!l.some(o => o.r.id === sel) || !touched) sel = l[0]?.r.id; const s = l.find(o => o.r.id === sel);
+  const none = !load && !l.length; $('none').hidden = !none; $('list').hidden = none; $('foot').hidden = none || load; $('sort').hidden = none || load || l.length < 2;
+  $('h').textContent = load ? 'Asking for prices' : none ? '' : l.length === 1 ? 'One route' : `${l.length} routes, fees taken off`;
+  if (none) { $('nh').textContent = !x ? 'Write how much you want to swap' : `No route from ETH to ${to()} right now`; $('np').textContent = !x ? 'The routes and what you get from each appear here.' : 'No pool has both coins at the moment. Try a smaller amount, or swap into USDX first.'; return; }
+  if (load) { $('list').innerHTML = [1, 2, 3].map(() => '<li><div class="row"><span class="ui-skel ui-skel--circle" style="width:16px;height:16px"></span><span><span class="ui-skel" style="width:45%"></span></span><span class="ui-skel" style="width:110px"></span></div></li>').join(''); return; }
+  const had = document.activeElement?.name === 'route';
+  $('list').innerHTML = l.map(({ r, y }) => { const on = r.id === sel, lose = best - y; return `<li><label class="row"><input class="ui-radio" type="radio" name="route" value="${r.id}"${on ? ' checked' : ''}><span><b>${r.name}</b><small>About ${r.sec} seconds</small></span><span class="amt"><b>${f(y)} ${to()}</b><small>${lose < .005 ? (l.length > 1 ? 'Most back' : '') : f(lose) + ' less'}</small></span></label>${on ? `<div class="more"><ol class="legs" aria-label="Path">${r.legs.map(g => `<li class="leg"><b>${g[0]}%</b><span class="hop">${hops(g[1])}</span></li>`).join('')}</ol><dl class="ui-dl cost"><dt>Pool fees</dt><dd class="ui-num">${d2(x * usd() * r.fee)}</dd><dt>Price change you cause</dt><dd class="ui-num">${d2(x * usd() * r.move * (to() === 'LNT' ? 9 : 1) * x / 2)}</dd><dt>Network fee</dt><dd class="ui-num">${d2(r.net)}</dd></dl></div>` : ''}</li>`; }).join('');
+  if (had) $('list').querySelector(':checked')?.focus(); $('go').textContent = `Swap for ${f(s.y)} ${to()}`; clock();
+}
+function clock() { $('age').textContent = age > 0 ? `Prices hold for ${age} seconds` : 'Prices are old'; if (age <= 0) $('go').textContent = 'Get new prices'; }
+function news() { const o = list().find(o => o.r.id === sel)?.y; shift = shift === 1 ? .9985 : 1; age = 30; draw(); const n = list().find(o => o.r.id === sel)?.y; $('alert').hidden = false; $('alt').textContent = n < o ? `New prices. This route now gives ${f(o - n)} ${to()} less.` : `New prices. This route now gives ${f(n - o)} ${to()} more.`; ui.settle($('foot')); }
+$('list').addEventListener('change', e => { sel = e.target.value; touched = true; draw(); });
+$('amt').oninput = () => { $('alert').hidden = true; draw(); }; $('to').onchange = () => { $('alert').hidden = true; draw(); }; $('ask').onsubmit = e => e.preventDefault();
+$('sort').addEventListener('ui:change', e => { sort = e.detail.value; touched = false; draw(); });
+$('go').onclick = () => { if (age <= 0) return news(); const s = list().find(o => o.r.id === sel); $('dt').textContent = `Swap ${$('amt').value} ETH for about ${f(s.y)} ${to()}?`; $('dd').innerHTML = `<div><dt>Route</dt><dd>${s.r.name}</dd></div><div><dt>At least</dt><dd class="ui-num">${f(s.y * (s.r.id === 'desk' ? 1 : .995))} ${to()}</dd></div><div><dt>Time</dt><dd>About ${s.r.sec} seconds</dd></div>`; ui.open('dlg'); };
+$('dlg').addEventListener('close', () => { if ($('dlg').returnValue === 'yes') { $('dlg').returnValue = ''; const s = list().find(o => o.r.id === sel); const t = ui.toast('Swap is on its way', { ms: 0 }); setTimeout(() => { t.remove(); ui.toast(`Swapped. You got ${f(s.y)} ${to()}`, { kind: 'good' }); }, 2500); } });
+document.addEventListener('ui:state', () => { state = ui.state; sort = state === 'fastest' ? 'fast' : 'most'; $('sort').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === sort)); touched = false; shift = 1; age = state === 'prices-old' ? 0 : 30; $('amt').value = state === 'empty' ? '' : state === 'small-amount' ? '0.05' : '2'; $('to').value = state === 'no-route' ? 'LNT' : 'USDX'; $('alert').hidden = true; draw(); clearInterval(tick); if (state !== 'loading') tick = setInterval(() => { if (hf.paused || $('dlg').open || age <= 0) return; age--; clock(); }, 1000); });
+</script>
+</body>
+</html>

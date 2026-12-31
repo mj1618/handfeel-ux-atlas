@@ -83,3 +83,4 @@ Picture on top, then show, two buttons, song, next and songs played below each o
 
 - [Programme guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/programme-guide.md): Channels down the side, time along the top, and a line at now. Press a programme to watch it.
 - [Music home with my library first](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/music-library-first.md): Your own playlists and albums stay in view. The six you play most lately are one press away.
+- Alternative to [Radio schedule: day list with now marked](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/day-list-with-now.md) in Schedules for radio, streams and public screens: The day as a list. The show on air is the largest row, with the time left and Listen live.

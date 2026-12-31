@@ -73,6 +73,7 @@ The limits fold into one line, "Lunch outside: 2 h, 18° to 28°, dry". Answer a
 - voice: "When can I paint the fence this week?".
 - email: A line on Sunday with the best slots of the week.
 - tablet: Limits at the left, rows at the right, as on a desktop.
+- Equivalent to [Fishing guide website, conditions today first](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/fishing-guide-website-conditions-today.md) in Boat hire, golf, riding and outdoor guide websites: A guide’s verdict on the river today, then seven days with the trips that can run.
 
 ## Also consider
 

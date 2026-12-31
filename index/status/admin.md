@@ -339,8 +339,8 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Network details and proxy `network-details` | screen | 21 | built | `wifi-and-vpn` | 1 of 2 | Address, name servers and proxy by hand |
 | Night light schedule `night-light` | component | 21 | built | `light-dark-switches` | 1 of 3 | Warmer or red screen at night |
 | Privacy usage timeline `privacy-timeline` | page | 21 | built | `visibility-settings` | 1 of 1 | Which apps used camera, place or microphone, and when |
-| Security investigation `security-investigation` | screen | 21 | mapped |  | 0 of 0 | Linked signals with who, where and when |
-| Site security scan `site-malware` | page | 21 | mapped |  | 0 of 3 | Threats found on my website, and rules against attacks |
+| Security investigation `security-investigation` | screen | 21 | built | `attacks-and-malware` | 2 of 2 | Linked signals with who, where and when |
+| Site security scan `site-malware` | page | 21 | built | `attacks-and-malware` | 4 of 4 | Threats found on my website, and rules against attacks |
 | Tax exemption `tax-exemption` | flow | 21 | mapped |  | 0 of 2 | Show that our organisation pays no tax |
 | Who got which lead, and why `assignment-history` | screen | 20 | mapped |  | 0 of 0 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
 | Cookie scan results `cookie-scanner` | screen | 20 | built | `site-settings` | 1 of 2 | Which cookies my site sets, by purpose |

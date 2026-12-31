@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa application as a task list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd, ul { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 36px 32px 48px; display: grid; gap: 32px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; } .head h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+.grp { display: grid; gap: 4px; } .grp h2 { font-size: var(--fs-16); line-height: 24px; } .tl { list-style: none; padding: 0; border-top: 1px solid var(--line); } .tl li { border-bottom: 1px solid var(--line); }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; width: 100%; min-height: 52px; padding: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-sm); } button.t { cursor: pointer; } button.t:hover { background: var(--wash-1); } .t b { font-weight: 500; } button.t b { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .t small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .t .no { color: var(--bad); }
+.task { display: grid; gap: 24px; max-width: 560px; } .task h1 { font-size: var(--fs-24); line-height: 32px; } .must { padding-left: 20px; display: grid; gap: 4px; } .file { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .file.no { border-color: var(--bad); } .file p { overflow-wrap: anywhere; } .file small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .file.no small { color: var(--bad); }
+fieldset { border: 0; margin: 0; padding: 0; } .foot { display: flex; gap: 12px; flex-wrap: wrap; } .end { color: var(--text-muted); font-size: var(--fs-13); } .ref { font-size: var(--fs-24); line-height: 32px; font-weight: 600; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .head h1 { font-size: 26px; line-height: 34px; } .head .ui-btn { width: 100%; } .t { padding: 8px 0; } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div id="home" style="display:contents"><header class="head"><div><p class="ui-muted">Averland visitor visa, 8 to 29 March</p><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="cont"></button></header><div id="groups" style="display:grid;gap:28px"></div></div>
+<form class="task" id="task" hidden novalidate><button class="ui-btn ui-btn--ghost" type="button" id="up" style="justify-self:start;margin-left:-12px"><i data-ui-icon="arrow-left"></i>All tasks</button><h1 id="th" tabindex="-1"></h1><div id="body" class="ui-stack ui-stack--lg"></div><p class="ui-error" id="bad" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button><button class="ui-btn ui-btn--lg" type="button" id="later">Finish later</button></div></form>
+<section id="sent" class="task" hidden><h1 tabindex="-1" id="sh">Your application is sent</h1><p>Keep this number. You need it to ask about your visa.</p><div class="ui-row ui-row--wrap"><b class="ref">AVL 2612 40718</b><button class="ui-btn" data-ui-copy="AVL261240718">Copy</button></div><p class="ui-muted" id="snext"></p></section>
+<p class="end">Averland is an invented country. Its fees, times and rules are examples.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// f: fields [id, label, kind, choices or help]; d: a document with what it must show and the sample file
+const T = {
+  trip: { g: 0, n: 'Your trip', f: [['from', 'You arrive', 'text'], ['to', 'You leave', 'text'], ['stay', 'Where will you stay?', 'text']], v: { from: '8 March 2027', to: '29 March 2027', stay: '14 Quay Lane, Port Averne' }, s: v => 'Staying at ' + v.stay },
+  pass: { g: 0, n: 'You and your passport', f: [['name', 'Full name, as in the passport', 'text'], ['no', 'Passport number', 'text'], ['exp', 'Runs out on', 'text']], v: { name: 'Priya Raghunathan', no: 'PX0000417', exp: '19 August 2031' }, s: v => v.name },
+  hist: { g: 0, n: 'Travel history', f: [['a', 'When were you in Japan?', 'text', 'Month and year are enough, such as April 2024.'], ['b', 'When were you in New Zealand?', 'text'], ['ref', 'Has any country ever refused you a visa?', 'radio', ['No', 'Yes']]], v: { a: 'April 2024' }, s: v => 'Japan and New Zealand' },
+  sec: { g: 0, n: 'Security questions', f: [['crime', 'Have you ever been convicted of a crime?', 'radio', ['No', 'Yes']], ['stay', 'Have you ever stayed in a country longer than allowed?', 'radio', ['No', 'Yes']]], v: {}, s: () => 'Two answers', t: 'Two questions' },
+  photo: { g: 1, n: 'Photo', d: ['Taken in the last 6 months', 'Plain, light background', 'No hat and no glasses'], file: 'priya-photo.jpg', ok: 'Light background, face in the middle', t: 'Of your face, light background' },
+  bank: { g: 1, n: 'Bank statements', d: ['The last 3 months', 'Your name on every page', 'PDF from your bank, no screenshots'], file: 'statements-sep-to-nov.pdf', ok: '3 months, your name found', t: 'The last 3 months' },
+  inv: { g: 1, n: 'Invitation letter', d: ['From the person you visit', 'Their address and signature', 'The days you will stay'], file: 'letter-from-anjali.pdf', ok: 'Signed, dates match your trip', t: 'Because you visit family' },
+  int: { g: 2, n: 'Book your interview', f: [['slot', 'Melbourne office, 200 Collins Street. About 15 minutes.', 'radio', ['Thu 14 January, 9:20 am', 'Thu 14 January, 2:40 pm', 'Mon 18 January, 10:20 am', 'Thu 21 January, 2:00 pm']]], v: {}, s: v => v.slot, t: 'First free day: Thu 14 January' },
+  pay: { g: 2, n: 'Pay and send', pay: true, t: '$125.00' } };
+const G = ['Your answers', 'Your documents', 'Finish'], K = Object.keys(T); let st, vals, files, open;
+const left = () => K.filter(k => st[k] !== 'done'), blocked = k => k === 'pay' && left().length > 1;
+const LAB = { done: ['Completed', 'done'], part: ['In progress', 'part'], bad: ['There is a problem', 'stopped ui-status--bad'], none: ['Not started', ''] };
+function line(k) { if (st[k] === 'done') return T[k].f ? T[k].s(vals[k]) : files[k]; if (k === 'pay' && blocked(k)) return `After the other ${left().length - 1}`; if (st[k] === 'bad') return '<span class="no">Background too dark. Add a new one</span>'; if (st[k] === 'part') return k === 'hist' ? 'When were you in New Zealand?' : 'Some answers are missing'; return T[k].t || 'About 2 minutes'; }
+function home(focus) {
+  open = null; $('home').hidden = false; $('home').style.display = 'contents'; $('task').hidden = $('sent').hidden = true; const l = left(), n = l.length, nx = l.find(k => st[k] === 'bad') || l.find(k => st[k] === 'part') || l[0];
+  $('h').textContent = n === 1 ? 'Ready to pay and send' : `${n} things left`; $('sub').textContent = n === 1 ? 'Everything else is complete. Look through it once more if you like.' : 'Send it by 8 January to hear back before your trip.'; $('cont').textContent = n === 1 ? 'Pay and send' : n === K.length ? 'Start with your trip' : `Continue: ${T[nx].n.toLowerCase()}`; $('cont').onclick = () => task(nx);
+  $('groups').innerHTML = G.map((g, i) => `<section class="grp"><h2>${g}</h2><ul class="tl">${K.filter(k => T[k].g === i).map(k => { const b = blocked(k), s = LAB[st[k]], tag = b ? 'div' : 'button'; return `<li><${tag} class="t"${b ? '' : ` type="button" data-t="${k}"`}><span><b>${T[k].n}</b><small>${line(k)}</small></span>${b ? '<span class="ui-muted">Cannot start yet</span>' : `<span class="ui-status${s[1] ? ' ui-status--' + s[1] : ''}">${s[0]}</span>`}</${tag}></li>`; }).join('')}</ul></section>`).join('');
+  if (focus) { ($('groups').querySelector(`[data-t="${focus}"]`) || $('h')).focus(); ui.settle($('home').querySelector('.head')); }
+}
+function doc(k) { const f = files[k], no = st[k] === 'bad'; return `<div><p>It has to show:</p><ul class="must">${T[k].d.map(x => `<li>${x}</li>`).join('')}</ul></div>${f ? `<div class="file${no ? ' no' : ''}" role="status">${ui.icon(no ? 'x-circle' : 'check-circle')}<p>${ui.escape(f)}<small>${no ? 'The background is too dark. Stand in front of a white wall.' : T[k].ok}</small></p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="rm" aria-label="Remove this file">${ui.icon('trash')}</button></div>` : ''}<label class="ui-drop${f ? ' ui-drop--sm' : ''}"><i data-ui-icon="upload"></i><b>${f ? 'Replace it' : 'Drop the file here'}</b><span>or choose it</span><input type="file" aria-label="Choose a file for ${T[k].n.toLowerCase()}"></label><p class="ui-small">Nothing at hand? <button class="ui-link" type="button" id="smp">Use the sample file</button></p>`; }
+function field(k, [id, l, kind, x]) { const v = vals[k][id] || ''; return kind === 'radio' ? `<fieldset class="ui-choices"><legend>${l}</legend>${x.map(o => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${o}"${o === v ? ' checked' : ''}><span>${o}</span></label>`).join('')}</fieldset>` : `<div class="ui-field"><label class="ui-label" for="i-${id}">${l}</label><input class="ui-input" id="i-${id}" name="${id}" value="${ui.escape(v)}" autocomplete="off">${x ? `<p class="ui-help">${x}</p>` : ''}</div>`; }
+function body(k) { const t = T[k]; $('body').innerHTML = t.pay ? `<dl class="ui-totals"><dt>Visa</dt><dd>$90.00</dd><dt>Interview and fingerprints</dt><dd>$35.00</dd><div class="ui-totals__sum"><dt>To pay</dt><dd>$125.00</dd></div></dl><p>With the card ending 4471.</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="true"><span>Everything is true. The fee is not returned if the visa is refused.</span></label>` : t.d ? doc(k) : t.f.map(f => field(k, f)).join(''); if (t.d) { const got = n => { files[k] = n; st[k] = 'part'; bad(); body(k); }; $('body').querySelector('.ui-drop').addEventListener('ui:files', e => e.detail.files[0] && got(e.detail.files[0].name)); $('smp').onclick = () => { got(t.file); $('save').focus(); }; if ($('rm')) $('rm').onclick = () => { delete files[k]; st[k] = 'none'; body(k); $('body').querySelector('input').focus(); }; } }
+function task(k, quiet) { open = k; $('home').hidden = true; $('home').style.display = 'none'; $('task').hidden = false; $('th').textContent = T[k].n; bad(); body(k); $('save').textContent = T[k].pay ? 'Pay $125.00 and send' : 'Save'; if (!quiet) { $('th').focus(); scrollTo(0, 0); ui.settle($('task')); } }
+function bad(t) { $('bad').hidden = !t; $('bad').lastElementChild.textContent = t || ''; }
+function read(k) { if (!T[k].f) return; for (const [id, , kind] of T[k].f) vals[k][id] = kind === 'radio' ? $('body').querySelector(`[name=${id}]:checked`)?.value : $('body').querySelector(`[name=${id}]`).value.trim(); }
+const full = k => T[k].f.every(f => vals[k][f[0]]);
+$('groups').onclick = e => { const b = e.target.closest('[data-t]'); if (b) task(b.dataset.t); };
+$('task').addEventListener('input', () => bad());
+$('up').onclick = $('later').onclick = () => { const k = open; read(k); if (T[k].f) st[k] = full(k) ? 'done' : Object.values(vals[k]).some(Boolean) ? 'part' : 'none'; else if (files[k] && st[k] !== 'bad') st[k] = 'done'; home(k); };
+$('task').onsubmit = e => { e.preventDefault(); const k = open; if (T[k].pay) { if (!$('true').checked) { bad('Tick the box to say that everything is true'); return $('true').focus(); } st.pay = 'done'; return sent(true); }
+  if (T[k].d) { if (!files[k]) return bad('Add the file first, or choose Finish later'); if (st[k] === 'bad') return bad('This photo will not be accepted. Add a new one, or choose Finish later'); st[k] = 'done'; return home(k); }
+  read(k); if (!full(k)) { const m = T[k].f.find(f => !vals[k][f[0]]); bad(`Still to answer: ${m[1]}`); return $('body').querySelector(`[name=${m[0]}]`).focus(); } st[k] = 'done'; home(k); };
+function sent(f) { $('home').hidden = $('task').hidden = true; $('home').style.display = 'none'; $('sent').hidden = false; $('snext').textContent = `Next: your interview, ${vals.int.slot}. Bring your passport.`; if (f) $('sh').focus(); }
+document.addEventListener('ui:state', () => { const s = ui.state; st = {}; vals = {}; files = {}; for (const k of K) { st[k] = 'none'; vals[k] = {}; }
+  const fill = ks => ks.forEach(k => { st[k] = 'done'; if (T[k].f) vals[k] = { ...T[k].v }; else files[k] = T[k].file; });
+  if (s !== 'first-visit') { fill(['trip', 'pass', 'inv']); st.hist = 'part'; vals.hist = { ...T.hist.v }; st.photo = 'bad'; files.photo = 'IMG_2207.jpg'; }
+  if (s === 'ready-to-send' || s === 'sent') { fill(['hist', 'sec', 'photo', 'bank', 'int']); vals.hist = { a: 'April 2024', b: 'January 2023', ref: 'No' }; vals.sec = { crime: 'No', stay: 'No' }; vals.int = { slot: 'Thu 14 January, 9:20 am' }; }
+  home(); if (s === 'photo-has-a-problem') task('photo', true); if (s === 'one-task-open') task('hist', true); if (s === 'sent') sent(); });
+</script>
+</body>
+</html>

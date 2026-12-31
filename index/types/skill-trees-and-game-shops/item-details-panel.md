@@ -74,3 +74,4 @@ The bag fills the screen. A tap opens the thing as a page of its own with Bag at
 
 - [Item tooltip on hover](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/item-tooltip-on-hover.md): Point at a thing: name, rarity and numbers appear, with the difference to what you wear.
 - [In-game shop with coins](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/in-game-shop.md): Cards with a price and what gets better. The dialog shows your coins before and after.
+- Alternative to [Equipment on a figure (paper doll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/paper-doll-equipment.md) in Game equipment and crafting: Your character stands in the middle and wears what you put on. Places sit around the body.

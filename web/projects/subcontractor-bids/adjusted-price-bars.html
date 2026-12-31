@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjusted price bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, figure { margin: 0; } ul.plain, ol.plain { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; } .head { display: grid; gap: 4px; min-width: 0; flex: 1 1 320px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .wrapany { overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .rows { display: grid; } .r { border-top: 1px solid var(--line); background: var(--surface); padding: 16px 0; display: grid; grid-template-columns: 210px minmax(0, 1fr) 112px 88px; gap: 4px 20px; align-items: center; } .r:last-child { border-bottom: 1px solid var(--line); } .r .nm { min-width: 0; } .r .nm button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; text-align: left; cursor: pointer; min-height: 24px; } .r .nm button:hover { text-decoration: underline; } .r small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .r .tot { text-align: right; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .r .go { justify-self: end; }
+  .bar { position: relative; display: flex; height: 32px; } .bar i { display: block; height: 100%; transition: width var(--dur-3) var(--ease-out); } .bar .q { background: var(--c1); border-radius: 3px 0 0 3px; } .bar .a { box-sizing: border-box; border: 1px solid var(--c1); border-left: 0; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 45%, var(--surface)) 0 3px, var(--surface) 3px 8px); border-radius: 0 3px 3px 0; } .bar .a[style*="width:0"] { border: 0; } .bar .e { position: absolute; top: -8px; bottom: -8px; border-left: 2px dashed var(--text); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 16px; height: 12px; } .key .q { background: var(--c1); } .key .a { border: 1px solid var(--c1); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 45%, var(--surface)) 0 2px, var(--surface) 2px 5px); } .key .e { width: 0; height: 16px; border-left: 2px dashed var(--text); }
+  .more { grid-column: 2 / 4; padding-top: 8px; } .more li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-variant-numeric: tabular-nums; } .box { display: grid; gap: 16px; }
+  @media (max-width: 860px) { .r { grid-template-columns: minmax(0, 1fr) auto; } .r .bar { grid-column: 1 / -1; grid-row: 2; height: 24px; margin: 4px 0; } .r .go { grid-column: 1 / -1; justify-self: start; } .more { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="head"><h1 id="h" tabindex="-1"></h1><p id="lead" role="status"></p></div><span class="ui-segment" role="group" aria-label="Show prices" id="seg"><button aria-pressed="true" data-value="same">For the same work</button><button aria-pressed="false" data-value="quoted">As quoted</button></span></header>
+  <div class="rows" id="rows"></div>
+  <p class="key"><span><i class="q"></i>Their price</span><span id="ka"><i class="a"></i>What they left out, at our estimate</span><span><i class="e"></i>Our estimate for all of it, $85,600</span></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body box"><p id="dp"></p><div class="ui-field"><label class="ui-label" for="why">Why this firm <span class="ui-label__hint">Kept with the job</span></label><textarea class="ui-textarea" id="why" rows="3"></textarea></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span>Tell the other three that they did not get it</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+  // our own estimate per line, then what each firm wrote: a price, 0 = left out, 'in' = inside another price, '?' = unclear
+  const LINES = [['Switchboard and mains', 18500], ['Lighting', 24000], ['Power points and data', 19500], ['Exit and emergency lights', 7200], ['Fire alarm connection', 4800], ['Removing the old wiring', 5600], ['Scissor lift hire', 3400], ['Testing and certificate', 2600]].map(([n, est]) => ({ n, est }));
+  const FIRMS = [
+    { id: 'kerr', n: 'Kerr Electrical', p: [17900, 22400, 18600, 7000, 0, 0, 0, 2400] }, { id: 'osman', n: 'Osman and Daughters', p: [17500, 21900, 18900, 6900, 4300, 4900, 3100, 2300] },
+    { id: 'bright', n: 'Brightline Electrics', p: [18200, 23600, 19100, 7400, 4500, 5200, 0, 2500] }, { id: 'north', n: 'Northside Power', p: [19400, 25800, 20700, 7900, 4900, 6100, 3600, '?'] }];
+  const FACT = { kerr: 'Can start 18 January', osman: 'Can start 1 February', bright: 'Can start 1 February, new to you', north: 'Can start 15 February' }, EST = LINES.reduce((a, l) => a + l.est, 0), MAX = 95000;
+  let mode = 'same', open = '', won = '', cur = null;
+  const quoted = (f) => f.p.reduce((a, v) => a + (+v || 0), 0), miss = (f) => f.p.map((v, i) => (+v ? -1 : i)).filter((i) => i >= 0), add = (f) => miss(f).reduce((a, i) => a + LINES[i].est, 0), tot = (f) => quoted(f) + (mode === 'same' ? add(f) : 0), order = () => [...FIRMS].sort((a, b) => tot(a) - tot(b));
+  FIRMS.forEach((f) => { const r = document.createElement('div'); r.className = 'r'; r.id = 'r-' + f.id; r.innerHTML = `<div class="nm"><button data-open="${f.id}">${f.n}</button><small></small></div><div class="bar" role="img"><i class="q"></i><i class="a"></i><span class="e" style="left:${EST / MAX * 100}%"></span></div><div class="tot"></div><div class="go"></div><div class="more" hidden></div>`; $('rows').append(r); });
+  function draw(move) {
+    const o = order(), was = new Map(FIRMS.map((f) => [f.id, $('r-' + f.id).getBoundingClientRect().top])), b = o[0], w = FIRMS.find((f) => f.id === won), low = [...FIRMS].sort((x, y) => quoted(x) - quoted(y))[0], a = document.activeElement;
+    $('h').textContent = w ? `${w.n} gets the electrical work` : mode === 'same' ? `${b.n} costs least for the same work` : `${b.n} quoted the least, but not for all the work`; $('lead').textContent = w ? `${money(quoted(w))} agreed. ${$('tell').checked ? 'The other three have been told.' : 'The other three have not been told yet.'}` : mode === 'same' ? `${low.n} looks ${money(quoted(b) - quoted(low))} cheaper, until you count the ${miss(low).length} things it left out.` : `${miss(b).length} of ${LINES.length} lines have no price.`;
+    o.forEach((f) => { const r = $('r-' + f.id), q = quoted(f), x = mode === 'same' ? add(f) : 0, m = miss(f); if ($('rows').children[o.indexOf(f)] !== r) $('rows').insertBefore(r, $('rows').children[o.indexOf(f)]);
+      const btn = r.querySelector('[data-open]'); btn.setAttribute('aria-expanded', open === f.id); btn.hidden = false; r.querySelector('.nm small').textContent = m.length ? `${m.length} left out. ${FACT[f.id]}` : `Nothing left out. ${FACT[f.id]}`; r.querySelector('.q').style.width = q / MAX * 100 + '%'; r.querySelector('.a').style.width = x / MAX * 100 + '%'; r.querySelector('.bar').setAttribute('aria-label', `Quoted ${money(q)}${x ? `, plus ${money(x)} left out` : ''}`); r.querySelector('.tot').textContent = money(q + x);
+      const g = r.querySelector('.go'), h = won === f.id ? '<span class="ui-status ui-status--done ui-status--good">Chosen</span>' : won ? '' : `<button class="ui-btn ${f === b && mode === 'same' ? 'ui-btn--primary' : ''}" data-win="${f.id}" aria-label="Choose ${f.n}">Choose</button>`; if (g.innerHTML !== h) g.innerHTML = h;
+      const d = r.querySelector('.more'); d.hidden = open !== f.id; d.innerHTML = `<ul class="plain"><li><span>Their price</span><span>${money(q)}</span></li>${m.map((i) => `<li><span>${LINES[i].n}, ${f.p[i] === '?' ? 'unclear' : 'left out'}</span><span>+${money(LINES[i].est)}</span></li>`).join('')}<li><b>The same work</b><b>${money(q + add(f))}</b></li></ul>`; });
+    if (a && a.isConnected && a !== document.body) a.focus({ preventScroll: true });
+    if (move && !matchMedia('(prefers-reduced-motion: reduce)').matches) FIRMS.forEach((f) => { const r = $('r-' + f.id), d = was.get(f.id) - r.getBoundingClientRect().top; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+  }
+  $('seg').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(true); });
+  function ask(id, by) { cur = FIRMS.find((f) => f.id === id); const m = miss(cur); $('dt').textContent = `Give ${cur.n} the work?`; $('dp').textContent = m.length ? `Their price is ${money(quoted(cur))}. Agree on these first, they are not in it: ${m.map((i) => LINES[i].n.toLowerCase()).join(', ')}.` : `${money(quoted(cur))}, with nothing left out.`; const rk = [...FIRMS].sort((a, b) => quoted(a) + add(a) - quoted(b) - add(b)).indexOf(cur); $('why').value = rk ? '' : 'Lowest price once all four bids cover the same work.'; $('yes').textContent = 'Give them the work'; ui.open('d', by); }
+  $('rows').onclick = (e) => { const o = e.target.closest('[data-open]'), w = e.target.closest('[data-win]'); if (o) { open = open === o.dataset.open ? '' : o.dataset.open; draw(); } if (w) ask(w.dataset.win, w); };
+  $('yes').onclick = () => { won = cur.id; mode = 'same'; ui.close('d'); draw(true); setTimeout(() => $('h').focus(), 30); };
+  document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'as-quoted' ? 'quoted' : 'same'; open = s === 'what-is-missing' ? 'kerr' : ''; won = s === 'chosen' ? 'osman' : ''; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); draw(); if (s === 'decide') setTimeout(() => ask('osman', document.querySelector('[data-win=osman]')), 60); });
+</script>
+</body>
+</html>

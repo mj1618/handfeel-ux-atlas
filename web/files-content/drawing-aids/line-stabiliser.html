@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line stabiliser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 72px; flex-wrap: wrap; gap: 12px 24px; }
+  .sheet { position: relative; min-width: 0; }
+  .art { display: block; width: 100%; height: 520px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dots { display: flex; gap: 2px; }
+  .dot { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .dot::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-press); }
+  .dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  @media (max-width: 859px) {
+    body { padding: 0; background: var(--surface); }
+    .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .ed__top { padding: 8px 8px 8px 16px; } .ed__foot { padding: 12px 16px; }
+    .art { height: min(560px, 64vh); }
+  }
+  @media (max-width: 639px), (pointer: coarse) { .dot { width: 44px; height: 44px; } .dot::before { width: 26px; height: 26px; } }
+  .smooth { flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2em; align-items: center; gap: 16px; }
+  .smooth label { font-weight: var(--fw-strong); } .smooth output { text-align: right; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Line stabiliser</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+  <div class="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet to draw on" aria-describedby="keys"></canvas></div>
+  <footer class="ed__foot">
+    <div class="smooth"><label for="amount">Smoothing</label><input class="ui-range" type="range" id="amount" min="0" max="100" step="5"><output class="ui-num" id="val"></output></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="fast"><span>Less when I draw fast</span></label>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hand" checked><span>Show my hand</span></label>
+  </footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pen, with Shift faster. Space puts it down and lifts it.</p>
+</main>
+<script>
+/* ---- a small sheet to draw on: strokes are lists of points, so they can be drawn again at any size, mirrored or turned ---- */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+/* The sheet is paper in every theme, so ink and guides keep their colours. */
+const tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, PAPER = [252, 250, 246], GUIDE = [0, 104, 160], HAND = [150, 143, 134], WARM = [196, 74, 40];
+const INK = { Black: [40, 38, 36], Green: [62, 108, 78], Clay: [178, 92, 62], Blue: [44, 92, 132], Yellow: [222, 164, 58] };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/* A soft curve through a few points. Used for the drawings that are already there. */
+function curve(list, step = 3) {
+  const p = list.map(([x, y]) => ({ x, y })), out = []; if (p.length < 2) return p; const at = (i) => p[clamp(i, 0, p.length - 1)];
+  for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [at(i - 1), p[i], p[i + 1], at(i + 2)], n = Math.max(2, Math.round(dist(b, c) / step));
+    for (let j = 0; j < n; j++) { const t = j / n, h = (k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3); out.push({ x: h('x'), y: h('y') }); } }
+  out.push(p.at(-1)); return out;
+}
+/* Thinner where a stroke starts and ends, as a brush pen does. */
+const taper = (pts, w, a = 0.35) => pts.map((p, i) => ({ ...p, w: w * (a + (1 - a) * Math.min(1, Math.sin(Math.PI * clamp((i + 1) / (pts.length + 1), 0, 1)) * 1.6)) }));
+const line = (list, ink = 'Black', w = 3, a) => ({ ink, pts: taper(curve(list), w, a) });
+const area = (list, ink, a = 1) => ({ ink, area: true, a, pts: curve([...list, list[0]]) });
+const poly = (list, ink, a = 1) => ({ ink, area: true, a, pts: list.map(([x, y]) => ({ x, y })) });
+const turnAt = (x, y, ang) => (u, v) => [x + Math.cos(ang) * u - Math.sin(ang) * v, y + Math.sin(ang) * u + Math.cos(ang) * v];
+/* A leaf from its foot (x, y), as a tinted shape, an outline and a middle line. */
+function leaf(x, y, deg, len, wide, w = 2.6, ink = 'Green') {
+  const T = turnAt(x, y, deg * Math.PI / 180), side = (s) => [[0, 0], [len * 0.22, s * wide * 0.42], [len * 0.52, s * wide * 0.5], [len * 0.82, s * wide * 0.26], [len, 0]].map(([u, v]) => T(u, v));
+  return [area([...side(-1), ...side(1).reverse().slice(1, -1)], ink, 0.26), line(side(-1), 'Black', w), line(side(1), 'Black', w), line([T(0, 0), T(len * 0.45, wide * 0.02), T(len * 0.86, 0)], 'Black', w * 0.7)];
+}
+/* o: box [w, h] that must be in view, back(ctx) under the ink, over(ctx) above it, grab(point, event) for handles, start / draw / stop to change what a stroke does */
+function sheet(o) {
+  const art = $('#art'), g = art.getContext('2d'), base = document.createElement('canvas'), b = base.getContext('2d');
+  const P = { art, items: [], ahead: [], live: null, pen: null, ink: 'Black', w: 4, fingers: new Map(), m: [1, 0, 0, 1, 0, 0], W: 1, H: 1, keys: false };
+  let dpr = 1, raf = 0, dirty = true, held = null;
+  const put = (c) => { const m = P.m; c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr); }; P.k = () => Math.hypot(P.m[0], P.m[1]);
+  P.toScreen = (p, m = P.m) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+  P.toSheet = (p, m = P.m) => { const d = m[0] * m[3] - m[1] * m[2], x = p.x - m[4], y = p.y - m[5]; return { x: (m[3] * x - m[2] * y) / d, y: (m[0] * y - m[1] * x) / d }; };
+  P.fit = () => { const k = Math.min(P.W / o.box[0], P.H / o.box[1]); return [k, 0, 0, k, (P.W - o.box[0] * k) / 2, (P.H - o.box[1] * k) / 2]; };
+  P.path = (c, s, m) => {
+    const go = () => { const p = s.pts; if (!p.length) return; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = tone(s.rgb || INK[s.ink], s.a ?? 1);
+      if (s.area) { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.fill(); return; }
+      if (p.length === 1) { c.beginPath(); c.arc(p[0].x, p[0].y, (p[0].w || P.w) / 2, 0, TAU); c.fill(); return; }
+      let w = -1; for (let i = 1; i < p.length; i++) { const v = Math.max(0.4, Math.round(((p[i].w || P.w) + (p[i - 1].w || P.w)) * 2) / 4); if (v !== w) { if (w > 0) c.stroke(); w = v; c.lineWidth = v; c.beginPath(); c.moveTo(p[i - 1].x, p[i - 1].y); } c.lineTo(p[i].x, p[i].y); } c.stroke(); };
+    for (const t of m || s.copies || [null]) { c.save(); if (t) c.transform(...t); go(); c.restore(); }
+  };
+  const paint = () => {
+    raf = 0; if (!P.W) return;
+    if (dirty) { dirty = false; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, base.width, base.height); put(b); o.back?.(b); P.items.forEach((s) => (o.item || P.path)(b, s)); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.drawImage(base, 0, 0); put(g); if (P.live) (o.item || P.path)(g, P.live); o.over?.(g); g.setTransform(dpr, 0, 0, dpr, 0, 0); o.top?.(g);
+    $('#undo').disabled = !P.items.length; $('#redo').disabled = !P.ahead.length; $('#clear').disabled = !P.items.length;
+  };
+  P.ask = (all) => { if (all) dirty = true; if (!raf) raf = requestAnimationFrame(paint); };
+  P.size = () => { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); P.W = r.width; P.H = r.height; base.width = art.width = Math.round(r.width * dpr); base.height = art.height = Math.round(r.height * dpr); P.m = P.fit(); o.sized?.(); P.ask(true); };
+  P.set = (list) => { P.items = list; P.ahead = []; P.live = null; P.ask(true); };
+  const spot = (e) => { const r = art.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* a quick hand makes a thinner line; a stylus says how hard it is pressed */
+  let wide = 0; const width = (p, last, e) => { const want = e?.pointerType === 'pen' && e.pressure ? 0.4 + e.pressure : last ? clamp(1.12 - dist(p, last) * P.k() / 60, 0.55, 1.12) : 0.7; wide = last ? wide + (want - wide) * 0.25 : want; return P.w * wide; };
+  P.begin = (p, e) => { P.live = { ink: P.ink, rgb: P.rgb, pts: [{ ...p, w: width(p, null, e) }], ...(o.start?.(p, e) || {}) }; P.ahead = []; P.ask(); };
+  P.go = (p, e) => { if (!P.live) return; if (o.draw) o.draw(P.live, p, e, width); else { const a = P.live.pts.at(-1); if (dist(a, p) * P.k() > 1.2) P.live.pts.push({ ...p, w: width(p, a, e) }); } P.ask(); };
+  P.end = () => { if (!P.live) return; const s = P.live; P.live = null; if (o.stop?.(s) !== false) { P.items.push(s); if (!dirty) { put(b); (o.item || P.path)(b, s); } } P.ask(); o.changed?.(); };
+  art.addEventListener('pointerdown', (e) => { if (e.button) return; const s = spot(e); P.keys = false; P.fingers.set(e.pointerId, s); art.setPointerCapture(e.pointerId);
+    if (P.fingers.size > 1) { if (o.two) { P.live = null; held = null; o.two('start'); } return; }
+    P.pen = P.toSheet(s); held = o.grab?.(s, e) || null; if (!held) P.begin(P.pen, e); P.ask(); });
+  art.addEventListener('pointermove', (e) => { const s = spot(e); if (P.fingers.has(e.pointerId)) P.fingers.set(e.pointerId, s); if (P.fingers.size > 1) { o.two?.('move'); return; }
+    if (held) { P.pen = P.toSheet(s); held.move(s, e); P.ask(); return; }
+    if (P.live && !P.keys) { const all = e.getCoalescedEvents?.() || []; (all.length ? all : [e]).forEach((x) => { P.pen = P.toSheet(spot(x)); P.go(P.pen, x); }); } else if (e.pointerType !== 'touch') { P.keys = false; P.pen = P.toSheet(s); o.hover?.(P.pen, s); art.style.cursor = o.cursor?.(s) || ''; P.ask(); } });
+  const lift = (e) => { const many = P.fingers.size > 1; P.fingers.delete(e.pointerId); if (many) { if (P.fingers.size < 2) o.two?.('end'); return; } if (held) { held.up?.(); held = null; } else if (!P.keys) P.end(); if (e.pointerType === 'touch') { P.pen = null; o.gone?.(); } P.ask(); };
+  art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { if (!P.live && !held) { P.pen = null; o.gone?.(); P.ask(); } });
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (o.key?.(e)) { e.preventDefault(); P.ask(); return; } const d = WAY[e.key];
+    if (d) { e.preventDefault(); const n = e.shiftKey ? 20 : 6, s = P.toScreen(P.pen || P.toSheet({ x: P.W / 2, y: P.H / 2 })), q = P.toSheet({ x: clamp(s.x + d[0] * n, 0, P.W), y: clamp(s.y + d[1] * n, 0, P.H) }); P.pen = q; P.keys = true; if (P.live) P.go(q); else o.hover?.(q, P.toScreen(q)); P.ask(); }
+    if (e.key === ' ') { e.preventDefault(); P.keys = true; P.pen ||= P.toSheet({ x: P.W / 2, y: P.H / 2 }); if (P.live) { P.end(); ui.say('Pen up'); } else { P.begin(P.pen); ui.say('Pen down'); } } });
+  art.addEventListener('blur', () => { if (P.keys) { P.end(); P.keys = false; P.pen = null; P.ask(); } });
+  P.dot = (c) => { if (!P.keys || !P.pen) return; const s = P.toScreen(P.pen); c.beginPath(); c.arc(s.x, s.y, 7, 0, TAU); c.lineWidth = 2; c.strokeStyle = tone(GUIDE); c.stroke(); };
+  $('#undo').onclick = () => { if (P.live) return; const s = P.items.pop(); if (s) { P.ahead.push(s); P.ask(true); o.changed?.(); } }; $('#redo').onclick = () => { const s = P.ahead.pop(); if (s) { P.items.push(s); P.ask(true); o.changed?.(); } };
+  $('#clear').onclick = () => { const was = P.items; P.set([]); o.changed?.(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { P.set([...was, ...P.items]); o.changed?.(); } }); };
+  new ResizeObserver(P.size).observe(art); return P;
+}
+/* a round handle that keeps its size on the screen */
+const knob = (c, p, on, r = 9) => { c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fillStyle = tone(on ? GUIDE : [255, 255, 255]); c.fill(); c.lineWidth = 2.5; c.strokeStyle = tone(on ? [255, 255, 255] : GUIDE); c.stroke(); };
+const inks = (P, list = Object.keys(INK)) => { const el = $('#inks'); el.innerHTML = list.map((n) => `<button class="dot" type="button" aria-label="${n}" aria-pressed="${n === P.ink}" style="--dot:${tone(INK[n])}"></button>`).join(''); el.onclick = (e) => { const d = e.target.closest('.dot'); if (!d) return; P.ink = d.getAttribute('aria-label'); [...el.children].forEach((x) => x.setAttribute('aria-pressed', x === d)); }; };
+/* ---- this option ---- */
+const set = { amount: 60, fast: false };
+/* The ink runs behind the hand and takes the middle way. raw: what the hand did, amount: 0 to 100. The end is always where the hand stopped. */
+function smooth(raw, { amount, fast }, w, done) {
+  if (raw.length < 2 || !amount) return raw.map((p) => ({ x: p.x, y: p.y, w: p.w || w }));
+  const far = 3 + (amount / 100) ** 1.5 * 100, out = [{ ...raw[0], w: raw[0].w || w }]; let a = { ...raw[0] }, b = { ...raw[0] };
+  const pull = (p, l, width) => { const k = 2 / (l / 2 + 2); a = mix(a, p, k); b = mix(b, a, k); out.push({ ...b, w: width }); };
+  for (let i = 1; i < raw.length; i++) { const p = raw[i - 1], q = raw[i], d = dist(p, q), n = Math.max(1, Math.round(d / 2)), speed = d / Math.max(1, (q.t || 0) - (p.t || 0)), l = fast ? far * (1 - 0.85 * clamp((speed - 0.25) / 1.1, 0, 1)) : far; for (let j = 1; j <= n; j++) pull(mix(p, q, j / n), l, q.w || w); }
+  if (done) { const end = raw.at(-1); for (let i = 0; i < 90 && dist(b, end) > 0.7; i++) pull(end, far, raw.at(-1).w || w); out.push({ ...end, w: end.w || w }); }
+  return out;
+}
+const again = (s, done = true) => { s.pts = smooth(s.raw, s.set, P.w, done); };
+const P = sheet({ box: [640, 480],
+  back(c) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = tone(PAPER); c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); },
+  item(c, s) { P.path(c, s); if (s.raw && $('#hand').checked) { c.strokeStyle = tone(WARM); c.lineWidth = 1.8 / P.k(); c.lineJoin = 'round'; c.beginPath(); s.raw.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); c.stroke(); } },
+  start: (p) => ({ raw: [{ ...p, t: performance.now() }], set: { ...set } }),
+  draw(s, p, e, width) { const a = s.raw.at(-1); if (dist(a, p) * P.k() < 1) return; s.raw.push({ ...p, t: e?.timeStamp || a.t + 16, w: width(p, a, e) }); again(s, false); },
+  stop: (s) => again(s),
+  top(c) { if (P.live) { const tip = P.toScreen(P.live.pts.at(-1)), hand = P.toScreen(P.live.raw.at(-1)); c.strokeStyle = tone(GUIDE); c.lineWidth = 1.5; c.beginPath(); c.moveTo(tip.x, tip.y); c.lineTo(hand.x, hand.y); c.stroke(); c.beginPath(); c.arc(hand.x, hand.y, 6, 0, TAU); c.stroke(); } P.dot(c); },
+}); P.w = 7;
+/* A shaky line: one leaf, drawn in one go. t in milliseconds, so the speed is known too. */
+function shaky() {
+  const p = curve([[92, 418], [150, 372], [196, 306], [206, 216], [262, 128], [368, 74], [520, 62], [534, 176], [480, 288], [382, 346], [286, 340], [214, 304], [262, 262], [340, 200], [430, 132]], 5); let t = 0;
+  return p.map((q, i) => { const n = Math.sin(i * 0.93) * 3 + Math.sin(i * 0.37 + 2) * 5.5, m = Math.cos(i * 0.71) * 4 + Math.sin(i * 0.29) * 5; t += i > 60 && i < 170 ? 5 : 22; return { x: q.x + n, y: q.y + m, t, w: 7 * (0.45 + 0.6 * Math.sin(Math.PI * Math.min(1, (i + 4) / (p.length + 4)))) }; });
+}
+function show() { $('#amount').value = set.amount; $('#fast').checked = set.fast; $('#val').textContent = set.amount || 'Off'; $('#amount').setAttribute('aria-valuetext', set.amount ? set.amount + ' of 100' : 'Off'); }
+/* The last line follows the slider until the next one is started, so the right amount is found without drawing again. */
+function change() { const s = P.items.at(-1); if (s?.raw) { s.set = { ...set }; again(s); } show(); P.ask(true); }
+$('#amount').oninput = (e) => { set.amount = +e.target.value; change(); }; $('#fast').onchange = (e) => { set.fast = e.target.checked; change(); }; $('#hand').onchange = () => P.ask(true);
+document.addEventListener('ui:state', () => {
+  const st = ui.state; Object.assign(set, { amount: st === 'off' ? 0 : st === 'strong' ? 100 : 60, fast: st === 'less-when-fast' }); const raw = shaky();
+  P.set(st === 'empty' ? [] : [{ ink: 'Black', raw, set: { ...set }, pts: [] }]); if (st !== 'empty') again(P.items[0]);
+  if (st === 'drawing') { const s = P.items.pop(); s.raw = s.raw.slice(0, 118); again(s, false); P.live = s; } show(); P.ask(true);
+});
+</script>
+</body>
+</html>

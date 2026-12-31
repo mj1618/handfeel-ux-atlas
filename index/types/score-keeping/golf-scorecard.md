@@ -68,6 +68,7 @@ Same page. Seven buttons share the width, 48 px or more high.
 - watch: The hole, your strokes with plus and minus, next hole.
 - phone: The usual place for it.
 - tv: The board in the club house, best score first.
+- Equivalent to [Golf course website, hole by hole](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/golf-course-website-hole-by-hole.md) in Boat hire, golf, riding and outdoor guide websites: One hole from above fills the page: length, par, a tip, and where your first shot would land.
 
 ## Also consider
 

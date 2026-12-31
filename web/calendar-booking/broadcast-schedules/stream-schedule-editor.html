@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream schedule editor with single dates to skip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 96px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; } .cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; } .part { display: grid; gap: 12px; } .u { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .u > div { flex: 1; min-width: 0; }
+.wk { font-size: var(--fs-13); color: var(--text-muted); padding: 16px 0 4px; border-bottom: 1px solid var(--line); } .wk:first-child { padding-top: 0; } .dt { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); } .dt.is-off .nm { text-decoration: line-through; font-weight: var(--fw-regular); color: var(--text-muted); } @media (max-width: 640px) { .pop.pop { width: 100%; } } .pop { width: 320px; display: grid; gap: 16px; }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cols > :first-child { order: 2; } } @media (max-width: 640px) { .dt { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .dt > :first-child { grid-column: 1; } .dt > :nth-child(2) { grid-column: 1; } .dt > :last-child { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Stream schedule</h1><div class="acts"><button class="ui-btn" data-ui-popover="pbreak" data-ui-align="end"><i data-ui-icon="sun"></i>Take a break</button><button class="ui-btn ui-btn--primary" data-ui-dialog="dadd"><i data-ui-icon="plus"></i>Add a stream</button></div></header>
+  <div id="brk"></div>
+  <div class="cols"><section class="part"><h2>Every week</h2><div id="usual"></div></section><section class="part"><h2>What viewers see</h2><div id="dates"></div></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pbreak" popover><form class="pop" id="fbreak"><div class="ui-field"><label class="ui-label" for="span">No streams from and to</label><div class="ui-control" data-ui-date="range"><input class="ui-input" id="span" data-value="2027-01-04/2027-01-10" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="fine">The weekly plan stays. Streams come back by themselves after the last day.</p><button class="ui-btn ui-btn--primary">Take the break</button></form></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dadd" aria-labelledby="daddh"><button class="ui-sheet__grip" type="button"></button><form id="fadd"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="daddh">Add a stream</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nt">Title</label><input class="ui-input" id="nt" autofocus required></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="nd">Day</label><span class="ui-select"><select id="nd"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5" selected>Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="nh">Starts</label><span class="ui-select"><select id="nh"></select></span></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="nw" checked><span>Every week</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add stream</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="mdate" popover><div class="ui-menu__label" id="mdateh"></div><button class="ui-menu__item" data-a="skip"><i data-ui-icon="x"></i><span>Skip this date</span></button><button class="ui-menu__item" data-a="later"><i data-ui-icon="clock"></i><span>Start one hour later</span></button><button class="ui-menu__item" data-a="earlier"><i data-ui-icon="clock"></i><span>Start one hour earlier</span></button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+/* the weekly plan makes the dates; a date can differ (skipped, other hour) without touching the plan */
+const T = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], iso = ui.date.iso, hm = (h) => `${(h + 11) % 12 + 1} ${h < 12 ? 'am' : 'pm'}`, dm = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+let U = [{ id: 'a', t: 'Local Bands Live', d: 1, h: 19 }, { id: 'b', t: 'Ask the presenters', d: 3, h: 20 }, { id: 'c', t: 'Repair a record player', d: 6, h: 10 }], once = [{ id: 'x', t: 'New Year Countdown', on: '2026-12-31', h: 22 }], ex = {}, brk = null, cur = null; const ASK = { a: 42, b: 11, c: 18, x: 160 };
+if (ui.state === 'one-skipped') ex['c|2027-01-02'] = { off: true }; if (ui.state === 'on-a-break') brk = ['2027-01-04', '2027-01-10']; if (ui.state === 'empty') { U = []; once = []; }
+const dates = () => { const o = []; for (let i = 0; i < 28; i++) { const d = ui.date.addDays(T, i), k = iso(d); [...U.filter((u) => u.d === d.getDay()), ...once.filter((x) => x.on === k)].sort((p, q) => p.h - q.h).forEach((u) => o.push({ u, d, k, id: `${u.id}|${k}`, ...(ex[`${u.id}|${k}`] || {}), brk: brk && k >= brk[0] && k <= brk[1] })); } return o; };
+function show() {
+  draw($('#usual'), U.length ? U.map((u) => `<div class="u"><div><p class="nm">${esc(u.t)}</p><p class="fine">${DAY[u.d]}, ${hm(u.h)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${u.id}" data-f="rm${u.id}" aria-label="End ${esc(u.t)}" data-ui-tip="End it">${icon('trash')}</button></div>`).join('') : '<p class="fine">Nothing repeats yet.</p>');
+  let w = ''; const l = dates(); draw($('#dates'), l.length ? l.map((x) => { const mon = ui.date.addDays(x.d, -((x.d.getDay() + 6) % 7)), n = Math.round((mon - T) / 6048e5), g = n === 0 ? 'This week' : n === 1 ? 'Next week' : `Week from ${dm(mon)}`, h = g !== w ? `<p class="wk">${w = g}</p>` : '', off = x.off || x.brk; return `${h}<div class="dt ${off ? 'is-off' : ''}"><span>${DAY[x.d.getDay()].slice(0, 3)} ${dm(x.d)}</span><div><p class="nm">${esc(x.u.t)}</p><p class="fine">${x.brk ? 'Break' : x.off ? 'Skipped. Viewers see it crossed out' : `${hm(x.h ?? x.u.h)}${x.h !== undefined && x.h !== x.u.h ? `, <span class="warn">not ${hm(x.u.h)} as usual</span>` : ''}${x.u.on ? ', only once' : ''}`}</p></div>${x.brk ? '<span></span>' : x.off ? `<button class="ui-btn ui-btn--sm" data-back="${x.id}" data-f="m${x.id}">Bring back</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-m="${x.id}" data-f="m${x.id}" data-ui-menu="mdate" data-ui-align="end" aria-label="Change ${esc(x.u.t)} on ${dm(x.d)}">Change</button>`}</div>`; }).join('') : '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>Viewers see no streams</h3><p>Add the first one. It takes a title, a day and a time.</p></div>');
+  $('#brk').innerHTML = brk ? `<div class="ui-alert ui-alert--info">${icon('sun')}<div class="ui-alert__body"><p class="ui-alert__title">Break from ${dm(ui.date.fromIso(brk[0]))} to ${dm(ui.date.fromIso(brk[1]))}</p><p>${l.filter((x) => x.brk).length} streams are off. Viewers see when you are back.</p></div><button class="ui-btn ui-btn--sm" id="endbrk">End the break</button></div>` : '';
+}
+const change = (id, v, text) => { const old = { ...ex }; ex = { ...ex }; if (v) ex[id] = { ...ex[id], ...v }; else delete ex[id]; show(); ui.toast(text, { action: 'Undo', onAction() { ex = old; show(); } }); };
+$('#dates').addEventListener('click', (e) => { const m = e.target.closest('[data-m]'), b = e.target.closest('[data-back]'); if (m) { cur = dates().find((x) => x.id === m.dataset.m); $('#mdateh').textContent = `${cur.u.t}, ${dm(cur.d)}`; } if (b) { const x = dates().find((y) => y.id === b.dataset.back); change(x.id, null, `${x.u.t} on ${dm(x.d)} is back`); } });
+$('#mdate').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const x = cur, n = ASK[x.u.id] || 0, h = (x.h ?? x.u.h) + (a === 'later' ? 1 : -1), told = n ? ` ${n} people with a reminder are told.` : ''; ui.hide($('#mdate')); if (a === 'skip') change(x.id, { off: true }, `${x.u.t} on ${dm(x.d)} is skipped.${told}`); else if (h >= 0 && h < 24) change(x.id, { h }, `${dm(x.d)} starts at ${hm(h)}.${told}`); });
+$('#usual').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const old = U, u = U.find((x) => x.id === b.dataset.rm); U = U.filter((x) => x !== u); show(); ui.toast(`${u.t} ended. All its dates are gone.`, { action: 'Undo', onAction() { U = old; show(); } }); });
+$('#brk').addEventListener('click', (e) => { if (e.target.closest('#endbrk')) { brk = null; show(); $('[data-ui-popover="pbreak"]').focus(); } });
+$('#fbreak').onsubmit = (e) => { e.preventDefault(); const v = $('#fbreak .ui-control').uiValue; if (!v) { $('#span').focus(); return; } const [a, b] = v.split('/'); brk = [a, b || a]; ui.hide($('#pbreak')); show(); };
+$('#nh').innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === 18 ? 'selected' : ''}>${hm(h)}</option>`).join('');
+$('#fadd').onsubmit = (e) => { e.preventDefault(); const t = $('#nt').value.trim(); if (!t) { $('#nt').focus(); return; } const id = 'n' + Date.now(), h = +$('#nh').value, d = +$('#nd').value; if ($('#nw').checked) U = [...U, { id, t, d, h }].sort((a, b) => (a.d + 6) % 7 - (b.d + 6) % 7); else { let x = T; while (x.getDay() !== d) x = ui.date.addDays(x, 1); once = [...once, { id, t, on: iso(x), h }]; } ui.close('dadd'); $('#fadd').reset(); show(); ui.toast(`${t} is in the schedule`, { kind: 'good' }); };
+show();
+</script>
+</body>
+</html>

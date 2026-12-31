@@ -84,4 +84,5 @@ One column, with the result at the end above the button. The copy is a photo wit
 ## Also consider
 
 - [Background checks of a candidate](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/background-checks.md): Each check in a list: agreed, running, clear or to look at. The candidate can answer first.
+- [Visa applications and case tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/visa-applications.md): Apply for a visa or residence permit, and know at any time what the office is waiting for.
 - [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md): Give your name and addresses without being turned away or making a typo.

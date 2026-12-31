@@ -46,6 +46,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
+- game-gear-and-crafting (equipment screen; paper doll): skill-trees-and-game-shops, virtual-tabletops, comparisons
 
 ## Settings
 
@@ -253,6 +254,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
 - phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks
 - travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details
+- broadcast-schedules (Schedules for radio, streams and public; programme schedule): event-programme-planning, repeat-rules, video-publishing
 
 ## Shop admin
 
@@ -285,7 +287,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - hiring (Hiring and performance reviews; applicant tracking): triage-queues, kanban, comments, multi-step-forms, stat-tiles, job-posting, rosters
 - job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, ratings
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
-- candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments, video-recording
+- candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments, video-recording, visa-applications
 - prescriptions (e-prescribing; eRx): vaccinations-allergies, health-diaries, signature-fields, timelines, comboboxes, number-fields, reminders, triage-queues
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, table-filters, sales-targets
 - medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): vaccinations-allergies, comboboxes, repeat-rules, reminders, health-diaries, trend-charts, store-finders, dialogs

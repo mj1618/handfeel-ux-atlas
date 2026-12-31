@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order ticket with order type tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, dl, dd { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 32px 56px; display: grid; gap: 32px; }
+.who { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; } .who h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } .who > div:last-child { text-align: right; } .who b { font-size: var(--fs-24); line-height: 32px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; } .left { display: grid; gap: 24px; }
+.wide { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; } .wide button { justify-content: center; }
+.kind { display: grid; gap: 10px; } .kind p { min-height: 20px; }
+.side { background: var(--surface-2); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 20px; } .side h2 { font-size: var(--fs-14); font-weight: 500; line-height: 20px; }
+.big { font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.done { max-width: 520px; display: grid; gap: 20px; } .done h2 { font-size: var(--fs-24); line-height: 32px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { padding: 20px 16px; } .big { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="who"><div><h1>Harbour Foods</h1><p class="ui-muted">HBF. You own 120 shares</p></div><div><b class="ui-num">$24.80</b><p class="ui-muted" id="mkt"></p></div></header>
+<form class="two" id="form" novalidate>
+  <div class="left">
+    <span class="ui-segment wide" role="group" aria-label="Buy or sell" id="side"><button type="button" aria-pressed="true" data-value="buy">Buy</button><button type="button" aria-pressed="false" data-value="sell">Sell</button></span>
+    <div class="kind"><span class="ui-label" id="tl">Order type</span><span class="ui-segment wide" role="group" aria-labelledby="tl" id="type"><button type="button" aria-pressed="true" data-value="market">Market</button><button type="button" aria-pressed="false" data-value="limit">Limit</button><button type="button" aria-pressed="false" data-value="stop">Stop</button></span><p class="ui-muted" id="what" role="status"></p></div>
+    <div class="ui-field" id="pf"><label class="ui-label" for="price" id="pl">Limit price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="ph pe"></div><p class="ui-help" id="ph"></p><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="qty">Shares</label><div class="ui-control"><input class="ui-input ui-input--num" id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qh qe"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="max">Max</button></div><p class="ui-help" id="qh"></p><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field" id="tf"><label class="ui-label" for="tif">Keep the order open</label><span class="ui-select"><select id="tif"><option value="Until today, 4 pm">Today only</option><option value="Until 27 January, 4 pm">30 days</option></select></span></div>
+  </div>
+  <aside class="side" aria-label="What it comes to"><div><h2 id="sl"></h2><p class="big" id="sum"></p></div><dl class="ui-dl" id="lines"></dl><p class="ui-small ui-muted" id="note"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Review order</button></aside>
+</form>
+<section class="done" id="rev" hidden aria-labelledby="rh"><h2 id="rh" tabindex="-1"></h2><dl class="ui-dl ui-dl--rows" id="rl"></dl><p id="rn"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--lg" id="back">Change</button></div></section>
+<section class="done" id="sent" hidden aria-live="polite"><h2 id="sh" tabindex="-1"></h2><p id="sp"></p><dl class="ui-dl ui-dl--rows" id="sd"></dl><div class="ui-row"><button class="ui-btn" id="cancel">Cancel order</button><button class="ui-btn" id="again">New order</button></div></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<script>
+const $ = id => document.getElementById(id), NOW = 24.80, CASH = 2400, OWN = 120, FEE = 5, m = n => ui.money(n);
+let side = 'buy', type = 'market', closed = false, timer;
+const num = v => { v = v.replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(v) ? +v : NaN; };
+const seg = (el, v) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+const err = (id, text) => { const p = $(id + 'e'), f = $(id === 'p' ? 'price' : 'qty'); p.hidden = !text; p.lastElementChild.textContent = text || ''; text ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); $(id + 'h').hidden = !!text; };
+const buy = () => side === 'buy', at = () => type === 'market' ? NOW : num($('price').value);
+const WHAT = { buy: { market: 'Buys now, at the best price on offer.', limit: 'Buys only at your price or lower.', stop: 'Buys once the price rises to yours.' }, sell: { market: 'Sells now, at the best price on offer.', limit: 'Sells only at your price or higher.', stop: 'Sells once the price falls to yours. Limits a loss.' } };
+function maxQ() { const p = at() || NOW; return buy() ? Math.max(0, Math.floor((CASH - FEE) / p)) : OWN; }
+function priceProblem() {
+  if (type === 'market') return '';
+  const p = num($('price').value);
+  if (!(p > 0)) return 'Write a price, such as 24.00';
+  if (type === 'stop' && buy() && p <= NOW) return `A buy stop waits for a rise: write more than ${m(NOW)}. To buy cheaper, choose Limit.`;
+  if (type === 'stop' && !buy() && p >= NOW) return `A sell stop waits for a fall: write less than ${m(NOW)}. To sell higher, choose Limit.`;
+  return '';
+}
+function qtyProblem() {
+  const q = num($('qty').value);
+  if (!(q > 0) || q % 1) return 'Write a whole number of shares';
+  if (q > maxQ()) return buy() ? `${m(q * (at() || NOW) + FEE)} is more than your ${m(CASH)}. You can buy up to ${maxQ()}.` : `You own ${OWN}. You can sell up to ${OWN}.`;
+  return '';
+}
+function draw() {
+  $('what').textContent = WHAT[side][type]; $('pf').hidden = $('tf').hidden = type === 'market'; $('pl').textContent = type === 'stop' ? 'Stop price' : 'Limit price';
+  const p = num($('price').value), q = num($('qty').value), n = q > 0 ? q : 0, use = at() > 0 ? at() : NOW, gross = n * use;
+  const now = type === 'limit' && p > 0 && (buy() ? p >= NOW : p <= NOW);
+  $('ph').textContent = now ? `The price now is ${m(NOW)}, so this ${side}s at once.` : p > 0 ? `${(Math.abs(p - NOW) / NOW * 100).toFixed(1)}% ${p < NOW ? 'below' : 'above'} the price now` : '';
+  $('qh').textContent = buy() ? `${m(CASH)} to spend, up to ${maxQ()} shares` : `You own ${OWN}`;
+  $('mkt').textContent = closed ? 'Closed. Opens tomorrow, 10 am' : 'Up 1.7% today';
+  $('sl').textContent = buy() ? (type === 'limit' ? 'You pay at most' : 'You pay about') : (type === 'limit' ? 'You get at least' : 'You get about');
+  $('sum').textContent = m(n ? (buy() ? gross + FEE : Math.max(0, gross - FEE)) : 0);
+  $('lines').innerHTML = `<dt>${n} × ${m(use)}</dt><dd class="ui-num">${m(gross)}</dd><dt>Fee</dt><dd class="ui-num">${m(FEE)}</dd><dt>${buy() ? (CASH < gross + FEE ? 'Missing' : 'Cash left') : 'Shares left'}</dt><dd class="ui-num">${buy() ? m(Math.abs(CASH - gross - FEE)) : Math.max(0, OWN - n)}</dd>`;
+  $('note').textContent = closed && type === 'market' ? 'The market is closed. This order goes at the opening price tomorrow, which can be quite different.' : type === 'market' ? 'The price can move a little before the order is filled.' : type === 'limit' ? `It may never ${side}, if the price does not get there.` : 'After the stop it takes the next price, which can be worse than yours.';
+}
+function view(v) { $('form').hidden = v !== 'form'; $('rev').hidden = v !== 'rev'; $('sent').hidden = v !== 'sent'; clearTimeout(timer); }
+const verb = () => (buy() ? 'Buy ' : 'Sell ') + num($('qty').value) + (num($('qty').value) === 1 ? ' share' : ' shares');
+function review(focus) {
+  view('rev'); $('rh').textContent = `${verb()} of Harbour Foods?`;
+  const rows = [['Order', { market: 'Market', limit: `Limit ${m(at())}`, stop: `Stop ${m(at())}` }[type]], ['Fee', m(FEE)], [$('sl').textContent, `<b>${$('sum').textContent}</b>`]]; if (type !== 'market') rows.splice(1, 0, ['Open', $('tif').value]);
+  $('rl').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd class="ui-num">${r[1]}</dd></div>`).join(''); $('rn').textContent = $('note').textContent;
+  $('send').textContent = buy() ? 'Send buy order' : 'Send sell order'; ui.settle($('rev')); if (focus) $('rh').focus();
+}
+function sent(focus) {
+  view('sent'); const wait = type !== 'market' || closed;
+  $('sh').textContent = wait ? 'Order sent. Waiting' : 'Order sent. Not filled yet';
+  $('sp').textContent = closed && type === 'market' ? 'It goes at the opening price tomorrow, 10 am.' : wait ? `${verb()} when the price ${(type === 'limit') === buy() ? 'falls' : 'rises'} to ${m(at())}. Now ${m(NOW)}.` : 'This usually takes a few seconds.';
+  $('sd').innerHTML = `<div><dt>Order number</dt><dd>HBF-20418</dd></div>` + (type !== 'market' ? `<div><dt>Open</dt><dd>${$('tif').value}</dd></div>` : ''); $('cancel').hidden = !wait; ui.settle($('sent')); if (focus) $('sh').focus();
+  if (!wait) timer = setTimeout(() => { const q = num($('qty').value), p = buy() ? 24.81 : 24.79, t = q * p + (buy() ? FEE : -FEE); $('sh').textContent = `${buy() ? 'Bought' : 'Sold'} ${q} shares at ${m(p)}`; $('sp').textContent = `${m(t)} ${buy() ? 'paid' : 'received'}, with the ${m(FEE)} fee. You now own ${buy() ? OWN + q : OWN - q} shares.`; }, 2200);
+}
+$('side').addEventListener('ui:change', e => { side = e.detail.value; preset(); err('p'); err('q'); draw(); });
+$('type').addEventListener('ui:change', e => { type = e.detail.value; preset(); err('p'); err('q'); draw(); });
+const preset = () => { $('price').value = ({ limit: buy() ? 24 : 26, stop: buy() ? 26 : 23 }[type] || 24).toFixed(2); };
+for (const [id, k] of [['price', 'p'], ['qty', 'q']]) { $(id).addEventListener('input', () => { err(k); draw(); }); $(id).addEventListener('change', () => { setTimeout(() => { if ($(id).value && document.activeElement !== $(id)) err(k, k === 'p' ? priceProblem() : qtyProblem()); }, 250); }); }
+$('max').onclick = () => { ui.write($('qty'), String(maxQ())); err('q'); draw(); };
+$('form').onsubmit = e => { e.preventDefault(); const p = priceProblem(), q = qtyProblem(); err('p', p); err('q', q); if (p) return $('price').focus(); if (q) return $('qty').focus(); review(true); };
+$('back').onclick = () => { view('form'); $('go').focus(); }; $('send').onclick = () => sent(true); $('again').onclick = () => { load('default'); $('qty').focus(); };
+$('cancel').onclick = () => { $('sh').textContent = 'Order cancelled'; $('sp').textContent = 'Nothing was bought or sold, and there is no fee.'; $('cancel').hidden = true; $('sh').focus(); };
+function load(s) {
+  side = s === 'sell-stop' ? 'sell' : 'buy'; type = { limit: 'limit', 'sell-stop': 'stop', waiting: 'limit' }[s] || 'market'; closed = s === 'market-closed'; $('qty').value = s === 'not-enough-cash' ? '100' : '40'; preset();
+  seg($('side'), side); seg($('type'), type); err('p'); err('q'); view('form'); draw(); if (s === 'not-enough-cash') err('q', qtyProblem()); if (s === 'review') review(); if (s === 'waiting') sent();
+}
+document.addEventListener('ui:state', () => load(ui.state));
+</script>
+</body>
+</html>

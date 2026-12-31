@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token swap with from and to</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); } h1, h2, p, dl, dd { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px 40px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 16px; } .top { display: flex; justify-content: space-between; align-items: center; } .top h1 { font-size: var(--fs-20); line-height: 28px; }
+.pair { display: grid; gap: 4px; position: relative; } .leg { border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; } .leg:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; } .leg.bad { border-color: var(--bad); } .leg > label { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .leg input { grid-column: 1; width: 100%; min-width: 0; border: 0; background: none; color: var(--text); font: 600 32px/40px var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: -.02em; padding: 0; outline: none; } .leg input::placeholder { color: var(--text-muted); } .leg .tok { grid-column: 2; grid-row: 2; } .leg small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .leg small + div { text-align: right; font-size: var(--fs-13); }
+.flip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); z-index: 1; }
+.coin { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; background: var(--strong); color: var(--on-strong); flex: none; }
+#max, #rate { min-height: 24px; padding: 2px 0; } .ui-link { font-variant-numeric: tabular-nums; } .det { display: grid; gap: 12px; } .det dd.w { color: var(--warn); font-weight: 600; } .slip { display: grid; gap: 12px; } .res { display: grid; gap: 8px; text-align: center; justify-items: center; padding: 16px 0; } .res h2 { font-size: var(--fs-20); line-height: 28px; } .res .ui-icon { width: 32px; height: 32px; }
+.sum { font-size: var(--fs-20); line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .wrap { padding: 12px; } .card { padding: 16px; } .leg input { font-size: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="card" aria-label="Swap">
+<div class="top"><h1>Swap</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="set" data-ui-align="end" aria-label="Swap settings"><i data-ui-icon="settings"></i></button></div>
+<div class="pair"><div class="leg" id="lf"><label for="from">You pay</label><input id="from" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="uf bad"><button class="ui-btn tok" type="button" data-ui-menu="mf" data-ui-align="end" id="tf"></button><small id="uf"></small><div><button class="ui-link" type="button" id="max"></button></div></div>
+<button class="ui-btn ui-btn--icon flip" type="button" id="flip" aria-label="Switch from and to"><i data-ui-icon="up-down"></i></button>
+<div class="leg"><label for="to">You get about</label><input id="to" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="ut"><button class="ui-btn tok" type="button" data-ui-menu="mt" data-ui-align="end" id="tt"></button><small id="ut"></small><div><small id="bt"></small></div></div></div>
+<p class="ui-error" id="bad" role="status" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+<div class="det" id="det"><button class="ui-link ui-link--quiet" type="button" id="rate" style="justify-self:start"></button><dl class="ui-dl" id="dl"></dl></div>
+<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+</section></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example prices, not financial advice.</footer>
+<div class="ui-menu ui-menu--sheet" id="mf" popover aria-label="Pay with"></div><div class="ui-menu ui-menu--sheet" id="mt" popover aria-label="Get"></div>
+<div class="ui-popover ui-popover--sheet" id="set" popover aria-label="Swap settings"><div class="slip"><b id="sl">Most the price may slip</b><span class="ui-segment" role="group" aria-labelledby="sl" id="slip"><button type="button" aria-pressed="false" data-value="0.1">0.1%</button><button type="button" aria-pressed="true" data-value="0.5">0.5%</button><button type="button" aria-pressed="false" data-value="1">1%</button><button type="button" aria-pressed="false" data-value="3">3%</button></span><p class="ui-small ui-muted" id="sh" style="max-width:36ch"></p></div></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask" aria-labelledby="at"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at">Review swap</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="ab"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="yes"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const C = { ETH: ['Ether', 3120, 4.2, 5], BTC: ['Bitcoin', 98400, .085, 6], USDX: ['Dollar coin', 1, 1250, 2], AUDX: ['Aussie coin', .66, 0, 2], LNT: ['Lantern', .42, 9000, 2] };
+let a, b, last, slip, inv, moved = 0, timer, val = { from: 0, to: 0 }; const FEE = .0025, NET = 1.8;
+const f = (n, t) => n.toLocaleString('en-AU', { minimumFractionDigits: t && C[t][3] === 2 ? 2 : 0, maximumFractionDigits: t ? C[t][3] : 2 }), plain = (n, t) => n ? String(+n.toFixed(C[t][3])) : '', num = s => { s = s.replace(/[,\s$]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : 0; };
+const cash = n => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), usd = (n, t) => n ? cash(n * C[t][1]) : '$0';
+const rate = () => C[a][1] / C[b][1] * (1 - moved), depth = t => t === 'LNT' ? 60000 : 9e6; // thin market: a large swap moves its own price
+const impact = x => { const v = x * C[a][1]; return Math.min(.6, v / (Math.min(depth(a), depth(b)) + v)); };
+const get = x => x * rate() * (1 - FEE) * (1 - impact(x)); function need(y) { let lo = 0, hi = y / rate() * 4 + 1; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; get(mid) < y ? lo = mid : hi = mid; } return hi; }
+const chip = t => `<span class="coin" aria-hidden="true">${t[0]}</span>${t}`;
+function menu(el, other, cur, pick) { el.innerHTML = Object.keys(C).filter(t => t !== other).map(t => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${t === cur}" data-t="${t}"><span class="coin" aria-hidden="true">${t[0]}</span><span>${C[t][0]} <span class="ui-muted">${t}</span></span><span class="ui-menu__end ui-num">${C[t][2] ? f(C[t][2], t) : '0'}</span></button>`).join(''); el.onclick = e => { const i = e.target.closest('[data-t]'); if (i) { ui.hide(el); pick(i.dataset.t); } }; }
+function toks() { $('tf').innerHTML = chip(a) + ui.icon('chevron-down', 'sm'); $('tt').innerHTML = chip(b) + ui.icon('chevron-down', 'sm'); $('tf').setAttribute('aria-label', `Pay with ${C[a][0]}, change`); $('tt').setAttribute('aria-label', `Get ${C[b][0]}, change`); menu($('mf'), b, a, t => { a = t; toks(); calc(); $('tf').focus(); }); menu($('mt'), a, b, t => { b = t; toks(); calc(); $('tt').focus(); }); }
+function calc() {
+  if (last === 'from') { val.from = num($('from').value); val.to = val.from ? get(val.from) : 0; $('to').value = val.to ? f(val.to, b) : ''; } else { val.to = num($('to').value); val.from = val.to ? need(val.to) : 0; $('from').value = plain(val.from, a); }
+  draw();
+}
+const over = () => val.from > C[a][2] + 1e-9;
+function draw() {
+  const i = impact(val.from), x = val.from, no = !x, big = i > .05;
+  $('uf').textContent = usd(x, a); $('ut').textContent = x ? usd(val.to, b) + (big ? `, ${(-i * 100).toFixed(1).replace('-', '')}% less` : '') : '$0'; $('max').textContent = `Use all ${f(C[a][2], a)}`; $('max').hidden = !C[a][2]; $('bt').textContent = `You have ${f(C[b][2], b)}`;
+  $('lf').classList.toggle('bad', over()); $('bad').hidden = !over() && !big; const t = over() ? `You have ${f(C[a][2], a)} ${a}. Pay less, or choose another coin.` : `This swap is large for this coin. It moves the price, and you lose about ${cash(x * C[a][1] * i)}.`; if ($('bad').lastElementChild.textContent !== t) $('bad').lastElementChild.textContent = t;
+  $('rate').textContent = inv ? `1 ${b} = ${f(1 / rate(), a)} ${a}` : `1 ${a} = ${f(rate(), b)} ${b}`; $('rate').title = 'Show it the other way round';
+  $('dl').innerHTML = no ? '' : `<dt>At least</dt><dd class="ui-num">${f(val.to * (1 - slip / 100), b)} ${b}</dd><dt>Price change you cause</dt><dd class="ui-num${big ? ' w' : ''}">${i < .001 ? 'Under 0.1%' : (i * 100).toFixed(1) + '%'}</dd><dt>Fees</dt><dd class="ui-num">${cash(x * C[a][1] * FEE + NET)}</dd>`; $('dl').hidden = no;
+  $('go').disabled = no || over(); $('go').textContent = no ? 'Write an amount' : over() ? `Not enough ${a}` : big ? 'Review anyway' : 'Review swap'; $('go').classList.toggle('ui-btn--primary', !big || over() || no);
+  $('sh').textContent = `If the price gets more than ${slip}% worse while the swap is on its way, it is stopped. ${slip < .5 ? 'It may stop often.' : slip > 1 ? 'You could get noticeably less.' : ''}`;
+}
+$('from').oninput = () => { last = 'from'; calc(); }; $('to').oninput = () => { last = 'to'; calc(); };
+$('max').onclick = () => { last = 'from'; ui.write($('from'), plain(C[a][2], a)); calc(); }; $('rate').onclick = () => { inv = !inv; draw(); };
+$('flip').onclick = () => { [a, b] = [b, a]; $('from').value = plain(val.to, a); last = 'from'; toks(); calc(); };
+$('slip').addEventListener('ui:change', e => { slip = +e.detail.value; draw(); });
+function review(news) { clearTimeout(timer); $('at').textContent = 'Review swap'; $('ab').innerHTML = `${news ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The price has changed</p><p>You now get ${f(news - val.to, b)} ${b} less.</p></div></div>` : ''}<div><p class="ui-muted">You pay</p><p class="sum">${f(val.from, a)} ${a}</p></div><div><p class="ui-muted">You get about</p><p class="sum">${f(val.to, b)} ${b}</p></div><dl class="ui-dl"><dt>At least</dt><dd class="ui-num">${f(val.to * (1 - slip / 100), b)} ${b}</dd><dt>Fees</dt><dd class="ui-num">${cash(val.from * C[a][1] * FEE + NET)}</dd></dl><p class="ui-small ui-muted">A swap cannot be undone.</p>`; $('yes').hidden = false; $('yes').textContent = news ? 'Accept new price' : 'Swap'; $('yes').onclick = run; ui.settle($('ab')); }
+function open_() { if (!$('ask').open) ui.open('ask'); }
+let quoted = 0; $('go').onclick = () => { quoted = val.to; review(); open_(); if (!moved) timer = setTimeout(() => { if ($('ask').open && $('yes').textContent === 'Swap') fresh(); }, 20000); };
+function fresh() { const old = val.to; moved = .004; val.to = get(val.from); $('to').value = f(val.to, b); draw(); review(old); }
+function result(ok) { $('at').textContent = ok ? 'Swapped' : 'Swap stopped'; $('ab').innerHTML = `<div class="res" role="status">${ui.icon(ok ? 'check-circle' : 'x-circle')}<h2>${ok ? `You got ${f(val.to * .999, b)} ${b}` : 'Your coins are still here'}</h2><p class="ui-muted">${ok ? `For ${f(val.from, a)} ${a}` : `The price got more than ${slip}% worse. You keep ${f(val.from, a)} ${a}. The network fee of ${cash(NET)} is spent.`}</p></div>`; $('yes').hidden = false; $('yes').textContent = ok ? 'Done' : 'See new price'; $('yes').onclick = () => { if (!ok) { slip = Math.max(slip, 1); $('slip').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.value === slip)); quoted = val.to; review(); return; } C[a][2] = Math.max(0, C[a][2] - val.from); C[b][2] += val.to * .999; ui.close('ask'); $('from').value = ''; last = 'from'; toks(); calc(); }; }
+function run() { clearTimeout(timer); $('at').textContent = 'Swapping'; $('ab').innerHTML = `<div class="res" role="status"><span class="ui-spinner" role="img" aria-label="Working"></span><h2>${f(val.from, a)} ${a} is on its way</h2><p class="ui-muted">About 15 seconds. You can close this.</p></div>`; $('yes').hidden = true; timer = setTimeout(() => result(slip > .1), 2600); }
+$('ask').addEventListener('close', () => { if ($('at').textContent === 'Swapping') { ui.toast('Swap is on its way. We will tell you here'); clearTimeout(timer); timer = setTimeout(() => { ui.toast(`Swapped. You got ${f(val.to * .999, b)} ${b}`, { kind: 'good' }); C[a][2] -= val.from; C[b][2] += val.to * .999; $('from').value = ''; last = 'from'; toks(); calc(); }, 2000); } else clearTimeout(timer); });
+document.addEventListener('ui:state', () => { const s = ui.state; a = 'ETH'; b = 'USDX'; last = 'from'; slip = s === 'stopped' ? .1 : .5; inv = false; moved = 0; let x = '0.5'; if (s === 'not-enough') x = '6'; if (s === 'large-for-this-coin') { a = 'LNT'; x = '9000'; } if (s === 'empty') x = ''; $('from').value = x; toks(); calc(); $('slip').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', +z.dataset.value === slip)); const later = { review, 'price-changed': fresh, done: () => result(true), stopped: () => result(false) }[s]; if (later) setTimeout(() => { quoted = val.to; later(); open_(); }); });
+</script>
+</body>
+</html>

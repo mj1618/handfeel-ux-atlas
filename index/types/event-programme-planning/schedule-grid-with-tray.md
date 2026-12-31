@@ -81,3 +81,4 @@ One room at a time, changed by a segment. The tray is a sheet behind a button at
 
 - [Speaker clash warnings with ways out](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/speaker-clash-warnings.md): A list of what cannot work, such as a speaker in two rooms. Each comes with moves that solve it.
 - [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- Alternative to [Weekly programme grid with gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules/weekly-programme-grid.md) in Schedules for radio, streams and public screens: Seven days across, hours down. Empty hours are red holes: press one to fill it, or drag a show in.

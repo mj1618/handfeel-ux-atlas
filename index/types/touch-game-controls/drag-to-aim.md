@@ -76,6 +76,7 @@ Buttons of 92 and 72 px. The X stands high enough that a normal aim never touche
 - console: Hold the button, aim with the right stick, let go to fire, press the right button to cancel.
 - desktop: Hold the key, aim with the pointer, let go to fire, right click to cancel.
 - tablet: The same, with the X nearer to the buttons.
+- Equivalent to [Crosshair](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/crosshair.md) in Game status displays: A mark in the middle shows where the shot goes: dot, cross, opening cross or throwing line.
 
 ## Also consider
 

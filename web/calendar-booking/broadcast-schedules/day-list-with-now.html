@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio schedule: day list with now marked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .warn { color: var(--warn); } .bad { color: var(--bad); } .nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 32px 56px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 96px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { max-width: 760px; } .days { display: flex; gap: 4px; overflow-x: auto; padding: 2px; margin: -2px; } .days button { flex: 1 0 64px; display: grid; justify-items: center; padding: 8px 4px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; cursor: pointer; min-height: 52px; } .days button:hover { background: var(--wash-1); } .days button b { font-size: var(--fs-16); line-height: 22px; } .days [aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); } .days button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.show { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 64px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .show time { font-variant-numeric: tabular-nums; } .show.is-past .nm { font-weight: var(--fw-regular); } .show.is-past { min-height: 52px; }
+.show.is-now { padding: 24px 16px; border: 0; border-radius: var(--r-lg); background: var(--wash-accent); margin: 8px 0; } .show.is-now .nm { font-size: var(--fs-24); line-height: 32px; } .show.is-now .ui-progress { margin-top: 12px; } .mid { grid-column: 1 / span 2; } .live { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+@media (max-width: 640px) { .show { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; padding-inline: 0; } .show.is-now { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 8px; } .mid { grid-column: 1; } .show.is-now .ui-btn { width: 100%; margin-top: 8px; } .days { margin-inline: -16px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Harbour FM schedule</h1>
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+  <section aria-labelledby="dayh"><div class="head"><h2 id="dayh"></h2><button class="ui-btn ui-btn--sm" id="tonow" hidden>Back to now</button></div><div id="list" style="margin-top:8px"></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+/* draws a part again and gives the focus back to the same control, or to the one named as next */
+const draw = (el, html, next) => { const a = document.activeElement, had = el.contains(a) && a !== el, key = had && (a.id || a.dataset.f); el.innerHTML = html; if (!had) return; const same = key && [...el.querySelectorAll('[id],[data-f]')].find((x) => (x.id || x.dataset.f) === key && !x.disabled); (same || (next && $(next, el)) || $('button, a, input', el))?.focus(); };
+/* ---- this option ---- */
+const T = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hm = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`;
+/* start in hours, show, with whom */
+const WEEK = [[0, 'Night Music', 'No presenter'], [6, 'Breakfast on the Harbour', 'Ailsa McKinnon'], [10, 'Morning Records', 'Tomás Herrera'], [12, 'News Hour', 'Malik Osei'], [13, 'Lunch Requests', 'Rosa Lindqvist'], [14, 'The Workshop', 'Repairs and how-to, with Dev Patel'], [16, 'Drive Home', 'Imogen Kerr'], [19, 'Local Bands Live', 'From Studio 2, with Imogen Kerr'], [21, 'Late Jazz', 'Priya Raghunathan']];
+const END = [[0, 'Night Music', 'No presenter'], [8, 'Slow Saturday', 'Ailsa McKinnon'], [11, 'Garden Hour', 'Rosa Lindqvist'], [12, 'Harbour Sport', 'All matches, with Dev Patel'], [17, 'The World in Two Hours', 'Tomás Herrera'], [19, 'Radio Play', 'A new one every week'], [21, 'Late Jazz', 'Priya Raghunathan']];
+let now = ui.state === 'at-night' ? 150 : 620, day = { 'another-day': 3, 'not-planned-yet': 6 }[ui.state] || 0, early = false, on = false; const bells = new Set();
+function plan(n) { const d = ui.date.addDays(T, n), w = d.getDay(); if (n === 6) return null; let p = (w === 0 || w === 6 ? END : WEEK).map((x) => [...x]); if (n === 3) p = p.slice(0, 7).concat([[19, 'New Year Countdown', 'Five hours live from the foyer, with everybody', 'Instead of Local Bands Live and Late Jazz']]); if (ui.state === 'change-today' && n === 0) p[7] = [19, 'Storm Special', 'Weather and road news, with Malik Osei', 'Instead of Local Bands Live. That moves to Wednesday, 7 pm']; return p.map(([s, t, by, note], i) => ({ s: s * 60, e: (p[i + 1]?.[0] ?? 24) * 60, t, by, note })); }
+function days() { $('#days').innerHTML = Array.from({ length: 7 }, (_, n) => { const d = ui.date.addDays(T, n); return `<button aria-pressed="${n === day}" data-n="${n}" aria-label="${n ? DAY[d.getDay()] : 'Today'}, ${ui.date.text(d)}"><span>${n ? DAY[d.getDay()].slice(0, 3) : 'Today'}</span><b>${d.getDate()}</b></button>`; }).join(''); }
+function row(x) {
+  const past = day === 0 && x.e <= now, cur = day === 0 && x.s <= now && now < x.e, k = `${day}-${x.s}`, note = x.note ? `<p class="fine warn">${x.note}</p>` : '';
+  if (cur) return `<div class="show is-now" aria-current="true"><p class="live" style="grid-column:1/-1">On air now</p><div class="mid"><p class="nm">${x.t}</p><p>${x.by}</p>${note}<progress class="ui-progress" max="${x.e - x.s}" value="${now - x.s}" aria-label="Part of the show that is over"></progress><p class="fine num" style="margin-top:6px">${hm(x.s)} to ${hm(x.e)}, ${x.e - now >= 60 ? `${Math.floor((x.e - now) / 60)} h ${(x.e - now) % 60} min` : `${x.e - now} min`} left</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-f="listen" data-do="listen">${icon(on ? 'pause' : 'play')}${on ? 'Pause' : 'Listen live'}</button></div>`;
+  const act = past ? (x.t === 'Night Music' ? '' : `<button class="ui-btn ui-btn--ghost" data-do="again" data-t="${x.t}" data-f="a${k}" aria-label="Listen again to ${x.t}">${icon('play sm'.split(' ')[0], 'sm')}Listen again</button>`) : x.t === 'Night Music' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--toggle" data-do="bell" data-k="${k}" data-t="${x.t}" data-f="b${k}" aria-pressed="${bells.has(k)}" aria-label="Remind me of ${x.t}">${icon('bell')}</button>`;
+  return `<div class="show ${past ? 'is-past' : ''}"><time>${hm(x.s)}</time><div><p class="nm">${x.t}</p><p class="fine">${x.by}</p>${note}</div>${act}</div>`;
+}
+function show() { const p = plan(day), d = ui.date.addDays(T, day); $('#dayh').textContent = `${day ? DAY[d.getDay()] : 'Today'}, ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; $('#tonow').hidden = !day; if (!p) { draw($('#list'), `<div class="ui-empty"><h3>This day is not planned yet</h3><p>The schedule for the week after comes out every Wednesday.</p></div>`); return; } const old = day ? [] : p.filter((x) => x.e <= now), rest = p.filter((x) => !old.includes(x)); draw($('#list'), (old.length ? `<button class="ui-btn ui-btn--ghost" data-do="early" data-f="early" aria-expanded="${early}">${icon(early ? 'chevron-up' : 'chevron-down', 'sm')}${old.length} earlier shows</button>` : '') + (early ? old.map(row).join('') : '') + rest.map(row).join('')); }
+$('#days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.n; $$('#days button').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(); });
+$('#days').addEventListener('keydown', (e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!n) return; const b = $$('#days button'), t = b[b.indexOf(document.activeElement) + n]; if (t) { t.focus(); t.click(); } });
+$('#tonow').onclick = () => { $('#days button').click(); $('#days button').focus(); };
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'early') { early = !early; show(); } if (d === 'listen') { on = !on; show(); ui.say(on ? 'Playing live' : 'Paused'); } if (d === 'again') ui.toast(`Playing ${b.dataset.t} from the start`); if (d === 'bell') { const k = b.dataset.k; bells.has(k) ? bells.delete(k) : bells.add(k); show(); ui.toast(bells.has(k) ? `We remind you 10 minutes before ${b.dataset.t}` : 'Reminder taken away'); } });
+days(); show();
+</script>
+</body>
+</html>
