@@ -3,7 +3,7 @@
 
 Pick a saved reason, change its message, and choose who sees it, before the post goes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every community with written rules

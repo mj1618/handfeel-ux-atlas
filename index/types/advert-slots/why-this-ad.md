@@ -3,7 +3,7 @@
 
 A small button on the advert says who paid and why you see it, and lets you hide or report it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites and apps that choose adverts by reader, place or topic, and every platform with adverts from many firms

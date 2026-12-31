@@ -3,8 +3,8 @@
 
 Let someone fill in or change a record, however long the form is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/why-we-ask, form-layouts/last-answers-beside, form-layouts/form-below-the-table.
-13 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel, form below the grid, master detail form, bottom panel form, edit form under the table, crud bottom editor, split view form, compare with last year, last year's answers, previous answers, changes since last submission, same as last time, what changed since last time, yearly review form, renewal form, dependent interviewing.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/tree-beside-the-form, form-layouts/why-we-ask, form-layouts/last-answers-beside, form-layouts/form-below-the-table.
+14 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel, form below the grid, master detail form, bottom panel form, edit form under the table, crud bottom editor, split view form, compare with last year, last year's answers, previous answers, changes since last submission, same as last time, what changed since last time, yearly review form, renewal form, dependent interviewing, nested form, hierarchical form, hierarchical task form, tasks from a tree, tree of forms, tree and form, master detail with a tree, form in a tree, parent and child records form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If strangers are asked for a phone number, a budget or another private thing: **Form that says why it asks** (`why-we-ask`). One honest line under the field answers the doubt before they leave or invent a number.
 - If somebody corrects records in a wide table and compares columns while doing it: **Form below the table** (`form-below-the-table`). All columns stay in view, and the form is wide enough for most fields in two rows. With few columns, put the form beside the list.
 - If the same form comes back every year or visit, and changes matter: **Last answers beside the new ones** (`last-answers-beside`). The old answer helps, but nobody can send it on by accident. Each question gets a Same or a new answer.
+- If the record has parts that have parts of their own: **Tree of parts beside the form** (`tree-beside-the-form`). The tree holds any depth, and each part keeps a short form of its own.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Edit form in side panel | 4 to 12 | Easy | Best for editing | The list | Form covers the list |
 | Long form with section navigation | 30 to 100 | A lot at once | Slow | Sections and their state | Section menu in a sheet |
 | Prefilled form to check | Any, few are doubtful | Very easy | Good | Where each answer came from | Same layout |
+| Tree of parts beside the form | 3 to 8 for each part | Takes a minute to learn | Good, Next goes through all | The tree, gaps and total | Opens in place in the tree |
 | Form that says why it asks | 3 to 10 | Very easy, answers their doubts | Slow | What happens with the answers | Panel moves below the form |
 | Last answers beside the new ones | 5 to 40, asked again | Very easy | Good, one press if unchanged | The last answers | Old answer above the field |
 | Form below the table | 6 to 20 short ones | Easy | Best for wide tables | The table with all columns | Form covers the table |
@@ -88,22 +90,27 @@ One long page with a section menu that shows what is done and what is wrong. Bes
 The form is already filled in. You only check the few doubtful answers. Best for: Repeat orders, uploads, emails and imported data. Avoid when: Little is known beforehand, or most guesses would be wrong. In the test: Three small questions with the customer's own words beside them. Almost no typing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/already-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/already-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/already-filled-in.html)
 
-### 10. Form that says why it asks (`why-we-ask`)
+### 10. Tree of parts beside the form (`tree-beside-the-form`)
+
+Parts within parts as a tree. Each has its own form, beside the tree or under its own row on a phone. Best for: Projects, quotes, products or policies made of parts that have parts, each with its own few fields. Avoid when: There is only one level. A list, a table or one long form is shorter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/tree-beside-the-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/tree-beside-the-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/tree-beside-the-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/tree-beside-the-form.html)
+
+### 11. Form that says why it asks (`why-we-ask`)
 
 A line under a field says why you ask. More shows who sees it and how long it is kept. Best for: Public forms that ask for a phone number, a budget, a birth date or an ID: enquiries, checkouts, applications. Avoid when: Staff fill in records they know, or no field raises a question. A reason under every field is noise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/why-we-ask.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/why-we-ask.html)
 
-### 11. Last answers beside the new ones (`last-answers-beside`)
+### 12. Last answers beside the new ones (`last-answers-beside`)
 
 The old answer stands beside an empty field. Press Same, or type what is true now. Best for: Yearly reviews, renewals, audits, inspections and tax papers, where a changed answer must not slip through. Avoid when: Little ever changes and a wrong old answer does no harm. Then fill the form in and let people check it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/last-answers-beside.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/last-answers-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/last-answers-beside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/last-answers-beside.html)
 
-### 12. Form below the table (`form-below-the-table`)
+### 13. Form below the table (`form-below-the-table`)
 
 Press a row and its form opens under the table, at full width. All columns stay in view. Best for: Wide tables with short fields, where people compare columns while they correct: stock, prices, bookings, ledgers. Avoid when: The screen is low, as on a small laptop, or the form has long texts. Then a panel at the side shows more of both.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/form-below-the-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/form-below-the-table.html)
 
-### 13. Dense data entry (`dense-entry`)
+### 14. Dense data entry (`dense-entry`)
 
 The whole record on one screen, filled with the keyboard only. Enter moves on. Best for: Back offices that key in dozens of records a day from paper or by phone. Avoid when: Anybody uses it less than daily, or on a phone. In the test: A wall of boxes at first. After one record the hands stay on the keys.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/dense-entry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/dense-entry.html)
@@ -126,6 +133,7 @@ The whole record on one screen, filled with the keyboard only. Enter moves on. B
 - Types named after departments or systems. People choose by what they want to have in the end.
 - “We value your privacy” in place of a reason. Say what the answer is used for, who sees it and when it goes.
 - Old answers filled in on a yearly form. People press on, and last year’s mistakes are confirmed as new.
+- A dialog on a dialog for parts of parts. Nobody knows any more what Save saves.
 
 ## Test results
 
@@ -166,6 +174,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=form-layouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.json

@@ -3,7 +3,7 @@
 
 Say an hour, a day or every week, and see the jobs that fit, each with its own sign-up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, clubs, schools and festivals with more than about six kinds of volunteer jobs.

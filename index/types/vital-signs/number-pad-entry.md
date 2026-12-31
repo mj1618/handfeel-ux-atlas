@@ -3,7 +3,7 @@
 
 One question and large keys. It goes to the next reading by itself when the number is complete.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rounds with a phone or tablet in one hand, gloves, or people who rarely type.

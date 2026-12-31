@@ -85,5 +85,5 @@ Buyer: one column, the sentence and the button at the end. Seller: each row beco
 ## Also consider
 
 - [Sale progress tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/sale-progress-tracker.md): One sale as six steps, with a headline that says who everybody is waiting for.
-- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, offer, bid, name a price and ask on a product: Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, sample, offer, bid, name a price and ask: Press an amount below the price, send it, and the seller says yes, no, or names another.
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.

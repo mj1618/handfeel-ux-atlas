@@ -3,7 +3,7 @@
 
 Staff take open shifts, or swap and give away their own, without calling the planner.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with changing shifts and part-time staff who all have the app on their phone.
@@ -90,4 +90,4 @@ One column: the request, open shifts, your shifts. The dialog comes up as a shee
 - [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
 - Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
 - Alternative to [On-call shift list](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules/on-call-shift-list.md) in On-call schedules and escalation: Your next shift in large type, then all shifts by date, with a button to get cover.
-- Alternative to [Overtime request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/timesheet-corrections/overtime-request.md) in Crew timesheets, overtime and corrections: Choose the extra hours and see the pay and your week before you ask.
+- Alternative to [Volunteer rota with accept or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/volunteers-accept-or-decline.md): Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next.

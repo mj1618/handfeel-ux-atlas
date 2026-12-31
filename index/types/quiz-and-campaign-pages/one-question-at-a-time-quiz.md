@@ -3,7 +3,7 @@
 
 The first question stands on the landing page. Five picks later you get one recommendation.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, courses, plans and services where people ask "which one is right for me?"
@@ -83,5 +83,5 @@ Answers become full-width rows with the drawing on the left. All four and Skip f
 - [Scorecard quiz, result before email](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/score-before-email.md): Eight yes, partly or no checks on one page. You see the whole score before anybody asks for an email.
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
 - Alternative to [Gift guide by person and price](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/gifts-by-person-and-price.md) in Shop categories: menu and pages: Choose who the gift is for, a price limit and the occasion. The same page narrows each time.
+- Alternative to [Prize wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/prize-wheel.md): One press, and chance decides which discount you get. The chance of each prize stands beside the wheel.
 - Alternative to [Personality quiz with a result card to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/personality-quiz-with-share-card.md): Four picture picks make a card about you. Send it, and a friend sees how much you share.
-- Alternative to [Skincare shop with routine builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/skincare-routine-builder.md) in Beauty, furniture, flower and jewellery shops: Three words in one sentence set your skin. Morning and evening steps change at once.

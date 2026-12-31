@@ -3,7 +3,7 @@
 
 Check the name at once, give out the shares until they make 100, and let every owner sign.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business registers, and the accountants, lawyers and banks that found companies for others.

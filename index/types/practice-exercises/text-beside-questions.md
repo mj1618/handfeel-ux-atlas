@@ -3,7 +3,7 @@
 
 A long text stays on one side while its questions change on the other.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading tasks, case studies, contracts, instructions, data tables: several questions about one source.

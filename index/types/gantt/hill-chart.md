@@ -3,7 +3,7 @@
 
 Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A small team on one project of four to eight weeks with new work in it, where the question is what is still unknown.

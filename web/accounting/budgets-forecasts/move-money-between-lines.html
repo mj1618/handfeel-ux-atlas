@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move budget between lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .bad { color: var(--bad); }
+  .move { display: grid; gap: var(--sp-5); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line-press); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: var(--sp-6); align-items: start; } .side { display: grid; gap: var(--sp-3); min-width: 0; }
+  .ba { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; font-variant-numeric: tabular-nums; } .ba s { color: var(--text-muted); text-decoration: none; font-size: var(--fs-20); } .ba .ui-icon { align-self: center; color: var(--text-muted); } .ba b { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .ba span { color: var(--text-muted); }
+  .mid .ui-control { border-width: 2px; }
+  .why { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: end; } .why .t { grid-column: 1 / -1; }
+  .asks { display: grid; gap: var(--sp-3); } .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask p { min-width: 0; flex: 1 1 320px; }
+  .tb td:first-child { font-weight: var(--fw-medium); } .tb .tot td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); } .tb .is-in { background: var(--wash-accent); } .tb tbody tr:not(.is-in) .z { color: var(--text-muted); }
+  .onlym, .tb .mm { display: none; } @container ui-table (max-width: 640px) { .onlym { display: inline; } .tb .mm { display: block; } }
+  @media (max-width: 760px) { .sides { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ba s, .ba .ui-icon { display: none; } .ba b { font-size: 24px; line-height: 32px; } .why { grid-template-columns: minmax(0, 1fr); } .why .ui-btn { width: 100%; } .ask .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person" id="me"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Move budget between lines</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section id="wait" class="asks" aria-label="Waiting for a yes"></section>
+  <form class="move" id="f" novalidate>
+    <div class="sides">
+      <div class="side"><div class="ui-field"><label class="ui-label" for="from">Take from</label><span class="ui-select"><select id="from"></select></span></div><div class="ba" id="b-from"></div></div>
+      <div class="side mid"><div class="ui-field"><label class="ui-label" for="amt">Move</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off" aria-describedby="e-a"><span class="ui-control__affix"><i data-ui-icon="arrow-right sm"></i></span></div><p class="ui-error" id="e-a" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="side"><div class="ui-field"><label class="ui-label" for="to">Give to</label><span class="ui-select"><select id="to"></select></span></div><div class="ba" id="b-to"></div></div>
+    </div>
+    <div class="why"><div class="ui-field"><label class="ui-label" for="why">Why</label><input class="ui-input" id="why" autocomplete="off" aria-describedby="e-w"><p class="ui-error" id="e-w" hidden><i data-ui-icon="alert sm"></i><span>Write a few words. People read this in June.</span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="t" id="rule" aria-live="polite"></p></div>
+  </form>
+  <section class="ui-stack ui-stack--sm" aria-labelledby="h-l"><div class="ui-spread"><h2 class="ui-title" id="h-l">Budget 2026/27</h2><span class="ui-segment" role="group" aria-label="Lines shown" id="seg"><button type="button" aria-pressed="true" data-value="all">All lines</button><button type="button" aria-pressed="false" data-value="moved">Changed lines</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb"><thead><tr><th>Line</th><th class="is-num">First budget</th><th class="is-num">Moved</th><th class="is-num">Budget now</th><th class="is-num">Spent</th><th class="is-num">Left</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <section class="ui-stack ui-stack--sm" aria-labelledby="h-m"><h2 class="ui-title" id="h-m">Moves this year</h2><div id="moves"></div></section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), E = ui.escape, w = (n) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-AU'), $w = (n) => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-AU'), LIMIT = 2000;
+  /* the same lines, budgets and spending as the other options, costs only, up to 24 December */
+  const LINES = [['ads', 'Advertising', 106000, 63377], ['courier', 'Courier and delivery', 67400, 39570], ['fees', 'Card and payment fees', 32600, 15886], ['packaging', 'Packaging', 19200, 8106], ['software', 'Software and phone', 14160, 7080], ['travel', 'Travel and trade fairs', 10500, 3720], ['insurance', 'Insurance', 9600, 10140], ['repairs', 'Repairs and maintenance', 6000, 5690], ['training', 'Staff training', 3000, 400]].map(([id, name, first, spent]) => ({ id, name, first, spent }));
+  const M = (from, to, n, why, who, on, st) => ({ from, to, n, why, who, on, st });
+  let H, me, seg;
+  const line = (id) => LINES.find((l) => l.id === id), moved = (id) => H.filter((h) => h.st === 'done').reduce((t, h) => t + (h.to === id ? h.n : 0) - (h.from === id ? h.n : 0), 0);
+  const held = (id) => H.filter((h) => h.st === 'wait' && h.from === id).reduce((t, h) => t + h.n, 0), now = (id) => line(id).first + moved(id), left = (id) => now(id) - line(id).spent - held(id);
+  const amt = () => { const s = $('amt').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(s) ? Math.round(+s) : 0; };
+  const opts = (sel, not) => LINES.map((l) => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}${l.id === not ? ' disabled' : ''}>${l.name}</option>`).join('');
+  const pick = (a, b) => { $('from').innerHTML = opts(a, b); $('to').innerHTML = opts(b, a); };
+  const fig = (id, d) => { const a = left(id), b = a + d; return `${d ? `<s><span class="ui-sr">Left now </span>${$w(a)}</s>${ui.icon('arrow-right', 'sm')}` : ''}<b class="${b < 0 ? 'bad' : ''}">${$w(b)}</b><span>${b < 0 ? 'short' : 'left'}${d ? ' after' : ''}</span>`; };
+  function sides(quiet) { const n = amt(), a = $('from').value, b = $('to').value, over = n > Math.max(0, left(a)), big = n > LIMIT && me !== 'malik';
+    $('b-from').innerHTML = fig(a, -n); $('b-to').innerHTML = fig(b, n);
+    const msg = over ? (left(a) > 0 ? `Only ${$w(left(a))} is left on ${line(a).name}.` : `Nothing is left on ${line(a).name}.`) : ''; $('e-a').hidden = !msg; if (msg) { $('e-a').lastElementChild.textContent = msg; $('amt').setAttribute('aria-invalid', 'true'); } else $('amt').removeAttribute('aria-invalid');
+    const g = $('go'), t = !n ? 'Move budget' : big ? `Ask Malik for ${$w(n)}` : `Move ${$w(n)}`; if (g.textContent !== t) g.textContent = t; g.setAttribute('aria-disabled', !n || over);
+    $('rule').textContent = big ? `Above ${$w(LIMIT)} Malik has to say yes. The money is held on ${line(a).name} until then.` : `The whole budget stays ${$w(LINES.reduce((s, l) => s + l.first, 0))}. You can move up to ${$w(LIMIT)} yourself.`; }
+  const name = (id) => line(id).name;
+  function draw() {
+    $('lead').textContent = me === 'malik' ? 'Imogen asks for your yes. The total stays the same.' : 'One line runs short, another has money over. The total stays the same.';
+    $('me').innerHTML = me === 'malik' ? '<span class="ui-avatar ui-avatar--sm ui-avatar--3">MO</span><span>Malik</span>' : '<span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span>'; $('f').hidden = me === 'malik';
+    const q = H.filter((h) => h.st === 'wait'); $('wait').hidden = !q.length; $('wait').innerHTML = q.map((h) => { const i = H.indexOf(h); return `<div class="ask"><p><b>${$w(h.n)} from ${name(h.from)} to ${name(h.to)}</b><br><span class="t">“${E(h.why)}” ${h.who}, ${h.on}. ${name(h.from)} keeps ${$w(left(h.from))}, ${name(h.to)} gets to ${$w(left(h.to) + h.n)}.</span></p>${me === 'malik' ? `<span class="ui-row"><button class="ui-btn" type="button" data-no="${i}">Not now</button><button class="ui-btn ui-btn--primary" type="button" data-yes="${i}">Move ${$w(h.n)}</button></span>` : `<span class="ui-row"><span class="ui-status">Waits for Malik</span><button class="ui-btn ui-btn--sm" type="button" data-back="${i}">Take back</button></span>`}</div>`; }).join('');
+    const hit = new Set(me === 'malik' ? q.flatMap((h) => [h.from, h.to]) : [$('from').value, $('to').value]), ls = LINES.filter((l) => seg === 'all' || moved(l.id));
+    $('rows').innerHTML = ls.map((l) => { const d = moved(l.id), r = left(l.id), h = held(l.id); return `<tr class="${hit.has(l.id) ? 'is-in' : ''}"><td data-m="title">${l.name}</td><td class="is-num ui-muted">${w(l.first)}</td><td class="is-num ${d ? '' : 'z'}">${d ? (d > 0 ? '+' : '') + w(d) : '–'}</td><td class="is-num" data-m="meta-end"><span class="onlym">of </span>${w(now(l.id))}</td><td class="is-num">${w(l.spent)}</td><td class="is-num ${r < 0 ? 'bad' : ''}" data-m="end"><b>${r < 0 ? `${w(-r)} short` : w(r)}</b></td><td data-m="meta" class="mm">${d ? `First ${w(l.first)}, ${d > 0 ? '+' : ''}${w(d)} moved` : 'As first planned'}${h ? `, ${w(h)} held` : ''}</td></tr>`; }).join('') || '<tr><td colspan="6" data-m="title" class="ui-muted">No line has changed yet.</td></tr>';
+    const S = (f) => w(LINES.reduce((t, l) => t + f(l), 0)); if (seg === 'all') $('rows').insertAdjacentHTML('beforeend', `<tr class="tot"><td data-m="title">All lines</td><td class="is-num">${S((l) => l.first)}</td><td class="is-num">0</td><td class="is-num" data-m="meta-end"><span class="onlym">of </span>${S((l) => now(l.id))}</td><td class="is-num">${S((l) => l.spent)}</td><td class="is-num" data-m="end">${S((l) => left(l.id))}</td></tr>`);
+    const d = H.filter((h) => h.st !== 'wait'); $('moves').innerHTML = d.length ? `<ul class="ui-list ui-list--flush">${d.map((h) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${name(h.from)} to ${name(h.to)}</span><small>“${E(h.why)}” ${h.who}, ${h.on}${h.st === 'no' ? '. Malik said not now' : ''}</small></span><span class="ui-list__end ui-num">${h.st === 'no' ? '<span class="ui-muted">Not moved</span>' : $w(h.n)}</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing has been moved. The budget is as it was agreed in June.</p>';
+    if (me !== 'malik') sides();
+  }
+  const same = () => { pick($('from').value, $('to').value); draw(); };
+  $('from').onchange = $('to').onchange = same; $('amt').oninput = () => sides(); $('amt').onchange = () => { if (amt()) ui.write($('amt'), amt().toLocaleString('en-AU')); }; $('why').oninput = () => { if ($('why').value.trim()) { $('e-w').hidden = true; $('why').removeAttribute('aria-invalid'); } };
+  $('seg').addEventListener('ui:change', (e) => { seg = e.detail.value; draw(); });
+  $('f').onsubmit = (e) => { e.preventDefault(); const n = amt(), a = $('from').value, b = $('to').value; if (!n || n > left(a)) { $('amt').focus(); return; } if (!$('why').value.trim()) { $('e-w').hidden = false; $('why').setAttribute('aria-invalid', 'true'); $('why').focus(); return; }
+    const h = M(a, b, n, $('why').value.trim(), 'Imogen', 'today', n > LIMIT ? 'wait' : 'done'); H.unshift(h); $('amt').value = $('why').value = ''; draw(); $('amt').focus(); ui.toast(h.st === 'wait' ? 'Malik was asked' : `${$w(n)} moved to ${name(b)}`, { kind: 'good', action: 'Undo', onAction() { H = H.filter((x) => x !== h); draw(); } }); };
+  $('wait').onclick = (e) => { const t = e.target.closest('button'); if (!t) return; const k = Object.keys(t.dataset).find((x) => ['yes', 'no', 'back'].includes(x)), h = H[t.dataset[k]]; if (k === 'back') H = H.filter((x) => x !== h); else h.st = k === 'yes' ? 'done' : 'no'; draw(); ui.toast({ yes: `${$w(h.n)} moved`, no: 'Not moved. Imogen gets a note', back: 'Request taken back' }[k], { action: 'Undo', onAction() { if (k === 'back') H.unshift(h); h.st = 'wait'; draw(); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; me = s === 'to-approve' ? 'malik' : 'imogen'; seg = 'all'; H = s === 'nothing-moved' ? [] : [M('software', 'packaging', 1200, 'Old till software ended early, gift boxes cost more', 'Imogen', '9 November', 'done')]; if (s === 'to-approve') H.unshift(M('ads', 'courier', 6000, 'Second courier for the January sale', 'Imogen', 'today', 'wait'));
+    pick('ads', s === 'above-the-limit' ? 'courier' : 'repairs'); if (s === 'not-enough') pick('training', 'repairs'); $('amt').value = { 'above-the-limit': '6,000', 'not-enough': '4,000' }[s] || '1,500'; $('why').value = s === 'above-the-limit' ? 'Second courier for the January sale' : ''; $('e-w').hidden = true; draw(); });
+}
+</script>
+</body>
+</html>

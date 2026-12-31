@@ -60,7 +60,16 @@
   "chase receipts",
   "missing receipt declaration",
   "missing receipt affidavit",
-  "unmatched card payments"
+  "unmatched card payments",
+  "staff allowance",
+  "allowance wallet",
+  "lifestyle spending account",
+  "lifestyle account",
+  "wellness allowance",
+  "perks",
+  "employee benefits wallet",
+  "flexible benefits",
+  "learning budget"
  ],
  "tags": [
   "bills",
@@ -71,7 +80,9 @@
   "payment",
   "purchase order",
   "supplier",
-  "company card"
+  "company card",
+  "allowance",
+  "benefits"
  ],
  "decide": [
   {
@@ -133,6 +144,11 @@
    "if": "The bookkeeper is still waiting for receipts at the end of the month",
    "use": "chase-missing-receipts",
    "because": "It shows who owes which, and the reminder itself can be answered with a photo."
+  },
+  {
+   "if": "Each person has a yearly sum for sport, learning or travel to work",
+   "use": "yearly-allowance-by-kind",
+   "because": "It shows what is left in each, what counts, and the day the rest is lost."
   }
  ],
  "compare": {
@@ -240,6 +256,14 @@
     "Getting the last receipts in",
     "Good: list, then person",
     "High: messages, matching, card feed"
+   ],
+   "yearly-allowance-by-kind": [
+    "Any employee",
+    "A yearly sum per category",
+    "Sum and a few words",
+    "Using perks before they end",
+    "Very good, cards then list",
+    "Medium: rules, year end"
    ]
   }
  },
@@ -256,7 +280,8 @@
   "A travel desk that books after the yes",
   "One, two or three people to release, by amount",
   "Meals taken off as a share of the day or as fixed sums",
-  "Reminders by text message, email or team chat"
+  "Reminders by text message, email or team chat",
+  "Allowance per year, per quarter or per month, and whether the rest moves on"
  ],
  "pitfalls": [
   "Showing read values as certain. Mark what is doubtful and say why.",
@@ -274,7 +299,8 @@
   "A travel rule that only says no. Ask for the reason and let the one who decides see it.",
   "A payment file corrected on screen without a trace. Show approvers every line that differs from the file.",
   "An allowance as one sum without its days. Show each day, its rule and what a given meal took off.",
-  "A reminder that only links to a sign-in. Let people answer it with the photo."
+  "A reminder that only links to a sign-in. Let people answer it with the photo.",
+  "Telling people after the last day that the rest of their allowance is gone. Show the day and the sum while they can still use it."
  ],
  "usedIn": [
   "accounting-screen",
@@ -294,7 +320,9 @@
   "getting-paid",
   "budgets-forecasts",
   "financial-reports",
-  "imports-exports"
+  "imports-exports",
+  "staff-training",
+  "pay-runs"
  ],
  "sources": [
   {
@@ -513,6 +541,22 @@
    "url": "https://use.expensify.com/receipt-scanning-app",
    "publisher": "Expensify",
    "howUsed": "A receipt sent as a photo by text message, or forwarded by email",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "View your spending account balance",
+   "url": "https://help.league.com/ca-en/view-your-spending-account-balance",
+   "publisher": "League",
+   "howUsed": "What is left on a card at the top, money spent and added below, and last year’s rest under its own tab. Basis for yearly-allowance-by-kind.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "A guide to submitting spending account claims",
+   "url": "https://help.league.com/ca-en/a-guide-to-submitting-spending-account-claims",
+   "publisher": "League",
+   "howUsed": "Claim against one account with receipt and sum. A claim above what is left is paid back up to the rest.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1703,7 +1747,12 @@
     "accounting",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bills-expenses/yearly-allowance-by-kind",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/bills-expenses/daily-allowance.html",
    "preview": "web/accounting/bills-expenses/previews/daily-allowance.jpg",
    "previewSize": [
@@ -2083,6 +2132,121 @@
     780
    ],
    "previewPhone": "web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "yearly-allowance-by-kind",
+   "name": "Staff allowance by category (allowance wallet)",
+   "usefulness": 38,
+   "idea": "What you have left for sport, learning and travel to work, and a claim that takes from it.",
+   "bestFor": "Companies that give each person a fixed sum a year for some kinds of private spending.",
+   "avoidWhen": "Costs of the job itself, such as a trip or tools. Those are paid back in full: use a receipt claim or an expense report.",
+   "tradeoffs": {
+    "gains": [
+     "People see what is left before they buy",
+     "What counts stands beside it, so fewer claims are refused",
+     "The last day and the sum that would be lost come first"
+    ],
+    "costs": [
+     "Somebody keeps the list of what counts",
+     "Each category needs its own year-end rule",
+     "Perks may be taxed, and this page does not work that out"
+    ]
+   },
+   "seenIn": [
+    "League"
+   ],
+   "spec": {
+    "anatomy": [
+     "One sentence: what is lost and by when. Below it the last day to buy and the last day to send receipts. \"Claim with a receipt\" at the right",
+     "One card per category: name, what is left in large figures, \"left of $600\", bar, paid back and being checked, and what happens to the rest",
+     "Below at the left the claims of the chosen category, newest first, with sum and state",
+     "Below at the right what counts (tick) and what does not (cross, with where to go instead)"
+    ],
+    "flow": [
+     "Open the page; the first category is chosen",
+     "Press another card to see its claims and what counts",
+     "Press \"Claim with a receipt\": photo or PDF, category (the chosen one is filled in), what you paid, what it was",
+     "The form says at once what you get back and what is left after it",
+     "Send it. The sum goes from \"left\" to \"being checked\", and later to \"paid back\" with the wages"
+    ],
+    "behaviour": [
+     "Left = sum for the year − paid back − being checked. A claim holds its money from the moment it is sent; a refused one gives it back",
+     "A claim above what is left is allowed: you get the rest and the form names the part you pay yourself",
+     "Each category has a rule for the year end: the rest is lost, or it moves on up to a limit. Then both sums are shown",
+     "The sentence on top adds up what would be lost in all categories",
+     "Bought by the last day of the year, receipt sent within the month after it",
+     "With nothing left, the form says so and does not send",
+     "A refused claim keeps its row, with the reason in one sentence",
+     "Sending can be undone from the toast"
+    ],
+    "states": [
+     "Default: three days before the year ends, 771.00 would be lost",
+     "More than left: form open, 240.00 paid, 180.00 comes back",
+     "Refused: a learning claim with the reason under it",
+     "All used: nothing left in the category, with the day new money comes",
+     "New year: all full, no claims, and the last day for old receipts"
+    ],
+    "keyboard": [
+     "Tab goes button, cards, claims; Enter or Space chooses a card",
+     "In the form Enter sends; the focus goes to the first field with an error",
+     "Escape closes the form, and the focus goes back to the button"
+    ],
+    "phone": "Button across the full width, cards under each other, then claims and what counts. The form comes up from the bottom, with the receipt first.",
+    "a11y": [
+     "Cards are toggle buttons in a named group; the chosen one is pressed",
+     "What you get back is a polite live region",
+     "\"Does not count\" is read out before each crossed line"
+    ],
+    "copy": [
+     "\"Buy something by Thursday, or $771.00 is lost\"",
+     "\"That is all that is left. You pay the other $60.00 yourself.\"",
+     "Refusals say what to do instead: \"Ask IT if you need them for work.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Photograph the receipt first, then choose the category and see what comes back"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "\"How much do I have left for sport?\" gives the sum, the last day and a button to claim"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A note in November with what is left in each category and the last day"
+    }
+   ],
+   "alternatives": [
+    "bills-expenses/receipt-photo-claim",
+    "bills-expenses/daily-allowance",
+    "budgets-forecasts/spending-limits"
+   ],
+   "states": [
+    "default",
+    "more-than-left",
+    "refused",
+    "all-used",
+    "new-year"
+   ],
+   "apps": [
+    "hr",
+    "accounting"
+   ],
+   "height": 820,
+   "width": "full",
+   "linkedFrom": [],
+   "path": "web/accounting/bills-expenses/yearly-allowance-by-kind.html",
+   "preview": "web/accounting/bills-expenses/previews/yearly-allowance-by-kind.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/accounting/bills-expenses/previews/yearly-allowance-by-kind-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay a run on the canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } h1, h2, h3, p { margin: 0; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100dvh; }
+  .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .cv { position: relative; padding: 28px 24px 40px; background: radial-gradient(circle, var(--line-press) 1px, transparent 1.2px) 0 0 / 20px 20px; }
+  .map { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 50px 56px; } .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .node { position: relative; z-index: 1; display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 2px 10px; align-items: center; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .node.mid { grid-column: 1 / -1; justify-self: center; width: min(250px, 100%); } .node.r { grid-column: 2; } .node.l { grid-column: 1; }
+  .node > .ui-icon { color: var(--text-muted); } .node small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .node:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .is-good { border-color: var(--good); } .is-good .st { color: var(--good); } .is-bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .is-bad .st, .is-bad small { color: var(--bad); } .is-off { border-style: dashed; color: var(--text-muted); } .is-run { border-color: var(--accent); } .is-run .st { color: var(--accent); }
+  .node[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); } .gone { font-size: var(--fs-13); }
+  .ln { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .ln.off { stroke-dasharray: 4 5; } .ln.on { stroke: var(--good); stroke-width: 2.5; } .ln.now { stroke: var(--accent); stroke-width: 3; } .dot { fill: var(--accent); }
+  .ct { position: absolute; z-index: 2; translate: -50% -50%; min-width: 28px; min-height: 26px; padding: 2px 9px; border: 1px solid var(--line-press); border-radius: 13px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; } .ct::after { content: ""; position: absolute; inset: -9px -4px; } .ct:hover { background: linear-gradient(var(--wash-2), var(--wash-2)), var(--surface); } .ct[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .ct.none { color: var(--text-muted); border-style: dashed; } .ct:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .side { grid-row: 2 / 4; grid-column: 2; padding: 24px; border-left: 1px solid var(--line); background: var(--surface); display: grid; gap: 16px; align-content: start; } .side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .side h3 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } .side p { line-height: 20px; } .side p.bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .its { margin: 4px 0 0; padding: 0; list-style: none; } .its li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); line-height: 20px; } .its li > :first-child { min-width: 0; overflow-wrap: anywhere; } .its .is-x { color: var(--bad); }
+  .bar { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 12px 24px; background: var(--surface); border-top: 1px solid var(--line); } .bar .ui-row { gap: 4px; } .bar output { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .page { display: block; padding-bottom: 88px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; } .top { padding: 14px 16px; } .cv { padding: 20px 16px 32px; } .map { gap: 48px 14px; } .bar { position: fixed; inset: auto 0 0; padding: 8px 16px 12px; } .bar output { grid-column: 1 / -1; } .top .ui-select { width: 100%; } }
+  @media (max-width: 480px) { .node.l, .node.r { grid-template-columns: minmax(0, 1fr) 20px; } .node.l > .ui-icon:first-child, .node.r > .ui-icon:first-child { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1>Morning dispatch <span id="badge"></span></h1><span class="ui-select"><select id="run" aria-label="Run"></select></span></header>
+  <section class="cv" aria-label="The flow of this run"><div class="map" id="map"></div></section>
+  <aside class="side" id="side" aria-live="polite"></aside>
+  <div class="bar" data-ui-foot><div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="One step back"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="play"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="fwd" aria-label="One step on"><i data-ui-icon="chevron-right"></i></button></div><input class="ui-range" type="range" id="at" min="0" step="1" aria-label="Moment in the run"><output id="now"></output></div>
+</main>
+<script>
+/* Larkfield Supplies, as in the other options. This automation runs every morning at 8:00 and sends all orders paid the day before */
+(() => {
+  const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const NODES = [['start', 'mid', 'clock', 'Every day at 8:00'], ['find', 'mid', 'search', 'Find paid orders'], ['where', 'mid', 'arrow-right', 'Where to?'], ['book', 'l', 'truck', 'Book Northline'], ['form', 'r', 'file', 'Fill in customs form'], ['text', 'l', 'chat', 'Text the customer'], ['air', 'r', 'globe', 'Book air freight']];
+  const LINES = [['start', 'find'], ['find', 'where'], ['where', 'book', 'Australia'], ['where', 'form', 'Abroad'], ['book', 'text'], ['form', 'air']];
+  const O = (n, who, end) => [n, who, end], AU = [O(4311, 'Kestrel Fitout and Interior Joinery Pty Ltd'), O(4310, 'Tilda Marsh'), O(4309, 'Bellbird Primary School'), O(4308, 'Okafor and Daughters')], AB = [O(4312, 'Harbour Studio, Auckland'), O(4306, 'Lindgren Kontor, Malmö'), O(4304, 'Tan and Partners, Singapore')];
+  /* per run: moments = [step, seconds after the start, went in, came out, words]; the counts on lines come from them */
+  const RUNS = {
+    fail: { name: 'Today, 8:00 am: stopped', badge: ['bad', 'Stopped at 1 step'], m: [['start', 0, 0, 1, 'Started on time'], ['find', 1, 1, 48, 'Found 48 orders'], ['where', 2, 48, 48, '39 Australia, 9 abroad'], ['book', 9, 39, 39, 'All 39 booked'], ['form', 11, 9, 3, 'Stopped at order 4307', 'bad'], ['text', 16, 39, 39, 'All 39 sent']], split: { book: 39, form: 9 } },
+    good: { name: 'Sunday 27 December: finished', badge: ['', 'Finished'], m: [['start', 0, 0, 1, 'Started on time'], ['find', 1, 1, 31, 'Found 31 orders'], ['where', 2, 31, 31, '26 Australia, 5 abroad'], ['book', 7, 26, 26, 'All 26 booked'], ['form', 9, 5, 5, 'All 5 filled in'], ['text', 13, 26, 26, 'All 26 sent'], ['air', 15, 5, 5, 'All 5 booked']], split: { book: 26, form: 5 } },
+    one: { name: 'Saturday 26 December: finished', badge: ['', 'Finished'], m: [['start', 0, 0, 1, 'Started on time'], ['find', 1, 1, 12, 'Found 12 orders'], ['where', 2, 12, 12, '12 Australia, none abroad'], ['book', 5, 12, 12, 'All 12 booked'], ['text', 8, 12, 12, 'All 12 sent']], split: { book: 12, form: 0 } },
+    old: { name: '18 December: older steps', badge: ['', 'Finished'], old: true, m: [['start', 0, 0, 1, 'Started on time'], ['find', 1, 1, 22, 'Found 22 orders'], ['where', 2, 22, 22, '20 Australia, 2 abroad'], ['book', 6, 20, 20, 'All 20 booked'], ['form', 7, 2, 2, 'Both filled in'], ['air', 9, 2, 2, 'Both booked']], split: { book: 20, form: 2 } },
+  };
+  let key, at, sel, timer;
+  const R = () => RUNS[key], M = () => R().m, done = () => M().slice(0, at), of = (id) => M().find((m) => m[0] === id), seen = (id) => done().some((m) => m[0] === id), tm = (s) => `8:00:${String(s).padStart(2, '0')} am`, many = (n, w = 'order') => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const count = ([a, b]) => (!seen(a) ? null : R().split[b] ?? of(a)[3]);
+  function shape() {
+    $('map').innerHTML = `<svg aria-hidden="true">${LINES.map((l, i) => `<path class="ln" id="l${i}"/>`).join('')}<circle class="dot" id="dot" r="5" hidden/></svg>${NODES.map(([id, pos, ic, t]) => { return `<button type="button" class="node ${pos}" id="n-${id}" data-n="${id}">${icon(ic)}<span>${t}<small></small></span><span class="st"></span></button>`; }).join('')}${LINES.map((l, i) => `<button type="button" class="ct" id="c${i}" data-l="${i}"></button>`).join('')}`;
+  }
+  function wires() { if (!key) return;
+    const box = $('map').getBoundingClientRect(), r = (id) => { const x = $(`n-${id}`).getBoundingClientRect(); return { x: x.left - box.left + x.width / 2, t: x.top - box.top, b: x.bottom - box.top }; };
+    LINES.forEach(([a, b], i) => { const p = r(a), q = r(b), side = Math.abs(p.x - q.x) > 2, y = p.b + 14; $(`l${i}`).setAttribute('d', side ? `M${p.x} ${p.b}V${y - 6}Q${p.x} ${y} ${p.x + Math.sign(q.x - p.x) * 8} ${y}H${q.x - Math.sign(q.x - p.x) * 8}Q${q.x} ${y} ${q.x} ${y + 8}V${q.t}` : `M${p.x} ${p.b}V${q.t}`); const c = $(`c${i}`); c.style.left = `${q.x}px`; c.style.top = `${side ? (y + q.t) / 2 + 3 : (p.b + q.t) / 2}px`; });
+  }
+  function draw(move) {
+    const cur = M()[at - 1];
+    NODES.forEach(([id]) => { const el = $(`n-${id}`), m = seen(id) && of(id), now = cur?.[0] === id && at < M().length, bad = m && m[5] === 'bad', skip = !m && at === M().length, wasNot = R().old && id === 'text'; el.className = `node ${NODES.find((x) => x[0] === id)[1]} ${bad ? 'is-bad' : now ? 'is-run' : m ? 'is-good' : 'is-off'}`; el.querySelector('small').textContent = m ? m[4] : wasNot ? 'Added on 20 December' : skip ? 'Not reached' : 'Not yet'; el.querySelector('.st').innerHTML = bad ? icon('x-circle') : m ? icon('check') : ''; el.setAttribute('aria-pressed', sel === id); });
+    LINES.forEach((l, i) => { const n = count(l), c = $(`c${i}`), none = !n; c.hidden = n == null || (R().old && l[1] === 'text'); c.textContent = `${l[2] ? `${l[2]} ` : ''}${n ?? ''}`; c.className = `ct${none ? ' none' : ''}`; c.setAttribute('aria-label', `${many(n ?? 0)} went from ${name(l[0])} to ${name(l[1])}`); c.setAttribute('aria-pressed', sel === i); $(`l${i}`).setAttribute('class', `ln ${n && seen(l[1]) ? (cur[0] === l[1] && at < M().length ? 'now' : 'on') : 'off'}`); });
+    $('badge').innerHTML = `<span class="ui-badge ${R().badge[0] ? `ui-badge--${R().badge[0]}` : ''}">${R().badge[1]}</span>`; $('run').value = key;
+    $('at').max = M().length; $('at').value = at; $('at').dispatchEvent(new Event('input')); $('at').setAttribute('aria-valuetext', cur ? `${name(cur[0])}, ${tm(cur[1])}` : 'Before the start'); $('now').textContent = `${cur ? tm(cur[1]) : '8:00:00 am'}, step ${at} of ${M().length}`;
+    $('back').disabled = at === 0; $('fwd').disabled = at === M().length; const p = timer ? 'pause' : 'play'; if ($('play').dataset.p !== p) { $('play').dataset.p = p; $('play').innerHTML = `${icon(p, 'sm')}${timer ? 'Pause' : 'Play'}`; }
+    wires(); side(); if (move && cur) fly(cur[0]);
+  }
+  const name = (id) => NODES.find((n) => n[0] === id)[3];
+  function fly(id) { const i = LINES.findIndex((l) => l[1] === id), d = $('dot'); if (i < 0 || still.matches) return; const p = $(`l${i}`), len = p.getTotalLength(), t0 = performance.now(); d.removeAttribute('hidden'); const go = (t) => { const f = Math.min((t - t0) / 420, 1), q = p.getPointAtLength(len * f); d.setAttribute('cx', q.x); d.setAttribute('cy', q.y); if (f < 1) requestAnimationFrame(go); else d.setAttribute('hidden', ''); }; requestAnimationFrame(go); }
+  const items = (l, total, tail) => `<ul class="its">${l.map(([n, who, x]) => `<li><span>${n} ${esc(who)}</span>${x ? `<span class="${x === 'Stopped' ? 'is-x' : 'ui-muted'}">${x}</span>` : ''}</li>`).join('')}${total > l.length ? `<li class="ui-muted">and ${total - l.length} more</li>` : ''}</ul>${tail || ''}`;
+  function side() {
+    const s = $('side'); let h;
+    if (typeof sel === 'number') { const l = LINES[sel], n = count(l); const pool = l[1] === 'form' || l[1] === 'air' ? AB : l[2] || l[0] === 'book' ? AU : [...AU.slice(0, 2), ...AB.slice(0, 1), ...AU.slice(2)]; h = l[0] === 'start' ? `<h2>The start signal</h2><p>Nothing but the time went over this line.</p>` : `<h2>${many(n ?? 0)} on this line</h2><p class="ui-muted">From ${name(l[0])} to ${name(l[1])}</p>${n ? items(pool.slice(0, n), n) : n === 0 ? '<p>No order was going abroad, so the steps below had nothing to do.</p>' : '<p>Nothing yet at this moment.</p>'}`; }
+    else { const m = seen(sel) && of(sel), bad = m && m[5];
+      h = `<div><h2>${name(sel)}</h2><p class="ui-muted">${m ? tm(m[1]) : ''}</p></div>${!m ? `<p>${R().old && sel === 'text' ? 'This step did not exist when this run took place.' : at < M().length ? 'The run has not come this far yet.' : key === 'fail' && sel === 'air' ? 'It waits for the customs forms. Three are ready, none has gone on.' : 'Nothing came to this step.'}</p>` : bad ? `<p class="bad">Order 4307 has no weight</p><p>The customs form needs one. 3 of 9 forms are done, 6 wait here.</p><div><a class="ui-btn ui-btn--primary" href="#repair">Repair and go on</a></div><div><h3>Went in, 9 orders</h3>${items([...AB.map(([a, b]) => [a, b, 'Done']), [4307, 'Moana Interiors, Wellington', 'Stopped']], 9)}</div>`
+        : `<p>${m[4]}</p>${sel === 'start' ? '' : `<dl class="ui-dl"><dt>Went in</dt><dd>${sel === 'find' ? 'The time' : many(m[2])}</dd><dt>Came out</dt><dd>${many(m[3])}</dd></dl>`}${sel === 'book' || sel === 'text' ? items(AU, m[3]) : sel === 'form' || sel === 'air' ? items(AB.slice(0, m[3]), m[3]) : ''}`}`; }
+    if (s.dataset.h !== h) { s.dataset.h = h; s.innerHTML = h; }
+  }
+  const stop = () => { clearTimeout(timer); timer = null; };
+  function to(n, move) { at = Math.max(0, Math.min(M().length, n)); sel = at ? M()[at - 1][0] : 'start'; draw(move); }
+  function play() { if (timer) { stop(); return draw(); } if (at === M().length) at = 0; const go = () => { if (at >= M().length) { stop(); const bad = M().find((m) => m[5]); if (bad) sel = bad[0]; draw(); return ui.say(bad ? `Stopped at ${name(bad[0])}` : 'Finished'); } timer = setTimeout(go, 1100); to(at + 1, true); }; timer = 1; go(); }
+  $('play').onclick = play; $('back').onclick = () => { stop(); to(at - 1); }; $('fwd').onclick = () => { stop(); to(at + 1, true); };
+  $('at').addEventListener('input', (e) => { if (!e.isTrusted) return; stop(); to(+$('at').value); });
+  $('run').onchange = () => { stop(); load($('run').value); };
+  $('map').addEventListener('click', (e) => { const b = e.target.closest('[data-n], [data-l]'); if (!b) return; sel = b.dataset.n || +b.dataset.l; draw(); if (innerWidth <= 860) $('side').scrollIntoView({ block: 'nearest' }); });
+  document.addEventListener('keydown', (e) => { if (e.target.matches('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight') { stop(); to(at + 1, true); } else if (e.key === 'ArrowLeft') { stop(); to(at - 1); } });
+  function load(k, n) { key = k; at = n ?? RUNS[k].m.length; const bad = M().find((m) => m[5]); sel = at === M().length ? (bad ? bad[0] : M().at(-1)[0]) : M()[at - 1]?.[0] || 'start'; shape(); draw(); }
+  $('run').innerHTML = Object.entries(RUNS).map(([k, r]) => `<option value="${k}">${r.name}</option>`).join('');
+  new ResizeObserver(wires).observe($('map')); document.fonts?.ready.then(() => key && wires());
+  document.addEventListener('ui:state', () => { stop(); const s = ui.state; load({ 'all-went-through': 'good', 'nothing-abroad': 'one', 'steps-changed-since': 'old' }[s] || 'fail', s === 'half-way' ? 4 : undefined); if (s === 'orders-on-a-line') { sel = 3; draw(); } });
+})();
+</script>
+</body>
+</html>

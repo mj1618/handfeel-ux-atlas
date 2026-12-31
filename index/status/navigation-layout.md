@@ -246,7 +246,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Page that moves one screen at a time `snap-page` | layout | 22 | built | `scroll-areas` | 1 of 3 | Each scroll goes to the next full screen |
 | Working year switcher `working-year` | component | 22 | built | `switchers` | 1 of 2 | Shows everything for one school, tax or booking year |
 | Section that moves sideways `sideways-section` (for show) | layout | 21 | mapped |  | 0 of 4 | Scrolling down moves a row to the side for a while |
-| App folder `app-folder` | component | 20 | mapped |  | 0 of 0 | Several apps in one tile that opens |
+| App folder `app-folder` | component | 20 | built | `launchers` | 1 of 1 | Several apps in one tile that opens |
 | Web browser window `browser-screen` | screen | 20 | built | `standalone-web-apps` | 1 of 4 | Pages, tabs, address and menu of a browser |
 | Page minimap `page-minimap` | component | 20 | mapped |  | 0 of 3 | A small copy of the whole page to find and jump to a place |
 | Radial menu `radial-menu` | component | 20 | reviewed | `slow-time-radial-wheel` | 0 of 6 | Choices in a circle round the finger or pointer, picked by direction |

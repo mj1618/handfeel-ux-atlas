@@ -3,7 +3,7 @@
 
 All lots as pictures in number order, each with estimate, highest bid and time left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every sale with more than a handful of lots, online or in a room.
@@ -80,7 +80,7 @@ One lot per row: picture left, facts right, heart at the edge. The drawer fills 
 
 ## Also consider
 
-- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md) in Subscribe, offer, bid, name a price and ask on a product: Write the most you would pay. The page bids for you in small steps until time runs out.
+- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md) in Subscribe, sample, offer, bid, name a price and ask: Write the most you would pay. The page bids for you in small steps until time runs out.
 - [Timed auction with a clock that starts again](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/timed-auction-with-resetting-clock.md): Lots close one after another. A late bid gives that lot a full minute again.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
 - Alternative to [Auction house website](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/auction-house-website.md): The next sale fills the first screen, then the coming dates, estimates and past prices.

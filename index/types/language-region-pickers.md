@@ -3,8 +3,8 @@
 
 Let someone read in their language, with the right country, currency and time zone.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: language switcher, language selector, locale picker, country selector, region selector, currency switcher, timezone picker, time zone selector, store selector, global gateway, localisation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: language-region-pickers/time-zone-on-a-map.
+6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: language switcher, language selector, locale picker, country selector, region selector, currency switcher, timezone picker, time zone selector, store selector, global gateway, localisation, world clock map, time zone map, world map time zone selector, click the map to set the time zone.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something happens at a time: bookings, reports, reminders, a team in several places: **Time zone picker by city** (`time-zone-picker`). People know their city and their clock. Hardly anybody knows their offset
 - If each country has its own shop or site, and people land on the wrong one from a search or a link: **Region suggestion banner** (`region-suggestion-banner`). It offers the right one and leaves the choice, where a redirect locks people out. Keep a menu in the header as well
 - If there are more than about fifteen country sites, or no good guess can be made: **Country and region page** (`country-region-page`). One address lists them all, can be linked from the footer, and works without a guess
+- If people know where the place is but not which city to look for, such as when setting up a device: **Time zone on a map** (`time-zone-on-a-map`). One press on the map finds the nearest city. Always keep a field to type in beside it
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Country, language and currency dialog | Country, language, currency | About 240 countries | 4 or more | On Save | Yes: price, delivery, date |
 | Region suggestion banner | Country site | 1 suggestion | 1 | On accepting | In words only |
 | Country and region page | Country site and language | 15 to 100 sites | 2, or type and Enter | At once, on the same page | No |
+| Time zone on a map | Time zone | About 140 cities, more by typing | 2: place, then Use | On Use, with Undo | Yes: time, night, same zones |
 
 ## Options
 
@@ -52,6 +54,11 @@ A strip on top offers the site for your country and waits for your answer. Best 
 One page lists every country site by continent, with its languages as links. Best for: Brands and services with more than about fifteen country sites, linked from the footer and the banner. Avoid when: There are a handful of countries: a menu is faster and keeps people where they are. In the test: Calm and complete. You scan your part of the world and press once, but you left the page to do it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/country-region-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/country-region-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/country-region-page.html)
 
+### 6. Time zone on a map (`time-zone-on-a-map`)
+
+Press a place on the world map. It takes the nearest city and shows its time before you use it. Best for: Setting up a device, a shop or a trip, when people know where a place is but not which city stands for it. Avoid when: Space is short or the choice is made often. A search by city is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/time-zone-on-a-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/time-zone-on-a-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/previews/time-zone-on-a-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/language-region-pickers/time-zone-on-a-map.html)
+
 ## Pitfalls
 
 - Flags for languages. Spanish is not Spain, and Switzerland has four languages
@@ -66,6 +73,7 @@ One page lists every country site by continent, with its languages as links. Bes
 - Storing an offset or CST. Store the zone, such as Europe/Berlin
 - Changing the time zone of saved appointments quietly because the laptop travelled
 - Asking again on every page after somebody said no
+- A map as the only way to choose. Always let people type the city as well
 
 ## Test results
 
@@ -94,6 +102,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=language-region-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.json

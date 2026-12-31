@@ -3,7 +3,7 @@
 
 One page per person; every group of facts says who can see it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: HR products, and any company tool where the person, the manager and HR open the same record

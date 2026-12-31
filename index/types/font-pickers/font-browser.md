@@ -3,7 +3,7 @@
 
 Your own words in every font. Narrow the list by kind or show only your favourites.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries of hundreds of fonts: logos, headlines, posters, themes

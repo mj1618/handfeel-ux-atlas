@@ -4,7 +4,7 @@
 Tell or ask another clinician something that cannot wait, and know that they heard and answered.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: critical result notification, critical alert acknowledgement, critical value call, critical result call record, urgent result call record, panic value, read-back log, consult request, consult order, consult note, doctor on call, on-call doctor, referral to a colleague, curbside consult, second opinion.
+8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: critical result notification, critical alert acknowledgement, critical value call, critical result call record, urgent result call record, panic value, read-back log, consult request, consult order, consult note, doctor on call, on-call doctor, referral to a colleague, curbside consult, second opinion, secure clinical chat, secure messaging, care team messages, clinical communication, message a role, HIPAA texting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,11 +16,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a two-minute call would settle it: **On-call doctor by department** (`on-call-doctor-directory`). It finds the person without a name and has the next one ready.
 - If you are on call and several departments want you: **Consult inbox for the doctor on call** (`consult-inbox`). Sorted by deadline, and telling when you come is one press.
 - If advice has come back and must turn into action: **Consult answer with steps** (`consult-answer`). Each step is accepted or refused, so nothing gets lost.
+- If several people look after one patient and talk all day: **Secure chat about one patient** (`chat-tied-to-a-patient`). It belongs to the patient and to roles, so the next shift has everything.
 
 ## Compare
 
 | Option | Who uses it | What the eye lands on | How you know they heard | If nobody answers | Speed |
 |---|---|---|---|---|---|
+| Secure chat about one patient | The whole care team | The latest message | Read by, answered by, with time | Rings again, then the second person | Seconds to write |
 | Critical result alert | Doctor who must act | The value | They press “take it on” | Next doctor by itself | Seconds |
 | Consult request form | Doctor who asks | The question | Opened, with the time | Second on call by itself | A minute to write |
 | On-call doctor by department | Anybody on the ward | Department and number | You talk to them | Next name is ready | Fastest to a person |
@@ -31,37 +33,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Critical result alert (`critical-result-alert`)
+### 1. Secure chat about one patient (`chat-tied-to-a-patient`)
+
+The care team’s ongoing talk, kept per patient. You write to a role, see who read it, and urgent ones ring. Best for: Hospital wards and home care, where several people look after one patient over days and shifts. Avoid when: You need one answer with a deadline from another department. Send a consult request.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/chat-tied-to-a-patient.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/chat-tied-to-a-patient.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/chat-tied-to-a-patient-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/chat-tied-to-a-patient.html)
+
+### 2. Critical result alert (`critical-result-alert`)
 
 The doctor sees one value and one button: take it on, or pass it to somebody else. Best for: Doctors and nurses who get urgent results on a phone or a ward screen. Avoid when: No clinician carries a device that can alert. The lab has to call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/critical-result-alert.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/critical-result-alert.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/critical-result-alert-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/critical-result-alert.html)
 
-### 2. Consult request form (`consult-request-form`)
+### 3. Consult request form (`consult-request-form`)
 
 Pick a department, see who is on call, write one question and say how soon. Best for: Hospitals and clinics where one doctor asks another department to see a patient or give advice. Avoid when: A life is in danger. Call first, write later.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-request-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-request-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-request-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/consult-request-form.html)
 
-### 3. On-call doctor by department (`on-call-doctor-directory`)
+### 4. On-call doctor by department (`on-call-doctor-directory`)
 
 One row per department with the doctor on call now. Call, and try the next one if nobody answers. Best for: Switchboards, wards and emergency rooms where a short call settles most questions. Avoid when: The other doctor needs time and figures. Send a written request.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/on-call-doctor-directory.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/on-call-doctor-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/on-call-doctor-directory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/on-call-doctor-directory.html)
 
-### 4. Call with read-back (`call-with-read-back`)
+### 5. Call with read-back (`call-with-read-back`)
 
 Who to call, what to say, and a box for the value they said back, checked against the result. Best for: Labs, radiology and pharmacies that tell a ward something urgent by phone. Avoid when: The ward answers alerts on its own devices within minutes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/call-with-read-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/call-with-read-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/call-with-read-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/call-with-read-back.html)
 
-### 5. Consult answer with steps (`consult-answer`)
+### 6. Consult answer with steps (`consult-answer`)
 
 The answer in one sentence, then each step to accept or refuse, and when to call again. Best for: The ward doctor who asked, and nurses who carry out what was advised. Avoid when: The answer is one word by phone. Note it in the record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/consult-answer.html)
 
-### 6. Consult inbox for the doctor on call (`consult-inbox`)
+### 7. Consult inbox for the doctor on call (`consult-inbox`)
 
 Requests by deadline, each with its question on top, a time to come, and the note to write. Best for: Doctors who get several requests a shift from other departments. Avoid when: Two requests a week. A message or a call is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/consult-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/consult-inbox.html)
 
-### 7. Critical results waiting for an answer (`critical-results-list`)
+### 8. Critical results waiting for an answer (`critical-results-list`)
 
 Everything nobody has answered yet, least time left first, with the next person one press away. Best for: The lab or the nurse in charge, who watch that no urgent result is forgotten. Avoid when: There is one result at a time. Alert and call are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/critical-results-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/critical-results-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/previews/critical-results-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/urgent-results-and-consults/critical-results-list.html)
@@ -78,9 +85,10 @@ Everything nobody has answered yet, least time left first, with the next person 
 - A consult request without a question. Ask for it first, not at the end.
 - Advice as a long text. The ward has to find what to do in it.
 - Showing patient names on a locked phone.
+- Counting read as answered. An urgent message rings until somebody says they have it.
 
 ## Often used with it
 
-[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [On-call schedules and escalation](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md)
+[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [On-call schedules and escalation](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=urgent-results-and-consults. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.json

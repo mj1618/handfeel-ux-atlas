@@ -3,7 +3,7 @@
 
 The email as eight mail programs show it, light and dark, beside a list of what to fix.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Designed emails to many people, new templates and big sends such as a sale
@@ -88,3 +88,4 @@ The wall is a strip to swipe, the list stands below it. The large view fills the
 - [Block email editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md): Build the email from blocks: add, drag and type right in it, with settings at the side.
 - [Spam and delivery check](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/will-it-land-in-spam.md): A score out of 10, and the few things that cost points, each with a button that fixes it.
 - [Text with merge fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- Alternative to [Correct a mass email already sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/correct-a-mail-already-sent.md): Say what is wrong in a sent email, mend its link in place, and write again only to those it hit.

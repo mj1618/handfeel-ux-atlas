@@ -3,7 +3,7 @@
 
 Paste on the left and the converted result stands on the right as you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Text, data and code: CSV to JSON, Markdown to HTML, format, clean up, translate, compare
@@ -81,3 +81,4 @@ Panes under each other, 200 and 260 px high. Copy result and Download stand in a
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [JSON viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/json-viewer.md) in Code blocks and snippets: Data as a tree: open what you need, press a value, copy it or its path.
 - [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md): Drop in one file, compare before and after, press Download.
+- Alternative to [Check a file and list what is broken](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/check-a-file.md): Drop in a file and get every fault with its line, how serious it is and how to mend it.

@@ -3,7 +3,7 @@
 
 Set for each step: try again and how often, then stop, go on without it, or take a path of its own.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Steps that talk to another company’s system, and flows where a customer waits for the end.

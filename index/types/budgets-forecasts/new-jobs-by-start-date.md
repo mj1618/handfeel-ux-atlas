@@ -3,7 +3,7 @@
 
 Each planned job is a bar from its first month. Move it, and team size and cost follow.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and team leads who decide whom to hire, and when they can afford it.

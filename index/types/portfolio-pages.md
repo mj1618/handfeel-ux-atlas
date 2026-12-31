@@ -3,8 +3,8 @@
 
 Judge somebody’s work in a minute, and get in touch.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: portfolio-pages/room-by-room, portfolio-pages/papers-by-question.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page, project matcher, selected work, interior designer website, decorator website, interior design portfolio, kitchen gallery, shop by room, portfolio by room, moodboard request, research group website, lab website, science lab website, research institute website, publications page, list of publications, papers page, research themes page, open positions in a lab, papers first, questions we study.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: portfolio-pages/room-by-room, portfolio-pages/papers-by-question, portfolio-pages/shortlist-of-people.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page, project matcher, selected work, interior designer website, decorator website, interior design portfolio, kitchen gallery, shop by room, portfolio by room, moodboard request, research group website, lab website, science lab website, research institute website, publications page, list of publications, papers page, research themes page, open positions in a lab, papers first, questions we study, model agency website, modeling agency website, casting agency website, talent agency site, talent roster, casting shortlist, speaker agency website.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have a long record, and many projects have no good picture: **Text list with image preview** (`text-list-with-image-preview`). Fifty names fit on one page and can be sorted. With a mouse, pointing at a name shows picture and cost, without a press.
 - If clients plan one room, and your projects have many: **Portfolio by room, for interior designers** (`room-by-room`). All your kitchens stand side by side with size and cost, and the ones they keep come with the first message.
 - If you are a research group, and the work is papers and data, not pictures: **Research group website, papers by question** (`papers-by-question`). A question can be understood from outside. Papers, data, people and open places hang on it, and the list by year is one press away.
+- If you represent people, and clients need several of them on fixed days: **Model agency: make a shortlist of people** (`shortlist-of-people`). The dates sort out who is free, and one message asks about everybody on the list.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Project matcher | Your plan next to the closest | Direct: three answers | Why it fits, cost and time | 8 to 60 | Form first, then the closest | Costs you will publish |
 | Text list with image preview | Names, and one picture | Sort by kind, place or year | One line, cost, time by pointing | 20 to 200 | Small pictures inside the rows | Only names; pictures are optional |
 | Research group website, papers by question | A question and its answer | Direct: choose a question | Much: answer, papers, data | 3 to 10 questions | Answers open under each question | A plain answer per question |
+| Model agency: make a shortlist of people | Faces, five in a row | Direct: dates, height, age, skill | Sizes, skills, free or booked | 15 people and more | Two in a row, bar below | Portraits and a true diary |
 
 ## Options
 
@@ -73,6 +75,11 @@ A sortable list of project names; the picture beside it follows the row you are 
 Pick a question. Under it stand the answer so far, its papers, the data, the people and open places. Best for: Research groups, labs, institutes and think tanks with three to ten questions. Avoid when: One person with a long list of papers: show the list by year.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/papers-by-question.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/papers-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/papers-by-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/papers-by-question.html)
 
+### 9. Model agency: make a shortlist of people (`shortlist-of-people`)
+
+Filter faces by height, age or skill, put some on a shortlist, and send it with the dates of the job. Best for: Model, actor and speaker agencies, crews and interpreters: many people, a few needed on fixed days. Avoid when: You are one person or a small team, or people are hired for months and not for days.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/shortlist-of-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/shortlist-of-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/previews/shortlist-of-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/portfolio-pages/shortlist-of-people.html)
+
 ## Pitfalls
 
 - Sixty pieces where ten good ones would do. People judge by the weakest one they see.
@@ -88,6 +95,7 @@ Pick a question. Under it stand the answer so far, its papers, the data, the peo
 - Results without a number or a source, such as “the client loved it”.
 - Rooms cut out of their project. Say whose home it was, and lead to its other rooms.
 - Papers only as a list of references. Nobody outside the field learns what the group found out.
+- Showing children, birthdays or surnames of the people you represent. First names and the age they can play are enough.
 
 ## Test results
 

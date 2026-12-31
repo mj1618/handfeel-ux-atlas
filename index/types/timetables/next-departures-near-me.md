@@ -3,7 +3,7 @@
 
 The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transport sites and apps, and pages of a venue, campus or hotel that say how to get away

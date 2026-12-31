@@ -84,3 +84,4 @@ Each row becomes a card: name and amount, then stage and the next date. The figu
 - [Grant calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-calendar.md): Closing dates, reports and your own draft dates in six weeks, or the whole year at once.
 - [Grant pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/grants/grant-pipeline-board.md): Cards move from looking at it to running. Each column shows how much money is in it.
 - [Deal table by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
+- Alternative to [Fund accounting: balances by purpose](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/balances-by-purpose.md) in Financial reports and ledgers: One column per fund with start, in, out and left. Free and tied money stand apart.

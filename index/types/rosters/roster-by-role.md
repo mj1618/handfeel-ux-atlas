@@ -3,7 +3,7 @@
 
 Rows are the shifts you need, by role. Press an empty one to see who can work it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where certain posts must be filled every day: kitchens, wards, counters, sites, events.
@@ -87,3 +87,4 @@ Day buttons, then the shifts of that day grouped by role, one row each with time
 - [Roster with staffing demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
 - [Find cover for a shift](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 - [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- Alternative to [Volunteer rota with accept or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/volunteers-accept-or-decline.md): Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next.

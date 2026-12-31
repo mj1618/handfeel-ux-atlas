@@ -3,7 +3,7 @@
 
 Put a value into the text as a chip, then choose from a list what it should look like.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages and fields with names, dates and amounts, filled in by people who never typed a formula.
@@ -83,3 +83,4 @@ The panel stands under the field and result, rows are 48 px high. Insert value m
 - [Expression editor with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/expression-editor.md): Type text and {{ expressions }} in a window; the result for a real order stands beside it.
 - [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.
 - [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Input and output beside the step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/input-and-output-beside-the-step.md): Data that comes in at the left, settings in the middle, the result at the right. Drag a value over.

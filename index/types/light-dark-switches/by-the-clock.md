@@ -3,7 +3,7 @@
 
 Goes dark at sunset or at hours you set, and can be put off for tonight.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens that stay on all day: reception, kitchen, dispatch, reading apps, and devices without a dark setting of their own.
@@ -79,3 +79,4 @@ One column: the product first with the strip in two lines, then the list, the ba
 - [Light, dark or system](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
 - [Dark mode button](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
+- Alternative to [Night light schedule (warmer colours)](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/warmer-in-the-evening.md): All colours turn warmer at sunset, as strong as you like, and back to normal in the morning.

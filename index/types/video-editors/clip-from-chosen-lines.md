@@ -3,7 +3,7 @@
 
 Mark lines in the text of a long recording and get a short clip of them with captions.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Webinars, interviews, podcasts, lectures and meetings that give many short clips.
@@ -89,3 +89,4 @@ The text fills the screen. Tap the first line, then the last one; a bar at the b
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md): Pull the two ends of a strip of small pictures to cut the start and the end.
 - Alternative to [Timeline markers](https://mj1618.github.io/handfeel-ux-atlas/index/types/timeline-zoom-and-markers/timeline-markers.md) in Timeline zoom, ruler and markers: Press M and a flag stands at this moment. Give it a name, a kind and a note.
 - Alternative to [Shots marked on the script](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/shots-from-script.md) in Storyboards and shot lists: Mark a sentence in the script and choose a size: it becomes a shot, with a line beside it.
+- Alternative to [Audiogram maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-into-a-film.md): Starts from sound only: choose a passage and get a film with picture, moving wave and words.

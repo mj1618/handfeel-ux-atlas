@@ -3,7 +3,7 @@
   "name": "Budgets and cash forecasts",
   "section": "accounting",
   "job": "Know whether the money will last, and change course while there is time.",
-  "summary": "Budget grid and actuals, drivers, headcount, limits, envelopes, cash forecast, scenarios, tornado chart, 13 weeks.",
+  "summary": "Budget grid and actuals, moving budget, drivers, hiring, limits, envelopes, cash forecast, scenarios, 13 weeks.",
   "usefulness": 53,
   "aka": [
     "budget vs actual",
@@ -34,7 +34,13 @@
     "hiring plan",
     "tornado chart",
     "sensitivity analysis",
-    "sensitivity chart"
+    "sensitivity chart",
+    "budget transfer",
+    "virement",
+    "budget revision",
+    "budget reallocation",
+    "budget amendment",
+    "original and revised budget"
   ],
   "tags": [
     "accounting",
@@ -45,7 +51,8 @@
     "scenario",
     "limits",
     "headcount",
-    "sensitivity"
+    "sensitivity",
+    "budget transfer"
   ],
   "decide": [
     {
@@ -102,6 +109,11 @@
       "if": "There are many guesses and time to check only one or two",
       "use": "which-guess-matters-most",
       "because": "It moves each guess alone and puts the one with the largest effect on top."
+    },
+    {
+      "if": "One line runs short, another has money over, and the total must not grow",
+      "use": "move-money-between-lines",
+      "because": "Both lines show what is left before and after, and the first budget stays beside the new one."
     }
   ],
   "compare": {
@@ -201,6 +213,14 @@
         "Good after one sentence",
         "Good: a bar per guess",
         "Medium on top of a model"
+      ],
+      "move-money-between-lines": [
+        "Which line can give?",
+        "Two lines of one budget",
+        "Low: a minute per move",
+        "Very good: before and after",
+        "Good: one side, then the other",
+        "Medium, with a yes above limit"
       ]
     }
   },
@@ -215,7 +235,8 @@
     "Notes on a line, to say why it is over",
     "Several saved versions: careful, expected, hopeful",
     "Hires as whole months or from the exact day",
-    "Another result in the tornado chart: income, profit or the lowest bank balance"
+    "Another result in the tornado chart: income, profit or the lowest bank balance",
+    "The sum above which a move needs a yes, as an amount or as a share of the line"
   ],
   "pitfalls": [
     "A forecast without \"as of when\", or a guess that looks as sure as a bill. Say which figures are known and which are guessed.",
@@ -229,7 +250,8 @@
     "Negative signs that mean good on one line and bad on another. Write over, under, short.",
     "Profit and cash in one figure. GST and loan payments leave the bank but are not costs.",
     "A result nobody can take apart. Let people press a figure and see the causes behind it.",
-    "Counting a new job for the whole year. Count from its first month, and show the full year beside it."
+    "Counting a new job for the whole year. Count from its first month, and show the full year beside it.",
+    "Writing a moved budget over the first one. In June nobody can say why the line grew: keep the first budget, the moves and the reasons."
   ],
   "usedIn": [
     "accounting-screen",
@@ -374,6 +396,30 @@
       "url": "https://themes.kopyov.com/limitless/demo/template/html/layout_1/full/echarts_bars_tornados.html",
       "publisher": "Limitless",
       "howUsed": "Tornado bars to both sides of one line",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Budget revision",
+      "url": "https://docs.frappe.io/erpnext/budget-revision",
+      "publisher": "Frappe",
+      "howUsed": "A revised budget is a new version; the first one is kept and linked, and posted spending stays as it is. Basis for move-money-between-lines.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Budget control overview",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-overview-configuration",
+      "publisher": "Microsoft",
+      "howUsed": "What is left counts orders too; changes are made as revisions or transfers; who may go over is a permission.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Budget transfers and corrections",
+      "url": "https://www.reed.edu/business/accounting-and-finance/budget-transfers-and-corrections.html",
+      "publisher": "Reed College",
+      "howUsed": "A request form that moves budget from one account to another within a department",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1646,6 +1692,117 @@
         "analytics",
         "projects"
       ]
+    },
+    {
+      "origin": "sourced",
+      "id": "move-money-between-lines",
+      "name": "Move budget between lines (budget transfer)",
+      "usefulness": 39,
+      "idea": "Take a sum from one line and give it to another; see what is left on both before you do it.",
+      "bestFor": "Companies, schools and public bodies with an agreed yearly budget and a line that runs short.",
+      "avoidWhen": "The whole budget has to grow, or a household shares out money it already has.",
+      "tradeoffs": {
+        "gains": [
+          "The total stays the same, so small gaps need no new budget round",
+          "Before and after of both lines stand beside each other",
+          "First budget, moves and reasons can still be read in June"
+        ],
+        "costs": [
+          "Hides that the first plan was wrong, if it is done every month",
+          "Somebody has to set the limit and answer requests",
+          "Does not help when no line has money over"
+        ]
+      },
+      "seenIn": [
+        "ERPNext",
+        "Microsoft Dynamics 365 Finance"
+      ],
+      "spec": {
+        "anatomy": [
+          "Requests that wait for a yes, on top, only when there are any",
+          "Three parts in one row: take from (line), the sum with an arrow, give to (line). Under each line what is left now, an arrow, and what is left after, large",
+          "Why, with the button at its right, and one line that says the total stays or who has to say yes",
+          "Table: line, first budget, moved, budget now, spent, left, and a last row for all lines. The two chosen lines are shaded",
+          "A switch: all lines, or changed lines only",
+          "Moves this year: from, to, reason, who, when, sum"
+        ],
+        "flow": [
+          "Choose where the money comes from and where it goes. From a line that is short, open the page with that line filled in",
+          "Type the sum. Both lines show what is left after it",
+          "Write why",
+          "Up to the limit press \"Move $1,500\": table and list change at once",
+          "Above the limit the button says \"Ask Malik for $6,000\". The request waits on top, and can be taken back",
+          "Malik sees the request with both results and presses \"Move $6,000\" or \"Not now\""
+        ],
+        "behaviour": [
+          "Left = budget now − spent − held for requests",
+          "The same line cannot stand on both sides",
+          "A line cannot give more than it has left; the sum is marked and the button waits",
+          "The first budget never changes. Moved is the sum of all moves; the row for all lines always shows 0 there",
+          "A request holds its sum on the giving line until it is answered",
+          "\"Not now\" keeps the request in the list as not moved",
+          "Whole dollars. Each step can be undone from the toast"
+        ],
+        "states": [
+          "Default: 1,500 from Advertising to Repairs, not sent yet",
+          "Above the limit: 6,000, the button asks Malik",
+          "To approve: Malik’s view, without the form",
+          "Not enough: the giving line has 2,600, 4,000 were typed",
+          "Nothing moved: first budget and budget now are the same"
+        ],
+        "keyboard": [
+          "Tab goes from, sum, to, why, button. Enter in a field sends",
+          "Arrow keys change the lines in the lists",
+          "Without a reason the focus goes to that field"
+        ],
+        "phone": "From, sum, to and why stand under each other, each with what is left after. The table becomes rows with what is left, the budget now, and the first budget below it.",
+        "a11y": [
+          "What is left now has a hidden label, so the arrow is not needed to understand it",
+          "The rule under the button is a polite live region",
+          "Short lines have the word \"short\", not only red"
+        ],
+        "copy": [
+          "\"The whole budget stays $268,460. You can move up to $2,000 yourself.\"",
+          "\"Ask Malik for $6,000\", not \"Submit\"",
+          "\"Write a few words. People read this in June.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Mostly for the yes: a notice with both lines, before and after, and two buttons"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "The request as a message with \"Move $6,000\" and \"Not now\" in it"
+        },
+        {
+          "formFactor": "spreadsheet",
+          "ref": "",
+          "how": "Two rows with a plus and a minus, a reason, and a check that they add up to zero"
+        }
+      ],
+      "alternatives": [
+        "budgets-forecasts/plan-and-real",
+        "budgets-forecasts/spending-limits",
+        "budgets-forecasts/envelope-budgeting"
+      ],
+      "states": [
+        "default",
+        "above-the-limit",
+        "to-approve",
+        "not-enough",
+        "nothing-moved"
+      ],
+      "apps": [
+        "accounting",
+        "projects",
+        "education"
+      ],
+      "height": 900,
+      "width": "full"
     }
   ],
   "created": "2026-12-28"

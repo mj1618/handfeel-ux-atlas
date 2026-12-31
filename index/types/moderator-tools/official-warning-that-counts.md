@@ -3,7 +3,7 @@
 
 Name the rule and send a private warning. A bar of three shows how many count and until when.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities where the same few people break rules again and again

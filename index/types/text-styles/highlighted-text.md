@@ -3,7 +3,7 @@
 
 Marks the words that match a search, or what a reader selected to keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search results, long documents, study and research, reviews

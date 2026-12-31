@@ -4,7 +4,7 @@
 Choose from many clips, and play them in an order.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: video gallery, video list, video grid, video library, hover to play video, preview on hover, media playlist, playlist, music playlist, track list, clip playlist, playlist block, play all, queue, shared playlist, blend, video channel, channel page, creator page, maker page, video channel page, channel home, channel trailer, follow a channel, subscribe to a channel.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: video gallery, video list, video grid, video library, hover to play video, preview on hover, media playlist, playlist, music playlist, track list, clip playlist, playlist block, play all, queue, shared playlist, blend, video channel, channel page, creator page, maker page, video channel page, channel home, channel trailer, follow a channel, subscribe to a channel, sermon library, sermon archive, sermons, latest sermon, talk archive, lecture archive, sermon player, message archive, episode archive with filters.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is sound, not pictures: music, episodes, lessons to listen to: **Audio playlist with player** (`audio-playlist`). A small player and lines of text are enough.
 - If the picture alone does not tell the videos apart: products, movements, effects: **Videos that play on hover** (`plays-on-hover`). Twelve silent seconds show it without opening anything.
 - If two people want one list from what both like: **Playlist blended with a friend** (`blended-playlist`). It makes and refreshes itself, and shows whose song it is.
+- If there are hundreds of talks, sermons or lectures, and people look for a certain one: **Talk and sermon archive** (`talks-by-series-and-speaker`). Each thing somebody remembers, such as the speaker or the passage, leads there.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Channel page of one maker | By series, or newest first | Next in the series | The maker’s, by series | A whole page | Rows to swipe, one tab bar |
 | Audio playlist with player | By name | Plays on by itself | Listed, shuffle, repeat | Narrow column | Player, then songs |
 | Videos that play on hover | By what moves | Stops | None | A whole page | Middle one plays |
+| Talk and sermon archive | Narrow by five lists | Stops | Date, series or passage | A whole page | Lists behind one button |
 | Playlist blended with a friend | It is chosen for you | Plays on by itself | Shared songs first | Narrow column | Bar at the bottom |
 
 ## Options
@@ -61,7 +63,12 @@ A small player on top, the songs below as lines. Press a line to hear it. Best f
 Rest the pointer on a picture and it plays there, without sound. Press for the whole video. Best for: Product clips, exercises, templates and effects, where movement is what people choose by. Avoid when: The videos are people talking: the preview says nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/plays-on-hover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/plays-on-hover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/plays-on-hover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/plays-on-hover.html)
 
-### 7. Playlist blended with a friend (`blended-playlist`)
+### 7. Talk and sermon archive (`talks-by-series-and-speaker`)
+
+Find one talk among years of them by series, speaker or passage, then hear, watch or read it. Best for: Churches, universities, conferences and podcasts with years of recordings that people come back to. Avoid when: Fewer than about thirty recordings. A grid or a playlist shows them all at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/talks-by-series-and-speaker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/talks-by-series-and-speaker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/talks-by-series-and-speaker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/talks-by-series-and-speaker.html)
+
+### 8. Playlist blended with a friend (`blended-playlist`)
 
 One list from what two people listen to. Small faces show whose song it is. Best for: Music, films, recipes or books, in products that know what each person likes. Avoid when: You know little about either person: the list would be weak.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/blended-playlist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/blended-playlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/previews/blended-playlist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-galleries/blended-playlist.html)
@@ -78,9 +85,10 @@ One list from what two people listen to. Small faces show whose song it is. Best
 - Moving a row only by dragging.
 - One broken file that stops the whole list.
 - A welcome film that greets people who have followed for a year. Show them the newest instead.
+- An archive with only a date on each row. Nobody remembers when it was, they remember who and what about.
 
 ## Often used with it
 
-[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md)
+[Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-galleries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.json

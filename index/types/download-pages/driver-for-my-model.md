@@ -3,7 +3,7 @@
 
 Type the model or serial number of your device and get the one driver that fits it, first in line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Makers of printers, scanners, tills, cameras, sound cards and network devices
@@ -90,3 +90,4 @@ Field and Find in one row. The system menu and the Download button take the full
 - [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Find a form by number or need](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/find-a-form.md): Type a form number, an old number or what you want to do; fill it in online or take the PDF.

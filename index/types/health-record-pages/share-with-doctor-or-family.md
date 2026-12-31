@@ -3,7 +3,7 @@
 
 Choose who, which parts and until when; beside it you see exactly what they will see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records and health apps where patients see other clinics or have family who help.

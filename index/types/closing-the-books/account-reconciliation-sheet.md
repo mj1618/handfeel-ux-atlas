@@ -3,7 +3,7 @@
 
 List what a balance is made of until nothing is unexplained, then two people sign.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Balance sheet accounts at month or year end: prepaid costs, loans, wages owing, tax, stock.
@@ -83,5 +83,5 @@ The three figures stand under each other, the unexplained one last and largest. 
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
 - [Year-end closing checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/year-end-checklist.md): The steps before the year can close, in any order, with proof, a person and what is left.
 - Alternative to [Prepayments and accruals schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals/prepayments-and-accruals-schedule.md) in Repeating and spread journal entries: Costs down, months across. The next month is marked and posts with one button.
+- Alternative to [Currency revaluation](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/revalue-foreign-balances.md): Type the rate of the last day; each foreign balance shows its new worth and the gain or loss.
 - Alternative to [Consolidation worksheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/consolidation-worksheet.md) in Accounts for several companies: Accounts down, companies across, then eliminations and the group. Press a figure to see how it is made.
-- Alternative to [Intercompany matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/intercompany-matching.md) in Accounts for several companies: Invoices of one company beside the bills of the other. What differs is marked and fixed there.

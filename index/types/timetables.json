@@ -2,8 +2,8 @@
  "id": "timetables",
  "name": "Public timetables",
  "section": "marketing",
- "job": "Show the public when classes, films, services, prayers or buses are, this week and today.",
- "summary": "Week grid, today, filters, by class, film showtimes, services, prayers, bus times and departures near you.",
+ "job": "Show the public when classes, films, services, prayers, buses or hearings are, this week and today.",
+ "summary": "Week grid, today, filters, by class, film showtimes, services, prayers, bus times, departures near you, court hearings.",
  "usefulness": 41,
  "aka": [
   "class schedule",
@@ -28,7 +28,13 @@
   "next bus",
   "departure countdown",
   "tram times",
-  "train times"
+  "train times",
+  "court docket list",
+  "court calendar",
+  "cause list",
+  "court list",
+  "hearing list",
+  "daily court list"
  ],
  "tags": [
   "schedule",
@@ -46,7 +52,11 @@
   "tram",
   "train",
   "live",
-  "nearby"
+  "nearby",
+  "court",
+  "hearing",
+  "docket",
+  "queue"
  ],
  "decide": [
   {
@@ -93,6 +103,11 @@
    "if": "People stand somewhere and do not know the stop or the line",
    "use": "next-departures-near-me",
    "because": "It starts from their place and says when to leave."
+  },
+  {
+   "if": "Things are called one after the other in several rooms, as in a court",
+   "use": "hearings-today-by-room",
+   "because": "The order counts more than the clock: now, next, moved and put off stand under each room."
   }
  ],
  "compare": {
@@ -166,6 +181,13 @@
     "Yes, live, with delays",
     "Best: made for it",
     "High: live data, positions"
+   ],
+   "hearings-today-by-room": [
+    "When is it my turn, and where?",
+    "Up to 60 a day",
+    "Yes: moved, put off, late",
+    "Your case first, then rooms",
+    "High: live from each room"
    ]
   }
  },
@@ -187,7 +209,8 @@
   "Colours for ten kinds of classes with a legend: nobody learns it.",
   "Times that say nothing about the last bus, or that a holiday runs another service.",
   "A film time without its language or format. People find out at the door that it has subtitles.",
-  "A countdown to a bus nobody can reach any more. Take the walk to the stop into account."
+  "A countdown to a bus nobody can reach any more. Take the walk to the stop into account.",
+  "A list from yesterday evening that nobody changes during the day. Say as of when it is true."
  ],
  "usedIn": [
   "local-business-pages",
@@ -202,7 +225,8 @@
   "table-filters",
   "footers",
   "seat-maps",
-  "journey-planners"
+  "journey-planners",
+  "daily-operations-dashboards"
  ],
  "sources": [
   {
@@ -282,6 +306,46 @@
    "url": "https://citymapper.com/news/565/live-subway-times",
    "publisher": "Citymapper",
    "howUsed": "The Near tab shows the live departures of nearby stations.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Daily court calendar",
+   "url": "https://www.napa.courts.ca.gov/online-services/daily-court-calendar",
+   "publisher": "Superior Court of California, County of Napa",
+   "howUsed": "A searchable list of the day, renewed every 30 minutes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Case information",
+   "url": "https://www.ontariocourts.ca/scj/court-locations/find-my-case/",
+   "publisher": "Superior Court of Justice, Ontario",
+   "howUsed": "What a line holds: case name, time, room and reason.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "MND Court Schedule",
+   "url": "https://ecf.mnd.uscourts.gov/cgi-bin/CourtSchedWeb.pl",
+   "publisher": "U.S. District Court, District of Minnesota",
+   "howUsed": "Hearings by judge with time, case number and place, and a warning that they change.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Hearings and courtroom listing",
+   "url": "https://sanmateo.courts.ca.gov/zh-hans/node/479",
+   "publisher": "Superior Court of California, County of San Mateo",
+   "howUsed": "Confidential cases by number only, and room changes with the time of the update.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Court docket displays",
+   "url": "https://mvix.com/solutions/court-docket-displays",
+   "publisher": "Mvix",
+   "howUsed": "The same list on screens in the hall.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1378,6 +1442,124 @@
     697
    ],
    "previewPhone": "web/marketing/timetables/previews/departure-timetable-phone.jpg"
+  },
+  {
+   "id": "hearings-today-by-room",
+   "name": "Court hearings today by room",
+   "usefulness": 31,
+   "idea": "Cases stand in order under their room: now, next, moved or put off. Find your own by name.",
+   "bestFor": "Courts, tribunals and offices where people wait to be called in several rooms.",
+   "avoidWhen": "Times are fixed and kept. A plain list for the day is enough.",
+   "tradeoffs": {
+    "gains": [
+     "People see how many come before them, and when to be at the door",
+     "A moved case says where, in both rooms",
+     "The same page runs on the screen in the hall"
+    ],
+    "costs": [
+     "Somebody in each room must press “finished”",
+     "Names of people in public need a rule: some cases go by number only"
+    ]
+   },
+   "seenIn": [
+    "Napa County court: a searchable list of the day",
+    "Ontario Superior Court: case name, time, room and reason",
+    "Screens with the docket outside court rooms"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, date and “as of” with the time",
+     "Field: case number or name",
+     "Answer for your case: room, cases before you, likely time, when to be at the door",
+     "One column a room: judge, floor, how late it is",
+     "The case being heard, then those waiting in order",
+     "Finished cases behind one press"
+    ],
+    "flow": [
+     "Read your room, or write your name or number",
+     "The page shows your case with a frame, and an answer on top",
+     "Ask for a text message when you are next",
+     "Go to the door"
+    ],
+    "behaviour": [
+     "The list renews itself every minute and says when it last did",
+     "Likely times move with the delay of the room. They are called “about”",
+     "A moved case is struck through in the old room and stands in its place in the new one",
+     "Cases with children show the number only, also in the search",
+     "Two cases with the same name are both shown to choose from"
+    ],
+    "states": [
+     "Your case found",
+     "Two with that name",
+     "Moved to another room",
+     "Put off to another day",
+     "An hour later: the room is late",
+     "Not found, with whom to ring",
+     "Day over"
+    ],
+    "keyboard": [
+     "Tab: the field, your answer, then “Show finished” in each room",
+     "Enter takes the only match. With several, it moves to the first of them",
+     "Escape empties the field"
+    ],
+    "phone": "The field and your answer come first. Rooms stand below each other.",
+    "a11y": [
+     "Now, moved and put off are words, not only a line or a colour",
+     "Your answer is announced. The list is not, or it would talk all day",
+     "Each room is a region with its own heading"
+    ],
+    "copy": [
+     "“3 cases before you, about 11:50 am”",
+     "“Moved to Room 1”",
+     "“Put off to Wednesday 3 February”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The rooms without the field, on the wall of the hall."
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Your case only, and a message when you are next."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "A number or a name at the entrance, the room as the answer."
+    }
+   ],
+   "alternatives": [
+    "today-and-tomorrow",
+    "daily-operations-dashboards/waiting-now-dashboard",
+    "case-files/case-list-by-next-date"
+   ],
+   "states": [
+    "default",
+    "your-case",
+    "two-with-that-name",
+    "moved",
+    "put-off",
+    "an-hour-later",
+    "not-found",
+    "day-over"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/marketing/timetables/hearings-today-by-room.html",
+   "preview": "web/marketing/timetables/previews/hearings-today-by-room.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/marketing/timetables/previews/hearings-today-by-room-phone.jpg"
   }
  ],
  "created": "2026-12-31",

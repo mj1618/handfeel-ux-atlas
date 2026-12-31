@@ -3,7 +3,7 @@
 
 All videos of one maker: a short film for newcomers, the newest for followers, then rows by series.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teachers, shops and companies that publish again and again and want people to come back.
@@ -82,3 +82,4 @@ Follow in full width under the name. Rows are swiped, with the edge of the next 
 - [Video grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/video-grid.md): Large pictures with length and title. Press one and it plays over the page.
 - [Playlist with Play all](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/playlist-with-play-all.md): A named list with one button that plays it from first to last. Drag the rows to change the order.
 - [Profile header with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Alternative to [Talk and sermon archive](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/talks-by-series-and-speaker.md): Find one talk among years of them by series, speaker or passage, then hear, watch or read it.

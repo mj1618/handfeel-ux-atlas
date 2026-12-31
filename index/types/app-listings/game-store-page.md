@@ -87,4 +87,4 @@ Trailer, pictures to swipe, price and Buy, then editions below each other. When 
 - [App listing page with screenshots](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/app-listing-page.md): Icon, name and Install at the top, large pictures of the app under it, then reviews.
 - [Versions and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/versions-and-reviews.md): Pick a version to see what changed, if it works for you, and what people say about it.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md): Hear or watch something from a band or a new game, then buy it or be told when more comes.
+- [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md): Hear or watch something from a band, a game or a team, then buy it or be told when more comes.

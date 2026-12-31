@@ -3,7 +3,7 @@
 
 A three-part scale says whether today's price is low, typical or high for this thing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and flight pages where most people want the verdict and not the chart, and lists where it shrinks to one word
@@ -80,3 +80,4 @@ The same scale at full width. The pin never leaves the edge. In a list the scale
 - [Price history chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-history-chart.md): A line shows what it cost over a year, with the lowest price marked and an alert below.
 - [Car list with price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-list-with-price-check.md) in Vehicle listings: One car per row, and beside each price how far it is below or above similar cars.
 - [Price and sale price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/was-and-now.md) in Prices and sale badges: One plain price. In a sale the new price, the old one struck through, and the saving.
+- Alternative to [Scan a barcode, compare shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/scan-and-compare-shops.md): Hold the phone over the barcode and see what the same thing costs elsewhere, delivery included.

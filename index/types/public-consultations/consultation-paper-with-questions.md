@@ -3,7 +3,7 @@
 
 Read a short chapter, answer the question right after it, skip what you like, then check and send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with several separate decisions, and organisations that must answer point by point.
@@ -78,3 +78,4 @@ The contents become a button Chapters in the bar at the bottom. It opens a sheet
 
 - [Have your say page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/have-your-say-page.md): The plan in one picture, the last day in a box, and a short form below.
 - [One page in sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-page-in-sections.md) in Surveys: All questions on one page in groups, with the time it takes and how many are left.
+- Alternative to [Balance the public budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/balance-the-budget.md): Every service has a slider. Cut one or raise a tax, read what follows, until the money is enough.

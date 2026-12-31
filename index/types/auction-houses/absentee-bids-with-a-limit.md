@@ -3,7 +3,7 @@
 
 Write your highest bid beside each marked lot, say “only one of these”, and set a total limit.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Live sales on a working day, and buyers who want several lots but cannot pay for all.
@@ -79,6 +79,7 @@ The panel comes after the lists. Amount fields take the width beside the picture
 
 ## Also consider
 
-- [Sealed bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md) in Subscribe, offer, bid, name a price and ask on a product: You hand in one secret bid. All are opened together, and the highest wins.
+- [Sealed bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md) in Subscribe, sample, offer, bid, name a price and ask: You hand in one secret bid. All are opened together, and the highest wins.
 - [Live auction with video and bid button](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/live-auction-room.md): Watch the auctioneer on video. One big button always holds the next bid.
-- [My bids and offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md) in Subscribe, offer, bid, name a price and ask on a product: All your bids and offers on one page, sorted by what you have to do next.
+- [My bids and offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md) in Subscribe, sample, offer, bid, name a price and ask: All your bids and offers on one page, sorted by what you have to do next.
+- Alternative to [Property auction with legal papers and deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/home-with-legal-papers.md): Three things come before the first bid on a house: read the papers, show the money, leave a deposit.

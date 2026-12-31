@@ -75,6 +75,6 @@ Share and PDF come first, then the sheet over the full width without the level c
 ## Also consider
 
 - [Report card table](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/report-card-table.md): All subjects in one table with mark, change and effort; press a subject for the comment.
-- [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md): Find a student and see what the school must know about them.
+- [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md): Find a student, see what the school must know, give the class sign-ins and move everybody up a year.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.

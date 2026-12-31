@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drip and pump rate calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+body { --w: 1040px; }
+.two { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: start; margin-top: var(--sp-6); } .two > * { min-width: 0; }
+.in { display: grid; gap: var(--sp-5); } .in .ui-segment { display: flex; } .in .ui-segment button { flex: 1; min-width: 0; justify-content: center; } .in .ui-input { font-size: 20px; } .in .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.ans { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--sp-5) var(--sp-8); align-items: start; } .big { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: 20px; line-height: 28px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); } .big + .p { margin-top: 4px; }
+.nums { display: grid; gap: var(--sp-5); } .mid { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .mid small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.ch { display: block; width: 132px; height: 220px; } .ch .glass { fill: none; stroke: var(--line-field); stroke-width: 2; } .ch .liq { fill: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .ch .top { stroke: var(--line-field); fill: var(--surface-2); stroke-width: 2; } .ch .drop { fill: var(--primary); opacity: 0; } .ch .ring { fill: none; stroke: var(--primary); stroke-width: 2; opacity: 0; } .ch.is-flash .ring { opacity: 1; }
+.count { grid-column: 1 / -1; display: grid; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .tap { min-height: 64px; font-size: 16px; } .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; } .say .ui-icon { flex: none; margin-top: 1px; } .say.good .ui-icon { color: var(--good); } .say.warn .ui-icon { color: var(--warn); }
+.sum { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); line-height: 20px; } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .big { font-size: 44px; line-height: 48px; } .ans { grid-template-columns: minmax(0, 1fr) 92px; gap: var(--sp-5) var(--sp-3); } .ch { width: 92px; height: 153px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Drip for Rosa Delgado-Whitcombe</h1><p class="quiet">Sodium chloride 0.9%, into a vein</p>
+  <div class="two">
+    <form class="in" id="f" novalidate>
+      <div class="ui-field"><span class="ui-label" id="wl">Work out</span><span class="ui-segment" role="group" aria-labelledby="wl" id="what"><button type="button" aria-pressed="true" data-value="rate">Speed</button><button type="button" aria-pressed="false" data-value="time">Time</button><button type="button" aria-pressed="false" data-value="vol">Volume</button></span></div>
+      <div class="ui-field" id="fv"><label class="ui-label" for="v">Volume</label><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="v" inputmode="decimal" autocomplete="off" aria-describedby="e"><span class="ui-control__affix">mL</span></div></div>
+      <div class="ui-field" id="ft"><span class="ui-label" id="tl">Over</span><div class="pair" role="group" aria-labelledby="tl"><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="h" inputmode="numeric" autocomplete="off" aria-label="Hours"><span class="ui-control__affix">h</span></div><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="m" inputmode="numeric" autocomplete="off" aria-label="Minutes"><span class="ui-control__affix">min</span></div></div></div>
+      <div class="ui-field" id="fr" hidden><label class="ui-label" for="r">Speed</label><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="r" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">mL an hour</span></div></div>
+      <p class="ui-error" id="e" hidden></p>
+      <div class="ui-field"><span class="ui-label" id="sl">Drops in 1 mL</span><span class="ui-segment" role="group" aria-labelledby="sl" id="set"><button type="button" aria-pressed="false" data-value="10">10</button><button type="button" aria-pressed="false" data-value="15">15</button><button type="button" aria-pressed="true" data-value="20">20</button><button type="button" aria-pressed="false" data-value="60">60</button></span><p class="ui-help">Printed on the packet of the tubing.</p></div>
+    </form>
+    <section class="ans" aria-label="Result">
+      <div class="nums" id="out" role="status"></div>
+      <svg class="ch" id="ch" viewBox="0 0 132 220" aria-hidden="true"><path class="top" d="M46 4h40v22H46zM60 26h12v14H60z"/><path class="glass" d="M30 40h72v140q0 16-16 16H46q-16 0-16-16z"/><path class="liq" d="M31 136h70v44q0 15-15 15H46q-15 0-15-15z"/><path class="top" d="M60 196h12v20H60z"/><path class="drop" id="drop" d="M66 42c5 8 7 11 7 15a7 7 0 0 1-14 0c0-4 2-7 7-15z"/><ellipse class="ring" cx="66" cy="137" rx="22" ry="5"/></svg>
+      <div class="count" id="count"></div><dl class="sum" id="sum"></dl>
+    </section>
+  </div>
+  <p class="quiet" style="margin-top:var(--sp-8)">Example data, not medical advice. Drops a minute = volume × drops in 1 mL ÷ minutes, rounded to a whole drop, as in Nursing Skills (WisTech Open). When to say “a little slow” is made up.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, read = (id) => { const s = $(id).value.trim().replace(',', '.').replace(/(\d)\s(?=\d{3}\b)/g, '$1'); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? +s : s ? NaN : null; };
+const n1 = (n) => n.toLocaleString('en-AU', { maximumFractionDigits: 1 }), NOW = 14 * 60 + 40, FAST = 120;
+const clock = (t) => { const x = Math.round(t) % 1440, d = Math.floor(Math.round(t) / 1440); return `${Math.floor(x / 60) % 12 || 12}:${String(x % 60).padStart(2, '0')} ${x < 720 ? 'am' : 'pm'}${d ? d === 1 ? ' tomorrow' : ` in ${d} days` : ''}`; };
+const span = (min) => { const t = Math.round(min), h = Math.floor(t / 60), m = t % 60; return [h ? `${h} h` : '', m || !h ? `${m} min` : ''].filter(Boolean).join(' '); };
+let what = 'rate', set = 20, taps = [], res = null, beat = null;
+/* two of the three are typed, the third follows */
+function work() {
+  const v = read('v'), h = read('h'), m = read('m'), r = read('r'), t = h === null && m === null ? null : (h || 0) * 60 + (m || 0), need = { rate: [v, t], time: [v, r], vol: [t, r] }[what];
+  if (need.some((x) => Number.isNaN(x))) return { bad: 'Write numbers only, such as 1000 or 7.5.' }; if (need.some((x) => x === null)) return { none: true }; if (need.some((x) => !x)) return { bad: 'Zero cannot be right here.' };
+  const o = what === 'rate' ? { v, t, r: v / (t / 60) } : what === 'time' ? { v, r, t: v / r * 60 } : { t, r, v: r * t / 60 }; if (o.t > 4320) return { bad: `That is ${span(o.t)}. Check the numbers: one may have a zero too many or too few.` }; if (o.r > 2000) return { bad: `That is ${n1(o.r)} mL an hour. Check the volume and the time.` };
+  return { ...o, d: Math.round(o.r * set / 60) };
+}
+function draw() {
+  const o = res = work(), ok = !o.bad && !o.none; $('e').hidden = !o.bad; if (o.bad) $('e').innerHTML = `${ui.icon('alert', 'sm')}<span>${o.bad}</span>`; for (const i of ['v', 'h', 'm', 'r']) $(i).toggleAttribute('aria-invalid', false); if (o.bad) ['v', 'h', 'm', 'r'].filter((i) => Number.isNaN(read(i))).forEach((i) => $(i).setAttribute('aria-invalid', 'true'));
+  $('fv').hidden = what === 'vol'; $('ft').hidden = what === 'time'; $('fr').hidden = what === 'rate';
+  const drops = ok ? `<div><p class="${what === 'rate' ? 'big' : 'mid'}">${o.d} <small>drops a minute</small></p><p class="p ui-muted">${o.d >= 10 && o.d <= FAST ? `${Math.max(1, Math.round(o.d / 4))} in 15 seconds` : o.d > FAST ? 'Too fast to count. Use a pump.' : `One every ${Math.round(60 / Math.max(1, o.d))} seconds`}</p></div>` : '', pump = ok ? `<div><p class="mid">${n1(o.r)} <small>mL an hour on a pump</small></p></div>` : '', end = ok ? `<p class="p">Started now, it ends at <b class="ui-strong">${clock(NOW + o.t)}</b>.</p>` : '';
+  $('out').innerHTML = !ok ? `<div><p class="big">– <small>${{ rate: 'drops a minute', time: 'hours', vol: 'mL' }[what]}</small></p><p class="p ui-muted">${o.bad ? 'No answer until the numbers are checked.' : { rate: 'Type the volume and the time.', time: 'Type the volume and the speed.', vol: 'Type the time and the speed.' }[what]}</p></div>` : what === 'rate' ? drops + pump + end : what === 'time' ? `<div><p class="big">${span(o.t)}</p>${end}</div>${drops}` : `<div><p class="big">${n1(o.v)} <small>mL</small></p><p class="p">go in within ${span(o.t)}</p></div>${drops}`;
+  $('sum').hidden = !ok; if (ok) $('sum').innerHTML = `${what === 'rate' ? `<dt>${n1(o.v)} mL ÷ ${n1(o.t / 60)} h</dt><dd>${n1(o.r)} mL an hour</dd>` : what === 'time' ? `<dt>${n1(o.v)} mL ÷ ${n1(o.r)} mL an hour</dt><dd>${span(o.t)}</dd>` : `<dt>${n1(o.r)} mL an hour × ${n1(o.t / 60)} h</dt><dd>${n1(o.v)} mL</dd>`}<dt>${n1(o.r)} mL × ${set} drops ÷ 60 min</dt><dd>${(o.r * set / 60).toFixed(1)}, so ${o.d} drops</dd>`;
+  taps = []; tapped(); pace();
+}
+/* the person presses along with the real drip; the last eight presses give its speed */
+function tapped() {
+  const o = res, ok = o && o.d && o.d <= FAST; $('count').hidden = !ok; if (!ok) return; if (!$('tap')) $('count').innerHTML = '<div><h2 class="h2">Check the real drip</h2><p class="quiet">Press once for each drop you see fall.</p></div><button class="ui-btn ui-btn--xl ui-btn--block tap" type="button" id="tap">Drop</button><div id="said" role="status"></div>';
+  const n = taps.length; if (n < 6) { $('said').innerHTML = `<p class="say ui-muted">${n ? `${n} of 6 drops` : 'Six drops are enough.'}</p>`; return; }
+  const k = taps.slice(-8), rate = Math.round(60000 * (k.length - 1) / (k.at(-1) - k[0])), off = (rate - o.d) / o.d; $('said').innerHTML = `<p class="say ${Math.abs(off) <= .1 ? 'good' : 'warn'}">${ui.icon(Math.abs(off) <= .1 ? 'check-circle' : off < 0 ? 'arrow-up' : 'arrow-down')}<span><b>It runs at ${rate} a minute.</b> ${Math.abs(off) <= .1 ? 'That is right.' : `It should be ${o.d}. ${off < 0 ? 'Open the clamp a little.' : 'Close the clamp a little.'}`}</span></p>`;
+}
+$('count').addEventListener('pointerdown', (e) => { if (e.target.closest('#tap')) hit(); }); $('count').addEventListener('keydown', (e) => { if (e.target.id === 'tap' && !e.repeat && (e.key === ' ' || e.key === 'Enter')) hit(); });
+$('count').addEventListener('click', (e) => { if (e.target.closest('#tap') && !e.detail && performance.now() - (taps.at(-1) || 0) > 400) hit(); });
+const hit = () => { const t = performance.now(); if (taps.length && t - taps.at(-1) > 8000) taps = []; taps.push(t); tapped(); };
+/* one drop falls at the right moment; with reduced motion only the ring lights up */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function pace() { clearInterval(beat); $('ch').classList.remove('is-flash'); if (!res?.d || res.d > FAST) return; const one = () => { if (window.hf?.paused || document.hidden) return; const land = () => { $('ch').classList.add('is-flash'); setTimeout(() => $('ch').classList.remove('is-flash'), 130); }; if (calm.matches) return land(); const fall = Math.min(420, 45000 / res.d); $('drop').animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(78px)', opacity: 1 }], { duration: fall, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = land; }; one(); beat = setInterval(one, 60000 / res.d); }
+$('f').addEventListener('input', draw); $('f').onsubmit = (e) => { e.preventDefault(); $('tap')?.focus(); };
+/* going to another question keeps the numbers: what was worked out becomes what is typed */
+$('what').addEventListener('ui:change', (e) => { const o = res, plain = (x) => String(Math.round(x * 10) / 10); what = e.detail.value; if (o && !o.bad && !o.none) { $('v').value = plain(o.v); const t = Math.round(o.t); $('h').value = Math.floor(t / 60); $('m').value = t % 60; $('r').value = plain(o.r); } draw(); });
+$('set').addEventListener('ui:change', (e) => { set = +e.detail.value; draw(); });
+const press = (box, v) => $(box).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(v)));
+const put = (v, h, m, r) => { $('v').value = v; $('h').value = h; $('m').value = m; $('r').value = r; }; put('1000', '8', '0', '125');
+if (S === 'how-long') { what = 'time'; put('500', '', '', '80'); } if (S === 'how-much') { what = 'vol'; put('', '3', '30', '125'); } if (S === 'too-fast-to-count') { put('500', '4', '0', '125'); set = 60; } if (S === 'empty') put('', '', '', ''); if (S === 'wrong-number') put('1000', '80', '0', '');
+press('what', what); press('set', set); draw(); if (S === 'too-slow') { const t = performance.now(); taps = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => t - (7 - i) * 1760); tapped(); }
+</script>
+</body>
+</html>

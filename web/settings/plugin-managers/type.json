@@ -3,7 +3,7 @@
   "name": "Plugins, modules and beta features",
   "section": "settings",
   "job": "Turn parts of a product on and off, and know what each one changes.",
-  "summary": "Plugin list, updates, plugin settings, feature switches, dependencies and labs, side by side.",
+  "summary": "Plugin list, updates, repair or removal, plugin settings, feature switches, dependencies and labs, side by side.",
   "usefulness": 48,
   "aka": [
     "plugin manager",
@@ -26,7 +26,14 @@
     "beta features",
     "early access",
     "feature preview",
-    "experiments"
+    "experiments",
+    "uninstaller",
+    "uninstall a plugin",
+    "repair a plugin",
+    "repair or remove",
+    "keep my data on uninstall",
+    "modify, repair, remove",
+    "clean uninstall"
   ],
   "tags": [
     "plugins",
@@ -36,7 +43,9 @@
     "features",
     "toggle",
     "beta",
-    "updates"
+    "updates",
+    "uninstall",
+    "repair"
   ],
   "decide": [
     {
@@ -73,6 +82,11 @@
       "if": "You want people to try something unfinished",
       "use": "beta-features",
       "because": "They choose it, know the gaps, tell you what is wrong, and can go back."
+    },
+    {
+      "if": "A plugin or program has data that somebody may want back, or it is broken",
+      "use": "remove-and-choose-what-stays",
+      "because": "Repair stands beside Remove, each kind of data gets its own tick, and the end says what is still there."
     }
   ],
   "compare": {
@@ -140,6 +154,14 @@
         "Who gets it",
         "Good",
         "Medium"
+      ],
+      "remove-and-choose-what-stays": [
+        "One kind of data",
+        "One plugin",
+        "Before, and again after",
+        "What stays, by tick",
+        "Good",
+        "High: must find everything"
       ]
     }
   },
@@ -179,7 +201,8 @@
     "toasts",
     "confirmations",
     "plan-pickers",
-    "experiments-rollouts"
+    "experiments-rollouts",
+    "offboarding"
   ],
   "sources": [
     {
@@ -244,6 +267,22 @@
       "publisher": "HubSpot",
       "howUsed": "An administrator joins a beta alone or for the entire account, and can change that later. Basis for “Turn on for others”.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Repair apps and programs in Windows",
+      "url": "https://support.microsoft.com/en-us/windows/repair-apps-and-programs-in-windows-e90eefe4-d0a2-7c1b-dd59-949a9030f317",
+      "publisher": "Microsoft",
+      "howUsed": "Repair, change and reset beside each other for one program. Basis for the three choices in remove-and-choose-what-stays.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Uninstall apps on your Mac",
+      "url": "https://support.apple.com/en-us/102610",
+      "publisher": "Apple",
+      "howUsed": "Documents made with an app stay when it goes, and leftovers go only with the maker’s own uninstaller. Reason for the list of what is still there.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -991,6 +1030,119 @@
         "commerce",
         "content",
         "logistics"
+      ]
+    },
+    {
+      "id": "remove-and-choose-what-stays",
+      "name": "Uninstall or repair, and keep your data",
+      "usefulness": 39,
+      "idea": "Choose repair, change or remove, tick the data you want to keep, and see at the end what is left.",
+      "bestFor": "Plugins and programs that hold something of value: reviews, records, photos, long settings.",
+      "avoidWhen": "The plugin keeps nothing. Then Remove with Undo in the list is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody loses reviews or records by accident",
+          "Repair is found before people remove",
+          "Leftovers are named and can be deleted later"
+        ],
+        "costs": [
+          "A whole page where one press might do",
+          "You have to know every place the plugin wrote to",
+          "Kept data needs a home without the plugin"
+        ]
+      },
+      "seenIn": [
+        "Windows (repair, change, uninstall)",
+        "Desktop installers with a maintenance mode"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"Repair or remove Review Stars\", with version, maker and size",
+          "Three choices in one list, each with a sentence: Repair, Change what is installed, Remove",
+          "For Remove: a list \"Tick what you want to keep\". Each row: tick, what it is, why it matters, and at the end \"Stays\" or \"Deleted\"",
+          "A sentence with the sum: \"2.5 MB stays in your shop, for as long as you like\"",
+          "The button with the name of the act, and \"Leave it as it is\"",
+          "The end: \"Still in your shop\", one row for each thing kept or left over, the question why, Back to plugins, Put it back"
+        ],
+        "flow": [
+          "Come from the menu of the plugin in the list. Remove is chosen when you pressed Remove there, Repair when it had failed",
+          "Tick or untick. The word at the end of the row and the sentence below change at once",
+          "Press \"Remove Review Stars\": four steps with a mark for each. Cancel works during the first step only",
+          "The end lists what you kept, with Delete, and what could not be removed, with the reason and \"Take it out\"",
+          "Say why, if you like: one press, nothing to type"
+        ],
+        "behaviour": [
+          "What cannot be made again is ticked from the start (reviews, settings). What exists elsewhere or is only a log is not",
+          "With nothing ticked the sentence turns bold: \"Nothing stays. 318 reviews are deleted, and nobody can get them back.\"",
+          "Repair touches no data and says so. The end of a repair offers \"Still not right? Remove it\"",
+          "Change shows the parts with ticks. Taking off a part keeps its settings",
+          "Something a person changed by hand is never deleted without asking: it is listed as left over",
+          "Kept data is found again when the plugin is added again",
+          "Delete at the end has an Undo of 10 seconds",
+          "The question why comes after the work, never before it, and is sent without a name"
+        ],
+        "states": [
+          "default: Remove, two of four ticked",
+          "repair: Repair chosen",
+          "change-parts: three parts with ticks",
+          "keep-nothing: no tick, with the warning",
+          "removing: second of four steps",
+          "removed: what is still there, and why",
+          "repaired: done, with a way on to Remove"
+        ],
+        "keyboard": [
+          "Arrow keys: choose among the three",
+          "Tab, Space: ticks",
+          "After the last step the focus goes to the title of the result"
+        ],
+        "phone": "The same order in one column. \"Stays\" and \"Deleted\" stand under each row, buttons are as wide as the screen.",
+        "a11y": [
+          "A radio group, then real check boxes whose label is the whole row",
+          "The sum is a status",
+          "Stays and Deleted are words, not only colours"
+        ],
+        "copy": [
+          "Tick means keep, everywhere. Never mix \"keep\" and \"delete\" ticks",
+          "Name the thing in the button",
+          "\"Put it back\", not \"Reinstall\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Hold the app, then two choices: take it off and keep its data, or delete both"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A window of the installer with the same three choices"
+        }
+      ],
+      "alternatives": [
+        "plugin-managers/installed-plugins-list",
+        "remote-device-management/installed-apps",
+        "remote-device-management/reset-or-erase"
+      ],
+      "states": [
+        "default",
+        "repair",
+        "change-parts",
+        "keep-nothing",
+        "removing",
+        "removed",
+        "repaired"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

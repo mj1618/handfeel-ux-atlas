@@ -3,7 +3,7 @@
 
 The flow splits into columns, one per rule, and the last one takes everything else.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to four ways with a few steps each, for people who set up automations now and then.
@@ -88,3 +88,4 @@ One path at a time under tabs: Path 1, Path 2, Otherwise. A tick marks the tab t
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - Alternative to [What to do when a step fails](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/when-this-step-fails.md): Set for each step: try again and how often, then stop, go on without it, or take a path of its own.
 - Alternative to [Turn off one step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/turn-off-one-step.md): A switch on each step. Off means grey, the work passes it by, and later steps say what they miss.
+- Alternative to [Do the same for each item (loop)](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/do-the-same-for-each.md): A frame around some steps: they run once for every item in a list.

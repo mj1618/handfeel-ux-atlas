@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Most and least important</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .full { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .top { display: flex; align-items: center; gap: 16px; padding: 14px 24px; } .top b { flex: none; } .top .ui-progress { flex: 1; } .top span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage { width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 24px; align-self: center; display: grid; gap: 20px; min-width: 0; } h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } h1:focus { outline: 0; } .stage > div > p { margin-top: 6px; }
+  .set { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .row, .heads { display: grid; grid-template-columns: 120px minmax(0, 1fr) 120px; align-items: stretch; } .heads { font-weight: var(--fw-strong); text-align: center; line-height: 20px; }
+  .row { min-height: 64px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; } .row > span { display: grid; place-content: center; padding: 8px 12px; text-align: center; font-size: 18px; line-height: 24px; overflow-wrap: anywhere; }
+  .pick { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-weight: var(--fw-medium); min-width: 0; } .pick:first-child { border-right: 1px solid var(--line); } .pick:last-child { border-left: 1px solid var(--line); } .pick input { margin: 0; } .pick em { font-style: normal; display: none; } @media (hover: hover) { .pick:hover { background: var(--wash-1); } } .pick:has(:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); } .pick:has(:checked) em { display: inline; }
+  .row.is-most { border-color: var(--accent); background: var(--wash-accent); } .row.is-least { background: var(--surface-2); border-color: var(--text-muted); }
+  .bad:empty { display: none; } .bot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); min-height: 40px; }
+  .mine { list-style: none; margin: 0; padding: 0; } .mine li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); } .mine i { font-style: normal; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .mine li:nth-child(-n+3) { font-weight: var(--fw-strong); }
+  .all { border-collapse: collapse; width: 100%; } .all th { text-align: left; font-weight: var(--fw-regular); padding: 9px 12px 9px 0; } .all thead th { font-size: var(--fs-13); color: var(--text-muted); } .all td, .all .r { text-align: right; font-variant-numeric: tabular-nums; } .all tbody tr { border-top: 1px solid var(--line); } .all .b { width: 44%; padding: 0 12px; } .bar { display: grid; grid-template-columns: 1fr 1fr; height: 18px; } .bar i { display: block; height: 100%; } .bar i:first-child { justify-self: end; background: color-mix(in oklab, var(--text) 38%, var(--surface)); } .bar i:last-child { background: var(--accent); border-left: 1px solid var(--text); }
+  .ui-row { gap: 12px; }
+  @media (max-width: 640px) { .top, .bot { padding-inline: 16px; } .stage { padding: 16px; align-self: start; } h1 { font-size: 22px; line-height: 28px; } .row, .heads { grid-template-columns: 64px minmax(0, 1fr) 64px; } .row > span { font-size: 16px; line-height: 22px; padding-inline: 8px; } .row { min-height: 72px; } .pick { flex-direction: column; gap: 2px; font-size: var(--fs-13); } .bot .ui-btn { min-height: 48px; } .bot .ui-btn--primary { flex: 1; } .all .b { width: 32%; } .all .w { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="full"><header class="top"><b>Harrow Office</b><progress class="ui-progress" id="bar" max="6" aria-label="Progress"></progress><span class="ui-small ui-muted" id="n"></span></header><section class="stage" id="stage"></section><footer class="bot" id="bot"><button class="ui-btn" type="button" id="prev"><i data-ui-icon="arrow-left"></i>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="next">Next</button></footer></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id);
+const T = ['Delivery the next day', 'Low prices', 'A large range', 'Ordering the same again quickly', 'One invoice a month', 'Help from a person by phone', 'Free returns', 'Less packaging'];
+/* Eight things, six sets of four. Each comes three times, and no two come together more than twice (the faces of a cube) */
+const SETS = [[0, 5, 2, 7], [1, 4, 3, 6], [0, 4, 1, 5], [2, 6, 3, 7], [3, 0, 6, 5], [7, 1, 2, 4]];
+const EVERY = [[0, 41, 8], [3, 33, 9], [1, 35, 14], [4, 24, 17], [5, 22, 20], [6, 17, 24], [2, 14, 31], [7, 12, 38]];
+let a, at, view, warn;
+const YOU = [[0, 7], [3, 1], [0, 5], [3, 2], [0, 5], [4, 7]];
+/* Order: how often most, less how often least. A tie goes to the one that won when both stood in one set */
+function order() { const s = T.map((_, i) => a.reduce((n, [m, l]) => n + (m === i) - (l === i), 0)); const beat = (x, y) => a.reduce((n, [m, l], k) => SETS[k].includes(x) && SETS[k].includes(y) ? n + ((m === x || l === y) - (m === y || l === x)) : n, 0); return T.map((_, i) => i).sort((x, y) => s[y] - s[x] || beat(y, x)).reduce((o, i, k, l) => { const p = l[k - 1]; o.push([i, k && s[p] === s[i] && !beat(p, i) ? o[k - 1][1] : k + 1]); return o; }, []); }
+function draw(focus = true) {
+  const st = $('stage'); $('bar').value = view === 'ask' ? at : 6; $('n').textContent = view === 'ask' ? `Set ${at + 1} of 6` : view === 'mine' ? 'Your order' : 'Sent'; $('bot').style.display = view === 'ask' || view === 'mine' ? '' : 'none'; $('prev').style.visibility = view === 'ask' && !at ? 'hidden' : ''; $('next').textContent = view === 'mine' ? 'Send my answers' : 'Next';
+  if (view === 'ask') {
+    const [m, l] = a[at];
+    st.innerHTML = `<div><h1 id="q" tabindex="-1">Which matters most to you when you order, and which least?</h1><p class="ui-muted">${at ? 'The same things come back with others beside them. That is how the order is found.' : 'Six short sets of four. Choose one on the left and one on the right.'}</p></div><div class="set"><div class="heads" aria-hidden="true"><span>Most</span><span></span><span>Least</span></div>${SETS[at].map((i) => `<div class="row" data-i="${i}"><label class="pick"><input class="ui-radio" type="radio" name="most" value="${i}" ${m === i ? 'checked' : ''} aria-label="Most: ${T[i]}"><em aria-hidden="true">Most</em></label><span>${T[i]}</span><label class="pick"><input class="ui-radio" type="radio" name="least" value="${i}" ${l === i ? 'checked' : ''} aria-label="Least: ${T[i]}"><em aria-hidden="true">Least</em></label></div>`).join('')}</div><p class="ui-error bad" id="bad" role="alert"></p>`; paint(); }
+  if (view === 'mine') st.innerHTML = `<div><h1 id="q" tabindex="-1">This is what matters to you</h1><p class="ui-muted">Worked out from your six sets. Does it look wrong? Go back and change a set.</p></div><ol class="mine">${order().map(([i, n]) => `<li><i>${n}</i><span>${T[i]}</span></li>`).join('')}</ol>`;
+  if (view === 'sent') st.innerHTML = '<div><h1 id="q" tabindex="-1">Thank you, your answers have arrived</h1><p>We work on the first three of the list everybody made. You hear on Monday 1 February what changes.</p></div><div class="ui-row"><button class="ui-btn" type="button" data-to="all">See what everybody said</button></div>';
+  if (view === 'all') st.innerHTML = `<div><h1 id="q" tabindex="-1">What matters to 148 customers</h1><p class="ui-muted">How often each thing was chosen as most or least important, when it was shown.</p></div><table class="all"><thead><tr><th scope="col">In order</th><th scope="col" class="r w">Least</th><th scope="col" class="b" aria-hidden="true"></th><th scope="col" class="r">Most</th></tr></thead><tbody>${EVERY.map(([i, m, l]) => `<tr><th scope="row">${T[i]}</th><td class="w">${l}%</td><td class="b" aria-hidden="true"><span class="bar"><i style="width:${l * 2}%"></i><i style="width:${m * 2}%"></i></span></td><td>${m}%</td></tr>`).join('')}</tbody></table>`;
+  if (focus) { $('q').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('stage'), 350); }
+}
+function paint() { const [m, l] = a[at]; document.querySelectorAll('.row').forEach((r) => { r.classList.toggle('is-most', +r.dataset.i === m); r.classList.toggle('is-least', +r.dataset.i === l); }); const none = [m, l].filter((x) => x === null).length, t = !warn || !none ? '' : none === 2 ? 'Choose one on the left and one on the right.' : m === null ? 'Choose the most important one as well.' : 'Choose the least important one as well.'; if ($('bad').textContent !== t) $('bad').innerHTML = t ? ui.icon('alert', 'sm') + `<span>${t}</span>` : ''; }
+$('stage').addEventListener('change', (e) => { const i = +e.target.value, k = e.target.name === 'most' ? 0 : 1; a[at][k] = i; if (a[at][1 - k] === i) { a[at][1 - k] = null; document.querySelector(`[name="${k ? 'most' : 'least'}"][value="${i}"]`).checked = false; } paint(); });
+$('stage').addEventListener('click', (e) => { if (e.target.closest('[data-to]')) { view = 'all'; draw(); } });
+/* Up and down stay in one column, left and right change the column on the same line */
+$('stage').addEventListener('keydown', (e) => { if (e.target.type !== 'radio') return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.target.closest('.row').querySelector(`[name="${e.key === 'ArrowLeft' ? 'most' : 'least'}"]`).focus(); } if (e.key === 'Enter') { e.preventDefault(); $('next').click(); } });
+$('next').onclick = () => { if (view === 'mine') { view = 'sent'; return draw(); } if (a[at].includes(null)) { warn = true; paint(); const k = a[at][0] === null ? 'most' : 'least'; document.querySelector(`[name="${k}"]`).focus(); return; } warn = false; if (at < 5) at++; else view = 'mine'; draw(); };
+$('prev').onclick = () => { warn = false; if (view === 'mine') view = 'ask'; else at--; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; a = SETS.map(() => [null, null]); at = 0; view = 'ask'; warn = false; if (s === 'default') { a[0] = [0, 7]; } if (s === 'one-missing') { a[0] = [0, 7]; a[1] = [3, null]; at = 1; warn = true; } if (['your-order', 'sent', 'everybody'].includes(s)) { a = YOU.map((x) => [...x]); at = 5; view = { 'your-order': 'mine', sent: 'sent', everybody: 'all' }[s]; } draw(false); });
+</script>
+</body>
+</html>

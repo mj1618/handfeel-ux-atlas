@@ -4,7 +4,7 @@
 Give money, time, goods or a name, once or often, and trust where it goes.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: donation form, donate page, donate button, give money, fundraising page, charity page, ways to give, get involved, appeal page, crowdfunding page, membership join form, become a member, club registration, season registration, monthly giving, petition, petition page, sign a petition, petition form, signature progress, citizens' initiative, activism page, volunteer page, volunteer sign-up, volunteer roles, volunteering opportunities, one-off volunteering, tip jar, tip a creator, buy me a coffee, creator support, support the author.
+12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: donation form, donate page, donate button, give money, fundraising page, charity page, ways to give, get involved, appeal page, crowdfunding page, membership join form, become a member, club registration, season registration, monthly giving, petition, petition page, sign a petition, petition form, signature progress, citizens' initiative, activism page, volunteer page, volunteer sign-up, volunteer roles, volunteering opportunities, one-off volunteering, tip jar, tip a creator, buy me a coffee, creator support, support the author, sponsor a child, child sponsorship, sponsorship, adopt an animal, sponsor a dog, giving statement, tax receipt, year-end tax letter, donation summary for tax, gift receipt, donation receipt, annual giving statement, tribute gift, memorial donation, in lieu of flowers, gift in honour, in memory donation, donate in honor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want a decision, and need many names more than money: **Petition page** (`sign-a-petition`). Signing takes three fields, and everybody who signed is asked to bring one more.
 - If you look for helpers, and most of them have little time: **Volunteer roles by the time you have** (`roles-by-time-you-have`). Time is the first thing people know about themselves. It leaves them four jobs instead of twelve.
 - If one person gives work away, and readers want to say thanks: **Tip a maker** (`tip-a-maker`). A small sum stands beside the work itself, with room for a few words. No cause, goal or account is needed.
+- If a regular gift should go to one child, animal or place: **Sponsor one child or animal** (`sponsor-one-child-or-animal`). People stay for years when somebody writes back. Only if you can really send the news.
+- If donors ask for their receipts when the tax year ends: **Yearly giving statement for tax** (`yearly-giving-statement`). All gifts of the year, what counts and one paper stand together, so nobody has to ring the office.
+- If many gifts come in memory of somebody, or in place of flowers or a present: **Gift in memory or in honour** (`gift-in-memory`). It asks for the name first and shows the card the family gets. The sum stays off it.
 
 ## Compare
 
@@ -32,6 +35,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tip a maker | A small sum | Short: one card | No: it is a thank-you | Good: three monthly levels | Low: three sums, three levels |
 | Volunteer roles by the time you have | How much time you have | Medium: three times, then jobs | As what you do there | None: hours, not money | High: dates and places change |
 | Family sign-up for a season | Who is coming | Medium: one card per person | No: it buys places | Comes back every season | High: classes, ages, places |
+| Yearly giving statement for tax | Nothing: the last year is open | Medium: paper first, then the list | By purpose, for the year | No, it comes after the gift | High: every gift, name and rule |
+| Gift in memory or in honour | In whose name | Long: name, card, who, sum | No, the card stands in front | No, mostly one gift | Low: card pictures, now and then |
+| Sponsor one child or animal | Who, or “choose for me” | Medium: cards, profile, short form | Best: letters from the one you help | Best: every month, for years | High: letters and photos all year |
 
 ## Options
 
@@ -80,6 +86,21 @@ Say an hour, a day or every week, and see the jobs that fit, each with its own s
 Add each person first, then tick what each one does. The family price adds up beside it. Best for: Sports clubs, holiday programmes, music schools and swimming lessons that parents book. Avoid when: Everybody gets the same thing, or adults sign up alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/family-season-sign-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/family-season-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/family-season-sign-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/family-season-sign-up.html)
 
+### 10. Yearly giving statement for tax (`yearly-giving-statement`)
+
+All gifts of a year with what counts for tax, and one paper to download or send again. Best for: Charities, churches and clubs whose donors need a receipt for their tax. Avoid when: Gifts are single and small. The receipt in the thank-you email is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/yearly-giving-statement.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/yearly-giving-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/yearly-giving-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/yearly-giving-statement.html)
+
+### 11. Gift in memory or in honour (`gift-in-memory`)
+
+Say who the gift is for and who should be told, and see the card with your words. Best for: Hospices, hospitals, churches and any charity named in death notices or on wedding invitations. Avoid when: Such gifts are rare. A tick in the normal donation form does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/gift-in-memory.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/gift-in-memory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/gift-in-memory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/gift-in-memory.html)
+
+### 12. Sponsor one child or animal (`sponsor-one-child-or-animal`)
+
+Choose one child, animal or place, pay each month, and get letters on a page of its own. Best for: Charities, animal homes, farms and museums that can send news about one of many. Avoid when: The money goes into one pot and you cannot write about one. Say so, and ask for a monthly gift.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/sponsor-one-child-or-animal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/sponsor-one-child-or-animal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/previews/sponsor-one-child-or-animal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/ways-to-give/sponsor-one-child-or-animal.html)
+
 ## Pitfalls
 
 - Monthly is chosen before the person looks. They find out from the bank and ask for the money back. Start with Once, and write "every month" in the button.
@@ -93,6 +114,8 @@ Add each person first, then tick what each one does. The family price adds up be
 - The site says "donate goods", but not which. People carry a sofa to the door. Say what you do not take, and who does.
 - A family finds out at the end that a class is full or for older children. Show only what fits, with the places left.
 - A petition that counts names before they are confirmed, or a goal that moves up each time it is near.
+- A child shown with family name, village or school. First name and region are enough.
+- A statement that adds up everything, also the dinner ticket. Show what counts, and why the rest does not.
 
 ## Often used with it
 

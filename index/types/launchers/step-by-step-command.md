@@ -3,7 +3,7 @@
 
 Pick a command, and the same box asks for each detail in turn.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in.

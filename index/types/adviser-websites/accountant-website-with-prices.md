@@ -3,7 +3,7 @@
 
 Say what you run, your sales and your staff; three monthly prices change at once and one fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, bookkeepers and payroll offices with a monthly price

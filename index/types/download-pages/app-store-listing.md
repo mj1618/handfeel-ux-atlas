@@ -3,7 +3,7 @@
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every phone app: this is where people decide

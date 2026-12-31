@@ -3,7 +3,7 @@
 
 One run from top to bottom, opened at the step that failed, with the field to repair it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding out why one run failed or did something odd, and mending a single wrong value.
@@ -94,5 +94,6 @@ One column: steps first, facts last. The time stands under the result. The repai
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Replay on the canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/replay-on-the-canvas.md): The drawn flow lights up step by step, with the number of items on each line.
 - Alternative to [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md) in Logs, errors and traces: The output of one run, folded into its steps. The step that failed is already open.
 - Alternative to [What to do when a step fails](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/when-this-step-fails.md) in Steps inside an automation: Set for each step: try again and how often, then stop, go on without it, or take a path of its own.

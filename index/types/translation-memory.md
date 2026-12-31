@@ -4,7 +4,7 @@
 Translate a text so that words and sentences come out the same as last time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: translation memory, TM panel, fuzzy matches, term base, termbase, terminology panel, translation glossary, CAT tool, translation editor, pre-translate, auto-translate from memory, concordance search, forbidden terms, untranslatable terms, do not translate list, localisation editor.
+7 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: translation memory, TM panel, fuzzy matches, term base, termbase, terminology panel, translation glossary, CAT tool, translation editor, pre-translate, auto-translate from memory, concordance search, forbidden terms, untranslatable terms, do not translate list, localisation editor, match analysis, cost estimate, translation quote, translation cost report, word count, weighted words, translation analysis, weighted word count, fuzzy match rates, net rate scheme.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a finished text has to be checked for wrong words: **Terms marked in the text** (`terms-marked-in-the-text`). Every wrong or missing word is seen in the whole text.
 - If no sentence is similar, and you wonder about one word: **Search earlier translations** (`search-earlier-translations`). It shows each way the word was translated, and how often.
 - If translators meet new words that others will need too: **Propose a term** (`propose-a-term`). Two fields where the word stands, and one person decides.
+- If somebody asks what a translation will cost, or how long it takes: **Word count and cost of a translation** (`words-and-cost-of-a-job`). It counts what is new and what is already there, before anybody starts.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Terms panel beside the text | Single words | While writing each sentence | Low | A list of agreed terms | Good, terms under the field |
 | Translation memory matches | Whole sentences | While writing each sentence | Old mistakes come back | Earlier translations | Good, matches under the field |
+| Word count and cost of a translation | The quote and the plan | Before the job, and after | Similar is not always quicker | Earlier translations and prices | Good for looking |
 | Fill in by itself above a limit | Whole texts | Once, before you start | Similar is taken for the same | Many earlier translations | Fair: long list |
 | Terms marked in the text | Single words, whole text | While writing and checking | Low | A list of agreed terms | Good, one column |
 | Search earlier translations | A word or part of a sentence | When you ask | Low | Earlier translations | Good |
@@ -39,22 +41,27 @@ The agreed words for this sentence stand beside the field; press one to put it i
 Similar sentences from before, with how close they are and which words differ. Best for: Help pages, manuals, contracts and product texts that change from version to version. Avoid when: Texts that are new each time, such as advertising or stories.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/translation-memory-matches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/translation-memory-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/translation-memory-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/translation-memory-matches.html)
 
-### 3. Fill in by itself above a limit (`fill-in-from-translation-memory`)
+### 3. Word count and cost of a translation (`words-and-cost-of-a-job`)
+
+Words sorted into new, similar and repeated, each with its price, and one total for the quote. Best for: Offices and freelancers who quote for a translation, and teams who want to know what the next version will cost. Avoid when: Short texts at a fixed price, or a flat price per page. Then a word count is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/words-and-cost-of-a-job.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/words-and-cost-of-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/words-and-cost-of-a-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/words-and-cost-of-a-job.html)
+
+### 4. Fill in by itself above a limit (`fill-in-from-translation-memory`)
 
 Set how close a sentence must be, see what that fills in, then check only the similar ones. Best for: New versions of long texts, where most sentences were translated before. Avoid when: Little was translated before, or each sentence needs its own voice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/fill-in-from-translation-memory.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/fill-in-from-translation-memory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/fill-in-from-translation-memory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/fill-in-from-translation-memory.html)
 
-### 4. Terms marked in the text (`terms-marked-in-the-text`)
+### 5. Terms marked in the text (`terms-marked-in-the-text`)
 
 Terms are underlined in the original; wrong words are marked in your translation. Best for: Checking a whole text, or translators who want no panel beside it. Avoid when: Texts full of terms. Too many marks, and nobody sees the wrong one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/terms-marked-in-the-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/terms-marked-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/terms-marked-in-the-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/terms-marked-in-the-text.html)
 
-### 5. Search earlier translations (`search-earlier-translations`)
+### 6. Search earlier translations (`search-earlier-translations`)
 
 Press a word in the sentence and see each way it was translated before, and how often. Best for: Words with several meanings, and sentences nothing similar exists for. Avoid when: Every word that matters is in the list of terms already.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/search-earlier-translations.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/search-earlier-translations.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/search-earlier-translations-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/search-earlier-translations.html)
 
-### 6. Propose a term (`propose-a-term`)
+### 7. Propose a term (`propose-a-term`)
 
 Mark a word in the text, say how it should be translated, and send it to the person who decides. Best for: Teams with several translators and one person who looks after the words. Avoid when: One translator only. Add the term directly then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/propose-a-term.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/propose-a-term.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/previews/propose-a-term-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translation-memory/propose-a-term.html)
@@ -71,9 +78,11 @@ Mark a word in the text, say how it should be translated, and send it to the per
 - 100% taken as right: the same words can mean something else on another page.
 - Terms that anybody can add and nobody checks.
 - Marks behind a text field that slip out of line with the words, because padding or font differ by a pixel.
+- A total that is not the sum of the lines shown. Round each line first.
+- One price for “similar” without saying what similar means. Show a sentence of each kind.
 
 ## Often used with it
 
-[Translated pages and texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Translators](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md), [Glossary pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Translating the texts of an app or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation.md)
+[Translated pages and texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Translators](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md), [Glossary pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Translating the texts of an app or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-and-website-translation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=translation-memory. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.json

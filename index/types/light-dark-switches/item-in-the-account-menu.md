@@ -3,7 +3,7 @@
 
 Press your picture and choose light, dark or same as device in the menu.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with an account and a full top bar: CRM, accounting, shop admin, help desk.

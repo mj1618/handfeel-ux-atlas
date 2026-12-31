@@ -3,7 +3,7 @@
 
 One device with a live picture, and beside it Lock, Find, Restart and Erase in plain words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One device is lost, stuck or left behind, and you know which
@@ -81,3 +81,4 @@ Picture on top, rows with their buttons below. Battery and the like are left out
 - [Device inventory](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/device-inventory.md) in Company devices and access rules: A table of every company device with its user, state and last contact, problems on top.
 - [Bulk device actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/bulk-device-actions.md): Tick many devices, choose one action, then see for each whether it worked.
 - Alternative to [Reset or erase a device](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/reset-or-erase.md): Three plain choices, and below them what stays and what is deleted.
+- Alternative to [Phone numbers and SIM cards of staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/numbers-and-sim-cards.md): Every number with its person, plan, data and SIM in a row. Unused ones stand on top.

@@ -3,7 +3,7 @@
 
 A short form; beside it the days it costs, what is left, and who else is away.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product.

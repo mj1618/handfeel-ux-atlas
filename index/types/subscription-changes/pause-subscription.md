@@ -77,6 +77,7 @@ One column: lengths, buttons, then what happens. The question before paying is a
 - phone: The same page, with the lengths as large rows and the button fixed at the bottom.
 - desktop: Opens the web page of the account. Money is changed in one place only.
 - tv: "Pause membership" in the account menu with 1, 2 or 3 months. The rest by QR code on the phone.
+- Equivalent to [Pool and tree care by regular visits](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/care-plan-by-visits.md) in Websites for local trades: Choose how often they come, see each visit of the year, and pay one price a month.
 
 ## Also consider
 

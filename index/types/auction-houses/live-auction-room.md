@@ -3,7 +3,7 @@
 
 Watch the auctioneer on video. One big button always holds the next bid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales with an auctioneer, where people in the room, on the phone and online bid together.

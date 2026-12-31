@@ -3,7 +3,7 @@
  "name": "Terms and earlier translations",
  "section": "files-content",
  "job": "Translate a text so that words and sentences come out the same as last time.",
- "summary": "Terms beside the text or marked in it, matches with percent, fill in by itself, propose a term, search.",
+ "summary": "Terms, matches with percent, fill in by itself, propose a term, search, and what a job costs.",
  "usefulness": 25,
  "aka": [
   "translation memory",
@@ -21,7 +21,17 @@
   "forbidden terms",
   "untranslatable terms",
   "do not translate list",
-  "localisation editor"
+  "localisation editor",
+  "match analysis",
+  "cost estimate",
+  "translation quote",
+  "translation cost report",
+  "word count",
+  "weighted words",
+  "translation analysis",
+  "weighted word count",
+  "fuzzy match rates",
+  "net rate scheme"
  ],
  "tags": [
   "translation",
@@ -29,7 +39,10 @@
   "terms",
   "glossary",
   "consistency",
-  "editor"
+  "editor",
+  "cost",
+  "quote",
+  "word count"
  ],
  "decide": [
   {
@@ -61,6 +74,11 @@
    "if": "Translators meet new words that others will need too",
    "use": "propose-a-term",
    "because": "Two fields where the word stands, and one person decides."
+  },
+  {
+   "if": "Somebody asks what a translation will cost, or how long it takes",
+   "use": "words-and-cost-of-a-job",
+   "because": "It counts what is new and what is already there, before anybody starts."
   }
  ],
  "compare": {
@@ -113,6 +131,13 @@
     "Same word twice",
     "Somebody who decides",
     "Good, form in a sheet"
+   ],
+   "words-and-cost-of-a-job": [
+    "The quote and the plan",
+    "Before the job, and after",
+    "Similar is not always quicker",
+    "Earlier translations and prices",
+    "Good for looking"
    ]
   }
  },
@@ -123,7 +148,9 @@
   "Machine translation as one more suggestion, marked as such",
   "Picture or example for a term",
   "Several forms of a word shown or only the main one",
-  "Lowest percent that is still offered"
+  "Lowest percent that is still offered",
+  "Counting words, characters or lines of 55 characters",
+  "How many steps of similar there are"
  ],
  "pitfalls": [
   "Only the agreed word, without what is forbidden. People then write the word that comes to mind.",
@@ -135,7 +162,9 @@
   "A memory that keeps wrong translations. Correcting a sentence must correct it there too.",
   "100% taken as right: the same words can mean something else on another page.",
   "Terms that anybody can add and nobody checks.",
-  "Marks behind a text field that slip out of line with the words, because padding or font differ by a pixel."
+  "Marks behind a text field that slip out of line with the words, because padding or font differ by a pixel.",
+  "A total that is not the sum of the lines shown. Round each line first.",
+  "One price for “similar” without saying what similar means. Show a sentence of each kind."
  ],
  "usedIn": [
   "translations",
@@ -146,7 +175,8 @@
   "translators",
   "glossary-pages",
   "versions-suggestions",
-  "code-hints-and-errors"
+  "code-hints-and-errors",
+  "quotes"
  ],
  "sources": [
   {
@@ -210,6 +240,22 @@
    "url": "https://docs.lokalise.com/en/articles/1400629-glossary",
    "publisher": "Lokalise",
    "howUsed": "Terms marked as not translatable or forbidden, shown in the editor when they occur in the source.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Project reports",
+   "url": "https://support.crowdin.com/project-reports/",
+   "publisher": "Crowdin Docs",
+   "howUsed": "Cost estimate before and translation cost after, rates for each kind of match, repeats inside the job, export. words-and-cost-of-a-job.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Analysis structure",
+   "url": "https://developers.phrase.com/en/guides/analysis/structure.md",
+   "publisher": "Phrase",
+   "howUsed": "The bands from 101% to no match, repetitions counted from the second one on, net rate, analysis before and after.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -432,7 +478,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "translation-memory/words-and-cost-of-a-job",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/translation-memory/translation-memory-matches.html",
    "preview": "web/files-content/translation-memory/previews/translation-memory-matches.jpg",
    "previewSize": [
@@ -440,6 +491,121 @@
     640
    ],
    "previewPhone": "web/files-content/translation-memory/previews/translation-memory-matches-phone.jpg"
+  },
+  {
+   "id": "words-and-cost-of-a-job",
+   "name": "Word count and cost of a translation",
+   "usefulness": 30,
+   "idea": "Words sorted into new, similar and repeated, each with its price, and one total for the quote.",
+   "bestFor": "Offices and freelancers who quote for a translation, and teams who want to know what the next version will cost",
+   "avoidWhen": "Short texts at a fixed price, or a flat price per page. Then a word count is enough",
+   "tradeoffs": {
+    "gains": [
+     "Customer and translator see the same sum and where it comes from",
+     "Shows what earlier work is worth",
+     "Before and after can be compared"
+    ],
+    "costs": [
+     "Worth nothing without earlier translations",
+     "Percentages have to be agreed with every translator",
+     "A similar sentence can take longer than a new one"
+    ]
+   },
+   "seenIn": [
+    "Crowdin",
+    "Phrase",
+    "Trados Studio"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Bar: name of the job, into which language, switch Before the work and After the work",
+     "The total in large, one sentence that explains it, and the buttons Copy table and Make a quote",
+     "One bar with the share of each kind",
+     "Table: kind of words with a short explanation, words, percent of the full price as a field, price per word, cost. Total below",
+     "At the side: files to tick with their words, price of a new word, smallest job, second reader"
+    ],
+    "flow": [
+     "Open the job: everything is counted for the first language",
+     "Take files out, choose the language",
+     "Change a percentage or the price: every sum follows at once",
+     "Press a kind to see real sentences of it, with the word that differs",
+     "Make a quote: three plain lines and the total for the customer",
+     "When the work is done: After the work shows what was really changed and the difference"
+    ],
+    "behaviour": [
+     "Every word is in one kind only, the best it reaches: same in the same place, same, 95 to 99, 85 to 94, 75 to 84, else new",
+     "A sentence that comes several times counts once in its kind, the others as repeated",
+     "Start values: 100, 75, 60, 40, 25, 0 and 10 percent of the full price",
+     "Each line is rounded to cents, and the total is the sum of the lines shown",
+     "Below the smallest price a line “Up to the smallest job” fills the gap",
+     "“The work of 3,230 words” is the count weighted by the percentages. The days are worked out from it, 2,000 a day",
+     "A second reader is counted for all words except repeats",
+     "After the work each sentence is counted by how much of the suggestion was changed. The quote stays beside it",
+     "An empty or impossible percentage is marked, and the one before comes back when you leave the field",
+     "Prices are kept for each customer"
+    ],
+    "states": [
+     "default: German, much is known",
+     "examples: sentences of one kind are open",
+     "after-the-work: real count against the quote",
+     "smallest-job: one short file",
+     "nothing-earlier: no memory yet, all new"
+    ],
+    "keyboard": [
+     "Tab: through the percentages",
+     "Enter on a kind: shows and hides the examples"
+    ],
+    "phone": "One column. The number of words stands under the name of the kind, the price per word is left out. Copy and quote are two wide buttons under the total.",
+    "a11y": [
+     "The new total is read out after a change",
+     "The bar has the shares as text",
+     "Colours repeat what the names say"
+    ],
+    "copy": [
+     "“Similar, 85 to 94%: one word differs”, not “Fuzzy 85-94”",
+     "“All new, it would be $1,260.60”: say what the memory saves"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Total first, then the kinds as a list. For looking and sending, less for setting prices"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "The quote holds three lines: new, similar, same or repeated"
+    }
+   ],
+   "alternatives": [
+    "fill-in-from-translation-memory",
+    "translation-memory-matches",
+    "quotes"
+   ],
+   "states": [
+    "default",
+    "examples",
+    "after-the-work",
+    "smallest-job",
+    "nothing-earlier"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "content",
+    "accounting",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/translation-memory/words-and-cost-of-a-job.html",
+   "preview": "web/files-content/translation-memory/previews/words-and-cost-of-a-job.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/files-content/translation-memory/previews/words-and-cost-of-a-job-phone.jpg"
   },
   {
    "id": "fill-in-from-translation-memory",
@@ -542,7 +708,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "translation-memory/words-and-cost-of-a-job",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/translation-memory/fill-in-from-translation-memory.html",
    "preview": "web/files-content/translation-memory/previews/fill-in-from-translation-memory.jpg",
    "previewSize": [

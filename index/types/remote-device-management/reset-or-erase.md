@@ -3,7 +3,7 @@
 
 Three plain choices, and below them what stays and what is deleted.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A device is slow, changes hands or is replaced
@@ -82,3 +82,5 @@ Choices under each other, the strip two by two, the button as wide as the screen
 - [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
 - [Device page with remote actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/device-remote-actions.md): One device with a live picture, and beside it Lock, Find, Restart and Erase in plain words.
 - [Find my device (map, ring, lock, wipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/find-a-lost-device.md) in Profile and account security: See the lost device on a map, then make it ring, lock it with a message, or wipe it.
+- Alternative to [Uninstall or repair, and keep your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/remove-and-choose-what-stays.md) in Plugins, modules and beta features: Choose repair, change or remove, tick the data you want to keep, and see at the end what is left.
+- Alternative to [Transfer device ownership](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/hand-to-the-next-owner.md): The old owner releases a device, or the new one asks for it. No answer by the date frees it.

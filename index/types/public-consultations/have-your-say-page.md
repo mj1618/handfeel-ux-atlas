@@ -3,7 +3,7 @@
 
 The plan in one picture, the last day in a box, and a short form below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One plan that touches many people: a street, a park, opening hours, a fee.

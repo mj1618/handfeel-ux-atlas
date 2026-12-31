@@ -3,7 +3,7 @@
 
 The answer changes as you type; below it stands how it was worked out, with your numbers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, margins, tax, loans, savings, sizes: anything with a formula people search for
@@ -85,3 +85,4 @@ One column: fields, then the answer directly below on its quiet ground, so both 
 - [Calculation with working](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
 - [Result page to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/shareable-result.md): Answer a few questions and get a big result with its own link and picture to send on.
 - Alternative to [Rate for my amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/rate-for-my-amount.md) in Bank and insurance websites: Type an amount; every account or loan shows what it means in dollars, best one first.
+- Alternative to [Sample size and test duration calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/how-many-people-the-test-needs.md) in A/B tests and feature rollouts: Say what change is worth finding; see the weeks and people it takes, and what a smaller one costs.

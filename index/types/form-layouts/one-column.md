@@ -3,7 +3,7 @@
 
 All fields stand one below the other, with the button at the end.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Most forms of up to about 15 fields, for new records and for changes

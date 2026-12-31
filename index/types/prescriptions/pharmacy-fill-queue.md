@@ -3,7 +3,7 @@
 
 All prescriptions by when the customer comes. Each goes through check, count, second check and hand over.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pharmacies with two or more people at work and customers who wait or come at a time.
@@ -83,3 +83,4 @@ Only the list. A press opens the prescription over it. By step, the columns stan
 - [Send in your prescription](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/send-in-your-prescription.md): You have a prescription already: photograph it, type the values, let us ask for it, or send it later.
 - [Shared queue with claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- Alternative to [Pharmacist check: script, label and pills](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/last-check-with-pictures.md): Paper, label and photo of the pills side by side; agree line by line before it may leave.

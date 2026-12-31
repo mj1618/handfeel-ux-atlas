@@ -3,7 +3,7 @@
   "name": "Language and region pickers",
   "section": "forms",
   "job": "Let someone read in their language, with the right country, currency and time zone.",
-  "summary": "Language menu, country and currency dialog, time zone by city, region banner and country page.",
+  "summary": "Language menu, country and currency dialog, time zone by city or on a map, region banner and country page.",
   "usefulness": 62,
   "aka": [
     "language switcher",
@@ -16,7 +16,11 @@
     "time zone selector",
     "store selector",
     "global gateway",
-    "localisation"
+    "localisation",
+    "world clock map",
+    "time zone map",
+    "world map time zone selector",
+    "click the map to set the time zone"
   ],
   "tags": [
     "language",
@@ -24,7 +28,9 @@
     "currency",
     "time zone",
     "international",
-    "translation"
+    "translation",
+    "map",
+    "world clock"
   ],
   "decide": [
     {
@@ -51,6 +57,11 @@
       "if": "There are more than about fifteen country sites, or no good guess can be made",
       "use": "country-region-page",
       "because": "One address lists them all, can be linked from the footer, and works without a guess"
+    },
+    {
+      "if": "People know where the place is but not which city to look for, such as when setting up a device",
+      "because": "One press on the map finds the nearest city. Always keep a field to type in beside it",
+      "use": "time-zone-on-a-map"
     }
   ],
   "compare": {
@@ -96,6 +107,13 @@
         "2, or type and Enter",
         "At once, on the same page",
         "No"
+      ],
+      "time-zone-on-a-map": [
+        "Time zone",
+        "About 140 cities, more by typing",
+        "2: place, then Use",
+        "On Use, with Undo",
+        "Yes: time, night, same zones"
       ]
     }
   },
@@ -121,7 +139,8 @@
     "Time zones listed only by offset or by names such as America/New_York. Offsets move twice a year",
     "Storing an offset or CST. Store the zone, such as Europe/Berlin",
     "Changing the time zone of saved appointments quietly because the laptop travelled",
-    "Asking again on every page after somebody said no"
+    "Asking again on every page after somebody said no",
+    "A map as the only way to choose. Always let people type the city as well"
   ],
   "usedIn": [
     "settings-pages",
@@ -140,7 +159,8 @@
     "address-fields",
     "date-time-fields",
     "menus",
-    "dialogs"
+    "dialogs",
+    "maps"
   ],
   "sources": [
     {
@@ -213,6 +233,22 @@
       "publisher": "Airbnb Help Center",
       "howUsed": "A saved preferred language, and a temporary change from the language icon",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "World time zone map",
+      "url": "https://www.timeanddate.com/time/map/",
+      "publisher": "Time and Date",
+      "howUsed": "Pressing or pointing shows city and time, the whole zone lights up, and a search by city stands beside it. Basis for time-zone-on-a-map.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to change the timezone in Ubuntu",
+      "url": "https://itsfoss.com/change-timezone-ubuntu/",
+      "publisher": "It’s FOSS",
+      "howUsed": "Choosing on the map or by typing the city in the system settings.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -850,6 +886,121 @@
         "region-suggestion-banner",
         "region-language-currency-dialog",
         "language-menu"
+      ]
+    },
+    {
+      "id": "time-zone-on-a-map",
+      "name": "Time zone on a map",
+      "usefulness": 36,
+      "idea": "Press a place on the world map. It takes the nearest city and shows its time before you use it.",
+      "bestFor": "Setting up a device, a shop or a trip, when people know where a place is but not which city stands for it.",
+      "avoidWhen": "Space is short or the choice is made often. A search by city is quicker.",
+      "tradeoffs": {
+        "gains": [
+          "Works without knowing the name of any zone",
+          "Cities with the same time light up together",
+          "Day and night show at a glance whom you would wake"
+        ],
+        "costs": [
+          "Large, and small countries are hard to hit",
+          "Needs a search beside it for everybody who cannot see or point",
+          "A map is a heavy answer to a question the device can mostly answer itself"
+        ]
+      },
+      "seenIn": [
+        "Ubuntu set-up",
+        "timeanddate.com"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "On top: the chosen city with country, its time in large figures and the day",
+          "Under it: how far it is from the time used now, and when its clocks change",
+          "“Use Singapore time” as the one main button",
+          "The world map with land, dots for cities, names where there is room, and a shadow where it is night",
+          "Plus and minus on the map",
+          "Four nearby cities as buttons with their time, and a field to type a city"
+        ],
+        "flow": [
+          "Press anywhere on the map. The nearest city is chosen",
+          "Read its time. Cities with the same time are coloured",
+          "Zoom in where cities stand close, or press one of the nearby ones",
+          "Or type the city",
+          "Press “Use”. A message offers Undo"
+        ],
+        "behaviour": [
+          "Start with the zone of the device, not with an empty map",
+          "Choosing only shows. Nothing changes before “Use”",
+          "The nearest city is measured on the globe, so a press in the sea works too",
+          "More names appear with each zoom, the largest cities first",
+          "The clock runs on, and the night moves with it",
+          "Quarter and half hours are shown: Kathmandu is 5 h 15 min behind Melbourne",
+          "Save the name of the zone, never the offset, so that summer time stays right"
+        ],
+        "states": [
+          "default: Singapore chosen, Melbourne in use",
+          "already-used: the zone in use, no button",
+          "odd-minutes: a zone with a quarter hour",
+          "zoomed-in: Europe with all its cities",
+          "saved: the new zone is in use"
+        ],
+        "keyboard": [
+          "Arrow keys on the map: the next city that way",
+          "Plus and minus: zoom",
+          "Enter: use the chosen city",
+          "Type in the field, arrow down, Enter: choose by name"
+        ],
+        "phone": "The map is larger than the screen and starts at the chosen city. A finger moves it, a press chooses. The search stands right under it.",
+        "a11y": [
+          "The map is a list of cities for a screen reader, with the chosen one announced",
+          "City, time and difference are text and announced together",
+          "Same time is shown by size as well as colour",
+          "The search does the whole job without the map"
+        ],
+        "copy": [
+          "“3 h behind Melbourne” and not “UTC+8”",
+          "“Use Singapore time” and not “Save”",
+          "“Clocks go forward on 28 March”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The map moves under the finger, the search stands below it"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The step “Where are you?” when a computer is set up"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A globe that turns with the crown, one city at a time"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "A globe to turn by hand"
+        }
+      ],
+      "alternatives": [
+        "language-region-pickers/time-zone-picker",
+        "date-time-fields/time-and-place",
+        "maps/one-place"
+      ],
+      "states": [
+        "default",
+        "already-used",
+        "odd-minutes",
+        "zoomed-in",
+        "saved"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ]

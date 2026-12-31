@@ -3,7 +3,7 @@
 
 All buttons fade away while you type, and only the current paragraph stays dark.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Long texts written in long sittings: articles, reports, chapters, course material.
@@ -82,6 +82,7 @@ The line stays at 36% of the height, above the keyboard. The bottom strip shows 
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
 - [Focus mode layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
+- Alternative to [Screenplay editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/film-script.md): Enter and Tab switch between scene, name and dialogue, and each falls into its place.
 
 ## Tested by agents, not by people
 

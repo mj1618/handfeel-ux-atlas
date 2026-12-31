@@ -3,7 +3,7 @@
 
 One sun or moon button in the bar changes the whole page at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites, docs, blogs and small tools, with or without an account.

@@ -3,7 +3,7 @@
  "name": "Text styles and lists",
  "section": "foundations-elements",
  "job": "Make written text easy to scan and easy to read.",
- "summary": "Interface text styles, long reading text, rich text, lists, highlights, bylines and truncated text.",
+ "summary": "Interface text styles, long reading text, rich text, lists, highlights, bylines, truncated text and text that slides.",
  "usefulness": 81,
  "aka": [
   "typography",
@@ -26,14 +26,23 @@
   "truncate",
   "ellipsis",
   "line clamp",
-  "read more"
+  "read more",
+  "marquee text",
+  "scrolling text",
+  "scrolling ticker text",
+  "text that scrolls on hover",
+  "overflow marquee",
+  "auto-scroll label",
+  "long title"
  ],
  "tags": [
   "text",
   "typography",
   "list",
   "reading",
-  "highlight"
+  "highlight",
+  "overflow",
+  "marquee"
  ],
  "decide": [
   {
@@ -70,6 +79,11 @@
    "if": "Text of any length has to fit a row, a card or a column",
    "use": "truncated-text",
    "because": "Rows stay equal, and the rest is one press away."
+  },
+  {
+   "if": "A long title has one narrow line, nothing may cover its neighbours, and people point at it or choose it",
+   "use": "text-that-slides",
+   "because": "The line keeps its place and its height, and the end can be read without opening anything."
   }
  ],
  "compare": {
@@ -129,6 +143,13 @@
     "One to three lines shown",
     "Anybody",
     "Hides what matters"
+   ],
+   "text-that-slides": [
+    "A glance, then wait",
+    "As the text around",
+    "40 to 120 letters",
+    "Anybody",
+    "Slow to read, if very long"
    ]
   }
  },
@@ -141,7 +162,8 @@
   "Yellow, green or the brand colour for highlights",
   "Byline with or without a picture",
   "Dots, commas or a slash between facts",
-  "Fade instead of dots at the end of cut text"
+  "Fade instead of dots at the end of cut text",
+  "Text that slides back, or runs on in a circle with a gap"
  ],
  "pitfalls": [
   "Grey text that is too light to read",
@@ -153,7 +175,8 @@
   "Bullets that are typed signs, so a screen reader finds no list",
   "Two files whose names are cut to the same words",
   "Show more when only two words are missing",
-  "A highlight in the colour of an error"
+  "A highlight in the colour of an error",
+  "Text that slides by itself all the time, in every row: nobody can read the page beside it"
  ],
  "usedIn": [
   "article-pages",
@@ -319,6 +342,30 @@
    "publisher": "Mantine",
    "howUsed": "Show more appears only when the text is higher than the limit",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "basicMarquee",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/basicMarquee.modifier",
+   "publisher": "Android Developers",
+   "howUsed": "Moves only when the text is too wide; pause, speed and number of rounds can be set",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Marquee",
+   "url": "https://github.com/CommunityToolkit/Labs-Windows/tree/main/components/Marquee",
+   "publisher": "Windows Community Toolkit Labs",
+   "howUsed": "A part that moves text too long for its place",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding 2.2.2 Pause, Stop, Hide",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+   "publisher": "W3C",
+   "howUsed": "Movement that starts by itself and lasts more than five seconds needs a way to stop it",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -697,6 +744,10 @@
    "linkedFrom": [
     {
      "ref": "names-ids-in-text/short-id-with-copy-button",
+     "as": "alternative"
+    },
+    {
+     "ref": "text-styles/text-that-slides",
      "as": "alternative"
     }
    ],
@@ -1241,6 +1292,112 @@
     456
    ],
    "previewPhone": "web/foundations-elements/text-styles/previews/highlighted-text-phone.jpg"
+  },
+  {
+   "id": "text-that-slides",
+   "name": "Text that slides to show the rest (marquee on hover)",
+   "usefulness": 34,
+   "idea": "A cut line slides once to its end when you point at it, then goes back. Short lines stay still.",
+   "origin": "sourced",
+   "apps": [
+    "any"
+   ],
+   "bestFor": "Titles of songs, recordings, files and tabs, and menus on a television",
+   "avoidWhen": "People compare the ends of several lines, or the text is longer than about 120 letters. Then wrap it or open it",
+   "tradeoffs": {
+    "gains": [
+     "Nothing opens, covers or pushes",
+     "Works in one line of any width"
+    ],
+    "costs": [
+     "The end takes one to five seconds to arrive",
+     "Nothing shows that it can move",
+     "Without a pointer it needs another moment to start"
+    ]
+   },
+   "seenIn": [
+    "Android (basicMarquee)",
+    "Windows Community Toolkit Labs",
+    "Music players and television menus"
+   ],
+   "spec": {
+    "anatomy": [
+     "One line, cut with dots while it is still",
+     "On the move the dots go, and both edges fade over 20 px",
+     "At the end only the left edge is faded"
+    ],
+    "flow": [
+     "Point at the line or go there with Tab. After 0.4 s it slides to the left until its last letter is in view",
+     "It waits 1.5 s, slides back in 0.3 s and is cut with dots again",
+     "Leave earlier: back in 0.3 s",
+     "Without a pointer: choosing the line, playing the song or opening the file starts it once"
+    ],
+    "behaviour": [
+     "Only when the text is really cut. Measure it at the moment of pointing: text width against the width of its place",
+     "Speed 60 px a second whatever the length, at least 0.5 s. It starts and stops softly",
+     "Once for each visit. It starts again when somebody leaves and comes back",
+     "Only one line on the page moves at a time",
+     "Height, width and neighbours never change",
+     "With less motion asked for: no sliding, the whole text stands in a tooltip below the line",
+     "In a language written from right to left it slides to the right"
+    ],
+    "states": [
+     "Cut and still",
+     "Sliding",
+     "At the end",
+     "Short: never moves",
+     "Less motion: tooltip"
+    ],
+    "keyboard": [
+     "Tab: the line in focus slides",
+     "Escape: back at once"
+    ],
+    "phone": "There is no pointing. The line that was just chosen slides once, the others stay cut. In a list that opens a page, let the text wrap to two lines instead.",
+    "a11y": [
+     "The whole text is in the page all the time, so a screen reader reads it at once",
+     "It never starts by itself on load, so it needs no pause button",
+     "Give the end of the text another way in too: the opened page, or the details"
+    ],
+    "copy": [
+     "Put what tells two lines apart at the start, so that few people need the end"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The title under the focus of the remote slides after a second"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The title of the song that is playing slides, with a pause at each round"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Not while driving: cut the text and keep it still"
+    }
+   ],
+   "alternatives": [
+    "text-styles/truncated-text",
+    "site-sections/marquee"
+   ],
+   "states": [
+    "default",
+    "at-the-end",
+    "less-motion"
+   ],
+   "height": 500,
+   "width": "container",
+   "linkedFrom": [],
+   "path": "web/foundations-elements/text-styles/text-that-slides.html",
+   "preview": "web/foundations-elements/text-styles/previews/text-that-slides.jpg",
+   "previewSize": [
+    1126,
+    387
+   ],
+   "previewPhone": "web/foundations-elements/text-styles/previews/text-that-slides-phone.jpg"
   }
  ],
  "created": "2026-12-29",

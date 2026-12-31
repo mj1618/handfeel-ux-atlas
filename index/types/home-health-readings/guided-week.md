@@ -3,7 +3,7 @@
 
 It leads you through rest, two measurements a minute apart, for a week, and gives one average.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Confirming high blood pressure, checking a new medicine, and studies.

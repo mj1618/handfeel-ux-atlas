@@ -3,7 +3,7 @@
 
 Cards that each show their own look. One press sets size, spacing, letters and colour.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readers who want it better without learning what line spacing is.

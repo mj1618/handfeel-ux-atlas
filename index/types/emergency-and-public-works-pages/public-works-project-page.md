@@ -3,7 +3,7 @@
 
 The title says what is closed until when. Stages stand on a line, and each says what changes for you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A street, bridge, park or pipe project that runs for months and disturbs the neighbours.

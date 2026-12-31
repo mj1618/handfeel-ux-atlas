@@ -3,7 +3,7 @@
 
 Feelings on a field: right is pleasant, up is high energy; press the word that fits.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapy, coaching, schools and teams that learn to name feelings.
@@ -72,3 +72,4 @@ Two steps: four large parts with their names, then the nine words of one part. "
 
 - [Mood tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-tracker.md): Press one face a day; a calendar fills up and shows what goes with your good days.
 - [Faces scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/faces-scale.md): Five faces from awful to great with a word below each; press the one that fits.
+- Alternative to [Thought record (CBT)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/thought-record.md): Seven questions, one at a time, lead from a bad moment to a fairer thought.

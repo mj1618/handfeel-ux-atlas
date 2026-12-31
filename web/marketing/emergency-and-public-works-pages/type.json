@@ -3,7 +3,7 @@
   "name": "Emergency and public works pages",
   "section": "marketing",
   "job": "Find out what is happening where you live, what to do now and when it will be over.",
-  "summary": "Emergency page, warnings by address, text-only, recovery help, project stages, updates, closure and power cut maps.",
+  "summary": "Emergency page, warnings by address, text-only, recovery, project stages, updates, closures, power cuts, ploughs.",
   "usefulness": 31,
   "aka": [
     "crisis page",
@@ -28,7 +28,15 @@
     "water outage",
     "utilities response",
     "estimated restoration time",
-    "report an outage"
+    "report an outage",
+    "snow plough tracker",
+    "snow plow tracker",
+    "snow plow map",
+    "snow removal map",
+    "street sweeping map",
+    "street cleaning map",
+    "gritting map",
+    "winter road service"
   ],
   "tags": [
     "government",
@@ -41,7 +49,10 @@
     "residents",
     "power",
     "water",
-    "outage"
+    "outage",
+    "snow",
+    "plough",
+    "street sweeping"
   ],
   "decide": [
     {
@@ -83,6 +94,11 @@
       "if": "Homes are without power, water or internet, and people ask until when",
       "use": "power-cut-map",
       "because": "The time it comes back stands on the map and for each address, with the cause."
+    },
+    {
+      "if": "Ploughs, sweepers or gritters are out, and people ask when theirs comes",
+      "use": "which-streets-are-done",
+      "because": "Streets are coloured by the time since the last pass, and an address gets one answer."
     }
   ],
   "compare": {
@@ -149,6 +165,13 @@
         "Your address",
         "Live network data, honest times",
         "Answer, map, then list"
+      ],
+      "which-streets-are-done": [
+        "Streets done, your answer",
+        "Is my street done?",
+        "Your address",
+        "Positions of the vehicles",
+        "Answer, map, then list"
       ]
     }
   },
@@ -159,7 +182,8 @@
     "A second or third language on every page",
     "Closures as an area instead of a line",
     "Updates with a photo from the site",
-    "A form for questions beside the phone number"
+    "A form for questions beside the phone number",
+    "Street sweeping, gritting, leaf or bin rounds: other words and hours, same map"
   ],
   "pitfalls": [
     "A warning in a thin coloured banner. People skip it like an advert. The instruction is the page title.",
@@ -172,7 +196,8 @@
     "Moving a date silently. Show the old one struck through and the reason.",
     "Works numbers and contractor words: \"Stage 2B, lot 4\". Name the streets.",
     "Two versions with different content, because the text-only one is written by hand.",
-    "A time that everybody knows is a guess. Say \"News by 4:00 pm\" until a crew has seen it, and show the old time when it moves."
+    "A time that everybody knows is a guess. Say \"News by 4:00 pm\" until a crew has seen it, and show the old time when it moves.",
+    "Moving ploughs on a map and no word on your own street. People want to know if theirs is done, and when it comes."
   ],
   "usedIn": [
     "council-websites"
@@ -273,6 +298,22 @@
       "url": "https://www.pacificpower.net/outages-safety/about-outage-map.html",
       "publisher": "Pacific Power",
       "howUsed": "Marks grow with the number of customers, times start as an estimate and get better when a crew is there, \"Assessing\" in storms, new every 15 minutes, report or check your own address. Basis for power-cut-map.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "PlowNYC",
+      "url": "https://plownyc.nyc.gov/plownyc/",
+      "publisher": "New York City Department of Sanitation",
+      "howUsed": "Streets coloured by hours since the last plough: 0-1, 1-3, 3-6 and so on, a search for an address, and a note that a ploughed street may not show blacktop. Basis for which-streets-are-done.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Clearing snow and ice from Toronto’s roads and sidewalks",
+      "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-maintenance/winter-maintenance/",
+      "publisher": "City of Toronto",
+      "howUsed": "A map of which roads were recently salted or ploughed and where the vehicles are.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1087,6 +1128,108 @@
         "all-on"
       ],
       "height": 800,
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "which-streets-are-done",
+      "name": "Which streets are ploughed (snow plough map)",
+      "usefulness": 33,
+      "idea": "Streets are coloured by how long ago the plough came; your address says when it is next.",
+      "bestFor": "Towns that plough, grit or sweep in rounds and get calls about it",
+      "avoidWhen": "The vehicles send no position, or a round takes days",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"is my street done, and when\" without a call",
+          "People move their cars in time",
+          "The town sees what is left"
+        ],
+        "costs": [
+          "Needs positions from every vehicle",
+          "A forecast that fails brings more calls than none"
+        ]
+      },
+      "seenIn": [
+        "PlowNYC: streets by hours since the last plough",
+        "PlowTO in Toronto: roads ploughed or salted lately, with the vehicles"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading \"8 of 11 streets are ploughed\", and a line: since when it snows, how many ploughs are out, when this was checked",
+          "Left: Your address, and under it the answer: \"Not yet. At about 1:00 pm\", how many streets come first, what to do with the car, \"Text me when it comes\"",
+          "Right: the map. Each street is a thick line in one of four looks; your street has a dark edge and a pin; ploughs are dark circles with an arrow in the direction they drive",
+          "Key: less than 1 hour ago, 1 to 3 hours ago, more than 3 hours ago, not yet (broken line)",
+          "Below: all streets as a list with time and hours ago, the ones not done first"
+        ],
+        "flow": [
+          "Type \"12 mill lane\", choose it. The answer comes at once.",
+          "Or press a street on the map or in the list.",
+          "Press \"Text me when it comes\"."
+        ],
+        "behaviour": [
+          "Reads the number before or after the street. If only one street is left and you leave the field, that one is chosen",
+          "Done: \"Ploughed at 8:45 am. 2 h 35 min ago. Next at about 6:00 pm, if it goes on snowing.\"",
+          "Not done: time rounded to 5 minutes, and how many streets come first",
+          "Green gets paler after 1 hour, turns amber after 3; only \"not yet\" is red and broken, so it can be told without colour",
+          "Main roads are ploughed again about every 3 hours, side streets when the round is over",
+          "Ploughs move while the page is open and stand still with reduced motion",
+          "Positions older than 15 minutes: say so and take the ploughs off the map",
+          "When the round is over the page says that the ploughs are in and what starts the next round"
+        ],
+        "states": [
+          "default: 12 Mill Lane, not yet",
+          "first-visit: no address",
+          "done: 7 Church Street, ploughed at 8:45",
+          "round-over: all streets done, no ploughs out"
+        ],
+        "keyboard": [
+          "Type, arrow keys and Enter choose an address",
+          "The list holds every street as a button; the map is a second way for the pointer"
+        ],
+        "phone": "Address, answer, map, key, list. Choosing in the list scrolls back to the answer.",
+        "a11y": [
+          "The map says that the list has the same in words",
+          "The answer is a live region",
+          "Each street in the list has its time as text, the colour is extra"
+        ],
+        "copy": [
+          "\"Not yet. At about 1:00 pm\", not \"Pending\"",
+          "\"about\" with every forecast",
+          "\"A ploughed street can still be white and slippery\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; the text 30 minutes before is what people keep."
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "A line on the map for roads not ploughed on your way."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Is Mill Lane ploughed?\" gets the same two sentences."
+        }
+      ],
+      "alternatives": [
+        "road-closure-map",
+        "power-cut-map",
+        "warnings-by-address"
+      ],
+      "states": [
+        "default",
+        "first-visit",
+        "done",
+        "round-over"
+      ],
+      "height": 820,
+      "width": "full",
       "apps": [
         "any"
       ]

@@ -3,7 +3,7 @@
 
 Type what something costs; it says yes, no, or the first day you can pay for it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and managers with one question: can we buy this, and when?

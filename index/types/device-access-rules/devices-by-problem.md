@@ -3,7 +3,7 @@
 
 Unsafe devices sorted into piles by what is wrong, with one button that fixes each pile.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A weekly round: somebody has ten minutes to get every device back to safe.

@@ -3,7 +3,7 @@
 
 10% get email A, 10% get B, and the other 80% get the winner a few hours later.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers to more than about 5,000 people, where the answer is needed the same day.

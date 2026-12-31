@@ -3,7 +3,7 @@
 
 Choose who sees your profile, from everyone to only you, and look at it as a stranger.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Networks, marketplaces, member areas and directories where people have a page of their own

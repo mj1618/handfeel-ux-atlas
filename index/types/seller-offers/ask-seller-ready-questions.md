@@ -69,5 +69,5 @@ Fills the screen: item on top, field at the bottom, questions wrap above it.
 ## Also consider
 
 - [Chat with offer and meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/chat-with-offer-and-meet-up.md): Price, place and time are cards to accept, inside the chat with the seller.
-- [Product questions and answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md) in Subscribe, offer, bid, name a price and ask on a product: Search what others asked. If nobody has, your words become a question to the shop or to owners.
+- [Product questions and answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md) in Subscribe, sample, offer, bid, name a price and ask: Search what others asked. If nobody has, your words become a question to the shop or to owners.
 - [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.

@@ -3,7 +3,7 @@
  "name": "Prescriptions and treatment",
  "section": "people-hr",
  "job": "Prescribe safely, agree on a treatment, and note how it goes.",
- "summary": "Prescribe, order, fill at the pharmacy, send in a prescription, lab tests, consent, symptoms and pregnancy.",
+ "summary": "Prescribe, order, fill and check at the pharmacy, send in, lab tests, consent, symptoms and pregnancy.",
  "usefulness": 39,
  "aka": [
   "e-prescribing",
@@ -52,7 +52,13 @@
   "lens order",
   "lens order form",
   "Rx upload",
-  "upload prescription"
+  "upload prescription",
+  "pharmacist check",
+  "final verification",
+  "pharmacy verification",
+  "prescription checking",
+  "product verification",
+  "pill image check"
  ],
  "tags": [
   "health",
@@ -126,6 +132,11 @@
    "if": "Blood or other samples are taken on the ward",
    "use": "tests-with-tube-labels",
    "because": "It works out the tubes and prints the labels only beside the right patient."
+  },
+  {
+   "if": "A filled prescription needs a last look before it leaves",
+   "use": "last-check-with-pictures",
+   "because": "Paper, label and pills stand together, and each line needs its own yes."
   }
  ],
  "compare": {
@@ -233,6 +244,14 @@
     "To the bedside",
     "A minute, then the bedside",
     "Good, one column"
+   ],
+   "last-check-with-pictures": [
+    "Is the right thing in the bag?",
+    "Pharmacists",
+    "Three pictures side by side",
+    "Agrees",
+    "Half a minute a medicine",
+    "Works, better on a tablet"
    ]
   }
  },
@@ -280,7 +299,8 @@
   "reminders",
   "baskets",
   "uploads",
-  "triage-queues"
+  "triage-queues",
+  "approvals"
  ],
  "sources": [
   {
@@ -481,6 +501,22 @@
    "url": "https://help.gethealthie.com/article/1273-placing-lab-orders-in-healthie",
    "publisher": "Healthie",
    "howUsed": "Search tests, add several, and get the request form.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to verify a prescription, part II",
+   "url": "https://www.pharmacytimes.com/view/how-to-verify-a-prescription-part-ii",
+   "publisher": "Pharmacy Times",
+   "howUsed": "Compare the filled prescription with the written one field by field, then the pills with the picture in the system.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Remote verification using an image to image comparison",
+   "url": "https://patents.google.com/patent/US8775198B2/en",
+   "publisher": "Google Patents",
+   "howUsed": "Photo of the prepared medicine beside a reference picture, approved or sent back with a reason.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1796,7 +1832,12 @@
     "health",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "prescriptions/last-check-with-pictures",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/prescriptions/pharmacy-fill-queue.html",
    "preview": "web/people-hr/prescriptions/previews/pharmacy-fill-queue.jpg",
    "previewSize": [
@@ -1922,6 +1963,123 @@
     900
    ],
    "previewPhone": "web/people-hr/prescriptions/previews/tests-with-tube-labels-phone.jpg"
+  },
+  {
+   "id": "last-check-with-pictures",
+   "name": "Pharmacist check: script, label and pills",
+   "usefulness": 27,
+   "idea": "Paper, label and photo of the pills side by side; agree line by line before it may leave.",
+   "bestFor": "The second check in a pharmacy, also when the pharmacist works in another place.",
+   "avoidWhen": "You need to see which prescription is next. That is the pharmacy queue.",
+   "tradeoffs": {
+    "gains": [
+     "The eye compares one thing at a time, marked in every picture",
+     "The pills are checked, not only the label",
+     "What was wrong goes back with a reason"
+    ],
+    "costs": [
+     "Every bag needs a photo",
+     "Six presses for each medicine",
+     "Pictures of pills must be kept up to date for each maker"
+    ]
+   },
+   "seenIn": [
+    "Pharmacy Times: six-step check",
+    "US patent 8,775,198: picture beside picture"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Patient, when they come, who counted and who checks",
+     "The medicines, one at a time",
+     "Six steps: person, medicine, strength, how to take, how many, pills",
+     "Three pictures: the prescription, the label, and the photo from the bag beside the picture it should match",
+     "The question, with both values in words, Does not agree and Agrees"
+    ],
+    "flow": [
+     "The first line is marked on the paper and on the label",
+     "Agrees goes to the next line. The last one is the pills",
+     "After one medicine the next opens by itself",
+     "All agree: Release to the shelf",
+     "Does not agree: say what is wrong, and it goes back to the person who counted"
+    ],
+    "behaviour": [
+     "Release only appears when every line of every medicine agrees",
+     "After each press the buttons take no press for half a second, so a double press does not agree to the next line",
+     "Going back to a step takes away that yes and all after it",
+     "The person who counted cannot check",
+     "Each picture can be opened larger",
+     "The system never says that the pictures match: the person does",
+     "What was sent back must be checked again from the photo on"
+    ],
+    "states": [
+     "Default: first line",
+     "Label is wrong: 3 times instead of 2",
+     "Other pills in the bag",
+     "Sent back",
+     "All agree",
+     "Released"
+    ],
+    "keyboard": [
+     "A: agrees",
+     "N: does not agree",
+     "Tab to a finished step, Enter: look again"
+    ],
+    "phone": "Paper and label side by side, pills below. The question stays at the bottom, and the pills move up when it is their turn. A tablet on a stand suits it better.",
+    "a11y": [
+     "The question is read with both values",
+     "The photo has a text with number, colour and print",
+     "Marks are a frame, not only a colour"
+    ],
+    "copy": [
+     "“Is it taken the same way?”",
+     "“Other pills in the bag”, not “Mismatch”",
+     "“Back with Luca”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "On a stand at the counter, camera above the tray"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "For a pharmacist in another place: the same pictures, larger"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Possible, with the question at the bottom"
+    }
+   ],
+   "alternatives": [
+    "pharmacy-fill-queue",
+    "comparisons/before-and-after",
+    "approvals"
+   ],
+   "states": [
+    "default",
+    "label-is-wrong",
+    "other-pills",
+    "sent-back",
+    "all-agrees",
+    "released"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/prescriptions/last-check-with-pictures.html",
+   "preview": "web/people-hr/prescriptions/previews/last-check-with-pictures.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/people-hr/prescriptions/previews/last-check-with-pictures-phone.jpg"
   }
  ],
  "created": "2026-12-31",

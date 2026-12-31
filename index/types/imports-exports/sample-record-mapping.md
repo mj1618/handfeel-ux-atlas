@@ -3,7 +3,7 @@
 
 Check three finished records and fix what is wrong; all rows follow.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Mapping asks people to think in columns. Here they correct one real record as it will look, and the whole column follows. The program picks the three records that reveal most mistakes. Closest: Pimcore and FileMaker Pro step through source records while mapping, but the matching itself happens in lists of fields. It could fail when an oddity is in none of the three; the count of problem rows and "Show another customer" are there for that.

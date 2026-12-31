@@ -3,7 +3,7 @@
 
 Each column of the file gets a dropdown for its field; then you fix the bad rows.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Files from other systems with their own headings, codes and leftovers, up to 100,000 rows.

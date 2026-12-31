@@ -4,7 +4,7 @@
 Give a result at once, without an account, and show what more there is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: free tools, online tool, side product, free side product, converter page, file converter, one-job tool page, generator page, calculator page, engineering as marketing, lead magnet tool, website grader, QR code maker, QR code generator, QR code designer, QR code with logo, Wi-Fi QR code.
+8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: free tools, online tool, side product, free side product, converter page, file converter, one-job tool page, generator page, calculator page, engineering as marketing, lead magnet tool, website grader, QR code maker, QR code generator, QR code designer, QR code with logo, Wi-Fi QR code, file checker, file validator, CSV validator, CSV lint, validate a file, file check report, linter page, integrity check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come with a folder of files, not one: **Many files at once (batch converter)** (`batch-converter`). Each file has its own state, and one bad file does not stop the others.
 - If the answer is about the person or their firm, and others want to see it: **Result page to share** (`shareable-result`). The result has its own address and picture, so every share brings the next visitor.
 - If the result is a code to print or put up: link, Wi-Fi, contact: **QR code maker** (`qr-code-maker`). It asks for the kind first, draws the code while you type, and says before the download whether it will scan at the printed size.
+- If people have a file that another program refuses, and want to know why: **Check a file and list what is broken** (`check-a-file`). Each fault has its line, how serious it is and how to mend it; the file stays as it is.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Two-pane converter, input left, result right | Pasted text or data | The same in another form | While you type | Copy or download | Stacked, short panes | Bad line goes unnoticed |
 | Generator with live preview | A form of 8 to 15 fields | A finished document | While you type | Download PDF | Form and preview take turns | Leaving before it is done |
 | Many files at once (batch converter) | Up to 20 files | A file each, or one | File by file | Zip or one by one | Works, files are elsewhere | Waiting for a slow server |
+| Check a file and list what is broken | One file | A list of faults | At once | Report as text | Faults, with the lines on top | A real fault not found |
 | Result page to share | Three to six answers | A score on its own page | After one press | Link or picture | Very good | Private numbers get shared |
 
 ## Options
@@ -61,7 +63,12 @@ Fill in a form and watch the finished document beside it, then download it. Best
 Drop a pile of files; each has its own row, its own state and its own download. Best for: Folders of receipts, product photos, recordings or scans that all need the same thing. Avoid when: People nearly always bring one file, or each file needs its own settings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/batch-converter.html)
 
-### 7. Result page to share (`shareable-result`)
+### 7. Check a file and list what is broken (`check-a-file`)
+
+Drop in a file and get every fault with its line, how serious it is and how to mend it. Best for: Formats that other programs refuse: CSV, JSON, XML, e-books, feeds, print PDFs. Avoid when: You can mend the fault yourself without asking: convert it instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/check-a-file.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/check-a-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/check-a-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/check-a-file.html)
+
+### 8. Result page to share (`shareable-result`)
 
 Answer a few questions and get a big result with its own link and picture to send on. Best for: Scores, grades, tests, benchmarks and checks: website grader, readiness test, how do I compare. Avoid when: The answer is private, or nobody else would care.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/shareable-result.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/shareable-result.html)
@@ -77,9 +84,10 @@ Answer a few questions and get a big result with its own link and picture to sen
 - The result cannot be taken away: no copy, no download, no link.
 - An error that says “invalid file”. Name the file, what is wrong, and which files work.
 - A thousand pages that differ only in two words. Each tool page needs its own example and answers.
+- A checker that says only "invalid". Name the line, what is wrong there and how to mend it, and say what was not checked.
 
 ## Often used with it
 
-[Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Search ranking and site checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md)
+[Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Search ranking and site checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Quiz and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=free-tool-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.json

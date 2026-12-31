@@ -3,7 +3,7 @@
 
 Pictures by subject. Open one for its caption, credit and size, or choose several.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with products, places or people that others show in print and online.
@@ -79,3 +79,4 @@ Two columns. The open picture fills the screen, with caption and download below 
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
 - [Logo download](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/logo-download.md) in Brand kits: Say where the logo goes and what is behind it, and get the one right file.
 - [Press kit on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-kit-page.md): Pictures, facts, logo and contact on one page, with one button to download it all.
+- Alternative to [Press kit builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/put-the-press-kit-together.md): Tick pictures, facts and quotes, fix what is missing or out of date, and publish them as one kit.

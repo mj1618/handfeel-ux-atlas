@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long text that slides to show the rest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h2, p { margin: 0; } main { max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .three > *, .two > * { min-width: 0; } .fr { display: flex; height: 56px; align-items: center; padding: 0 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: 18px; } .fr > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 32px; align-items: start; } .pane { padding: 6px 16px; } .side { max-width: 320px; padding: 8px; }
+  /* At rest dots at the end. On the move the edges fade, so letters come and go softly */
+  .sl { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .sl.is-on { text-overflow: clip; } .sl.is-on > span { display: inline-block; will-change: transform; } .sl.is-go { -webkit-mask-image: linear-gradient(to right, transparent, var(--text) 20px, var(--text) calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, var(--text) 20px, var(--text) calc(100% - 20px), transparent); } .sl.is-end { -webkit-mask-image: linear-gradient(to right, transparent, var(--text) 20px); mask-image: linear-gradient(to right, transparent, var(--text) 20px); }
+  .fr .sl { display: flex; } .fr .sl.at-mid { justify-content: center; } .fr .sl.at-end { justify-content: flex-end; } .fr .sl > span { flex: none; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rows .ui-icon { color: var(--text-muted); } .rows time { color: var(--text-muted); white-space: nowrap; } .rows button[aria-current="true"] { background: var(--wash-accent); } @media (hover: hover) { .rows button:hover:not([aria-current="true"]) { background: var(--wash-1); } } .pane li + li { border-top: 1px solid var(--line); } .side button { grid-template-columns: 20px minmax(0, 1fr); }
+  .full { position: fixed; inset: auto; margin: 0; max-width: min(360px, 100vw - 32px); padding: 8px 12px; border: 0; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { main { padding: 16px; gap: 24px; } .three, .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .fr { font-size: 16px; } .side { max-width: none; } .pane { padding: 4px 8px; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Long text that slides to show the rest</h1>
+<!-- handfeel:component:start -->
+<div class="three" id="three"><section><h2 class="cap">1. At rest: cut with dots</h2><div class="fr"><span class="one" style="text-overflow:ellipsis"></span></div></section><section><h2 class="cap">2. Pointed at: it slides, 60 px a second</h2><div class="fr"><span class="sl is-go at-mid" aria-hidden="true"><span class="one"></span></span></div></section><section><h2 class="cap">3. At the end: waits, then goes back</h2><div class="fr"><span class="sl is-end at-end" aria-hidden="true"><span class="one"></span></span></div></section></div>
+<div class="two"><section><h2 class="cap">Point at a line or go there with Tab. Short lines stay still</h2><ul class="rows pane ui-card" id="mails" role="list"></ul></section>
+<section><h2 class="cap">Without a pointer: the line you choose slides once</h2><ul class="rows side ui-card" id="docs" role="list"></ul></section></div>
+<!-- handfeel:component:end -->
+<div class="full" id="full" popover="manual" role="tooltip"></div></main>
+<script>
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const LONG = 'Reminder for INV-2046: shelving for the second stage of the Newcastle warehouse, due 16 December'; document.querySelectorAll('.one').forEach((e) => { e.textContent = LONG; });
+$('mails').innerHTML = [['mail', LONG, '9:12 am'], ['mail', 'Thank you for your payment', '8:40 am'], ['mail', 'Delivery on Thursday between 7 and 9 am, please keep the loading bay at the back free', 'Yesterday'], ['mail', 'Your quote for twelve desks', 'Yesterday']].map(([i, t, d]) => `<li><button type="button">${ui.icon(i)}<span class="sl"><span>${t}</span></span><time>${d}</time></button></li>`).join('');
+$('docs').innerHTML = ['Harbour Supplies delivery agreement for Newcastle 2025, signed', 'Harbour Supplies delivery agreement for Newcastle 2026, draft', 'Price list 2027', 'Minutes of the meeting with Bartholomew on Friday 18 December'].map((t, i) => `<li><button type="button" ${i === 2 ? 'aria-current="true"' : ''}>${ui.icon('file')}<span class="sl"><span>${t}</span></span></button></li>`).join('');
+let now = null; const still = () => calm.matches || ui.state === 'less-motion';
+/* Out, a stop to read the end, and back. Once: it starts again only when somebody comes back to the line */
+async function slide(box, hold = 1500) {
+  if (now?.box === box) return; stop(); const far = box.scrollWidth - box.clientWidth; if (far < 2) return; const me = now = { box }; const live = () => now === me;
+  if (still()) { $('full').textContent = box.textContent; ui.show($('full'), box, { align: 'start', manual: true }); me.bubble = true; return; }
+  const wait = (ms) => new Promise((r) => { me.t = setTimeout(r, ms); }); await wait(hold === Infinity ? 0 : 400); if (!live()) return; const s = box.firstElementChild; box.classList.add('is-on', 'is-go');
+  me.a = s.animate([{ transform: 'none' }, { transform: `translateX(${-far}px)` }], { duration: hold === Infinity ? 1 : Math.max(500, far / 60 * 1000), easing: 'cubic-bezier(.3,0,.7,1)', fill: 'forwards' }); try { await me.a.finished; } catch { return; } if (!live()) return; box.classList.replace('is-go', 'is-end'); if (hold === Infinity) return;
+  await wait(hold); if (live()) back(me);
+}
+function back(m) { const { box, a } = m, s = box.firstElementChild; m.done = true; if (!a) return; const x = getComputedStyle(s).transform; a.cancel(); box.classList.remove('is-end'); box.classList.add('is-go'); const b = s.animate([{ transform: x }, { transform: 'none' }], { duration: 300, easing: 'ease-out' }); const end = () => { if (now?.box !== box || now === m) box.classList.remove('is-on', 'is-go', 'is-end'); }; b.finished.then(end, end); }
+function stop() { const m = now; now = null; if (!m) return; clearTimeout(m.t); if (m.bubble) ui.hide($('full')); else if (!m.done) back(m); }
+for (const b of document.querySelectorAll('#mails button, #docs button')) { const box = b.querySelector('.sl');
+  b.onpointerenter = (e) => { if (e.pointerType === 'mouse') slide(box); }; b.onpointerleave = (e) => { if (e.pointerType === 'mouse') stop(); }; b.onfocus = () => { if (b.matches(':focus-visible')) slide(box); }; b.onblur = stop;
+  b.onclick = () => { b.closest('ul').querySelectorAll('button').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); if (now?.done) stop(); slide(box); }; }
+addEventListener('keydown', (e) => { if (e.key === 'Escape') stop(); });
+document.addEventListener('ui:state', () => { stop(); const s = ui.state; if (s === 'at-the-end' || s === 'less-motion') setTimeout(() => slide(document.querySelector('#mails .sl'), Infinity), 30); });
+</script>
+</body>
+</html>

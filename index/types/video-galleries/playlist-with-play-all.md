@@ -3,7 +3,7 @@
 
 A named list with one button that plays it from first to last. Drag the rows to change the order.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses, first-week sets, and anything one person puts together for others

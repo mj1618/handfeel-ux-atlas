@@ -76,3 +76,4 @@ The same, with the line still upright. The two menus share the top, and the hand
 
 - [Layer list with order and opacity](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/layer-order-and-opacity.md): Drag a layer up to put it on top, and slide to let the one below shine through.
 - [Map and satellite switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers/map-satellite-switch.md): Two words on the map: press Satellite to see the same place from above.
+- Alternative to [Skin photo log](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photos-of-the-same-spot.md) in Food, mood and health diaries: Spots marked on a body; each has its photos by date, two of them side by side or under a slider.

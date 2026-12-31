@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraction timer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option */
+.bb { --feed: var(--c2); --sleep: var(--c3); --nappy: var(--c6); width: min(var(--w, 1040px), calc(100% - 64px)); margin: 0 auto; padding: 32px 0 48px; display: grid; gap: 24px; align-content: start; }
+.bb h1, .bb h2, .bb p { margin: 0; } .bb h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.bb .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .bb .top > div { flex: 1; min-width: 0; }
+.kind { display: inline-grid; place-content: center; width: 40px; height: 40px; border-radius: 50%; flex: none; color: var(--k); background: color-mix(in oklab, var(--k) 16%, var(--surface)); } .kind svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.k-feed { --k: var(--feed); } .k-sleep { --k: var(--sleep); } .k-nappy { --k: var(--nappy); }
+.note { font-size: 13px; color: var(--text-muted); }
+@media (max-width: 640px) { .bb { width: calc(100% - 32px); padding: 16px 0 32px; gap: 16px; } .bb h1 { font-size: 24px; } }
+/* this screen */
+.bb { --w: 760px; gap: 20px; } .advice { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; border-radius: 16px; background: var(--surface-2); } .advice h1 { font-size: 24px; } .advice p { font-size: 16px; line-height: 24px; } .advice .ui-btn { grid-column: 2; grid-row: 1 / span 2; } .advice.is-call { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); box-shadow: inset 0 0 0 2px var(--bad); }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 0; } .figs div + div { border-left: 1px solid var(--line); } .figs dt { color: var(--text-muted); font-size: 14px; } .figs dd { margin: 0; font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.press { position: relative; justify-self: center; display: grid; place-content: center; justify-items: center; gap: 4px; width: 236px; height: 236px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); font: 500 16px/1.3 var(--font-ui); cursor: pointer; touch-action: manipulation; } .press b { font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; max-width: 180px; } .press .t { font-size: 60px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .press.is-on { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 10px var(--primary); } .press:focus-visible { outline: 4px solid var(--accent); outline-offset: 6px; }
+.hour h2, .past h2, .always h2 { font-size: 16px; line-height: 24px; } .hour svg { display: block; width: 100%; height: 88px; overflow: visible; } .hour .b { fill: var(--primary); } .hour .now { fill: var(--c2); } .hour .ax { stroke: var(--line-press); } .hour text { font: 13px var(--font-ui); fill: var(--text-muted); }
+.past ul { list-style: none; margin: 4px 0 0; padding: 0; } .past li { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; } .past .hd { min-height: 32px; border: 0; font-size: 13px; color: var(--text-muted); } .always { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); } .always ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 24px; } .ask { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 44px; }
+.st { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; gap: 8px; }
+@media (max-width: 640px) { .bb { gap: 16px; } .advice { grid-template-columns: minmax(0, 1fr); margin-inline: -4px; padding: 14px 16px; } .advice .ui-btn { grid-column: 1; grid-row: auto; margin-top: 6px; } .advice h1 { font-size: 21px; } .press { width: 208px; height: 208px; } .past li { grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr) 44px; } }
+</style>
+</head>
+<body>
+<main class="bb">
+  <section class="advice" id="advice" aria-live="polite"></section>
+  <button class="press" id="press" type="button"></button>
+  <div class="ask" id="ask"></div>
+  <dl class="figs" id="figs"></dl>
+  <section class="hour" id="hour"></section>
+  <section class="past" id="past"></section>
+  <section class="always"><h2>Ring at once, whatever the times say</h2><ul><li>Your waters break, or you bleed</li><li>Your baby moves less than usual</li><li>You are less than 37 weeks pregnant</li><li>One contraction lasts longer than 2 minutes, or 6 come within 10 minutes</li></ul><p>You feel you must push now: call an ambulance.</p><p class="note">Signs from the NHS page on how labour begins. What your own midwife told you comes first. Example data, not medical advice.</p></section>
+</main>
+<div class="ui-popover" id="fix" popover aria-label="Correct this one"><div class="ui-stack"><b id="fix-t"></b><div class="st"><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" data-len="-5" aria-label="5 seconds shorter"><i data-ui-icon="minus"></i></button><span id="fix-l" class="ui-num" aria-live="polite"></span><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" data-len="5" aria-label="5 seconds longer"><i data-ui-icon="plus"></i></button></div><button class="ui-btn ui-btn--danger-quiet ui-btn--block" type="button" id="del">Delete it</button></div></div>
+<script>
+const $ = (q, el = document) => el.querySelector(q), { icon } = ui;
+/* ---- a contraction is a start and a length in seconds; everything else is worked out. Seconds are counted from midnight ---- */
+const T0 = Date.now(), START = (21 * 60 + 14) * 60, now = () => START + Math.floor((Date.now() - T0) / 1000);
+const clock = (s) => { const m = Math.floor(s / 60) % 1440, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, mins = (s) => { const m = Math.round(s / 60); return m < 1 ? 'under 1 min' : `${m} min`; }, sec = (s) => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`;
+/* gaps from start to start, oldest first */
+const series = (gaps, lens, last) => { let s = START - last; const out = [{ s, len: lens[0] }]; gaps.forEach((g, i) => { s -= g; out.push({ s, len: lens[i + 1] }); }); return out; };
+let L = { default: series([430, 480, 455, 540, 600], [45, 40, 45, 40, 35, 30], 210), running: series([430, 480, 455, 540, 600], [45, 40, 45, 40, 35, 30], 410), 'time-to-ring': series([285, 270, 295, 290, 330, 360, 400], [65, 60, 65, 60, 55, 50, 50, 45], 130), 'too-long': series([285, 300, 290, 330], [65, 60, 55, 50, 50], 420), 'no-pattern': series([1260, 400, 900], [30, 25, 40, 30], 260), first: [] }[ui.state] ?? [];
+let on = ui.state === 'running' ? now() - 32 : ui.state === 'too-long' ? now() - 126 : null, fixing = null;
+const gap = (i) => L[i + 1] ? L[i].s - L[i + 1].s : null;
+/* the rule, in one place: regular and every 5 minutes or more often; or one of the urgent signs */
+function judge() {
+  const run = on ? now() - on : 0, all = on ? [on, ...L.map((x) => x.s)] : L.map((x) => x.s), six = all.length > 5 && all[0] - all[5] <= 600, long = run > 120 || L.slice(0, 3).some((x) => x.len > 120), g = L.slice(0, 4).map((_, i) => gap(i)).filter(Boolean).slice(0, 3), avg = g.length ? g.reduce((a, b) => a + b) / g.length : 0, even = g.length > 2 && Math.max(...g) - Math.min(...g) <= Math.max(120, avg * .35);
+  if (long) return { k: 'call', t: 'Ring now', p: 'One contraction lasts longer than 2 minutes.' }; if (six) return { k: 'call', t: 'Ring now', p: '6 contractions within 10 minutes.' };
+  if (even && avg <= 300) return { k: 'call', t: 'Time to ring', p: `Regular, about every ${mins(avg)}. Ring the maternity unit and say so.` };
+  if (g.length < 3) return { k: '', t: L.length || on ? 'Keep timing' : 'Press when one starts', p: 'After 4 contractions you see here whether there is a pattern.' }; if (!even) return { k: '', t: 'No pattern yet', p: 'The times between are uneven. Ring all the same if you are worried.' };
+  return { k: '', t: 'Not yet every 5 minutes', p: `Regular, about every ${mins(avg)}. Ring when they come every 5 minutes or more often, or whenever you are worried.` };
+}
+let said = '', drawn = '';
+function advice() { const j = judge(), key = j.t + j.p; if (key === said) return; said = key; $('#advice').className = `advice${j.k ? ' is-call' : ''}`; $('#advice').innerHTML = `<h1>${j.t}</h1><p>${j.p}</p><button class="ui-btn ui-btn--lg ${j.k ? 'ui-btn--danger' : ''}" type="button" id="ring">${icon('phone')}Ring maternity unit</button>`; $('#ring').onclick = () => ui.toast('Calls (03) 5550 1000. Your times stay on the screen.', { kind: 'info' }); }
+function button() {
+  const b = $('#press'), key = on ? 'on' : 'off'; if (drawn !== key) { drawn = key; b.className = `press${on ? ' is-on' : ''}`; b.innerHTML = on ? '<span class="t" id="t" role="timer"></span><b>It is over</b>' : '<b>Contraction starts</b><span id="since"></span>'; }
+  if (on) $('#t').textContent = mmss(now() - on); else { const t = L[0] ? `Last one ${mins(now() - L[0].s)} ago` : 'Press again when it is over'; if ($('#since').textContent !== t) $('#since').textContent = t; }
+  const a = on && now() - on > 90 ? 'forgot' : on ? 'on' : ''; if ($('#ask').dataset.k !== a) { $('#ask').dataset.k = a; $('#ask').innerHTML = a === 'forgot' ? '<button class="ui-btn ui-btn--lg" type="button" data-set="60">I forgot to press: it took 1 min</button><button class="ui-btn ui-btn--lg" type="button" data-set="0">It was none</button>' : a ? '<button class="ui-btn ui-btn--ghost" type="button" data-set="0">Pressed by mistake</button>' : ''; }
+}
+function rest() {
+  const g = L.slice(0, 4).map((_, i) => gap(i)).filter(Boolean).slice(0, 3), l = L.slice(0, 3), hour = L.filter((x) => now() - x.s < 3600); $('#figs').hidden = $('#hour').hidden = $('#past').hidden = !L.length;
+  $('#figs').innerHTML = [['Apart', g.length ? mins(g.reduce((a, b) => a + b) / g.length) : 'none yet'], ['Long', l.length ? sec(Math.round(l.reduce((a, b) => a + b.len, 0) / l.length / 5) * 5) : ''], ['Last hour', hour.length]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const x = (s) => 700 - (now() - s) / 3600 * 700; $('#hour').innerHTML = `<h2>The last hour</h2><svg viewBox="0 0 700 88" preserveAspectRatio="none" role="img" aria-label="${hour.length} contractions in the last hour, higher means longer"><path class="ax" d="M0 62.500h700" vector-effect="non-scaling-stroke"/>${hour.map((c) => { const h = Math.min(56, c.len / 75 * 50); return `<rect class="b" x="${x(c.s) - 5}" y="${62 - h}" width="12" height="${h}" rx="3"/>`; }).join('')}${on ? `<rect class="now" x="690" y="12" width="10" height="50" rx="3"/>` : ''}</svg><div class="ui-spread ui-small ui-muted" style="margin-top:-22px;flex-wrap:nowrap"><span>${clock(now() - 3600)}</span><span>${clock(now() - 1800)}</span><span>Now</span></div>`;
+  $('#past').innerHTML = `<h2>Contractions</h2><ul><li class="hd"><span>Started</span><span>Lasted</span><span>After</span><span></span></li>${L.slice(0, 8).map((c, i) => `<li><span>${clock(c.s)}</span><b>${sec(c.len)}</b><span>${gap(i) ? mins(gap(i)) : 'the first'}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-fix="${i}" aria-label="Correct the one at ${clock(c.s)}">${icon('edit', 'sm')}</button></li>`).join('')}</ul>`;
+}
+const draw = () => { advice(); button(); rest(); };
+function stop(len) { L.unshift({ s: on, len: len ?? Math.max(1, now() - on) }); on = null; draw(); }
+let last = -1000; $('#press').onclick = () => { if (performance.now() - last < 600) return; last = performance.now(); if (on) { stop(); ui.say(`Lasted ${sec(L[0].len)}`); } else { on = now(); draw(); ui.say('Started'); } };
+$('#ask').onclick = (e) => { const s = e.target.closest('[data-set]')?.dataset.set; if (s === undefined) return; const was = on; if (+s) stop(+s); else { on = null; draw(); } $('#press').focus({ preventScroll: true }); ui.toast(+s ? 'Saved with 1 min' : 'Not counted', { action: 'Undo', onAction() { if (+s) L.shift(); on = was; draw(); } }); };
+const show = () => { $('#fix-t').textContent = `Started ${clock(fixing.s)}`; $('#fix-l').textContent = sec(fixing.len); };
+$('#past').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; fixing = L[b.dataset.fix]; show(); ui.show($('#fix'), b, { align: 'end' }); $('[data-len]').focus(); });
+$('#fix').addEventListener('click', (e) => { const d = +e.target.closest('[data-len]')?.dataset.len; if (d) { fixing.len = Math.max(5, fixing.len + d); show(); draw(); } if (e.target.closest('#del')) { const was = [...L]; L = L.filter((x) => x !== fixing); ui.hide($('#fix')); draw(); $('#press').focus({ preventScroll: true }); ui.toast('Deleted', { action: 'Undo', onAction() { L = was; draw(); } }); } });
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && !e.target.closest('button, input, [popover]')) { e.preventDefault(); $('#press').click(); $('#press').focus({ preventScroll: true }); } });
+draw(); setInterval(() => { advice(); button(); }, 250); setInterval(() => { if (!document.querySelector('.ui-popover:popover-open') && !$('#past').contains(document.activeElement)) rest(); }, 15000);
+</script>
+</body>
+</html>

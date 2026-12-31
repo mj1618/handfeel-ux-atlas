@@ -95,6 +95,7 @@ Each person is one row with the name at the left and only the step they are at n
 - [Automation history on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
+- Alternative to [Replay on the canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/replay-on-the-canvas.md) in Automation overviews and runs: The drawn flow lights up step by step, with the number of items on each line.
 
 ## Tested by agents, not by people
 

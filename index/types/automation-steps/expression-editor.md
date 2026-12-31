@@ -3,7 +3,7 @@
 
 Type text and {{ expressions }} in a window; the result for a real order stands beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who know spreadsheet formulas or a little code, and values no list foresees.
@@ -86,3 +86,4 @@ The window fills the screen: text on top, result under it, values below. Pressin
 - [Value chips with a function list](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/value-functions.md): Put a value into the text as a chip, then choose from a list what it should look like.
 - [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md) in Code, query and formula editors: Type a formula with suggestions, read it back in words, and see it work on real rows.
 - [Formula from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md) in Code, query and formula editors: Say what a column should work out; get the formula, each part explained, tried on real rows.
+- Alternative to [Input and output beside the step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/input-and-output-beside-the-step.md): Data that comes in at the left, settings in the middle, the result at the right. Drag a value over.

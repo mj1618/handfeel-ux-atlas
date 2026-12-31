@@ -3,7 +3,7 @@
 
 Press one face a day; a calendar fills up and shows what goes with your good days.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wellbeing apps, therapy between sessions, staff wellbeing, anything about habits.

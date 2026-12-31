@@ -3,7 +3,7 @@
 
 The newest story is on top, large. A line shows where you stopped reading last time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs and residents’ groups with somebody who likes to write

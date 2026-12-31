@@ -3,7 +3,7 @@
 
 Photograph the display; the three numbers fill in and a doubtful digit is asked about.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monitors that cannot connect, and people who find typing hard.
@@ -74,3 +74,4 @@ Picture on top, boxes below, so both are seen together.
 - [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
 - [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md): Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 - [Reading from a connected monitor](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/connected-monitor.md): Press Start on the monitor; the reading appears by itself and you only say if it is not yours.
+- Alternative to [Pulse with the phone camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/pulse-by-camera.md): A fingertip on the lens, a wave and a ring that fills, then one press says if you were resting.

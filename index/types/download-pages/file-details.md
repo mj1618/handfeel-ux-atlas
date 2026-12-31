@@ -3,7 +3,7 @@
 
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, forms, reports, price lists, manuals, templates
@@ -79,3 +79,4 @@ Small cover on top, then title and two full-width buttons. Look inside fills the
 - [File preview with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
 - [Table of all files](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
+- Alternative to [Find a form by number or need](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/find-a-form.md): Type a form number, an old number or what you want to do; fill it in online or take the PDF.

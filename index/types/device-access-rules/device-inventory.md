@@ -3,7 +3,7 @@
 
 A table of every company device with its user, state and last contact, problems on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with 20 devices or more, where somebody asks "what does Priya have?" and "which ones are not safe?"
@@ -86,4 +86,5 @@ Each row becomes a card: device and last contact, person, state. The figures scr
 - [Devices on a floor plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/device-floor-plan.md): Tills, card readers and tablets stand on a plan of the shop. The broken ones are red.
 - [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
+- Alternative to [Settings by group, and what a device ends up with](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/what-a-device-ends-up-with.md): Set screen lock or updates once per group. Open a device to see each final value and its group.
 - Alternative to [Device page with remote actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/device-remote-actions.md) in Company devices looked after from afar: One device with a live picture, and beside it Lock, Find, Restart and Erase in plain words.

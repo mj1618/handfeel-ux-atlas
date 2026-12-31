@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-18">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court hearings today by room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); }
+  .sect { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; } .muted { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 20px; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 860px) { .sect { width: calc(100% - 32px); padding-block: 24px 48px; } h1 { font-size: 26px; line-height: 32px; } }
+  .hd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 16px 40px; align-items: end; margin-bottom: 24px; } .hd p { margin-top: 4px; }
+  .me { margin-bottom: 28px; padding: 20px 24px; border: 1px solid var(--accent); border-radius: var(--r-lg); background: var(--wash-accent); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; } .me h2 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.015em; } .me .big { display: flex; flex-wrap: wrap; gap: 12px 40px; } .me .big b { display: block; font-size: 20px; line-height: 28px; } .me.plain { border-color: var(--line-press); background: var(--surface); display: block; } .me.plain h2 { font-size: var(--fs-20); line-height: 28px; } .me.plain p { margin-top: 6px; } .pick { display: grid; margin-top: 8px; } .pick button { appearance: none; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; min-height: 48px; padding: 8px 0; cursor: pointer; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; } .pick button:hover b { text-decoration: underline; } .pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .me form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; grid-column: 1 / -1; } .me form .ui-field { flex: 0 1 260px; }
+  .rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; align-items: start; } .room > header { padding-bottom: 12px; min-height: 84px; } .room h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; } .late { color: var(--warn); font-weight: var(--fw-medium); }
+  .now { padding: 14px 16px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); } .now b { display: block; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .now span { font-size: var(--fs-13); line-height: 20px; display: block; } .now.idle { background: var(--surface-2); color: var(--text-muted); }
+  .q li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 12px; } .q li > b { font-variant-numeric: tabular-nums; } .q .n { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .q .first { font-weight: var(--fw-strong); } .q small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .q .gone .n { text-decoration: line-through; font-weight: var(--fw-regular); color: var(--text-muted); } .q .gone small b { color: var(--text); font-weight: var(--fw-medium); } .q li.mine, .now.mine { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
+  .old { margin-top: 4px; } .old summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-muted); font-size: var(--fs-13); list-style: none; } .old summary::-webkit-details-marker { display: none; } .old summary::after { content: "Show"; text-decoration: underline; text-underline-offset: 3px; } .old[open] summary::after { content: "Hide"; }
+  .fine { margin-top: 36px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 1080px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 860px) { .hd { grid-template-columns: minmax(0, 1fr); } .me { grid-template-columns: minmax(0, 1fr); padding: 16px; } .me .big { gap: 12px 28px; } } @media (max-width: 640px) { .rooms { grid-template-columns: minmax(0, 1fr); } .room > header { min-height: 0; } .old summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="sect"><div class="hd"><div><h1>Hearings today</h1><p class="muted" id="when"></p></div><div class="ui-field"><label class="ui-label" for="find">Find your case</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Case number or name" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></div>
+<div id="me" role="status"></div><div class="rooms" id="rooms"></div><p class="fine">Cases with children are listed by number only. Desk by the main door, (03) 5550 8800.<br>Example data. The court, the people and the cases are invented.</p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const plus = (d, n) => D.addDays(d, n), dm = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, ddm = (d) => `${DAY[d.getDay()]} ${dm(d)}`, short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+const cash = (n) => n % 1 ? ui.money(n) : ui.money(n).replace('.00', '');
+/* checks one field, shows or hides the message under it */
+const check = (input, ok, text) => { let e = $(`#${input.id}-e`); if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${input.id}-e`; input.closest('.ui-field').append(e); input.addEventListener('input', () => { e.hidden = true; input.removeAttribute('aria-invalid'); }); } e.hidden = ok; e.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>`; input.setAttribute('aria-describedby', e.id); if (ok) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid', 'true'); return ok; };
+/* all fields at once; the focus goes to the first that needs work */
+const checkAll = (list) => { const wrong = list.filter(([id, rule, text]) => { const i = $(`#${id}`); return i && i.offsetParent && !check(i, rule(i.value.trim()), text); }); if (wrong[0]) $(`#${wrong[0][0]}`).focus(); return !wrong.length; };
+const some = (v) => v.length > 1, isMail = (v) => /^\S+@\S+\.\S{2,}$/.test(v), isPhone = (v) => v.replace(/\D/g, '').length === 10;
+const busy = (b, ms = 700) => new Promise((r) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); r(); }, ms); });
+/* links that would leave the demo say where they go; links in the page move the focus too */
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-far]'), a = e.target.closest('a[href^="#"]'); if (!f && !a) return; e.preventDefault(); const m = e.target.closest('.ui-menu'); if (m) ui.hide(m); if (f) { ui.toast(`${f.dataset.far}.`); return; } const q = $(a.getAttribute('href')); requestAnimationFrame(() => { if (!q || q.id === 'top') { scrollTo(0, 0); return; } q.scrollIntoView(); q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); }); });
+/* case: number, name (empty = by number only), what it is, listed for, minutes it takes, state: done, now, wait; or moved to a room, or a new date */
+const ROOMS = () => [
+  { r: 1, judge: 'Judge Amara Okonjo', at: 'Ground floor', q: [['27-0102', 'Marsh v Delacroix', 'Money owed', '9:30', 40, 'done'], ['27-0107', 'Harker and Sons v Doyle', 'Building work', '10:00', 35, 'now', 15], ['27-0111', 'Whitlock v City Rentals', 'Rent and repairs', '10:20', 30], ['27-0115', 'Nguyen v Alder Insurance', 'Money owed', '10:50', 25], ['27-0119', 'Petrov v Petrov', 'Shared house', '11:20', 40]] },
+  { r: 2, judge: 'Judge Henrik Lindgren', at: 'Ground floor', q: [['27-0088', 'Council v Tran', 'Parking fines', '9:30', 20, 'done'], ['27-0090', 'Council v O\u2019Rourke', 'Dog without lead', '9:50', 20, 'done'], ['27-0093', 'Council v Haddad', 'Shop sign', '10:20', 25, 'now', 10], ['27-0096', 'Council v Moreau', 'Noise at night', '10:40', 15, 'off', 'Wednesday 3 February, 10:00'], ['27-0099', 'Council v Bright Homes', 'Building permit', '11:00', 30]] },
+  { r: 3, judge: 'Judge Leila Farouk', at: 'First floor', q: [['27-F031', '', 'Family case', '9:30', 50, 'done'], ['27-F034', '', 'Family case', '10:30', 45, 'now', 30], ['27-F036', '', 'Family case', '11:15', 45], ['27-F040', '', 'Family case', '12:00', 30]] },
+  { r: 4, judge: 'Judge Tomas Reyes', at: 'First floor', q: [['27-0064', 'Clarke v Bellbird Motors', 'Car sale', '9:45', 45, 'done'], ['27-0070', 'Osei v Ferry Lines', 'Lost luggage', '10:30', 15, 'done'], ['27-0072', 'Lindqvist v Garden World', 'Money owed', '10:45', 25, 'moved', 1], ['27-0075', 'Clarke v Harbour Gym', 'Contract', '11:00', 30], ['27-0079', 'Rossi v Van Dijk', 'Fence between gardens', '11:30', 30]] }];
+let rooms, now, mine, texted, over;
+const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, five = (m) => Math.round(m / 5) * 5;
+/* twenty minutes before it is likely called, but never earlier than ten before the listed time */
+const door = (at, listed) => { const t = Math.max(at - 20, listed - 10); return t <= now ? 'now' : `by ${clock(t)}`; };
+const nm = (c) => c[1] || `Case ${c[0]}`, live = (r) => r.q.filter((c) => !c[5]);
+/* when a waiting case is likely called: what is left of the one inside, then all before it, never before its listed time */
+function due(r) { const m = {}; let t = now + (r.q.find((c) => c[5] === 'now')?.[6] || 0); for (const c of live(r)) { t = Math.max(t, mins(c[3])); m[c[0]] = five(t); t += c[4]; } return m; }
+function start() { rooms = ROOMS(); now = mins('10:42'); mine = ''; texted = false; over = false; const from = rooms[3].q[2]; rooms[0].q.splice(3, 0, [from[0], from[1], from[2], '10:45', from[4], '', '', 4]); }
+/* one case ends in every room, the next goes in */
+function step(m) { now += m; for (const r of rooms) { const i = r.q.find((c) => c[5] === 'now'); if (i) i[5] = 'done'; const n = live(r)[0]; if (n) { n[5] = 'now'; n[6] = 15; } } }
+const where = (id) => rooms.flatMap((r) => r.q.map((c) => [r, c])).filter(([, c]) => c[0] === id), here = (id) => where(id).find(([, c]) => c[5] !== 'moved');
+function draw() {
+  $('#when').textContent = `${ddm(TODAY)}, ${over ? 'the day is over' : `as of ${clock(now)}, new every minute`}`;
+  $('#rooms').innerHTML = rooms.map((r) => { const at = due(r), inn = r.q.find((c) => c[5] === 'now'), old = r.q.filter((c) => c[5] === 'done'), rest = r.q.filter((c) => c !== inn && c[5] !== 'done'), first = live(r)[0], late = first ? at[first[0]] - mins(first[3]) : 0;
+    return `<section class="room" aria-labelledby="r${r.r}"><header><h2 id="r${r.r}">Room ${r.r}</h2><p>${r.judge}</p><p class="sm muted">${r.at}${late >= 10 ? `, <span class="late">${late} minutes late</span>` : ''}</p></header><div class="now ${inn ? '' : 'idle'} ${inn && inn[0] === mine ? 'mine' : ''}">${inn ? `<span>Being heard now</span><b>${esc(nm(inn))}</b><span>${inn[1] ? `${inn[0]}, ` : ''}${inn[2]}</span>` : first ? `<b>Nobody inside</b><span>Next at ${clock(at[first[0]])}</span>` : '<b>Finished for today</b>'}</div><ol class="q">${rest.map((c) => { const gone = c[5]; return `<li class="${gone ? 'gone' : ''} ${c[0] === mine && !(gone === 'moved') ? 'mine' : ''}"><b class="${gone ? 'muted' : ''}">${gone ? c[3] : clock(at[c[0]]).slice(0, -3)}</b><div><span class="n ${c === first ? 'first' : ''}">${esc(nm(c))}</span><small>${gone === 'off' ? `<b>Put off</b> to ${c[6]}` : gone === 'moved' ? `<b>Moved to Room ${c[6]}</b>` : `${c === first ? 'Next. ' : ''}${c[1] ? `${c[0]}, ` : ''}${c[2]}${c[7] ? `. From Room ${c[7]}` : ''}`}</small></div></li>`; }).join('')}</ol>${old.length ? `<details class="old"><summary>${old.length} finished.</summary><ul class="q">${old.map((c) => `<li><b class="muted">${c[3]}</b><div><span class="n">${esc(nm(c))}</span><small>${c[0]}. Heard</small></div></li>`).join('')}</ul></details>` : ''}</section>`; }).join('');
+}
+function panel(text) {
+  const box = $('#me'), t = text.trim().toLowerCase(); let html = '';
+  if (mine) { const [r, c] = here(mine), i = live(r).indexOf(c), at = due(r)[c[0]], n = i + (r.q.some((x) => x[5] === 'now') ? 1 : 0);
+    const fact = (a, b) => `<div><span class="sm muted">${a}</span><b>${b}</b></div>`;
+    html = c[5] === 'off' ? `<div class="me"><div><h2>${esc(nm(c))} is put off</h2><p style="margin-top:4px">You do not have to stay today. New day: <b>${c[6]}</b>, Room ${r.r}. The letter is on its way.</p></div></div>`
+      : c[5] === 'done' ? `<div class="me"><div><h2>${esc(nm(c))} was heard</h2><p style="margin-top:4px">At ${c[3]} in Room ${r.r}. The decision comes by letter, or ask at the desk.</p></div></div>`
+      : c[5] === 'now' ? `<div class="me"><div><h2>Go in now: Room ${r.r}</h2><p style="margin-top:4px">${esc(nm(c))} is being heard, ${r.at.toLowerCase()}. Knock and wait for the usher.</p></div></div>`
+      : `<div class="me"><div style="display:grid;gap:12px"><h2>${esc(nm(c))}</h2>${c[7] ? `<p>It was moved from Room ${c[7]} to Room ${r.r} this morning.</p>` : ''}<div class="big">${fact('Go to', `Room ${r.r}, ${r.at.toLowerCase()}`)}${fact('Before you', n === 1 ? '1 case' : `${n} cases`)}${fact('Likely called', `about ${clock(at)}`)}${fact('Be at the door', door(at, mins(c[3])))}</div></div>${texted ? `<p class="ui-row">${ui.icon('check')}We text you when one case is left</p>` : `<button class="ui-btn ui-btn--lg" data-text aria-expanded="false">Text me when I am next</button><form id="tf" hidden novalidate><div class="ui-field"><label class="ui-label" for="ph">Mobile number</label><input class="ui-input" id="ph" type="tel" autocomplete="tel"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Turn on</button></form>`}</div>`; }
+  else if (t.length > 2) { const seen = new Set(), hits = rooms.flatMap((r) => r.q.map((c) => [r, c])).filter(([, c]) => c[5] !== 'moved' && ui.matches(`${c[0]} ${c[0].replace('-', '')} ${c[1]}`, t) && !seen.has(c[0]) && seen.add(c[0]));
+    html = hits.length ? `<div class="me plain"><h2>${hits.length === 1 ? 'Is this yours?' : `${hits.length} cases with \u201c${esc(text.trim())}\u201d`}</h2><div class="pick">${hits.map(([r, c]) => `<button data-c="${c[0]}"><b>${esc(nm(c))}</b><span class="muted">${c[0]}, ${c[3]}, Room ${r.r}</span></button>`).join('')}</div></div>` : `<div class="me plain"><h2>No case today with \u201c${esc(text.trim())}\u201d</h2><p>Look at the date and the number in your letter. Cases with children show no names: use the number, such as 27-F036. Or ask at the desk, (03) 5550 8800.</p></div>`; }
+  if (box.innerHTML !== html) box.innerHTML = html;
+}
+const choose = (id) => { mine = id; texted = false; const f = $('#find'); ui.write(f, nm(here(id)[1])); panel(''); draw(); };
+let wait; $('#find').addEventListener('input', (e) => { const v = e.target.value; if (mine && v === nm(here(mine)[1])) return; clearTimeout(wait); wait = setTimeout(() => { if (mine) { mine = ''; draw(); } panel(v); }, 200); });
+$('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $$('.pick button'); if (b.length) { e.preventDefault(); if (b.length === 1) b[0].click(); else b[0].focus(); } } });
+$('#me').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { choose(b.dataset.c); $('#me h2').tabIndex = -1; $('#me h2').focus({ preventScroll: true }); } if (b.matches('[data-text]')) { $('#tf').hidden = false; b.hidden = true; $('#ph').focus(); } });
+$('#me').addEventListener('submit', (e) => { e.preventDefault(); if (!checkAll([['ph', isPhone, 'Write all 10 digits, such as 0400 555 010']])) return; texted = true; panel(''); });
+document.addEventListener('ui:state', () => { const s = ui.state; start(); $('#find').value = ''; if (s === 'an-hour-later') { step(35); step(30); } if (s === 'day-over') { over = true; now = mins('16:30'); rooms.forEach((r) => r.q.forEach((c) => { if (!c[5] || c[5] === 'now') c[5] = 'done'; })); } draw(); panel('');
+  if (s === 'your-case') choose('27-0115'); if (s === 'moved') choose('27-0072'); if (s === 'put-off') choose('27-0096'); if (s === 'an-hour-later') choose('27-0111'); if (s === 'two-with-that-name') { $('#find').value = 'Clarke'; panel('Clarke'); } if (s === 'not-found') { $('#find').value = 'Whitcombe'; panel('Whitcombe'); } });
+</script>
+</body>
+</html>

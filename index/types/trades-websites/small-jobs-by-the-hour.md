@@ -3,7 +3,7 @@
 
 Tick several small jobs and see the hours fill one visit with its price. Then pick a day.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handymen, garden help, computer help, moving help: many small jobs paid by time
@@ -86,3 +86,4 @@ One column. Price, hours and the button stay at the bottom, the bar with the lis
 - [Cleaning website: price by rooms and how often](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/price-by-rooms.md): Set bedrooms, bathrooms, how often and extras. The price changes with each press, then pick a day.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - [Gardener website: jobs for this season](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/jobs-for-this-season.md): What needs doing this month, each job with its price and last sensible date. Add some and pick a day.
+- Alternative to [Children’s party by age and theme](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/party-by-age-and-theme.md) in Wedding, party and catering websites: Age and theme choose the show, its length and price, and then the free times appear.

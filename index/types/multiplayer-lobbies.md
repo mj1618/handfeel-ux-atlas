@@ -89,6 +89,6 @@ Two teams check in, take out maps in turns, play and report the score. Best for:
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=multiplayer-lobbies. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.json

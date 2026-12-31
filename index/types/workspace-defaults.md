@@ -4,7 +4,7 @@
 Set how things start: page layout, filled-in values, words, the year, days off, keys and a widget.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: page layout editor, form layout, field order, default values, my defaults, prefilled values, default assignee, fiscal year, accounting periods, lock dates, school terms, academic year, keymap settings, custom shortcuts, widget builder, embed code generator, chat widget settings, public holidays, bank holidays, holiday calendar, office closed days, company holidays, non-working days, rename terms, rename objects, custom labels, custom terminology, rename tabs and labels, call customers clients, singular and plural names.
+10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: page layout editor, form layout, field order, default values, my defaults, prefilled values, default assignee, fiscal year, accounting periods, lock dates, school terms, academic year, keymap settings, custom shortcuts, widget builder, embed code generator, chat widget settings, public holidays, bank holidays, holiday calendar, office closed days, company holidays, non-working days, rename terms, rename objects, custom labels, custom terminology, rename tabs and labels, call customers clients, singular and plural names, pointer settings, pointer speed, mouse settings, touchpad settings, trackpad settings, mouse sensitivity, scroll direction, natural scrolling, double-click speed, left-handed mouse, gesture settings, pen tablet settings, stylus calibration, pen pressure curve.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a school or course provider plans its year: **School terms and holidays** (`academic-year-terms`). Terms, holidays and days off are checked against each other on one line.
 - If people in several offices or countries take leave, or customers book by day: **Public holidays per office** (`public-holidays`). The official days come ready, and each office unticks only what it works.
 - If your customers say client, patient or studio where your product says customer or warehouse: **Your own words for things** (`your-own-words`). People type one and many, and see the menus, buttons and emails where the word appears.
+- If the pointer, the touchpad or a pen feels wrong, too fast or too light: **Mouse, touchpad and pen with a test area** (`mouse-and-pen-with-a-test-area`). Each slider has a place beside it to try the new setting before it is kept.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Public holidays per office | Days off per region | Each office | A list with the sum | After Save | Keeping every region’s list current |
 | Your own words for things | What things are called | The whole company | Menu, buttons and email beside it | After Save | Every sentence with the word |
 | School terms and holidays | Terms, holidays, days off | School and families | A line of the year | After Save | Dates that overlap |
+| Mouse, touchpad and pen with a test area | Speed, clicks, scrolling, gestures, pressure | One person, one device | Tried in an area beside it | At once, kept on a press | A film and test per device |
 
 ## Options
 
@@ -80,6 +82,11 @@ Type your word for one and for many, and see it in the real menu, buttons and em
 Terms stand on one line of the year. Drag an end or type the dates. Best for: Schools, colleges, training and childcare, where timetables, reports and fees follow terms. Avoid when: Courses start at any time. Then each course has its own dates.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/academic-year-terms.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/previews/academic-year-terms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/previews/academic-year-terms-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/academic-year-terms.html)
 
+### 10. Mouse, touchpad and pen with a test area (`mouse-and-pen-with-a-test-area`)
+
+Move a slider and try it at once beside it: point, double-click, scroll, draw, or watch a gesture. Best for: Drawing, mapping and kiosk software, remote desktops and operating systems: wherever the pointer is set up by its user. Avoid when: The computer already has these settings and your software has no reason to differ.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/mouse-and-pen-with-a-test-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/previews/mouse-and-pen-with-a-test-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/previews/mouse-and-pen-with-a-test-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/workspace-defaults/mouse-and-pen-with-a-test-area.html)
+
 ## Pitfalls
 
 - Calling a hidden field protected. Hiding tidies the page, only permissions keep a value secret
@@ -102,6 +109,6 @@ Terms stand on one line of the year. Drag an end or type the dates. Best for: Sc
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Embedded content and consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=workspace-defaults. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.json

@@ -470,7 +470,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | AR coaching overlay `ar-coaching-overlay` | component | 20 | mapped |  | 0 of 0 | Shows how to move until a floor is found |
 | Asset register map `asset-register-map` | page | 20 | mapped |  | 0 of 0 | Lights, trees and pipes with state |
 | Audio ducking control `audio-ducking-control` | component | 20 | built | `music-and-voice-for-videos` | 1 of 1 | Music steps back while somebody speaks |
-| Audiogram maker `audiogram-maker` | component | 20 | mapped |  | 0 of 0 | Turn sound into a film with wave and words |
+| Audiogram maker `audiogram-maker` | component | 20 | built | `video-editors` | 1 of 1 | Turn sound into a film with wave and words |
 | Augmented reality view `augmented-reality-view` | screen | 20 | mapped |  | 0 of 2 | Drawn things over the live camera |
 | Beat detection view `beat-detection-view` | component | 20 | built | `beat-and-song-makers` | 1 of 1 | Pins on beats to stretch time |
 | Brightness calibration `brightness-calibration` | component | 20 | built | `game-setup-screens` | 1 of 1 | Move until the mark is barely seen |
@@ -480,7 +480,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Card hand `card-hand` | component | 20 | mapped |  | 0 of 3 | Your cards, ready to play |
 | Character sheet `character-sheet` | screen | 20 | mapped |  | 0 of 0 | All numbers and gear of a hero |
 | Clip launch grid `clip-launch-grid` | component | 20 | built | `beat-and-song-makers` | 1 of 1 | A grid of loops that start in time together |
-| Clip sync `clip-sync` | component | 20 | mapped |  | 0 of 0 | Line up picture and sound from different recorders |
+| Clip sync `clip-sync` | component | 20 | built | `video-editors` | 1 of 1 | Line up picture and sound from different recorders |
 | Clipping mask `clipping-mask` | component | 20 | built | `layer-effects` | 1 of 1 | One thing shows only inside another |
 | Clone and heal tool `clone-and-heal-tool` | component | 20 | built | `image-editors` | 1 of 1 | Paint over flaws from another place |
 | Cloud save conflict `cloud-save-conflict` | component | 20 | reviewed | `comparisons` | 1 of 1 | Two saves differ, choose one |
@@ -505,7 +505,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Feature tree `feature-tree` | component | 20 | mapped |  | 0 of 0 | Every step of a model in order, changeable |
 | Focus track editor for film `focus-track-editor-for-film` | component | 20 | built | `clip-speed-and-transitions` | 1 of 1 | Change who is sharp along the time |
 | Fog of war `fog-of-war` | component | 20 | mapped |  | 0 of 0 | Hide what has not been seen |
-| Font comparison `font-comparison` | component | 20 | mapped |  | 0 of 0 | Two fonts over or beside each other |
+| Font comparison `font-comparison` | component | 20 | built | `font-pickers` | 1 of 1 | Two fonts over or beside each other |
 | Frame animation `frame-animation` | component | 20 | built | `animation-editors` | 1 of 1 | Plays pictures in turn |
 | Friends in a game `friends-in-a-game` | screen | 20 | mapped |  | 0 of 0 | Who is on and can be joined |
 | Game engine editor `game-engine-editor` | screen | 20 | mapped |  | 0 of 0 | Scene, tree, files and settings round one view |
@@ -550,7 +550,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Gamer profile page `player-profile-page` | page | 20 | built | `public-profile-pages` | 1 of 1 | Rank, games and badges of a player |
 | Plug-in window `plug-in-window` | component | 20 | mapped |  | 0 of 0 | One effect's own controls with presets |
 | Practice looper `practice-looper` | component | 20 | built | `sheet-music-and-practice` | 1 of 1 | Repeat a hard part at lower speed |
-| Precision trim view `precision-trim-view` | component | 20 | mapped |  | 0 of 0 | Last and first pictures of a cut side by side |
+| Precision trim view `precision-trim-view` | component | 20 | built | `video-editors` | 1 of 1 | Last and first pictures of a cut side by side |
 | Preview and program view `preview-and-program-view` | layout | 20 | mapped |  | 0 of 0 | Prepare the next scene beside what is live |
 | Quest tracker `quest-tracker` | component | 20 | mapped |  | 0 of 3 | Present goals at the edge of the screen |
 | Reaction or typing test `reaction-or-typing-test` | component | 20 | mapped |  | 0 of 0 | How fast you press or type |
@@ -559,16 +559,16 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Reference image panel `reference-image-panel` | component | 20 | mapped |  | 0 of 0 | Pictures kept beside the drawing to look at |
 | Report player `report-player` | component | 20 | built | `content-moderation` | 1 of 1 | Say who and why |
 | Revive prompt `revive-prompt` | component | 20 | mapped |  | 0 of 0 | Time left and who can help |
-| Watch an ad for a reward `rewarded-ad` | flow | 20 | mapped |  | 0 of 1 | People choose to watch an ad to get something |
+| Watch an ad for a reward `rewarded-ad` | flow | 20 | built | `advert-slots` | 1 of 1 | People choose to watch an ad to get something |
 | Roadworks map `roadworks-map` | page | 20 | built | `emergency-and-public-works-pages` | 1 of 1 | Closed roads and works with dates |
 | Safe areas overlay `safe-areas-overlay` | component | 20 | built | `video-titles-and-captions` | 1 of 1 | Shows what a phone or TV may cover or cut |
 | Safety check-in timer `safety-check-in-timer` | component | 20 | built | `location-sharing` | 1 of 1 | Tells your contacts if you do not return |
 | Saving notice `saving-notice` | component | 20 | reviewed | `saving-changes` | 1 of 1 | A small sign: do not switch off |
-| Script writing editor `script-writing-editor` | screen | 20 | mapped |  | 0 of 0 | Scenes, names and speech fall into place while typing |
+| Script writing editor `script-writing-editor` | screen | 20 | built | `text-editors` | 1 of 1 | Scenes, names and speech fall into place while typing |
 | Site plan of units `site-plan-of-units` | component | 20 | built | `letting-a-home` | 1 of 3 | Free and taken plots, units or stores on a plan |
 | Slice and section tool `slice-and-section-tool` | component | 20 | mapped |  | 0 of 2 | Cut through a model to look inside |
 | Small multiple maps `small-multiple-maps` | component | 20 | mapped |  | 0 of 0 | One small map per year or group |
-| Snow plough tracker `snow-plough-tracker` | page | 20 | mapped |  | 0 of 0 | Which roads are done |
+| Snow plough tracker `snow-plough-tracker` | page | 20 | built | `emergency-and-public-works-pages` | 1 of 1 | Which roads are done |
 | Soft proof view `soft-proof-view` | component | 20 | mapped |  | 0 of 0 | Show how it will look in print and what cannot be printed |
 | Sound mixer for video `sound-mixer-for-video` | component | 20 | mapped |  | 0 of 0 | Levels of voice, music and effects |
 | Sound navigation cue `sound-navigation-cue` | component | 20 | mapped |  | 0 of 0 | Sounds that lead to a goal without looking |
@@ -587,7 +587,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Text frames and threading `text-frames-and-threading` | component | 20 | built | `page-layout-and-typesetting` | 1 of 1 | Words run from one box to the next |
 | Text on a path `text-on-a-path` | component | 20 | built | `design-editors` | 1 of 3 | Words along a curve |
 | Text wrap control `text-wrap-control` | component | 20 | mapped |  | 0 of 0 | How words flow round a picture |
-| Time zone map `time-zone-map` | component | 20 | mapped |  | 0 of 0 | Press a place to see its time |
+| Time zone map `time-zone-map` | component | 20 | built | `language-region-pickers` | 1 of 1 | Press a place to see its time |
 | Tone curve editor `tone-curve-editor` | component | 20 | mapped |  | 0 of 3 | Bend light and dark by dots on a line |
 | Transform gizmo `transform-gizmo` | component | 20 | built | `3d-editors` | 1 of 4 | Arrows, rings and squares to move, turn and size |
 | Tutorial prompt `tutorial-prompt` | component | 20 | built | `product-tours` | 1 of 4 | Teaches one action at the right moment |
@@ -611,7 +611,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Geometry board `geometry-board` | screen | 19 | mapped |  | 0 of 0 | Points and lines that keep their rules |
 | Haze removal `haze-removal` | component | 19 | mapped |  | 0 of 2 | Clears mist and dull air from a photo |
 | Photo format switch `photo-format-switch` | element | 19 | mapped |  | 0 of 2 | Choose raw, HEIF or JPEG while shooting, with the present one shown on the camera screen |
-| Prize wheel `prize-wheel` | component | 19 | mapped |  | 0 of 6 | Spin for a discount in return for an address |
+| Prize wheel `prize-wheel` | component | 19 | built | `quiz-and-campaign-pages` | 2 of 6 | Spin for a discount in return for an address |
 | Theme park wait times `theme-park-wait-times` | page | 19 | built | `indoor-maps` | 1 of 1 | Queue minutes on a map |
 | Trim, extend and round corners `trim-extend-fillet` | component | 19 | mapped |  | 0 of 0 | Cut or lengthen lines to where they meet, or join them with a curve |
 | 3D capture guide `3d-capture-guide` | flow | 18 | mapped |  | 0 of 0 | Walk round a thing while the model builds |

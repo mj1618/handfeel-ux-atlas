@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-dated cheques</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); } .top nav { display: flex; gap: var(--sp-5); margin-left: var(--sp-5); } .top nav a { padding: 4px 0; color: var(--text-muted); text-decoration: none; } .top nav a:hover, .top nav [aria-current] { color: var(--text); } .top nav [aria-current] { font-weight: var(--fw-medium); }
+  .wrap { max-width: 1184px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-5); } .wrap > * { min-width: 0; } .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .bad { color: var(--bad); }
+  .lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .lead h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; padding: 16px 0; border-block: 1px solid var(--line); } .figs div { min-width: 0; } .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .figs small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: 400; color: var(--text-muted); }
+  .rg .act { display: flex; justify-content: flex-end; align-items: center; gap: 4px; } .rg .out { color: var(--text); }
+  .m, .mn { display: none; } @container ui-table (max-width: 860px) { .mn { display: inline; } .rg .c-no { display: none; } } @container ui-table (min-width: 641px) and (max-width: 860px) { .rg .act .ui-btn:not(.ui-btn--icon) { white-space: normal; height: auto; } } @container ui-table (max-width: 640px) { .m { display: inline; } .rg td[data-m="end"] { justify-self: end; text-align: right; } }
+  .form { display: grid; gap: var(--sp-5); }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; } .top nav { display: none; } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  @media (max-width: 640px) { .figs { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; } .figs div { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .figs div + div { border-top: 1px solid var(--line); } .figs dt { align-self: center; font-size: var(--fs-14); color: var(--text); } .figs dd { font-size: var(--fs-16); line-height: 24px; text-align: right; } .lead .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span><b>Lark and Ladder</b><nav aria-label="Main"><a href="#home">Home</a><a href="#sales">Sales</a><a href="#bills">Bills</a><a href="#bank" aria-current="page">Bank</a><a href="#reports">Reports</a></nav></header>
+<main class="wrap">
+  <header class="lead"><div><h1 id="h" tabindex="-1">Post-dated cheques</h1><p class="ui-muted">Cheques you hold and cheques you gave out, by the date written on them</p></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a cheque</button></header>
+  <div id="some" class="ui-stack">
+    <dl class="figs" id="figs" aria-live="polite"></dl>
+    <div id="warn"></div>
+    <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Cheques shown" id="seg"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="in">We hold</button><button type="button" aria-pressed="false" data-value="out">We gave out</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow rg"><thead><tr><th>Date on it</th><th class="c-no">Cheque</th><th>Who and what for</th><th class="is-num">Money in</th><th class="is-num">Money out</th><th class="is-num">Account after</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="t" id="note"></p>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h2>No cheques to wait for</h2><p>Add a cheque with a later date when somebody gives you one, or when you give one out. It waits here until its day.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <span class="ui-segment" role="group" aria-label="Direction" id="dir" style="justify-self:start"><button type="button" aria-pressed="true" data-value="in">We got it</button><button type="button" aria-pressed="false" data-value="out">We gave it</button></span>
+    <div class="ui-field"><label class="ui-label" for="who" id="who-l">From</label><input class="ui-input" id="who" autocomplete="off" autofocus aria-describedby="e-w"><p class="ui-error" id="e-w" hidden><i data-ui-icon="alert sm"></i><span>Write the name on the cheque.</span></p></div>
+    <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="no">Cheque number</label><input class="ui-input" id="no" inputmode="numeric" autocomplete="off"></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="e-a"></div><p class="ui-error" id="e-a" hidden><i data-ui-icon="alert sm"></i><span>Write the sum on the cheque.</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="on">Date on the cheque</label><div class="ui-control" data-ui-date id="on-b"><input class="ui-input" id="on" data-value="2027-01-15"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="on-h" aria-live="polite"></p></div></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Remove</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Save</button></div></form></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), E = ui.escape, D = ui.date, n2 = (c) => ui.money(c / 100, ''), m = (c) => ui.money(c / 100), TODAY = '2026-12-28', WEEK = '2027-01-03', HOL = ['2027-01-01'];
+  const d = (iso) => D.fromIso(iso), wd = (iso) => D.DAYS[d(iso).getDay()].slice(0, 3), sh = (iso) => `${d(iso).getDate()} ${D.MONTHS[d(iso).getMonth()].slice(0, 3)}`;
+  /* the bank takes a cheque on its date, or on the next working day */
+  const bankDay = (iso) => { let x = d(iso); while ([0, 6].includes(x.getDay()) || HOL.includes(D.iso(x))) x = D.addDays(x, 1); return D.iso(x); };
+  const C = (dir, on, no, who, what, c, st, why) => ({ dir, on, no, who, what, c, st: st || 'wait', why });
+  const START = () => [C('in', '2026-12-21', '000318', 'Harlow and Finch Solicitors', 'INV-2082', 187000, 'back', 'Came back on 28 Dec: not enough money in the account'), C('out', '2026-07-14', '001802', 'Brightside Print', 'BILL-0911', 28600, 'old', 'Never cashed, given out 5 months ago'),
+    C('in', '2026-12-28', '000734', 'Riverside Property Management', 'INV-2071', 264000), C('in', '2026-12-30', '000095', 'Old Mill Flats', 'INV-2081, 1 of 3', 64000), C('out', '2026-12-31', '001844', 'Kestrel Doors', 'BILL-0987', 396000), C('in', '2027-01-02', '001207', 'Northgate Dental', 'INV-2076', 156000), C('in', '2027-01-04', '000561', 'Ingrid Falkenrath', 'INV-2069', 118000), C('out', '2027-01-15', '001845', 'Yarra Lane Properties', 'Rent for January', 420000), C('in', '2027-01-30', '000096', 'Old Mill Flats', 'INV-2081, 2 of 3', 64000), C('out', '2027-02-15', '001846', 'Yarra Lane Properties', 'Rent for February', 420000), C('in', '2027-02-28', '000097', 'Old Mill Flats', 'INV-2081, 3 of 3', 64000)];
+  let L, bal, seg, cur, dir;
+  const moves = (c) => (c.dir === 'in' ? bankDay(c.on) : c.on), sign = (c) => (c.dir === 'in' ? c.c : -c.c), add = (a) => a.reduce((t, c) => t + c.c, 0), few = (n) => `${n} ${n === 1 ? 'cheque' : 'cheques'}`;
+  function draw() {
+    $('some').hidden = !L.length; $('none').hidden = !!L.length; $('add').className = 'ui-btn' + (L.length ? '' : ' ui-btn--primary'); if (!L.length) return;
+    const wait = L.filter((c) => c.st === 'wait').sort((a, b) => (moves(a) + (a.dir === 'in' ? 0 : 1)).localeCompare(moves(b) + (b.dir === 'in' ? 0 : 1))), sort = L.filter((c) => c.st === 'back' || c.st === 'old'), wk = wait.filter((c) => moves(c) <= WEEK), wi = wk.filter((c) => c.dir === 'in'), wo = wk.filter((c) => c.dir === 'out');
+    let run = bal; const after = new Map(wait.map((c) => [c, (run += sign(c))])), low = wait.find((c) => after.get(c) < 0);
+    $('figs').innerHTML = [['To bank this week', wi, wi.length ? few(wi.length) + (wi.some((c) => moves(c) <= TODAY) ? `, ${wi.filter((c) => moves(c) <= TODAY).length} today` : '') : 'Nothing until Sunday'], ['Leaves your account this week', wo, wo.length ? few(wo.length) : 'Nothing until Sunday'], ['To sort out', sort, sort.length ? [['back', 'came back'], ['old', 'never cashed']].map(([k, w]) => [sort.filter((c) => c.st === k).length, w]).filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(', ') : 'Nothing came back', 1]].map(([t, a, s, n]) => `<div><dt>${t}</dt><dd>${n ? (a.length ? few(a.length) : 'None') : m(add(a))}<small>${s}</small></dd></div>`).join('');
+    $('warn').innerHTML = low ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">On ${sh(moves(low))} your account is ${m(-after.get(low))} short</p><p>Cheque ${low.no} for ${m(low.c)} could come back. Put money in before then, or ask ${E(low.who)} to wait.</p></div></div>` : '';
+    const row = (c) => { const i = L.indexOf(c), b = moves(c), later = b !== c.on, due = c.dir === 'in' && b <= TODAY, a = after.get(c), inn = c.dir === 'in';
+      const st = c.st !== 'wait' ? '' : inn ? (due ? 'Can go to the bank today' : later ? `Bank it on ${wd(b)} ${sh(b)}` : '') : '';
+      const act = c.st === 'back' ? `<button class="ui-btn ui-btn--sm" type="button" data-do="again" data-i="${i}">Try again on 8 Jan</button>` : c.st === 'old' ? `<button class="ui-btn ui-btn--sm" type="button" data-do="cancel" data-i="${i}">Cancel cheque</button>` : `${due ? `<button class="ui-btn ui-btn--sm" type="button" data-do="bank" data-i="${i}">Bank it</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="edit" data-i="${i}" aria-label="Change cheque ${c.no}" data-ui-tip="Change">${ui.icon('edit', 'sm')}</button>`;
+      return `<tr><td data-m="status"><span class="ui-two"><span>${wd(c.on)} ${sh(c.on)}</span></span></td><td class="ui-num c-no">${E(c.no) || '–'}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${E(c.who)}</span><small>${E(c.what)}<span class="mn">${c.no ? `, cheque ${E(c.no)}` : ''}</span>${st ? `. ${st}` : ''}${c.why ? `. <span class="bad">${c.why}</span>` : ''}</small></span></td><td class="is-num">${inn ? n2(c.c) : ''}</td><td class="is-num">${inn ? '' : n2(c.c)}</td><td class="is-num ${a < 0 ? 'bad' : 'ui-muted'}">${a === undefined ? '' : n2(a)}</td><td data-m="status-end"><span class="act">${act}</span></td><td class="m" data-m="end">${inn ? '+' : '−'}${n2(c.c)}</td></tr>`; };
+    const G = [['To sort out', sort], ['This week', wk], ...[...new Set(wait.filter((c) => moves(c) > WEEK).map((c) => moves(c).slice(0, 7)))].map((k) => [`${D.MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`, wait.filter((c) => moves(c) > WEEK && moves(c).startsWith(k))])];
+    $('rows').innerHTML = G.map(([t, a]) => [t, a.filter((c) => seg === 'all' || c.dir === seg)]).filter(([, a]) => a.length).map(([t, a]) => `<tr class="ui-table__group"><td colspan="7"><b>${t}</b> ${few(a.length)}</td></tr>${a.map(row).join('')}`).join('');
+    $('note').textContent = `Account after starts from ${m(bal)} in the business account today and counts these cheques only.`; }
+  $('rows').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const c = L[b.dataset.i], was = { ...c }, b0 = bal, k = b.dataset.do; if (k === 'edit') { form(c, b); return; }
+    if (k === 'again') Object.assign(c, { st: 'wait', on: '2027-01-08', why: '' }); else { c.st = 'gone'; if (k === 'bank') bal += c.c; } L = L.filter((x) => x.st !== 'gone'); draw(); $('h').focus();
+    ui.toast({ bank: `${m(c.c)} is on the deposit slip for today`, again: `Cheque ${c.no} waits until 8 January`, cancel: `Cheque ${c.no} is cancelled, ${c.what} is unpaid again` }[k], { kind: 'good', ms: 10000, action: 'Undo', onAction() { Object.assign(c, was); if (!L.includes(c)) L.push(c); bal = b0; draw(); } }); };
+  const read = () => { const s = $('amt').value.replace(/[$,\s]/g, ''); return s && +s > 0 ? Math.round(+s * 100) : 0; };
+  const err = (e, i, on) => { $(e).hidden = !on; if (on) $(i).setAttribute('aria-invalid', 'true'); else $(i).removeAttribute('aria-invalid'); return on; };
+  const hint = (v) => { const b = v && bankDay(v); $('on-h').textContent = !v ? '' : dir === 'out' ? 'The other side can cash it from this day on.' : b !== v ? `The bank is closed that day. You can bank it on ${wd(b)} ${sh(b)}.` : v <= TODAY ? 'You can bank it today.' : `You can bank it from ${wd(v)} ${sh(v)}.`; };
+  const setDir = (v) => { dir = v; document.querySelectorAll('#dir button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('who-l').textContent = v === 'in' ? 'From' : 'To'; };
+  function form(c, by) { cur = c; $('ed-t').textContent = c ? `Cheque ${c.no}` : 'Add a cheque'; $('dir').hidden = !!c; setDir(c ? c.dir : 'in'); $('del').hidden = !c; $('del').textContent = c && c.dir === 'out' ? 'Cancel cheque' : 'Give it back'; $('who').value = c ? c.who : ''; $('no').value = c ? c.no : ''; $('amt').value = c ? n2(c.c) : ''; const v = c ? c.on : '2027-01-15'; $('on-b').uiSet(v); hint(v); err('e-w', 'who'); err('e-a', 'amt'); ui.open('ed', by); }
+  $('add').onclick = () => form(null, $('add')); $('dir').addEventListener('ui:change', (e) => { setDir(e.detail.value); hint($('on-b').uiValue); }); $('on-b').addEventListener('ui:change', (e) => { if (!e.detail.bad) hint(e.detail.value); });
+  $('amt').onchange = () => { if (read()) ui.write($('amt'), n2(read())); }; $('amt').oninput = () => { if (read()) err('e-a', 'amt'); }; $('who').oninput = () => { if ($('who').value.trim()) err('e-w', 'who'); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const a = err('e-a', 'amt', !read()), w = err('e-w', 'who', !$('who').value.trim()), on = $('on-b').uiValue; if (w) $('who').focus(); else if (a) $('amt').focus(); else if (!on) $('on').focus(); if (w || a || !on) return;
+    const v = { dir, on, no: $('no').value.trim(), who: $('who').value.trim(), c: read() }, before = cur && { ...cur }, c = cur || C(dir, on, v.no, v.who, 'No document yet', v.c); Object.assign(c, v); if (!cur) L.push(c); seg = seg === 'all' || seg === dir ? seg : 'all'; ui.close('ed'); draw(); ui.toast(before ? 'Changed' : `Waits until ${wd(moves(c))} ${sh(moves(c))}`, { kind: 'good', action: 'Undo', onAction() { if (before) Object.assign(c, before); else L = L.filter((x) => x !== c); draw(); } }); };
+  $('del').onclick = () => { const c = cur; L = L.filter((x) => x !== c); ui.close('ed'); draw(); ui.toast(c.dir === 'out' ? `Cheque ${c.no} is cancelled` : `Cheque ${c.no} went back to ${c.who}`, { ms: 10000, action: 'Undo', onAction() { L.push(c); draw(); } }); };
+  $('seg').addEventListener('ui:change', (e) => { seg = e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; L = s === 'nothing-held' ? [] : START(); bal = s === 'account-too-low' ? 42000 : 918040; seg = s === 'we-gave-out' ? 'out' : 'all'; if (s === 'all-in-order') L = L.filter((c) => c.st === 'wait'); document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === seg)); draw(); if (s === 'add-a-cheque') setTimeout(() => form(null, $('add')), 60); });
+}
+</script>
+</body>
+</html>

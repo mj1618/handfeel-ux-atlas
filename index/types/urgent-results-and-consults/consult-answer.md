@@ -3,7 +3,7 @@
 
 The answer in one sentence, then each step to accept or refuse, and when to call again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The ward doctor who asked, and nurses who carry out what was advised.

@@ -4,7 +4,7 @@
 See if they do it near you, and ring or book them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page, electrical website, HVAC website, heating and cooling website, air conditioning website, cleaning website, cleaning service website, maid service website, cleaning company site, gardener website, landscaping website, landscaper site, gardening website, pest control website, exterminator website, handyman website, odd jobs website, home repair website, home repair booking, hourly booking, to-do list booking, pest identifier, symptom picker, picture chooser.
+14 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: tradesperson website, contractor website, home services website, plumber website, electrician website, tradie website, emergency callout bar, action links, reserve button, place action links, builder website, construction company website, renovation website, remodeling website, our process page, electrical website, HVAC website, heating and cooling website, air conditioning website, cleaning website, cleaning service website, maid service website, cleaning company site, gardener website, landscaping website, landscaper site, gardening website, pest control website, exterminator website, handyman website, odd jobs website, home repair website, home repair booking, hourly booking, to-do list booking, pest identifier, symptom picker, picture chooser, pool cleaning website, swimming pool website, arborist website, tree website, tree surgeon website, maintenance plan page, service plan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers do not know what is due, as with gardens: **Gardener website: jobs for this season** (`jobs-for-this-season`). The month says what to do, with a price and a last date.
 - If customers have a list of small jobs, as for a handyman: **Handyman website: small jobs by the hour** (`small-jobs-by-the-hour`). They see one visit fill up, what it costs, and what else fits into it.
 - If people see a sign but do not know what it is, as with pests: **Pest control website: what did you see?** (`what-did-you-see`). Pictures need no names, and the danger, first steps and price follow at once.
+- If the same work comes back all year, as with pools and trees: **Pool and tree care by regular visits** (`care-plan-by-visits`). People choose how often, see every visit and one price a month, and can pause in winter.
 
 ## Compare
 
@@ -40,6 +41,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Handyman website: small jobs by the hour | Whole site | A list to tick | Tick jobs, pick a day | Many small jobs, paid by time | Usual times, free days |
 | What to do until we come | A page or a panel | Three pictures with one step each | Do it, then Done | Water, gas, power | Low: check once a year |
 | Pest control website: what did you see? | Whole site | Six pictures of signs | Press what you saw | Trouble nobody can name | Low: pictures, once |
+| Pool and tree care by regular visits | Whole site | How often, and the price | Choose a first day | Work that comes back | Tasks by month, once a year |
 
 ## Options
 
@@ -108,6 +110,11 @@ Three large pictures with one step each, and the number always above them. Best 
 Press the picture that looks like it. Read how dangerous it is, what to do now and the price. Best for: Pest control, and other trades where people see a sign but not the cause: damp, roof, trees, cars. Avoid when: People know what they need: use urgent-call-first-site or price-by-rooms.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/what-did-you-see.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/what-did-you-see.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/what-did-you-see-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/what-did-you-see.html)
 
+### 14. Pool and tree care by regular visits (`care-plan-by-visits`)
+
+Choose how often they come, see each visit of the year, and pay one price a month. Best for: Pool, tree, lawn, boiler and window firms that live from regular visits. Avoid when: Jobs come once and differ each time. Then a quote or a price list is more honest.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/care-plan-by-visits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/care-plan-by-visits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/previews/care-plan-by-visits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/trades-websites/care-plan-by-visits.html)
+
 ## Pitfalls
 
 - "24/7" and then an answering machine. If nobody can come, say so and name somebody who can.
@@ -123,9 +130,10 @@ Press the picture that looks like it. Read how dangerous it is, what to do now a
 - One contact form for a dead heater and a new one. They need other questions and another speed.
 - A price calculator that ends in “we will send you a quote”. Show the price.
 - Naming a pest or a fault for certain from a picture. Say “most likely” and look first.
+- A plan sold as “regular care” without what is done at each visit.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Portfolio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Portfolio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Subscription changes: pause, renew, restore, refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=trades-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.json

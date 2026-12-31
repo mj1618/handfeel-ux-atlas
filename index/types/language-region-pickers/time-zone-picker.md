@@ -3,7 +3,7 @@
 
 Type a city and see the time there now, so you know it is the right one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Calendars, bookings, reports, shift plans and any account used from more than one place
@@ -97,6 +97,7 @@ The panel fills the screen: a back arrow and the text box on top, the explanatio
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Native select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
+- Alternative to [Time zone on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/time-zone-on-a-map.md): Press a place on the world map. It takes the nearest city and shows its time before you use it.
 
 ## Tested by agents, not by people
 

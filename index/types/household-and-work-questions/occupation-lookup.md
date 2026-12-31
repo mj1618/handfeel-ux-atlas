@@ -3,7 +3,7 @@
 
 Type your job in everyday words and pick the matching entry of the official list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Insurance, visas, licences and statistics, where the answer must be one entry of an official list

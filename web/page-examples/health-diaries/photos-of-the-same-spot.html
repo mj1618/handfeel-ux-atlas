@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin photo log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-12); margin-top: var(--sp-6); align-items: start; }
+  .side { display: grid; gap: var(--sp-4); } .side .ui-segment { justify-self: start; }
+  .body { position: relative; width: 210px; margin: 0 auto; cursor: crosshair; } .body svg { display: block; width: 100%; height: auto; } .skin { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 1.5; stroke-linejoin: round; } .fold { fill: none; stroke: var(--line-press); stroke-width: 1.3; stroke-linecap: round; }
+  .dot { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 2px solid var(--surface); border-radius: 50%; background: var(--strong); color: var(--on-strong); font: 600 13px/1 var(--font-ui); cursor: pointer; } .dot::after { content: ''; position: absolute; inset: -10px; } .dot[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); outline: 2px solid var(--accent); }
+  .spots { list-style: none; padding: 0; } .spots button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 10px 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 15px; line-height: 20px; text-align: left; cursor: pointer; } .spots button:hover { background: var(--wash-1); } .spots button[aria-current="true"] { background: var(--wash-accent); } .spots b { font-weight: 600; } .spots small { grid-column: 2; color: var(--text-muted); font-size: 13px; } .spots .due { color: var(--text); font-weight: 600; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; } .top p { color: var(--text-muted); font-size: 14px; margin-top: 2px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: var(--sp-5) 0 10px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .shot { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); aspect-ratio: 1; } .shot svg { display: block; width: 100%; height: 100%; } .lay { position: relative; max-width: 520px; margin: 0 auto; } .lay .shot + .shot { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); } .lay .cut { position: absolute; inset: 0 auto 0 var(--x); width: 2px; margin-left: -1px; background: var(--surface); pointer-events: none; } .lay .cut i { position: absolute; top: 84%; left: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); } .lay input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .lay:focus-within .cut i { outline: 3px solid var(--accent); }
+  .tag { position: absolute; left: 10px; bottom: 10px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: 13px; line-height: 20px; } .tag--r { left: auto; right: 10px; }
+  .row { display: flex; gap: 10px; margin-top: var(--sp-5); padding: 4px 4px 8px; margin-inline: -4px; overflow-x: auto; } .row button { flex: none; width: 92px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; line-height: 18px; text-align: center; cursor: pointer; } .row .shot { border-radius: var(--r-md); margin-bottom: 4px; } .row [aria-pressed="true"] .shot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .row [aria-pressed="true"] { font-weight: 600; } .row small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .fine { margin-top: var(--sp-5); color: var(--text-muted); font-size: 13px; line-height: 1.5; } .see { margin-top: var(--sp-4); font-size: 15px; line-height: 1.5; }
+  .cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--strong); aspect-ratio: 1; touch-action: none; cursor: grab; } .cam > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .cam .live { translate: calc(var(--dx) * 1%) calc(var(--dy) * 1%); scale: 1.35; } .cam .ghost { opacity: var(--g); scale: 1.35; } .cam .say { position: absolute; inset: 12px 12px auto; text-align: center; } .cam .say span { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: 14px; line-height: 20px; } .cam:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .cam.fits { box-shadow: 0 0 0 4px var(--good); }
+  .form { display: grid; gap: var(--sp-4); }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px; align-items: start; } .side .ui-segment, .side > .ui-btn { grid-column: 1 / -1; } .body { width: 130px; } .two { gap: 8px; } .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Skin photos</h1>
+  <div class="cols">
+    <section class="side" aria-label="Spots on your body"><span class="ui-segment" role="group" aria-label="Side of the body" id="fb"><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="back" aria-pressed="true">Back</button></span>
+      <div class="body" id="body"></div><ul class="spots" id="spots"></ul><button class="ui-btn" type="button" id="new"><i data-ui-icon="plus"></i>Add a spot</button></section>
+    <section id="main" aria-live="off"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="camd"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Take the same photo again</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form"><div class="cam" id="cam" tabindex="0" role="group" aria-label="Camera picture. Move it with the arrow keys until it lies on your last photo"></div><div class="ui-field" id="gf"><label class="ui-label" for="g">Last photo on top</label><input class="ui-range" type="range" id="g" min="0" max="80" value="45"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="snap"><i data-ui-icon="image"></i>Take photo</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="addd"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a spot</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="af" novalidate><div class="ui-dialog__body form"><div class="ui-field"><label class="ui-label" for="an">What is it?</label><input class="ui-input" id="an" placeholder="Mole, rash, scar" autocomplete="off" autofocus aria-describedby="ae"><p class="ui-error" id="ae" hidden><i data-ui-icon="alert sm"></i><span>Give it a name you will know again</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ap">Where</label><span class="ui-select"><select id="ap"></select></span></div><div class="ui-field"><label class="ui-label" for="ae2">Remind me to take a photo</label><span class="ui-select"><select id="ae2"><option value="7">Every week</option><option value="30" selected>Every month</option><option value="91">Every 3 months</option><option value="0">Never</option></select></span></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add spot</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), T = ui.date.today(), D = s => ui.date.fromIso(s), short = s => new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short' }).format(D(s)), long = s => new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long' }).format(D(s));
+const PLACE = { 'Left shoulder, back': ['back', 33, 24], 'Right shoulder, back': ['back', 67, 24], 'Middle of the back': ['back', 50, 34], 'Lower back': ['back', 50, 45], 'Left calf': ['back', 41, 82], 'Face': ['front', 50, 8], 'Chest': ['front', 50, 26], 'Belly': ['front', 50, 40], 'Right inner elbow': ['front', 21, 36], 'Left inner elbow': ['front', 79, 36], 'Right hand': ['front', 13, 54], 'Left hand': ['front', 87, 54], 'Right knee': ['front', 41, 73], 'Left knee': ['front', 59, 73] };
+const EVERY = { 7: 'every week', 30: 'every month', 91: 'every 3 months', 0: 'no reminder' };
+let spots, cur, side, view, a, b, x = 50, pend = null;
+const fresh = () => [
+  { id: 's1', n: 'Mole', w: 'Left shoulder, back', kind: 'mole', every: 30, p: ['2026-07-01', '2026-08-02', '2026-09-01', '2026-10-03', '2026-11-01', '2026-11-29'].map((d, i) => ({ d, k: i / 5 })) },
+  { id: 's2', n: 'Eczema', w: 'Right inner elbow', kind: 'rash', every: 7, p: ['2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14', '2026-12-23'].map((d, i) => ({ d, k: i / 4 })) },
+  { id: 's3', n: 'Scar after a fall', w: 'Right knee', kind: 'scar', every: 91, p: ['2026-08-10', '2026-11-08'].map((d, i) => ({ d, k: i * .6 })) }];
+// drawn skin: the same place each time, light a little different, a 5 mm mark for size
+function skin(s, k, seed = 0) {
+  const base = `color-mix(in oklab, var(--warn) ${19 + (seed * 7 % 6)}%, color-mix(in oklab, var(--bad) 13%, var(--surface)))`, dark = 'color-mix(in oklab, var(--bad) 34%, color-mix(in oklab, var(--warn) 34%, var(--text)))'; let o = '';
+  for (let i = 0; i < 16; i++) o += `<path d="M${(i * 67) % 200 - 20} ${(i * 41) % 200}q${14 + i % 5 * 4} ${i % 2 ? 7 : -6} ${36 + i % 4 * 9} ${i % 3}" fill="none" stroke="color-mix(in oklab, var(--bad) 25%, var(--warn))" stroke-opacity=".16"/>`;
+  [[38, 52, 1.8], [152, 38, 2.2], [164, 140, 1.6], [58, 158, 2]].forEach(([p, q, r]) => o += `<circle cx="${p}" cy="${q}" r="${r}" fill="${dark}" fill-opacity=".55"/>`);
+  if (s.kind === 'rash') { const n = Math.round(26 - 19 * k); for (let i = 0; i < n; i++) { const t = i * 2.4, r = 58 * Math.sqrt((i + .5) / 26); o += `<ellipse cx="${100 + r * Math.cos(t)}" cy="${98 + r * .72 * Math.sin(t)}" rx="${12 - 5 * k}" ry="${9 - 4 * k}" fill="var(--bad)" fill-opacity="${.4 - .2 * k}"/>`; } }
+  else if (s.kind === 'scar') o += `<path d="M62 132C82 112 104 96 140 66" fill="none" stroke="var(--bad)" stroke-opacity="${.75 - .45 * k}" stroke-width="${9 - 4 * k}" stroke-linecap="round"/>${[0, 1, 2, 3, 4].map(i => `<path d="M${70 + i * 15} ${112 - i * 12}l12 14" stroke="var(--bad)" stroke-opacity="${.5 - .4 * k}" stroke-width="2.500"/>`).join('')}`;
+  else { const r = 15 + 5 * k; let e = ''; for (let i = 0; i <= 36; i++) { const t = i / 36 * 6.2832, q = r * (1 + (.02 + .1 * k) * Math.sin(t * 3 + 1) + .05 * k * Math.cos(t * 5)); e += `${i ? 'L' : 'M'}${(100 + q * 1.1 * Math.cos(t)).toFixed(1)} ${(98 + q * Math.sin(t)).toFixed(1)}`; } o += `<path d="${e}z" fill="${dark}"/><circle cx="${97 + 6 * k}" cy="${95}" r="${5 + 3 * k}" fill="var(--text)" fill-opacity="${.18 + .3 * k}"/>`; }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect x="-60" y="-60" width="320" height="320" style="fill:${base}"/>${o}</svg>`;
+}
+const spot = () => spots.find(s => s.id === cur), pic = (s, i) => skin(s, s.p[i].k, i + 1), mark = '<svg class="ui-sr"></svg>';
+const due = s => s.every && s.p.length ? ui.date.addDays(D(s.p.at(-1).d), s.every) : null, late = s => { const d = due(s); return d && d <= T; };
+const dueText = s => { const d = due(s); return !s.p.length ? 'No photo yet' : !d ? 'No reminder' : d <= T ? 'New photo due' : `Next photo ${short(ui.date.iso(d))}`; };
+function figure() {
+  const S = side === 'back' ? '<path class="fold" d="M100 78v92M78 98q10 14 6 30M122 98q-10 14-6 30M100 186v22"/>' : '<path class="fold" d="M74 100q13 9 24 1M126 100q-13 9-24 1M100 152v3M92 26h3M105 26h3M95 38q5 3 10 0"/>';
+  $('body').innerHTML = `<svg viewBox="0 0 200 420" aria-hidden="true"><path class="skin" d="M100 8c-14 0-22 10-22 25 0 12 6 21 13 25v9c-9 7-30 8-40 16-7 6-9 16-11 28l-13 60-9 45c-2 8 0 17 4 19 5 2 9-3 11-11l12-46 13-48c1 14 3 28 2 42-1 20-5 34-4 54l6 72 4 72c0 8-5 14-4 19 1 4 24 4 25-1l3-70 8-78h4l8 78 3 70c1 5 24 5 25 1 1-5-4-11-4-19l4-72 6-72c1-20-3-34-4-54-1-14 1-28 2-42l13 48 12 46c2 8 6 13 11 11 4-2 6-11 4-19l-9-45-13-60c-2-12-4-22-11-28-10-8-31-9-40-16v-9c7-4 13-13 13-25 0-15-8-25-22-25z"/>${S}</svg>${spots.map((s, i) => { const [f, l, t] = s.at || PLACE[s.w]; return f === side ? `<button class="dot" type="button" style="left:${l}%;top:${t}%" data-s="${s.id}" aria-pressed="${s.id === cur}" aria-label="${i + 1}, ${ui.escape(s.n)}, ${s.w}">${i + 1}</button>` : ''; }).join('')}`;
+  $('fb').querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', q.dataset.value === side));
+  $('spots').innerHTML = spots.map((s, i) => `<li><button type="button" data-s="${s.id}" ${s.id === cur ? 'aria-current="true"' : ''}><b>${i + 1}</b><b>${ui.escape(s.n)}</b><small>${s.w}</small><small class="${late(s) ? 'due' : ''}">${dueText(s)}</small></button></li>`).join('');
+}
+const opts = (s, v) => s.p.map((p, i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${long(p.d)}</option>`).join('');
+function main() {
+  const s = spot(); if (!s) { $('main').innerHTML = `<div class="ui-empty"><i>${ui.art('search')}</i><h3>No spots yet</h3><p>Press the place on the body, or add it by name. Then take the first photo.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="new2">Add a spot</button></div></div>`; return; }
+  const n = s.p.length, head = `<div class="top"><div><h2>${ui.escape(s.n)}</h2><p>${s.w}, photo ${EVERY[s.every]}${s.every ? '' : ''}</p></div><button class="ui-btn ui-btn--primary" type="button" id="take"><i data-ui-icon="image"></i>${late(s) ? 'Take the photo due now' : n ? 'Take a new photo' : 'Take the first photo'}</button></div>`;
+  if (!n) { $('main').innerHTML = head + '<p class="see">Later photos will lie over the first one, so all of them have the same place and size.</p>'; return; }
+  const cmp = n < 2 ? `<div class="two" style="margin-top:20px"><div class="shot" role="img" aria-label="${long(s.p[0].d)}">${pic(s, 0)}<span class="tag">${short(s.p[0].d)}</span></div></div><p class="see">With a second photo you can compare them here.</p>` :
+    `<div class="bar"><span class="ui-segment" role="group" aria-label="Compare" id="vw"><button type="button" data-value="two" aria-pressed="${view === 'two'}">Side by side</button><button type="button" data-value="lay" aria-pressed="${view === 'lay'}">Slider</button></span><span class="ui-select"><select id="sa" aria-label="First photo">${opts(s, a)}</select></span><span class="ui-muted">and</span><span class="ui-select"><select id="sb" aria-label="Second photo">${opts(s, b)}</select></span></div>` +
+    (view === 'two' ? `<div class="two">${[a, b].map(i => `<div class="shot" role="img" aria-label="Photo of ${long(s.p[i].d)}">${pic(s, i)}<span class="tag">${short(s.p[i].d)}</span></div>`).join('')}</div>` : `<div class="lay" style="--x:${x}%"><div class="shot">${pic(s, a)}<span class="tag">${short(s.p[a].d)}</span></div><div class="shot">${pic(s, b)}<span class="tag tag--r">${short(s.p[b].d)}</span></div><span class="cut"><i>${ui.icon('chevrons-left', 'sm')}</i></span><input type="range" id="x" min="0" max="100" value="${x}" aria-label="Move the line between the two photos"></div>`);
+  $('main').innerHTML = `${head}${cmp}<div class="row" role="group" aria-label="All photos, oldest first">${s.p.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${n > 1 && (i === a || i === b)}" aria-label="${long(p.d)}"><span class="shot" style="display:block">${pic(s, i)}</span>${short(p.d)}</button>`).join('')}</div><p class="see">Bigger, a new colour, an uneven edge, itching or bleeding? Show it to a doctor. The app does not judge your photos.</p><p class="fine">Photos stay on this device. Drawn example photos, not medical advice.</p>`;
+  const r = $('main').querySelector('.row'); r.scrollLeft = r.scrollWidth;
+}
+function draw() { figure(); main(); }
+function pick(id, focus) { cur = id; const s = spot(); if (s) { side = (s.at || PLACE[s.w])[0]; a = 0; b = Math.max(0, s.p.length - 1); } draw(); if (focus) document.querySelector(`${focus}[data-s="${id}"]`)?.focus({ preventScroll: true }); }
+$('fb').addEventListener('ui:change', e => { side = e.detail.value; figure(); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'), p = e.target.closest('[data-p]');
+  if (s) return pick(s.dataset.s, s.classList.contains('dot') ? '.dot' : '.spots button');
+  if (p) { const i = +p.dataset.p, n = spot().p.length; if (n > 1) { if (i === b) return; a = i; if (a > b) [a, b] = [b, a]; const l = $('main').querySelector('.row').scrollLeft; main(); $('main').querySelector('.row').scrollLeft = l; $('main').querySelector(`[data-p="${i}"]`).focus({ preventScroll: true }); ui.say(`${long(spot().p[a].d)} beside ${long(spot().p[b].d)}`); } return; }
+  if (e.target.closest('#take')) return camera(); if (e.target.closest('#new, #new2')) return add(null);
+  const f = e.target.closest('#body'); if (f) { const r = f.getBoundingClientRect(), l = (e.clientX - r.left) / r.width * 100, t = (e.clientY - r.top) / r.height * 100; add([side, l, t]); }
+});
+$('main').addEventListener('ui:change', e => { if (e.target.closest('#vw')) { view = e.detail.value; main(); $('vw').querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); } });
+$('main').addEventListener('change', e => { const i = e.target.id; if (i === 'sa' || i === 'sb') { i === 'sa' ? a = +e.target.value : b = +e.target.value; main(); $(i).focus({ preventScroll: true }); } });
+$('main').addEventListener('input', e => { if (e.target.id === 'x') { x = +e.target.value; e.target.closest('.lay').style.setProperty('--x', x + '%'); } });
+function add(at) { pend = at; const near = at ? Object.entries(PLACE).filter(([, p]) => p[0] === at[0]).sort((p, q) => Math.hypot(p[1][1] - at[1], (p[1][2] - at[2]) * 2) - Math.hypot(q[1][1] - at[1], (q[1][2] - at[2]) * 2))[0][0] : 'Left shoulder, back'; $('ap').innerHTML = Object.keys(PLACE).map(p => `<option ${p === near ? 'selected' : ''}>${p}</option>`).join(''); $('an').value = ''; $('ae').hidden = true; $('an').removeAttribute('aria-invalid'); ui.open('addd'); }
+$('ap').addEventListener('change', () => pend = null);
+$('af').addEventListener('submit', e => { e.preventDefault(); const n = $('an').value.trim(); if (!n) { $('ae').hidden = false; $('an').setAttribute('aria-invalid', 'true'); return $('an').focus(); } const s = { id: 's' + Date.now(), n, w: $('ap').value, at: pend, kind: /rash|eczema/i.test(n) ? 'rash' : /scar|cut/i.test(n) ? 'scar' : 'mole', every: +$('ae2').value, p: [] }; spots.push(s); ui.close('addd'); pick(s.id); setTimeout(() => $('take').focus({ preventScroll: true })); });
+let dx, dy;
+function live() { const c = $('cam'), has = spot().p.length, fit = !has || Math.hypot(dx, dy) < 2.6; c.style.setProperty('--dx', dx); c.style.setProperty('--dy', dy); c.classList.toggle('fits', !!has && fit); const t = !has ? 'Fill the picture with the spot and some skin' : fit ? 'That fits. Hold still' : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'A little to the left' : 'A little to the right') : dy > 0 ? 'A little up' : 'A little down', o = c.querySelector('.say span'); if (o && o.textContent !== t) { o.textContent = t; ui.say(t); } }
+function camera() { const s = spot(), l = s.p.at(-1); dx = l ? 9 : 0; dy = l ? -6 : 0; $('gf').hidden = !l; $('cam').innerHTML = `${skin(s, l ? Math.min(1.15, l.k + .06) : 0, 8).replace('<svg', '<svg class="live"')}${l ? skin(s, l.k, 3).replace('<svg', '<svg class="ghost"') : ''}<p class="say"><span></span></p>`; $('cam').style.setProperty('--g', $('g').value / 100); live(); ui.open('camd'); }
+$('g').addEventListener('input', () => $('cam').style.setProperty('--g', $('g').value / 100));
+let from = null; $('cam').addEventListener('pointerdown', e => { from = [e.clientX, e.clientY, dx, dy]; $('cam').setPointerCapture(e.pointerId); }); $('cam').addEventListener('pointermove', e => { if (!from) return; const w = $('cam').clientWidth / 100; dx = Math.max(-16, Math.min(16, from[2] + (e.clientX - from[0]) / w)); dy = Math.max(-16, Math.min(16, from[3] + (e.clientY - from[1]) / w)); live(); }); ['pointerup', 'pointercancel'].forEach(t => $('cam').addEventListener(t, () => from = null));
+$('cam').addEventListener('keydown', e => { const m = { ArrowLeft: [-1.5, 0], ArrowRight: [1.5, 0], ArrowUp: [0, -1.5], ArrowDown: [0, 1.5] }[e.key]; if (!m) return; e.preventDefault(); dx = Math.max(-16, Math.min(16, dx + m[0])); dy = Math.max(-16, Math.min(16, dy + m[1])); live(); });
+$('snap').onclick = () => { const s = spot(), l = s.p.at(-1), ph = { d: ui.date.iso(T), k: l ? Math.min(1.15, l.k + .06) : 0 }; s.p.push(ph); b = s.p.length - 1; ui.close('camd'); if (s.p.length === 2) a = 0; draw(); setTimeout(() => $('take').focus({ preventScroll: true })); ui.toast(s.every ? `Photo saved. The next one is due ${short(ui.date.iso(due(s)))}` : 'Photo saved', { action: 'Undo', onAction() { s.p = s.p.filter(p => p !== ph); b = Math.max(0, s.p.length - 1); a = Math.min(a, b); draw(); } }); };
+document.addEventListener('ui:state', () => { spots = fresh(); view = ui.state === 'slider' ? 'lay' : 'two'; x = 50; if (ui.state === 'empty') { spots = []; side = 'back'; cur = null; draw(); } else { if (ui.state === 'one-photo') spots[0].p = spots[0].p.slice(-1); if (ui.state === 'getting-better') pick('s2'); else pick('s1'); } if (ui.state === 'take-photo') queueMicrotask(camera); });
+</script>
+</body>
+</html>

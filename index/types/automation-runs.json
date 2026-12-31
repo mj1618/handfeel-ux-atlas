@@ -3,7 +3,7 @@
  "name": "Automation overviews and runs",
  "section": "projects",
  "job": "See that automations work, find out why one did not, put it right, and know what they save.",
- "summary": "Status list, run log, one run by step, replay, history on a record, backfill and time saved.",
+ "summary": "Status list, run log, one run by step or on the canvas, replay, history on a record, backfill, time saved.",
  "usefulness": 46,
  "aka": [
   "workflow runs",
@@ -22,7 +22,14 @@
   "hours saved",
   "time saved metric",
   "automation return on investment",
-  "ROI of automations"
+  "ROI of automations",
+  "replay on canvas",
+  "execution on the canvas",
+  "visual run history",
+  "item counts on connections",
+  "see data on lines",
+  "flow debugger",
+  "execution path"
  ],
  "tags": [
   "automation",
@@ -33,7 +40,8 @@
   "history",
   "schedule",
   "backfill",
-  "time saved"
+  "time saved",
+  "canvas"
  ],
  "decide": [
   {
@@ -50,6 +58,11 @@
    "if": "Somebody has to find out why one run failed",
    "use": "run-detail",
    "because": "It opens at the failed step, with the values that went in and the field that repairs it."
+  },
+  {
+   "if": "A flow with branches handles many items, and some went missing",
+   "use": "replay-on-the-canvas",
+   "because": "Numbers on the lines show which way they went and where they stopped."
   },
   {
    "if": "Support staff ask what a customer got, and what comes next",
@@ -137,6 +150,14 @@
     "Nothing, only the estimate",
     "Good",
     "Low, if runs are counted"
+   ],
+   "replay-on-the-canvas": [
+    "Which way did they go?",
+    "One run",
+    "Many items, about 30 steps",
+    "Nothing here, it leads on",
+    "Good when drawn downwards",
+    "High: counts, times, old versions"
    ]
   }
  },
@@ -145,11 +166,11 @@
   "Automations in folders, or by department, or by owner",
   "Time as “4 minutes ago” or as a clock time. Give the exact time on hover and for screen readers",
   "A run opens in a drawer, on its own page, or under its row",
-  "The steps as a list, or as the picture from the builder with the path that was taken",
   "Runs used this month against the plan, as a line above the list",
   "Who is told about failures: owner, a shared address or a chat channel",
   "Automatic tries again after 1, 5 and 30 minutes before a run counts as failed",
-  "Colours and icons for the results, if the word stays"
+  "Colours and icons for the results, if the word stays",
+  "Speed of the replay: real time, or one second per step"
  ],
  "pitfalls": [
   "Only failures are shown. An automation that quietly never starts looks healthy: compare with how often it usually runs.",
@@ -162,7 +183,8 @@
   "Turning off is unclear about what is on its way already. Ask, with the number.",
   "New runs push the list down while somebody reads it. Hold them back behind “2 new runs”.",
   "Old runs vanish without a word. Write how long they are kept.",
-  "Hours saved shown to the minute without saying that they rest on an estimate."
+  "Hours saved shown to the minute without saying that they rest on an estimate.",
+  "A picture of an old run drawn with today’s steps. Draw the version that ran, or mark steps that did not exist yet."
  ],
  "usedIn": [
   "settings-pages",
@@ -326,6 +348,30 @@
    "url": "https://docs.n8n.io/insights/",
    "publisher": "n8n",
    "howUsed": "A fixed number of minutes per run, or minutes per path taken, summed up on a dashboard. Failed runs do not add time.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Debug executions",
+   "url": "https://docs.n8n.io/workflows/executions/debug/",
+   "publisher": "n8n",
+   "howUsed": "A past execution is loaded into the canvas with its data",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "View workflow status and run history",
+   "url": "https://learn.microsoft.com/en-us/azure/logic-apps/view-workflow-status-run-history",
+   "publisher": "Microsoft",
+   "howUsed": "Status and icon for each action: succeeded, failed, skipped",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "UI overview",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/ui.html",
+   "publisher": "Apache Airflow",
+   "howUsed": "Graph view colours tasks by state and shows how branches are connected",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -755,6 +801,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "automation-runs/replay-on-the-canvas",
+     "as": "alternative"
+    },
+    {
      "ref": "log-explorers/step-log",
      "as": "alternative"
     },
@@ -1041,6 +1091,133 @@
     765
    ],
    "previewPhone": "web/projects/automation-runs/previews/fix-and-replay-phone.jpg"
+  },
+  {
+   "id": "replay-on-the-canvas",
+   "name": "Replay on the canvas",
+   "usefulness": 36,
+   "idea": "The drawn flow lights up step by step, with the number of items on each line.",
+   "bestFor": "Builders with a drawn flow, branches and runs that handle dozens of items.",
+   "avoidWhen": "The flow is one straight line, or support staff only want to know why it failed. Run detail by step reads faster.",
+   "tradeoffs": {
+    "gains": [
+     "You see at once which branch was taken and which was not",
+     "Items that got lost show as a smaller number",
+     "The same picture as in the builder, nothing new to learn"
+    ],
+    "costs": [
+     "Large flows need zoom and get hard to read",
+     "Values stand in a side panel, not in the picture",
+     "Every version of the flow must be kept"
+    ]
+   },
+   "seenIn": [
+    "n8n (executions open on the canvas)",
+    "Azure Logic Apps (state on each action)",
+    "Apache Airflow (graph view)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: name of the automation, result as a badge, menu with the runs",
+     "Canvas: the flow as it was drawn. Each step says in one line what it did",
+     "On each line a pill with the number of items, and at a branch its name: “Abroad 9”",
+     "Right: the chosen step or line, with what went in, what came out and the items",
+     "Bottom bar: one step back, Play, one step on, a slider over the run, time and step"
+    ],
+    "flow": [
+     "The run opens at its end, with the failed step chosen",
+     "Press Play: it starts from the beginning and lights up one step a second; a dot runs along the line",
+     "Pause, drag the slider or press the arrows to stop at a moment",
+     "Press a number on a line to see which items went over it",
+     "Press Repair and go on to leave for the repair"
+    ],
+    "behaviour": [
+     "Green line and tick: done. Red: stopped. Dashed grey: not reached, or not yet at this moment",
+     "Lines get their number when the step above them has finished",
+     "A branch that got nothing shows 0 and stays dashed",
+     "Steps that run at the same time appear in the order in which they finished",
+     "One second per step, however long it took. The real time stands in the bar",
+     "While it plays the panel follows the step. Pressing something else is allowed, the next step takes over again",
+     "Choosing another run draws the steps of that version. A step added later is dashed and says since when it exists"
+    ],
+    "states": [
+     "Default: finished playing, one step stopped",
+     "Half way: four of six steps have run",
+     "Orders on a line: the nine orders that went abroad",
+     "All went through",
+     "Nothing abroad: one branch with 0",
+     "Steps changed since: one step did not exist then"
+    ],
+    "keyboard": [
+     "Left and right arrow: one step back or on",
+     "Tab: run, steps, numbers on lines, bar",
+     "Enter on a step or number: show it in the panel",
+     "Slider: arrow keys, Home, End"
+    ],
+    "phone": "The flow is drawn downwards with two branches side by side. The bar stands at the bottom, the panel under the flow; pressing a step scrolls to it.",
+    "a11y": [
+     "Each step is a button that says name and result",
+     "Numbers have a full name: “9 orders went from Where to? to Fill in customs form”",
+     "The end of the replay is announced",
+     "With reduced motion no dot runs, steps only change state"
+    ],
+    "copy": [
+     "“Stopped at order 4307”",
+     "“Not reached”, never “Skipped” for something that had to wait",
+     "“39 orders on this line”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Drawn downwards, bar at the thumb"
+    },
+    {
+     "formFactor": "large screen",
+     "ref": "",
+     "how": "The live flow with numbers on the wall, without the slider"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A still picture of the last moment with a link"
+    }
+   ],
+   "alternatives": [
+    "run-detail",
+    "automation-builders/free-canvas",
+    "automation-builders/run-history"
+   ],
+   "states": [
+    "default",
+    "half-way",
+    "orders-on-a-line",
+    "all-went-through",
+    "nothing-abroad",
+    "steps-changed-since"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "crm"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "automation-steps/do-the-same-for-each",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/projects/automation-runs/replay-on-the-canvas.html",
+   "preview": "web/projects/automation-runs/previews/replay-on-the-canvas.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/projects/automation-runs/previews/replay-on-the-canvas-phone.jpg"
   },
   {
    "id": "backfill",

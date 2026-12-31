@@ -3,7 +3,7 @@
 
 All questions on one page in groups, with the time it takes and how many are left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most surveys sent as a link: customers, staff, after an event

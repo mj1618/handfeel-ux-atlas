@@ -3,7 +3,7 @@
 
 Give an address and a distance, or draw the area, and get an email about each new plan in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Residents, landlords, builders and local groups who want to hear about plans in time to comment.

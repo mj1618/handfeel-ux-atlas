@@ -449,7 +449,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Tap list `tap-list` | component | 21 | mapped |  | 0 of 3 | Beers on now with style, strength, glass sizes, price and how full the keg is |
 | Award chart `award-chart` | section | 20 | mapped |  | 0 of 3 | Table of what a reward costs in points by distance, zone or class |
 | Barcode maker `barcode-generator` | component | 20 | reviewed | `printed-documents` | 1 of 2 | Give products codes and print them |
-| Barcode price comparison `barcode-price-compare` | flow | 20 | mapped |  | 0 of 2 | Scan a thing in a shop and see prices elsewhere |
+| Barcode price comparison `barcode-price-compare` | flow | 20 | built | `price-history-and-advice` | 1 of 3 | Scan a thing in a shop and see prices elsewhere |
 | Campsite pitch map `campsite-map` | component | 20 | built | `holiday-rental-websites` | 2 of 3 | Choose a pitch on a map by size and power |
 | Cooking time by weight `cooking-time-by-weight` | component | 20 | mapped |  | 0 of 3 | Oven or water time and inside heat from the kind, weight and wish for rare or done |
 | What may be sent to a country `country-sending-rules` | page | 20 | mapped |  | 0 of 2 | Pick a country and see banned goods, size limits and papers for a parcel there |
@@ -460,11 +460,11 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Prepaid dinner ticket `prepaid-dining` | flow | 20 | built | `ticket-pickers` | 1 of 2 | Buy a seat at a set menu, paid ahead |
 | Range and buying plan `range-planning` | screen | 20 | mapped |  | 0 of 3 | Decide what each shop sells and how much money is left to buy |
 | Ride code check `ride-code-check` | component | 20 | mapped |  | 0 of 2 | Prove it is the right car |
-| Sample order `sample-order` | flow | 20 | mapped |  | 0 of 2 | Order fabric, paint or paper samples first |
+| Sample order `sample-order` | flow | 20 | built | `buying-choices` | 1 of 3 | Order fabric, paint or paper samples first |
 | Sell own art on products `sell-art-on-products` | flow | 20 | mapped |  | 0 of 3 | Turns a picture into prints, shirts or mugs made on order: products, crop, share of the price |
 | Shopping challenges `shopping-challenges` | section | 20 | mapped |  | 0 of 2 | Do a few things in a month for extra points |
 | Product sourcing finder `sourcing-finder` | page | 20 | mapped |  | 0 of 2 | Find goods to sell without holding stock |
-| Sponsor a child or animal `sponsor-someone` | flow | 20 | mapped |  | 0 of 3 | Monthly support for one person, animal or place with letters back |
+| Sponsor a child or animal `sponsor-someone` | flow | 20 | built | `ways-to-give` | 1 of 3 | Monthly support for one person, animal or place with letters back |
 | Weigh at the till `till-scale` | component | 20 | built | `point-of-sale` | 1 of 3 | Price by weight from a scale |
 | Train carriage position `train-formation` | component | 20 | mapped |  | 0 of 2 | Where to stand for your seat, bikes or a quiet car |
 | Virtual currency shop `virtual-currency` | screen | 20 | built | `skill-trees-and-game-shops` | 1 of 4 | Buy packs of coins or credits used inside an app |

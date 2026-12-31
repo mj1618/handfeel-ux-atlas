@@ -87,5 +87,5 @@ Poster 88 px wide, two time buttons in a row. The booking is a sheet with one co
 
 - [Cinema website with film posters](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/cinema-website-film-posters.md): A wall of large posters with the next time below each; press one for its days and times.
 - [Film page with show times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/film-page-times-first.md): One film: pick a day and see the nearest cinemas with their times; the trailer is a small button.
-- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers or buses are, this week and today.
+- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers, buses or hearings are, this week and today.
 - Alternative to [Cinema group page, pick a cinema first](https://mj1618.github.io/handfeel-ux-atlas/index/types/cinema-and-theatre-websites/pick-a-cinema-first.md): The first question is which cinema: a list with distances and a map, then that cinema’s times.

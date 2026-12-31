@@ -3,7 +3,7 @@
 
 Each card is a heading font and a text font that go together. One press sets both.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Site builders, themes, newsletters, slides and brand settings

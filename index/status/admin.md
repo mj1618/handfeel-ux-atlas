@@ -337,7 +337,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Change the country of an account `change-account-country` | flow | 21 | mapped |  | 0 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
 | Hardware diagnostics `hardware-diagnostics` | page | 21 | mapped |  | 0 of 2 | Test the parts of a device one by one |
 | Network details and proxy `network-details` | screen | 21 | mapped |  | 0 of 2 | Address, name servers and proxy by hand |
-| Night light schedule `night-light` | component | 21 | mapped |  | 0 of 3 | Warmer or red screen at night |
+| Night light schedule `night-light` | component | 21 | built | `light-dark-switches` | 1 of 3 | Warmer or red screen at night |
 | Privacy usage timeline `privacy-timeline` | page | 21 | built | `visibility-settings` | 1 of 1 | Which apps used camera, place or microphone, and when |
 | Security investigation `security-investigation` | screen | 21 | mapped |  | 0 of 0 | Linked signals with who, where and when |
 | Site security scan `site-malware` | page | 21 | mapped |  | 0 of 3 | Threats found on my website, and rules against attacks |
@@ -345,14 +345,14 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Who got which lead, and why `assignment-history` | screen | 20 | mapped |  | 0 of 0 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
 | Cookie scan results `cookie-scanner` | screen | 20 | built | `site-settings` | 1 of 2 | Which cookies my site sets, by purpose |
 | Default template for new files `default-template-for-new` | element | 20 | mapped |  | 0 of 3 | Choose the file that every new document starts from |
-| Device policy editor `device-policy` | page | 20 | mapped |  | 0 of 2 | Settings pushed to groups of devices |
+| Device policy editor `device-policy` | page | 20 | built | `device-access-rules` | 1 of 2 | Settings pushed to groups of devices |
 | Record of data processing `processing-register` | page | 20 | mapped |  | 0 of 2 | What personal data we hold, why and how long |
-| Remote desktop view `remote-desktop-view` | screen | 20 | mapped |  | 0 of 4 | Another computer's screen in a page |
-| Screen magnifier `screen-magnifier` | component | 20 | mapped |  | 0 of 3 | Enlarge a part of the screen |
+| Remote desktop view `remote-desktop-view` | screen | 20 | built | `remote-device-management` | 2 of 4 | Another computer's screen in a page |
+| Screen magnifier `screen-magnifier` | component | 20 | built | `reading-settings` | 1 of 3 | Enlarge a part of the screen |
 | App details in the system `app-details-page` | page | 19 | mapped |  | 0 of 1 | Storage, rights, notices and stop for one app |
-| Mouse, touchpad and pen settings `pointer-settings` | page | 19 | mapped |  | 0 of 2 | Speed, scroll direction, gestures and pressure |
+| Mouse, touchpad and pen settings `pointer-settings` | page | 19 | built | `workspace-defaults` | 1 of 3 | Speed, scroll direction, gestures and pressure |
 | Quarantined mail review `quarantined-mail` | page | 19 | built | `mail-rules` | 1 of 3 | Look at held mails and let through or delete |
-| Screen capture block `screen-capture-block` | component | 19 | mapped |  | 0 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
+| Screen capture block `screen-capture-block` | component | 19 | built | `visibility-settings` | 1 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
 | Startup apps `startup-apps` | page | 19 | mapped |  | 0 of 1 | What opens by itself |
 | Plan that moves up by itself `auto-plan-upgrade` | component | 18 | mapped |  | 0 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
 | Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |

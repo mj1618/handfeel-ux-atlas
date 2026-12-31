@@ -3,7 +3,7 @@
 
 Drop a pile of files; each has its own row, its own state and its own download.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Folders of receipts, product photos, recordings or scans that all need the same thing
@@ -80,3 +80,4 @@ Rows get two lines and the target is left out. The main button stands in a bar a
 - [Drop a file, get a file](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md): Drop in one file, compare before and after, press Download.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- Alternative to [Check a file and list what is broken](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/check-a-file.md): Drop in a file and get every fault with its line, how serious it is and how to mend it.

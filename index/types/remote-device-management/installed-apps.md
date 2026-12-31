@@ -3,7 +3,7 @@
 
 Every app with its size and last use. Tick the ones to remove, or repair one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The disk is full, an app is broken, or old software has to go
@@ -81,3 +81,4 @@ Without the size bars; name, last use and size stay. The bar with Remove stands 
 - [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md) in Plugins, modules and beta features: Every plugin in one table: what it does, its version, when it was last used, and a switch.
 - [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 - [App catalogue for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/staff-app-catalogue.md): Apps the company allows. Free ones install at once, paid ones ask what you need them for.
+- Alternative to [Uninstall or repair, and keep your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/remove-and-choose-what-stays.md) in Plugins, modules and beta features: Choose repair, change or remove, tick the data you want to keep, and see at the end what is left.

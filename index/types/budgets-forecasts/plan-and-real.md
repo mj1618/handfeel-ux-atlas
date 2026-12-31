@@ -3,7 +3,7 @@
 
 Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses, charities and departments with a yearly budget, looked at once or twice a month
@@ -96,4 +96,4 @@ Each line becomes three rows: name and gap, "39,570 of 67,400", and the bar. Bud
 - [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
 - [Monthly budget grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
 - Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
-- Alternative to [Cost by team or project](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/cost-by-team.md) in Costs, fees and price changes: The bill split by who used it; what belongs to nobody has its own line and an Assign button.
+- Alternative to [Move budget between lines (budget transfer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/move-money-between-lines.md): Take a sum from one line and give it to another; see what is left on both before you do it.

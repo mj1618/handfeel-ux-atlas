@@ -3,7 +3,7 @@
 
 Press Start on the monitor; the reading appears by itself and you only say if it is not yours.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monitors, scales and meters with Bluetooth, and devices a clinic hands out.
@@ -73,3 +73,4 @@ The reading comes first, the monitor below, then earlier ones.
 - [Photo of the monitor display](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/photo-of-display.md): Photograph the display; the three numbers fill in and a doubtful digit is asked about.
 - [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md): Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 - Alternative to [Guided blood pressure week](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/guided-week.md): It leads you through rest, two measurements a minute apart, for a week, and gives one average.
+- Alternative to [Pulse with the phone camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/pulse-by-camera.md): A fingertip on the lens, a wave and a ring that fills, then one press says if you were resting.

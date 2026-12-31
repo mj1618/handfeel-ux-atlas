@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency revaluation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .ui-page { max-width: 1040px; margin-inline: auto; padding-top: var(--sp-8); } .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .bad { color: var(--bad); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-8); } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .fx { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .fx th { padding: 0 0 8px 16px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; } .fx td { padding: 11px 0 11px 16px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; } .fx :is(th, td):first-child { padding-left: 0; text-align: left; white-space: normal; }
+  .fx .cur td { padding: 22px 0 12px; border-top: 0; text-align: left; white-space: normal; } .fx thead + tbody .cur td { border-top: 1px solid var(--line-press); } .fx .tot td { border-top: 1px solid var(--text); font-weight: var(--fw-strong); }
+  .rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .rate label { font-weight: var(--fw-strong); } .rate .ui-control { width: 140px; } .rate .ui-error { flex: 1 1 100%; margin: 0; }
+  .post { display: grid; gap: var(--sp-4); } .ents { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-10); } .ents > * { min-width: 0; } .ents h3 { font-size: var(--fs-14); line-height: 20px; } .ent { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; } .ent :is(td, th) { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; } .ent th { font-size: var(--fs-13); color: var(--text-muted); } .ent .n { padding-left: 12px; text-align: right; white-space: nowrap; }
+  @media (max-width: 700px) { .ui-page { padding-top: var(--sp-5); } #acts, .head .ui-btn { width: 100%; } .big { font-size: 28px; line-height: 36px; } .fx, .fx tbody { display: block; } .fx thead { display: none; } .fx tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); } .fx td, .fx .cur td { display: block; padding: 0; border: 0 !important; } .fx .cur { display: block; margin-top: 12px; border-top: 1px solid var(--line-press); } .fx .c-o::before, .fx .c-w::before { color: var(--text-muted); font-size: var(--fs-13); } .fx .c-o::before { content: 'In the books '; } .fx .c-w::before { content: 'Now worth '; } .fx .c-f { grid-column: 1; text-align: left; color: var(--text-muted); font-size: var(--fs-13); } .fx .c-a { grid-row: 1; grid-column: 1; } .fx .c-g { grid-row: 1; grid-column: 2; } .fx :is(.c-o, .c-w) { grid-column: 1 / -1; text-align: left; font-size: var(--fs-13); } .fx .tot { border-top-color: var(--text); } .fx .tot :is(.c-f, .c-o, .c-w) { display: none; } .ents { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Currency revaluation</h1><span id="badge"></span></div><p class="ui-pagehead__lead">What your foreign balances are worth on 30 November 2026. Marlow Office Supplies keeps its books in AUD.</p></header>
+  <div id="some" class="ui-stack ui-stack--lg">
+    <div class="head"><div aria-live="polite"><p id="s-w"></p><p class="big" id="s-n" tabindex="-1"></p><p class="t" id="s-s"></p></div><div id="acts"></div></div>
+    <table class="fx"><thead><tr><th>Account</th><th>Foreign balance</th><th>In the books, AUD</th><th>At the new rate</th><th>Gain or loss</th></tr></thead><tbody id="rows"></tbody></table>
+    <section class="post" aria-labelledby="p-h"><h2 class="ui-title" id="p-h">What gets posted</h2><div class="ents" id="ents"></div><p class="t">The second entry takes the first one back, so a later payment is counted against the old rate and nothing is counted twice.</p></section>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h2>No foreign balances on 30 November</h2><p>Bank accounts, unpaid invoices and unpaid bills in another currency show up here. There is nothing to revalue this month.</p></div>
+  <p class="t">Example rates, not real ones.</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), n2 = (c) => ui.money(c / 100, ''), sg = (c) => (c > 0 ? '+' : '') + n2(c);
+  /* foreign balance and value in the books in cents; what you owe has a minus */
+  const CUR = [
+    { id: 'USD', name: 'US dollar', last: 1.5284, rate: '1.5612', acc: [['1120', 'US dollar account', 1240000, 1895216], ['1200', 'Unpaid invoices, 3', 865000, 1319125], ['2100', 'Unpaid bills, 4', -2130000, -3249528]] },
+    { id: 'EUR', name: 'Euro', last: 1.6630, rate: '1.6475', acc: [['2100', 'Unpaid bills, 2', -648000, -1077624]] },
+    { id: 'GBP', name: 'British pound', last: 1.9420, rate: '1.9655', acc: [['1130', 'Pound account', 321540, 624431]] }];
+  let R, step;
+  const val = (id) => { const s = R[id].replace(',', '.').trim(); return /^\d*\.?\d+$/.test(s) && +s > 0 ? +s : 0; }, odd = (c) => { const v = val(c.id); return v && Math.abs(v / c.last - 1) > .1; };
+  const now = (c, a) => Math.round(a[2] * val(c.id)), gain = (c, a) => now(c, a) - a[3], all = () => CUR.flatMap((c) => (val(c.id) && !odd(c) ? c.acc.map((a) => [a, gain(c, a)]) : []));
+  const table = () => { $('rows').innerHTML = CUR.map((c) => `<tr class="cur"><td colspan="5"><div class="rate"><label for="r-${c.id}">${c.name}: 1 ${c.id} =</label><div class="ui-control"><input class="ui-input ui-input--num" id="r-${c.id}" data-r="${c.id}" inputmode="decimal" autocomplete="off" value="${R[c.id]}" aria-describedby="h-${c.id} e-${c.id}"${step === 'posted' ? ' readonly' : ''}><span class="ui-control__affix">AUD</span></div><span class="t" id="h-${c.id}"></span><p class="ui-error" id="e-${c.id}" hidden>${ui.icon('alert', 'sm')}<span></span></p></div></td></tr>${c.acc.map((a, i) => `<tr data-c="${c.id}" data-i="${i}"><td class="c-a">${a[1]}</td><td class="c-f">${n2(a[2])} ${c.id}</td><td class="c-o">${n2(a[3])}</td><td class="c-w"></td><td class="c-g"></td></tr>`).join('')}`).join('') + `<tr class="tot"><td class="c-a">Together</td><td class="c-f"></td><td class="c-o"></td><td class="c-w"></td><td class="c-g" id="tot"></td></tr>`; };
+  const ent = (day, note, L) => `<div><h3>${day}</h3><p class="t">${note}</p><table class="ent"><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${L.map(([a, d]) => `<tr><td>${a}</td><td class="n">${d > 0 ? n2(d) : ''}</td><td class="n">${d < 0 ? n2(-d) : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  /* only figures are written again, never the field somebody types in */
+  function figures(leave) {
+    const miss = CUR.filter((c) => !val(c.id)), strange = CUR.filter(odd), sum = all().reduce((t, x) => t + x[1], 0), done = step === 'posted';
+    for (const c of CUR) { const v = val(c.id), p = v && (v / c.last - 1) * 100, bad = (!v && (leave || !R[c.id])) || odd(c), e = $('e-' + c.id);
+      $('h-' + c.id).textContent = `${c.last.toFixed(4)} on 31 October${v && !odd(c) ? `, ${p >= 0 ? 'up' : 'down'} ${Math.abs(p).toFixed(1)}%` : ''}`; e.hidden = !bad; $('r-' + c.id).setAttribute('aria-invalid', bad); if (bad) e.lastElementChild.textContent = odd(c) ? `That is ${(v / c.last).toFixed(1)} times the rate of October. Is the decimal point right?` : 'Type the rate of 30 November.';
+      document.querySelectorAll(`tr[data-c="${c.id}"]`).forEach((r) => { const a = c.acc[r.dataset.i], g = gain(c, a); r.querySelector('.c-w').textContent = v && !odd(c) ? n2(now(c, a)) : '–'; const k = r.querySelector('.c-g'); k.textContent = v && !odd(c) ? sg(g) : '–'; k.className = 'c-g' + (v && !odd(c) && g < 0 ? ' bad' : ''); }); }
+    $('tot').textContent = sg(sum); $('tot').className = 'c-g' + (sum < 0 ? ' bad' : '');
+    $('s-w').textContent = sum < 0 ? 'Exchange loss for November' : 'Exchange gain for November'; $('s-n').textContent = ui.money(Math.abs(sum) / 100); $('s-n').className = 'big' + (sum < 0 ? ' bad' : '');
+    $('s-s').textContent = done ? 'Posted today by Imogen Kerr. It is taken back on 1 December.' : miss.length || strange.length ? `Not counted yet: ${[...miss, ...strange].map((c) => c.name).join(' and ')}` : 'Not paid out or received. It only changes what the balances are worth.';
+    $('badge').innerHTML = done ? '<span class="ui-badge ui-badge--good">Posted</span>' : ''; const key = done ? 'd' : 'p'; if ($('acts').dataset.k !== key) { $('acts').dataset.k = key; $('acts').innerHTML = done ? '<button class="ui-btn" id="undo">Take it out again</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" id="post">Post for 30 November</button>'; }
+    if (!done) $('post').setAttribute('aria-disabled', !!(miss.length || strange.length));
+    const by = {}; all().forEach(([a, g]) => { const k = `${a[0]} ${a[1].split(',')[0]}`; by[k] = (by[k] || 0) + g; }); const L = Object.entries(by).filter(([, g]) => g).sort(([a], [b]) => a.localeCompare(b)); L.push(['7900 Exchange gains and losses', -sum]);
+    $('ents').innerHTML = ent('30 November 2026', 'Balances at the new rate', L) + ent('1 December 2026', 'The same entry, sides swapped', L.map(([a, d]) => [a, -d]));
+  }
+  $('rows').addEventListener('input', (e) => { R[e.target.dataset.r] = e.target.value; figures(); });
+  $('rows').addEventListener('change', () => figures(true));
+  $('acts').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'post') { const c = CUR.find((x) => !val(x.id) || odd(x)); if (c) { figures(true); $('r-' + c.id).focus(); return; } step = 'posted'; table(); figures(); $('s-n').focus(); ui.toast('Both entries posted', { kind: 'good', ms: 10000, action: 'Undo', onAction: back }); } else back(); };
+  function back() { step = 'open'; table(); figures(); $('post').focus(); }
+  document.addEventListener('ui:state', () => { const s = ui.state; step = s === 'posted' ? 'posted' : 'open'; R = Object.fromEntries(CUR.map((c) => [c.id, c.rate])); if (s === 'rate-missing') R.GBP = ''; if (s === 'rate-looks-wrong') R.EUR = '16.475'; $('some').hidden = s === 'no-foreign-balances'; $('none').hidden = !$('some').hidden; table(); figures(true); });
+}
+</script>
+</body>
+</html>

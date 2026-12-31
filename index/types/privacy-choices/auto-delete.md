@@ -3,7 +3,7 @@
 
 Choose how long data is kept, and see at once how much of today’s data goes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept.

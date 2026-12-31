@@ -3,7 +3,7 @@
 
 Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Welcome emails, trial tips, follow-ups after a quote, and reminders that start with something a person does.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door-to-door list by street</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+<style>
+[hidden] { display: none !important; } body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.pg { max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top p { line-height: 20px; color: var(--text-muted); } .top p b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .net { display: inline-flex; gap: 6px; align-items: center; } .net .ui-icon { flex: none; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 16px 0 8px; } .side { display: none; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; } .two h2 { padding: 10px 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); display: flex; justify-content: space-between; } .two h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.d { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 58px; padding: 6px 0; border-bottom: 1px solid var(--line); } .d > b { font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .d > b small { display: block; font-size: var(--fs-12); line-height: 14px; font-weight: var(--fw-regular); color: var(--text-muted); } .d.is-set > b { color: var(--text-muted); font-weight: var(--fw-medium); }
+.q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .q button { min-height: 44px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-weight: var(--fw-medium); line-height: 18px; cursor: pointer; } .q button:hover { background: var(--wash-2); } .q button:active { background: var(--wash-3); } .q button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.r { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; line-height: 20px; } .r > span:first-child { display: inline-flex; align-items: center; gap: 6px; } .r .ui-icon { flex: none; } .r time, .r small { color: var(--text-muted); font-size: var(--fs-13); } .r .chg { margin-left: auto; } .is-yes .r > span:first-child { color: var(--good); font-weight: var(--fw-strong); } .sign { color: var(--text-muted); line-height: 20px; }
+.none { padding: 20px 0; color: var(--text-muted); }
+.map { position: relative; display: grid; grid-template-rows: auto 64px auto; margin-top: 12px; padding: 28px 12px; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; } .road { display: grid; place-items: center; margin: 0 -12px; background: var(--surface); color: var(--text-muted); font-size: var(--fs-13); } .row { display: flex; justify-content: space-between; gap: 2px; padding: 14px 0; } .row li { flex: 0 1 44px; display: grid; justify-items: center; }
+.pin { position: relative; display: grid; place-items: center; width: 100%; max-width: 40px; aspect-ratio: 1; min-height: 34px; padding: 0; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .pin:hover { box-shadow: 0 0 0 3px var(--wash-3); } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pin.yes { background: var(--good); border-color: var(--good); color: var(--surface); } .pin.no { background: color-mix(in oklab, var(--text) 62%, var(--surface)); border-color: transparent; color: var(--surface); } .pin.back { border: 2.5px solid var(--accent); } .pin.out { border: 2px dashed var(--text-muted); background: var(--surface-2); } .pin.sign { border-color: transparent; background: none; color: var(--text-muted); text-decoration: line-through; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 18px; min-height: 18px; height: 18px; pointer-events: none; } .pop { display: grid; gap: 12px; width: 340px; max-width: 100%; }
+@media (max-width: 760px) { .pg { padding: 16px 16px 40px; } .top { align-items: start; flex-wrap: nowrap; } .top > div { min-width: 0; } .top .ui-segment { flex: none; } .r time { display: none; } .two { grid-template-columns: minmax(0, 1fr); } .side { display: inline-grid; width: 100%; grid-auto-flow: column; grid-auto-columns: 1fr; } .two > section { display: none; } .two[data-side="odd"] > .odd, .two[data-side="even"] > .even { display: block; } .two h2 { display: none; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } .d { grid-template-columns: 48px minmax(0, 1fr); } .q { gap: 5px; } .q button { min-height: 48px; font-size: var(--fs-13); line-height: 16px; } .r .ui-btn { min-height: 44px; }
+  .map { grid-template-rows: none; grid-template-columns: 1fr 76px 1fr; padding: 12px 0; } .row { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 0 20px; } .row li { flex: none; } .odd.row { align-items: flex-end; } .even.row { align-items: flex-start; } .road { margin: -12px 0; } .road span { writing-mode: vertical-rl; } .pin { width: 44px; max-width: none; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><div><h1 id="h" tabindex="-1">Alder Street</h1><p id="sum" role="status"></p><p class="net" id="net"></p></div><span class="ui-segment" role="group" aria-label="View" id="view"><button data-value="list" aria-pressed="true">List</button><button data-value="map" aria-pressed="false">Map</button></span></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Doors" id="show"><button data-value="all" aria-pressed="true">All doors</button><button data-value="todo" aria-pressed="false">Still to do</button><button data-value="again" aria-pressed="false">Go back to</button></span>
+    <span class="ui-segment side" role="group" aria-label="Side of the street" id="side"><button data-value="odd" aria-pressed="true">Odd side</button><button data-value="even" aria-pressed="false">Even side</button></span></div>
+  <div id="out"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Door"></div>
+<div class="ui-menu ui-menu--sheet" id="when" popover aria-label="When"></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="who"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="wf"><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" autofocus></div><div class="ui-field"><label class="ui-label" for="ph">Phone <span class="ui-label__hint">Only if they want a call</span></label><input class="ui-input" id="ph" type="tel" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button></div></form></dialog>
+<script>
+/* One street for a team that offers fibre internet from door to door. Monday 28 December, about 4:40 pm */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const R = { out: ['Nobody in', 'home'], yes: ['Yes', 'check'], no: ['No', 'x'], back: ['Come back', 'history'] }, WHEN = ['This evening', 'Tomorrow', 'Saturday morning', 'Any time'];
+  const ODD = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], EVEN = [2, 4, 6, 8, 10, 12, '14/1', '14/2', '14/3', 16, 18, 20, 22, 24, 26];
+  let doors, show, view, side, off, waiting, clock, cur;
+  const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')} pm`, D = (id) => doors.find((d) => d.id === String(id)), left = () => doors.filter((d) => !d.sign && !d.r), name = (d) => (d.id.includes('/') ? `Number ${d.id.replace('/', ', flat ')}` : `Number ${d.id}`);
+  const quick = (d) => `<div class="q" role="group" aria-label="${name(d)}">${Object.entries(R).map(([k, [t]]) => `<button type="button" data-r="${k}" data-d="${d.id}">${t}</button>`).join('')}</div>`;
+  const more = (d) => (d.r === 'back' ? `<button class="ui-btn ui-btn--link" data-when="${d.id}" data-ui-menu="when">${d.when || 'When?'}</button>` : d.r === 'yes' ? `<button class="ui-btn ui-btn--link" data-who="${d.id}">${d.name ? esc(d.name) : 'Add a name'}</button>` : d.r === 'out' && d.n > 1 ? `<small>${d.n} times</small>` : '');
+  const result = (d) => `<div class="r"><span>${icon(R[d.r][1], 'sm')}${R[d.r][0]}</span><time>${d.at}</time>${more(d)}<button class="ui-btn ui-btn--ghost ui-btn--sm chg" data-chg="${d.id}" aria-label="Change ${name(d)}">Change</button></div>`;
+  const row = (d) => { const [n, f] = d.id.split('/'); return `<li class="d${d.r ? ` is-set is-${d.r}` : ''}" data-row="${d.id}"><b>${n}${f ? `<small>flat ${f}</small>` : ''}</b>${d.sign ? '<p class="sign">Sign: no sellers. Walk on</p>' : d.r && !d.edit ? result(d) : quick(d)}</li>`; };
+  function draw() {
+    const l = left().length, all = doors.filter((d) => !d.sign).length, c = (k) => doors.filter((d) => d.r === k).length, pass = (d) => show === 'all' || (show === 'todo' ? !d.r && !d.sign : d.r === 'out' || d.r === 'back');
+    $('#sum').innerHTML = l ? `<b>${all - l} of ${all}</b> doors, <b>${c('yes')}</b> yes` : `<b>All ${all} doors</b> done, <b>${c('yes')}</b> yes, <b>${c('out') + c('back')}</b> to go back to`;
+    $('#net').innerHTML = off ? `${icon('offline')}No internet. ${waiting} saved on this phone` : `${icon('check')}All saved`;
+    for (const [id, v] of [['show', show], ['view', view], ['side', side]]) for (const b of $(`#${id}`).children) b.setAttribute('aria-pressed', b.dataset.value === v); $('.bar').hidden = view === 'map';
+    const part = (ids) => ids.map(D), none = (s) => `<p class="none">${show === 'again' ? 'Nobody to go back to on this side' : 'This side is done'}</p>`;
+    $('#out').innerHTML = view === 'list' ? `<div class="two" data-side="${side}">${[['odd', 'Odd side', ODD], ['even', 'Even side', EVEN]].map(([k, t, ids]) => { const p = part(ids), v = p.filter(pass), open = p.filter((d) => !d.r && !d.sign).length; return `<section class="${k}" aria-label="${t}"><h2>${t}<span>${open ? `${open} to do` : 'Done'}</span></h2>${v.length ? `<ul>${v.map(row).join('')}</ul>` : none(k)}</section>`; }).join('')}</div>`
+      : `<div class="map">${[ODD, EVEN].map((ids, i) => `<ul class="row ${i ? 'even' : 'odd'}" aria-label="${i ? 'Even' : 'Odd'} side">${part(ids).map((d) => `<li><button type="button" class="pin ${d.sign ? 'sign' : d.r || ''}" data-pin="${d.id}" aria-label="${name(d)}: ${d.sign ? 'no sellers' : d.r ? R[d.r][0] : 'to do'}">${d.id}</button></li>`).join('')}</ul>${i ? '' : '<div class="road"><span>Alder Street</span></div>'}`).join('')}</div><div class="key"><span><i class="pin"></i>To do</span><span><i class="pin yes"></i>Yes</span><span><i class="pin no"></i>No</span><span><i class="pin back"></i>Come back</span><span><i class="pin out"></i>Nobody in</span></div>`;
+  }
+  function set(id, k) {
+    const d = D(id), was = { ...d }, w0 = waiting; clock++; d.n = k === 'out' ? (d.r === 'out' ? d.n + 1 : 1) : 0; d.r = k; d.at = time(); d.edit = false; d.when = ''; if (off) waiting++;
+    if (d.id !== cur) cur = d.id; draw(); if (view === 'map') { ui.hide($('#pop')); $(`[data-pin="${id}"]`).focus(); } else { const ids = ODD.map(String).includes(d.id) ? ODD : EVEN, nx = ids.map(D).slice(ids.map(String).indexOf(d.id) + 1).find((x) => !x.r && !x.sign); ($(`[data-row="${nx?.id}"] [data-r]`) || $(`[data-chg="${id}"]`) || $('#h')).focus({ preventScroll: true }); ui.settle($(`[data-row="${id}"]`) || $('#out')); }
+    ui.toast(`${name(d)}: ${R[k][0]}`, { action: 'Undo', onAction() { Object.keys(d).forEach((x) => delete d[x]); Object.assign(d, was); waiting = w0; draw(); } }); if (!left().length) ui.say('All doors done');
+  }
+  document.addEventListener('click', (e) => {
+    const t = (a) => e.target.closest(`[data-${a}]`)?.dataset[a], r = e.target.closest('[data-r]'); if (r) return set(r.dataset.d, r.dataset.r);
+    if (t('chg')) { const d = D(t('chg')); if (d.r === 'out' || view === 'list') { d.edit = true; draw(); $(`[data-row="${d.id}"] [data-r="${d.r}"]`)?.focus(); } }
+    if (t('when')) cur = t('when'); if (t('who')) { cur = t('who'); const d = D(cur); $('#who-t').textContent = name(d); $('#nm').value = d.name || ''; $('#ph').value = d.phone || ''; ui.open('who', e.target); }
+    if (t('pin')) { const d = D(t('pin')); $('#pop').innerHTML = `<div class="pop"><b>${name(d)}</b>${d.sign ? '<p class="sign">Sign at the door: no sellers.</p>' : `${d.r ? `<p class="ui-muted">${R[d.r][0]}, ${d.at}</p>` : ''}${quick(d)}`}</div>`; ui.show($('#pop'), e.target); }
+  });
+  $('#when').innerHTML = `<div class="ui-menu__label">When?</div>${WHEN.map((w) => `<button class="ui-menu__item"><span>${w}</span></button>`).join('')}`;
+  $('#when').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#when')); D(cur).when = b.textContent; draw(); $(`[data-when="${cur}"]`)?.focus(); });
+  $('#wf').addEventListener('submit', (e) => { e.preventDefault(); const d = D(cur); d.name = $('#nm').value.trim(); d.phone = $('#ph').value.trim(); ui.close('who'); draw(); $(`[data-who="${cur}"]`)?.focus(); });
+  document.addEventListener('keydown', (e) => { const row = e.target.closest?.('[data-row]'); if (!row || e.metaKey || e.ctrlKey) return; const q = $$('[data-r]', row), k = '1234'.indexOf(e.key); if (e.key.length === 1 && k >= 0 && q.length) { e.preventDefault(); return set(row.dataset.row, q[k].dataset.r); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const all = $$('[data-row]', row.parentElement).filter((x) => $('button', x)), n = all[all.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1)], i = $$('button', row).indexOf(e.target); if (n) { e.preventDefault(); ($$('button', n)[i] || $('button', n)).focus(); } } });
+  for (const id of ['show', 'view', 'side']) $(`#${id}`).addEventListener('ui:change', (e) => { const v = e.detail.value; if (id === 'show') show = v; if (id === 'view') view = v; if (id === 'side') side = v; doors.forEach((d) => { d.edit = false; }); draw(); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; show = s === 'go-back-to' ? 'again' : 'all'; view = s === 'on-a-map' ? 'map' : 'list'; side = 'odd'; off = s === 'no-internet'; waiting = off ? 7 : 0; clock = 4 * 60 + 40; cur = '';
+    doors = [...ODD, ...EVEN].map((id) => ({ id: String(id), sign: id === 7 })); const put = (id, r, at, x) => Object.assign(D(id), { r, at, n: r === 'out' ? 1 : 0, ...x });
+    put(1, 'no', '4:22 pm'); put(3, 'out', '4:24 pm'); put(5, 'yes', '4:26 pm', { name: 'Tilda Marsh' }); put(9, 'back', '4:31 pm', { when: 'This evening' }); put(2, 'out', '4:33 pm'); put(4, 'yes', '4:35 pm'); put(6, 'no', '4:39 pm');
+    if (s === 'on-a-map' || s === 'street-done') [...ODD, ...EVEN].forEach((id, i) => { const d = D(id); if (!d.r && !d.sign && (s === 'street-done' || i < 11)) put(id, ['out', 'no', 'out', 'back', 'no', 'yes'][i % 6], `${i < 15 ? 4 : 5}:${String(40 + (i % 15)).slice(-2)} pm`); }); draw();
+  });
+})();
+</script>
+</body>
+</html>

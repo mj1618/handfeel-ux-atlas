@@ -70,5 +70,5 @@ The switch fills the width. The date stands small above each title.
 ## Also consider
 
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Course and school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md): Judge a course and find out if and how you can get in.
+- [Course and school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md): Judge a course or a school and find out if and how you can get in.
 - [Featured item](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.

@@ -3,7 +3,7 @@
 
 Lots close one after another. A late bid gives that lot a full minute again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online sales without an auctioneer, with many lots on one evening.
@@ -79,6 +79,7 @@ Each lot is a small block: picture, name, bid and clock, then the button over th
 ## Also consider
 
 - [Auction lots list](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/auction-lots-list.md): All lots as pictures in number order, each with estimate, highest bid and time left.
-- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md) in Subscribe, offer, bid, name a price and ask on a product: Write the most you would pay. The page bids for you in small steps until time runs out.
+- [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md) in Subscribe, sample, offer, bid, name a price and ask: Write the most you would pay. The page bids for you in small steps until time runs out.
 - [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-in-a-list.md) in Countdowns and time left: Each row says how long is left or how late it is, and the most urgent one is on top.
-- [My bids and offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md) in Subscribe, offer, bid, name a price and ask on a product: All your bids and offers on one page, sorted by what you have to do next.
+- [My bids and offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md) in Subscribe, sample, offer, bid, name a price and ask: All your bids and offers on one page, sorted by what you have to do next.
+- Alternative to [Property auction with legal papers and deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/home-with-legal-papers.md): Three things come before the first bid on a house: read the papers, show the money, leave a deposit.

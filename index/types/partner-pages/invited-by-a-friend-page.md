@@ -3,7 +3,7 @@
 
 The friend’s name and words first, her gift beside them, and it stays in sight until you are in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal links from one customer to one friend

@@ -3,7 +3,7 @@
 
 Two joined boxes hold one reading; the cursor moves on by itself and both are checked together.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blood pressure above all, and every measure that people say as a pair: "one twenty over eighty".
@@ -87,3 +87,4 @@ The same frame with the number keypad. The keypad stays open while the cursor mo
 - [Split input (two fields, one answer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/split-input.md) in Fields for hard-to-type things: Short boxes in a row that are read as one answer, such as a number and its unit.
 - [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md) in Health readings taken at home: Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 - [Vital signs form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-form.md) in Vital signs and shift handover: One row per sign: type the value, see the last one and the points beside it, and the score below.
+- Alternative to [Value with tolerance (plus or minus)](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/value-with-tolerance.md): A target and how far off is still fine, in one box. Below it the lowest and highest value.

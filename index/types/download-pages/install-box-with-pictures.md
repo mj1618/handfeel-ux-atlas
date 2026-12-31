@@ -3,7 +3,7 @@
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps people use every week: accounting, booking, chat, dashboards

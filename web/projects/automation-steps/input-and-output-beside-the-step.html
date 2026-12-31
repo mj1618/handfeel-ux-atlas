@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input and output beside the step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } h1, h2, h3, p { margin: 0; }
+  .page { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr) minmax(0, 10fr); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; min-height: 560px; background: var(--surface); }
+  .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; } .pane + .pane { border-left: 1px solid var(--line); } .in, .out { background: var(--bg); }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 10px 16px; } .hd h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hd .ui-segment { flex: none; }
+  .bd { overflow: auto; padding: 4px 16px 24px; } .src { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 12px; } .nth { display: flex; align-items: center; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .grp { margin: 14px 0 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); } .grp:first-child { margin-top: 0; }
+  .fl { display: grid; gap: 6px; } .val { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 36px; padding: 7px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; line-height: 20px; text-align: left; } .val > :first-child { font-weight: var(--fw-medium); } .val > :last-child { overflow-wrap: anywhere; } button.val { cursor: grab; } button.val:hover, .key:hover { border-color: var(--accent); background: var(--wash-accent); } button.val:focus-visible, .key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } div.val { border-color: var(--line); }
+  .scr { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .scr:focus-visible { outline: 2px solid var(--accent); } .scr table { border-collapse: collapse; width: 100%; } .scr th, .scr td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; line-height: 20px; font-weight: var(--fw-regular); } .scr tr:last-child td { border-bottom: 0; } .scr .is-cur td { background: var(--wash-accent); } .scr .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .key { display: inline-block; padding: 2px 8px; border: 1px solid var(--line-press); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); cursor: grab; }
+  .tr details { padding-left: 0; } .tr summary { padding: 4px 0; cursor: pointer; line-height: 22px; } .tr summary:focus-visible { outline: 2px solid var(--accent); } .tr .sub { margin-left: 7px; padding-left: 14px; border-left: 1px solid var(--line); } .tr .leaf { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 4px 0; line-height: 24px; } .tr .leaf > span:last-child { overflow-wrap: anywhere; min-width: 0; } .tr .ui-muted { font-size: var(--fs-13); }
+  .set .bd { display: grid; gap: 20px; align-content: start; }
+  .ed { min-height: var(--h-lg); padding: 7px 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); line-height: 22px; overflow-wrap: anywhere; cursor: text; } .ed.is-aim { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); outline: 0; } .ed.is-over { background: var(--wash-accent); border-style: dashed; } .ed[aria-invalid="true"] { border-color: var(--bad); } .ed.big { min-height: 80px; } .ed:empty::before { content: attr(data-ph); color: var(--text-muted); }
+  .chip { display: inline-block; padding: 0 7px; margin: 0 1px; border-radius: 6px; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-medium); font-size: var(--fs-13); line-height: 21px; user-select: all; }
+  .is { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; min-height: 18px; } .aim { margin-bottom: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .aim b { color: var(--text); font-weight: var(--fw-medium); }
+  .phone { display: none; } .none { display: grid; justify-items: start; gap: 12px; padding-top: 8px; color: var(--text-muted); line-height: 20px; }
+  @media (max-width: 1100px) and (min-width: 861px) { .val { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (max-width: 860px) { .page { display: block; height: auto; min-height: 100dvh; } .top { padding: 14px 16px; } .top .ui-btn { flex: 1; } .phone { display: block; padding: 10px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; background: var(--surface); } .phone .ui-segment { width: 100%; } .phone button { flex: 1; } .pane { display: none; } .pane + .pane { border-left: 0; } .page[data-on="in"] .in, .page[data-on="set"] .set, .page[data-on="out"] .out { display: block; } .in, .out { min-height: 70dvh; } button.val { min-height: 44px; padding-block: 11px; } .key { padding-block: 9px; } .ed { padding-block: 10px; font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="page" id="page" data-on="set">
+  <header class="top"><div><h1>Create an invoice</h1><p>Step 3 of 4, in Bramble Books</p></div><button class="ui-btn ui-btn--primary" id="run" data-ui-key="mod+enter"><i data-ui-icon="play sm"></i>Run this step</button></header>
+  <div class="phone"><span class="ui-segment" role="group" aria-label="Show" id="tabs"><button data-value="in" aria-pressed="false">Input</button><button data-value="set" aria-pressed="true">Settings</button><button data-value="out" aria-pressed="false">Output</button></span></div>
+  <section class="pane in" aria-labelledby="t-in"><div class="hd"><h2 id="t-in">Input</h2><span class="ui-segment" role="group" aria-label="Show input as" data-pane="in"></span></div><div class="bd"><div class="src"><span class="ui-select ui-select--sm"><select id="src" aria-label="From which step"><option value="order">From: An order is placed</option><option value="ok">From: Ask for approval</option></select></span><span class="nth"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="prev" aria-label="Order before"><i data-ui-icon="chevron-left sm"></i></button><span id="nth"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="next" aria-label="Next order"><i data-ui-icon="chevron-right sm"></i></button></span></div><p class="aim" id="aim"></p><div id="in"></div></div></section>
+  <section class="pane set" aria-labelledby="t-set"><div class="hd"><h2 id="t-set">Settings</h2></div><div class="bd" id="set"></div></section>
+  <section class="pane out" aria-labelledby="t-out"><div class="hd"><h2 id="t-out">Output</h2><span class="ui-segment" role="group" aria-label="Show output as" data-pane="out"></span></div><div class="bd" id="out" aria-live="polite"></div></section>
+</main>
+<script>
+/* Larkfield Supplies, the same orders as in the other options */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { escape: esc, money } = ui;
+  const ITEMS = [
+    { order: { number: '#10482', total: 3480, placed: '28 Dec 2026', delivery: '11 Jan 2027' }, customer: { name: 'Hannah Whitlock', email: 'hannah@whitlock.example', country: 'Australia' }, lines: [{ item: 'Desk lamp', pieces: 8 }, { item: 'Monitor arm', pieces: 4 }] },
+    { order: { number: '#10483', total: 126.5, placed: '28 Dec 2026', delivery: '30 Dec 2026' }, customer: { name: 'Tilda Marsh', email: 'tilda.marsh@post.example', country: 'New Zealand' }, lines: [{ item: 'Pens, box of 50', pieces: 2 }] },
+    { order: { number: '#10484', total: 918, placed: '28 Dec 2026', delivery: '4 Jan 2027' }, customer: { name: 'Kestrel Fitout and Interior Joinery Pty Ltd', email: 'accounts@kestrel.example', country: 'Australia' }, lines: [{ item: 'Office chair', pieces: 3 }] }];
+  const OKS = ['Priya Nair', 'Nobody, under $500', 'Priya Nair'].map((w, i) => ({ approval: { answer: 'Yes', by: w, at: ['28 Dec, 10:12 am', '28 Dec, 10:12 am', '28 Dec, 10:20 am'][i] } }));
+  const NAMES = { order: 'Order', customer: 'Customer', lines: 'Order lines', approval: 'Approval', invoice: 'Invoice', 'order.number': 'Order number', 'order.total': 'Order total', 'order.placed': 'Placed on', 'order.delivery': 'Delivery', 'customer.name': 'Customer name', 'customer.email': 'Email', 'customer.country': 'Country', 'approval.answer': 'Answer', 'approval.by': 'Approved by', 'approval.at': 'Approved at', 'invoice.number': 'Invoice number', 'invoice.for': 'For', 'invoice.total': 'Total', 'invoice.due': 'Due', 'invoice.text': 'Text', 'invoice.status': 'Status', item: 'Item', pieces: 'Pieces' };
+  const FIELDS = [['who', 'Customer', 'Drop a value or type'], ['sum', 'Amount', 'Drop a value or type'], ['text', 'Text on the invoice', 'Such as: Thank you for your order']];
+  let view, n, src, aim, out, stale, caret = null;
+  const all = (i) => ({ ...ITEMS[i], ...OKS[i] }), get = (ref, i = n) => ref.split('.').reduce((o, k) => o?.[k], all(i)), show = (k, v) => (typeof v === 'number' && /total/.test(k) ? money(v) : String(v));
+  const chip = (ref) => `<span class="chip" contenteditable="false" data-ref="${ref}">${NAMES[ref]}</span>`;
+  const data = () => (src === 'order' ? ITEMS : OKS);
+  /* one drawing for both sides; a value on the input side can be pressed and dragged */
+  function paint(list, i, how, live) {
+    const tag = (ref, t) => (live ? `<button type="button" class="key" draggable="true" data-ref="${ref}">${t}</button>` : `<b class="ui-small">${t}</b>`), flat = (o) => Object.entries(o).filter(([, v]) => !Array.isArray(v)).flatMap(([g, v]) => Object.keys(v).map((k) => `${g}.${k}`)), at = (o, r) => r.split('.').reduce((x, k) => x[k], o), o = list[i];
+    if (how === 'table') return `<div class="scr" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${flat(o).map((r) => `<th scope="col">${tag(r, NAMES[r])}</th>`).join('')}</tr></thead><tbody>${list.map((x, j) => `<tr class="${j === i ? 'is-cur' : ''}">${flat(x).map((r) => `<td class="${typeof at(x, r) === 'number' ? 'n' : ''}">${esc(show(r, at(x, r)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (how === 'tree') { const node = (v, path, name) => (Array.isArray(v) ? `<details open><summary>${name} <span class="ui-muted">list of ${v.length}</span></summary><div class="sub">${v.map((x, j) => node(x, '', `${j + 1}`)).join('')}</div></details>` : v && typeof v === 'object' ? `<details open><summary>${name}</summary><div class="sub">${Object.entries(v).map(([k, x]) => node(x, path ? `${path}.${k}` : '', NAMES[path ? `${path}.${k}` : k])).join('')}</div></details>` : `<div class="leaf">${path ? tag(path, name) : `<span class="ui-muted">${name}</span>`}<span>${esc(show(path, v))}</span></div>`); return `<div class="tr">${Object.entries(o).map(([k, v]) => node(v, k, NAMES[k])).join('')}</div>`; }
+    return Object.entries(o).map(([g, v]) => `<h3 class="grp">${NAMES[g]}</h3><div class="fl">${Array.isArray(v) ? `<div class="val"><span>${v.length} ${v.length === 1 ? 'line' : 'lines'}</span><span>${esc(v.map((x) => `${x.pieces} × ${x.item}`).join(', '))}</span></div>` : Object.entries(v).map(([k, x]) => { const r = `${g}.${k}`, b = `<span>${NAMES[r]}</span><span>${esc(show(r, x))}</span>`; return live ? `<button type="button" class="val" draggable="true" data-ref="${r}">${b}</button>` : `<div class="val">${b}</div>`; }).join('')}</div>`).join('');
+  }
+  const segs = () => $$('[data-pane]').forEach((s) => { if (!s.children.length) s.innerHTML = [['fields', 'Fields'], ['table', 'Table'], ['tree', 'Tree']].map(([v, t]) => `<button data-value="${v}">${t}</button>`).join(''); for (const b of s.children) b.setAttribute('aria-pressed', b.dataset.value === view[s.dataset.pane]); });
+  function drawIn() { segs(); $('#in').innerHTML = paint(data(), n, view.in, true); $('#nth').textContent = `Order ${n + 1} of ${ITEMS.length}`; $('#prev').disabled = !n; $('#next').disabled = n === ITEMS.length - 1; $('#src').value = src; drawAim(); }
+  function drawAim() { $('#aim').innerHTML = `Drag a value over, or press it to add it to <b>${FIELDS.find((f) => f[0] === aim)[1]}</b>`; $$('.ed').forEach((e) => e.classList.toggle('is-aim', e.id === aim)); }
+  function drawOut() {
+    segs(); const o = $('#out'), seg = $('[data-pane=out]'); seg.hidden = !Array.isArray(out);
+    o.innerHTML = !out ? '<div class="none"><p>Nothing yet. Run the step to see what comes out.</p></div>' : !Array.isArray(out) ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">No invoice was made</p><p>${esc(out.why)}</p></div></div>`
+      : `${stale ? '<p class="aim"><span class="ui-badge ui-badge--warn">From before your change</span></p>' : '<p class="aim">From a trial with 3 orders. Nothing was sent.</p>'}${paint(out, n, view.out, false)}`; ui.enhance?.(o);
+  }
+  const value = (el, i = n) => [...el.childNodes].map((x) => (x.dataset?.ref ? show(x.dataset.ref, get(x.dataset.ref, i)) : x.textContent)).join('').replace(/\u00a0/g, ' ').trim(), num = (t) => (/^\$?[\d,]+(\.\d+)?$/.test(t) ? Number(t.replace(/[$,]/g, '')) : NaN);
+  function live() { FIELDS.forEach(([id]) => { const el = $(`#${id}`), v = value(el); $(`#${id}-is`).textContent = $('.chip', el) ? v : ''; }); }
+  function changed(id) { if (out) stale = true; const e = $(`#${id}-e`); e.hidden = true; $(`#${id}`).removeAttribute('aria-invalid'); live(); if (Array.isArray(out)) drawOut(); }
+  function drawSet(v) {
+    $('#set').innerHTML = `${FIELDS.map(([id, t, ph]) => `<div class="ui-field"><span class="ui-label" id="${id}-l">${t}</span><div class="ed${id === 'text' ? ' big' : ''}" id="${id}" contenteditable="true" role="textbox" aria-multiline="${id === 'text'}" aria-labelledby="${id}-l" aria-describedby="${id}-is ${id}-e" data-ph="${ph}" spellcheck="false">${v[id]}</div><p class="is" id="${id}-is"></p><p class="ui-error" id="${id}-e" hidden></p></div>`).join('')}<div class="ui-field"><label class="ui-label" for="days">Pay within</label><span class="ui-select"><select id="days"><option value="14">14 days</option><option value="30">30 days</option><option value="0">On receipt</option></select></span></div>`; live();
+  }
+  function put(ref, id, point) {
+    const el = $(`#${id}`), hid = !el.offsetParent; if (hid) tab('set'); aim = id; el.focus(); const s = getSelection(); let r = null;
+    if (point) { const p = document.caretPositionFromPoint?.(...point); r = p ? new Range() : document.caretRangeFromPoint?.(...point); if (p) r.setStart(p.offsetNode, p.offset); } else if (caret && el.contains(caret.startContainer)) r = caret;
+    if (!r || !el.contains(r.startContainer) || r.startContainer.parentElement?.closest('.chip')) { r = new Range(); r.selectNodeContents(el); r.collapse(false); } s.removeAllRanges(); s.addRange(r);
+    if (id !== 'text') document.execCommand('selectAll'); document.execCommand('insertHTML', false, `${chip(ref)}${id === 'text' ? '\u00a0' : ''}`); caret = s.rangeCount ? s.getRangeAt(0).cloneRange() : null; drawAim(); changed(id); if (hid) tab('in'); ui.say(`${NAMES[ref]} added to ${FIELDS.find((f) => f[0] === id)[1]}`);
+  }
+  function result() { const days = +$('#days').value, who = value($('#who')), sum = num(value($('#sum'))); if (!who) return ['who', 'Say who the invoice is for']; if (Number.isNaN(sum)) return ['sum', value($('#sum')) ? `The amount must be a number. It got “${value($('#sum'))}”` : 'Add an amount'];
+    return ITEMS.map((x, i) => ({ invoice: { number: `INV-${3310 + i}`, for: value($('#who'), i), total: num(value($('#sum'), i)), due: ui.date.text(ui.date.addDays(ui.date.today(), days)), text: value($('#text'), i) || 'None', status: 'Draft' } })); }
+  function finish() { const r = result(); stale = false; if (typeof r[0] === 'string') { out = { why: r[1] }; const e = $(`#${r[0]}-e`); e.textContent = r[1]; e.hidden = false; $(`#${r[0]}`).setAttribute('aria-invalid', 'true'); } else out = r; drawOut(); }
+  const tab = (v) => { $('#page').dataset.on = v; for (const b of $('#tabs').children) b.setAttribute('aria-pressed', b.dataset.value === v); };
+  $('#run').onclick = () => { const b = $('#run'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); tab('out'); }, 600); };
+  $('#tabs').addEventListener('ui:change', (e) => tab(e.detail.value));
+  $$('[data-pane]').forEach((s) => s.addEventListener('ui:change', (e) => { view[s.dataset.pane] = e.detail.value; if (s.dataset.pane === 'in') drawIn(); else drawOut(); }));
+  $('#src').onchange = (e) => { src = e.target.value; drawIn(); };
+  const go = (d) => { n += d; drawIn(); live(); drawOut(); }; $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+  $('#in').addEventListener('pointerdown', () => { const s = getSelection(); if (s.rangeCount && document.activeElement?.matches('.ed')) caret = s.getRangeAt(0).cloneRange(); });
+  $('#in').addEventListener('click', (e) => { const b = e.target.closest('[data-ref]'); if (!b) return; put(b.dataset.ref, aim); if (innerWidth <= 860) { b.focus(); ui.toast(`${NAMES[b.dataset.ref]} is in ${FIELDS.find((f) => f[0] === aim)[1]}`, { action: 'See it', onAction() { tab('set'); $(`#${aim}`).focus(); } }); } });
+  $('#in').addEventListener('dragstart', (e) => { const b = e.target.closest('[data-ref]'); if (b) { e.dataTransfer.setData('text/plain', b.dataset.ref); e.dataTransfer.effectAllowed = 'copy'; } });
+  const set = $('#set');
+  set.addEventListener('dragover', (e) => { const d = e.target.closest('.ed'); $$('.is-over').forEach((x) => x !== d && x.classList.remove('is-over')); if (d) { e.preventDefault(); d.classList.add('is-over'); } });
+  document.addEventListener('dragend', () => $$('.is-over').forEach((x) => x.classList.remove('is-over')));
+  set.addEventListener('drop', (e) => { const d = e.target.closest('.ed'), ref = e.dataTransfer.getData('text/plain'); if (!d) return; e.preventDefault(); d.classList.remove('is-over'); if (NAMES[ref]) put(ref, d.id, d.id === 'text' ? [e.clientX, e.clientY] : null); });
+  set.addEventListener('focusin', (e) => { if (e.target.matches('.ed')) { if (aim !== e.target.id) caret = null; aim = e.target.id; drawAim(); } });
+  set.addEventListener('focusout', (e) => { const s = getSelection(); if (e.target.matches('.ed') && s.rangeCount && e.target.contains(s.getRangeAt(0).startContainer)) caret = s.getRangeAt(0).cloneRange(); });
+  set.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && e.target.matches('.ed') && e.target.id !== 'text') e.preventDefault(); });
+  set.addEventListener('paste', (e) => { if (!e.target.closest('.ed')) return; e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+  set.addEventListener('input', (e) => { const d = e.target.closest('.ed'); if (d && d.innerHTML === '<br>') d.innerHTML = ''; changed(d ? d.id : 'text'); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; view = { in: s === 'as-table' ? 'table' : s === 'as-tree' ? 'tree' : 'fields', out: s === 'as-table' ? 'table' : s === 'as-tree' ? 'tree' : 'fields' }; n = 0; src = 'order'; aim = 'text'; out = null; stale = false; caret = null;
+    drawSet({ who: chip('customer.name'), sum: chip(s === 'failed' ? 'customer.name' : 'order.total'), text: `Thank you for order ${chip('order.number')}` }); drawIn();
+    if (s !== 'not-run-yet') finish(); else drawOut(); if (s === 'changed-since') { $('#days').value = '30'; stale = true; drawOut(); } tab(s === 'default' || s === 'as-tree' || s === 'as-table' ? 'in' : s === 'failed' || s === 'changed-since' ? 'out' : 'set');
+  });
+})();
+</script>
+</body>
+</html>

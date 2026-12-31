@@ -4,7 +4,7 @@
 Enter a few facts about a patient and get a score, a dose or an urgency level, with what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: clinical calculator, clinical risk calculator, risk score calculator, clinical score, dose calculator, weight-based dosing, renal dosing, triage form, acuity scale, urgency level, ESI, Manchester triage, START triage, triage tags, CHA2DS2-VASc.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: clinical calculator, clinical risk calculator, risk score calculator, clinical score, dose calculator, weight-based dosing, renal dosing, triage form, acuity scale, urgency level, ESI, Manchester triage, START triage, triage tags, CHA2DS2-VASc, drip rate calculator, IV rate calculator, IV flow rate, infusion rate, drops per minute, gtt/min, pump rate.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a reception desk or emergency department sorts people all day: **Triage form with five levels** (`triage-form`). Sign, vital signs and level are on one page, and the nurse can disagree.
 - If new staff, or the level must be explained step by step: **Triage by four questions (ESI)** (`triage-questions`). One question at a time, and the levels that are left are visible.
 - If many injured people at once, outdoors, with gloves: **Colour triage tags** (`colour-tags`). Two very large buttons and a colour, in at most six questions.
+- If fluid runs in over hours, by drip or pump: **Drip and pump rate calculator** (`drip-rate`). It gives a speed, not an amount, and helps to set the clamp by the drops you see.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Clinical risk score calculator | Points, risk in 100, advice | Seven yes or no | Open questions are counted | Half a minute | Good, result stays below |
 | Triage form with five levels | Level 1 to 5, latest time | Reason, one sign, three values | Vital signs can move it up | About a minute | Good, level stays below |
 | Weight-based dose calculator | Millilitres in a syringe | Weight, strength on the bottle | Weight compared with age, highest dose | A few seconds | Good, made for one hand |
+| Drip and pump rate calculator | Drops a minute, mL an hour | Two of volume, time, speed | Count along with the real drip | A few seconds, then six drops | Good, made for the bedside |
 | Risk score filled from the record | The same, with sources | Only what is missing | Each point shows its source | A few seconds | Good |
 | Dose adjusted for kidney function | Dose range and how often | Blood test, age, weight, sex | Unit check, dose prescribed now | Few seconds if filled in | Good, table shortened |
 | Triage by four questions (ESI) | Level 1 to 5 | Two to four answers | Asks again when values are high | About a minute | Good, one question a time |
@@ -46,22 +48,27 @@ Pick the reason and the first sign that is true. Vital signs can move the level 
 Type the weight; see how many millilitres to draw up, on a syringe. Best for: Children’s medicine, and every dose that is given per kilogram. Avoid when: The dose is the same for all adults, or an infusion runs over hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/weight-based-dose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/weight-based-dose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/weight-based-dose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/weight-based-dose.html)
 
-### 4. Risk score filled from the record (`score-from-the-record`)
+### 4. Drip and pump rate calculator (`drip-rate`)
+
+Volume, time and speed belong together: type two, get the third, and count along with the drops. Best for: Wards and home care where fluids run by gravity or by a pump. Avoid when: One amount is drawn up and given at once. Use the dose by weight.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/drip-rate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/drip-rate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/drip-rate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/drip-rate.html)
+
+### 5. Risk score filled from the record (`score-from-the-record`)
 
 The record answers what it knows, with its source. You answer the rest. Best for: Hospital and practice systems with diagnoses, tests and visits. Avoid when: There is no record, or it is often wrong or empty.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/score-from-the-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/score-from-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/score-from-the-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/score-from-the-record.html)
 
-### 5. Dose adjusted for kidney function (`kidney-dose`)
+### 6. Dose adjusted for kidney function (`kidney-dose`)
 
 Creatinine, age and weight pick the row of the dose table that applies. Best for: Checking a prescription for older people or with weak kidneys. Avoid when: The medicine does not depend on the kidneys.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/kidney-dose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/kidney-dose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/kidney-dose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/kidney-dose.html)
 
-### 6. Triage by four questions (ESI) (`triage-questions`)
+### 7. Triage by four questions (ESI) (`triage-questions`)
 
 One question at a time. Levels that are ruled out go grey beside it. Best for: Emergency departments that use the Emergency Severity Index, and for training. Avoid when: The scale goes by waiting time and signs. Use the form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/triage-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/triage-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/triage-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/triage-questions.html)
 
-### 7. Colour triage tags (`colour-tags`)
+### 8. Colour triage tags (`colour-tags`)
 
 Two very large buttons lead to a red, yellow, green or black tag, then the next person. Best for: First helpers at an accident with many injured people, and drills. Avoid when: A single patient in a hospital, where more is known and more can be done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/colour-tags.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/colour-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/previews/colour-tags-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-calculators/colour-tags.html)
@@ -78,6 +85,8 @@ Two very large buttons lead to a red, yellow, green or black tag, then the next 
 - Colour alone for urgency. Always add the number or the word.
 - Limits copied from memory. Take them from the rule itself, name it on the page and have the hospital approve it.
 - Building a real one: software that gives doses or scores can count as a medical device.
+- Drops a minute without the tubing. 10 or 60 drops in 1 mL is six times the speed, so ask for it each time.
+- Drops a minute without the tubing. 10 or 60 drops in 1 mL is six times the speed, so ask for it each time.
 
 ## Often used with it
 

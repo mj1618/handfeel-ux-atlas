@@ -4,7 +4,7 @@
 Run a community as a team: say why a post went, keep topics in order, warn fairly, and answer together.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: mod tools, moderator tools, removal reasons, reason for removal, mod log, moderation log, modmail, contact moderators, moderator inbox, user notes, mod notes, moderation history, split a thread, split topic, merge threads, move posts, warn user, strike, formal warning, official warning.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: mod tools, moderator tools, removal reasons, reason for removal, mod log, moderation log, modmail, contact moderators, moderator inbox, user notes, mod notes, moderation history, split a thread, split topic, merge threads, move posts, warn user, strike, formal warning, official warning, moderator permissions, mod list, moderator list, moderator roles, invite a moderator, mod team, inactive moderators.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,12 +18,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people say the moderators are unfair: **Public moderation log** (`public-moderation-log`). Every step with its reason, also the mistakes that were put right.
 - If a good conversation has drifted to another subject: **Move posts to another topic (split or merge)** (`move-posts-to-another-topic`). Nothing is lost: the posts go where people look for them, and a line says where.
 - If the same member breaks rules again and a note under the post is not enough: **Official warning that counts (strikes)** (`official-warning-that-counts`). He sees how many count, when they run out, and what follows at the limit.
+- If the team grows, or volunteers come and go: **Moderator team and rights** (`who-may-do-what`). Ready roles, single rights, and accounts that nobody uses any more.
 
 ## Compare
 
 | Option | Who uses it | Question it answers | Where it stands | What can be done there | Names shown |
 |---|---|---|---|---|---|
 | Removal reason picker | A moderator | Why does it go? | Over the post | Remove and tell the writer | The team, not the person |
+| Moderator team and rights | Owner and leads | Who may do what? | Own page | Invite, change rights, take out | Moderators, who invited them |
 | Shared moderator inbox (modmail) | The team | Who answers this? | Own page | Answer, take, note, done | Team or own name |
 | Member history card beside the name | A moderator | Has this happened before? | Beside the name | Look, add a note | Member, who wrote the note |
 | Moderator action log | The team | Who did what, when? | Own page | Find, put back | Moderators and members |
@@ -40,42 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Pick a saved reason, change its message, and choose who sees it, before the post goes. Best for: Every community with written rules. Avoid when: Obvious spam, where nobody needs a message: remove it in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/removal-reason-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/removal-reason-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/removal-reason-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/removal-reason-picker.html)
 
-### 2. Shared moderator inbox (modmail) (`shared-moderator-inbox`)
+### 2. Moderator team and rights (`who-may-do-what`)
+
+Everybody in the team with role and last activity; pick a ready role or tick single rights. Best for: Communities with three or more moderators, and any with volunteers who come and go. Avoid when: One or two people do everything: make both owners. For staff of a company use the roles page of the product.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/who-may-do-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/who-may-do-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/who-may-do-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/who-may-do-what.html)
+
+### 3. Shared moderator inbox (modmail) (`shared-moderator-inbox`)
 
 One inbox for the team. Answer as the moderators or under your name, with notes between you. Best for: Teams who get more than a few messages a week. Avoid when: You have a help desk already: send the messages there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/shared-moderator-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/shared-moderator-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/shared-moderator-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/shared-moderator-inbox.html)
 
-### 3. Member history card beside the name (`member-history-card`)
+### 4. Member history card beside the name (`member-history-card`)
 
 A mark beside the name says "3 removed". Press it for the last steps and the team’s notes. Best for: Deciding on posts inside the thread. Avoid when: You need the whole story, or want to act on the member.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/member-history-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/member-history-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/member-history-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/member-history-card.html)
 
-### 4. Moderator action log (`moderator-action-log`)
+### 5. Moderator action log (`moderator-action-log`)
 
 Who of the team did what, by day. Search by member, narrow by moderator or action. Best for: Teams of two or more. Avoid when: One person moderates alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/moderator-action-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/moderator-action-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/moderator-action-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/moderator-action-log.html)
 
-### 5. Move posts to another topic (split or merge) (`move-posts-to-another-topic`)
+### 6. Move posts to another topic (split or merge) (`move-posts-to-another-topic`)
 
 Tick the posts that left the subject, send them to a new or existing topic, and leave a line. Best for: Forums and long comment threads where good answers drift to another subject. Avoid when: The post breaks a rule: remove it with a reason. One stray sentence is best left alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/move-posts-to-another-topic.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/move-posts-to-another-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/move-posts-to-another-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/move-posts-to-another-topic.html)
 
-### 6. Contact the moderators form (`contact-the-moderators`)
+### 7. Contact the moderators form (`contact-the-moderators`)
 
 A member says what it is about, sends it to the whole team, and reads the answer there. Best for: Every community with more than one moderator. Avoid when: Members can simply reply to the removal notice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/contact-the-moderators.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/contact-the-moderators.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/contact-the-moderators-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/contact-the-moderators.html)
 
-### 7. Member history page (`member-history-page`)
+### 8. Member history page (`member-history-page`)
 
 Everything about one member: a sentence, the months, every step with its words, the notes. Best for: Deciding on a warning or a ban. Avoid when: A quick look while reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/member-history-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/member-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/member-history-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/member-history-page.html)
 
-### 8. Official warning that counts (strikes) (`official-warning-that-counts`)
+### 9. Official warning that counts (strikes) (`official-warning-that-counts`)
 
 Name the rule and send a private warning. A bar of three shows how many count and until when. Best for: Communities where the same few people break rules again and again. Avoid when: A first slip: a reason under the post is enough. You must choose between limit, suspend and ban: use those steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/official-warning-that-counts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/official-warning-that-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/official-warning-that-counts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/official-warning-that-counts.html)
 
-### 9. Public moderation log (`public-moderation-log`)
+### 10. Public moderation log (`public-moderation-log`)
 
 A page open to all members: how many posts went, why, and what was put back. No names. Best for: Communities where people doubt the moderators. Avoid when: Removed posts are rare, or a reason would point at one person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/public-moderation-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/public-moderation-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/previews/public-moderation-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/moderator-tools/public-moderation-log.html)
@@ -94,9 +101,10 @@ A page open to all members: how many posts went, why, and what was put back. No 
 - A pause without an end date, or one the member only finds out by pressing Send.
 - Posts that move without a line in the old place. Their writers think they were removed.
 - A warning that never runs out, or one that does not say when it does.
+- Rights that are never looked at again. An account with full rights that nobody uses is the easiest way in.
 
 ## Often used with it
 
-[Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md)
+[Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=moderator-tools. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.json

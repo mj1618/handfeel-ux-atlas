@@ -3,7 +3,7 @@
 
 One row per sign: type the value, see the last one and the points beside it, and the score below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, wards and care homes that enter one set at a time on a computer or tablet.

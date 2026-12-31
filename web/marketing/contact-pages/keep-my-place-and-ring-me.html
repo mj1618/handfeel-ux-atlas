@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep my place and call me back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ct { gap: var(--sp-8); padding-block: var(--sp-8) var(--sp-16); }
+  .ct p, .ct h1, .ct h2, .ct h3, .ct ul, .ct ol, .ct dl, .ct dd { margin: 0; } .ct ul, .ct ol { padding: 0; list-style: none; }
+  .ct p { text-wrap: pretty; }
+  .top { display: grid; gap: var(--sp-2); max-width: 680px; }
+  .top h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.022em; text-wrap: balance; }
+  .top p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: balance; }
+  .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .h2, .h3 { scroll-margin-top: 80px; } .h2:focus, .h3:focus { outline: 0; }
+  .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .urgent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-6); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+  .urgent p { grid-column: 1; } .urgent .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
+  .now { display: inline-flex; align-items: baseline; gap: 8px; } .now::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--text-muted); } .now.is-open::before { border-color: var(--good); background: var(--good); }
+  .now b { font-weight: var(--fw-medium); }
+  .num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 28px; } .num:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+  .acts .ui-link, .lnk { display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .foot { border-top: 1px solid var(--line); background: var(--bg); } .foot > div { max-width: 1280px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-8); font-size: var(--fs-13); color: var(--text-muted); } .foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); } .foot a { color: inherit; display: inline-flex; align-items: center; min-height: 28px; text-decoration: none; } .foot a:hover { color: var(--text); text-decoration: underline; }
+  .mark { width: 24px; height: 24px; color: var(--accent); } .mark svg { display: block; width: 100%; height: 100%; }
+  .ui-topbar .mark { margin-left: 8px; } .ui-topbar .ui-truncate { margin-left: 4px; }
+  @media (max-width: 860px) {
+    .ct { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } .top h1 { font-size: 26px; line-height: 32px; }
+  }
+  @media (max-width: 640px) {
+    .urgent { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .urgent .ui-btn { grid-column: 1; grid-row: auto; margin-top: var(--sp-2); }
+    .num, .acts .ui-link, .lnk, .foot a { min-height: 44px; } .wform__send .ui-btn--primary { width: 100%; }
+  }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+  .card { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-8); display: grid; gap: var(--sp-6); min-width: 0; }
+  .big { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 var(--sp-12); } .big div { display: grid; } .big dt { color: var(--text-muted); order: 2; } .big dd { font: var(--fw-strong) 56px/60px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-20); letter-spacing: -.01em; line-height: 1; }
+  .in { display: grid; gap: var(--sp-5); max-width: 440px; } .in .ui-btn { justify-self: start; }
+  .line { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .line i { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line-press); display: grid; place-items: center; font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-strong); } .line i.me { background: var(--primary); border-color: var(--primary); color: var(--on-primary); width: auto; border-radius: 14px; padding-inline: 12px; } .line i.is-now { background: color-mix(in oklab, var(--good) 18%, var(--surface)); border-color: var(--good); }
+  .beside { display: grid; gap: var(--sp-6); } .beside > section { display: grid; gap: var(--sp-2); } .beside > section:not([hidden]) + section { padding-top: var(--sp-5); border-top: 1px solid var(--line); } .say { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); line-height: 22px; }
+  .ring { display: flex; gap: var(--sp-4); align-items: center; } .ring > span { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--good); color: var(--surface); } .ring h2 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .ring h2:focus { outline: 0; }
+  [hidden] { display: none !important; } .late { display: grid; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 1000px) { .q { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6); } .card { padding: var(--sp-6); } }
+  @media (max-width: 860px) { .q { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--sp-5) var(--sp-4); } .big { gap: 0 var(--sp-8); } .big dd { font-size: 44px; line-height: 50px; } }
+  @media (max-width: 640px) { .in .ui-btn--primary, .late .ui-btn, .card > .ui-btn { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.4 0 7-2.7 7-6.6C19 9.500 14.500 8 13 3c-3.500 2.300-3.600 5.400-3.200 7.200C8.300 9.900 7.700 8.900 7.500 8 5.900 9.700 5 11.900 5 14.400 5 18.300 7.600 21 12 21Z"/><path d="M12 21v-6m0 0 2.500-2M12 17.500 9.800 16"/></svg></span>Whitethorn Boiler Care</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Repairs</a><a class="ui-tab" href="#">Servicing</a><a class="ui-tab" href="#">New boilers</a><a class="ui-tab" href="#">Care plans</a><a class="ui-tab" href="#" aria-current="page">Contact</a></nav>
+  <div class="ui-navbar__end"><a class="ui-btn ui-btn--ghost" href="#">Your account</a></div>
+</header>
+<header class="ui-topbar"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.4 0 7-2.7 7-6.6C19 9.500 14.500 8 13 3c-3.500 2.300-3.600 5.400-3.200 7.200C8.300 9.900 7.700 8.900 7.500 8 5.900 9.700 5 11.900 5 14.400 5 18.300 7.600 21 12 21Z"/><path d="M12 21v-6m0 0 2.500-2M12 17.500 9.800 16"/></svg></span><span class="ui-truncate">Whitethorn Boiler Care</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></header>
+<main class="ui-page ui-page--wide ct" id="page">
+  <div class="top"><h1 id="h"></h1><p id="lead"></p></div>
+  <div class="q"><section class="card" id="card" aria-label="Your place"></section>
+  <aside class="beside" aria-label="Other ways"><section id="ring"><h2 class="h3">Rather ring us?</h2><p><a class="num" href="tel:08081570142"><i data-ui-icon="phone"></i>0808 157 0142</a></p><p class="ui-muted" id="hear-l">You hear your place first:</p><p class="say" id="hear"></p></section>
+    <section><h2 class="h3">No heating or water?</h2><p>Do not wait here. This number is answered first, day and night.</p><p><a class="num" href="tel:08081570199"><i data-ui-icon="phone"></i>0808 157 0199</a></p></section></aside></div>
+</main>
+<footer class="foot"><div><span>Whitethorn Boiler Care Ltd, Unit 4, Kiln Road, Kelderby WT1 4QP</span><nav aria-label="Small print"><a href="#">Privacy</a><a href="#">Complaints</a><a href="#">Accessibility</a></nav></div></footer>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><span>Repairs</span></a></li><li><a class="ui-nav__item" href="#"><span>Servicing</span></a></li><li><a class="ui-nav__item" href="#"><span>New boilers</span></a></li><li><a class="ui-nav__item" href="#"><span>Care plans</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><span>Contact</span></a></li><li><a class="ui-nav__item" href="#"><span>Your account</span></a></li></ul></nav></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, icon = ui.icon, TH = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+const PER = 3, FROM = '0808 157 0142'; let now = 10 * 60 + 32, ahead = 6, step = 'offer', num = '', about = 'A repair', tries = 0, tick = 0;
+const at = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, wait = () => ahead * PER + 2, mins = (n) => `${n} ${n === 1 ? 'minute' : 'minutes'}`;
+const show = (h, lead) => { $('#h').textContent = h; $('#lead').textContent = lead; };
+const people = (mine) => `<div class="line" role="img" aria-label="${ahead} people before you"><i class="is-now">${icon('phone', 'sm')}</i>${Array.from({ length: Math.max(0, ahead - 1) }, (_, i) => `<i>${i + 2}</i>`).join('')}<i class="me">${mine}</i></div>`;
+const nice = (v) => { const d = v.replace(/\D/g, ''); return d.length === 11 ? `${d.slice(0, 5)} ${d.slice(5, 8)} ${d.slice(8)}` : v.trim(); };
+const facts = (a, b) => `<dl class="big"><div><dt>${a[1]}</dt><dd id="pl">${a[0]}</dd></div><div><dt>${b[1]}</dt><dd id="wt">${b[0]}</dd></div></dl>`;
+function hear() { $('#hear').textContent = step === 'closed' ? '“We are closed. We open tomorrow at 8 am. Press 1 and we call you first thing.”' : ahead < 1 ? '“You are next. Please stay on the line.”' : `“You are ${TH(ahead + 1)}. The wait is about ${mins(wait())}. Press 1 to hang up and keep your place. We call you on the number you are ringing from.”`; }
+function form(btn) {
+  return `<form class="in" id="f" novalidate><div class="ui-field"><label class="ui-label" for="n">Phone number</label><input class="ui-input ui-input--xl" id="n" type="tel" autocomplete="tel" value="${esc(num)}" aria-describedby="n-h"><p class="ui-help" id="n-h">We call from ${FROM}.</p><p class="ui-error" id="n-e" hidden>${icon('alert', 'sm')}<span>Write the whole number, such as 07700 900 142</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="a">What is it about?</label><span class="ui-select"><select id="a">${['A repair', 'A yearly service', 'A bill', 'A new boiler', 'Something else'].map((x) => `<option ${x === about ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl">${btn}</button></form>`;
+}
+function wire(next) {
+  const n = $('#n'), ok = () => { const d = n.value.replace(/\D/g, ''); return d.length >= 10 && d.length <= 13; }, bad = (b) => { n.setAttribute('aria-invalid', b); $('#n-e').hidden = !b; if (b) n.setAttribute('aria-errormessage', 'n-e'); };
+  n.oninput = () => { if (n.getAttribute('aria-invalid') === 'true') bad(!ok()); }; $('#a').onchange = (e) => { about = e.target.value; };
+  $('#f').onsubmit = (e) => { e.preventDefault(); if (!ok()) { bad(true); n.focus(); return; } num = nice(n.value); next(); };
+}
+const VIEW = {
+  offer() { show('Keep your place, we call you', 'The phones are busy. Put the phone down and get on with your day.');
+    $('#card').innerHTML = facts([TH(ahead + 1), 'your place now'], [`${wait()} <small>min</small>`, 'until we call']) + people('You') + form('Keep my place and call me'); wire(() => go('waiting')); },
+  waiting() { show(`We call you at about ${at(now + wait())}`, `On ${num}, about ${about.toLowerCase().replace('something else', 'your question')}. You can close this page.`);
+    $('#card').innerHTML = facts([TH(ahead + 1), 'your place'], [`${wait()} <small>min</small>`, 'to go, about']) + `<div id="ppl">${people('You')}</div><p class="note" id="up">Checked at ${at(now)}. We sent a text with a link to this page.</p><div class="late"><h2 class="h3">Not a good moment?</h2><div class="acts"><button class="ui-btn" type="button" id="later">Let 3 people go first</button><button class="ui-btn" type="button" id="chg">Change number</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="off">Give up my place</button></div></div>`;
+    $('#later').onclick = () => { ahead += 3; update(); ui.toast(`We call at about ${at(now + wait())}`, { action: 'Undo', onAction() { if (step === 'waiting') { ahead = Math.max(0, ahead - 3); update(); } } }); };
+    $('#chg').onclick = () => { go('number'); $('#n').select(); };
+    $('#off').onclick = () => { const k = [ahead, num]; go('offer'); ui.toast('You gave up your place', { action: 'Undo', onAction() { [ahead, num] = k; go('waiting'); } }); }; },
+  number() { show('Change the number', `You stay ${TH(ahead + 1)}.`); $('#card').innerHTML = form('Save and keep my place'); wire(() => { go('waiting'); ui.toast(`We call ${num}`); }); },
+  next() { show('You are next', `Keep your phone near. We call ${num} in about 2 minutes, from ${FROM}.`);
+    $('#card').innerHTML = `${people('You')}<div class="acts"><button class="ui-btn" type="button" id="later">Let 3 people go first</button></div>`; $('#later').onclick = () => { ahead += 3; go('waiting'); }; },
+  calling() { show('We are calling you now', `Nadia is ringing ${num}.`);
+    $('#card').innerHTML = `<div class="ring"><span>${icon('phone')}</span><div><h2 tabindex="-1">${FROM}</h2><p class="ui-muted">That is us. Nadia knows it is about ${about.toLowerCase().replace('something else', 'a question')}.</p></div></div><div class="acts"><button class="ui-btn" type="button" id="no">My phone is not ringing</button></div>`; $('#no').onclick = () => go('missed'); },
+  missed() { show('We could not reach you', `We rang ${num} at ${at(now)}. Nothing is lost.`);
+    $('#card').innerHTML = `<p class="ui-strong" style="font-size:var(--fs-16)">We try once more at ${at(now + 10)}. You stay at the front until ${at(now + 60)}.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="again">Call me now</button><button class="ui-btn ui-btn--lg" type="button" id="chg">Change number</button></div>`; $('#again').onclick = () => go('calling'); $('#chg').onclick = () => { go('number'); $('#n').select(); }; },
+  short() { show('Ring us now', 'Nobody is waiting. Somebody picks up at once.'); $('#card').innerHTML = `<a class="ui-btn ui-btn--primary ui-btn--xl" style="justify-self:start" href="tel:08081570142">${icon('phone')}0808 157 0142</a><p class="ui-muted">When more than two people wait, this page offers to call you instead.</p>`; },
+  closed() { show('We are closed. Be first tomorrow', 'We open on Tuesday 29 December at 8 am.');
+    $('#card').innerHTML = facts([TH(3), 'your place tomorrow'], ['8:06 <small>am</small>', 'we call, about']) + form('Keep a place for tomorrow'); wire(() => { show('We call you tomorrow at about 8:06 am', `On ${num}. You are 3rd.`); $('#card').innerHTML = '<p>We sent a text with a link, in case you want to change it.</p><div class="acts"><button class="ui-btn ui-btn--danger-quiet" type="button" id="off">Give up my place</button></div>'; $('#off').onclick = () => go('closed'); ui.settle($('#card')); top1(); }); },
+};
+const top1 = () => { $('#h').tabIndex = -1; $('#h').style.outline = '0'; $('#h').focus({ preventScroll: true }); scrollTo(0, 0); };
+function go(s, quiet) { step = s; VIEW[s](); hear(); $('#ring').hidden = ['short', 'next', 'calling'].includes(s); document.title = s === 'waiting' ? `${TH(ahead + 1)}, ${wait()} min` : 'Keep my place and call me back'; if (!quiet) { ui.settle($('#card')); top1(); } }
+/* only the figures change while people wait, so a button keeps its focus */
+function update() { $('#pl').textContent = TH(ahead + 1); $('#wt').innerHTML = `${wait()} <small>min</small>`; $('#ppl').innerHTML = people('You'); $('#up').textContent = `Checked at ${at(now)}. We sent a text with a link to this page.`; $('#h').textContent = `We call you at about ${at(now + wait())}`; document.title = `${TH(ahead + 1)}, ${wait()} min`; hear(); }
+/* the demo runs one caller every 6 seconds; a real one asks the phone system every 20 seconds */
+setInterval(() => { if (window.hf?.paused || !['waiting', 'next', 'calling'].includes(step)) return; if (++tick % 6) return;
+  now += PER; if (step === 'waiting') { ahead--; if (ahead < 1) { ahead = 0; go('next', true); ui.say('You are next'); } else { update(); if (ahead < 3) ui.say(`You are ${TH(ahead + 1)}`); } } else if (step === 'next') { go('calling', true); ui.say('We are calling you now'); } }, 1000);
+const S = { default: 'offer', waiting: 'waiting', next: 'next', calling: 'calling', missed: 'missed', 'nobody-waiting': 'short', closed: 'closed' };
+if (!['default', 'closed'].includes(ui.state)) num = '07700 900 142'; if (['next', 'calling', 'missed'].includes(ui.state)) { ahead = 0; now += 21; } if (ui.state === 'waiting') { ahead = 3; now += 9; } if (ui.state === 'nobody-waiting') ahead = 0;
+go(S[ui.state] || 'offer', true);
+</script>
+</body>
+</html>

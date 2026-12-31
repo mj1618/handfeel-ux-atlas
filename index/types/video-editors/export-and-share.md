@@ -3,7 +3,7 @@
 
 Shows how far the film is. Copy the link or address the email while you wait.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last step of any video, audio or design tool that takes longer than a few seconds to make a file

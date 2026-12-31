@@ -3,7 +3,7 @@
 
 One text box: write what happened, see who can help, by when, and what it costs.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms and advice services whose callers do not know what their problem is called

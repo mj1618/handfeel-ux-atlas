@@ -3,7 +3,7 @@
 
 Eight yes, partly or no checks on one page. You see the whole score before anybody asks for an email.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultants, agencies and business products that win customers with advice.
@@ -78,3 +78,4 @@ The answers go below each statement at full width. The score sits in a bar at th
 - [Quiz landing page, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/one-question-at-a-time-quiz.md): The first question stands on the landing page. Five picks later you get one recommendation.
 - [Quiz on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/one-page-quiz.md) in Quizzes and tests: All questions stand on one page like a form. Hand in once, then see each one marked.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
+- Alternative to [Which party is closest to me (voting advice)](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/vote-match-quiz.md): Agree or disagree with statements, let some count twice, and see all parties by how close they stand.

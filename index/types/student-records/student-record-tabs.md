@@ -3,7 +3,7 @@
 
 Name, photo and warnings stay on top; family, marks, fees and health are tabs below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Schools where the office, teachers and the nurse each keep their own part up to date.

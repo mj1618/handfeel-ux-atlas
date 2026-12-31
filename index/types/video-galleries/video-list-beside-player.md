@@ -3,7 +3,7 @@
 
 The player on the left, small pictures on the right. Press one and it plays in place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A section with 4 to 40 videos where people watch more than one

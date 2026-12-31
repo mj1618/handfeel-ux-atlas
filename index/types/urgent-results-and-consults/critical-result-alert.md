@@ -3,7 +3,7 @@
 
 The doctor sees one value and one button: take it on, or pass it to somebody else.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors and nurses who get urgent results on a phone or a ward screen.
@@ -82,3 +82,4 @@ Fills the screen. Both buttons at full width, 52 px high, main one first. The li
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
 - [Call with read-back](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/call-with-read-back.md): Who to call, what to say, and a box for the value they said back, checked against the result.
 - [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md) in Voice and video calls: The caller fills the screen; slide the green knob to the right to answer.
+- Alternative to [Secure chat about one patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/chat-tied-to-a-patient.md): The care team’s ongoing talk, kept per patient. You write to a role, see who read it, and urgent ones ring.

@@ -3,7 +3,7 @@
 
 All costs of a trip in one table with one total, sent for approval together.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing.

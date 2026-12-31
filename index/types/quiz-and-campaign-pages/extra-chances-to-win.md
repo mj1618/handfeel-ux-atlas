@@ -3,7 +3,7 @@
 
 One email puts you in the draw. Small tasks after it each add a chance, and you see the count.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, makers and event firms with one good prize that want new readers and friends of customers
@@ -82,4 +82,6 @@ Prize, headline, field and button on the first screen. Task buttons stand under 
 - [Campaign game with prize and leaderboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/game-with-prize.md): Find six pairs in 60 seconds. Finishing puts you in the draw, and your time on the list.
 - [Photo campaign wall to join with a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/photo-campaign-wall.md): A wall of pictures from customers. The first place is empty and says "Your cup here".
 - [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points, referrals and delivery pass: Your link to copy, a field to invite by email, and one row per friend with where it stands.
+- Alternative to [Prize wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/prize-wheel.md): One press, and chance decides which discount you get. The chance of each prize stands beside the wheel.
 - Alternative to [Enter a draw](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales/enter-a-draw.md) in Product drops, draws and presales: Leave your size and card before 8 pm. Winners are drawn, and only winners pay.
+- Alternative to [Draw a winner](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/draw-a-winner.md): For the organiser: take out entries that break the rules, draw by chance, keep reserves and proof.

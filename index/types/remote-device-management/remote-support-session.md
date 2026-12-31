@@ -3,7 +3,7 @@
 
 Type the code they read out, see their screen, point at things, or ask for control.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Helping somebody who is at their computer and talks to you
@@ -84,3 +84,4 @@ Bar in two rows, the switch across the whole width. The picture starts zoomed in
 - [Support code to read out](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access/support-code.md) in Let a helper into your account or screen: Your account shows six digits. Read them to the person on the phone and they can look.
 - [Co-browsing with a pointer](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access/co-browsing.md) in Let a helper into your account or screen: The helper sees the page you are on and points at the right place. You do the pressing.
 - [Remote control request](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access/remote-control-request.md) in Let a helper into your account or screen: The helper asks to use your mouse and keyboard. Move yours and they wait at once.
+- Alternative to [Remote desktop in the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/your-other-computer-in-the-page.md): Your own far computer fills the page. Work on it with mouse, keyboard or finger.

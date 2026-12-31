@@ -3,7 +3,7 @@
 
 Hours run down the page: sleep as blocks, feeds and nappies as marks; seven days side by side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding a rhythm, a talk with a doctor or a new carer, and filling in what was forgotten
@@ -74,3 +74,4 @@ Day or Week as a switch. The day is stretched to 34 px per hour, the week keeps 
 - [Baby tracker home](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/baby-tracker-home.md): Feed, sleep and nappy, each with the time since the last one and buttons that add in one press.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Baby monitor with picture and sound](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/baby-monitor.md): A dim picture or sound only, lights that show how loud it is, and buttons to talk or play a lullaby.

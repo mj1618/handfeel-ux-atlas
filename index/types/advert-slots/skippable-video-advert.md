@@ -3,7 +3,7 @@
 
 A short film plays before or inside your video, with the time left and a Skip button after 5 seconds.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites whose main thing is video: courses, news, shows, how-to films of some length.
@@ -86,3 +86,4 @@ The player fills the width. The link in the picture goes away, because the card 
 - [Advert between paragraphs](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-between-paragraphs.md): An advert between two paragraphs, in a place whose height is kept from the start.
 - [Sponsored item in a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-item-in-a-feed.md): A paid item in the same row as the others, with Sponsored before its title.
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- Alternative to [Watch an advert for a reward (rewarded ad)](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/advert-for-a-reward.md): A button offers something in return for one advert, and says what and how long before it starts.

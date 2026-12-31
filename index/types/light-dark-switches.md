@@ -4,7 +4,7 @@
 Let someone read the product in light or dark, whichever suits them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: dark mode toggle, theme switcher, theme toggle, color scheme switch, colour mode, night mode, appearance, light/dark toggle, sun moon button, prefers-color-scheme, auto dark mode.
+6 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: dark mode toggle, theme switcher, theme toggle, color scheme switch, colour mode, night mode, appearance, light/dark toggle, sun moon button, prefers-color-scheme, auto dark mode, night light, blue light filter, night shift, warmer screen in the evening, colour temperature schedule, night vision mode, red screen.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the product has an account and its bar is already full: **Theme in the account menu** (`item-in-the-account-menu`). People change this once or twice, so it does not need a place of its own.
 - If it runs all day on a shared screen or a device that never changes by itself: **Dark mode schedule** (`by-the-clock`). It goes dark in the evening with nobody there to press.
 - If people write something that others get on white: invoices, letters, emails: **Dark app, light page** (`dark-app-light-page`). They work in the dark and still see what is sent.
+- If people work late on something bright, and the theme itself should stay: **Night light schedule (warmer colours)** (`warmer-in-the-evening`). All colours get warmer by a strength they choose, and it goes back by itself in the morning.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Theme in the account menu | Light, dark, same as device | Yes, by choice | Two | None in the bar | Medium: must open menu | Low |
 | Dark mode schedule | Light, dark, sunset, set hours | No, follows time | None after setup | A settings page | Medium: needs reading | Medium |
 | Dark app, light page | App and page apart | Only the app | One for each | Button and two choices | Medium: two switches | High: two themes at once |
+| Night light schedule (warmer colours) | Off, sunset, set hours | No, follows time | None after setup | A settings page | High: the page shows it | Low: one layer on top |
 
 ## Options
 
@@ -52,6 +54,11 @@ Goes dark at sunset or at hours you set, and can be put off for tonight. Best fo
 The app goes dark but the document stays white, with a switch of its own. Best for: Editors for invoices, quotes, letters, emails and slides: anything others will see on white. Avoid when: Nothing is printed or sent. Then one switch for everything is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/dark-app-light-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/dark-app-light-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/dark-app-light-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/dark-app-light-page.html)
 
+### 6. Night light schedule (warmer colours) (`warmer-in-the-evening`)
+
+All colours turn warmer at sunset, as strong as you like, and back to normal in the morning. Best for: Screens people read late: reading apps, night shifts, kiosk and control-room systems, and sky or field apps that need red in the dark. Avoid when: The device has a night light of its own, or people judge colours: photos, print, paint.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches/warmer-in-the-evening.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/warmer-in-the-evening.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/previews/warmer-in-the-evening-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/light-dark-switches/warmer-in-the-evening.html)
+
 ## Pitfalls
 
 - A white flash on every page load, because the theme is set after the first paint. Read the stored choice in a small script in the head, before any styling is drawn, and set the theme there.
@@ -63,6 +70,7 @@ The app goes dark but the document stays white, with a switch of its own. Best f
 - Browser parts left behind: set color-scheme so scroll bars, date pickers and fields change too.
 - A second tab that stays in the old theme. Listen for the change of the stored value.
 - Printing or sending the dark version.
+- Warm colours left on while somebody judges photos, prints or brand colours. Keep “Normal colours tonight” one press away.
 
 ## Often used with it
 

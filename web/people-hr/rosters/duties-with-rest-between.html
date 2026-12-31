@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew duties with rest rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all roster options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1080px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .strip { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; }
+    .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: var(--sp-4) 0 var(--sp-3); }
+    .strip button { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; }
+    .strip b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .strip small { min-height: 16px; font-size: var(--fs-12); line-height: 16px; color: var(--bad); white-space: nowrap; }
+    .strip button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .strip button[aria-pressed="true"] small { color: inherit; }
+  }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+  .now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 40px; margin-top: var(--sp-4); } .now p { margin: 0; flex: 1 1 300px; }
+  .tl { margin-top: var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .r { display: grid; grid-template-columns: 190px minmax(0, 1fr); border-bottom: 1px solid var(--line); } .r:last-child { border-bottom: 0; }
+  .r > :first-child { padding: 8px 12px; border-right: 1px solid var(--line); min-width: 0; } .hd > :first-child { color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; } .hd .t { height: 40px; min-height: 40px; } .hd .t span { position: absolute; top: 9px; padding-left: 8px; font-size: var(--fs-13); line-height: 22px; white-space: nowrap; color: var(--text-muted); } .hd .t b { color: var(--text); font-weight: var(--fw-strong); }
+  .t { position: relative; min-width: 0; min-height: 56px; background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), var(--line) calc(100% / 7 - 1px) calc(100% / 7)); }
+  .who b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .who button.nm { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+  .d, .z { position: absolute; top: 9px; height: 38px; box-sizing: border-box; left: calc(var(--a) / 168 * 100%); width: calc(var(--n) / 168 * 100%); } .d { z-index: 2; display: grid; align-content: center; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; text-align: center; cursor: grab; white-space: nowrap; overflow: hidden; } .d span { overflow: hidden; text-overflow: clip; } .d:hover { border-color: var(--text-muted); } .d.is-on { border: 2px solid var(--accent); background: var(--wash-accent); padding: 0 5px; }
+  .z { display: grid; place-items: center; font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; overflow: hidden; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--wash-2) 5px 7px); } .z.is-away { border-block: 1px solid var(--line-press); }
+  .z.is-off { background: var(--wash-1); } .open .t { min-height: calc(56px + (var(--rows, 1) - 1) * 46px); } .open .d { background: var(--surface); border: 1.5px dashed var(--line-field); } .open .d.is-on { border: 2px solid var(--accent); background: var(--wash-accent); } .open { background: var(--surface); }
+  .gh { position: absolute; z-index: 3; top: 9px; height: 38px; box-sizing: border-box; left: calc(var(--a) / 168 * 100%); width: calc(var(--n) / 168 * 100%); border-radius: var(--r-sm); pointer-events: none; } .is-fit .gh { border: 2px dashed var(--accent); background: color-mix(in oklab, var(--accent) 16%, transparent); } .is-bad .gh { border: 2px solid var(--bad); background: color-mix(in oklab, var(--bad) 14%, transparent); } .is-bad .z.is-hit { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--bad) 5px 7px); color: transparent; }
+  .r.is-fit { cursor: pointer; } .r.is-fit:hover, .r.is-fit.is-over { background: var(--wash-accent); } .r.is-bad { cursor: not-allowed; } .is-fit .who small { color: var(--accent); font-weight: var(--fw-medium); } .is-bad .who small { color: var(--bad); } .r.is-told { box-shadow: inset 0 0 0 2px var(--bad); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-3) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 7px; } .key i { width: 26px; height: 14px; border-radius: 3px; border: 1px solid var(--line-press); background: var(--surface-2); } .key .k2 { border: 0; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--wash-3) 5px 7px); } .key .k3 { border: 1.5px dashed var(--line-field); background: none; } .foot { margin: var(--sp-6) 0 0; }
+  .week { display: none; } .dragging, .dragging * { cursor: grabbing !important; user-select: none; }
+  @media (max-width: 860px) {
+    .r { grid-template-columns: minmax(0, 1fr); } .r > :first-child { border-right: 0; padding: 10px 12px 4px; } .hd > :first-child { display: none; } .t { min-height: 44px; } .d, .z, .gh { top: 4px; height: 34px; } .d { padding: 0; } .d span, .z { font-size: 0; } .open .t { min-height: calc(44px + (var(--rows, 1) - 1) * 0px); } .hd .t span { padding-left: 0; width: calc(100% / 7); text-align: center; } .hd .t span b { display: block; line-height: 16px; } .hd .t { height: 44px; min-height: 44px; } .hd .t span { top: 4px; line-height: 18px; }
+    .who button.nm { min-height: 40px; } .week { display: grid; gap: 4px; padding: 0 12px 10px; } .week button { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; } .week button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .week small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .week p { margin: 0; padding: 2px 10px; font-size: var(--fs-13); color: var(--text-muted); }
+    .now { position: sticky; top: 0; z-index: 6; margin-inline: calc(-1 * var(--sp-4)); padding: 8px var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1">Train crew, 4 to 10 January</h1><div class="top__end"><span id="sum" aria-live="polite"></span><button class="ui-btn ui-btn--icon" id="undo" aria-label="Undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button></div></header>
+  <div class="now" id="now" aria-live="polite"></div><div class="tl" id="tl"></div>
+  <ul class="key"><li><i></i>Duty</li><li><i class="k2"></i>Rest that must follow</li><li><i class="k3"></i>Nobody yet</li></ul>
+  <p class="quiet foot">Example rules, not the law: 11 hours of rest at home, 8 hours away from home, at most 48 hours on duty in a week.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), ST = ui.state, HOME = 11, AWAY = 8, MOST = 48, D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/* a duty: id | where | parts from-to in hours since Monday 0:00 | who */
+let L = `B11|Ballarat|6-15|daniel
+S20|Night to Sydney|21-31.5,43-53.5|priya
+G14|Geelong|13-22|grace
+B12|Bendigo|30-39|daniel
+G15|Geelong|37-46|grace
+A30|Albury|29-38.5|tomasz
+S21|Night to Sydney|69-79.5,91-101.5|malik
+B13|Ballarat|54-63|daniel
+G16|Geelong|61.5-70|grace
+A31|Albury|53-62.5|tomasz
+W40|Warrnambool|5-14.5|malik
+W41|Warrnambool|29.5-39|malik
+B14|Bendigo|78-87|daniel
+G17|Geelong|85-94|sofia
+B10|Ballarat|14-23|sofia
+G18|Geelong|38-46.5|sofia
+S22|Night to Sydney|93-103.5,115-125.5|tomasz
+B15|Ballarat|102-111|priya
+A32|Albury|125-134.5|priya
+G19|Geelong|133-142|grace
+W42|Warrnambool|149-158.5|sofia
+B16|Bendigo|127-136|daniel
+S23|Night to Sydney|45-55.5,66-76.5|
+B17|Ballarat|110-119|
+G20|Geelong|157-166|`.split('\n').map((l) => { const [id, to, p, who] = l.split('|'); return { id, to, p: p.split(',').map((x) => x.split('-').map(Number)), who: who || null }; });
+const PEOPLE = [['daniel', 'Daniel Kowalczyk'], ['priya', 'Priya Raghunathan'], ['tomasz', 'Tomasz Wieczorek'], ['grace', 'Grace Nakamura'], ['malik', 'Malik Osei'], ['sofia', 'Sofia Papadopoulos-Whitmore'], ['luca', 'Luca Ferrante']], OFF = { luca: [[0, 96, 'Leave until Thursday']], grace: [[96, 120, 'Day off']] };
+let on = null, told = null, open = null, stack = [];
+const get = (id) => L.find((d) => d.id === id), name = (id) => PEOPLE.find((p) => p[0] === id)[1], first = (id) => name(id).split(' ')[0], of = (who) => L.filter((d) => d.who === who).sort((a, b) => a.p[0][0] - b.p[0][0]), work = (d) => d.p.reduce((t, [a, b]) => t + b - a, 0), from = (d) => d.p[0][0], to = (d) => d.p[d.p.length - 1][1];
+const hm = (n) => { const h = Math.floor(n), m = Math.round((n - h) * 60); return m ? `${h} h ${m}` : `${h} h`; }, clock = (h) => { const x = h % 24, m = Math.round((x % 1) * 60); return `${D[Math.floor(h / 24)] || 'Mon'} ${Math.floor(x) % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${x < 12 ? 'am' : 'pm'}`; }, when = (d) => `${clock(from(d))} to ${clock(to(d))}`;
+/* does duty d fit into this person's week? */
+function test(d, who) { const l = of(who).filter((x) => x !== d), off = (OFF[who] || []).find(([a, b]) => from(d) < b && to(d) > a); if (off) return { bad: off[2] };
+  const same = l.find((x) => from(x) < to(d) && to(x) > from(d)); if (same) return { bad: `On ${same.to} then` };
+  const a = l.filter((x) => to(x) <= from(d)).pop(), b = l.find((x) => from(x) >= to(d)), ra = a ? from(d) - to(a) : 99, rb = b ? from(b) - to(d) : 99; if (ra < HOME) return { bad: `${hm(ra)} rest before, needs ${HOME} h`, hit: a.id }; if (rb < HOME) return { bad: `${hm(rb)} rest after, needs ${HOME} h`, hit: 'new' };
+  const h = l.reduce((t, x) => t + work(x), 0) + work(d); if (h > MOST) return { bad: `${hm(h)} on duty, at most ${MOST} h` }; return { ok: `Fits, ${hm(h)} on duty`, h }; }
+const pos = (a, b) => `--a:${a};--n:${b - a}`;
+function bars(d, extra = '') { return d.p.map(([a, b], i) => `<button type="button" title="${d.id} ${d.to}, ${when(d)}" class="d${on === d.id ? ' is-on' : ''}" style="${pos(a, b)}${extra}" data-d="${d.id}"${i ? ' tabindex="-1" aria-hidden="true"' : ` aria-pressed="${on === d.id}" aria-label="${d.id} ${d.to}, ${when(d)}, ${d.who ? name(d.who) : 'nobody yet'}"`}><span>${d.id}</span></button>${i ? `<span class="z is-away" style="${pos(d.p[i - 1][1], a)}${extra}" title="Sleeps in Sydney">${hm(a - d.p[i - 1][1])}</span>` : ''}`).join(''); }
+function draw(focus) {
+  const d = on && get(on), none = L.filter((x) => !x.who).sort((a, b) => from(a) - from(b)), lanes = []; none.forEach((x) => { let i = lanes.findIndex((e) => e <= from(x)); if (i < 0) i = lanes.length; lanes[i] = to(x) + 2; x.lane = i; });
+  $('sum').innerHTML = none.length ? `<span class="bad"><b>${none.length} ${none.length === 1 ? 'duty' : 'duties'}</b> without a driver</span>` : '<b>Every duty has a driver</b>'; $('undo').disabled = !stack.length;
+  const fit = d ? PEOPLE.filter(([p]) => p !== d.who && test(d, p).ok).length : 0;
+  $('now').innerHTML = d && told ? `<p class="bad"><b>${d.id} does not fit for ${first(told)}.</b> ${test(d, told).bad}.</p><button class="ui-btn ui-btn--sm" id="cancel">Cancel</button>` : d ? `<p><b>${d.id} ${d.to}</b>, ${when(d)}${d.who ? `, ${first(d.who)}` : ''}. ${fit ? `${fit} ${fit === 1 ? 'driver has' : 'drivers have'} room.` : '<span class="bad">Nobody else has room for it.</span>'}</p>${d.who ? '<button class="ui-btn ui-btn--sm" id="off">Take off</button>' : ''}<button class="ui-btn ui-btn--sm" id="cancel">Cancel</button>` : '<p class="quiet">Press a duty to see who has room for it' + (innerWidth > 860 ? ', or drag it to a driver' : '') + '.</p>';
+  const hd = `<div class="r hd"><div>Driver</div><div class="t">${D.map((x, i) => `<span style="left:${i / 7 * 100}%"><b>${x}</b> ${i + 4}</span>`).join('')}</div></div>`;
+  const op = none.length ? `<div class="r open" data-r="" style="--rows:${lanes.length}"><div class="who"><b>Nobody yet</b><small>${none.length === 1 ? '1 duty' : none.length + ' duties'}</small></div><div class="t">${none.map((x) => bars(x, innerWidth > 860 ? `;top:${9 + x.lane * 46}px` : '')).join('')}</div>${list(none, 'Nobody yet')}</div>` : '';
+  $('tl').innerHTML = hd + op + PEOPLE.map(([p, n]) => { const l = of(p), t = d && d.who !== p ? test(d, p) : null, rest = l.map((x, i) => { const end = Math.min(to(x) + HOME, l[i + 1] ? from(l[i + 1]) : 168, 168); return end > to(x) ? `<span class="z${t?.hit === x.id ? ' is-hit' : ''}" style="${pos(to(x), end)}">${end - to(x) >= 10 ? 'rest' : ''}</span>` : ''; }).join('');
+    return `<div class="r${t ? (t.ok ? ' is-fit' : ' is-bad') : ''}${told === p ? ' is-told' : ''}" data-r="${p}"><div class="who">${t && t.ok ? `<button class="nm" data-give="${p}" aria-label="Give ${d.id} to ${n}. ${t.ok}">` : `<button class="nm" data-open="${p}" aria-expanded="${open === p}">`}<b>${n}</b><small>${t ? t.ok || t.bad : `${hm(l.reduce((s, x) => s + work(x), 0))} on duty`}</small></button></div><div class="t">${(OFF[p] || []).map(([a, b, w]) => `<span class="z is-off" style="${pos(a, b)}">${w}</span>`).join('')}${rest}${l.map((x) => bars(x)).join('')}${t ? d.p.map(([a, b]) => `<span class="gh" style="${pos(a, b)}"></span>`).join('') : ''}</div>${open === p && !d ? list(l, n) : ''}</div>`; }).join('');
+  if ($('off')) $('off').onclick = () => { const w = d.who; save(); d.who = null; on = null; draw(); toast(`${d.id} is taken off ${first(w)}`); }; if ($('cancel')) $('cancel').onclick = () => { const x = on; on = told = null; draw(); $('tl').querySelector(`[data-d="${x}"]`)?.focus(); };
+  if (focus) $('tl').querySelector(focus)?.focus(); }
+/* on a phone the bars are too small to press: the same duties as a list */
+const list = (l, n) => `<div class="week" aria-label="Duties, ${n}">${l.map((x, i) => `${i && x.who ? `<p>${hm(from(x) - to(l[i - 1]))} rest</p>` : ''}<button type="button" data-d="${x.id}" aria-pressed="${on === x.id}"><span>${x.id} ${x.to}</span><small>${when(x)}</small></button>`).join('') || '<p>No duties this week</p>'}</div>`;
+const save = () => stack.push(L.map((d) => d.who)), toast = (t) => ui.toast(t, { action: 'Undo', onAction: undo }); function undo() { const s = stack.pop(); if (s) { L.forEach((d, i) => { d.who = s[i]; }); on = told = null; draw(); } }
+function give(p) { const d = get(on), t = test(d, p); if (d.who === p) { on = null; return draw(); } if (!t.ok) { told = p; draw(); return; } save(); const was = d.who; d.who = p; on = told = null; draw(`[data-d="${d.id}"]`); toast(`${first(p)} drives ${d.id} ${d.to}${was ? `, not ${first(was)}` : ''}`); }
+const pick = (id) => { on = on === id ? null : id; told = null; open = null; draw(); };
+let start = null, moved = false, over = null;
+document.addEventListener('click', (e) => { if (moved) { moved = false; return; } const d = e.target.closest('[data-d]'), g = e.target.closest('[data-give]'), o = e.target.closest('[data-open]'), r = e.target.closest('.r[data-r]');
+  if (d && (!on || on === d.dataset.d || !r?.dataset.r)) { const id = d.dataset.d; pick(id); $('tl').querySelector(`[data-d="${id}"]`).focus(); if (innerWidth <= 860 && on) $('now').scrollIntoView({ block: 'start' }); } else if (g) give(g.dataset.give); else if (on && r && r.dataset.r) give(r.dataset.r); else if (o && innerWidth <= 860) { open = open === o.dataset.open ? null : o.dataset.open; draw(`[data-open="${o.dataset.open}"]`); } });
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest('.d'); moved = false; if (b && e.pointerType === 'mouse' && e.button === 0) start = { x: e.clientX, y: e.clientY, id: b.dataset.d }; });
+addEventListener('pointermove', (e) => { if (!start) return; if (!start.go) { if (Math.abs(e.clientY - start.y) < 8) return; start.go = true; on = start.id; told = null; draw(); document.body.classList.add('dragging'); getSelection().removeAllRanges(); } const r = document.elementFromPoint(e.clientX, e.clientY)?.closest('.r[data-r]'); if (r !== over) { over?.classList.remove('is-over'); over = r; r?.classList.add('is-over'); } });
+addEventListener('pointerup', () => { if (start?.go) { moved = true; setTimeout(() => { moved = false; }); document.body.classList.remove('dragging'); if (over?.dataset.r) give(over.dataset.r); else { on = null; draw(); } over = null; } start = null; });
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } if (e.key === 'Escape' && on) $('cancel').click(); if ((e.key === 'Delete' || e.key === 'Backspace') && on && get(on).who) $('off').click(); if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && on) { const l = [...$('tl').querySelectorAll('[data-give]')], i = l.indexOf(document.activeElement); if (l.length) { e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); } } });
+$('undo').onclick = undo; let small = innerWidth <= 860; addEventListener('resize', () => { if (small !== innerWidth <= 860) { small = !small; draw(); } });
+if (ST === 'default') on = 'B17'; if (ST === 'rest-too-short') { on = 'B17'; told = 'daniel'; } if (ST === 'driver-ill') { of('daniel').filter((d) => from(d) > 48).forEach((d) => { d.who = null; }); OFF.daniel = [[48, 168, 'Ill from Wednesday']]; } if (ST === 'all-covered') L.filter((d) => !d.who).forEach((d) => { const p = PEOPLE.find(([p]) => test(d, p).ok); if (p) d.who = p[0]; });
+draw();
+</script>
+</body>
+</html>

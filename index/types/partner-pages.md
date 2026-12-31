@@ -4,7 +4,7 @@
 Show what each kind of partner gets and how to become one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: partner pages, partner programme page, become a partner, reseller page, affiliate page, our partners, partners section, partners list, supported by logos, sponsors section, sponsor logos, gold and silver sponsors, sponsor wall, sponsorship page, referral landing page, refer a friend landing, invited by a friend page, invite page, affiliate programme page, affiliate program, ambassador page, creator programme page, commission calculator, earnings calculator, earn by referring, advertise page, advertise with us, media kit, rate card, ad rates, sponsorship kit, newsletter sponsorship page, advertising formats and prices, audience figures page.
+11 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: partner pages, partner programme page, become a partner, reseller page, affiliate page, our partners, partners section, partners list, supported by logos, sponsors section, sponsor logos, gold and silver sponsors, sponsor wall, sponsorship page, referral landing page, refer a friend landing, invited by a friend page, invite page, affiliate programme page, affiliate program, ambassador page, creator programme page, commission calculator, earnings calculator, earn by referring, advertise page, advertise with us, media kit, rate card, ad rates, sponsorship kit, newsletter sponsorship page, advertising formats and prices, audience figures page, franchise page, franchise opportunities, franchising, become a franchisee, open a branch, own a store.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the code goes round in groups, posts or on paper: **Referral offer page** (`referral-offer-page`). The reader may not know the sender. What it saves, until when, and the conditions decide.
 - If people with an audience should send you customers for a share: **What you would earn (affiliate programme)** (`what-you-would-earn`). They ask one thing first: is it worth it? The sum follows their own numbers, with the pay dates and what does not count below.
 - If firms ask “who would see it, and what does it cost?” before they talk to you: **Advertise with us page (media kit)** (`advertise-with-us`). Audience first, then every kind of advert at real size with its price. Take the slots instead when the dates sell themselves.
+- If people should put their own savings into a branch under your name: **Franchise page: open your own branch** (`open-your-own-branch`). They ask what it costs and what is left before anything else. The weak year beside the usual one earns their trust.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Partner application with a check first | A firm that wants in | Two questions | An answer, then details | Somebody who calls in time | Many applications | Questions fill the screen |
 | Referral offer page | Anybody with a code | The offer and its price | Email, with the code kept | Codes and conditions | Many codes | Plans in rows |
 | Sponsor a slot | Firms that may sponsor | Things with a price | A hold for three days | What is taken | Four things to sell | Bar leads to the picture |
+| Franchise page: open your own branch | People with savings | Money needed, money left | A first call, or a no | Results per branch, free areas | About eight branches | Figures two by two, one column |
 
 ## Options
 
@@ -87,6 +89,11 @@ The offer in large letters, what you pay and when, and the friend’s code alrea
 Choose one thing, such as the coffee or a newsletter date, and see your name on it. Best for: Events, newsletters, podcasts and clubs with single things or dates to sell. Avoid when: You sell only two or three fixed packages.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsor-a-slot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsor-a-slot.html)
 
+### 11. Franchise page: open your own branch (`open-your-own-branch`)
+
+What it costs, what a usual first year leaves you, free areas and the steps to opening day. Best for: Cafés, bakeries, gyms, cleaning and repair firms that grow through people who own their branch. Avoid when: The partner risks no money of their own, or you will not publish what a usual branch earns.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/open-your-own-branch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/open-your-own-branch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/open-your-own-branch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/open-your-own-branch.html)
+
 ## Pitfalls
 
 - Logos without a word. Nobody knows whether these are customers, partners or sponsors.
@@ -104,6 +111,7 @@ Choose one thing, such as the coffee or a newsletter date, and see your name on 
 - A link that ran out and shows an error. Offer a new one from the friend.
 - A media kit that hides behind an email form. Half of the firms leave there.
 - Reader figures without a date, or all sign-ups counted as readers.
+- A franchise page that promises “great potential” and shows no first year. People who can read figures leave, and the others lose their savings.
 
 ## Often used with it
 

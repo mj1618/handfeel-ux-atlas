@@ -3,7 +3,7 @@
 
 The monitor fills in four values. You count the breaths, look, and confirm.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wards and clinics with connected monitors, and home care with a cuff and a finger clip.

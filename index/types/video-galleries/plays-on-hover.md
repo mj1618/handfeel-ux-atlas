@@ -3,7 +3,7 @@
 
 Rest the pointer on a picture and it plays there, without sound. Press for the whole video.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product clips, exercises, templates and effects, where movement is what people choose by

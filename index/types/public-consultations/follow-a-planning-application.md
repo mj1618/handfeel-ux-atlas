@@ -3,7 +3,7 @@
 
 See where one application stands, and get an email at each step until it is decided.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Neighbours of one site, and the people who asked to build.

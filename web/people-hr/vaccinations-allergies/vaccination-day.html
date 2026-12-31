@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccination session</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+[hidden] { display: none !important; } .bad, .ln small.bad { color: var(--bad); }
+.wrap { max-width: 1240px; gap: var(--sp-5); } .cols { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; } .cols h2 { display: flex; justify-content: space-between; gap: var(--sp-2); }
+.ln { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .ln li { padding: 10px 0; border-top: 1px solid var(--line); } .ln li:last-child { border-bottom: 1px solid var(--line); } .ln small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ln button.pick { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ln button.pick:hover b { text-decoration: underline; } .ln b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.now { display: grid; gap: var(--sp-5); padding: var(--sp-5) var(--sp-6) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .now .h1 { font-size: var(--fs-24); } .al { display: flex; gap: 6px; margin: 4px 0 0; color: var(--bad); font-weight: var(--fw-medium); } .al .ui-icon { flex: none; }
+.step { display: grid; gap: var(--sp-2); } .q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .q:last-child { border-bottom: 1px solid var(--line); } .scan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); } .got { display: flex; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .got .ui-icon { flex: none; margin-top: 2px; } .got.is-ok .ui-icon { color: var(--good); }
+.wt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); align-items: center; } .ck { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .wt .ui-progress { grid-column: 1 / -1; } .wt .ui-row { grid-column: 1 / -1; } .foot { margin: 0; }
+.tabs { display: none; }
+@media (max-width: 1080px) and (min-width: 861px) { .cols { grid-template-columns: 170px minmax(0, 1fr) 240px; gap: var(--sp-5); } .now { padding: var(--sp-4); } }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .tabs { display: flex; } .tabs .ui-segment { flex: 1; } .tabs .ui-segment button { flex: 1; } .cols[data-v="next"] > :not(#next), .cols[data-v="now"] > :not(#nowc), .cols[data-v="after"] > :not(#after) { display: none; } .now { padding: 0; border: 0; } .now > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1">Boosters, Monday 28 December</h1><p class="quiet" id="sum" aria-live="polite"></p></div></header>
+  <div class="tabs"><span class="ui-segment" role="group" aria-label="Part" id="tab"><button data-value="next" aria-pressed="false">Next</button><button data-value="now" aria-pressed="true">Now</button><button data-value="after" aria-pressed="false">After</button></span></div>
+  <div class="cols" id="cols" data-v="now"><section id="next"></section><section id="nowc"></section><section id="after"></section></div>
+  <p class="quiet foot">Example data, not medical advice.</p></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ST = ui.state, T0 = Date.now(), START = 10 * 60 + 24, WAIT = 15;
+const now = () => START + (Date.now() - T0) / 60000, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m) % 60).padStart(2, '0')} am`;
+const VAX = 'Diphtheria, tetanus, whooping cough, polio';
+const Q = ['Fever or ill today?', 'Ever a bad reaction to a vaccine?', 'Any new illness or medicine since the form?'];
+/* batches in the fridge today */
+const B = { K4417: { to: '30 June 2027', left: 9 }, K3902: { to: '15 December 2026', left: 4, old: true }, K4420: { to: '31 August 2027', left: 10 } };
+let queue = [['Mia Okafor', '14 August 2022', 4, 'Peanut, penicillin'], ['Noah Tran', '2 March 2022', 4, ''], ['Isla Pennington-Brooks', '19 November 2021', 5, ''], ['Kofi Boateng', '7 May 2022', 4, 'Egg'], ['Ella Farrow', '30 January 2022', 4, '']].map(([name, born, age, al], i) => ({ name, born, age, al, came: START - 12 + i * 2 }));
+let after = [['Lucas Rivas', 1.2], ['Zoe Haddad', 6.5], ['Arlo Wu', 11.4]].map(([name, left]) => ({ name, end: START + left, batch: 'K4417' })), gone = 11, cur, batch = 'K4417', batchSeen = false, a = [null, null, null], site = '', scanErr = '';
+const first = (p) => p.name.split(' ')[0], many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function call(i) { if (cur) queue.unshift(cur); cur = queue.splice(i, 1)[0] || null; a = [null, null, null]; site = ''; scanErr = ''; }
+cur = queue.shift();
+if (ST === 'reaction-before') a = ['no', 'yes', null]; if (ST === 'batch-out-of-date') { a = ['no', 'no', 'no']; batch = ''; scanErr = 'K3902'; } if (ST === 'unwell') after[1].ill = START - 1; if (ST === 'may-leave') { after[0].end = START - .4; } if (ST === 'queue-empty') { queue = []; cur = null; }
+if (/unwell|may-leave/.test(ST) && innerWidth <= 860) tab('after');
+function tab(v) { $('cols').dataset.v = v; [...$('tab').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+function next() { $('next').innerHTML = `<h2 class="h2"><span>Next</span><span class="ui-muted">${queue.length || ''}</span></h2>${queue.length ? `<ul class="ln">${queue.map((p, i) => `<li><button type="button" class="pick" data-call="${i}" aria-label="Call ${esc(p.name)} now"><b>${esc(p.name)}</b><small>${p.age} years, here since ${clock(p.came)}</small></button></li>`).join('')}</ul>` : '<p class="quiet">Nobody is waiting.</p>'}`; }
+const ready = () => a.every((x) => x === 'no') && batch && site;
+function main() { if (!cur) { $('nowc').innerHTML = `<div class="ui-empty"><h3>${queue.length ? 'Ready for the next one' : 'Everybody has had their turn'}</h3><p>${queue.length ? '' : `${gone + after.length} vaccinated today. ${after.length ? `${after.length} still wait.` : ''}`}</p>${queue.length ? `<div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-call="0">Call ${first(queue[0])}</button></div>` : ''}</div>`; return; }
+  const yes = a.indexOf('yes'), b = B[batch];
+  $('nowc').innerHTML = `<div class="now"><header><h2 class="h1" tabindex="-1" id="cn">${esc(cur.name)}</h2><p class="quiet">Born ${cur.born}, ${cur.age} years. ${VAX}</p>${cur.al ? `<p class="al">${ui.icon('alert', 'sm')}Allergies: ${cur.al.toLowerCase()}</p>` : ''}</header>
+  <section class="step"><h3 class="h2">1. Ask</h3><div>${Q.map((q, i) => `<div class="q"><span id="q${i}">${q}</span><span class="ui-segment" role="group" aria-labelledby="q${i}" data-q="${i}">${['no', 'yes'].map((v) => `<button data-value="${v}" aria-pressed="${a[i] === v}">${v === 'no' ? 'No' : 'Yes'}</button>`).join('')}</span></div>`).join('')}</div><div id="stop"></div></section>
+  <section class="step"><h3 class="h2">2. Scan the batch</h3><form class="scan" id="scan"><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="bn" aria-label="Batch number" aria-describedby="got" autocomplete="off" value="${batch || scanErr}"></div><button class="ui-btn ui-btn--lg" id="cam" type="button">Scan</button></form><div id="got" aria-live="polite"></div></section>
+  <section class="step"><h3 class="h2" id="wh">3. Where</h3><div><span class="ui-segment" role="group" aria-labelledby="wh" id="site">${['Left arm', 'Right arm'].map((v) => `<button data-value="${v}" aria-pressed="${site === v}">${v}</button>`).join('')}</span></div></section>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="give"></button></div>`; parts(); }
+function parts() { const yes = a.indexOf('yes'), b = B[batch], bad = B[scanErr];
+  $('stop').innerHTML = yes < 0 ? '' : `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Stop. Ask Dr Whitfield first.</p><p>${Q[yes].replace('?', '')}: yes. The doctor decides.</p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" data-doc="ok">Doctor says go on</button><button class="ui-btn ui-btn--sm" data-doc="no">Not today</button></div></div></div>`;
+  $('got').innerHTML = scanErr ? `<p class="got bad">${ui.icon('x-circle', 'sm')}<span>${bad ? `${scanErr} expired on ${bad.to}. Put it aside and take another.` : `${esc(scanErr)} is not in today’s fridge list. Check the number on the vial.`}</span></p>` : b ? `<p class="got is-ok">${ui.icon('check', 'sm')}<span>Good until ${b.to}. ${b.left} doses left${batchSeen ? '' : '. Same vial as before'}</span></p>` : '';
+  const m = a.includes('yes') ? 'Wait for the doctor' : a.includes(null) ? 'Answer the 3 questions' : !batch ? 'Scan a batch' : !site ? 'Choose the arm' : `Vaccinated, start ${WAIT} minutes`; $('give').textContent = m; $('give').disabled = !ready(); }
+function wait() { const t = now(), l = [...after].sort((x, y) => !!y.ill - !!x.ill || x.end - y.end); $('after').innerHTML = `<h2 class="h2"><span>Waiting after</span><span class="ui-muted">${after.length || ''}</span></h2>${l.length ? `<ul class="ln">${l.map((p) => { const i = after.indexOf(p), ok = !p.ill && p.end <= t; return `<li class="wt"><span><b>${esc(p.name)}</b><small class="${p.ill ? 'bad' : ''}">${p.ill ? `Unwell since ${clock(p.ill)}. Dr Whitfield is called` : ok ? 'May leave' : `Until ${clock(p.end)}`}</small></span>${p.ill ? '' : ok ? `<span class="is-ok">${ui.icon('check')}</span>` : `<span class="ck" data-ck="${i}" aria-hidden="true"></span>`}<div class="ui-row">${p.ill ? `<button class="ui-btn ui-btn--sm" data-well="${i}">Well again, wait ${WAIT} more</button>` : ok ? `<button class="ui-btn ui-btn--sm" data-out="${i}">Has left</button>` : ''}${p.ill ? '' : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-ill="${i}">Feels unwell</button>`}</div></li>`; }).join('')}</ul>` : '<p class="quiet">Nobody waits.</p>'}`; tick(); }
+function tick() { const t = now(); let due = false; $('after').querySelectorAll('[data-ck]').forEach((c) => { const s = Math.max(0, Math.round((after[c.dataset.ck].end - t) * 60)); c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (after[c.dataset.ck].end <= t) due = after[c.dataset.ck]; }); if (due) { wait(); sum(); ui.say(`${due.name} may leave`); } }
+function sum() { const n = after.filter((p) => !p.ill && p.end <= now()).length, ill = after.filter((p) => p.ill).length; $('sum').textContent = `${gone + after.length} vaccinated, ${queue.length + (cur ? 1 : 0)} to go`; [['next', queue.length], ['now', 0], ['after', after.length]].forEach(([k, c], i) => { const b = $('tab').children[i], w = ['Next', 'Now', 'After'][i] + (k === 'after' && ill ? ', unwell' : c ? ` ${c}` : ''); if (b.textContent !== w) b.textContent = w; }); }
+function all(focus) { next(); main(); wait(); sum(); if (focus) ($('cn') || $('nowc').querySelector('button'))?.focus(); }
+const scan = (v) => { v = v.trim().toUpperCase().replace(/\s/g, ''); batchSeen = true; if (v && B[v] && !B[v].old) { batch = v; scanErr = ''; } else { batch = ''; scanErr = v || 'Nothing'; } if ($('bn').value !== v) $('bn').value = v; parts(); };
+document.addEventListener('submit', (e) => { e.preventDefault(); scan($('bn').value); }); document.addEventListener('change', (e) => { if (e.target.id === 'bn') scan(e.target.value); });
+document.addEventListener('ui:change', (e) => { const q = e.target.closest('[data-q]'); if (e.target.closest('#tab')) tab(e.detail.value); else if (q) { a[+q.dataset.q] = e.detail.value; parts(); } else if (e.target.closest('#site')) { site = e.detail.value; parts(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.call) { const was = cur; call(+d.call); all(true); tab('now'); if (was) ui.toast(`${was.name} is back in the queue`); }
+  else if (b.id === 'cam') { scan('K4420'); } else if (d.doc === 'ok') { a = a.map((x) => x === 'yes' ? 'no' : x); cur.doc = true; const i = a.indexOf(null); main(); ui.toast('Written down: Dr Whitfield says go on'); $('nowc').querySelector(i < 0 ? '#bn' : `[data-q="${i}"] button`).focus(); }
+  else if (d.doc === 'no') { const p = cur; cur = queue.shift() || null; a = [null, null, null]; site = ''; all(true); ui.toast(`${p.name} is not vaccinated today. The family gets a new time.`, { action: 'Undo', onAction() { if (cur) queue.unshift(cur); cur = p; all(true); } }); }
+  else if (b.id === 'give') { const p = cur, x = { name: p.name, end: now() + WAIT, batch }, s = site; B[batch].left--; after.push(x); cur = queue.shift() || null; const old = [a, s]; a = [null, null, null]; site = ''; batchSeen = false; all(true); if ($('nowc').firstElementChild) ui.settle($('nowc')); ui.toast(`${p.name}: ${batch}, ${s.toLowerCase()}, ${clock(now())}. Waits until ${clock(x.end)}.`, { action: 'Undo', onAction() { after.splice(after.indexOf(x), 1); B[x.batch].left++; if (cur) queue.unshift(cur); cur = p; [a, site] = old; all(true); } }); }
+  else if (d.out) { const [p] = after.splice(+d.out, 1); gone++; wait(); sum(); ui.toast(`${p.name} left at ${clock(now())}`, { action: 'Undo', onAction() { after.push(p); gone--; wait(); sum(); } }); }
+  else if (d.ill) { after[d.ill].ill = now(); wait(); sum(); $('after').querySelector('[data-well]').focus(); ui.toast('Dr Whitfield is called to the waiting area', { kind: 'bad' }); } else if (d.well) { const p = after[d.well]; p.ill = 0; p.end = now() + WAIT; wait(); sum(); $('after').querySelector('button').focus(); } });
+all(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

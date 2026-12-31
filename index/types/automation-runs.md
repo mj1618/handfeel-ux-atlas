@@ -4,7 +4,7 @@
 See that automations work, find out why one did not, put it right, and know what they save.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: workflow runs, run history, automation log, execution log, failed runs, job history, workflow monitoring, zap history, retry failed runs, backfill, automation dashboard, scheduled jobs, automation status, hours saved, time saved metric, automation return on investment, ROI of automations.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: workflow runs, run history, automation log, execution log, failed runs, job history, workflow monitoring, zap history, retry failed runs, backfill, automation dashboard, scheduled jobs, automation status, hours saved, time saved metric, automation return on investment, ROI of automations, replay on canvas, execution on the canvas, visual run history, item counts on connections, see data on lines, flow debugger, execution path.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people need to know whether their automations work: **Automation list with status** (`automation-list`). It is the first page: one line each, with the last result, the next run and an off switch.
 - If there are hundreds of runs a day, or many people ask about them: **Run log with filters** (`run-log`). Search and filters find one run among thousands, across all automations.
 - If somebody has to find out why one run failed: **Run detail by step** (`run-detail`). It opens at the failed step, with the values that went in and the field that repairs it.
+- If a flow with branches handles many items, and some went missing: **Replay on the canvas** (`replay-on-the-canvas`). Numbers on the lines show which way they went and where they stopped.
 - If support staff ask what a customer got, and what comes next: **Automation history on a record** (`record-activity`). They are on the order or customer already, and see it there without knowing the automation.
 - If a connection can break and stop many runs at once: **Fix and replay failed runs** (`fix-and-replay`). One repair, then all of them go on, except those that no longer should.
 - If a rule was wrong for weeks, or is new and older records need it too: **Backfill past records** (`backfill`). It shows every record before and after, and asks before customers are written to.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Run detail by step | Why did this one fail? | One run | One at a time | One value, one step | Good, reads downwards | High: every value is stored |
 | Automation history on a record | What did this customer get? | An order or customer | One record at a time | Skip, send early, pause | Very good | Medium to high: reasons are stored |
 | Fix and replay failed runs | How do I catch up? | One shared cause | Tens to thousands | All runs with one cause | Fair, for short lists | High: goes on from a step |
+| Replay on the canvas | Which way did they go? | One run | Many items, about 30 steps | Nothing here, it leads on | Good when drawn downwards | High: counts, times, old versions |
 | Backfill past records | Which old ones are wrong? | A changed or new rule | Tens to thousands | Finished runs with wrong results | Fair, for short lists | High: before, after, undo |
 | Time saved by automations | Are they worth it? | All automations, by month | Any number, it only counts | Nothing, only the estimate | Good | Low, if runs are counted |
 
@@ -56,12 +58,17 @@ On the order itself: what automations will send, what they sent, and why some di
 Repair the shared cause once, then all runs it stopped go on from the step they had reached. Best for: Connections that broke, a password that expired, a field that was renamed: one cause, many runs. Avoid when: A single run failed for its own reason, or the runs finished with a wrong result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/fix-and-replay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/fix-and-replay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/fix-and-replay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/fix-and-replay.html)
 
-### 6. Backfill past records (`backfill`)
+### 6. Replay on the canvas (`replay-on-the-canvas`)
+
+The drawn flow lights up step by step, with the number of items on each line. Best for: Builders with a drawn flow, branches and runs that handle dozens of items. Avoid when: The flow is one straight line, or support staff only want to know why it failed. Run detail by step reads faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/replay-on-the-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/replay-on-the-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/replay-on-the-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/replay-on-the-canvas.html)
+
+### 7. Backfill past records (`backfill`)
 
 After a rule changes, see every older record it got wrong, before and after, and correct them. Best for: A rule that was wrong for weeks, or a new one that should also count for records that exist already. Avoid when: One wrong record: correct it by hand. If runs stopped instead of doing the wrong thing, replay them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/backfill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/backfill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/backfill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/backfill.html)
 
-### 7. Time saved by automations (`time-saved`)
+### 8. Time saved by automations (`time-saved`)
 
 Enter once what one run saves. Every run adds to a total by automation and by month. Best for: Teams who must show that automations are worth their price, and owners who decide what to automate next. Avoid when: People ask why something failed or whether it runs: that is the list or the log. Skip it below a few dozen runs a month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/time-saved.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/time-saved.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/previews/time-saved-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-runs/time-saved.html)
@@ -79,6 +86,7 @@ Enter once what one run saves. Every run adds to a total by automation and by mo
 - New runs push the list down while somebody reads it. Hold them back behind “2 new runs”.
 - Old runs vanish without a word. Write how long they are kept.
 - Hours saved shown to the minute without saying that they rest on an estimate.
+- A picture of an old run drawn with today’s steps. Draw the version that ran, or mark steps that did not exist yet.
 
 ## Often used with it
 

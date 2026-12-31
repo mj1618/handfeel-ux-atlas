@@ -3,7 +3,7 @@
 
 Two doors. A fault gets one thing to try and a visit today, a new system gets a price range.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heating, cooling, electrical, plumbing and garage door firms that both repair and install

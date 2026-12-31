@@ -3,7 +3,7 @@
 
 Pick a department, see who is on call, write one question and say how soon.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals and clinics where one doctor asks another department to see a patient or give advice.
@@ -83,3 +83,4 @@ One column, same order. Send at full width at the end. Department opens the list
 - [On-call doctor by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/on-call-doctor-directory.md): One row per department with the doctor on call now. Call, and try the next one if nobody answers.
 - [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.
 - [Consult inbox for the doctor on call](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-inbox.md): Requests by deadline, each with its question on top, a time to come, and the note to write.
+- Alternative to [Secure chat about one patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/chat-tied-to-a-patient.md): The care team’s ongoing talk, kept per patient. You write to a role, see who read it, and urgent ones ring.

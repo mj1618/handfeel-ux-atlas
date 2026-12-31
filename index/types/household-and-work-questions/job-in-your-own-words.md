@@ -3,7 +3,7 @@
 
 Type your job title and what you do. If the title is vague, buttons offer clearer ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys, rental and loan applications, registrations: one job, read by a person or sorted later

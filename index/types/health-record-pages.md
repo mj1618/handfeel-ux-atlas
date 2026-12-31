@@ -3,8 +3,8 @@
 
 Let a patient understand a result or their history, and know if they must do something.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: health-record-pages/share-with-doctor-or-family, health-record-pages/bring-records-from-elsewhere.
-8 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: patient record, test results page, lab results, medical history, health summary, patient portal record, personal health record, blood test results, care plan, vitals chart, share health data, family sharing, share my record, proxy access, who can see my record, health records import, import medical records, link another clinic, document reconcile, reconcile records, connect health provider.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: health-record-pages/share-with-doctor-or-family, health-record-pages/bring-records-from-elsewhere, health-record-pages/illnesses-in-the-family, health-record-pages/glasses-prescription-by-year.
+10 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: patient record, test results page, lab results, medical history, health summary, patient portal record, personal health record, blood test results, care plan, vitals chart, share health data, family sharing, share my record, proxy access, who can see my record, health records import, import medical records, link another clinic, document reconcile, reconcile records, connect health provider, family health history, family tree, pedigree, genogram, eye test, glasses prescription, lens values, optician record.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody lives with a condition and has to act every day: **Care plan with daily tasks** (`care-plan-page`). It turns the record into a few things to tick today. Add another page for new results: a test to book is easy to miss here.
 - If patients want another doctor or their family to see part of the record: **Share your record with a doctor or family** (`share-with-doctor-or-family`). They choose the parts and an end, see what the other person sees, and can stop it.
 - If patients have records at another clinic, or on paper: **Bring in records from another clinic** (`bring-records-from-elsewhere`). Every item stands beside their own, so nothing is doubled and no contradiction goes in unseen.
+- If a doctor asks which illnesses run in the family: **Family health history as a tree** (`illnesses-in-the-family`). The same illness lights up across the tree, with the side and the ages.
+- If people order glasses or ask if their eyes got worse: **Eye test and glasses prescription** (`glasses-prescription-by-year`). Two eyes, four values in plain words, the last test beside them, and a copy button.
 
 ## Compare
 
@@ -27,8 +29,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Medical timeline | What comes next, then newest events | Pinned above the events | Two presses | Best: years, kinds, search | Low | Good with search, very long otherwise |
 | Share your record with a doctor or family | Who, and what they see | No, it is a setting | Not for that | Not for that | Low | Good: preview below the form |
 | Bring in records from another clinic | What came, beside yours | Yes: choose for each item | Not for that | Not for that | Low: you decide each item | Good: yours below theirs |
+| Family health history as a tree | Relatives, and what appears twice | One line: tell your doctor | Ages only | Not for that | Medium: no risk is calculated | List first, tree scrolls sideways |
 | One measurement over time | One sentence and its line | One line above the chart | Best: every reading listed | Only for that value | Medium: small moves draw attention | Good, picker becomes a menu |
 | Results table by date | A grid of numbers | One line above the table | Best: all tests, all dates | Only tests | Highest: numbers before meaning | Fair: two dates at a time |
+| Eye test and glasses prescription | Two eyes, four values each | When a new test is due | Best for lens values, with copy | Older eye tests, one press | Low: each value explained | Good: same small table |
 | Care plan with daily tasks | Tasks for today | Best for today, booking lower down | Goals only, rest one press | One press, then a long scroll | Low | Very good, used daily |
 
 ## Options
@@ -58,17 +62,27 @@ Choose who, which parts and until when; beside it you see exactly what they will
 Find the clinic, agree, then check each item beside what your record already says. Best for: Patient portals and health apps where people come from another clinic. Avoid when: Clinics exchange records themselves and staff do the checking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/bring-records-from-elsewhere.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/bring-records-from-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/bring-records-from-elsewhere-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/bring-records-from-elsewhere.html)
 
-### 6. One measurement over time (`single-value-over-time`)
+### 6. Family health history as a tree (`illnesses-in-the-family`)
+
+Relatives with their illnesses as a tree or a list; press an illness to see who had it. Best for: New patients, check-ups, pregnancy, and any illness that may be inherited. Avoid when: Only parents are asked. Then two questions in the form are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/illnesses-in-the-family.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/illnesses-in-the-family.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/illnesses-in-the-family-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/illnesses-in-the-family.html)
+
+### 7. One measurement over time (`single-value-over-time`)
 
 A sentence and a line show where one value is heading, with what was done marked on it. Best for: Blood pressure, blood sugar, weight and other values that are measured often and treated. Avoid when: There are only one or two readings, or many different tests to go through. In the test: One clear answer to one question. The sentence, the line and the marked dose agree.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/single-value-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/single-value-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/single-value-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/single-value-over-time.html)
 
-### 7. Results table by date (`results-table-by-date`)
+### 8. Results table by date (`results-table-by-date`)
 
 One row per test, one column per date. Values outside the usual range say low or high. Best for: People tested several times a year, and pages that patients and doctors read together. Avoid when: Most visitors see their first result, or numbers without words would frighten them. In the test: Exact and quick to compare for somebody who likes numbers. Cold for anybody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-table-by-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/results-table-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/results-table-by-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/results-table-by-date.html)
 
-### 8. Care plan with daily tasks (`care-plan-page`)
+### 9. Eye test and glasses prescription (`glasses-prescription-by-year`)
+
+Right and left eye as two rows of lens values, in plain words, beside the last test. Best for: Opticians, health records and shops that sell glasses. Avoid when: Somebody only wants to know when the next test is due.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/glasses-prescription-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/glasses-prescription-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/glasses-prescription-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/glasses-prescription-by-year.html)
+
+### 10. Care plan with daily tasks (`care-plan-page`)
 
 Today's tasks to tick off, what the clinic does and when, and how close the goals are. Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months. Avoid when: Single visits, or clinics where nobody looks at the ticks. In the test: A short list for today that is friendly about missed days and strict about dangerous readings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/care-plan-page.html)
@@ -90,6 +104,8 @@ Today's tasks to tick off, what the clinic does and when, and how close the goal
 - Advice that differs in two places. If the reading says “call us now”, the list of when to call must not say “the same day”.
 - Sharing everything or nothing. Let people choose parts, and show the result before they share it.
 - Records from two places are joined without asking. "Every day" and "every second day" for the same tablet is a question for the person, and later for the doctor.
+- A family page that only takes facts. “I do not know” is an answer, and different from “healthy”.
+- Lens values in small type without the minus. A lost minus makes the wrong glasses, so copy the values, never retype them.
 
 ## Test results
 
@@ -121,6 +137,6 @@ Goals:
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=health-record-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.json

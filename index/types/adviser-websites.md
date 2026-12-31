@@ -4,7 +4,7 @@
 See whether this firm handles your problem, what it costs and how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: law firm website, lawyer website, solicitor website, accountant website, accounting firm website, bookkeeper website, tax adviser website, consulting firm website, consultancy website, advisory website, professional services website, business consultant site, financial adviser website, financial advisor website, financial planner website, wealth management website, finance website, mortgage broker website, mortgage website, loan website, home loan website.
+10 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: law firm website, lawyer website, solicitor website, accountant website, accounting firm website, bookkeeper website, tax adviser website, consulting firm website, consultancy website, advisory website, professional services website, business consultant site, financial adviser website, financial advisor website, financial planner website, wealth management website, finance website, mortgage broker website, mortgage website, loan website, home loan website, notary website, notary office site, public notary site, documents to bring checklist, case results page, settlements page, verdicts page, won cases, client outcomes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buyers take months and choose the firm that knows most: **Consulting site with articles first** (`consulting-site-with-articles`). One strong paper leads, and its author is one press away.
 - If a financial adviser has to win trust, because people fear being sold something: **Financial adviser website: how we are paid** (`how-we-are-paid`). Who pays, and what it costs on your own sum, stand before any promise.
 - If a mortgage broker wants visitors who are only wondering yet: **Mortgage broker website: what can I borrow** (`what-can-i-borrow`). Five answers give a range and the next step, before anybody asks for a name.
+- If people compare law firms by what they reached for others: **Case results of a law firm** (`won-for-clients`). First offer, result and length stand in each row, and the lost cases are counted too.
+- If people come to sign something and must bring papers: a notary, a register office: **Notary website: what to arrange and which papers to bring** (`papers-to-bring`). They pick what to arrange and get the papers, who must come, the cost and a date that fits.
 
 ## Compare
 
@@ -28,8 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tell us what happened | A large empty text box | Write or an example | With the answer | Cannot name their problem | Word lists, limits, referrals |
 | Consulting site with articles first | One paper with its cover | Read it | As a range, below | Want to judge your thinking | A new paper often |
 | Tax dates for your business | The next date, very large | Kind of business | Further down | Worry about being late | Dates every year |
+| Case results of a law firm | Offer and result, case by case | Your problem | Fee in each case | Doubt that a claim pays | True numbers, permission from clients |
 | Financial adviser website: how we are paid | Who pays: you, nobody else | Your sum, or a moment | At once, on your sum | Fear being sold something | Fees, six short plans |
 | Mortgage broker website: what can I borrow | Five fields and a large range | Your income | Monthly sum at once | Dream of a first home | Rates and lender rules |
+| Notary website: what to arrange and which papers to bring | Six things to arrange | What to arrange | Beside the list | Must sign something | Lists of papers, fees |
 
 ## Options
 
@@ -63,15 +67,25 @@ One strong paper leads the site; its author stands beside it, ready to talk. Bes
 Your next tax date, very large, then the rest of the year; add them all to your calendar. Best for: Accountants and bookkeepers who want visits from search and newsletters. Avoid when: You cannot keep the dates right every year.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/tax-dates-for-your-business.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/tax-dates-for-your-business.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/tax-dates-for-your-business-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/tax-dates-for-your-business.html)
 
-### 7. Financial adviser website: how we are paid (`how-we-are-paid`)
+### 7. Case results of a law firm (`won-for-clients`)
+
+Each case shows the first offer, what was reached and how long it took; pick your problem to filter. Best for: Firms for accidents, dismissal and disputes, where people ask whether it is worth it. Avoid when: Rules of your bar forbid it, or you have fewer than ten closed cases a year.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/won-for-clients.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/won-for-clients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/won-for-clients-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/won-for-clients.html)
+
+### 8. Financial adviser website: how we are paid (`how-we-are-paid`)
 
 Who pays the adviser stands first, then what it costs on your own sum and what brings you here. Best for: Financial advisers and planners with a fixed fee, and every adviser people suspect of selling. Avoid when: You live on commission. Then say so as openly, but this page would be a lie.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/how-we-are-paid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/how-we-are-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/how-we-are-paid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/how-we-are-paid.html)
 
-### 8. Mortgage broker website: what can I borrow (`what-can-i-borrow`)
+### 9. Mortgage broker website: what can I borrow (`what-can-i-borrow`)
 
 Income and savings give a loan range and a monthly sum at once, then the path to a first home. Best for: Mortgage brokers, banks and building societies whose visitors want to buy a home. Avoid when: Loans depend on papers you must see first, such as for companies. Then start with the talk.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/what-can-i-borrow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/what-can-i-borrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/what-can-i-borrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/what-can-i-borrow.html)
+
+### 10. Notary website: what to arrange and which papers to bring (`papers-to-bring`)
+
+Choose what to arrange and tick off the papers to bring; who comes, the cost and a date stand beside. Best for: Notaries, register offices, visa and passport help: one visit, many papers. Avoid when: Nobody has to bring anything, or each case is different.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/papers-to-bring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/papers-to-bring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/previews/papers-to-bring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/adviser-websites/papers-to-bring.html)
 
 ## Pitfalls
 
@@ -87,9 +101,11 @@ Income and savings give a loan range and a monthly sum at once, then the path to
 - "Independent advice" beside a commission nobody mentions. Say who pays you, and how much.
 - A loan calculator that asks for an email before it shows the sum. Show it, then offer the talk.
 - One exact sum as the answer to "What can I borrow?". It is a range, with the rate and the rules it was reckoned with.
+- Only the biggest wins on the results page. Count every closed case, show a lost one, and say that a result does not predict the next.
+- A list of papers that is the same for everybody. Ask one question first, and leave out what does not apply.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=adviser-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.json

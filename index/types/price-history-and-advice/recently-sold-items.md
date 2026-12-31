@@ -3,7 +3,7 @@
 
 See what like things sold for, untick those that differ, and ask the middle price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Used, collected and single things, where condition and extras decide the price

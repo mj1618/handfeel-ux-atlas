@@ -2,8 +2,8 @@
  "id": "household-and-work-questions",
  "name": "Household and work questions",
  "section": "forms",
- "job": "Say in an application who you live with, what work you do and where you pay tax, without leaving anything out.",
- "summary": "Household list, family status, relationship pairs, own job title, occupation lookup, work history and tax countries.",
+ "job": "Say who you live with, what work you do and where you pay tax, without leaving anything out, and later what changed.",
+ "summary": "Household, family status, relationships, job, occupation, work history, tax countries and reporting a change.",
  "usefulness": 32,
  "aka": [
   "household members",
@@ -33,7 +33,14 @@
   "tax status declaration",
   "tax identification number",
   "TIN",
-  "country of tax residence"
+  "country of tax residence",
+  "change of circumstances",
+  "report a change",
+  "report changes",
+  "tell us about a change",
+  "update my circumstances",
+  "report income change",
+  "change of address for benefits"
  ],
  "tags": [
   "application",
@@ -45,7 +52,9 @@
   "census",
   "benefits",
   "tax",
-  "banking"
+  "banking",
+  "changes",
+  "payment"
  ],
  "decide": [
   {
@@ -82,6 +91,11 @@
    "if": "You must report to tax offices, so you need every country and number",
    "use": "where-you-pay-tax",
    "because": "A row takes a number or a reason, and an address that does not fit is asked about at once."
+  },
+  {
+   "if": "People already told you everything and something is different now",
+   "because": "They tick the one line that changed, and see at once what it does to their payment.",
+   "use": "report-what-changed"
   }
  ],
  "compare": {
@@ -149,6 +163,14 @@
     "Yes: numbers or reasons",
     "People unsure where they are taxed",
     "Good, one column"
+   ],
+   "report-what-changed": [
+    "Only what is different",
+    "2 to 4 per change",
+    "No: they must remember it",
+    "Yes: day and new value",
+    "Changes with no exact day",
+    "Good, one column"
    ]
   }
  },
@@ -174,7 +196,8 @@
   "A job list that knows only official names. People type sparky, not electrician.",
   "An error about gaps without the dates. Say which months, next to the button that fills them.",
   "Calling a gap a problem. Caring, studying and looking for work are ordinary answers.",
-  "One field for one country. People who are taxed in two leave the second out."
+  "One field for one country. People who are taxed in two leave the second out.",
+  "Sending somebody through the whole application again because one answer changed"
  ],
  "usedIn": [
   "multi-step-forms",
@@ -190,7 +213,8 @@
   "date-time-fields",
   "comboboxes",
   "line-items",
-  "saving-changes"
+  "saving-changes",
+  "status-trackers"
  ],
  "sources": [
   {
@@ -293,6 +317,30 @@
    "url": "https://www.westpac.com.au/business-banking/tax-entity-classification/",
    "publisher": "Westpac",
    "howUsed": "Countries where you are liable to pay tax, and proof when a country gives no number.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Universal Credit: changes of circumstances",
+   "url": "https://www.gov.uk/universal-credit/changes-of-circumstances",
+   "publisher": "GOV.UK",
+   "howUsed": "The list of changes to report, and that a late report can mean paying money back. Basis for report-what-changed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Change of circumstances when you get JobSeeker Payment",
+   "url": "https://www.servicesaustralia.gov.au/change-circumstances-when-you-get-jobseeker-payment",
+   "publisher": "Services Australia",
+   "howUsed": "A limit of days for telling, and the kinds of changes: home, work, people.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Report a change of circumstances for Child Care Subsidy",
+   "url": "https://www.servicesaustralia.gov.au/report-change-circumstances-for-child-care-subsidy",
+   "publisher": "Services Australia",
+   "howUsed": "Changes told online, each with its own questions.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -405,7 +453,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "household-and-work-questions/report-what-changed",
+     "as": "alternative"
+    }
+   ],
    "path": "web/forms/household-and-work-questions/household-member-list.html",
    "preview": "web/forms/household-and-work-questions/previews/household-member-list.jpg",
    "previewSize": [
@@ -647,6 +700,127 @@
     482
    ],
    "previewPhone": "web/forms/household-and-work-questions/previews/work-history-with-gaps-phone.jpg"
+  },
+  {
+   "id": "report-what-changed",
+   "name": "Report a change of circumstances",
+   "usefulness": 29,
+   "idea": "What you told us stands there. Tick only what is different, and see what it does to your payment.",
+   "bestFor": "Benefits, allowances, insurance and student aid, where people must tell you about changes for years.",
+   "avoidWhen": "It is the first application, or nearly everything changed. Then ask all of it again.",
+   "tradeoffs": {
+    "gains": [
+     "Three questions in place of the whole application",
+     "People see the effect before they send",
+     "What is late is said early, with what follows"
+    ],
+    "costs": [
+     "Needs the old answers and rules that can be computed",
+     "A shown sum can still change after the check",
+     "People forget changes that are not on the list"
+    ]
+   },
+   "seenIn": [
+    "GOV.UK Universal Credit",
+    "Services Australia"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “What has changed?” and the last answers as a list: home, who lives there, work, rent, savings",
+     "Each line with a tick box and what is held now",
+     "“Something else changed” as the last line",
+     "A page for each tick: from which day, and the two or three questions that belong to it",
+     "Effect page: payment until now, payment from the day, and one line for each reason",
+     "End page: what happens next, and the proof to add with its last day"
+    ],
+    "flow": [
+     "Read what the office knows. Tick what is different",
+     "Answer only the questions for the ticks, from which day first",
+     "Read what it does to the payment",
+     "Send it, or go back and change it",
+     "Add the proof now or later, by the named day"
+    ],
+    "behaviour": [
+     "At least one tick is needed. “Nothing” is not an answer: then nothing has to be sent",
+     "Several changes go in one report and are computed together",
+     "A day longer ago than the limit is accepted. The page says that money may have to be paid back, and about how much",
+     "A change that needs a person gives no sum, only the day of the answer",
+     "The limits of days and sums come from the office’s own rules",
+     "What was not ticked stays as it is"
+    ],
+    "states": [
+     "default: what we know",
+     "work-changed: more hours and new pay",
+     "moved: new address and rent",
+     "errors: open answers marked",
+     "effect: payment before and after",
+     "two-changes: two reasons, one new sum",
+     "sent: next steps and proof"
+    ],
+    "keyboard": [
+     "Tab and Space: tick what changed",
+     "Enter: continue",
+     "After an error the first open field has the focus"
+    ],
+    "phone": "One column. The two payments stand one below the other with the reasons under them.",
+    "a11y": [
+     "The list is a group of tick boxes, each with the held answer in its label",
+     "The new payment is text: “from $312.40 to $279.90”",
+     "Errors stand under their field and take the focus",
+     "The focus goes to the title after each step"
+    ],
+    "copy": [
+     "“What has changed?” and not “Notify a change of circumstances”",
+     "“From which day?” and not “Effective date”",
+     "“You get $32.50 less each fortnight” as the title",
+     "“That is fine to tell us now” when it is late"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, and a photo of the payslip as proof"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "A line that reads out what is held and asks “Is this still right?”"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A letter with the held answers printed and a box beside each"
+    }
+   ],
+   "alternatives": [
+    "form-layouts/last-answers-beside",
+    "household-and-work-questions/household-member-list",
+    "form-layouts/already-filled-in"
+   ],
+   "states": [
+    "default",
+    "work-changed",
+    "moved",
+    "errors",
+    "effect",
+    "two-changes",
+    "sent"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/household-and-work-questions/report-what-changed.html",
+   "preview": "web/forms/household-and-work-questions/previews/report-what-changed.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/forms/household-and-work-questions/previews/report-what-changed-phone.jpg"
   },
   {
    "id": "marital-status-and-dependants",

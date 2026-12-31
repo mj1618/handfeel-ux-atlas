@@ -3,7 +3,7 @@
 
 Pick a saved sign-in inside the step, or add one there, and see which other steps use it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that connect to other systems, where a company has more than one account in them.

@@ -3,7 +3,7 @@
 
 Type your address or press your street on the map, and get the instruction for that one place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Emergencies where one street must leave and the next one stays: floods, bushfires, gas leaks.
@@ -80,5 +80,5 @@ Field, answer, facts, then the map at full width. The answer fits the first scre
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - Alternative to [Power cut map with time back](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/power-cut-map.md): Areas without power or water, each with the time it comes back. Type your address or report a cut.
+- Alternative to [Which streets are ploughed (snow plough map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/which-streets-are-done.md): Streets are coloured by how long ago the plough came; your address says when it is next.
 - Alternative to [Planning alerts for my area](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/planning-alerts-for-my-area.md) in Public consultations and planning notices: Give an address and a distance, or draw the area, and get an email about each new plan in it.
-- Alternative to [Disaster map with warning areas](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/disaster-map.md) in Hazard, air quality and crime maps: Says for your address: leave, get ready or keep watching. The map shows the edge and the levels.

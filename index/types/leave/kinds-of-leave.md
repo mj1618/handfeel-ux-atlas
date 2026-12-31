@@ -3,7 +3,7 @@
 
 The rules behind time off: days a year, how they build up, what ends, who says yes, and what one person gets.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever sets up time off for a company, and changes a rule once a year.
@@ -76,3 +76,4 @@ The list first, then one kind on its own page with Back. The result stands under
 - [Leave balance over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
 - [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md): Set how things start: page layout, filled-in values, words, the year, days off, keys and a widget.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Unused leave at year end](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/what-happens-to-unused-days.md): A preview for each person: how many days move on, are paid out or end, before the new year opens.

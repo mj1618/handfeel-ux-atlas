@@ -4,7 +4,7 @@
 Make text and colours easier to read, keep it that way, and fix what stops people.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: reading comfort settings, text size control, font size buttons, Aa menu, reader settings, reading mode settings, line spacing, accessibility report, accessibility issue report, WCAG check, accessibility audit, a11y issues, accessibility toolbar, accessibility widget, accessibility menu, accessibility options panel, accessibility settings panel, accessibility profiles, reduce motion switch, calm mode, colour-blind mode, color blind mode, colour filters, high contrast, colour vision settings.
+9 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: reading comfort settings, text size control, font size buttons, Aa menu, reader settings, reading mode settings, line spacing, accessibility report, accessibility issue report, WCAG check, accessibility audit, a11y issues, accessibility toolbar, accessibility widget, accessibility menu, accessibility options panel, accessibility settings panel, accessibility profiles, reduce motion switch, calm mode, colour-blind mode, color blind mode, colour filters, high contrast, colour vision settings, screen magnifier, magnifying glass, zoom lens, loupe, zoom in on a page, picture-in-picture zoom.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one page is being fixed, or shown to somebody who does not code: **Accessibility issues marked on the page** (`issues-marked-on-the-page`). The number is on the very spot, so nobody has to search.
 - If visitors have very different needs, and do not know which setting would help: **Accessibility toolbar with profiles** (`start-from-your-need`). They tick what is hard for them, and several settings change together.
 - If colours carry meaning: charts, labels, maps, calendars: **Colour-blind mode with samples** (`colours-i-can-tell-apart`). People choose the sample they can read, and their own charts change, with patterns if they like.
+- If people need to see one detail much larger: small print, a label, a chart, a scan: **Screen magnifier (lens, strip or whole page)** (`magnifier-over-the-page`). The part under the pointer gets larger, pictures too, and the page keeps its layout.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Accessibility issues marked on the page | Whoever fixes one page | The page itself | None, first is open | Explained in plain words | Good, picture stays on top | High with the checker |
 | Colour-blind mode with samples | People who mix up colours | Colours, patterns and lines | One | None: you look | Good, samples in pairs | Medium: colours in one place |
 | “Which is easier to read?” test | People who find reading hard | Five settings, step by step | Seven | None | Good, samples stacked | Medium |
+| Screen magnifier (lens, strip or whole page) | People with weak sight, small print | Nothing: it lies on top | One, then move | None | Good, with a handle | Medium: a live copy |
 
 ## Options
 
@@ -73,6 +75,11 @@ Choose the sample in which you can tell the colours apart. Charts and labels cha
 New idea, not seen in a product yet. Two versions of the same text, six times. Choose the easier one and get your settings. Best for: People with weak sight or dyslexia, older readers, schools, and first use of a reading app. Avoid when: People only want larger text right now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/which-is-easier-to-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/which-is-easier-to-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/which-is-easier-to-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/which-is-easier-to-read.html)
 
+### 9. Screen magnifier (lens, strip or whole page) (`magnifier-over-the-page`)
+
+A lens follows the pointer and enlarges what is under it, pictures too. The page stays as it is. Best for: Scans, labels, maps, plans, old documents and dense tables, and readers with weak sight. Avoid when: The text itself is too small. Then make it larger for everybody, and keep the browser’s zoom working.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/magnifier-over-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/magnifier-over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/previews/magnifier-over-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/reading-settings/magnifier-over-the-page.html)
+
 ## Pitfalls
 
 - Losing the line somebody was reading when the size changes. Keep the same paragraph where it was.
@@ -87,6 +94,7 @@ New idea, not seen in a product yet. Two versions of the same text, six times. C
 - Counting the same fault in the page frame 24 times. It is one problem on 24 pages.
 - An accessibility panel in place of an accessible page. It does not mend missing names, order or keyboard access. Mend the page first.
 - Telling things apart by colour alone. A word, a shape or a pattern has to say the same.
+- A lens under the finger, so that the hand covers what it enlarges. Give it a handle below.
 
 ## Often used with it
 

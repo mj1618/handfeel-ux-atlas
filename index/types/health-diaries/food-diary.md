@@ -3,7 +3,7 @@
 
 Calories left stand at the top; each meal lists its foods and has its own Add food.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calorie, protein or carbohydrate targets, and diets a professional asked for.
@@ -78,6 +78,6 @@ The budget comes first, nutrients in four small columns, then the meals. Search 
 - [Food search and add](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-search-and-add.md): Search, scan or pick recent foods; plus takes the usual amount, and several go in at once.
 - [Photo food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md): Photos of meals by the hour, no counting; a week view shows when you eat.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- Alternative to [Same meal as another day (copy meal)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/same-meal-as-before.md): Your last dinners in a list: one press adds a whole one, or untick what was different.
 - Alternative to [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md) in Habit and fitness trackers: Each set has weight and repeats from last time filled in; tick it when done.
 - Alternative to [Close the day (complete diary)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/close-the-day.md): Press Close the day; it asks about empty meals and says where days like this lead.
-- Alternative to [Chronic condition diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/condition-diary.md) in Health readings taken at home: Sugar, meals and pills stand in one day by time, with the readings drawn above them.

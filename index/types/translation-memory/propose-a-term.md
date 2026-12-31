@@ -3,7 +3,7 @@
 
 Mark a word in the text, say how it should be translated, and send it to the person who decides.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with several translators and one person who looks after the words.

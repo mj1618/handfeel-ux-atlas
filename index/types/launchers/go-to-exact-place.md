@@ -3,7 +3,7 @@
 
 Type a page, date, cell or folder. The box says if it exists, and Enter takes you there.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long documents, calendars, large tables and folders, where somebody was told the place: "see page 14".

@@ -178,10 +178,10 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Buffering indicator `buffering` | element | 20 | built | `media-players` | 1 of 3 | Film or sound waits for data |
 | Emergency alert to the public `emergency-alert-to-the-public` | screen | 20 | mapped |  | 0 of 0 | Who, how, words, map area |
 | Global status bar `global-status-bar` | section | 20 | mapped |  | 0 of 0 | State of all systems, clock and user in one bar |
-| Uninstall or repair a program `uninstall-flow` | flow | 20 | mapped |  | 0 of 4 | Take a program off or mend it, and say what happens to your files and settings |
+| Uninstall or repair a program `uninstall-flow` | flow | 20 | built | `plugin-managers` | 1 of 4 | Take a program off or mend it, and say what happens to your files and settings |
 | Unverified app warning `unverified-app-warning` | component | 20 | built | `browser-warning-pages` | 1 of 3 | Stops a program from an unknown maker before its first start, with a deliberate way on |
 | Private feedback to the platform `private-feedback-to-platform` | component | 19 | built | `review-management` | 1 of 2 | After a stay or job, tell only the company what felt wrong; the other person never sees it |
-| Error shake `rejected-shake` | element | 19 | mapped |  | 0 of 4 | A field or key pad shakes when the answer is wrong |
+| Error shake `rejected-shake` | element | 19 | built | `press-feedback` | 1 of 4 | A field or key pad shakes when the answer is wrong |
 | Risky download warning `risky-download-warning` | component | 18 | mapped |  | 0 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
 | Send a test message `test-notification` | component | 18 | mapped |  | 0 of 3 | Checks that alerts really arrive |
 | Download countdown `download-wait` | component | 17 | mapped |  | 0 of 2 | Waits some seconds before a file starts |

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advert with several cards to swipe</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } body { background: var(--surface); }
+  .art { width: min(640px, 100% - 32px); margin-inline: auto; padding-block: 48px 72px; font-size: 17px; line-height: 28px; } .art h1 { margin-bottom: 20px; font-family: var(--font-display); font-size: 34px; line-height: 40px; letter-spacing: -.025em; text-wrap: balance; } .art h2 { margin: 32px 0 6px; font-size: 20px; line-height: 28px; } .art > p + p { margin-top: 16px; }
+  @media (max-width: 640px) { .art { padding-block: 24px 48px; font-size: 16px; line-height: 26px; } .art h1 { font-size: 27px; line-height: 33px; margin-bottom: 14px; } }
+
+  /* The place keeps its height from the start: one line for the label, then the cards */
+  .slot { margin-block: 28px; font-size: var(--fs-14); line-height: 20px; } .hd { display: flex; align-items: center; gap: 4px; min-height: 44px; } .hd p { flex: 1; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); } .hd span { font-variant-numeric: tabular-nums; margin-right: 6px; white-space: nowrap; } .hd button[aria-disabled="true"] { color: var(--text-muted); background: none; }
+  .strip { display: flex; gap: 12px; height: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; } .strip > li { flex: 0 0 264px; scroll-snap-align: start; min-width: 0; }
+  .c { height: 100%; box-sizing: border-box; display: grid; grid-template-rows: 172px minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; color: var(--text); text-decoration: none; background: var(--surface); } .c .p { display: grid; place-items: center; background: color-mix(in oklab, var(--k) 20%, var(--surface)); } .c svg { height: 132px; } .c .t { padding: 12px 14px 0; min-width: 0; } .c b { display: block; font-size: var(--fs-16); line-height: 22px; } .c .go { padding: 0 14px 12px; font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 3px; } .c:hover { border-color: var(--text-muted); } .c:focus-visible, .pan a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  svg .k { fill: var(--k); } svg .k2 { fill: color-mix(in oklab, var(--k) 70%, var(--text)); } svg .ln { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  /* One wide picture, cut into thirds that touch */
+  .strip.pan { gap: 0; border-radius: var(--r-lg); --k: var(--c2); } .pan > li { flex-basis: 420px; position: relative; } .pan svg { display: block; width: 100%; height: 100%; } .pan a { position: absolute; left: 16px; bottom: 16px; right: 16px; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface); color: var(--text); text-decoration: none; } .pan a b { display: block; font-size: var(--fs-16); line-height: 22px; } .pan a span { text-decoration: underline; text-underline-offset: 3px; }
+  .wait { height: 300px; border-radius: var(--r-lg); background: var(--surface-2); } .own { height: 300px; box-sizing: border-box; display: grid; align-content: center; gap: 6px; padding: 24px; border-radius: var(--r-lg); background: var(--surface-2); } .own b { font-size: var(--fs-16); } .own a { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+  @media (max-width: 640px) { .strip:not(.pan) > li { flex-basis: min(264px, 78%); } .pan > li { flex-basis: 88%; } .strip { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; } .strip.pan { border-radius: 0; } }
+</style>
+</head>
+<body>
+<main><article class="art">
+<h1>How to get your invoices paid on time</h1>
+<p>Most late payers are not short of money. The invoice went to the wrong person, waited for somebody to approve it, or was awkward to pay. All three can be fixed before you send it.</p>
+<p>Ask one question when you agree the job: who pays the invoice, and what do they need on it? Larger customers often want an order number. Without it the invoice sits in a tray, and nobody tells you.</p>
+<!-- handfeel:component:start -->
+<aside class="slot" id="slot" aria-label="Advertisement from Northgate Office"></aside>
+<!-- handfeel:component:end -->
+<h2>Send it the same day</h2>
+<p>Send it the day the work is done. An invoice that arrives a month later is paid a month later, and by then your customer has to look up what it was for.</p>
+<p>Write the date, not the terms. “Pay by Friday 15 January” is clear to everybody. “30 days net” makes people count, and some start counting at the end of the month.</p>
+<h2>Remind people early</h2>
+<p>Remind people before it is late. A short, friendly message three days ahead gets more answers than a stern one a week after. Say the amount, the date and how to pay.</p>
+</article></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const PIC = { chair: '<path class="k" d="M30 10h40l6 44H24z"/><path class="k2" d="M22 58h56v12H22z"/><path class="ln" d="M50 70v20M50 90L24 100M50 90l26 10M50 90v14M20 44v14M80 44v14"/>', desk: '<path class="k" d="M4 44h92v10H4z"/><path class="k2" d="M60 54h28v24H60z"/><path class="ln" d="M12 54v50M88 78v26M68 66h12"/><path class="ln" d="M22 44V22h30v22M37 44v-4"/>', lamp: '<path class="k" d="M36 12h34l14 30H22z"/><path class="ln" d="M53 42v54M32 102h42"/><circle class="k2" cx="53" cy="50" r="8"/>', shelf: '<path class="k" d="M14 10h72v8H14zM14 40h72v8H14zM14 70h72v8H14z"/><path class="k2" d="M22 22h8v18h-8zM33 26h8v14h-8zM58 52h20v18H58zM24 56h10v14H24z"/><path class="ln" d="M14 8v94M86 8v94"/>' };
+const pic = (n) => `<svg viewBox="0 0 100 110" aria-hidden="true">${PIC[n]}</svg>`;
+const ITEMS = [['chair', 'Chairs for long days', '$389, try one for 30 days', 'See the chairs', 'c2'], ['desk', 'Desks that go up and down', '$640, brought to your floor', 'See the desks', 'c1'], ['lamp', 'Lamps without glare', '$95 each, from three $80', 'See the lamps', 'c3'], ['shelf', 'Shelves for 40 folders', '$210, built in an hour', 'See the shelves', 'c4']];
+const room = '<rect width="1260" height="300" fill="color-mix(in oklab, var(--k) 20%, var(--surface))"/><rect y="246" width="1260" height="54" fill="color-mix(in oklab, var(--k) 38%, var(--surface))"/>' + [['shelf', 60, 46, 1.9], ['desk', 330, 20, 2.1], ['chair', 590, 44, 1.9], ['lamp', 790, 14, 2.1], ['desk', 930, 20, 2.1], ['chair', 1130, 64, 1.7]].map(([n, x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${PIC[n]}</g>`).join('');
+const PAN = [['Your whole office', 'See rooms like this'], ['Desk and chair, $980', 'See the sets'], ['Two places by Friday', 'Ask for a date']];
+const link = 'href="#x" target="_blank" rel="sponsored nofollow noopener"';
+function draw(kind) {
+  const pan = kind === 'pan', list = pan ? PAN : ITEMS;
+  $('slot').innerHTML = `<div class="hd"><p>Advertisement. Northgate Office</p><span id="n" class="ui-small ui-muted"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Card before">${ui.icon('arrow-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next card">${ui.icon('arrow-right')}</button></div><ul class="strip ${pan ? 'pan' : ''}" id="strip" role="list" tabindex="-1">${pan ? PAN.map(([b, g], i) => `<li><svg viewBox="${i * 420} 0 420 300" preserveAspectRatio="none" aria-hidden="true">${room}</svg><a ${link}><b>${b}</b><span>${g}</span></a></li>`).join('') : ITEMS.map(([p, b, t, g, k]) => `<li><a class="c" style="--k:var(--${k})" ${link}><span class="p">${pic(p)}</span><span class="t"><b>${b}</b>${t}</span><span class="go">${g}</span></a></li>`).join('')}</ul>`;
+  const s = $('strip'), li = [...s.children], calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = 0;
+  const left = (i) => li[i].offsetLeft - li[0].offsetLeft, end = () => s.scrollWidth - s.clientWidth;
+  /* The count names the cards that are whole in view: 1–2 of 4 on a wide page, 1 of 4 on a phone */
+  const where = () => { const x = s.scrollLeft; at = x >= end() - 4 ? li.length - 1 : li.reduce((b, _, i) => (Math.abs(left(i) - x) < Math.abs(left(b) - x) ? i : b), 0); const seen = li.map((_, i) => i).filter((i) => left(i) >= x - 4 && left(i) + li[i].offsetWidth <= x + s.clientWidth + 4), a = seen[0] ?? at, z = seen.at(-1) ?? at; $('n').textContent = `${a === z ? a + 1 : `${a + 1}–${z + 1}`} of ${list.length}`; $('prev').setAttribute('aria-disabled', x < 4); $('next').setAttribute('aria-disabled', x >= end() - 4); };
+  const to = (d) => { const x = s.scrollLeft, w = d > 0 ? li.findIndex((_, i) => left(i) > x + 4) : li.findLastIndex((_, i) => left(i) < x - 4); if (w >= 0) s.scrollTo({ left: Math.min(left(w), end()), behavior: calm ? 'auto' : 'smooth' }); };
+  $('prev').onclick = () => to(-1); $('next').onclick = () => to(1); s.addEventListener('scroll', where, { passive: true }); new ResizeObserver(where).observe(s); where(); return () => { s.scrollTo({ left: end() }); where(); };
+}
+$('slot').addEventListener('click', (e) => { const l = e.target.closest('a'); if (l) { e.preventDefault(); ui.toast(l.closest('.own') ? 'This would open the invoice template' : 'This would open northgate.example in a new tab'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'loading') $('slot').innerHTML = '<div class="hd"><p>Advertisement</p></div><div class="wait"></div>'; else if (s === 'no-advert') { $('slot').innerHTML = '<div class="hd"><p>From this site</p></div><div class="own"><b>Free invoice template</b><span>With the pay-by date and bank details in the right place.</span><a class="ui-link" href="#x">Get the template</a></div>'; $('slot').setAttribute('aria-label', 'From this site'); } else { const last = draw(s === 'one-wide-picture' ? 'pan' : 'cards'); $('slot').setAttribute('aria-label', 'Advertisement from Northgate Office'); if (s === 'last-card') last(); } });
+</script>
+</body>
+</html>

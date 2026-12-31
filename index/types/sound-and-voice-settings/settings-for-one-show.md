@@ -3,7 +3,7 @@
 
 Speed, skipped intro and silence for this show only. The way back is beside each.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, series, courses and audiobooks that people follow for months.

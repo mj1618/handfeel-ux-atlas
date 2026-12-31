@@ -3,7 +3,7 @@
 
 Pick a person, device and place, and see at once if they get in and which rule decides.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support: "Priya is in Bali and cannot sign in." Also a last look after changing a rule.
@@ -73,3 +73,4 @@ The selects stand two by two and the answer comes right below, so both fit on th
 - [Report-only mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/report-only-mode.md): A new rule only watches first and lists who it would have blocked, before you turn it on.
 - [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
 - [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-history.md) in Company security settings: Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
+- Alternative to [Settings by group, and what a device ends up with](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/what-a-device-ends-up-with.md): Set screen lock or updates once per group. Open a device to see each final value and its group.

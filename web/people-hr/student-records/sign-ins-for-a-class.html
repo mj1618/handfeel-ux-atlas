@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make sign-ins for a class</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+.shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-medium); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+.mk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .mk > * { min-width: 0; } .mk .ui-textarea { min-height: 424px; line-height: 24px; resize: vertical; } .left { display: grid; gap: var(--sp-4); }
+.ui-spread h2 { flex: 1 1 auto; } .tw { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .u { width: 100%; border-collapse: collapse; } .u th { padding: 8px 14px; text-align: left; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); border-bottom: 1px solid var(--line); } .u td { padding: 5px 14px; height: 32px; line-height: 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .u tr:last-child td { border-bottom: 0; } .u .m { font-family: var(--font-mono); font-size: var(--fs-13); } .u small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .u small.warn { color: var(--warn); } .u .end { text-align: right; width: 1%; white-space: nowrap; }
+.warn { color: var(--warn); } .code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-3); } .code b { font-family: var(--font-mono); font-size: var(--fs-20); font-weight: var(--fw-strong); }
+.sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px dashed var(--line-field); border-left: 1px dashed var(--line-field); } .cut { display: grid; gap: 4px; align-content: start; padding: var(--sp-4); border-right: 1px dashed var(--line-field); border-bottom: 1px dashed var(--line-field); break-inside: avoid; min-width: 0; } .cut b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .cut dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); } .cut dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; } .cut dd { font-family: var(--font-mono); line-height: 22px; overflow-wrap: anywhere; } .cut p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.big { display: grid; gap: var(--sp-3); text-align: center; padding: var(--sp-4) 0; } .big b { font-family: var(--font-mono); font-size: var(--fs-32); line-height: 40px; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .mk { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .mk .ui-textarea { min-height: 220px; } .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cut { padding: var(--sp-3); } }
+@media (max-width: 640px) { .acts { width: 100%; } .acts .ui-btn { flex: 1; } .u td, .u th { padding-inline: 10px; } .u.is-made tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; border-bottom: 1px solid var(--line); } .u.is-made thead { display: none; } .u.is-made td { height: auto; border: 0; padding-block: 1px; } .u.is-made td:nth-child(1) { grid-column: 1; } .u.is-made td:nth-child(2), .u.is-made td:nth-child(3) { grid-column: 1; } .u.is-made .end { grid-column: 2; grid-row: 1 / 4; align-self: center; width: auto; } .sheet { grid-template-columns: minmax(0, 1fr); } }
+@media print { .ui-noprint, .ui-toast { display: none !important; } .wrap { padding: 0; max-width: none; } .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="v-make" class="stack" style="display:grid;gap:var(--sp-5)"><header class="ui-spread"><div><h1 class="h1">Sign-ins for class 8B</h1><p class="quiet">No email address is needed.</p></div><button class="ui-btn ui-btn--primary" id="make"></button></header>
+    <div class="mk"><div class="left"><div class="ui-field"><label class="ui-label" for="names">Names, one per line</label><textarea class="ui-textarea" id="names" spellcheck="false" placeholder="Amira Haddad&#10;Chloe Nguyen"></textarea></div>
+      <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Or drop a class list</b><span>CSV or text</span><input type="file" accept=".csv,.txt" aria-label="Choose a class list"></label>
+      <div class="ui-field"><label class="ui-label" for="kind">Passwords</label><span class="ui-select"><select id="kind"><option value="words">Two words and a number</option><option value="digits">Six digits</option></select></span></div></div>
+    <div style="display:grid;gap:var(--sp-3)"><h2 class="h2" id="read" aria-live="polite"></h2><div id="prev"></div></div></div></section>
+  <section id="v-list" hidden style="display:grid;gap:var(--sp-5)"><header class="ui-spread"><div><h1 class="h1">Sign-ins for class 8B</h1><p class="code" id="ccode"></p></div><div class="ui-row acts"><button class="ui-btn" id="more"><i data-ui-icon="plus"></i>Add names</button><button class="ui-btn ui-btn--primary" id="cards"><i data-ui-icon="printer"></i>Print cards</button></div></header><div class="tw"><table class="u is-made"><thead><tr><th scope="col">Student</th><th scope="col">Name to sign in</th><th scope="col">Last signed in</th><th><span class="ui-sr">Password</span></th></tr></thead><tbody id="made"></tbody></table></div></section>
+  <section id="v-cards" hidden style="display:grid;gap:var(--sp-5)"><header class="ui-spread ui-noprint"><div><h1 class="h1" id="ch"></h1><p class="quiet">Cut along the lines and hand them out.</p></div><div class="ui-row acts"><button class="ui-btn" id="done">Back to the class</button><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print</button></div></header><div class="sheet" id="sheet"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="new-b" aria-live="polite"></div></div><div class="ui-dialog__foot" id="new-f"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ST = ui.state;
+const CLASS = `Amira Haddad\nChloe Nguyen\nEthan Kowalczyk\nFinn Gallagher\nGrace Tupou\nHannah Lindqvist\nIsaac Boateng\nJasper Wu\nMarchetti, Leo\nMateo Rivas\nOliver Pennington\nPriya Raman\nRuby Okonjo\nSamuel Adeyemi\nTobias Nakagawa-Whitfield\nZara Siddiqui`;
+const TAKEN = ['chloe.n']; /* names in use at this school: Chloe Nguyen in 8A */
+const A = 'green blue red yellow orange silver happy quick quiet sunny brave little'.split(' '), B = 'river tiger boat apple cloud piano garden rocket pencil window forest kite'.split(' ');
+let n = 7, made = []; const next = (m) => { n = (n * 73 + 41) % 9973; return n % m; }; /* a demo needs the same words each time; a real one draws them at random */
+const word = () => $('kind').value === 'digits' ? String(100000 + next(9000) * 100 + next(100)).replace(/(...)(...)/, '$1 $2') : `${A[next(12)]}-${B[next(12)]}-${10 + next(90)}`;
+const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+/* one line may be "Leo Marchetti", "Marchetti, Leo", "3. Leo Marchetti" or "Leo<tab>Marchetti" */
+function read(text) { const used = new Set([...TAKEN, ...made.map((m) => m.user)]), seen = new Set(); return text.split('\n').map((l) => l.replace(/^[\s\d.)#-]+/, '').replace(/\t+|;/g, ' ').replace(/\s+/g, ' ').trim()).filter((l) => l && !/^(first|last)?\s*name/i.test(l)).map((l) => {
+  const c = l.match(/^([^,]+),\s*(.+)$/), name = c ? `${c[2]} ${c[1]}` : l, w = name.split(' '), base = plain(w[0]) + (w[1] ? '.' + plain(w[w.length - 1])[0] : ''); let user = base, k = 2, note = c ? 'Turned round' : ''; while (used.has(user)) user = base + k++; if (user !== base) note = `${base} is taken`;
+  if (!w[1]) note = 'No last name'; const twice = seen.has(name.toLowerCase()), has = made.some((m) => m.name.toLowerCase() === name.toLowerCase()); if (twice || has) return { name, skip: has ? 'Has a sign-in already' : 'Twice in your list, left out once' }; seen.add(name.toLowerCase()); used.add(user); return { name, user, note, warn: !w[1] }; }); }
+function preview() { const l = read($('names').value), ok = l.filter((x) => !x.skip); $('read').textContent = l.length ? `${ok.length} ${ok.length === 1 ? 'name' : 'names'} read` : ''; $('make').textContent = ok.length ? `Make ${ok.length} ${ok.length === 1 ? 'sign-in' : 'sign-ins'}` : 'Make sign-ins'; $('make').disabled = !ok.length;
+  $('prev').innerHTML = l.length ? `<div class="tw"><table class="u"><thead><tr><th scope="col">Student</th><th scope="col">Name to sign in</th></tr></thead><tbody>${l.map((x) => `<tr><td>${esc(x.name)}${x.skip ? `<small class="warn">${x.skip}</small>` : x.warn ? `<small class="warn">${x.note}. Fine if you know who it is.</small>` : ''}</td><td>${x.skip ? '' : `<span class="m">${x.user}</span>${x.note && !x.warn ? `<small>${x.note}</small>` : ''}`}</td></tr>`).join('')}</tbody></table></div>` : '<div class="ui-empty"><h3>Paste the names of the class</h3><p>From a spreadsheet, an email or the class list. You see each sign-in before it is made.</p></div>'; }
+const show = (v) => { ['make', 'list', 'cards'].forEach((x) => { $('v-' + x).hidden = x !== v; }); scrollTo(0, 0); };
+function list() { $('ccode').innerHTML = '<span class="ui-muted">Class code</span> <b>8B-4172</b><span class="quiet">Students type it once, then their name and password.</span>'; $('made').innerHTML = made.map((m, i) => `<tr><td>${esc(m.name)}</td><td class="m">${m.user}</td><td class="ui-muted">${m.last || 'Not yet'}</td><td class="end"><button class="ui-btn ui-btn--sm" data-new="${i}" aria-label="New password for ${esc(m.name)}">New password</button></td></tr>`).join(''); show('list'); }
+function cards(l) { $('ch').textContent = l.length === 1 ? 'Card for ' + l[0].name : `${l.length} cards for class 8B`; $('sheet').innerHTML = l.map((m) => `<div class="cut"><b>${esc(m.name)}</b><dl><dt>Go to</dt><dd>class.example</dd><dt>Class</dt><dd>8B-4172</dd><dt>Name</dt><dd>${m.user}</dd><dt>Password</dt><dd>${m.pass}</dd></dl></div>`).join(''); show('cards'); }
+function reset(i, now) { const m = made[i]; $('new-t').textContent = m.name; $('new-b').innerHTML = `<p>Make a new password? The old one stops working at once. Work stays as it is.</p>`; $('new-f').innerHTML = '<button class="ui-btn" data-ui-close autofocus>Keep the old one</button><button class="ui-btn ui-btn--primary" id="go">Make a new one</button>'; if (!$('new').open) ui.open('new');
+  $('go').onclick = () => { m.pass = word(); $('new-b').innerHTML = `<p class="quiet">Name to sign in: ${m.user}</p><b>${m.pass}</b><p class="quiet">Show it to ${esc(m.name.split(' ')[0])} now. It is on the next card too.</p>`; $('new-f').innerHTML = '<button class="ui-btn" id="one">Print this card</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button>'; $('one').onclick = () => { ui.close('new'); cards([m]); }; $('new-f').lastChild.focus(); }; if (now) $('go').click(); }
+const make = () => { const l = read($('names').value).filter((x) => !x.skip); made = [...made, ...l.map((x) => ({ name: x.name, user: x.user, pass: word() }))].sort((a, b) => a.name.localeCompare(b.name)); $('names').value = ''; preview(); return l.length; };
+$('names').addEventListener('input', preview); $('make').onclick = () => { const k = make(); list(); $('cards').focus(); ui.toast(`${k} sign-ins are ready`, { kind: 'good' }); }; $('more').onclick = () => { show('make'); preview(); $('names').focus(); };
+$('cards').onclick = () => { cards(made); $('print').focus(); }; $('done').onclick = () => { list(); $('cards').focus(); }; $('print').onclick = () => print(); $('made').addEventListener('click', (e) => { const b = e.target.closest('[data-new]'); if (b) reset(+b.dataset.new); });
+$('drop').addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; if (!/\.(csv|txt)$/i.test(f.name) || f.size > 1e6) { ui.toast('Use a CSV or text file with one student per line', { kind: 'bad' }); return; } const rows = (await f.text()).replace(/"/g, '').split(/\r?\n/); $('names').value = rows.join('\n'); preview(); });
+if (!/no-names/.test(ST)) $('names').value = ST === 'names-to-check' ? 'Name\n1. Amira Haddad\n2. Chloe Nguyen\n3. Finn\n4. Marchetti, Leo\n5. Zoë Müller-Brandt\n6. Amira Haddad' : CLASS; if (ST === 'names-to-check') made = [{ name: 'Finn Gallagher', user: 'finn.g', pass: 'x' }];
+preview(); if (/made|cards|new-password/.test(ST)) { make(); made.forEach((m, i) => { m.last = i % 5 === 3 ? '' : i % 2 ? 'Today, 9:12 am' : 'Friday'; }); if (ST === 'cards') cards(made); else list(); } if (ST === 'new-password') document.addEventListener('ui:state', () => setTimeout(() => reset(10, true), 60));
+</script>
+</body>
+</html>

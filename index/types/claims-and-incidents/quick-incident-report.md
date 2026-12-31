@@ -3,7 +3,7 @@
 
 Three answers send the report; people, photos and witness words are added afterwards.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workplaces, shops, schools and sites, where the report has to come in while people are still busy.
@@ -84,4 +84,5 @@ Made for it: three answers fit on one screen, the button goes over the width. A 
 - [Incident report by chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/incident-report-by-chat.md): Tell it in your own words; a chat asks only what is missing while the report fills in beside it.
 - [Insurance claim, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/insurance-claim-step-by-step.md): First asks if everyone is safe, then one short question per screen, up to a claim number.
 - [Save and come back later](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.
+- Alternative to [Report a crime to the police](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-a-crime.md): Asks first whether it is happening now. Then what, when, what was taken and who saw it, up to a crime number.
 - Alternative to [Anonymous report with a return code](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-without-a-name.md): No name is asked. You get a code, and with it you read questions, answer them and see the outcome.

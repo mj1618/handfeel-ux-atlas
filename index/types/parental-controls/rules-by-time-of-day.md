@@ -3,7 +3,7 @@
 
 School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families where the hour matters more than the minutes: homework before games, no tablet at dinner, sleep at 8:30.

@@ -3,7 +3,7 @@
 
 One long page with a section menu that shows what is done and what is wrong.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Records of 30 fields or more, filled in any order and over several visits
@@ -88,6 +88,7 @@ The contents become one line that stays at the top: "4 of 8, Content, 2 to fix".
 - [Error summary with links](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - Alternative to [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- Alternative to [Tree of parts beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/tree-beside-the-form.md): Parts within parts as a tree. Each has its own form, beside the tree or under its own row on a phone.
 - Alternative to [Form to fill in by hand](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/form-for-a-pen.md) in Printed documents and PDFs: Boxes wide enough for a pen, one letter in each, and a code that opens the same form on the phone.
 
 ## Tested by agents, not by people

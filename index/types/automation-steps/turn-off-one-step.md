@@ -3,7 +3,7 @@
 
 A switch on each step. Off means grey, the work passes it by, and later steps say what they miss.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trying things out, a system that is down for a day, a season without the usual gift.

@@ -111,6 +111,7 @@ Every line becomes two: name and amount, under it the day and the balance after 
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
 - Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 - Alternative to [Find and recode transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/find-and-recode.md) in Correcting booked transactions: Search booked transactions, tick them, and give them all a new account or tax rate.
+- Alternative to [T-account: debits left, credits right](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/t-account.md) in Financial reports and ledgers: Each account is a T with two sides. Press an entry and its other side lights up.
 
 ## Tested by agents, not by people
 

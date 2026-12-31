@@ -3,7 +3,7 @@
 
 A coloured box per level: who to contact in the heading, the signs below, one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Health articles, discharge notes, vaccine leaflets and result pages that must say when to get help.

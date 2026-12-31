@@ -4,7 +4,7 @@
 Ask people a set of questions, and get them to the end.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: survey, questionnaire, survey form, customer survey, employee survey, poll, microsurvey, in-app survey, conversational form, skip logic, branching survey, satisfaction survey, demographic questions, gender question, ethnicity question, equality monitoring, diversity questions, sensitive question, prefer not to say, personal background questions, health question, inclusion survey, post-purchase survey, how did you hear about us, after purchase question, checkout survey, attribution survey, HDYHAU, one-question survey, customer feedback after purchase, video survey, video response, voice survey, audio answer, record your answer, video question, spoken answer, video testimonial form, AI interviewer, AI interview, AI question interview, voice screening, survey by chat, adaptive follow-up questions, conversational feedback, survey that asks back.
+11 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: survey, questionnaire, survey form, customer survey, employee survey, poll, microsurvey, in-app survey, conversational form, skip logic, branching survey, satisfaction survey, demographic questions, gender question, ethnicity question, equality monitoring, diversity questions, sensitive question, prefer not to say, personal background questions, health question, inclusion survey, post-purchase survey, how did you hear about us, after purchase question, checkout survey, attribution survey, HDYHAU, one-question survey, customer feedback after purchase, video survey, video response, voice survey, audio answer, record your answer, video question, spoken answer, video testimonial form, AI interviewer, AI interview, AI question interview, voice screening, survey by chat, adaptive follow-up questions, conversational feedback, survey that asks back, kiosk survey, kiosk mode, tablet survey, shared touch screen, touch-screen device, smiley survey, feedback terminal, on-site survey, MaxDiff, MaxDiff question, best-worst scaling, best and worst question, most and least important, priority question, trade-off question.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need to ask about gender, background, health or money: **Sensitive personal questions** (`sensitive-question`). A reason and a way out bring more true answers than a required question. Ask after the main part is in.
 - If one open question matters most, and you want people to tell the whole story: **Answer by video or voice** (`answer-by-video-or-voice`). Talking is easier than typing a long answer, and you hear how it is meant. Always offer writing beside it.
 - If you want the reasons behind the answers from more people than you can interview yourself: **Interview by an AI that asks back** (`ai-asks-back`). The next question picks up what was just said, and people check the notes before they are sent.
+- If many people pass one place, such as a counter, a waiting room or an exit: **Survey on a shared tablet (kiosk)** (`on-a-shared-tablet`). People answer while they still stand there, and nobody has to be invited or known.
+- If everything on your list sounds important, and you need to know what comes first: **Most and least important (best and worst, MaxDiff)** (`most-and-least`). People have to choose, so the answers spread out. With ratings, nearly everything gets a 4 or a 5.
 
 ## Compare
 
@@ -29,8 +31,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Post-purchase question | One | 1 question | At once | Change answer | On the thank-you page | Pushes order details down |
 | Sensitive personal questions | Three | 1 to 5 questions | Said before the start | Clear, until it is sent | After the main survey | Asking what nobody uses |
 | Survey that starts in the email | One, then the rest | 1 needed, up to 8 more | Said before the rest | Change on the page | In the inbox | Mail scanners press links |
+| Survey on a shared tablet (kiosk) | One | 1 to 4 questions | 1 of 3 | Back, until it is sent | At the place itself | Answers left for the next person |
 | Answer by video or voice | One | 1 or 2 such questions | The question number | Record again before sending | A link, on camera or not | Many do not want to record |
 | Interview by an AI that asks back | One, with your last answer | 3 topics, 6 questions | Topic 1 of 3 | At once, and in the notes | A link, spoken or written | Feels like a machine listening |
+| Most and least important (best and worst, MaxDiff) | One set of four | 8 to 20 things | Set 1 of 6 | Back, set by set | A link | The same things again and again |
 | Conversational survey (as a chat) | One, answers stay above | 5 to 10 questions | A number on top | Change beside each answer | In a chat | Slow, and tiring when long |
 
 ## Options
@@ -65,17 +69,27 @@ Gender, background or health, each with its reason, own words and “Prefer not 
 Press a number in the email. That answer is saved, and the page offers the rest. Best for: Customers who seldom visit: after a purchase, a stay, a repair, or once a year. Avoid when: The questions are sensitive, or you may not email these people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/starts-in-the-email.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/starts-in-the-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/starts-in-the-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/starts-in-the-email.html)
 
-### 7. Answer by video or voice (`answer-by-video-or-voice`)
+### 7. Survey on a shared tablet (kiosk) (`on-a-shared-tablet`)
+
+One tablet for everybody: large answers to press, and it clears itself for the next person. Best for: Pick-up counters, clinics, shops, events and canteens, where the visit is the thing you ask about. Avoid when: You need to know who answered, need words typed, or ask about something private.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/on-a-shared-tablet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/on-a-shared-tablet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/on-a-shared-tablet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/on-a-shared-tablet.html)
+
+### 8. Answer by video or voice (`answer-by-video-or-voice`)
 
 Record yourself answering, watch or hear it, then send the clip. Writing is offered as well. Best for: One open question in customer research, a first round in hiring, a customer’s story, or people who find writing hard. Avoid when: You need numbers, answer in an open-plan office, or nobody has time to listen to the clips.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/answer-by-video-or-voice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/answer-by-video-or-voice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/answer-by-video-or-voice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/answer-by-video-or-voice.html)
 
-### 8. Interview by an AI that asks back (`ai-asks-back`)
+### 9. Interview by an AI that asks back (`ai-asks-back`)
 
 Talk or write. The next question is made from what you just said, and you check the notes at the end. Best for: Finding out why: after a cancelled plan, before a new product, with 20 to 500 people you cannot call yourself. Avoid when: You need figures to compare (use a form), the subject is painful or private, or nobody will read the answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/ai-asks-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/ai-asks-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/ai-asks-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/ai-asks-back.html)
 
-### 9. Conversational survey (as a chat) (`survey-as-a-chat`)
+### 10. Most and least important (best and worst, MaxDiff) (`most-and-least`)
+
+Four things at a time: mark the most and the least important. Six sets give a clear order. Best for: Features, wishes, reasons or messages to put in order, with 8 to 20 of them. Avoid when: There are fewer than six things (let people drag them into order), or you need to know how good something is, not what comes first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/most-and-least.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/most-and-least.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/most-and-least-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/most-and-least.html)
+
+### 11. Conversational survey (as a chat) (`survey-as-a-chat`)
 
 Questions come as chat messages with buttons to press. Every answer can be changed. Best for: Surveys inside a chat window or messaging app that people already have open. Avoid when: It would stand on a page of its own: a form is quicker. Also for grids and long lists of answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/survey-as-a-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/survey-as-a-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/survey-as-a-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/survey-as-a-chat.html)
@@ -97,6 +111,9 @@ Questions come as chat messages with buttons to press. Every answer can be chang
 - “Other” as the last answer to a personal question. Offer own words instead.
 - An AI that asks and asks. One question back for each topic, then go on.
 - An interviewer that hides that it is an AI, or sends its notes before anybody has read them.
+- A shared tablet that still shows what the person before pressed. Cover the answers after a pause, then clear them.
+- Typing on a tablet others are waiting for. Ask only what can be pressed.
+- Asking ten “how important is” questions. Everything comes out important. Let people choose instead.
 
 ## Often used with it
 

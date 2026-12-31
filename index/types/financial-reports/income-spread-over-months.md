@@ -3,7 +3,7 @@
 
 Money paid up front, one row per sale and one column per month: earned so far, next, still to come.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that sell plans, subscriptions, courses or seasons that are paid in advance.
@@ -85,3 +85,4 @@ The names stay in place and the months scroll sideways; it opens at the month to
 - [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Prepayments and accruals schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals/prepayments-and-accruals-schedule.md) in Repeating and spread journal entries: Costs down, months across. The next month is marked and posts with one button.
+- Alternative to [Contract price split over parts (performance obligations)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/price-split-over-promises.md): One price is shared by usual price. Each part counts on a date, over months or when done.

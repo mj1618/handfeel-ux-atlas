@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim back a transfer to a scammer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } [hidden] { display: none !important; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); } .wrap > section, form { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chosen { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .chosen > .ui-two { flex: 1; }
+  .proofs { list-style: none; padding: 0; } .proofs li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line); } .proofs li > .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .back { display: grid; gap: 8px; } .back .ui-spread { align-items: baseline; } .banks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .banks > div { display: grid; gap: 4px; align-content: start; padding-top: 12px; border-top: 1px solid var(--line-press); } .banks .ui-status { justify-self: start; }
+  .fine { font-size: var(--fs-12); color: var(--text-muted); }
+  @media (max-width: 480px) { .wrap { padding: 20px 16px 40px; gap: 24px; } .go .ui-btn { flex: 1 1 100%; } .banks { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 tabindex="-1" id="h"></h1>
+  <section id="s-pay"><div class="ui-card"><ul class="ui-list" id="pays"></ul></div><p class="ui-small ui-muted">Transfers from Business account ending 0338. For a payment you did not make yourself, <button class="ui-link" type="button" data-other>block the card and dispute it</button>.</p></section>
+  <section id="s-ask" hidden>
+    <div class="chosen" id="chosen"></div>
+    <div id="first" class="ui-stack"><p>We ask the other bank at once to hold what is left of it. You can explain afterwards. Every minute counts.</p><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="hold">I was tricked, hold the money</button><button class="ui-btn ui-btn--lg" id="other">Another transfer</button></div></div>
+    <div id="held" hidden><div class="ui-alert ui-alert--good" role="status"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Northway Bank was asked to hold it at 2:14 pm</p><p>Do not answer the sender any more. Now tell us how it happened, so that both banks can decide.</p></div></div></div>
+    <form id="form" hidden novalidate>
+      <fieldset class="ui-choices" id="how"><legend>How did it begin?</legend></fieldset><p class="ui-error" id="how-e" hidden style="margin-top:-16px"></p>
+      <div class="ui-field"><label class="ui-label" for="why">Why did you believe it?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-h why-e"></textarea><p class="ui-help" id="why-h">Nobody blames you. This shows the other bank how the trick works.</p><p class="ui-error" id="why-e" hidden></p></div>
+      <div><h2>Proof</h2><ul class="proofs" id="proofs"></ul><p class="ui-error" id="proof-e" hidden></p></div>
+      <fieldset class="ui-choices" id="code"><legend>Did you give them a password or a code?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="code" value="no" checked><span>No</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="code" value="yes"><span>Yes, or I am not sure</span></label><p class="ui-help" id="code-h" hidden>Then we lock online banking when you send this. You set a new password by phone, 03 5550 0170.</p></fieldset>
+      <div class="ui-stack ui-stack--sm"><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send claim</button></div><p class="ui-muted">Your answer comes by 29 January at the latest.</p></div>
+    </form></section>
+  <section id="s-case" hidden></section>
+  <p class="fine">Example dates and limits, not the rules of a real bank.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, money = ui.money, esc = ui.escape;
+  const err = (id, text) => { const p = $(id); p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; p.hidden = !text; const f = $(id.slice(0, -2)); if (f?.matches('textarea')) text ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); };
+  const PAYS = [{ id: 'marlow', who: 'Marlow Office Chairs', to: 'Northway Bank, account ending 7719', first: 'New account', day: '28 December, 11:52 am', sum: 4850 }, { id: 'rent', who: 'Harrow Property Group', to: 'Belhaven Bank, account ending 1204', first: 'Paid 31 times before', day: '24 December, 9:00 am', sum: 3120 }, { id: 'print', who: 'Lantern Print', to: 'Fernlea Bank, account ending 5563', first: 'Paid twice before', day: '18 December, 4:20 pm', sum: 286.4 }, { id: 'old', who: 'Westgate Tools', day: '9 October 2025', sum: 1240, old: true }];
+  const HOW = [['bill', 'A message or bill with a new account number'], ['bank', 'A call from somebody who said they were the bank or the police'], ['shop', 'A shop or an advert that does not exist'], ['friend', 'Somebody I met online'], ['other', 'Something else']];
+  const PROOF = [['The message, or a screenshot of it', true], ['The real bill, if there is one', false], ['The number or address they used', false]];
+  let pay = null, files = {};
+  $('pays').innerHTML = PAYS.map((p) => `<li>${p.old ? `<div class="ui-list__row" style="color:var(--text-muted)"><span class="ui-two ui-two--wrap"><span>${p.who}</span><small>${p.day}. Too old: the limit is 13 months</small></span><span class="ui-list__end"><span class="ui-num">${money(p.sum)}</span></span></div>` : `<button class="ui-list__row" type="button" data-pay="${p.id}"><span class="ui-two"><span>${p.who}</span><small>${p.day}</small></span><span class="ui-list__end"><span class="ui-num">${money(p.sum)}</span>${ui.icon('chevron-right', 'sm')}</span></button>`}</li>`).join('');
+  $('how').insertAdjacentHTML('beforeend', HOW.map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}"><span>${t}</span></label>`).join(''));
+  const proofs = () => { $('proofs').innerHTML = PROOF.map(([t, must], i) => `<li>${files[i] ? `<span>${ui.icon('check')}</span>` : ''}<span class="t">${t}${must ? '' : ' <span class="ui-muted">(optional)</span>'}${files[i] ? `<br><span class="ui-small ui-muted">${esc(files[i])}</span>` : ''}</span><label class="ui-btn ui-btn--sm pick">${files[i] ? 'Replace' : 'Add'}<input type="file" data-file="${i}" aria-label="${files[i] ? 'Replace' : 'Add'}: ${t}"></label></li>`).join(''); };
+  const show = (s) => { for (const x of ['s-pay', 's-ask', 's-case']) $(x).hidden = x !== s; };
+  function list() { pay = null; show('s-pay'); $('h').textContent = 'Which transfer were you tricked into?'; }
+  function choose(id) { pay = PAYS.find((p) => p.id === id); files = {}; show('s-ask'); $('first').hidden = false; $('held').hidden = $('form').hidden = true; $('h').textContent = 'Claim this transfer back'; $('chosen').innerHTML = `<span class="ui-two ui-two--wrap"><b>${pay.who}</b><small>${pay.to}<br>${pay.day}. ${pay.first}</small></span><b class="ui-num">${money(pay.sum)}</b>`; }
+  function held() { $('first').hidden = true; $('held').hidden = $('form').hidden = false; proofs(); }
+  $('pays').onclick = (e) => { const b = e.target.closest('[data-pay]'); if (b) { choose(b.dataset.pay); scrollTo(0, 0); ui.settle($('first')); $('h').focus(); } };
+  $('other').onclick = () => { const was = pay.id; list(); $('pays').querySelector(`[data-pay=${was}]`).focus(); };
+  document.querySelector('[data-other]').onclick = () => ui.toast('Card disputes are not part of this demo', { kind: 'info' });
+  $('hold').onclick = () => { $('hold').setAttribute('aria-busy', 'true'); setTimeout(() => { $('hold').removeAttribute('aria-busy'); held(); $('how').querySelector('input').focus({ preventScroll: true, focusVisible: false }); }, 700); };
+  $('how').addEventListener('change', () => err('how-e', '')); $('why').addEventListener('input', () => err('why-e', '')); $('code').addEventListener('change', (e) => { $('code-h').hidden = e.target.value !== 'yes'; });
+  $('proofs').addEventListener('change', (e) => { const i = e.target.dataset.file, f = e.target.files?.[0]; if (f) { files[i] = f.name; proofs(); err('proof-e', ''); $('proofs').querySelector(`[data-file="${i}"]`).focus(); } });
+  $('form').onsubmit = (e) => { e.preventDefault(); const how = document.querySelector('[name=how]:checked'), why = $('why').value.trim(); err('how-e', how ? '' : 'Choose what comes closest.'); err('why-e', why ? '' : 'Say in a sentence why it looked real.'); err('proof-e', files[0] ? '' : 'Add the message or a screenshot of it. The other bank cannot decide without it.');
+    const first = !how ? $('how').querySelector('input') : !why ? $('why') : !files[0] ? $('proofs').querySelector('input') : null; if (first) { first.focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); lines('sent'); $('h').focus(); }, 700); };
+  function lines(s) { show('s-case'); scrollTo(0, 0); const sum = pay.sum, got = s === 'part-back' ? 1730 : 0, no = s === 'declined', part = s === 'part-back';
+    $('h').textContent = part ? `${money(got)} is back, ${money(sum - got)} is still missing` : no ? 'The banks said no. You can object until 26 February' : 'Both banks are looking for your money';
+    $('s-case').innerHTML = `<div class="back"><div class="ui-spread"><span>Back on your account</span><span><b class="ui-num">${money(got)}</b> of <span class="ui-num">${money(sum)}</span></span></div><progress class="ui-progress ui-progress--thick" max="${sum}" value="${got}" aria-label="Money that is back"></progress></div>
+      ${no ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Why: a warning was shown before you paid</p><p>The account and the name did not match, and the payment was confirmed. The money had left the other account within 20 minutes.</p></div></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-say="The objection is not part of this demo">Object to the decision</button><button class="ui-btn ui-btn--lg" data-say="The letter is not part of this demo">Read the whole answer</button></div>` : ''}
+      <div class="banks"><div><b>Your bank, Belhaven</b><span class="ui-status ${part || no ? 'ui-status--done' : 'ui-status--part'}">${part ? 'Agrees that it was a scam' : no ? 'Decided on 27 January' : 'Reads your claim'}</span></div><div><b>Their bank, Northway</b><span class="ui-status ui-status--${no ? 'done' : 'part'}">${part ? 'Holds the account, follows the rest' : no ? 'Found nothing left' : 'Holds the account, answers by 6 January'}</span></div></div>
+      <ol class="ui-timeline"><li class="is-done"><span>Other bank asked to hold the money</span><time>28 December, 2:14 pm</time></li><li class="is-done"><span>Claim TR-5108 sent</span><time>28 December</time></li>${part ? `<li class="is-done"><span>${money(1730)} found and paid back</span><time>4 January</time></li><li class="is-now"><b>The rest went on to two other accounts. More can come back in parts</b><time>Until 28 March</time></li>` : no ? '' : '<li class="is-now"><b>Both banks check the claim</b><time>You can add proof until 11 January</time></li>'}${no ? `<li class="is-done"><span>Answer: no refund</span><time>27 January</time></li>` : `<li class="is-next"><span>${part ? 'Answer: does your bank pay the rest, and why' : 'Your answer: all, a part or nothing, and why'}</span><time>29 January at the latest</time></li>`}</ol>
+      ${no ? '' : `<div class="go"><button class="ui-btn ui-btn--lg" data-say="Adding proof later is not part of this demo">Add proof</button><button class="ui-btn ui-btn--lg" data-ui-copy="TR-5108">Copy the number for the police</button>${part ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--lg" id="on">Show the day some is found</button>'}</div>`}`;
+    $('s-case').querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => ui.toast(b.dataset.say, { kind: 'info' }); }); if ($('on')) $('on').onclick = () => { lines('part-back'); $('h').focus(); }; }
+  list(); if (S !== 'default') { choose('marlow'); if (S === 'money-held') { held(); } else lines(S); }
+});
+</script>
+</body>
+</html>

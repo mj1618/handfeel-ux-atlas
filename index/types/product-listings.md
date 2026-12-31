@@ -3,8 +3,8 @@
 
 Let shoppers get from many products to the few worth opening or buying.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-listings/deliver-to-bar, product-listings/pick-from-customer-photos, product-listings/size-from-the-old-part, product-listings/one-product-at-a-time.
-13 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products, deliver to, delivery location selector, ship-to bar, postcode checker, delivery area check, location selector, swipe to shop, swipe shopping, like or skip, product card swipe, discovery feed, customer photos wall, shoppable feed, shoppable Instagram, UGC gallery, user generated content gallery, social commerce feed, shop by photos, tyre finder, tire finder, tyre size search, search by size, sidewall size, parts by dimensions, replacement part finder.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-listings/part-from-the-drawing, product-listings/deliver-to-bar, product-listings/pick-from-customer-photos, product-listings/size-from-the-old-part, product-listings/one-product-at-a-time.
+14 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products, deliver to, delivery location selector, ship-to bar, postcode checker, delivery area check, location selector, swipe to shop, swipe shopping, like or skip, product card swipe, discovery feed, customer photos wall, shoppable feed, shoppable Instagram, UGC gallery, user generated content gallery, social commerce feed, shop by photos, tyre finder, tire finder, tyre size search, search by size, sidewall size, parts by dimensions, replacement part finder, parts diagram, exploded view, exploded parts diagram, car parts by number plate, licence plate lookup, fitment search, spare parts catalogue, OEM parts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come to look around on a phone, not to find one thing: **One product at a time** (`one-product-at-a-time`). Each product gets the whole screen and one small decision. What they like is kept. Keep the grid for everybody who searches.
 - If people doubt how it looks in a normal home, and buyers send you photos: **Pick from photos of other buyers** (`pick-from-customer-photos`). Real rooms, narrowed to homes like theirs, with everything in the picture ready to buy. Keep a normal grid beside it.
 - If you sell spares whose size is printed on the old part: tyres, filters, belts, batteries: **Tyre finder (size from the old part)** (`size-from-the-old-part`). They copy the numbers from the part in front of them. A drawing shows where these stand.
+- If people see the broken part but do not know its name or number: **Car parts from a drawing of your car** (`part-from-the-drawing`). They press it in a drawing of their own car, and only makers that fit are shown.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product list with specs | Numbers, side by side | 7 to 9 | From the comparison | 20 to thousands | Rows with three facts | Every fact, for every product |
 | Shop by what you own | The thing you own | 4 to 8, only what fits | Yes, on the card | 50 to thousands | Rows, each says it fits | High: what fits what |
 | Menu with sticky categories | Scrolling and jumping | 6 | Yes, in a sheet | 10 to 60 | Made for it | Good group names |
+| Car parts from a drawing of your car | Your car, then a drawing | 2 to 4 that fit | Yes, after two questions | Hundreds of parts per car | Drawing, names, then makers | High: drawings and fitting data |
 | Deliver-to bar | Your place, then the day | 4 to 8 | No, product page first | 20 to thousands | Good, place in its own line | High: stock and days per area |
 | Product finder quiz | Answers to questions | 3 suggestions | Yes, from the result | 20 to 500 | Very good, big answers | High: rules per answer |
 | Quick order form | Code or name | None until typed | Yes, many lines | Any, if codes are known | Works, better at a desk | Low |
@@ -68,42 +70,47 @@ Say once which lamp, car or printer you have. Every list then shows what fits it
 Everything on one page in groups. A bar of group names stays on top and jumps. Best for: Restaurants, cafes, services and small shops with up to about 60 things. Avoid when: There are hundreds of products, or more than about nine groups. In the test: One page and nothing hidden. The number on the plus says at once what is in the basket.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/menu-with-sticky-categories.html)
 
-### 6. Deliver-to bar (`deliver-to-bar`)
+### 6. Car parts from a drawing of your car (`part-from-the-drawing`)
+
+Enter the plate, press the part in a drawing of your car, and see each maker whose part fits. Best for: Spares for cars, bikes, mowers and machines, when people can see the part but do not know its name. Avoid when: A few spares per machine, or things people know by name. A list is quicker and needs no drawings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/part-from-the-drawing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/part-from-the-drawing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/part-from-the-drawing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/part-from-the-drawing.html)
+
+### 7. Deliver-to bar (`deliver-to-bar`)
 
 The header says where you are; every product shows the day it can be there, or that it cannot. Best for: Large or fresh goods, several store rooms, big countries: wherever the day and the cost depend on the address. Avoid when: Everything goes everywhere in the same few days for the same price. Then one line beside the buy button is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/deliver-to-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/deliver-to-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/deliver-to-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/deliver-to-bar.html)
 
-### 7. Product finder quiz (`help-me-choose`)
+### 8. Product finder quiz (`help-me-choose`)
 
 Three questions in plain words, then three products, each with its reasons. Best for: Buyers who do not know the terms: lighting, mattresses, skin care, laptops, plans, insurance. Avoid when: Most visitors are regulars, or your products hardly differ. In the test: Like a good shop assistant: three questions, then three lamps with the reason and the catch of each.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/help-me-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/help-me-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/help-me-choose.html)
 
-### 8. Quick order form (`by-code-and-amount`)
+### 9. Quick order form (`by-code-and-amount`)
 
 Type a code and a quantity per line, paste a list, or load an earlier order. Best for: Wholesale and trade customers who order often and know the codes. Avoid when: Private shoppers, or a range without codes that people use. In the test: Hands stay on the keys: type, Enter, number, Enter. Errors are found per line and say what to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/by-code-and-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/by-code-and-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/by-code-and-amount.html)
 
-### 9. Pick from photos of other buyers (`pick-from-customer-photos`)
+### 10. Pick from photos of other buyers (`pick-from-customer-photos`)
 
 Browse the homes of people who bought, narrow to one like yours, and buy what is in the picture. Best for: Furniture, lamps, clothes and make-up, where people ask how it looks in real life. Avoid when: You have fewer than about 20 good photos, or people search for a part.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/pick-from-customer-photos.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/pick-from-customer-photos.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/pick-from-customer-photos-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/pick-from-customer-photos.html)
 
-### 10. Shop the look page (`shop-the-look-page`)
+### 11. Shop the look page (`shop-the-look-page`)
 
 A furnished room with numbers on it. Buy one thing in it, or all of them. Best for: Furniture, lighting, clothes and gifts: things that sell better together. Avoid when: Spare parts and other goods bought for a purpose, or when you cannot keep pictures current. In the test: Pleasant to look at and quick to buy from, as long as one of the rooms is yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/shop-the-look-page.html)
 
-### 11. Tyre finder (size from the old part) (`size-from-the-old-part`)
+### 12. Tyre finder (size from the old part) (`size-from-the-old-part`)
 
 A picture shows where the numbers stand on the old part, and those numbers find what fits. Best for: Tyres, filters, belts, batteries and other spares whose size is printed on the old part. Avoid when: The size is not on the part, or people only know the machine: ask what they own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/size-from-the-old-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-from-the-old-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-from-the-old-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/size-from-the-old-part.html)
 
-### 12. One product at a time (`one-product-at-a-time`)
+### 13. One product at a time (`one-product-at-a-time`)
 
 One large product card. Swipe or press Like, Skip or Add; liked ones gather in a list. Best for: Clothes, lamps, gifts and art, where taste decides and people browse on a phone without a plan. Avoid when: People know what they want, compare numbers, or the range has hundreds of products and no way to narrow it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/one-product-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/one-product-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/one-product-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/one-product-at-a-time.html)
 
-### 13. Size line-up (`size-line-up`)
+### 14. Size line-up (`size-line-up`)
 
 New idea, not seen in a product yet. All products at one scale on a ruled shelf. Set your space to see what fits. Best for: Lamps, furniture, plants, luggage, screens and bags, where size decides and pictures mislead. Avoid when: Size does not matter, sizes differ a hundredfold, or you have no cut-out pictures and exact measurements. In the test: The only one that answers "what fits in 32 cm?" exactly, and you see how much room is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/size-line-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/previews/size-line-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-listings/size-line-up.html)

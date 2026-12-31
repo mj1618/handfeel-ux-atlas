@@ -4,7 +4,7 @@
 Find out whether a price is fair, before you buy something or put it up for sale.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: price tracker, price graph, price history graph, price drop alert, price alert, price insights, buy or wait, price prediction, price change table, suggested price, price suggestion, pricing helper, price guidance, what is it worth, comparable sales, sold listings, price check.
+9 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: price tracker, price graph, price history graph, price drop alert, price alert, price insights, buy or wait, price prediction, price change table, suggested price, price suggestion, pricing helper, price guidance, what is it worth, comparable sales, sold listings, price check, barcode scanner, price scanner, scan barcode, shopping scanner, compare by barcode, compare shops, price comparison, EAN, UPC.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people sell now and then, and have no idea what to ask: **Two prices: sell fast or earn more** (`sell-fast-or-earn-more`). Time or money is a question everybody can answer.
 - If every piece differs in condition or extras: **Price from recently sold items** (`recently-sold-items`). The seller picks what is really comparable.
 - If sellers want to weigh time against money, and you have many sales: **Price slider with time to sell** (`price-slider-with-time-to-sell`). Each price shows its own waiting time and payout.
+- If people stand in a shop with the thing in their hand: **Scan a barcode, compare shops** (`scan-and-compare-shops`). They hold the camera over the barcode, and the shops come in order of the total.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Price history chart | Buyers | How did it move? | A few seconds | Yes, the whole year | Months of daily prices | Good, read by dragging |
 | Low, typical or high scale | Buyers | Is it fair now? | One look | Folded away | 60 days or more | Very good |
+| Scan a barcode, compare shops | Buyers in a shop | Is it cheaper elsewhere? | One sentence | Yes, every shop’s total | Prices of many shops | Made for it |
 | Suggested price range for sellers | Sellers | Is my price sensible? | A few seconds | A dot per sale | Five sales or more | Good |
 | Buy now or wait advice | Buyers | Should I buy today? | One look | How often waiting paid | 6 to 12 months | Very good |
 | Two prices: sell fast or earn more | Sellers | What should I ask? | One look | Hardly | Sales with days taken | Very good |
@@ -43,32 +45,37 @@ A line shows what it cost over a year, with the lowest price marked and an alert
 A three-part scale says whether today's price is low, typical or high for this thing. Best for: Product and flight pages where most people want the verdict and not the chart, and lists where it shrinks to one word. Avoid when: There are fewer than about 60 days of prices, or every version has its own price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/low-typical-high-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/low-typical-high-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/low-typical-high-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/low-typical-high-scale.html)
 
-### 3. Suggested price range for sellers (`suggested-price-range`)
+### 3. Scan a barcode, compare shops (`scan-and-compare-shops`)
+
+Hold the phone over the barcode and see what the same thing costs elsewhere, delivery included. Best for: Somebody standing in a shop with the thing in their hand: electronics, toys, tools, books, household goods. Avoid when: Things without a common barcode: fresh food, clothes of one shop, second-hand and handmade.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/scan-and-compare-shops.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/scan-and-compare-shops.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/scan-and-compare-shops-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/scan-and-compare-shops.html)
+
+### 4. Suggested price range for sellers (`suggested-price-range`)
 
 Type your price and a marker shows where it lies among what others really got. Best for: The price step of a selling form, where people already have a figure in mind. Avoid when: Things are one of a kind, or fewer than five like it were sold.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/suggested-price-range.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/suggested-price-range.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/suggested-price-range-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/suggested-price-range.html)
 
-### 4. Buy now or wait advice (`buy-now-or-wait`)
+### 5. Buy now or wait advice (`buy-now-or-wait`)
 
 Says "Buy now" or "Wait", with the reason and how often waiting paid off. Best for: Flights, hotels and electronics: costly things with prices that move, for people who can wait a little. Avoid when: You cannot show what the advice rests on, or you earn more when people follow it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/buy-now-or-wait.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/buy-now-or-wait.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/buy-now-or-wait-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/buy-now-or-wait.html)
 
-### 5. Two prices: sell fast or earn more (`sell-fast-or-earn-more`)
+### 6. Two prices: sell fast or earn more (`sell-fast-or-earn-more`)
 
 Choose between a lower price that sells in days and a higher one that takes weeks. Best for: People who sell now and then and have no price in mind: phones, clothes, furniture, cars. Avoid when: Sellers set many prices a day, or the two prices would lie less than about 15% apart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/sell-fast-or-earn-more.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/sell-fast-or-earn-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/sell-fast-or-earn-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/sell-fast-or-earn-more.html)
 
-### 6. Price from recently sold items (`recently-sold-items`)
+### 7. Price from recently sold items (`recently-sold-items`)
 
 See what like things sold for, untick those that differ, and ask the middle price. Best for: Used, collected and single things, where condition and extras decide the price. Avoid when: Thousands were sold and are all alike: then the range says it faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/recently-sold-items.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/recently-sold-items.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/recently-sold-items-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/recently-sold-items.html)
 
-### 7. Price slider with time to sell (`price-slider-with-time-to-sell`)
+### 8. Price slider with time to sell (`price-slider-with-time-to-sell`)
 
 Drag the price and see how fast it would sell and what you would receive. Best for: Sellers who want to weigh time against money: homes, cars, tickets, rooms, dearer used things. Avoid when: You have too few sales to say how long a price takes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-slider-with-time-to-sell.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/price-slider-with-time-to-sell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/price-slider-with-time-to-sell-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/price-slider-with-time-to-sell.html)
 
-### 8. Price history list (`price-change-list`)
+### 9. Price history list (`price-change-list`)
 
 Every price change in a table: from when, how much, how long, and at which shop. Best for: Buyers for a business, price claims and checks, and things that change a few times a year. Avoid when: The price changes daily: a list of hundreds of rows says less than a line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-change-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/price-change-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/previews/price-change-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/price-history-and-advice/price-change-list.html)
@@ -86,6 +93,6 @@ Every price change in a table: from when, how much, how long, and at which shop.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Vehicle listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Selling a home: price, offers and progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Vehicle listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Other sellers and brands](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Store finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders.md), [Selling a home: price, offers and progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=price-history-and-advice. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.json

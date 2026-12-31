@@ -3,7 +3,7 @@
 
 Says "Buy now" or "Wait", with the reason and how often waiting paid off.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flights, hotels and electronics: costly things with prices that move, for people who can wait a little

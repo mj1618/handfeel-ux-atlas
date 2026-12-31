@@ -3,7 +3,7 @@
 
 A small dialog asks for two things. The full form is one press away.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Adding a record in the middle of other work, or several in a row

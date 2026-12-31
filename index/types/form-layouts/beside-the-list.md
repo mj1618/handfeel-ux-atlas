@@ -3,7 +3,7 @@
 
 The form opens in a panel on the right while the list stays in view.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating
@@ -94,6 +94,7 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 - [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Dense data entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/dense-entry.md): The whole record on one screen, filled with the keyboard only. Enter moves on.
+- Alternative to [Tree of parts beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/tree-beside-the-form.md): Parts within parts as a tree. Each has its own form, beside the tree or under its own row on a phone.
 
 ## Tested by agents, not by people
 

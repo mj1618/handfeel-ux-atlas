@@ -3,7 +3,7 @@
 
 A new rule only watches first and lists who it would have blocked, before you turn it on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any rule that can block people, in a company where nobody knows every exception.

@@ -3,7 +3,7 @@
 
 Tick the cash and cheques you take to the bank. The slip adds them up to the one line the bank shows.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, schools, clubs and trades that carry cash and cheques to the bank.
@@ -83,3 +83,4 @@ The list first, then slip, counted cash and button in one column.
 - [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 - [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md): One payment is spread over open invoices, oldest first. You correct the amounts.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- Alternative to [Post-dated cheques by date (cheque register)](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/cheques-held-until-their-date.md): Cheques you hold or gave out stand by their date, with what the account has after each one.

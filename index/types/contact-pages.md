@@ -3,8 +3,8 @@
 
 Reach the right person and know when they will answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: contact-pages/answer-first-then-contact, contact-pages/formal-complaint.
-7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call, contact support page, help and support, get support, self-service first, contact deflection, ticket deflection, complaint form, make a complaint, file a complaint, complaints page, grievance form, dispute form, complaints procedure.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: contact-pages/answer-first-then-contact, contact-pages/formal-complaint, contact-pages/keep-my-place-and-ring-me.
+8 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call, contact support page, help and support, get support, self-service first, contact deflection, ticket deflection, complaint form, make a complaint, file a complaint, complaints page, grievance form, dispute form, complaints procedure, call back, callback request, request a callback, virtual hold, virtual queue, keep my place in the queue, call-back offer, hold position message, queue position.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have several offices and also a lot of messages: **Contact form with details beside** (`contact-form-with-details-beside`). Keep it as the contact page with the places in short below, and link to a locations page of its own.
 - If most messages ask what is already written down, and the team is small: **Answer first, then contact** (`answer-first-then-contact`). The answer comes at once, and one No or one search is enough to reach a person.
 - If somebody has a complaint that needs a written answer by a date: **Complaint form with answer dates** (`formal-complaint`). It asks what happened and what would put it right, gives a case number, and names the day of each answer and who decides after that.
+- If phones are often busy, and people need an answer today: **Keep my place and call me back** (`keep-my-place-and-ring-me`). They hang up, keep their place and are called in turn. Booking a call fixes a later day instead.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Office locations page | Branches and a map | 4, far down the page | The head office, not the branch | Next opening for each branch | Medium: hours of every branch | List first, map on request |
 | Book a call page | A person and free times | 4, or 5 to book | One person, or the office | Later times can be booked | Medium: real, current diaries | Days, then times, then fields |
 | Complaint form with answer dates | What happened, and what next | One form | A named person | Same dates, counted in working days | Dates, names, ombudsman details | Dates in short, then the form |
+| Keep my place and call me back | Your place and the minutes | None: 2 fields, then a call | Whoever is free next | A place for tomorrow morning | High: tied to the phone system | Place, number, one button |
 
 ## Options
 
@@ -67,6 +69,11 @@ Pick a free time with a named person, and they call you. Best for: Sales, advice
 What happened, what would put it right, and the days on which you get an answer. Best for: Firms and offices that must answer complaints in writing: banks, energy, health, housing, trades. Avoid when: Most messages are small troubles: a normal message to the right team solves them sooner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/formal-complaint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/formal-complaint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/formal-complaint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/formal-complaint.html)
 
+### 8. Keep my place and call me back (`keep-my-place-and-ring-me`)
+
+See your place in the phone queue, leave your number, hang up, and get the call when it is your turn. Best for: Support and repair lines with waits of more than about 5 minutes. Avoid when: Somebody usually picks up at once, or you cannot say how long it takes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/keep-my-place-and-ring-me.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/keep-my-place-and-ring-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/keep-my-place-and-ring-me-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/keep-my-place-and-ring-me.html)
+
 ## Pitfalls
 
 - A form as the only way. If there is a number, show it as text on the page.
@@ -82,6 +89,7 @@ What happened, what would put it right, and the days on which you get an answer.
 - A sticky phone header that covers the confirmation after sending. Scroll the heading clear of it.
 - Emptying a choice in silence. If a new topic changes who answers or which times are free, keep what still fits and say what does not.
 - Hiding the way to a person behind answers and never opening it. One search or one No has to be enough, and an emergency number is never hidden.
+- Offering a call back without a time. Say the place, the minutes and the number you call from, and what happens if nobody picks up.
 
 ## Test results
 
@@ -110,6 +118,6 @@ Goals:
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=contact-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.json

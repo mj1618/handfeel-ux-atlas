@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Former students directory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+body { --w: 1080px; }
+.find { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); } .find > .ui-control { flex: 1 1 300px; min-width: 0; } .find .ui-select { flex: 0 1 190px; } .find .ui-btn { height: var(--h-lg); }
+.yrs { margin-top: var(--sp-5); } .yrs .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-3); line-height: 20px; } .bars { display: flex; align-items: end; gap: 2px; height: 76px; margin-top: var(--sp-2); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .bars button { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: end; padding: 0; border: 0; border-bottom: 1px solid var(--line-press); background: none; cursor: pointer; } .bars i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--text) 26%, var(--surface)); pointer-events: none; } .bars button:hover i { background: var(--text-muted); } .bars .on i { background: var(--primary); } .bars.all i { background: color-mix(in oklab, var(--primary) 55%, var(--surface)); }
+.cap .ui-link { min-height: 24px; } .ax { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; font-variant-numeric: tabular-nums; }
+.said { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-5); min-height: 32px; }
+.g { margin: var(--sp-3) 0 0; padding-bottom: 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
+.ps { list-style: none; margin: 0; padding: 0; } .ps li { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .ps b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ps small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .ps .help { display: flex; gap: 6px; font-size: var(--fs-13); } .ps .help .ui-icon { flex: none; color: var(--good); margin-top: 2px; } .ps li.me { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; }
+.old { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); padding: 10px var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); line-height: 20px; } .old p { margin: 0 auto 0 0; }
+.route { display: flex; gap: var(--sp-2); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .route .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 760px) { .ps li { grid-template-columns: 40px minmax(0, 1fr) auto; } .ps li > :nth-child(3), .ps li > .help, .ps li > .nohelp { grid-column: 2 / -1; } .ps li > .act { grid-row: 1; grid-column: 3; } .ps li > .nohelp { display: none; } .find .ui-select { flex: 1 1 130px; } .bars { gap: 1px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread"><div><h1 class="h1" id="h" tabindex="-1">Former students</h1><p class="quiet" id="lead"></p></div><button class="ui-btn" type="button" id="mine">Your entry</button></header>
+  <div id="old"></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name, job or company" aria-label="Find a former student" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="place" aria-label="Lives in"></select></span><button class="ui-btn ui-btn--toggle" type="button" id="help" aria-pressed="false">Offers help</button></div>
+  <section class="yrs" aria-label="Year of leaving school"><div class="cap"><b class="ui-strong" id="yt"></b><span class="row"><button class="ui-link" type="button" id="own">Your year, 2011</button><button class="ui-link" type="button" id="every">All years</button></span></div><div class="bars" id="bars"></div><div class="ax" aria-hidden="true"><span>1994</span><span>2002</span><span>2010</span><span>2018</span><span>2026</span></div></section>
+  <div class="said"><span id="n" role="status"></span></div><div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" data-ui-strict aria-labelledby="w-t"><button class="ui-sheet__grip" type="button"></button><form id="wf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body form"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="6"></textarea><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Write a line about why you get in touch</span></p></div><p class="route"><i data-ui-icon="lock sm"></i><span id="w-r"></span></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="w-go">Send message</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="entry" data-ui-strict aria-labelledby="en-t"><form id="ef" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="en-t">Your entry</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body form">
+  <div class="ui-field"><label class="ui-label" for="en-n">Name</label><input class="ui-input" id="en-n" value="Imogen Kessler" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="en-o">Name at school <span class="ui-label__hint">If it was another</span></label><input class="ui-input" id="en-o" value="Imogen Hartley" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="en-j">What you do</label><input class="ui-input" id="en-j" value="Accountant, Pellrowe" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="en-p">Where you live</label><input class="ui-input" id="en-p" value="Fairlea" autocomplete="off"></div>
+  <fieldset class="ui-choices"><legend>You offer help with</legend><label class="ui-choice"><input class="ui-check" type="checkbox" name="hp" value="work experience"><span>A week of work experience</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="hp" value="choosing a career"><span>Choosing a career</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="hp" value="a first application"><span>A first application</span></label></fieldset>
+  <fieldset class="ui-choices"><legend>Who sees your entry</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="see" value="all" checked><span>All former students</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="see" value="year"><span>Only your year, 2011</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="see" value="none"><span class="ui-choice__text"><span>Nobody</span><span class="ui-small ui-muted">You can still look, and nobody can write to you</span></span></label></fieldset>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save entry</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, esc = ui.escape, Y0 = 1994, Y1 = 2026, MY = 2011;
+/* name | name at school | year | what they do | place | offers help with | how old the entry is, in years */
+const P = `Imogen Kessler|Imogen Hartley|2011|Accountant, Pellrowe|Fairlea||3
+Zanele Mokoena||2011|Civil engineer, Tideway Rail|Singapore|work experience, choosing a career|0
+Daniel Whitlock||2011|Electrician, own business|Fairlea|work experience|1
+Anna Petrov-Lindqvist|Anna Petrov|2011|Paediatric nurse, Redcliff Hospital|Redcliff|choosing a career|0
+Tom Abernathy||2011|Primary school teacher|Harbour Road||2
+Sofia Papadopoulos-Whitmore|Sofia Papadopoulos|2011|Architect, Whitmore and Vale|London|a first application|1
+Malik Osei||2011|Chef, Osei’s Table|Fairlea||6
+Priya Raghunathan||2012|Software developer, Northlight|Berlin|a first application, choosing a career|0
+Luca Ferrante||2012|Physiotherapist, Elmfield Clinic|Fairlea|work experience|0
+Grace Nakamura||2010|Translator|Kyoto||1
+Hana Suzuki||2010|Vet, Fairlea Animal Clinic|Fairlea|work experience, choosing a career|0
+Rosa Delgado||2009|Lawyer, Delgado Partners|Redcliff|a first application|1
+Owen Fairley||1994|Retired headteacher|Fairlea|choosing a career|0
+Margaret Okonkwo-Hughes|Margaret Hughes|1996|Judge|London||4
+Peter Vanderlinden||1998|Marine biologist, Coast Institute|Harbour Road|work experience|1
+Marcus Adeyemi||2001|Sales director, Brightwell|Fairlea|a first application|0
+Claire Fontaine|Claire Marsh|2003|Museum curator|Paris||2
+Kofi Mensah||2005|Airline pilot|Singapore|choosing a career|0
+Isabella Nguyen||2006|Pharmacist|Redcliff|work experience|1
+Yusuf Demir||2007|Bus company manager|Fairlea||3
+Freya Lindholm||2008|Radio presenter|London|choosing a career|0
+Arjun Mehta||2013|Bank adviser, Harbour Bank|Fairlea|a first application|0
+Tessa Brightman||2014|Set designer|Berlin||1
+Liam O’Connell||2015|Paramedic|Redcliff|choosing a career|0
+Aisha Bello||2016|Data analyst, Tideway Rail|London|a first application|0
+Oscar Lindqvist||2017|Carpenter, Lindqvist and Son|Fairlea|work experience|0
+Chloe Marchetti||2018|Journalist, Fairlea Post|Fairlea|choosing a career|0
+Mei-Lin Hartono||2020|Medical student|Singapore|a first application|0
+Ben Fairley||2022|Apprentice boat builder|Harbour Road||0
+Nadia Rahimi||2023|Law student|London||0
+Jonas Whitfield||2025|Trainee chef, Osei’s Table|Fairlea||0`.split('\n').map((l, i) => { const [name, was, year, job, place, help, age] = l.split('|'); return { i, name, was, year: +year, job, place, help: help ? help.split(', ') : [], age: +age, av: i % 6 + 1 }; });
+/* how many have an entry in each year; the list shows those of them this demo knows */
+const COUNT = (y) => Math.max(P.filter((p) => p.year === y).length, Math.round(18 + (y - Y0) * 1.5 + 9 * Math.sin(y * 1.7) - (y > 2021 ? (y - 2021) * 9 : 0))), YS = Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i), TOP = Math.max(...YS.map(COUNT)), ALLN = YS.reduce((t, y) => t + COUNT(y), 0);
+let from = MY, to = MY, me = P[0], wrote = new Set(), who = null, see = 'all';
+const all = () => from === Y0 && to === Y1, ini = (n) => n.split(/[ -]/).map((w) => w[0]).filter((c, i, a) => !i || i === a.length - 1).join('');
+$('place').innerHTML = `<option value="">Lives anywhere</option>${[...new Set(P.map((p) => p.place))].sort().map((c) => `<option value="${c}">${c} (${P.filter((p) => p.place === c).length})</option>`).join('')}`;
+const hit = (p) => ui.matches(`${p.name} ${p.was} ${p.job} ${p.place}`, $('q').value) && (!$('place').value || p.place === $('place').value) && ($('help').getAttribute('aria-pressed') !== 'true' || p.help.length);
+const list = (words) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
+function bars() { $('bars').className = `bars ${all() ? 'all' : ''}`; if (!$('bars').children.length) $('bars').innerHTML = YS.map((y) => `<button type="button" data-y="${y}" aria-label="${y}, ${COUNT(y)} people" title="${y}: ${COUNT(y)}" tabindex="-1"><i style="height:${COUNT(y) / TOP * 100}%"></i></button>`).join(''); [...$('bars').children].forEach((b) => { const y = +b.dataset.y, on = y >= from && y <= to; b.classList.toggle('on', on && !all()); b.setAttribute('aria-pressed', on); b.tabIndex = y === from ? 0 : -1; }); }
+function row(p) { const mine = p === me; return `<li class="${mine ? 'me' : ''}" data-p="${p.i}"><span class="ui-avatar ui-avatar--lg ui-avatar--${p.av}" aria-hidden="true">${ini(p.name)}</span><span><b>${ui.mark(p.name, $('q').value)}</b><small>${mine ? 'You. ' : ''}${p.was ? `At school ${esc(p.was)}, ` : ''}${p.year}</small></span><span>${ui.mark(p.job, $('q').value)}<small>${esc(p.place)}${p.age > 2 ? `, as of ${2026 - p.age}` : ''}</small></span>${p.help.length ? `<span class="help">${ui.icon('check', 'sm')}<span>Helps with ${list(p.help)}</span></span>` : '<span class="nohelp"></span>'}<span class="act">${mine ? '<button class="ui-btn ui-btn--sm" type="button" data-edit>Edit</button>' : wrote.has(p.i) ? `<span class="ui-status ui-status--part">Written today</span>` : `<button class="ui-btn ui-btn--sm" type="button" data-w="${p.i}" aria-label="Write to ${esc(p.name)}">Write</button>`}</span></li>`; }
+function draw() {
+  bars(); const L = P.filter((p) => p.year >= from && p.year <= to && hit(p) && !(p === me && see === 'none')).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)), wide = P.filter(hit), filt = $('q').value || $('place').value || $('help').getAttribute('aria-pressed') === 'true', total = YS.filter((y) => y >= from && y <= to).reduce((t, y) => t + COUNT(y), 0);
+  $('yt').textContent = all() ? 'Left school in any year' : from === to ? `Left school in ${from}` : `Left school from ${from} to ${to}`; $('own').hidden = from === MY && to === MY; $('every').hidden = all();
+  $('n').innerHTML = L.length ? `<b class="ui-strong">${L.length}</b> ${filt ? `found${all() ? '' : ` in ${from === to ? 'this year' : 'these years'}`}` : `of ${total.toLocaleString('en-AU')} shown`}` : '';
+  const years = [...new Set(L.map((p) => p.year))]; $('list').innerHTML = L.length ? years.map((y) => `${years.length > 1 ? `<h2 class="g">${y}</h2>` : ''}<ul class="ps">${L.filter((p) => p.year === y).map(row).join('')}</ul>`).join('') : `<div class="ui-empty">${ui.icon('search')}<h3>Nobody ${all() ? 'found' : from === to ? `from ${from}` : `from ${from} to ${to}`}${$('q').value ? ` for “${esc($('q').value)}”` : ''}</h3><p>${!all() && wide.length ? `${wide.length} in other years.` : 'They may have no entry, or show it only to their own year.'}</p><div class="ui-empty__actions">${!all() && wide.length ? '<button class="ui-btn" type="button" data-wide>Look in all years</button>' : ''}<button class="ui-btn" type="button" data-clear>Clear the search</button></div></div>`;
+  $('lead').textContent = `Fairlea School. ${ALLN.toLocaleString('en-AU')} people keep their own entry here.`; $('old').innerHTML = me.age > 2 ? '<div class="old"><p><b class="ui-strong">Is this still right?</b> Accountant, Pellrowe, in Fairlea. You wrote it in 2023.</p><button class="ui-btn ui-btn--sm" type="button" id="still">Yes, still right</button><button class="ui-btn ui-btn--sm" type="button" data-edit>Change it</button></div>' : '';
+}
+/* a press takes one year, a drag or Shift takes a stretch */
+let start = null; const yearAt = (e) => { const r = $('bars').getBoundingClientRect(); return Math.max(Y0, Math.min(Y1, Y0 + Math.floor((e.clientX - r.left) / r.width * YS.length))); }, set = (a, b) => { from = Math.min(a, b); to = Math.max(a, b); draw(); };
+$('bars').addEventListener('pointerdown', (e) => { if (e.button) return; start = e.shiftKey ? from : yearAt(e); set(start, yearAt(e)); $('bars').setPointerCapture(e.pointerId); }); $('bars').addEventListener('pointermove', (e) => { if (start !== null) { const y = yearAt(e); if (y !== (start === from ? to : from)) set(start, y); } }); for (const n of ['pointerup', 'pointercancel']) $('bars').addEventListener(n, () => { start = null; });
+$('bars').addEventListener('keydown', (e) => { const y = +e.target.dataset.y, d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d && !['Home', 'End'].includes(e.key)) return; e.preventDefault(); if (e.shiftKey && d) { const t = Math.max(from, Math.min(Y1, to + d)); set(from, t); return; } const n = e.key === 'Home' ? Y0 : e.key === 'End' ? Y1 : Math.max(Y0, Math.min(Y1, y + d)); set(n, n); $('bars').children[n - Y0].focus(); });
+$('own').onclick = () => { set(MY, MY); $('every').focus(); }; $('every').onclick = () => { set(Y0, Y1); $('own').focus(); }; $('q').addEventListener('input', draw); $('place').onchange = draw; $('help').onclick = () => { $('help').setAttribute('aria-pressed', $('help').getAttribute('aria-pressed') !== 'true'); draw(); };
+function edit(by) { $('en-n').value = me.name; $('en-o').value = me.was; $('en-j').value = me.job; $('en-p').value = me.place; document.querySelectorAll('[name=hp]').forEach((c) => { c.checked = me.help.includes(c.value); }); document.querySelector(`[name=see][value=${see}]`).checked = true; ui.open('entry', by); }
+$('mine').onclick = () => edit($('mine')); $('ef').onsubmit = (e) => { e.preventDefault(); if (!$('en-n').value.trim()) { $('en-n').setAttribute('aria-invalid', 'true'); $('en-n').focus(); return; } $('en-n').removeAttribute('aria-invalid'); Object.assign(me, { name: $('en-n').value.trim(), was: $('en-o').value.trim(), job: $('en-j').value.trim(), place: $('en-p').value.trim(), age: 0, help: [...document.querySelectorAll('[name=hp]:checked')].map((c) => c.value) }); see = document.querySelector('[name=see]:checked').value; ui.close('entry'); draw(); ui.toast({ all: 'Saved. All former students see it.', year: 'Saved. Only your year sees it.', none: 'Saved. Nobody sees your entry now.' }[see], { kind: 'good' }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.w) { who = P[d.w]; const f = who.name.split(' ')[0]; $('w-t').textContent = `Write to ${who.name}`; $('msg').value = `Hello ${f},\n\nI left Fairlea School in 2011 too. `.replace(who.year === MY ? '\0' : ' too', ''); $('w-r').textContent = `The school passes it on. ${f} sees your name and can answer. You see no address until ${f} writes back.`; $('we').hidden = true; ui.open('write', b); }
+  if ('edit' in d) edit(b); if (b.id === 'still') { me.age = 0; draw(); $('mine').focus({ preventScroll: true }); ui.toast('Thank you. We ask again in two years.'); } if ('wide' in d) { set(Y0, Y1); $('q').focus(); } if ('clear' in d) { $('q').value = ''; $('place').value = ''; $('help').setAttribute('aria-pressed', 'false'); draw(); $('q').focus(); } });
+$('wf').onsubmit = (e) => { e.preventDefault(); const own = $('msg').value.replace(/^Hello.*\n+I left Fairlea School in 2011( too)?\.\s*/, '').trim(); $('we').hidden = !!own; if (!own) { $('msg').focus(); $('msg').setSelectionRange(9999, 9999); return; } wrote.add(who.i); ui.close('write'); draw(); ui.toast(`Passed on to ${who.name.split(' ')[0]}. The answer comes to your email.`, { kind: 'good' }); };
+if (S === 'offers-help') { from = Y0; to = Y1; $('help').setAttribute('aria-pressed', 'true'); $('place').value = 'Fairlea'; } if (S === 'nobody-found') { $('q').value = 'pilot'; } if (S === 'several-years') { from = 2009; to = 2013; } if (S === 'already-written') { wrote.add(1); me.age = 0; } draw();
+if (S === 'your-entry') addEventListener('load', () => $('mine').click()); if (S === 'writing') addEventListener('load', () => document.querySelector('[data-w="1"]').click());
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Copy cells, paste them into a box, and see them as rows right below.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email.

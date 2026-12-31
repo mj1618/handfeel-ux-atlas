@@ -4,7 +4,7 @@
 Note what your monitor at home shows, and let you and the clinic see when it is too high.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: blood pressure log, blood pressure tracker, blood pressure diary, home blood pressure monitoring, HBPM, sugar log, glucose diary, chronic condition diary, remote patient monitoring, RPM dashboard, virtual ward, vital signs entry, doctor report PDF, health report, report for the doctor, printable readings, share with my doctor.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: blood pressure log, blood pressure tracker, blood pressure diary, home blood pressure monitoring, HBPM, sugar log, glucose diary, chronic condition diary, remote patient monitoring, RPM dashboard, virtual ward, vital signs entry, doctor report PDF, health report, report for the doctor, printable readings, share with my doctor, heart rate monitor, heart rate by camera, pulse measurement, finger on camera.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If readings change little from day to day and typing is hard for the person: **Blood pressure picker with three wheels** (`three-wheels`). The wheels start at the last reading, so a small turn is enough.
 - If the monitor cannot connect, but people have a phone in their hand: **Photo of the monitor display** (`photo-of-display`). One photo fills three boxes, and only a doubtful digit is asked about.
 - If somebody has weeks of readings and an appointment: **Report for the doctor (print or PDF)** (`report-for-the-doctor`). One or two sheets with average, highest values and questions are read in a minute.
+- If people have no monitor and want to know their pulse: **Pulse with the phone camera** (`pulse-by-camera`). The phone is enough: a fingertip on the lens for 15 seconds.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Blood pressure picker with three wheels | Turn three wheels | 5 to 15 seconds | Leaving a wheel untouched | The last reading | Nothing |
 | Photo of the monitor display | One photo, one look | About 5 seconds | Glare and blur | The last reading | A camera and good light |
 | Report for the doctor (print or PDF) | Taken from the diary | None | Dates chosen too short | Average, highest, your questions | Readings on 4 days or more |
+| Pulse with the phone camera | Finger on the camera lens | About 20 seconds | Pressing too hard, cold fingers | Pulse, average at rest | A phone with a light |
 
 ## Options
 
@@ -73,6 +75,11 @@ Photograph the display; the three numbers fill in and a doubtful digit is asked 
 Choose dates and parts; average, highest values and your questions stand on one or two sheets. Best for: The step after any of the other ways: somebody has weeks of readings and a visit coming up. Avoid when: The clinic already sees every reading by itself: then only the questions are missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/report-for-the-doctor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/report-for-the-doctor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/report-for-the-doctor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/report-for-the-doctor.html)
 
+### 9. Pulse with the phone camera (`pulse-by-camera`)
+
+A fingertip on the lens, a wave and a ring that fills, then one press says if you were resting. Best for: Fitness and wellbeing apps, and people without a watch or a monitor. Avoid when: The value decides a treatment. Then use a real monitor.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/pulse-by-camera.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/pulse-by-camera.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/previews/pulse-by-camera-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-health-readings/pulse-by-camera.html)
+
 ## Pitfalls
 
 - Three empty boxes in the wrong order. Use the order of the monitor: upper, lower, pulse, with SYS and DIA beside the words.
@@ -86,9 +93,10 @@ Choose dates and parts; average, highest values and your questions stand on one 
 - Treating silence as good news. Somebody who stopped sending is a group of its own.
 - Taking patients off the list without noting what was done.
 - A report of twelve pages. The doctor has a minute: average first, list last.
+- A pulse without what came before it. 112 after sport is fine, at rest it is not.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Live health monitors](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-health-monitors.md), [Health checks and home tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Live health monitors](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-health-monitors.md), [Health checks and home tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=home-health-readings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.json

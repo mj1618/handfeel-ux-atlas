@@ -3,7 +3,7 @@
 
 Press Close the day; it asks about empty meals and says where days like this lead.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diaries that work with averages or advice: food, pain, sleep, drinking. Added to a food diary, not used alone.
@@ -80,3 +80,4 @@ The meals come first and the button under them. Once closed, the result moves to
 
 - [Food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-diary.md): Calories left stand at the top; each meal lists its foods and has its own Add food.
 - [Photo food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md): Photos of meals by the hour, no counting; a week view shows when you eat.
+- Alternative to [Same meal as another day (copy meal)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/same-meal-as-before.md): Your last dinners in a list: one press adds a whole one, or untick what was different.

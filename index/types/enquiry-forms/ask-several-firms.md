@@ -3,7 +3,7 @@
 
 Describe the job once, choose up to three firms and compare their answers side by side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, directories, venue finders and buyers inside large companies

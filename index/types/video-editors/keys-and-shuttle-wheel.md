@@ -3,7 +3,7 @@
 
 Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, reviewers and people who write captions: everybody who looks for one exact picture again and again.
@@ -90,3 +90,4 @@ No key caps. Buttons in two full rows, the wheel below them where the thumb is.
 - [Video player with one control row](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.
 - Alternative to [Draft picture while editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/draft-quality-while-editing.md): The preview is lighter so that it plays smoothly, says so, and still exports in full quality.
 - Alternative to [Dual timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timeline-zoom-and-markers/dual-timeline.md) in Timeline zoom, ruler and markers: The whole film above, the place you are at in close-up below. Nobody has to zoom.
+- Alternative to [Precision trim at a cut](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/last-and-first-picture-at-the-cut.md): Last and first picture of a cut side by side. Move either side, or both, one picture at a time.

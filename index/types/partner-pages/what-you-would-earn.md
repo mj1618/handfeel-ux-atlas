@@ -3,7 +3,7 @@
 
 A slider for the people you send, the monthly sum it brings, when it is paid, and your link.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Affiliate and ambassador programmes for writers, podcasters, trainers and consultants
@@ -78,3 +78,4 @@ The sum and the bars stand first and the slider right below, so both are seen wh
 - [Referral offer page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/referral-offer-page.md): The offer in large letters, what you pay and when, and the friend’s code already in the price.
 - [Affiliate dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/affiliate-dashboard.md) in Tracked links and affiliate earnings: What a partner earned, the link to share, and the clicks and orders behind it.
 - [Earnings by order](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/earnings-by-order.md) in Payouts: Every sale as a row, grouped by the day its money reaches your bank.
+- Alternative to [Franchise page: open your own branch](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/open-your-own-branch.md): What it costs, what a usual first year leaves you, free areas and the steps to opening day.

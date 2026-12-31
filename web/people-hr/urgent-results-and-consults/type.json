@@ -3,7 +3,7 @@
   "name": "Urgent results and consult requests",
   "section": "people-hr",
   "job": "Tell or ask another clinician something that cannot wait, and know that they heard and answered.",
-  "summary": "Critical results by alert, call or list, and consults from finding who is on call to the answer.",
+  "summary": "Critical results by alert, call or list, consults from who is on call to the answer, and chat about one patient.",
   "usefulness": 23,
   "aka": [
     "critical result notification",
@@ -20,14 +20,22 @@
     "on-call doctor",
     "referral to a colleague",
     "curbside consult",
-    "second opinion"
+    "second opinion",
+    "secure clinical chat",
+    "secure messaging",
+    "care team messages",
+    "clinical communication",
+    "message a role",
+    "HIPAA texting"
   ],
   "tags": [
     "health",
     "hospital",
     "lab",
     "on call",
-    "escalation"
+    "escalation",
+    "chat",
+    "care team"
   ],
   "decide": [
     {
@@ -64,6 +72,11 @@
       "if": "Advice has come back and must turn into action",
       "use": "consult-answer",
       "because": "Each step is accepted or refused, so nothing gets lost."
+    },
+    {
+      "if": "Several people look after one patient and talk all day",
+      "use": "chat-tied-to-a-patient",
+      "because": "It belongs to the patient and to roles, so the next shift has everything."
     }
   ],
   "compare": {
@@ -123,6 +136,13 @@
         "Each step is decided",
         "Number of the second",
         "A minute"
+      ],
+      "chat-tied-to-a-patient": [
+        "The whole care team",
+        "The latest message",
+        "Read by, answered by, with time",
+        "Rings again, then the second person",
+        "Seconds to write"
       ]
     }
   },
@@ -132,7 +152,9 @@
     "Call button that dials by itself, or shows only the number",
     "Video instead of a visit",
     "Consult between a family doctor and a hospital",
-    "Photo attached to the question, for skin or wounds"
+    "Photo attached to the question, for skin or wounds",
+    "Second person after 3, 5 or 10 minutes",
+    "Photos and voice messages in the chat"
   ],
   "pitfalls": [
     "Counting “sent” or “opened” as heard. Only a person who takes it on has heard.",
@@ -144,7 +166,8 @@
     "Passing on that ends your duty at once. It ends when the other one says yes.",
     "A consult request without a question. Ask for it first, not at the end.",
     "Advice as a long text. The ward has to find what to do in it.",
-    "Showing patient names on a locked phone."
+    "Showing patient names on a locked phone.",
+    "Counting read as answered. An urgent message rings until somebody says they have it."
   ],
   "usedIn": [
     "patient-records",
@@ -157,7 +180,8 @@
     "vital-signs",
     "medical-notes",
     "alert-watch",
-    "notification-preferences"
+    "notification-preferences",
+    "message-threads"
   ],
   "sources": [
     {
@@ -205,6 +229,22 @@
       "url": "https://uihc.org/ui-consult",
       "publisher": "University of Iowa Health Care",
       "howUsed": "One number to a doctor on call in each department, and what to have ready before calling.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Messaging policies for healthcare organizations",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/frontline/messaging-policies-hc?view=o365-worldwide",
+      "publisher": "Microsoft",
+      "howUsed": "Read receipts for care teams, and urgent messages that notify every two minutes for up to 20 minutes or until they are read. Ours rings until somebody answers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Collaborative communication types",
+      "url": "https://tigerconnect.com/wp-content/uploads/2021/08/Collaborative-Communication-Types-in-TigerConnect.pdf",
+      "publisher": "TigerConnect",
+      "howUsed": "A role stands for the one person on call, past conversations go with the role at a shift change, private groups for one patient, and escalation in steps.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -934,6 +974,116 @@
         "busy-day",
         "answered-today",
         "all-answered"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "chat-tied-to-a-patient",
+      "name": "Secure chat about one patient",
+      "usefulness": 27,
+      "idea": "The care team’s ongoing talk, kept per patient. You write to a role, see who read it, and urgent ones ring.",
+      "bestFor": "Hospital wards and home care, where several people look after one patient over days and shifts.",
+      "avoidWhen": "You need one answer with a deadline from another department. Send a consult request.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to know who is on duty tonight",
+          "The next shift reads the whole talk",
+          "Read and answered are two different things, with name and time"
+        ],
+        "costs": [
+          "Pulls decisions out of the record unless it is saved there",
+          "Too many messages, and urgent loses its meaning",
+          "Needs a roster that is right"
+        ]
+      },
+      "seenIn": [
+        "TigerConnect",
+        "Microsoft Teams for healthcare"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: patients with a talk, each with ward and bed, last message, time and number not read. An urgent one without an answer is red",
+          "Top of the talk: name, age, birth date, ward and bed; Team shows who has which role now",
+          "Message: who, in which role, to which role, time; the text; below it who has read it",
+          "Urgent message: red outline, a bell, whom it rings and when it rings again. For the person who gets it: “I’m coming”, Call, “I can’t, pass on”",
+          "Grey line for events: a new nurse on duty, passed on",
+          "Writing: To (a role, with the person who has it now), box for Urgent, text, Send"
+        ],
+        "flow": [
+          "Choose the patient, then the role: “To: Nurse on duty”. Beside it stands “Rosa Delgado now”",
+          "Send. Below the message: Delivered, not read yet, then Read by Rosa Delgado, 2:50 pm",
+          "Tick Urgent for what cannot wait. It rings until somebody answers, not until somebody reads",
+          "The answer is one press and appears as a message to everybody",
+          "At the change of shift the role goes to the next person, with everything above"
+        ],
+        "behaviour": [
+          "A message goes to the role. Who has it comes from the roster at the moment of sending",
+          "Urgent rings again every 2 minutes. After 3 minutes without an answer it rings the second person as well, and says so",
+          "Reading does not stop the bell. Answered needs a press",
+          "Passing on: it stays yours until the other person answers",
+          "The tick for Urgent goes off again after each message",
+          "Everybody in the team can read the whole talk; it is kept in the patient’s record",
+          "On a locked phone only “Message about a patient, Ward 4 East”, never a name or a value",
+          "More than one reader: “Read by 3”, a press lists names and times"
+        ],
+        "states": [
+          "Default: a normal talk with an urgent message that was answered",
+          "Urgent ringing: a message to you, with three answers",
+          "Nobody answers: the second person is rung, with the number to call",
+          "Shift change: who has the role now, and who gets no more messages",
+          "No connection: the message stays with “Not sent” and Try again"
+        ],
+        "keyboard": [
+          "Enter: send",
+          "Shift + Enter: a new line",
+          "Tab: from the text to Send, back to role and Urgent"
+        ],
+        "phone": "Patients and talk are two screens with an arrow back. The bar for writing stays at the bottom, with role and Urgent above the text.",
+        "a11y": [
+          "The talk is a log region: new messages are read out",
+          "Each message names sender, role and receiver in words",
+          "Urgent is a word and a bell, not only red",
+          "The seconds of the bell are not read out"
+        ],
+        "copy": [
+          "“To: Nurse on duty”, then the name in small",
+          "“Answered by”, not “Acknowledged”",
+          "“I can’t, pass on” in place of silence"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The main form: list, talk, and an urgent message over the full screen with sound"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The text, and “I’m coming” or “Pass on”"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Message for the nurse of bed 12: please take the blood at 4:30”"
+        }
+      ],
+      "alternatives": [
+        "urgent-results-and-consults/consult-request-form",
+        "urgent-results-and-consults/critical-result-alert",
+        "message-threads"
+      ],
+      "states": [
+        "default",
+        "urgent-ringing",
+        "nobody-answers",
+        "shift-change",
+        "no-connection"
       ],
       "height": 760,
       "width": "full",

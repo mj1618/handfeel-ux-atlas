@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School timetable: place lessons from a tray</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all roster options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1080px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .strip { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; }
+    .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: var(--sp-4) 0 var(--sp-3); }
+    .strip button { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; }
+    .strip b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .strip small { min-height: 16px; font-size: var(--fs-12); line-height: 16px; color: var(--bad); white-space: nowrap; }
+    .strip button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .strip button[aria-pressed="true"] small { color: inherit; }
+  }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+  .top .ui-select { width: auto; } .fill { display: flex; align-items: center; gap: var(--sp-3); } .fill progress { width: 120px; } .fill b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6); margin-top: var(--sp-5); align-items: start; }
+  .g { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .g th, .g td { padding: 4px; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); text-align: left; height: 84px; } .g tbody tr:last-child > * { border-bottom: 0; } .g tr > * + * { border-left: 1px solid var(--line); }
+  .g thead th { height: 44px; padding: 0 12px; font-weight: var(--fw-strong); } .g th:first-child { width: 92px; } .g tbody th { padding: 0 12px; font-weight: var(--fw-strong); } .g tbody th small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); white-space: nowrap; }
+  .s { display: grid; align-content: center; gap: 1px; width: 100%; height: 100%; min-height: 74px; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .s b { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .s small { font-size: var(--fs-13); color: var(--text-muted); }
+  .s.is-set { background: var(--surface-2); } .s.is-set:hover { border-color: var(--line-press); } .s.is-none { cursor: default; color: var(--text-muted); }
+  .s.is-fit { border: 1.5px dashed var(--accent); background: var(--wash-accent); color: var(--text); } .s.is-fit b { color: var(--accent); } .s.is-fit:hover, .s.is-fit.is-over { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); border-style: solid; }
+  .s.is-clash { color: var(--bad); cursor: not-allowed; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--wash-1) 7px 14px); } .s.is-clash.is-over { border-color: var(--bad); } .s.is-hand { border: 1.5px solid var(--accent); }
+  .tray h2 { display: flex; justify-content: space-between; } .tray { position: sticky; top: var(--sp-4); } .tray ul { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .l { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; min-height: 60px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: grab; touch-action: pan-x pan-y; } .l:hover { background: var(--wash-1); } .l b { display: block; font-weight: var(--fw-strong); } .l small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .l[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .tip { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .tip p { margin: 0; }
+  .ghost { position: fixed; z-index: 50; pointer-events: none; width: 200px; box-shadow: var(--shadow); } .dragging, .dragging * { cursor: grabbing !important; user-select: none; }
+  .days { display: none; }
+  @media (max-width: 1080px) and (min-width: 861px) { .two { grid-template-columns: minmax(0, 1fr) 220px; gap: var(--sp-4); } .s { padding: 4px 6px; } .g th:first-child { width: 74px; } .g tbody th { padding: 0 6px; } }
+  @media (max-width: 860px) {
+    .wrap { padding-bottom: 210px; } .two { display: block; margin-top: 0; } .top__end { width: 100%; margin: 0; flex-wrap: nowrap; } .fill { flex: 1 1 0; min-width: 0; } .fill progress { flex: 1; }
+    .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: var(--sp-4) 0 var(--sp-3); } .days button { min-height: 52px; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); line-height: 20px; cursor: pointer; } .days small { display: block; min-height: 16px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .days [aria-pressed="true"], .days [aria-pressed="true"] small { background: var(--primary); color: var(--on-primary); }
+    .g thead { display: none; } .g td { display: none; } .g td.is-day { display: table-cell; } .g th, .g td { height: 72px; } .s { min-height: 62px; }
+    .tray { position: fixed; inset: auto 0 0; z-index: 5; padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); } .tray ul { display: flex; overflow-x: auto; margin: var(--sp-2) calc(-1 * var(--sp-4)) 0; padding: 2px var(--sp-4); } .tray li { flex: 0 0 178px; } .tip { margin-top: var(--sp-3); padding-top: var(--sp-3); gap: var(--sp-2); } .tip:has(.hint) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1">Timetable, term 1</h1>
+    <span class="ui-select"><select id="who" aria-label="Whose timetable"><optgroup label="Class"><option value="cls:8A">Class 8A</option><option value="cls:8B" selected>Class 8B</option><option value="cls:8C">Class 8C</option></optgroup><optgroup label="Teacher" id="ts"></optgroup><optgroup label="Room" id="rs"></optgroup></select></span>
+    <div class="top__end"><div class="fill"><progress class="ui-progress" id="bar" aria-label="Lessons placed"></progress><span id="count" aria-live="polite"></span></div><button class="ui-btn ui-btn--icon" id="undo" aria-label="Undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button></div></header>
+  <div class="two"><div><div class="days" id="days" role="group" aria-label="Day"></div><div id="box"></div></div>
+  <aside class="tray" aria-label="Lessons to place"><h2 class="h2"><span>To place</span><span class="ui-muted ui-num" id="left"></span></h2><ul id="tray"></ul><div class="tip" id="tip" aria-live="polite"></div></aside></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), ST = ui.state, DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], TIME = ['8:45 am', '9:40 am', '11:00 am', '11:55 am', '1:40 pm'];
+const SUBJ = { eng: ['English', 'Ms Adler', 'Room 12'], mat: ['Mathematics', 'Mr Osei', 'Room 14'], sci: ['Science', 'Ms Farouk', 'Lab 1'], his: ['History', 'Mr Vance', 'Room 15'], fre: ['French', 'Ms Okoye', 'Room 16'], art: ['Art', 'Mr Brandt', 'Studio'], mus: ['Music', 'Ms Tupou', 'Music room'], pe: ['Sport', 'Mr Doyle', 'Hall'] };
+const OFF = { sci: 4, his: 0 }; /* the day a teacher does not work */
+/* 25 slots, five a day from Monday. A capital letter: not placed yet */
+const PLAN = { '8A': 'mat eng sci fre pe his fre mat - eng art sci mus his mat his sci art eng pe mat fre mus eng -', '8C': 'sci fre eng mus mat eng mat art his fre eng mus sci mat - mat pe eng his sci art his - pe fre', '8B': 'eng Sci pe mat - Fre sci his eng mat fre His eng mus art fre Mat mus Sci his Eng mat Pe - art' };
+let seq = 0, L = Object.entries(PLAN).flatMap(([cls, t]) => t.split(' ').flatMap((x, i) => x === '-' ? [] : [{ id: seq++, cls, k: x.toLowerCase(), at: /^[A-Z]/.test(x) ? null : i }]));
+const names = (n) => [...new Set(Object.values(SUBJ).map((s) => s[n]))]; $('ts').innerHTML = names(1).map((x) => `<option value="t:${x}">${x}</option>`).join(''); $('rs').innerHTML = names(2).map((x) => `<option value="r:${x}">${x}</option>`).join('');
+let view = 'cls:8B', hand = null, day = 0, stack = [], refused = '';
+const seen = (l) => { const [k, v] = view.split(/:(.*)/); return k === 'cls' ? l.cls === v : SUBJ[l.k][k === 't' ? 1 : 2] === v; }, slot = (i) => `${DAY[Math.floor(i / 5)]}, lesson ${i % 5 + 1}`, get = (id) => L.find((l) => l.id === id);
+const sub = (l) => view.startsWith('cls') ? SUBJ[l.k][1] + ', ' + SUBJ[l.k][2] : l.cls + ', ' + SUBJ[l.k][view.startsWith('t') ? 2 : 1];
+/* what speaks against lesson l in slot i, when lesson `without` is out of the way */
+function clash(l, i, without) { const [name, t] = SUBJ[l.k]; if (OFF[l.k] === Math.floor(i / 5)) return `${t} does not work on ${DAY[OFF[l.k]]}`;
+  const o = L.find((x) => x.at === i && x !== l && x !== without && (x.k === l.k || x.cls === l.cls)); if (!o) return ''; return o.cls === l.cls ? `${l.cls} has ${SUBJ[o.k][0]}` : `${t} teaches ${o.cls}`; }
+const twice = (l, i) => L.some((x) => x !== l && x.cls === l.cls && x.k === l.k && x.at !== null && Math.floor(x.at / 5) === Math.floor(i / 5));
+/* nothing fits: which one move would make room? */
+function wayOut(l) { for (let i = 0; i < 25; i++) { const d = L.find((x) => x.at === i && x.cls === l.cls && x !== l); if (!d || clash(l, i, d)) continue; for (let j = 0; j < 25; j++) if (j !== i && !clash(d, j) && !L.some((x) => x.at === j && x.cls === l.cls)) return { d, i, j }; } return null; }
+const fits = (l) => [...Array(25).keys()].filter((i) => i !== l.at && !clash(l, i));
+const save = () => stack.push(L.map((l) => l.at));
+function draw(focus) {
+  const h = hand !== null && get(hand), own = L.filter(seen), done = own.filter((l) => l.at !== null).length; $('bar').max = own.length || 1; $('bar').value = done; $('count').innerHTML = `<b>${done} of ${own.length}</b> placed`; $('undo').disabled = !stack.length;
+  const cell = (i) => { const o = own.find((l) => l.at === i), name = o ? SUBJ[o.k][0] : '', d = Math.floor(i / 5); let c, t, off = '';
+    if (h && o !== h) { const why = clash(h, i, o && o.cls === h.cls ? o : null); if (o && !why && o.cls === h.cls && h.at !== null && o.k !== h.k && !clash(o, h.at, h)) { c = 'is-set'; t = `<b>${name}</b><small>Can change places</small>`; } else if (o && o.cls === h.cls) { c = 'is-set'; t = `<b>${name}</b><small>${sub(o)}</small>`; } else if (why) { c = 'is-clash'; t = why; } else { c = 'is-fit'; t = `<b>Free</b>${twice(h, i) ? `<small>Second ${SUBJ[h.k][0]} that day</small>` : ''}`; } }
+    else if (o) { c = o === h ? 'is-hand' : 'is-set'; t = `<b>${name}</b><small>${o === h ? 'Press again to put it down' : sub(o)}</small>`; } else { c = 'is-none'; t = 'Free'; if (OFF.sci === d && view === 't:Ms Farouk' || OFF.his === d && view === 't:Mr Vance') t = 'Does not work'; }
+    return `<td class="${d === day ? 'is-day' : ''}"><button type="button" class="s ${c}" data-i="${i}" tabindex="${i === cur ? 0 : -1}"${o && (!h || o === h) ? ' data-l="' + o.id + '"' : ''}${c === 'is-clash' ? ' aria-disabled="true"' : ''} aria-label="${slot(i)}: ${t.replace(/<\/b>/g, ', ').replace(/<[^>]+>/g, '').replace(/, $/, '')}">${t}</button></td>`; };
+  $('box').innerHTML = `<table class="g" aria-label="Timetable"><thead><tr><th scope="col"><span class="ui-sr">Lesson</span></th>${DAY.map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${TIME.map((t, r) => `<tr><th scope="row">${r + 1}<small>${t}</small></th>${DAY.map((_, d) => cell(d * 5 + r)).join('')}</tr>`).join('')}</tbody></table>`;
+  const f = h ? fits(h) : []; $('days').innerHTML = DAY.map((d, i) => { const n = f.filter((x) => Math.floor(x / 5) === i).length; return `<button type="button" data-d="${i}" aria-pressed="${i === day}">${d.slice(0, 3)}<small>${h ? `${n} free` : ((n) => `${n} gap${n === 1 ? '' : 's'}`)(5 - own.filter((l) => l.at !== null && Math.floor(l.at / 5) === i).length)}</small></button>`; }).join('');
+  const wait = own.filter((l) => l.at === null), kinds = [...new Set(wait.map((l) => l.cls + l.k))]; $('left').textContent = wait.length || '';
+  const sc = $('tray').scrollLeft; $('tray').innerHTML = kinds.map((k) => { const g = wait.filter((l) => l.cls + l.k === k), l = g[0]; return `<li><button type="button" class="l" data-l="${l.id}" aria-pressed="${g.includes(h)}"><span><b>${SUBJ[l.k][0]}</b><small>${sub(l)}</small></span>${g.length > 1 ? `<span class="ui-num" aria-label="${g.length} lessons">${g.length}×</span>` : ''}</button></li>`; }).join(''); $('tray').scrollLeft = sc; $('tray').hidden = !wait.length;
+  const out = h && !f.length && wayOut(h), n = f.length;
+  $('tip').innerHTML = refused ? `<p class="bad">${refused}</p>` : !h ? (wait.length ? '<p class="quiet hint">Pick a lesson and the free places light up. Or drag it there.</p>' : own.length ? `<p><b>Every lesson is placed.</b></p><p class="quiet">Press a lesson in the timetable to move it.</p>` : '')
+    : `${n ? `<p><b>${SUBJ[h.k][0]} fits in ${n} ${n === 1 ? 'place' : 'places'}.</b></p>` : `<p><b>${SUBJ[h.k][0]} fits nowhere.</b></p>${out ? `<p>Move ${SUBJ[out.d.k][0]} to ${slot(out.j)}. Then it fits on ${slot(out.i)}.</p><div><button class="ui-btn ui-btn--primary" id="out">Do both</button></div>` : '<p>No single move makes room. Free a place first.</p>'}`}<div class="ui-row">${h.at !== null ? '<button class="ui-btn ui-btn--sm" id="back">Back to the tray</button>' : ''}<button class="ui-btn ui-btn--sm" id="drop">Cancel</button></div>`;
+  if (out) $('out').onclick = () => { save(); out.d.at = out.j; h.at = out.i; const t = `${SUBJ[out.d.k][0]} moved, ${SUBJ[h.k][0]} placed`; hand = null; day = Math.floor(out.i / 5); cur = out.i; draw(true); toast(t); };
+  if ($('back')) $('back').onclick = () => { save(); h.at = null; hand = null; draw(); toast(`${SUBJ[h.k][0]} is back in the tray`); }; if ($('drop')) $('drop').onclick = () => { hand = null; draw(); };
+  if (focus) $('box').querySelector(`[data-i="${cur}"]`).focus(); }
+let cur = 0; const toast = (t) => ui.toast(t, { action: 'Undo', onAction: undo });
+function undo() { const s = stack.pop(); if (!s) return; L.forEach((l, i) => { l.at = s[i]; }); hand = null; draw(); }
+function pick(id) { refused = ''; hand = hand === id ? null : id; if (hand !== null) { const f = fits(get(id)); if (f.length) { cur = f[0]; if (!f.some((i) => Math.floor(i / 5) === day)) day = Math.floor(f[0] / 5); } } draw(); }
+function put(i) { const h = get(hand), o = L.find((l) => l.at === i && l.cls === h.cls && l !== h), why = clash(h, i, o); cur = i;
+  if (h.at === i) { hand = null; return draw(true); } if (why) { refused = `${slot(i)}: ${why}.`; draw(true); refused = ''; return; }
+  save(); const was = h.at; h.at = i; let t = `${SUBJ[h.k][0]} is on ${slot(i)}`; if (o) { o.at = was !== null && !clash(o, was) ? was : null; t += o.at === null ? `. ${SUBJ[o.k][0]} is back in the tray` : `. ${SUBJ[o.k][0]} took its place`; } hand = null; draw(true); toast(t); }
+document.addEventListener('click', (e) => { if (moved) { moved = false; return; } const s = e.target.closest('.s'), l = e.target.closest('.l'), d = e.target.closest('[data-d]'); if (d) { day = +d.dataset.d; draw(); $('days').children[day].focus(); } else if (l) { const k = document.activeElement === l; const id = +l.dataset.l, on = l.getAttribute('aria-pressed') === 'true'; pick(on ? hand : id); if (k) (hand === null ? $('tray').querySelector('.l') : e.detail === 0 && innerWidth > 860 ? $('box').querySelector(`[data-i="${cur}"]`) : $('tray').querySelector('[aria-pressed="true"]'))?.focus(); }
+  else if (s) { if (hand !== null) put(+s.dataset.i); else if (s.dataset.l) { cur = +s.dataset.i; pick(+s.dataset.l); $('box').querySelector(`[data-i="${s.dataset.i}"]`).focus(); } } });
+/* the mouse can also drag; a finger picks and places, so that scrolling keeps working */
+let start = null, ghost = null, moved = false, over = null;
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-l]'); moved = false; if (b && e.pointerType === 'mouse' && e.button === 0) start = { x: e.clientX, y: e.clientY, id: +b.dataset.l }; });
+addEventListener('pointermove', (e) => { if (!start) return; if (!ghost) { if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return; e.preventDefault(); if (hand !== start.id) { hand = null; pick(start.id); } const l = get(start.id); ghost = document.createElement('div'); ghost.className = 'l ghost'; ghost.innerHTML = `<span><b>${SUBJ[l.k][0]}</b><small>${sub(l)}</small></span>`; document.body.append(ghost); document.body.classList.add('dragging'); getSelection().removeAllRanges(); }
+  ghost.style.left = `${e.clientX + 10}px`; ghost.style.top = `${e.clientY + 8}px`; const s = document.elementFromPoint(e.clientX, e.clientY)?.closest('.s'); if (s !== over) { over?.classList.remove('is-over'); over = s; s?.classList.add('is-over'); } });
+addEventListener('pointerup', () => { if (ghost) { ghost.remove(); ghost = null; moved = true; setTimeout(() => { moved = false; }); document.body.classList.remove('dragging'); if (over) put(+over.dataset.i); else { hand = null; draw(); } over = null; } start = null; });
+addEventListener('keydown', (e) => { if (/SELECT|INPUT/.test(e.target.tagName)) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } else if (e.key === 'Escape' && hand !== null) { hand = null; draw(); $('tray').querySelector('.l')?.focus(); }
+  const s = e.target.closest?.('.s'), k = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (!s || !k) return; e.preventDefault(); const n = +s.dataset.i + k; if (n < 0 || n > 24 || (Math.abs(k) === 1 && Math.floor(n / 5) !== Math.floor((n - k) / 5))) return; cur = n; day = Math.floor(n / 5); $('box').querySelectorAll('.s').forEach((b) => { b.tabIndex = +b.dataset.i === n ? 0 : -1; }); if (innerWidth <= 860) draw(true); else $('box').querySelector(`[data-i="${n}"]`).focus(); });
+$('who').onchange = () => { view = $('who').value; hand = null; draw(); }; $('undo').onclick = undo;
+if (ST === 'default') hand = L.find((l) => l.at === null && l.k === 'sci').id;
+if (ST === 'fits-nowhere') { const w = L.filter((l) => l.at === null && l.cls === '8B'); const last = w.pop(), go = (i) => { if (i === w.length) return !fits(last).length && !!wayOut(last); for (const s of fits(w[i])) { w[i].at = s; if (go(i + 1)) return true; w[i].at = null; } return false; }; for (let r = 0; r < w.length && !go(0); r++) { w.forEach((l) => { l.at = null; }); } hand = last.id; }
+if (ST === 'all-placed') L.forEach((l) => { if (l.at === null) { l.at = PLAN['8B'].toLowerCase().split(' ').findIndex((k, i) => k === l.k && !L.some((x) => x.cls === '8B' && x.at === i)); } });
+if (ST === 'one-teacher') { view = 't:Ms Farouk'; $('who').value = view; }
+if (hand !== null) { const f = fits(get(hand)); if (f.length) { cur = f[0]; day = Math.floor(cur / 5); } } draw();
+</script>
+</body>
+</html>

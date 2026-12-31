@@ -3,7 +3,7 @@
 
 What is due stands on top, then one row per vaccine with doses, last date and next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The vaccination page of a patient app, a clinic’s portal or a school’s health file. Start here.

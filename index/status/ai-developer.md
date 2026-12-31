@@ -381,7 +381,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Quality score list `quality-score-list` | component | 21 | built | `data-catalogues` | 1 of 1 | Check rows one by one |
 | Query fields `query-parameters` | component | 21 | built | `code-editors` | 1 of 3 | Values readers can change without touching the query |
 | SSH keys `ssh-keys` | screen | 21 | mapped |  | 0 of 1 | Which computers may connect, and remove one |
-| Input and output of a step `step-data-panes` | layout | 21 | mapped |  | 0 of 3 | Data in, settings, data out side by side |
+| Input and output of a step `step-data-panes` | layout | 21 | built | `automation-steps` | 1 of 3 | Data in, settings, data out side by side |
 | Send a review `submit-review` | component | 21 | built | `code-reviews` | 1 of 3 | One verdict and note for all remarks |
 | Delivery figures of a team `team-delivery-metrics` | screen | 21 | built | `turnaround-reports` | 1 of 3 | How often and how safely changes go live |
 | Test version for testers `test-build-invite` | page | 21 | mapped |  | 0 of 2 | Get an early app version and report back |
@@ -434,13 +434,13 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Event catalogue `event-catalogue` | page | 19 | built | `event-tracking` | 1 of 3 | Which events exist and what each contains |
 | When this happens, do that `event-handlers-list` | component | 19 | mapped |  | 0 of 2 | Rows that connect a part to an act |
 | Fine-tuning job `fine-tuning-job` | screen | 19 | mapped |  | 0 of 2 | Train a model on own examples and watch it |
-| Replay on the canvas `flow-run-replay` | component | 19 | mapped |  | 0 of 2 | Watch a past run light up step by step |
+| Replay on the canvas `flow-run-replay` | component | 19 | built | `automation-runs` | 1 of 2 | Watch a past run light up step by step |
 | Index and constraint editor `index-and-constraint-editor` | component | 19 | built | `database-schema` | 1 of 1 | Add rules and indexes to a table |
 | Infrastructure plan `infrastructure-plan` | screen | 19 | mapped |  | 0 of 2 | What will be added, changed or destroyed |
 | Notes inside the code `inline-code-notes` | element | 19 | built | `code-navigation` | 1 of 3 | Small grey facts beside a line: names, uses, last change |
 | Key-value browser `key-value-browser` | screen | 19 | mapped |  | 0 of 0 | Keys as a folder tree with kind and life left |
 | Log patterns `log-patterns` | component | 19 | mapped |  | 0 of 2 | Alike lines counted together |
-| Loop in a flow `loop-step` | component | 19 | mapped |  | 0 of 2 | Do the same for each item |
+| Loop in a flow `loop-step` | component | 19 | built | `automation-steps` | 1 of 2 | Do the same for each item |
 | App preview on a phone `mobile-app-preview` | component | 19 | built | `app-builders` | 1 of 2 | See the app being built on a real phone |
 | Ports and connecting lines `node-ports-edges` | element | 19 | mapped |  | 0 of 3 | Which outputs fit which inputs |
 | Toolbar at a chosen box `node-toolbar` | component | 19 | mapped |  | 0 of 2 | Actions right where the box is |
@@ -458,8 +458,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Made-up data generator `synthetic-data` | screen | 19 | mapped |  | 0 of 3 | Fill a table with believable test rows |
 | Test data panel `test-cards-panel` | component | 19 | mapped |  | 0 of 2 | Ready test cards, people and dates to try a flow |
 | Test recorder `test-recorder` | screen | 19 | mapped |  | 0 of 2 | Click through once and get a repeatable test |
-| Voice cloning set-up `voice-cloning` | flow | 19 | mapped |  | 0 of 3 | Read some lines so a machine can speak in that voice |
-| Web scraper set-up `web-scraper-setup` | flow | 19 | mapped |  | 0 of 3 | Point at a page and say what to collect |
+| Voice cloning set-up `voice-cloning` | flow | 19 | built | `sound-and-voice-settings` | 1 of 4 | Read some lines so a machine can speak in that voice |
+| Web scraper set-up `web-scraper-setup` | flow | 19 | built | `imports-exports` | 1 of 3 | Point at a page and say what to collect |
 | Trust this project `workspace-trust-prompt` | component | 19 | mapped |  | 0 of 2 | Open strange files safely until trusted |
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |

@@ -3,7 +3,7 @@
 
 Long text ends in dots; point at it or press Show more to see all of it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Names in tables, subjects in lists, file names, notes and comments
@@ -79,3 +79,4 @@ No pointing: a tap on the line shows the whole text. Better still, let names use
 - [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
 - [Key details with show all](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
 - Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
+- Alternative to [Text that slides to show the rest (marquee on hover)](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/text-that-slides.md): A cut line slides once to its end when you point at it, then goes back. Short lines stay still.

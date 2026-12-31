@@ -3,7 +3,7 @@
 
 Every giver is a brick with a name, by level or newest first. Find your own and change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs, schools, museums and projects that thank many people in public.
@@ -82,3 +82,4 @@ Two or three bricks in a row, and one column of words. The form is a sheet from 
 - [Campaign updates and backers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/campaign-updates-and-backers.md): News, newest first, with your own reward and its date beside it; backers in a second tab.
 - [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md): One column: a big total with its bar, a Donate button, then the story and who gave.
 - [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- Alternative to [Fundraising teams and top fundraisers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/teams-by-sum.md): Teams stand in order of what they raised. Open one to join it or give to a person in it, and both sums grow.

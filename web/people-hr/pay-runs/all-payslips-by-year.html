@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All payslips and tax forms by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+body { --w: 1000px; }
+.two { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-10); align-items: start; margin-top: var(--sp-6); } .two > * { min-width: 0; }
+.ys { list-style: none; margin: 0; padding: 0; } .ys button { display: grid; width: 100%; padding: 9px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .ys button:hover { background: var(--wash-1); } .ys button[aria-current] { background: var(--wash-accent); } .ys b { font-weight: var(--fw-medium); } .ys small { font-size: var(--fs-13); color: var(--text-muted); }
+.pack { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .form > .ui-icon { flex: none; } .form > div { flex: 1 1 220px; min-width: 0; } .form b { font-weight: var(--fw-strong); }
+.t { width: 100%; border-collapse: collapse; margin-top: var(--sp-5); } .t th { padding: 0 var(--sp-3) 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; } .t td { padding: 3px var(--sp-3); border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; line-height: 20px; } .t tr > .c { width: 24px; padding-left: 0; padding-right: 4px; text-align: left; } .t tr > .l { text-align: left; } .t tr > :last-child { padding-right: 0; width: 40px; } .t .ui-check { display: block; } .t .m td { padding: 12px 0 4px; font-weight: var(--fw-strong); font-size: var(--fs-13); text-align: left; } .t button.ui-link { min-height: 32px; font-weight: var(--fw-medium); } .t small { color: var(--text-muted); font-size: var(--fs-13); } .t tr.on td { background: var(--wash-accent); } .t tfoot td { border-top: 1px solid var(--line-press); padding-block: 10px; font-weight: var(--fw-strong); }
+.bar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .bar b { margin-right: auto; font-weight: var(--fw-strong); }
+.slip .ui-dl { margin-top: var(--sp-4); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ys { display: flex; gap: var(--sp-2); overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding: 2px var(--sp-4) 6px; } .ys li { flex: none; } .ys button { border: 1px solid var(--line-press); min-height: 44px; align-content: center; } .ys small, .t .g { display: none; } .pack .ui-btn { flex: 1 1 100%; } .t td, .t th { padding-inline: 6px; } .t button.ui-link { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Your payslips and tax forms</h1><p class="quiet" id="lead"></p><div id="note"></div>
+  <div class="pack" id="pack"></div>
+  <div class="two"><nav aria-label="Years"><ul class="ys" id="ys"></ul></nav><section aria-labelledby="yh"><h2 class="ui-title" id="yh" tabindex="-1"></h2><div id="yb"></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="slip" aria-labelledby="slip-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="slip-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body slip" id="slip-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="s-old" aria-label="The payslip before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn is-start" id="s-new" aria-label="The next payslip"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--primary" id="s-get"><i data-ui-icon="download"></i>Download PDF</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, D = ui.date, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, num = (n) => ui.money(r2(n), ''), M = D.MONTHS;
+/* Rosa’s pay every two weeks since March 2024, with the same sums as the explained payslip */
+const STEPS = [[700, 0], [1730.77, .15], [5192.31, .3]], taxOf = (g) => { let from = 0, t = 0; for (const [to, k] of STEPS) { if (g > from) t += (Math.min(to, g) - from) * k; from = to; } return Math.round(t + g * .02); };
+const first = S === 'first-year' ? '2026-10-08' : '2024-03-14', END = S === 'after-you-left' ? '2026-10-22' : '2026-12-31';
+const ALL = []; for (let d = D.fromIso('2026-12-31'); D.iso(d) >= first; d = D.addDays(d, -14)) { const on = D.iso(d); if (on > END) continue; const base = on >= '2026-01-01' ? 2600 : on >= '2025-01-01' ? 2500 : 2420, bonus = on === '2026-12-17' || on === '2025-12-18' ? 400 : 0, gross = base + bonus, tax = taxOf(gross), back = on === '2026-12-31' ? 24 : 0; ALL.push({ on, base, bonus, gross, tax, sup: 60, back, net: gross - tax - 60 + back, fixed: on === '2026-05-07' }); }
+const yearOf = (s) => +s.slice(0, 4) - (s.slice(5) < '07-01' ? 1 : 0), name = (y) => `${y} to ${y + 1}`, YEARS = [...new Set(ALL.map((s) => yearOf(s.on)))], of = (y) => ALL.filter((s) => yearOf(s.on) === y), sum = (l, k) => l.reduce((t, s) => t + s[k], 0);
+const long = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`; }, short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${M[d.getMonth()]}`; };
+const NOWY = 2026, over = (y) => y < NOWY; let y = S === 'an-earlier-year' ? 2025 : YEARS[0], picked = new Set(), at = 0;
+const got = (what, n) => ui.toast(n > 1 ? `${what}: ${n} files in one folder, saved` : `${what} saved`, { kind: 'good' });
+function packs() {
+  const l = ALL.slice(0, 3); $('lead').textContent = `Rosa Delgado, Brightwell Office Supplies. ${ALL.length} payslips since ${M[D.fromIso(first).getMonth()]} ${first.slice(0, 4)}.`;
+  $('note').innerHTML = S === 'after-you-left' ? `<div class="ui-alert ui-alert--info" style="margin-top:16px">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">You left on 16 October. This page stays open for you.</p><p>Until 31 October 2028 you sign in with rosa@delgado.example. Download everything before then. Your tax form for this year still comes here.</p></div></div>` : '';
+  $('pack').innerHTML = `<button class="ui-btn ${S === 'after-you-left' ? '' : 'ui-btn--primary'}" data-last>${ui.icon('download')}Last ${l.length} payslips</button>${S === 'after-you-left' ? `<button class="ui-btn ui-btn--primary" data-all>${ui.icon('download')}Everything, ${ALL.length + YEARS.filter(over).length} files</button>` : ''}${YEARS.some(over) ? `<button class="ui-btn" data-tax="${YEARS.find(over)}">${ui.icon('file')}Tax form ${name(YEARS.find(over))}</button>` : ''}`;
+}
+function draw() {
+  $('ys').innerHTML = YEARS.map((n) => `<li><button type="button" data-y="${n}" ${n === y ? 'aria-current="true"' : ''}><b>${name(n)}</b><small>${of(n).length} payslips${over(n) ? ', tax form' : ''}</small></button></li>`).join(''); $('yh').textContent = name(y);
+  const l = of(y); let m = ''; $('yb').innerHTML = `<div class="form">${ui.icon('file')}${over(y) ? `<div><b>Tax form for the year</b><p class="quiet">Earned $${num(sum(l, 'gross'))}, tax paid $${num(sum(l, 'tax'))}</p></div><button class="ui-btn" data-tax="${y}">${ui.icon('download')}Download</button>` : `<div><b>Tax form not ready yet</b><p class="quiet">It comes after 30 June 2027, when the year is over. You get an email.</p></div>`}</div>
+    <table class="t"><thead><tr><th class="c"><input class="ui-check" type="checkbox" id="every" aria-label="Choose all of ${name(y)}"></th><th scope="col" class="l">Paid on</th><th scope="col" class="g">Before tax</th><th scope="col" class="g">Tax</th><th scope="col">In your account</th><th><span class="ui-sr">Download</span></th></tr></thead><tbody>${l.map((s) => { const k = s.on.slice(0, 7), h = k === m ? '' : `<tr class="m"><td colspan="6">${M[+k.slice(5) - 1]} ${k.slice(0, 4)}</td></tr>`; m = k; return `${h}<tr data-r="${s.on}"><td class="c"><input class="ui-check" type="checkbox" data-c="${s.on}" aria-label="Choose ${long(s.on)}"></td><td class="l"><button class="ui-link ui-link--quiet" type="button" data-s="${s.on}">${short(s.on)}</button>${s.fixed ? ' <small>Corrected</small>' : ''}</td><td class="g">${num(s.gross)}</td><td class="g">${num(s.tax)}</td><td>${num(s.net)}</td><td><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-get="${s.on}" aria-label="Download ${long(s.on)}">${ui.icon('download')}</button></td></tr>`; }).join('')}</tbody><tfoot><tr><td class="c"></td><td class="l">${over(y) ? 'The year' : 'So far'}</td><td class="g">${num(sum(l, 'gross'))}</td><td class="g">${num(sum(l, 'tax'))}</td><td>${num(sum(l, 'net'))}</td><td></td></tr></tfoot></table>
+    <div class="bar" id="bar" data-ui-foot><b id="n" role="status"></b><button class="ui-btn ui-btn--ghost" id="none">Choose none</button><button class="ui-btn" id="get"></button></div>`; marks();
+}
+function marks() { const l = of(y), n = l.filter((s) => picked.has(s.on)).length; document.querySelectorAll('[data-c]').forEach((c) => { c.checked = picked.has(c.dataset.c); c.closest('tr').className = c.checked ? 'on' : ''; }); $('every').checked = n === l.length; $('every').indeterminate = n > 0 && n < l.length; const p = picked.size; $('n').textContent = p ? `${p} payslip${p === 1 ? '' : 's'} chosen${p > n ? `, ${p - n} from other years` : ''}` : ''; $('none').hidden = !p; $('get').innerHTML = `${ui.icon('download')}${p ? `Download ${p}` : over(y) ? `The whole year, ${l.length + 1} files` : `This year so far, ${l.length} files`}`; }
+function show(i) { at = Math.max(0, Math.min(ALL.length - 1, i)); const s = ALL[at]; $('slip-t').textContent = `Payslip of ${long(s.on)}`; $('slip-b').innerHTML = `<p class="quiet">For ${short(D.iso(D.addDays(D.fromIso(s.on), -17)))} to ${short(D.iso(D.addDays(D.fromIso(s.on), -4)))}, into the account ending 4471</p>${s.fixed ? '<div class="ui-alert ui-alert--info" style="margin-top:12px"><div class="ui-alert__body"><p>Corrected on 11 May 2026: 2 hours were missing. The first version is kept in the PDF.</p></div></div>' : ''}<dl class="ui-totals" style="margin-top:16px"><dt>Salary, two weeks</dt><dd>${num(s.base)}</dd>${s.bonus ? `<dt>Stocktake bonus</dt><dd>${num(s.bonus)}</dd>` : ''}<dt>Tax</dt><dd>${num(-s.tax)}</dd><dt>Extra super</dt><dd>${num(-s.sup)}</dd>${s.back ? `<dt>Parking paid back</dt><dd>${num(s.back)}</dd>` : ''}<div class="ui-totals__sum"><dt>In your account</dt><dd>${num(s.net)}</dd></div></dl>`; $('s-old').disabled = at === ALL.length - 1; $('s-new').disabled = at === 0; }
+$('ys').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; y = +b.dataset.y; draw(); document.querySelector(`[data-y="${y}"]`).focus({ preventScroll: true }); document.querySelector(`[data-y="${y}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say(`${name(y)}, ${of(y).length} payslips`); };
+$('yb').addEventListener('change', (e) => { const t = e.target; if (t.id === 'every') of(y).forEach((s) => (t.checked ? picked.add(s.on) : picked.delete(s.on))); if (t.dataset.c) t.checked ? picked.add(t.dataset.c) : picked.delete(t.dataset.c); marks(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.s) { show(ALL.findIndex((s) => s.on === d.s)); ui.open('slip', b); } if (d.get) got(`payslip-${d.get}.pdf`, 1); if (d.tax) got(`tax-form-${d.tax}-${+d.tax + 1}.pdf`, 1); if ('last' in d) got('Last 3 payslips', 3); if ('all' in d) got('Everything', ALL.length + YEARS.filter(over).length);
+  if (b.id === 'none') { picked.clear(); marks(); $('every').focus({ preventScroll: true }); } if (b.id === 'get') { const n = picked.size; got(n ? 'Your payslips' : name(y), n || of(y).length + (over(y) ? 1 : 0)); if (n) { picked.clear(); marks(); } }
+  if (b.id === 's-old') show(at + 1); if (b.id === 's-new') show(at - 1); if (b.id === 's-get') got(`payslip-${ALL[at].on}.pdf`, 1); });
+if (S === 'some-chosen') ['2026-12-31', '2026-12-17', '2026-12-03', '2026-11-19'].forEach((s) => picked.add(s)); packs(); draw(); if (S === 'one-open') addEventListener('load', () => document.querySelector('[data-s="2026-12-17"]').click());
+</script>
+</body>
+</html>

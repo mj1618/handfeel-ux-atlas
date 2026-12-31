@@ -3,7 +3,7 @@
 
 Choose version, pack and quantity on the card. The basket stays open beside it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Groceries, refills, parts and anything people buy several of and already know.

@@ -2,8 +2,8 @@
  "id": "press-feedback",
  "name": "Press, hover and vibration feedback",
  "section": "foundations-elements",
- "job": "See, feel or hear at once that a press was taken.",
- "summary": "Hover and pressed states, ripple, sinking buttons, cursor shapes, reacting early, vibration and sounds.",
+ "job": "See, feel or hear at once that a press was taken, or refused.",
+ "summary": "Hover and pressed states, ripple, sinking buttons, cursor shapes, vibration, sounds, and a shake for a wrong answer.",
  "usefulness": 48,
  "aka": [
   "press feedback",
@@ -36,7 +36,17 @@
   "notification sound",
   "typing sounds",
   "system sounds",
-  "alert sound"
+  "alert sound",
+  "error shake",
+  "shake animation",
+  "wrong password shake",
+  "rejected input",
+  "rejected input shake",
+  "animated validation",
+  "animated inline validation",
+  "field trace",
+  "wrong code animation",
+  "wiggle"
  ],
  "tags": [
   "hover",
@@ -46,7 +56,9 @@
   "ripple",
   "haptics",
   "vibration",
-  "states"
+  "states",
+  "error",
+  "validation"
  ],
  "decide": [
   {
@@ -88,6 +100,11 @@
    "if": "People look elsewhere while something finishes, fails or comes in",
    "use": "small-sounds",
    "because": "Two notes up or down are understood without looking. Keep the words on the screen as well."
+  },
+  {
+   "if": "One short answer is checked at once and can be wrong: a code, a PIN, a password",
+   "use": "shakes-when-refused",
+   "because": "It says no at the spot people look at, and the field is ready for the next try."
   }
  ],
  "compare": {
@@ -163,6 +180,14 @@
     "Yes",
     "Short: a few notes",
     "Annoys, or is never heard"
+   ],
+   "shakes-when-refused": [
+    "When the answer is refused",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Small",
+    "Movement without words"
    ]
   }
  },
@@ -173,7 +198,8 @@
   "A highlight that slides from one menu item to the next",
   "Ripple cut off by the button, or a round one that reaches past a small icon",
   "Shrinks to 95, 97 or 98%",
-  "A hand cursor on all buttons, or on links only"
+  "A hand cursor on all buttons, or on links only",
+  "A shake of the whole box, of the field alone, or of the dots of a PIN"
  ],
  "pitfalls": [
   "Hover styles that stay on after a tap on a phone: put them inside @media (hover: hover)",
@@ -185,7 +211,9 @@
   "Taking away the browser's grey tap flash without anything in its place",
   "Vibration as the only sign: many devices have none, and people turn it off",
   "A buzz at every press. Keep it for results, steps and ends",
-  "Motion that ignores the reduced motion setting"
+  "Motion that ignores the reduced motion setting",
+  "A shake without words. People see that it is wrong, but not what or how often they may still try",
+  "Shaking a long form at every small mistake. Keep it for one short answer that was refused"
  ],
  "usedIn": [
   "buttons",
@@ -205,7 +233,10 @@
   "toasts",
   "number-fields",
   "screen-reader-text",
-  "sound-and-voice-settings"
+  "sound-and-voice-settings",
+  "form-validation",
+  "extra-checks",
+  "sign-in"
  ],
  "sources": [
   {
@@ -391,6 +422,30 @@
    "howUsed": "A sound that starts by itself and lasts longer than 3 seconds needs a way to stop it",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Field Trace",
+   "url": "https://smoothui.dev/docs/components/field-trace",
+   "publisher": "SmoothUI",
+   "howUsed": "Lines from the submit button to the fields that need attention; decoration beside ordinary messages",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding 2.3.3 Animation from Interactions",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+   "publisher": "W3C",
+   "howUsed": "Why movement has to stop when somebody asks for less of it",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding 3.3.1 Error Identification",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+   "publisher": "W3C",
+   "howUsed": "The error has to be said in words",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -521,6 +576,119 @@
     535
    ],
    "previewPhone": "web/foundations-elements/press-feedback/previews/hover-pressed-and-focus-states-phone.jpg"
+  },
+  {
+   "id": "shakes-when-refused",
+   "name": "Shakes when the answer is wrong (error shake)",
+   "usefulness": 45,
+   "idea": "The code field shakes once, empties itself and says in words why it was refused.",
+   "origin": "sourced",
+   "apps": [
+    "any"
+   ],
+   "bestFor": "Codes from an email or phone, PIN pads, lock screens, voucher codes",
+   "avoidWhen": "Long forms with many fields, answers that took long to type, and anything that is only not finished yet",
+   "tradeoffs": {
+    "gains": [
+     "Understood before a word is read",
+     "No press to clear the field for the next try",
+     "Nothing in the page is moved away"
+    ],
+    "costs": [
+     "Says that it is wrong, not why: the words are still needed",
+     "Unpleasant for people who react to movement, so it has to switch off"
+    ]
+   },
+   "seenIn": [
+    "Lock screens of phones and computers",
+    "The sign-in page of WordPress",
+    "SmoothUI (line from the button to the field)"
+   ],
+   "spec": {
+    "anatomy": [
+     "One field for the whole code, 84 px high, large digits",
+     "Under it a line of fixed height for the message, so nothing jumps",
+     "Key pad: four dots above the keys. The dots shake, the keys stay",
+     "Form: a thin line out of the button, up the left side, with an arrow into the field"
+    ],
+    "flow": [
+     "The sixth digit sends the code. No button",
+     "Wrong: the field shakes once, is empty again with the cursor in it, has a red edge, and says “That code is not right. 4 tries left.”",
+     "The first new digit takes the red edge away. The words stay until the next answer",
+     "Right: green edge and “Right. You are in.”",
+     "Fifth wrong code: the field is closed, and Send a new code is offered",
+     "Form: the line is drawn in 0.45 s, stays 1.6 s and fades. The cursor stands in the field and the message below it"
+    ],
+    "behaviour": [
+     "0.4 s in all: 8 px left, 7 right, 5 left, 3 right, 1 left, still. Once, never in a loop",
+     "Only transform moves, so nothing around it shifts",
+     "It moves when the answer is there, not when the key is pressed",
+     "A second refusal starts the movement anew",
+     "Empty the field only for codes and PINs. A password or an email address stays, so that it can be corrected",
+     "Several wrong fields: one line, to the first of them",
+     "With less motion asked for: no shake and no line. Edge, words and cursor are the same",
+     "On a phone add three hard taps where vibration works"
+    ],
+    "states": [
+     "Refused",
+     "Accepted",
+     "Too many tries",
+     "PIN refused",
+     "Less motion",
+     "Line to the field"
+    ],
+    "keyboard": [
+     "The cursor never leaves the field after a refusal",
+     "Key pad: digits and Backspace also work from the keyboard"
+    ],
+    "phone": "The same. The number keypad stays open after a refusal. A key pad has keys at least 44 px high.",
+    "a11y": [
+     "The message is an alert, and the count makes every one different, so it is read each time",
+     "The field is marked as invalid until something is typed",
+     "The movement says nothing that the words do not say"
+    ],
+    "copy": [
+     "Say what is wrong and what is left: “That code is not right. 4 tries left.”",
+     "Never “Oops” or “Invalid input”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The dots of the lock screen shake, with a short buzz"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A buzz and the dots, no room for a long message"
+    },
+    {
+     "formFactor": "point of sale",
+     "ref": "",
+     "how": "The key pad beeps low, and the display says how many tries are left"
+    }
+   ],
+   "alternatives": [
+    "press-feedback/success-and-error-vibration",
+    "press-feedback/small-sounds",
+    "form-validation"
+   ],
+   "states": [
+    "default",
+    "accepted",
+    "too-many"
+   ],
+   "height": 700,
+   "width": "container",
+   "linkedFrom": [],
+   "path": "web/foundations-elements/press-feedback/shakes-when-refused.html",
+   "preview": "web/foundations-elements/press-feedback/previews/shakes-when-refused.jpg",
+   "previewSize": [
+    1040,
+    587
+   ],
+   "previewPhone": "web/foundations-elements/press-feedback/previews/shakes-when-refused-phone.jpg"
   },
   {
    "id": "cursor-changes-shape",
@@ -836,6 +1004,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "press-feedback/shakes-when-refused",
+     "as": "alternative"
+    },
     {
      "ref": "press-feedback/small-sounds",
      "as": "alternative"
@@ -1155,7 +1327,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "press-feedback/shakes-when-refused",
+     "as": "alternative"
+    }
+   ],
    "path": "web/foundations-elements/press-feedback/small-sounds.html",
    "preview": "web/foundations-elements/press-feedback/previews/small-sounds.jpg",
    "previewSize": [

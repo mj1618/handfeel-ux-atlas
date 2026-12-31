@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No screenshots, with a pause</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+.demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+.two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+.big { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-5); } .big p { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.set { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .set[inert] { color: var(--text-muted); }
+.pause { padding: var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); justify-items: start; } .pause .clock { font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .pause .ui-btn { margin-top: 4px; }
+.cap { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: 6px; font-weight: var(--fw-regular); }
+.see { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); align-items: start; } .see > div { min-width: 0; }
+.pane { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; min-height: 384px; }
+.bar { display: flex; align-items: center; min-height: 48px; padding: 0 var(--sp-4); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+.net { padding: var(--sp-5) var(--sp-4) var(--sp-4); display: grid; gap: 2px; } .net b { font-size: 28px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pane li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 4px var(--sp-4); min-height: 48px; border-top: 1px solid var(--line); } .pane li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blank { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: var(--sp-4); background: var(--strong); color: var(--on-strong); text-align: center; } .blank .ui-icon { width: 28px; height: 28px; }
+.msg { position: absolute; inset: auto 0 0; display: grid; gap: var(--sp-3); padding: var(--sp-4); background: var(--surface-float); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: var(--shadow); animation: up var(--dur-2) var(--ease-out); } @keyframes up { from { transform: translateY(24px); } } .msg h3 { display: flex; gap: 8px; align-items: center; font-size: var(--fs-16); line-height: 24px; } .msg p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .msg .ui-stack { gap: 8px; }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--sp-5); } .try > span { flex-basis: 100%; }
+.log { margin-top: var(--sp-5); } .log summary { cursor: pointer; width: fit-content; min-height: 32px; padding-block: 6px; } .log li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .log time { flex: none; color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .see { grid-template-columns: minmax(0, 1fr); } .log summary { min-height: 44px; padding-block: 12px; } }
+</style>
+</head>
+<body>
+<main class="demo"><div class="two">
+  <section aria-labelledby="t"><div class="ui-card"><div class="big"><h1 id="t">No screenshots</h1><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on" aria-labelledby="t" aria-describedby="d"><p id="d"></p></div>
+    <div class="pause" id="pause"></div>
+    <div class="set" id="set"><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="shot"><span>Screenshots</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="rec"><span class="ui-choice__text"><span>Recordings and shared screens</span><span class="ui-small ui-muted">In a call, others see an empty page.</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-k="bot"><span class="ui-choice__text"><span>Assistants that read the screen</span><span class="ui-small ui-muted">Screen readers for blind people go on working.</span></span></label></div></div>
+    <details class="log"><summary class="ui-link" id="logn"></summary><ul id="log"></ul></details></section>
+  <section aria-label="Try it"><div class="see"><div><h2 class="cap">What you see</h2><div class="pane" id="app"></div></div><div><h2 class="cap" id="gets"></h2><div class="pane" id="pic" role="img"></div></div></div>
+    <div class="try" id="try"><span class="cap" style="margin:0">Try it on this page</span><button class="ui-btn" data-t="shot">Take a screenshot</button><button class="ui-btn" data-t="rec">Share the screen</button><button class="ui-btn" data-t="bot">Ask an assistant</button></div></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="off"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Allow screenshots from now on?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Your pay and loans can then end up in photos, in recordings and with assistants. For one picture, 10 minutes are enough.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="off">Turn off</button><button class="ui-btn ui-btn--primary" data-ui-close="pause" autofocus>Allow for 10 minutes</button></div></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon;
+  const FIG = [['Next pay, 31 December', '$2,184.50'], ['Loan still to pay', '$6,320.00'], ['Overtime', '$212.00'], ['Taken off for the loan', '$180.00']];
+  const K = { shot: ['What the screenshot shows', 'Screenshot prevented', 'This page shows your pay, so the picture is empty.', 'Screenshot'], rec: ['What the others in the call see', 'This page is hidden in your call', 'The others see an empty page. You see it as always.', 'Shared screen'], bot: ['What the assistant gets', 'An assistant wanted to read this page', 'Desk Helper got an empty page.', 'Assistant Desk Helper'] };
+  const page = `<div class="bar">Pay and Loans</div><div class="net"><span class="ui-small ui-muted">${FIG[0][0]}</span><b>${FIG[0][1]}</b></div><ul>${FIG.slice(1).map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>`;
+  let on, left, end, set, kind, msg, log, off0 = false;
+  const time = (m) => `${2 + Math.floor((14 + m) / 60)}:${String((14 + m) % 60).padStart(2, '0')} pm`, blocked = (k) => on && !left && set[k];
+  const mmss = () => `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  const picture = () => { const b = blocked(kind); $('gets').textContent = K[kind][0]; $('pic').innerHTML = page + (b ? `<div class="blank">${I('eye-off')}<span>Pay and Loans<br>is hidden here</span></div>` : ''); $('pic').setAttribute('aria-label', b ? 'An empty page' : 'The page with all amounts'); };
+  const app = () => { $('app').innerHTML = page + (msg ? `<div class="msg" role="alertdialog" aria-labelledby="mh" aria-describedby="mp"><h3 id="mh">${I('eye-off')}<span>${K[msg][1]}</span></h3><p id="mp">${K[msg][2]}</p><div class="ui-stack"><button class="ui-btn ui-btn--primary ui-btn--block" data-m="pause">Allow for 10 minutes</button><button class="ui-btn ui-btn--block" data-m="pdf">Save the payslip as a PDF</button><button class="ui-btn ui-btn--ghost ui-btn--block" data-m="no">Leave it hidden</button></div></div>` : ''); };
+  const pause = () => { $('pause').hidden = !on; $('pause').innerHTML = left ? `<span class="ui-small ui-muted">Screenshots work for another</span><span class="clock" id="clock" role="timer">${mmss()}</span><span class="ui-small ui-muted">At ${end} they are blocked again, by itself.</span><button class="ui-btn ui-btn--primary" data-p="now">Block again now</button>` : `<span>Need one picture?</span><button class="ui-btn" data-p="go">${I('clock')}Allow for 10 minutes</button>`; };
+  const logs = () => { $('logn').textContent = `Prevented ${log.length} times this week`; $('log').innerHTML = log.map(([k, t]) => `<li><span>${K[k][3]}</span><time>${t}</time></li>`).join(''); };
+  const draw = () => { $('on').checked = on; $('set').inert = !on; document.querySelectorAll('[data-k]').forEach((c) => { c.checked = set[c.dataset.k]; }); $('d').textContent = !on ? 'Off. Anyone with this screen can make a picture of your pay.' : left ? 'On, with a pause.' : 'On. Pictures, recordings and assistants get an empty page.'; pause(); picture(); app(); logs(); };
+  const allow = () => { on = true; left = 600; end = time(10); msg = ''; draw(); document.querySelector('[data-p]').focus(); ui.say('Screenshots are allowed for 10 minutes'); };
+  const back = (self) => { left = 0; const had = $('pause').contains(document.activeElement); draw(); if (had) document.querySelector('[data-p]').focus(); ui.toast(self ? 'The 10 minutes are over. Screenshots are blocked again' : 'Screenshots are blocked again'); };
+  $('on').addEventListener('change', (e) => { if (e.target.checked) { on = true; left = 0; draw(); ui.say('Screenshots are blocked'); } else { e.target.checked = true; ui.open('off', $('on')); } });
+  $('off').addEventListener('close', () => { const v = $('off').returnValue; if (v === 'off') { on = false; left = 0; msg = ''; set = { shot: true, rec: true, bot: true }; draw(); ui.toast('Screenshots are allowed', { action: 'Undo', onAction: () => { on = true; draw(); } }); } else if (v === 'pause') allow(); else draw(); });
+  $('set').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; set[k] = e.target.checked; if (!Object.values(set).some(Boolean)) { set[k] = true; e.target.checked = true; return ui.open('off', e.target); } kind = k; msg = ''; picture(); app(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) b.dataset.p === 'go' ? allow() : back(false);
+    if (b.dataset.t) { kind = b.dataset.t; msg = blocked(kind) ? kind : ''; if (msg) log.unshift([kind, 'Today, ' + time(0)]); picture(); app(); logs(); if (msg) { const m = document.querySelector('.msg'); m.tabIndex = -1; m.style.outline = '0'; m.focus(); ui.settle(m); if (innerWidth <= 640) m.scrollIntoView({ block: 'center' }); } else ui.toast(kind === 'shot' ? 'Screenshot saved' : kind === 'rec' ? 'The others see this page' : 'Desk Helper has read this page'); }
+    if (b.dataset.m) { const was = msg; if (b.dataset.m === 'pause') return allow(); msg = ''; app(); document.querySelector(`[data-t="${was}"]`).focus(); if (b.dataset.m === 'pdf') ui.toast('Payslip December.pdf is saved, with a password'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && msg && !$('off').open) { const was = msg; msg = ''; app(); document.querySelector(`[data-t="${was}"]`).focus(); } });
+  setInterval(() => { if (!left || hf.paused) return; left--; if (!left) return back(true); const c = $('clock'); if (c) c.textContent = mmss(); }, 1000);
+  document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'off'; left = { paused: 588, 'pause-ends': 8 }[s] || 0; end = time(s === 'pause-ends' ? 1 : 10); set = { shot: true, rec: true, bot: true }; kind = s === 'assistant-stopped' ? 'bot' : 'shot'; msg = { prevented: 'shot', 'assistant-stopped': 'bot' }[s] || ''; log = [['bot', 'Today, 9:02 am'], ['shot', 'Saturday, 6:40 pm'], ['rec', 'Tuesday, 11:15 am']]; draw(); });
+}
+</script>
+</body>
+</html>

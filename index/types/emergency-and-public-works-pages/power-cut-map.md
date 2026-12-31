@@ -3,7 +3,7 @@
 
 Areas without power or water, each with the time it comes back. Type your address or report a cut.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Power, water, heating and internet networks, and towns that run their own
@@ -86,3 +86,4 @@ Title, switch, address and its answer, then the map, then the list. Marks on the
 - [Warnings by address and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/warnings-by-address.md): Type your address or press your street on the map, and get the instruction for that one place.
 - [Incident timeline page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
 - [Personal service status](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/personal-service-status.md) in Service status pages: Signed in, it says whether you are affected, and shows only the services you use.
+- Alternative to [Which streets are ploughed (snow plough map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/which-streets-are-done.md): Streets are coloured by how long ago the plough came; your address says when it is next.

@@ -3,7 +3,7 @@
 
 Choose kitchen or bedroom, compare it across all homes, and send the ones you like.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Interior designers, kitchen and bathroom builders, decorators and architects who work on homes
@@ -81,3 +81,4 @@ One picture under the other, with Keep on it. The rooms scroll sideways, the bar
 - [Project matcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 - Alternative to [Tattoo studio website, style first, then the artist](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/style-first-then-the-person.md) in Small business website pages: Press pictures you like. The page shows who works in that style, when they are free, and sends them your idea.
+- Alternative to [Model agency: make a shortlist of people](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/shortlist-of-people.md): Filter faces by height, age or skill, put some on a shortlist, and send it with the dates of the job.

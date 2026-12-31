@@ -89,6 +89,7 @@ The same two rows with the time at the right edge. The day takes the full width,
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
 - Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
+- Alternative to [Time zone on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/time-zone-on-a-map.md) in Language and region pickers: Press a place on the world map. It takes the nearest city and shows its time before you use it.
 
 ## Tested by agents, not by people
 

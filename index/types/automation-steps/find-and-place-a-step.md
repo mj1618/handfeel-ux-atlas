@@ -3,7 +3,7 @@
 
 Drag a step from a list, search where the pointer is, or pull a line out and choose what comes next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every builder with more than about ten kinds of steps, on a canvas or as a list.

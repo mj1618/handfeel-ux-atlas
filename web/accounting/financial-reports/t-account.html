@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .bar .ui-field { min-width: 0; } .bal { font-variant-numeric: tabular-nums; }
+  .now { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-block: 1px solid var(--line-press); background: var(--surface); } .now p { min-width: 0; } .now b { font-weight: var(--fw-strong); } .way { display: flex; flex-wrap: wrap; gap: 2px 20px; font-variant-numeric: tabular-nums; }
+  .no { display: inline-grid; place-items: center; flex: none; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--surface-2); font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .grp { display: grid; gap: var(--sp-6); min-width: 0; } .grp > header { display: grid; } .grp h2 { font-size: var(--fs-14); line-height: 20px; }
+  .ta h3 { padding: 0 4px 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); text-align: center; text-wrap: balance; }
+  .tt { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--text); } .sd { min-width: 0; padding: 6px 0; display: flex; flex-direction: column; } .sd + .sd { border-left: 2px solid var(--text); } .sd > p { padding: 0 8px 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .sd + .sd > p { text-align: right; }
+  .e { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 6px; align-items: center; width: 100%; padding: 6px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; cursor: pointer; } .e:hover { background: var(--wash-1); } .e:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .e small { grid-column: 1 / -1; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); text-align: left; overflow-wrap: anywhere; }
+  .e[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .e[aria-pressed="true"] small { font-weight: 400; color: var(--text); } .e[aria-pressed="true"] .no { background: var(--primary); color: var(--on-primary); } .e.is-bad { color: var(--bad); }
+  .ft { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-press); } .ft span { padding: 6px 8px; text-align: right; font-variant-numeric: tabular-nums; } .ft span + span { border-left: 2px solid var(--text); } .ft b { display: block; } .ft small { float: left; font-size: var(--fs-12); line-height: 20px; color: var(--text-muted); }
+  .is-one .groups { grid-template-columns: minmax(0, 720px); } .is-one .ta h3 { font-size: var(--fs-20); line-height: 28px; } .is-one .e small { font-size: var(--fs-13); line-height: 18px; } .is-one .grp > header { display: none; }
+  .is-entry .groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px)); }
+  @media (max-width: 1080px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .groups, .is-entry .groups { grid-template-columns: minmax(0, 1fr); } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding-inline: 6px; } .now { top: 0; } .e { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top" aria-current="page">Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person" id="me"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="chart"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Reports</a></li></ol></nav><div class="ui-pagehead__title"><h1>T-accounts</h1></div><p class="ui-pagehead__lead">November 2026. Debits stand on the left, credits on the right. Press an entry to follow it to the other side.</p></header>
+  <div id="some" class="ui-stack">
+    <div id="check" aria-live="polite"></div>
+    <div class="bar"><span class="ui-segment" role="group" aria-label="Accounts shown" id="view"><button type="button" aria-pressed="true" data-value="all">All accounts</button><button type="button" aria-pressed="false" data-value="entry">This entry</button><button type="button" aria-pressed="false" data-value="one">One account</button></span><div class="ui-field" id="pick" hidden><span class="ui-select"><select id="acc" aria-label="Account"></select></span></div></div>
+    <div class="now"><span class="ui-btn-group"><button class="ui-btn ui-btn--icon" type="button" id="prev" data-ui-tip="Entry before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" type="button" id="next" data-ui-tip="Next entry"><i data-ui-icon="chevron-right"></i></button></span><div id="now" aria-live="polite"></div></div>
+    <div id="box"><div class="groups" id="groups"></div></div>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h2>No entries in November</h2><p>Every sale, bill and payment puts one sum on the left of an account and the same sum on the right of another. They show up here.</p></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), n2 = (c) => ui.money(c / 100, ''), sum = (a) => a.reduce((t, x) => t + x[2], 0);
+  const GROUP = [['have', 'What you have', 'Grows on the left'], ['owe', 'What you owe', 'Grows on the right'], ['inc', 'Income', 'Grows on the right'], ['cost', 'Costs', 'Grows on the left']];
+  const ACC = { 1010: ['Business account', 'have'], 1100: ['Unpaid invoices', 'have'], 2100: ['Unpaid bills', 'owe'], 2200: ['GST to pay', 'owe'], 4200: ['Fitzroy shop', 'inc'], 4300: ['Trade customers', 'inc'], 5300: ['Packaging', 'cost'], 6200: ['Rent', 'cost'], 6310: ['Courier and delivery', 'cost'] };
+  /* number, day, what, short, lines: [account, side, cents] */
+  const START = () => [
+    [1, '2 Nov', 'Okafor and Daughters bought tableware, INV-2024', 'Okafor, INV-2024', [['1100', 'l', 1430000], ['4300', 'r', 1300000], ['2200', 'r', 130000]]],
+    [2, '4 Nov', 'Bill from Boxwell Supplies for gift boxes, BILL-3771', 'Boxwell, BILL-3771', [['5300', 'l', 217600], ['2200', 'l', 21760], ['2100', 'r', 239360]]],
+    [3, '9 Nov', 'Okafor and Daughters paid INV-2024', 'Okafor paid', [['1010', 'l', 1430000], ['1100', 'r', 1430000]]],
+    [4, '13 Nov', 'Paid Boxwell Supplies, BILL-3771', 'Paid Boxwell', [['2100', 'l', 239360], ['1010', 'r', 239360]]],
+    [5, '16 Nov', 'Rent for November', 'Rent', [['6200', 'l', 842000], ['1010', 'r', 842000]]],
+    [6, '20 Nov', 'Bill from Swift Parcel for 80 parcels, BILL-3784', 'Swift, BILL-3784', [['6310', 'l', 73600], ['2200', 'l', 7360], ['2100', 'r', 80960]]],
+    [7, '24 Nov', 'Card sales in the shop', 'Card sales', [['1010', 'l', 616000], ['4200', 'r', 560000], ['2200', 'r', 56000]]]].map(([no, on, what, short, L]) => ({ no, on, what, short, L }));
+  let S, at, view, one;
+  const side = (e, s) => e.L.filter((x) => x[1] === s), off = (e) => sum(side(e, 'l')) - sum(side(e, 'r')), of = (a, s) => S.flatMap((e) => e.L.filter((x) => x[0] === a && x[1] === s).map((x) => [e, x])), tot = (a, s) => of(a, s).reduce((t, [, x]) => t + x[2], 0);
+  function T(a) { const l = tot(a, 'l'), r = tot(a, 'r'), d = l - r, big = view === 'one', col = (s) => `<div class="sd"><p>${s === 'l' ? 'Debit' : 'Credit'}</p>${of(a, s).map(([e, x]) => `<button class="e${off(e) ? ' is-bad' : ''}" type="button" data-e="${e.no}" data-a="${a}" aria-pressed="${e.no === at}" aria-label="Entry ${e.no}, ${e.on}, ${e.what}, ${n2(x[2])} on the ${s === 'l' ? 'left' : 'right'}"><span class="no">${e.no}</span><span>${n2(x[2])}</span><small>${e.on}, ${(big ? e.what : e.short).replace(/-(?=\d)/g, '\u2011')}</small></button>`).join('')}</div>`;
+    return `<section class="ta" id="a-${a}" aria-label="${ACC[a][0]}"><h3>${a} ${ACC[a][0]}</h3><div class="tt">${col('l')}${col('r')}<div class="ft"><span>${n2(l)}${d > 0 ? `<b><small>Balance</small>${n2(d)}</b>` : ''}</span><span>${n2(r)}${d < 0 ? `<b><small>Balance</small>${n2(-d)}</b>` : ''}</span></div></div></section>`; }
+  function draw() {
+    $('some').hidden = !S.length; $('none').hidden = !!S.length; if (!S.length) return;
+    const e = S.find((x) => x.no === at), wrong = S.find(off), L = S.reduce((t, x) => t + sum(side(x, 'l')), 0), R = S.reduce((t, x) => t + sum(side(x, 'r')), 0);
+    if (wrong) { const d = Math.abs(off(wrong)); $('check').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The two sides differ by ${n2(d)}</p><p>Entry ${wrong.no} has ${n2(sum(side(wrong, 'l')))} on the left and ${n2(sum(side(wrong, 'r')))} on the right.${d % 9 ? '' : ' A difference that divides by 9 often means that two digits changed places.'}</p><p style="margin-top:8px"><button class="ui-btn ui-btn--sm" type="button" id="fix">Change ${n2(sum(side(wrong, 'r')))} to ${n2(sum(side(wrong, 'l')))}</button></p></div></div>`; }
+    else $('check').innerHTML = `<p class="bal"><b>Both sides are equal.</b> <span class="ui-muted">Left ${n2(L)}, right ${n2(R)}</span></p>`;
+    document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); $('pick').hidden = view !== 'one'; $('acc').value = one; $('box').className = 'is-' + view;
+    const way = (s, t) => `<span>${t}: ${side(e, s).map((x) => `${ACC[x[0]][0]} <b>${n2(x[2])}</b>`).join(', ')}</span>`; $('now').innerHTML = `<p><span class="no">${e.no}</span> ${e.on}, <b>${e.what}</b></p><p class="way">${way('l', 'Left')}${way('r', 'Right')}</p>`;
+    $('prev').disabled = at === S[0].no; $('next').disabled = at === S.at(-1).no;
+    const ids = Object.keys(ACC), show = view === 'one' ? [one] : view === 'entry' ? e.L.map((x) => x[0]) : ids;
+    $('groups').innerHTML = view === 'all' ? GROUP.map(([g, t, h]) => { const as = ids.filter((a) => ACC[a][1] === g), d = as.reduce((s, a) => s + tot(a, 'l') - tot(a, 'r'), 0); return `<div class="grp"><header><h2>${t}</h2><p class="t">${h}</p><p class="bal">Together ${n2(Math.abs(d))} ${d >= 0 ? 'left' : 'right'}</p></header>${as.map(T).join('')}</div>`; }).join('') : show.map(T).join('');
+  }
+  const go = (no) => { at = no; draw(); };
+  $('groups').onclick = (e) => { const b = e.target.closest('.e'); if (!b) return; const { e: no, a } = b.dataset; go(+no); $('groups').querySelector(`[data-e="${no}"][data-a="${a}"]`)?.focus(); };
+  const step = (d) => { const i = S.findIndex((e) => e.no === at) + d; if (S[i]) { if (view === 'one' && !S[i].L.some((x) => x[0] === one)) one = S[i].L[0][0]; go(S[i].no); } };
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('view').addEventListener('ui:change', (e) => { view = e.detail.value; if (view === 'one') { const L = S.find((x) => x.no === at).L; if (!L.some((x) => x[0] === one)) one = L[0][0]; } draw(); });
+  $('acc').onchange = () => { one = $('acc').value; const f = S.find((e) => e.L.some((x) => x[0] === one)); if (f && !S.find((x) => x.no === at).L.some((x) => x[0] === one)) at = f.no; draw(); };
+  $('check').onclick = (ev) => { if (!ev.target.closest('#fix')) return; const e = S.find(off), x = side(e, 'r')[0], was = x[2]; x[2] += off(e); go(e.no); $('next').focus(); ui.toast('Corrected. Both sides are equal', { kind: 'good', action: 'Undo', onAction() { x[2] = was; draw(); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; S = s === 'no-entries' ? [] : START(); at = 3; one = '1010'; view = s === 'one-account' ? 'one' : s === 'one-entry' || innerWidth < 620 && s !== 'does-not-balance' ? 'entry' : 'all'; if (s === 'one-entry') at = 7; if (s === 'does-not-balance') { S[5].L[2][2] = 89060; at = 6; if (innerWidth < 620) view = 'entry'; } $('acc').innerHTML = Object.entries(ACC).map(([a, x]) => `<option value="${a}">${a} ${x[0]}</option>`).join(''); draw(); });
+}
+</script>
+</body>
+</html>

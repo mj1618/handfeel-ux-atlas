@@ -3,7 +3,7 @@
 
 Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planners who have to keep rest, break and overtime rules, and pay for it when they do not.
@@ -85,3 +85,4 @@ The warnings come first, then seven day buttons with the number of warnings, the
 - [Publish roster changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/publish-roster-changes.md): Before it goes out: what is still wrong, who has a change, and what each one is told.
 - [Timetable made from rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md): Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- Alternative to [Crew duties with rest rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/duties-with-rest-between.md): A line per driver over the week, with duties as bars and rest drawn in. A duty that breaks the rest does not fit.

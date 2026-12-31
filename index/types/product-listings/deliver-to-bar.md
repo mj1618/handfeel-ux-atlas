@@ -3,7 +3,7 @@
 
 The header says where you are; every product shows the day it can be there, or that it cannot.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large or fresh goods, several store rooms, big countries: wherever the day and the cost depend on the address.

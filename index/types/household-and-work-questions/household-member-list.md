@@ -3,7 +3,7 @@
 
 Add people one at a time in a small form. The list shows everyone, with Change and Remove.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Applications for housing, benefits, health cover or school, with two to eight people in a home
@@ -82,3 +82,4 @@ The same steps. Name and relation stand above Change and Remove, the form is one
 - [Relationship questions, pair by pair](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/relationship-pairs.md): One sentence per pair, such as Maya is Daniel's . . ., completed by the answer you choose.
 - [Marital status and dependants](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/marital-status-and-dependants.md): Two questions on one page. A partner or children open a few more fields right below the answer.
 - [Repeating field group](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/add-another-block.md) in Repeating rows and line items: The same small form repeats for each item; “Add another” adds the next.
+- Alternative to [Report a change of circumstances](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/report-what-changed.md): What you told us stands there. Tick only what is different, and see what it does to your payment.

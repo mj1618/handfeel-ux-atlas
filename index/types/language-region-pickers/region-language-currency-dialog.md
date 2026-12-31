@@ -3,7 +3,7 @@
 
 Three choices in one dialog, with a real price and delivery date before you save.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Travel, shops and marketplaces that serve many countries from one site

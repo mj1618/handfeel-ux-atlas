@@ -3,7 +3,7 @@
 
 All patients of the shift, the sickest first, with to-dos by time and one Take over each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shift change on a ward, in a care home or at a reception with open cases.

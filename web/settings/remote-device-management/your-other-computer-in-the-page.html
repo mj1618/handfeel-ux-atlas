@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your other computer in the page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; overflow: hidden; } h1, h2, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.ses { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--strong); } .ses[hidden], .pick[hidden] { display: none; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar .who { flex: 1; min-width: 0; } .bar .end { flex: 1; display: flex; justify-content: flex-end; gap: 8px; }
+.stage { position: relative; overflow: auto; overscroll-behavior: contain; display: grid; } .stage.is-pad { overflow: hidden; touch-action: none; } .hold { position: relative; margin: auto; }
+.far { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; background: color-mix(in oklab, var(--accent) 24%, var(--surface)); overflow: hidden; user-select: none; }
+.icons { position: absolute; left: 20px; top: 20px; display: grid; gap: 12px; } .far button { font: inherit; color: inherit; } .ic { display: grid; justify-items: center; gap: 4px; width: 108px; padding: 10px 4px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-size: 14px; } .ic:hover, .ic.is-on { background: color-mix(in oklab, var(--surface) 55%, transparent); } .ic svg { width: 36px; height: 36px; }
+.w { position: absolute; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); display: grid; grid-template-rows: 44px minmax(0, 1fr); overflow: hidden; } .w header { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); font-weight: 600; } .w header button { border: 0; background: none; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; display: grid; place-items: center; } .w header button:hover { background: var(--wash-2); }
+.fl { display: grid; align-content: start; padding: 8px; } .fl button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 44px; border: 0; background: none; border-radius: 6px; padding: 0 12px; text-align: start; cursor: pointer; font-size: 15px; } .fl button:hover, .fl .is-on { background: var(--wash-2); } .doc { padding: 20px 24px; font-size: 16px; line-height: 26px; outline: 0; overflow: auto; user-select: text; } .doc:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.task { position: absolute; inset: auto 0 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: color-mix(in oklab, var(--text) 82%, var(--accent)); color: var(--surface); }
+.cur { position: absolute; left: 0; top: 0; z-index: 5; width: 26px; height: 30px; fill: var(--text); stroke: var(--surface); stroke-width: 1.5; pointer-events: none; } .cur[hidden] { display: none; }
+.cover { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: color-mix(in oklab, var(--strong) 88%, transparent); color: var(--on-strong); } .cover[hidden], .slow[hidden] { display: none; }
+.slow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .slow p { flex: 1 1 220px; } .is-rough .far { filter: blur(.8px) saturate(.4); } .is-plain .far { background: var(--surface-2); filter: saturate(.3); }
+.pick { max-width: 560px; margin: 0 auto; padding: 48px 16px; display: grid; gap: 20px; } .pick form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .phone { display: none; } #type { position: absolute; opacity: 0; width: 1px; height: 1px; border: 0; padding: 0; bottom: 0; }
+.is-hand .phone { display: flex; gap: 8px; justify-content: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .is-hand #size { display: none; } .is-hand .ses { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+@media (max-width: 760px) { .bar { flex-wrap: wrap; padding: 8px 12px; } .wide { display: none !important; } .phone .ui-segment { flex: 1; } .phone .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main style="height:100%">
+  <section class="pick" id="pick" hidden><h1 class="ui-title" tabindex="-1" id="pick-h">Your computers</h1><ul class="ui-list ui-list--flush" id="list"></ul><form id="pinf" hidden novalidate><div class="ui-field"><label class="ui-label" for="pin">PIN of Office computer</label><input class="ui-input ui-input--code" id="pin" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="pin-h"><p class="ui-help" id="pin-h">Six digits you chose on that computer. Any six work in this demo.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Connect</button></form></section>
+  <section class="ses" id="ses" aria-label="Office computer">
+    <div class="bar" role="toolbar" aria-label="Session"><h1 class="ui-sr">Your other computer</h1><div class="who ui-two"><b id="pc">Office computer</b><small id="line"></small></div>
+      <span class="ui-segment wide" role="group" aria-label="Size" id="size"><button data-value="fit">Fit</button><button data-value="real">Real size</button></span>
+      <div class="end"><button class="ui-btn ui-btn--ghost wide" id="full"><i data-ui-icon="maximize"></i>Full screen</button><button class="ui-btn ui-btn--ghost" data-ui-menu="keys" data-ui-align="end">Keys<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" id="off">Disconnect</button></div></div>
+    <div class="stage" id="stage"><div class="hold" id="hold"><div class="far" id="far" role="group" aria-label="Screen of the office computer">
+      <div class="icons"><button class="ic" data-open="files"><i data-ui-icon="folder"></i>Reports</button><button class="ic" data-open="note"><i data-ui-icon="file"></i>Roster notes</button></div>
+      <section class="w" id="files" style="left:200px;top:80px;width:560px;height:440px" aria-label="Reports"><header>Reports<button data-shut="files" aria-label="Close Reports"><i data-ui-icon="x sm"></i></button></header><div class="fl" id="fl"></div></section>
+      <section class="w" id="note" style="left:700px;top:250px;width:660px;height:470px" aria-label="Roster notes"><header><span id="nt">Roster notes</span><button data-shut="note" aria-label="Close Roster notes"><i data-ui-icon="x sm"></i></button></header><div class="doc" id="doc" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Text"></div></section>
+      <div class="task"><span id="tk">LT-014</span><span class="ui-num">2:14 pm</span></div><svg class="cur" id="cur" viewBox="0 0 22 26" aria-hidden="true" hidden><path d="M2 2l17 11-8 1.500-4 8z"/></svg></div></div>
+      </div>
+    <div class="slow" id="slow" hidden role="status"><p><b>The line is slow.</b> What you do arrives about 1 second later.</p><button class="ui-btn ui-btn--sm" id="simple">Use a simpler picture</button></div>
+    <div class="phone"><span class="ui-segment" role="group" aria-label="Your finger is" id="mode"><button data-value="pad">Trackpad</button><button data-value="touch">Touch</button></span><button class="ui-btn ui-btn--icon" id="zoom" aria-label="Show the whole screen"><i data-ui-icon="maximize"></i></button><button class="ui-btn" id="kb">Keyboard</button></div>
+    <div class="cover" id="cover" hidden style="z-index:9"><b style="font-size:20px" id="cov-t"></b><p id="cov-p"></p><button class="ui-btn" id="cov-b">Connect now</button></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="keys" popover><div class="ui-menu__label">Send to the other computer</div><button class="ui-menu__item" data-key="cad"><span>Ctrl Alt Delete</span></button><button class="ui-menu__item" data-key="tab"><span>Alt Tab, next window</span></button><button class="ui-menu__item" data-key="esc"><span>Escape</span></button><button class="ui-menu__item" data-key="print"><span>Print Screen</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-key="paste"><i data-ui-icon="copy"></i><span>Paste what I copied here</span></button><button class="ui-menu__item" data-key="slow"><i data-ui-icon="offline"></i><span>Try it: a slow line</span></button></div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state, W = 1600, H = 900, stage = $('#stage'), far = $('#far'), cur = $('#cur'), hand = S === 'touch' || S === 'trackpad' || matchMedia('(pointer: coarse)').matches, narrow = () => innerWidth <= 760;
+  const DOCS = { 'Roster January': 'Fitzroy, January\n\nMon  Priya, Tom\nTue  Priya, Mei\nWed  Tom, Mei\n', 'Stock count December': 'Counted on 22 December\n\nBlue bowls  48\nOak boards  12\n', 'Refunds 2026': 'Refunds this year\n\nMarch  $412.50\nJune   $1,204.00\n', 'Roster notes': 'Ask Tom about the 14th.\nPriya is away until 9 January.\n\n' };
+  let size = S === 'real-size' ? 'real' : 'fit', mode = S === 'touch' ? 'touch' : 'pad', near = true, cx = 900, cy = 430, k = 1, top = 3, open = 'Roster notes', slow = S === 'slow-line', simple = false, pc = 'Office computer';
+  const press = (g, v) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+  $('#fl').innerHTML = Object.keys(DOCS).slice(0, 3).map((n) => `<button data-doc="${n}">${ui.icon('file')}<span>${n}</span><span class="ui-muted">${{ R: '4 KB', S: '9 KB' }[n[0]]}</span></button>`).join(''); $('#doc').textContent = DOCS[open];
+  /* The far screen is 1280 by 720. Fit makes it smaller, never larger than it is. On a phone it is shown near and follows the pointer. */
+  function lay() {
+    if ($('#ses').hidden) return; document.body.classList.toggle('is-hand', hand || narrow()); const p = narrow() || hand, pad = p && mode === 'pad', w = stage.clientWidth, h = stage.clientHeight, fit = Math.min(w / W, h / H); k = p ? (near ? Math.max(fit, narrow() ? .75 : fit) : fit) : size === 'fit' ? Math.min(fit, 1.5) : 1;
+    stage.classList.toggle('is-pad', pad); $('#hold').style.width = W * k + 'px'; $('#hold').style.height = H * k + 'px'; far.style.transform = `scale(${k})`; cur.toggleAttribute('hidden', !pad); cur.style.transform = `translate(${cx}px, ${cy}px) scale(${pad ? Math.min(1.6, .9 / k) : 1})`; cur.style.transformOrigin = '0 0';
+    if (pad) stage.scrollTo({ left: cx * k - w / 2, top: cy * k - h / 2, behavior: 'instant' });
+  }
+  function draw() {
+    press($('#size'), size); press($('#mode'), mode); $('#line').textContent = slow ? 'Slow line' : 'Good line, 24 ms'; $('#slow').hidden = !slow || simple; stage.classList.toggle('is-rough', slow && !simple); stage.classList.toggle('is-plain', simple); $('#zoom').setAttribute('aria-label', near ? 'Show the whole screen' : 'Show it near'); $('#zoom').setAttribute('aria-pressed', String(!near)); lay();
+  }
+  const front = (id) => { $('#' + id).hidden = false; $('#' + id).style.zIndex = ++top % 4 + 1; $(id === 'files' ? '#note' : '#files').style.zIndex = 0; $('#tk').textContent = id === 'files' ? 'Reports' : open; };
+  const lag = (fn) => slow ? setTimeout(fn, simple ? 250 : 900) : fn();
+  far.addEventListener('click', (e) => { const t = e.target.closest('[data-open], [data-doc], [data-shut], .w'); if (!t) return; lag(() => { const s = t.dataset; if (s.open) return front(s.open); if (s.shut) { $('#' + s.shut).hidden = true; $('#tk').textContent = 'LT-014'; return; } if (s.doc) { DOCS[open] = $('#doc').innerText; open = s.doc; $('#doc').textContent = DOCS[open]; $('#nt').textContent = open; $('#fl').querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b === t)); return front('note'); } front(t.id); }); });
+  /* Trackpad: the finger moves the pointer, wherever it lies. A short press clicks where the pointer is. */
+  let d = null; stage.addEventListener('pointerdown', (e) => { if (!stage.classList.contains('is-pad')) return; e.preventDefault(); d = { x: e.clientX, y: e.clientY, far: 0, t: e.timeStamp }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (!d) return; const mx = e.clientX - d.x, my = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; d.far += Math.hypot(mx, my); cx = Math.min(W - 4, Math.max(0, cx + mx * 1.3 / k)); cy = Math.min(H - 4, Math.max(0, cy + my * 1.3 / k)); lay(); });
+  stage.addEventListener('pointerup', (e) => { if (!d) return; const tap = d.far < 8 && e.timeStamp - d.t < 500; d = null; if (!tap) return; const r = far.getBoundingClientRect(), el = document.elementFromPoint(r.left + cx * k + 1, r.top + cy * k + 1); if (el && far.contains(el)) { el.click(); if (el.closest('#doc')) $('#doc').focus({ preventScroll: true }); else document.activeElement?.blur(); lay(); } }); stage.addEventListener('pointercancel', () => { d = null; });
+  stage.addEventListener('click', (e) => { if (stage.classList.contains('is-pad') && e.isTrusted && e.detail) e.stopPropagation(); }, true);
+  $('#size').addEventListener('ui:change', (e) => { size = e.detail.value; draw(); if (size === 'real') stage.scrollTo(0, 0); }); $('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); ui.toast(mode === 'pad' ? 'Move your finger anywhere. A tap clicks where the pointer is.' : 'Tap the thing itself. Best for large buttons.', { at: 'top', replace: true }); }); $('#zoom').onclick = () => { near = !near; draw(); };
+  $('#kb').onclick = () => { front('note'); const c = $('#doc'); c.focus({ preventScroll: true }); getSelection().selectAllChildren(c); getSelection().collapseToEnd(); near = true; cx = 900; cy = 430; draw(); };
+  $('#full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => ui.toast('This browser does not allow full screen here')); };
+  $('#keys').addEventListener('click', (e) => { const key = e.target.closest('[data-key]')?.dataset.key; if (!key) return; ui.hide($('#keys')); if (key === 'slow') { slow = !slow; simple = false; return draw(); } if (key === 'tab') lag(() => front($('#tk').textContent === 'Reports' || $('#files').hidden ? 'note' : 'files')); if (key === 'paste') { lag(() => { front('note'); $('#doc').append('INV-2046, Bellbird Primary School\n'); }); return ui.toast('Pasted there'); } ui.toast({ cad: 'Ctrl Alt Delete was sent', tab: 'Alt Tab was sent', esc: 'Escape was sent', print: 'Print Screen was sent' }[key]); });
+  $('#simple').onclick = () => { simple = true; draw(); ui.toast('Fewer colours, no background. It answers faster now.', { action: 'Full picture', onAction() { simple = false; draw(); } }); };
+  const cover = (t, p) => { $('#cover').hidden = !t; $('#cov-t').textContent = t || ''; $('#cov-p').textContent = p || ''; }; $('#cov-b').onclick = () => { $('#cov-t').textContent = 'Connecting'; setTimeout(() => { cover(); $('#off').focus(); }, 900); };
+  $('#cover').style.position = 'absolute';
+  $('#list').innerHTML = [['Office computer', 'LT-014, ready', 1], ['Home computer', 'Asleep. It wakes up when you connect', 1], ['Front desk', 'Off since Friday. Somebody has to switch it on', 0]].map(([n, p, ok], i) => `<li><button class="ui-list__row" style="width:100%;text-align:start" data-pc="${i}"${ok ? '' : ' disabled'}><i data-ui-icon="laptop"></i><span class="ui-two ui-two--wrap"><span>${n}</span><small>${p}</small></span></button></li>`).join('');
+  const show = (id, focus) => { $('#pick').hidden = id !== 'pick'; $('#ses').hidden = id !== 'ses'; if (focus) (id === 'pick' ? $('#pick-h') : $('#off')).focus(); draw(); };
+  $('#list').onclick = (e) => { const b = e.target.closest('[data-pc]'); if (!b) return; $('#pinf').hidden = false; pc = b.querySelector('.ui-two span').textContent; $('#pinf label').textContent = `PIN of ${pc}`; $('#pin').focus(); }; $('#pinf').onsubmit = (e) => { e.preventDefault(); const bad = $('#pin').value.replace(/\D/g, '').length < 6; $('#pin').toggleAttribute('aria-invalid', bad); $('#pin-h').textContent = bad ? 'The PIN has six digits.' : 'Six digits you chose on that computer.'; if (bad) return $('#pin').focus(); $('#pin').value = ''; $('#pinf').hidden = true; $('#pc').textContent = pc; $('#tk').textContent = open; show('ses', true); };
+  $('#off').onclick = () => { show('pick', true); ui.toast('Disconnected. That computer is locked, your windows stay open.', { action: 'Connect again', onAction() { show('ses', true); } }); };
+  if (S === 'choose-a-computer') show('pick'); else show('ses'); front('note'); if (S === 'connection-lost') cover('Connection lost', 'The office computer does not answer. Trying again by itself. Nothing you did there is lost.');
+  new ResizeObserver(lay).observe(stage);
+})();
+</script>
+</body>
+</html>

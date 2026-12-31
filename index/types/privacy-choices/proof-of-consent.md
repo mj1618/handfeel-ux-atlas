@@ -3,7 +3,7 @@
 
 Staff side: every yes and no of a person with date, place and the exact text they saw.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, schools and newsletters that need consent and may have to show it.
@@ -90,3 +90,4 @@ First search and people, then the person on a page of its own with a way back. I
 - [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md): Each use of your data has a Yes and a No, with what is stored and for how long.
 - [Data request desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md): Staff side: requests sorted by legal date, each with identity check, search and reply.
 - [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md): Say yes to what is needed and no to what is not, knowing the difference.
+- Alternative to [Cookie consent statistics](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/how-many-said-yes.md): The share of yes, some, no and no answer over time, by purpose, country and site.

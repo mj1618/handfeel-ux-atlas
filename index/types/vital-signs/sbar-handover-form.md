@@ -3,7 +3,7 @@
 
 Four fixed parts: situation, background, assessment, recommendation. The next nurse says it back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handing over one patient with care: getting worse, moving to another ward, calling a doctor.

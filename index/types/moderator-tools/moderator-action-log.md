@@ -3,7 +3,7 @@
 
 Who of the team did what, by day. Search by member, narrow by moderator or action.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of two or more
@@ -74,3 +74,4 @@ Moderator and time in the first line, what happened in the second, the reason in
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - [Public moderation log](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/public-moderation-log.md): A page open to all members: how many posts went, why, and what was put back. No names.
 - [Member history page](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/member-history-page.md): Everything about one member: a sentence, the months, every step with its words, the notes.
+- Alternative to [Moderator team and rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/who-may-do-what.md): Everybody in the team with role and last activity; pick a ready role or tick single rights.

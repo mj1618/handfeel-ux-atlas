@@ -3,7 +3,7 @@
   "name": "Health record and test result pages",
   "section": "page-examples",
   "job": "Let a patient understand a result or their history, and know if they must do something.",
-  "summary": "Results in words, record by topic or date, one value over time, results table, care plan, sharing, bringing in records.",
+  "summary": "Results in words, by topic or date, over time, care plan, sharing, family illnesses, glasses prescription.",
   "usefulness": 32,
   "aka": [
     "patient record",
@@ -26,7 +26,15 @@
     "link another clinic",
     "document reconcile",
     "reconcile records",
-    "connect health provider"
+    "connect health provider",
+    "family health history",
+    "family tree",
+    "pedigree",
+    "genogram",
+    "eye test",
+    "glasses prescription",
+    "lens values",
+    "optician record"
   ],
   "tags": [
     "health",
@@ -40,7 +48,9 @@
     "care plan",
     "privacy",
     "sharing",
-    "import"
+    "import",
+    "family",
+    "eyes"
   ],
   "decide": [
     {
@@ -82,6 +92,16 @@
       "if": "Patients have records at another clinic, or on paper",
       "use": "bring-records-from-elsewhere",
       "because": "Every item stands beside their own, so nothing is doubled and no contradiction goes in unseen."
+    },
+    {
+      "if": "A doctor asks which illnesses run in the family",
+      "use": "illnesses-in-the-family",
+      "because": "The same illness lights up across the tree, with the side and the ages."
+    },
+    {
+      "if": "People order glasses or ask if their eyes got worse",
+      "use": "glasses-prescription-by-year",
+      "because": "Two eyes, four values in plain words, the last test beside them, and a copy button."
     }
   ],
   "compare": {
@@ -157,6 +177,22 @@
         "Not for that",
         "Low: you decide each item",
         "Good: yours below theirs"
+      ],
+      "illnesses-in-the-family": [
+        "Relatives, and what appears twice",
+        "One line: tell your doctor",
+        "Ages only",
+        "Not for that",
+        "Medium: no risk is calculated",
+        "List first, tree scrolls sideways"
+      ],
+      "glasses-prescription-by-year": [
+        "Two eyes, four values each",
+        "When a new test is due",
+        "Best for lens values, with copy",
+        "Older eye tests, one press",
+        "Low: each value explained",
+        "Good: same small table"
       ]
     }
   },
@@ -184,7 +220,9 @@
     "A chart that contradicts its title. If the scale is cut to the readings, a steady value climbs like an alarm. If it covers the whole usual range, a real fall looks flat. Set the scale for each test by hand.",
     "Advice that differs in two places. If the reading says “call us now”, the list of when to call must not say “the same day”.",
     "Sharing everything or nothing. Let people choose parts, and show the result before they share it.",
-    "Records from two places are joined without asking. \"Every day\" and \"every second day\" for the same tablet is a question for the person, and later for the doctor."
+    "Records from two places are joined without asking. \"Every day\" and \"every second day\" for the same tablet is a question for the person, and later for the doctor.",
+    "A family page that only takes facts. “I do not know” is an answer, and different from “healthy”.",
+    "Lens values in small type without the minus. A lost minus makes the wrong glasses, so copy the values, never retype them."
   ],
   "usedIn": [
     "client-portal-pages"
@@ -199,7 +237,8 @@
     "share-dialogs",
     "small-screen-tables",
     "notification-centres",
-    "imports-exports"
+    "imports-exports",
+    "patient-forms"
   ],
   "sources": [
     {
@@ -411,6 +450,38 @@
       "url": "https://mychart.clevelandclinic.org/community/faq",
       "publisher": "Cleveland Clinic",
       "howUsed": "Records from other organisations beside your own, in bring-records-from-elsewhere.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Family Health History and Adults",
+      "url": "https://www.cdc.gov/family-health-history/family-health-history-and-you/family-health-history-and-adults.html",
+      "publisher": "CDC",
+      "howUsed": "Which relatives count, the age when an illness began, a rough age is useful, age and cause of death.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Family history details in client profile",
+      "url": "https://help.gethealthie.com/article/1206-family-history-details-in-client-profile",
+      "publisher": "Healthie",
+      "howUsed": "Each entry joins an illness with one or more relatives from a list.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How To Read Your Eye Prescription",
+      "url": "https://health.clevelandclinic.org/how-to-read-your-eye-prescription",
+      "publisher": "Cleveland Clinic",
+      "howUsed": "OD, OS, SPH, CYL, AXIS, ADD and PD in plain words, the reading power added to the sphere, two years until it runs out.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What is 20/20 vision?",
+      "url": "https://www.hollows.org/latest-news/what-is-2020-vision/",
+      "publisher": "The Fred Hollows Foundation",
+      "howUsed": "Normal sight is measured at 6 metres.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1347,6 +1418,218 @@
         "done"
       ],
       "height": 1100,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "illnesses-in-the-family",
+      "name": "Family health history as a tree",
+      "usefulness": 25,
+      "idea": "Relatives with their illnesses as a tree or a list; press an illness to see who had it.",
+      "bestFor": "New patients, check-ups, pregnancy, and any illness that may be inherited.",
+      "avoidWhen": "Only parents are asked. Then two questions in the form are enough.",
+      "tradeoffs": {
+        "gains": [
+          "What runs in the family is seen in one look",
+          "A rough age or “I do not know” is enough",
+          "Tree for the picture, list for reading and phones"
+        ],
+        "costs": [
+          "A tree needs width",
+          "Half-brothers and second marriages do not fit the simple tree"
+        ]
+      },
+      "seenIn": [
+        "My Family Health Portrait",
+        "Healthie"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, with Tree or List",
+          "“More than once in your family”: a button for each such illness with its number",
+          "One sentence: how many, which side, earliest age",
+          "Tree: grandparents, parents with aunts and uncles, you with brothers and sisters, children. Father’s side left, mother’s side right",
+          "Card: name, relation, age or age at death, illnesses with the age when they began",
+          "Add a relative, and how many are not known"
+        ],
+        "flow": [
+          "The most frequent illness is marked already",
+          "Press another illness to mark that one, press again for none",
+          "Press a relative: a drawer with name, age, alive or died, and the illnesses",
+          "Choose Had something, Healthy or I do not know",
+          "Save: the tree and the numbers change"
+        ],
+        "behaviour": [
+          "An illness counts from two people on, you included. Upper and lower case do not matter",
+          "Marked cards have a border and a tint, and the illness is bold",
+          "No risk is worked out. The page says: tell your doctor",
+          "Illnesses are typed with suggestions. Anything else is allowed",
+          "A relative left without an illness counts as “I do not know”",
+          "Relatives who do not fit the tree stand in the list under Others",
+          "Removing a relative can be undone"
+        ],
+        "states": [
+          "Default: diabetes marked, three on the mother’s side",
+          "List: the same people by side of the family",
+          "Nothing marked",
+          "Edit relative: the drawer for the mother",
+          "Empty: only you, start with your parents"
+        ],
+        "keyboard": [
+          "Tab: illnesses, then relatives by generation",
+          "Enter: open a relative",
+          "Escape: close the drawer"
+        ],
+        "phone": "The list comes first, in groups by side. The tree is one press away, opens at you and scrolls sideways.",
+        "a11y": [
+          "Each card is a button with name, relation and illnesses",
+          "The list holds the same as the tree, so nobody needs the drawing",
+          "The sentence is read out when an illness is marked"
+        ],
+        "copy": [
+          "“I do not know”, not “N/A”",
+          "“More than once in your family”, not “hereditary”",
+          "“A rough age is enough”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "List by side of the family, tree on request"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The tree in landscape, a relative in a drawer"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A drawn pedigree with squares, circles and a key"
+        }
+      ],
+      "alternatives": [
+        "record-by-topic",
+        "patient-forms",
+        "health-record-pages/share-with-doctor-or-family"
+      ],
+      "states": [
+        "default",
+        "list",
+        "nothing-marked",
+        "edit-relative",
+        "empty"
+      ],
+      "height": 960,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "glasses-prescription-by-year",
+      "name": "Eye test and glasses prescription",
+      "usefulness": 22,
+      "idea": "Right and left eye as two rows of lens values, in plain words, beside the last test.",
+      "bestFor": "Opticians, health records and shops that sell glasses.",
+      "avoidWhen": "Somebody only wants to know when the next test is due.",
+      "tradeoffs": {
+        "gains": [
+          "Each value explained where it stands",
+          "What changed since the last test is under each number",
+          "Copy for ordering, without typing a minus wrong"
+        ],
+        "costs": [
+          "Few people look at it more than once a year",
+          "Needs a check that a prescription still holds"
+        ]
+      },
+      "seenIn": [
+        "Apple Health"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Date of the test, who did it, valid until",
+          "Compare with: earlier years or Nothing",
+          "Table: Right (OD) and Left (OS) as rows. Main power (SPH), Oval eye (CYL), Direction (AXIS), For reading (ADD) as columns",
+          "Under each value: “same” or “was −2.00”",
+          "A box with the pressed column in plain words",
+          "To order glasses: Near and far, Far or Reading, the values, distance between the pupils, Copy, Print",
+          "All eye tests, newest first"
+        ],
+        "flow": [
+          "The newest test is open, compared with the one before",
+          "Press a column to read what it means",
+          "Choose another year to compare",
+          "Choose what the glasses are for. Reading adds the ADD value to the main power",
+          "Copy these values and paste them into an order",
+          "Press an older test to open it"
+        ],
+        "behaviour": [
+          "Right eye always first, as opticians write it",
+          "Always two decimals and a plus or minus. The copied text has a plain hyphen, so forms accept it",
+          "Direction is only shown when there is an oval value",
+          "An older test says so on top and has no main button",
+          "A test runs out after two years. Then the page asks for a new one",
+          "Changes are bold, never red: a stronger lens is not an illness"
+        ],
+        "states": [
+          "Default: 2026 beside 2024",
+          "For reading: reading glasses, last column explained",
+          "Older test: 2022, with the way back",
+          "Ran out: no newer test",
+          "First test: nothing to compare"
+        ],
+        "keyboard": [
+          "Tab and Enter: columns, years, tests",
+          "The copy button says Copied"
+        ],
+        "phone": "The same table with smaller figures, the order box below it, older tests in lines.",
+        "a11y": [
+          "A real table with row and column headers",
+          "The explanation is read out when a column is pressed"
+        ],
+        "copy": [
+          "“Main power”, with SPH below it",
+          "“Not for contact lenses”",
+          "“was −2.00”, not an arrow"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same table, or a card in the wallet"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "printed-documents",
+          "how": "One A4 page for the optician"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The optician types the values in the same order"
+        }
+      ],
+      "alternatives": [
+        "results-table-by-date",
+        "single-value-over-time",
+        "health-record-pages/record-by-topic"
+      ],
+      "states": [
+        "default",
+        "for-reading",
+        "older-test",
+        "ran-out",
+        "first-test"
+      ],
+      "height": 980,
       "width": "full",
       "apps": [
         "health"

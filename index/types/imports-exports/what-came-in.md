@@ -3,7 +3,7 @@
 
 See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every import of more than about 20 rows, whatever way the rows came in

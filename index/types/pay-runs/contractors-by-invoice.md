@@ -3,7 +3,7 @@
 
 The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paying freelancers for hours or fixed sums, with papers that have to be valid.

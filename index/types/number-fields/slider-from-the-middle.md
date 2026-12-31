@@ -3,7 +3,7 @@
 
 Zero is in the middle. Drag left for less, right for more, and it holds at zero.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes from what is there now: brightness, warmth, balance left and right, prices up or down

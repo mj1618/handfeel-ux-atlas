@@ -84,4 +84,4 @@ One round at a time: four short names as a switch, rows 44 px high, and under ea
 
 - [League table with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md): Teams by points with their last five results; thick lines mark who goes up or down.
 - [Leaderboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/leaderboard.md): People in order of their score: the top five, then your own place with its neighbours.
-- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers or buses are, this week and today.
+- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers, buses or hearings are, this week and today.

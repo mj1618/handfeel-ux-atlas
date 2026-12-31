@@ -80,4 +80,4 @@ One column: the form, then the view of the product page. Save stays at the botto
 
 - [Subscription box page](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/subscription-box-page.md): Choose the size, how often and the first day. The button says what it costs each time.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md): Buy in another way than once at the full price, and ask before buying.
+- [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md): Buy in another way than once at the full price, and ask before buying.

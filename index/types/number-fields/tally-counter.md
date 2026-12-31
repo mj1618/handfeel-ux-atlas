@@ -3,7 +3,7 @@
 
 One big button that shows the count. Press it once for each thing you see.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counting while watching: visitors, cartons, cars, faults, animals, votes by hand

@@ -459,8 +459,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Alarm banner `alarm-banner` | component | 21 | reviewed | `app-shells-on-panel` | 0 of 0 | Newest or worst alarms fixed on every screen |
 | ATM deposit cash `atm-deposit-cash` | flow | 21 | mapped |  | 0 of 3 | Feed notes, see count by type, confirm |
 | Autoscrolling label on TV `autoscrolling-label-on-tv` | element | 21 | mapped |  | 0 of 3 | Long title that scrolls when focused |
-| Baby monitor `baby-monitor` | screen | 21 | mapped |  | 0 of 2 | Dim video, sound lights, talk, lullaby |
-| Call-back offer `call-back-offer` | component | 21 | mapped |  | 0 of 0 | Hang up and be phoned in turn |
+| Baby monitor `baby-monitor` | screen | 21 | built | `baby-trackers` | 1 of 2 | Dim video, sound lights, talk, lullaby |
+| Call-back offer `call-back-offer` | component | 21 | built | `contact-pages` | 1 of 1 | Hang up and be phoned in turn |
 | Car information template `car-information-template` | screen | 21 | mapped |  | 0 of 0 | Label and value list with buttons, for orders or charging |
 | Car permission prompt `car-permission-prompt` | flow | 21 | mapped |  | 0 of 0 | Ask for access when parked or on the phone |
 | Cardless withdrawal `cardless-withdrawal` | flow | 21 | mapped |  | 0 of 3 | Phone or code replaces the card |
@@ -475,7 +475,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Headset confirm dialog `headset-confirm-dialog` | component | 21 | reviewed | `confirmations-on-spatial` | 0 of 0 | The window steps back and the question comes forward |
 | Headset home `headset-home` | page | 21 | mapped |  | 0 of 0 | Launcher dock with recent apps and room |
 | Hotel TV welcome `hotel-tv-welcome` | page | 21 | mapped |  | 0 of 0 | Guest name, hotel services, bill and casting code |
-| Interview or form on a shared touch screen `interview-or-form-on-a-shared-touch-screen` | layout | 21 | mapped |  | 0 of 0 | Bigger targets and auto reset for public devices |
+| Interview or form on a shared touch screen `interview-or-form-on-a-shared-touch-screen` | layout | 21 | built | `surveys` | 1 of 1 | Bigger targets and auto reset for public devices |
 | Intruder alarm keypad `intruder-alarm-keypad` | screen | 21 | mapped |  | 0 of 0 | Code, set, zones open, chime |
 | Key plays jump `key-plays-jump` | component | 21 | mapped |  | 0 of 0 | Marks goals on the timeline so you can jump to them |
 | Leak or smoke alert `leak-or-smoke-alert` | screen | 21 | mapped |  | 0 of 0 | Where, how bad, silence, call |
@@ -563,7 +563,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Copy settings screen `copy-settings-screen` | screen | 19 | mapped |  | 0 of 2 | Number, sides, size, start |
 | Date and time wheels on a half fold `date-and-time-wheels-on-a-half-fold` | component | 19 | reviewed | `date-time-fields-on-foldable` | 0 of 0 | Wheels on the flat half, the day you fill on the standing half |
 | Date picker with a gamepad `date-picker-with-a-gamepad` | component | 19 | reviewed | `date-time-fields-on-console` | 0 of 0 | Month moved with the D-pad, months turned with the shoulders |
-| Hand a connected device to its next owner `device-ownership-transfer` | flow | 19 | mapped |  | 0 of 4 | Free a sold or given device from the old account so that it works in the new one |
+| Hand a connected device to its next owner `device-ownership-transfer` | flow | 19 | built | `remote-device-management` | 1 of 4 | Free a sold or given device from the old account so that it works in the new one |
 | Direct touch poke `direct-touch-poke` | component | 19 | mapped |  | 0 of 0 | Press a floating button with depth feedback |
 | Door, boot and seat belt picture `door-boot-and-seat-belt-picture` | component | 19 | mapped |  | 0 of 0 | Car from above with what is open and who is not belted |
 | Drive mode selector `drive-mode-selector` | component | 19 | mapped |  | 0 of 3 | Choose how the car behaves, with a hint of what changes |
@@ -572,7 +572,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Gesture teaching `gesture-teaching` | flow | 19 | mapped |  | 0 of 0 | Ghost hand shows the move, waits for you to copy |
 | Guest and valet mode `guest-and-valet-mode` | screen | 19 | mapped |  | 0 of 0 | Hides personal data and limits speed for others |
 | Haptic turn guidance `haptic-turn-guidance` | component | 19 | mapped |  | 0 of 0 | Different taps for left, right and arrived |
-| Hold position message `hold-position-message` | component | 19 | mapped |  | 0 of 0 | Tells place and wait time |
+| Hold position message `hold-position-message` | component | 19 | built | `contact-pages` | 1 of 1 | Tells place and wait time |
 | Machine state banner `machine-state-banner` | component | 19 | built | `equipment-status` | 1 of 1 | Large word and colour with since when |
 | Many processes in one window `many-processes-in-one-window` | screen | 19 | built | `browser-ide` | 1 of 1 | Several running commands with a list, a log each and restart keys |
 | Order list at a machine `order-list-at-a-machine` | component | 19 | reviewed | `stacked-lists-on-panel` | 0 of 0 | Turn a knob to an order, press, and check it beside the list |
@@ -591,7 +591,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Voice permission and account link `voice-permission-and-account-link` | flow | 19 | mapped |  | 0 of 0 | Send to phone or ask aloud for consent |
 | Watch page indicator `watch-page-indicator` | element | 19 | mapped |  | 0 of 3 | Dots at the edge telling which page you are on |
 | Watch torch `watch-torch` | screen | 19 | mapped |  | 0 of 0 | Screen or lamp as a light, with brightness and red or flashing modes |
-| Which-key popup `which-key-popup` | component | 19 | mapped |  | 0 of 0 | After first key, shows what can follow |
+| Which-key popup `which-key-popup` | component | 19 | built | `launchers` | 1 of 1 | After first key, shows what can follow |
 | Wi-Fi setup on small screen `wi-fi-setup-on-small-screen` | flow | 19 | mapped |  | 0 of 3 | Network list and slow typing, or phone help |
 | AirPlay code prompt `airplay-code-prompt` | component | 18 | mapped |  | 0 of 0 | TV shows four digits to type on the phone |
 | Alarm priority banner `alarm-priority-banner` | component | 18 | mapped |  | 0 of 0 | Colour, flash and tone by urgency |

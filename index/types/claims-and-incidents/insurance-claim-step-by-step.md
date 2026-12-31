@@ -3,7 +3,7 @@
 
 First asks if everyone is safe, then one short question per screen, up to a claim number.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who claim once in years, on a phone, soon after something went wrong: cars, homes, travel, deliveries.
@@ -87,4 +87,4 @@ The ordinary case. One column, the main button over the whole width, the camera 
 - [Save and come back later](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.
 - Alternative to [Quick incident report, details later](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/quick-incident-report.md): Three answers send the report; people, photos and witness words are added afterwards.
 - Alternative to [File a claim with a photo of the bill](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/claim-from-a-receipt-photo.md) in Medical bills and insurance claims: Photograph the bill, check what was read, and see about how much comes back.
-- Alternative to [Delay compensation check](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims/delay-compensation-check.md) in Delay and lost bag claims: Enter flight and date. It says yes or no, how much and why, and only then opens the claim.
+- Alternative to [Report a crime to the police](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-a-crime.md): Asks first whether it is happening now. Then what, when, what was taken and who saw it, up to a crime number.

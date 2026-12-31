@@ -4,7 +4,7 @@
 Decide what others see, what apps and sites may use, and who cannot reach you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: privacy settings, profile visibility, private account, private profile, incognito profile, incognito mode, hide my name, post anonymously, anonymous post, follow requests, protected account, app permissions, permission manager, site permissions, page info, privacy dashboard, contact scopes, private site, password-protected page, coming soon page, members-only site, block list, blocked users, blocked numbers, muted words, keyword filter, spam filter, call blocker, discreet mode, privacy blur, hide amounts, hide balance, disguised icon, screen privacy, shoulder surfing, per-site permissions, site settings, permission dashboard, shoulder-surf guard, site information, lock icon panel.
+12 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: privacy settings, profile visibility, private account, private profile, incognito profile, incognito mode, hide my name, post anonymously, anonymous post, follow requests, protected account, app permissions, permission manager, site permissions, page info, privacy dashboard, contact scopes, private site, password-protected page, coming soon page, members-only site, block list, blocked users, blocked numbers, muted words, keyword filter, spam filter, call blocker, discreet mode, privacy blur, hide amounts, hide balance, disguised icon, screen privacy, shoulder surfing, per-site permissions, site settings, permission dashboard, shoulder-surf guard, site information, lock icon panel, screenshot blocked, screenshot blocked notice, screenshot protection, screen security, prevent screenshots, block screen recording, hide from screen sharing, block assistants from reading the screen, secure screen.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If someone wants to be out of sight for a day or a week only: **Incognito profile for a set time** (`hide-me-for-a-while`). It ends by itself, so nobody stays hidden by mistake.
 - If people open the app on the train, at work or beside family: **Discreet mode** (`discreet-mode`). It hides the name, the alerts and the figures from whoever looks over.
 - If a site cannot use the camera, or uses something it should not: **Site permissions panel at the address bar** (`this-site-only`). The switches are at the address, right where the trouble is.
+- If pay, health or chats must not land in pictures, on shared screens or with an assistant: **No screenshots, with a pause** (`no-screenshots-for-now`). The page is empty in the picture, and ten minutes off are one press away.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Permissions by type, with recent use | One sensor or folder | Kind by kind | At once | App may complain | Off for all, forgotten |
 | Muted words and number ranges | Your peace, from many | By word or number | Next message | Not told | Rules that catch too much |
 | Discreet mode | Your screen, from people beside you | Once, one switch | At once | A neutral app | Real name shows elsewhere |
+| No screenshots, with a pause | Pages with money or health | Page by page, or for minutes | At once | An empty window in a call | Blocking screen readers too |
 | Post anonymously | Your name, in one post | Post by post | That post only | No name | The text gives you away |
 | Site permissions panel at the address bar | Your data, from one site | Site by site | At once or after reload | Site may complain | Forgetting to reload |
 | Incognito profile for a set time | Your page, for a time | When needed | At once, then ends | Gone from search | Forgetting it is on |
@@ -79,17 +81,22 @@ Hide messages by a word, a number range or an address ending, and see what it wo
 One switch gives the app a neutral name and icon, empties its alerts and blurs private figures. Best for: Money, health, dating, legal and support apps that are opened near other people. Avoid when: It could be taken for protection. It hides from a glance, not from somebody who has the phone in the hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/discreet-mode.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/discreet-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/discreet-mode-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/discreet-mode.html)
 
-### 9. Post anonymously (`post-anonymously`)
+### 9. No screenshots, with a pause (`no-screenshots-for-now`)
+
+One switch keeps a page out of pictures, shared screens and assistants, with ten minutes off when you need one. Best for: Pay, bank, health and chat pages that end up in pictures or on a shared screen by accident. Avoid when: People need pictures of the page for their work every day, or you want to stop somebody who has a second phone.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/no-screenshots-for-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/no-screenshots-for-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/no-screenshots-for-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/no-screenshots-for-now.html)
+
+### 10. Post anonymously (`post-anonymously`)
 
 Choose the name on this one post: yours, first name and town, or none. Best for: Member groups, health and money questions, staff feedback, reports to the city. Avoid when: Replies need a person who stands behind them, such as reviews of a business.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/post-anonymously.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/post-anonymously.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/post-anonymously-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/post-anonymously.html)
 
-### 10. Site permissions panel at the address bar (`this-site-only`)
+### 11. Site permissions panel at the address bar (`this-site-only`)
 
 A small panel at the address: camera, microphone, alerts and sound of the site you are on. Best for: Browsers, web views, app stores inside a product, and any place that runs pages or add-ons of others. Avoid when: Your product is one single site. Link to the browser’s own panel in your help for a blocked camera.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/this-site-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/this-site-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/this-site-only.html)
 
-### 11. Incognito profile for a set time (`hide-me-for-a-while`)
+### 12. Incognito profile for a set time (`hide-me-for-a-while`)
 
 Take your profile out of sight for an hour, a day or a week; it comes back by itself. Best for: Directories, marketplaces, dating and job products where people want a break without closing the account. Avoid when: Others need to know that you are away: use a status or an absence note.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/hide-me-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/hide-me-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/previews/hide-me-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/visibility-settings/hide-me-for-a-while.html)

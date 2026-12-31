@@ -3,7 +3,7 @@
 
 Choose tests, and it says how many tubes of which colour. Labels are printed at the bedside.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wards and clinics that draw blood themselves and send it to a lab.

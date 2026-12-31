@@ -3,7 +3,7 @@
 
 A small card in the corner asks three questions, one after another, while people work.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps and shops people use often, to ask a few of them a little at a time
@@ -84,4 +84,5 @@ A strip at the bottom edge over the full width. Made small it is a button in the
 - [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
 - [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.
 - Alternative to [Post-purchase question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/question-after-buying.md): One question on the thank-you page, right after the order. One press answers it.
+- Alternative to [Survey on a shared tablet (kiosk)](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/on-a-shared-tablet.md): One tablet for everybody: large answers to press, and it clears itself for the next person.
 - Alternative to [Form in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/form-in-a-chat.md) in Special messages in a chat: Fill in a few fields without leaving the chat; your answers stay there as one message.

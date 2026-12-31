@@ -3,7 +3,7 @@
 
 Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Risky changes that are already decided: a new checkout, a new app version, a new price engine.

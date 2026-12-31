@@ -3,7 +3,7 @@
 
 Name, phone, one line and a time that suits. A named person calls you then.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders, clinics, advisers and agencies whose first step is a talk
@@ -86,4 +86,4 @@ Title, form, then the person and the steps. The times stay in two columns. The p
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - Alternative to [Appointment request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.
 - Alternative to [Online consultation: describe it, get an answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/describe-it-and-get-an-answer.md) in Patient registration and requests: Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour.
-- Alternative to [Automatic first reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/automatic-first-reply.md) in Leads and new enquiries: Write one message with fields, and see beside it what the customer gets and by when you answer.
+- Alternative to [Keep my place and call me back](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/keep-my-place-and-ring-me.md) in Contact pages: See your place in the phone queue, leave your number, hang up, and get the call when it is your turn.

@@ -3,7 +3,7 @@
 
 Income and savings give a loan range and a monthly sum at once, then the path to a first home.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mortgage brokers, banks and building societies whose visitors want to buy a home

@@ -3,7 +3,7 @@
 
 Approve first, then send in a separate step that starts slowly and can be stopped.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large or delicate mailings, and teams where one person writes and another is responsible.
@@ -97,4 +97,4 @@ The question and its buttons come first, the email below. Stop sending fills the
 - [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 - Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - Alternative to [Announcement with read receipts](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/announcement-with-read-receipts.md) in Post and broadcast composers: Only a few can write, everybody reads, and you see who has not read it yet.
-- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
+- Alternative to [Correct a mass email already sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/correct-a-mail-already-sent.md): Say what is wrong in a sent email, mend its link in place, and write again only to those it hit.

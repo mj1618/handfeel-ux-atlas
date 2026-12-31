@@ -3,7 +3,7 @@
 
 Every voice has a play button. Find one by language, name or tone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading apps, screen readers, narration and phone systems with many voices.
@@ -77,3 +77,4 @@ Search and language under each other, then the rows.
 - [Voice cards by mood](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/voice-cards-by-mood.md): Six cards such as Calm, Warm and Brisk. Press one and it speaks.
 - [Speaking speed with a test sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/speaking-speed.md): Move the slider while a sentence is read. The word being said is marked.
 - Alternative to [Script to speech, line by line](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/script-to-speech.md) in AI generators: Each line has its own voice, stress and pause, and is made again alone when it sounds wrong.
+- Alternative to [Make a voice from your own](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/make-a-voice-from-your-own.md): Agree first, read eight lines aloud or upload a recording, listen, then say who may use the voice.

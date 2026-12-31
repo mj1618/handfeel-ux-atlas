@@ -3,7 +3,7 @@
 
 Three short questions, the dangerous signs first, then one answer: where to go now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Health lines, clinics and insurers whose visitors do not know whether they need a doctor.

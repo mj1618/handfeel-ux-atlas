@@ -3,7 +3,7 @@
 
 Tills, card readers and tablets stand on a plan of the shop. The broken ones are red.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, hotels and events: fixed devices, and somebody has to walk to them.

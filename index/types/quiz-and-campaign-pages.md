@@ -4,7 +4,7 @@
 Take part in something short and leave with a result, a prize or something to pass on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: quiz landing page, campaign microsite, find your type, assessment page, quiz or survey landing page, personality quiz, product finder quiz, scorecard, branded campaign, promo site, campaign site, promo game, photo contest, giveaway page, contest page, giveaway, prize draw, sweepstake, sweepstakes, raffle, raffle draw, competition form, contest entry, win a prize page, extra entries, bonus entries, winner page, contest vote.
+10 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: quiz landing page, campaign microsite, find your type, assessment page, quiz or survey landing page, personality quiz, product finder quiz, scorecard, branded campaign, promo site, campaign site, promo game, photo contest, giveaway page, contest page, giveaway, prize draw, sweepstake, sweepstakes, raffle, raffle draw, competition form, contest entry, win a prize page, extra entries, bonus entries, winner page, contest vote, prize wheel, spin the wheel, spin to win, lucky wheel, wheel of fortune, spinning wheel, discount wheel, wheel of names, random name picker, draw a winner, winner picker, comment picker, voting advice, vote match, vote compass, political quiz, political compass, party matcher, voter quiz, which party fits me.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the brand has a prize and wants attention for a minute: **Campaign game with prize and leaderboard** (`game-with-prize`). A game everybody knows needs no explaining, and people come back for a better time.
 - If customers have something to show: **Photo campaign wall to join with a picture** (`photo-campaign-wall`). The pictures of others are the proof and the invitation at the same time.
 - If you have a prize and want as many people as possible to enter: **Giveaway page with extra chances** (`extra-chances-to-win`). One field and they are in. Small tasks after that bring friends and answers, and nobody has to do them.
+- If every visitor may have a small discount, and you want an address for it: **Prize wheel** (`prize-wheel`). One press needs no thinking. Show the chance of each prize, or it feels like a trick.
+- If the giveaway is over and you must pick a winner fairly: **Draw a winner** (`draw-a-winner`). It takes out false entries first, keeps reserves, and leaves a record nobody can change unseen.
+- If people want to know which party, person or motion is closest to their own views: **Which party is closest to me (voting advice)** (`vote-match-quiz`). It ranks all of them and shows every answer beside theirs. A type or a score would hide that.
 
 ## Compare
 
@@ -25,9 +28,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Campaign microsite: one story, one action | Scroll, then one press | A code or a pledge | 1 minute | Never, or after joining | Medium: a good cause | Before, during, after |
 | Giveaway page with extra chances | Leave an email, then small tasks | A number of chances | 10 seconds, more if wanted | First: it is the entry | High: a friend adds a chance | Rules, draw, false entries |
 | Scorecard quiz, result before email | Eight checks on one page | Score and first fix | 2 minutes | After the full result | Within the team | Write good advice |
+| Prize wheel | Press once | A discount code | 10 seconds | After the prize is shown | Low | Little: codes and rules |
 | Personality quiz with a result card to share | Four picture picks | A card about themselves | 30 seconds | Never | High: compare with a friend | Little |
 | Campaign game with prize and leaderboard | Play for 60 seconds | A time and a draw entry | 1 to 5 minutes | After finishing | Medium: beat my time | Rules, draw, cheating |
+| Draw a winner | Organiser: check, then draw | A winner, reserves and proof | 5 minutes | Not at all | Proof link for doubters | It is the work |
 | Photo campaign wall to join with a picture | Take and add a picture | Their picture on the wall | 2 minutes | Not needed to join | High: ask for likes | Check every picture |
+| Which party is closest to me (voting advice) | Eight times agree or disagree | All parties, ranked | 3 minutes | Never | Medium: friends compare | High: fair statements, all answers |
 
 ## Options
 
@@ -51,20 +57,35 @@ One email puts you in the draw. Small tasks after it each add a chance, and you 
 Eight yes, partly or no checks on one page. You see the whole score before anybody asks for an email. Best for: Consultants, agencies and business products that win customers with advice. Avoid when: The result is simply a product. Then the one-question quiz sells better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/score-before-email.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/score-before-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/score-before-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/score-before-email.html)
 
-### 5. Personality quiz with a result card to share (`personality-quiz-with-share-card`)
+### 5. Prize wheel (`prize-wheel`)
+
+One press, and chance decides which discount you get. The chance of each prize stands beside the wheel. Best for: Online shops that want a first order or an address and can give every visitor a small discount. Avoid when: Your customers are children, the prize is worth real money, or your brand is a quiet one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/prize-wheel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/prize-wheel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/prize-wheel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/prize-wheel.html)
+
+### 6. Personality quiz with a result card to share (`personality-quiz-with-share-card`)
 
 Four picture picks make a card about you. Send it, and a friend sees how much you share. Best for: Brands with a friendly voice that want to be passed on: food, travel, media, events. Avoid when: People expect serious advice, for example on money or health.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/personality-quiz-with-share-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/personality-quiz-with-share-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/personality-quiz-with-share-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/personality-quiz-with-share-card.html)
 
-### 6. Campaign game with prize and leaderboard (`game-with-prize`)
+### 7. Campaign game with prize and leaderboard (`game-with-prize`)
 
 Find six pairs in 60 seconds. Finishing puts you in the draw, and your time on the list. Best for: Seasonal promotions, fairs and shop openings with a real prize. Avoid when: The brand is about calm or trust, or you cannot run a draw properly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/game-with-prize.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/game-with-prize.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/game-with-prize-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/game-with-prize.html)
 
-### 7. Photo campaign wall to join with a picture (`photo-campaign-wall`)
+### 8. Draw a winner (`draw-a-winner`)
+
+For the organiser: take out entries that break the rules, draw by chance, keep reserves and proof. Best for: Anybody who ran a giveaway or a raffle and must pick fairly from a list, and show it afterwards. Avoid when: A jury or the most votes decide, or the prize is so large that a lawyer must be present.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/draw-a-winner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/draw-a-winner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/draw-a-winner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/draw-a-winner.html)
+
+### 9. Photo campaign wall to join with a picture (`photo-campaign-wall`)
 
 A wall of pictures from customers. The first place is empty and says "Your cup here". Best for: Products people use at home, on trips or at events and like to show. Avoid when: Nobody can check pictures daily, or the subject is private.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/photo-campaign-wall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/photo-campaign-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/photo-campaign-wall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/photo-campaign-wall.html)
+
+### 10. Which party is closest to me (voting advice) (`vote-match-quiz`)
+
+Agree or disagree with statements, let some count twice, and see all parties by how close they stand. Best for: News sites, civic groups, associations and student unions before a vote with several parties or people. Avoid when: You belong to one side, or the parties have not given their own answers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/vote-match-quiz.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/vote-match-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/previews/vote-match-quiz-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quiz-and-campaign-pages/vote-match-quiz.html)
 
 ## Pitfalls
 
@@ -76,9 +97,12 @@ A wall of pictures from customers. The first place is empty and says "Your cup h
 - Hiding who can enter, until when and how the winner is found
 - Scroll effects that take over the scroll wheel or hide the text
 - Tasks before the entry, or a chance that needs a purchase. Let people in first, and write what each task adds.
+- A wheel that hides the chances, asks for an address first, or lets nobody win the large prize.
+- Drawing a winner before the false entries are out, or drawing again until the result pleases.
+- A voting quiz that shows party colours beside the statements, or calls its result a recommendation.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Free tool pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Care home and nursery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites.md), [Political and environmental campaign websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Free tool pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Care home and nursery websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-home-and-nursery-websites.md), [Political and environmental campaign websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=quiz-and-campaign-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.json

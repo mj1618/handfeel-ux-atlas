@@ -3,7 +3,7 @@
 
 Changes to records you already have are grouped by kind; tick the kinds to save.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Import previews count the records that change, or list them row by row. None that we found says how they change. This groups by what happened to the value: emptied, moved from Trade to Wholesale, up by $5.00, day and month swapped. Closest are database comparison tools, which group rows only as added, different or removed. It could fail when changes have no pattern, or when a wanted change looks suspicious and is forgotten. So the last page lists again what stayed out.

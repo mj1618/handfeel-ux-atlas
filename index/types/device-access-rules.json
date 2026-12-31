@@ -2,8 +2,8 @@
  "id": "device-access-rules",
  "name": "Company devices and access rules",
  "section": "settings",
- "job": "Decide from which devices and places people may get in, and see which devices are not safe.",
- "summary": "Device lists, access rules by person, device and place, and safe ways to try a rule first.",
+ "job": "Decide how company devices are set up and from where people get in, and see which are not safe.",
+ "summary": "Device lists, settings by group, access rules by person, device and place, and safe ways to try a rule first.",
  "usefulness": 33,
  "aka": [
   "conditional access",
@@ -21,7 +21,16 @@
   "monitor mode",
   "what if tool",
   "device compliance",
-  "location-based access"
+  "location-based access",
+  "device policy",
+  "group policy",
+  "GPO",
+  "configuration profile",
+  "resultant set of policy",
+  "effective settings",
+  "inherited settings",
+  "policy conflict",
+  "device groups"
  ],
  "tags": [
   "security",
@@ -37,6 +46,11 @@
    "if": "A rule depends on the person, or on what they open",
    "use": "conditional-access-rule",
    "because": "Only a rule can say \"payroll, but not Omar\"."
+  },
+  {
+   "if": "Many devices need the same settings, with exceptions for some groups",
+   "use": "what-a-device-ends-up-with",
+   "because": "You set it once per group, and see for any device what it ends up with."
   },
   {
    "if": "Somebody clears up device problems every week",
@@ -121,6 +135,13 @@
     "One device",
     "None",
     "List first, then plan"
+   ],
+   "what-a-device-ends-up-with": [
+    "How is this device set up, and why?",
+    "Group tree, list of settings",
+    "A group and all below it",
+    "Low: counts devices first",
+    "Tree in a drawer"
    ]
   }
  },
@@ -134,7 +155,9 @@
   "Rules that only watch, listed in the test as \"only watching\"",
   "Test a sign-in, opened from a failed one in the log with all fields filled",
   "A set-up mode that drags devices from a list onto the floor plan",
-  "Numbers in the grid as sign-ins instead of people"
+  "Numbers in the grid as sign-ins instead of people",
+  "Settings searched by name when there are hundreds",
+  "Lock a setting so that groups below cannot change it"
  ],
  "pitfalls": [
   "A rule that locks out its own author. Check it before saving, and keep one emergency account outside all rules.",
@@ -145,7 +168,9 @@
   "Rules in a numbered order in one product and \"strictest wins\" in another. Say which it is, on the page.",
   "Erase next to Lock with the same look. One can be undone, the other cannot.",
   "People who are blocked see an error code instead of whom to ask.",
-  "40 healthy devices in green. Only the 8 unsafe ones need colour."
+  "40 healthy devices in green. Only the 8 unsafe ones need colour.",
+  "Settings that say where they are set but not what a device really has. Show the final value, and the last time the device took it.",
+  "Two groups that disagree without a word. Say which value is used, and why."
  ],
  "usedIn": [
   "security-settings",
@@ -220,6 +245,38 @@
    "url": "https://lazyadmin.nl/home-network/unifi-zone-based-firewall/",
    "publisher": "LazyAdmin",
    "howUsed": "The matrix of source and destination, where pressing a cell leads to its policy. Basis for the access grid.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "gpresult",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult",
+   "publisher": "Microsoft",
+   "howUsed": "Resultant set of policy: the settings a computer ends up with",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "See device configuration policies",
+   "url": "https://learn.microsoft.com/en-us/mem/intune/configuration/device-profile-monitor",
+   "publisher": "Microsoft",
+   "howUsed": "For one device: all policies, their settings, and which ones conflict",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Questions with policies and profiles",
+   "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/device-profile-troubleshoot",
+   "publisher": "Microsoft",
+   "howUsed": "What happens when two policies give the same setting different values",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How the organizational structure works",
+   "url": "https://support.google.com/a/answer/4352075",
+   "publisher": "Google",
+   "howUsed": "Units inherit settings from above unless they have their own",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -340,6 +397,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "device-access-rules/what-a-device-ends-up-with",
+     "as": "alternative"
+    },
     {
      "ref": "remote-device-management/device-remote-actions",
      "as": "alternative"
@@ -585,6 +646,125 @@
    "previewPhone": "web/settings/device-access-rules/previews/devices-by-problem-phone.jpg"
   },
   {
+   "id": "what-a-device-ends-up-with",
+   "name": "Settings by group, and what a device ends up with",
+   "usefulness": 41,
+   "idea": "Set screen lock or updates once per group. Open a device to see each final value and its group.",
+   "bestFor": "Companies with shops, offices and some dozens of devices or more, where groups need different settings.",
+   "avoidWhen": "All devices are set up alike: one page of settings is enough. Who may sign in from where is decided by access rules.",
+   "tradeoffs": {
+    "gains": [
+     "One change reaches a whole group",
+     "“Why is it like this?” is answered on the device itself",
+     "Exceptions stay small: a group holds only what differs"
+    ],
+    "costs": [
+     "Deep trees get hard to follow",
+     "People must learn that the nearest group wins",
+     "Devices that are offline lag behind"
+    ]
+   },
+   "seenIn": [
+    "Windows Group Policy (resultant set of policy)",
+    "Microsoft Intune (configuration per device, conflicts)",
+    "Google Admin (organisational units)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: a tree of groups with the number of devices, devices inside them, and a search",
+     "Right for a device: name, person, and the way through its groups",
+     "A row per setting: name, final value, the group it comes from, and “instead of 2 minutes”",
+     "Opened row: every group’s value from top to bottom, those that lost struck through, and the rule in one line",
+     "Right for a group: the same rows with a menu for the value, and Set here or the group it comes from",
+     "Bar at the bottom while something is not saved: how many devices it changes"
+    ],
+    "flow": [
+     "Search a person and open the device: all final values are there",
+     "Open a row to see why",
+     "Press the name of the group to go there",
+     "Choose another value. The bar says “Changes 2 devices. 3 keep their own value”",
+     "Save. Or press Use the one from above to remove an exception"
+    ],
+    "behaviour": [
+     "The nearest group wins: Fitzroy before Shop floor before All devices",
+     "A device can be in one extra group, such as Travels abroad. It is as near as its own group: when both set the same thing differently, the stricter value wins and the page says so",
+     "A group stores only what is set there. Everything else comes from above and changes with it",
+     "The number in the bar counts devices whose final value really changes",
+     "Devices take a setting at their next contact. Until then the row says “Still 15 minutes”",
+     "Leaving a group without saving drops the change; Undo after saving brings the old value back"
+    ],
+    "states": [
+     "Default: a tablet, one row opened",
+     "Settings of a group",
+     "Not saved yet: with the number of devices",
+     "Two groups disagree: stricter value used, both named",
+     "Not arrived yet: the device was last seen 2 days ago"
+    ],
+    "keyboard": [
+     "Tree: up, down, right opens, left closes, Enter chooses",
+     "Tab: search, tree, links, rows",
+     "Enter on the arrow of a row: all values"
+    ],
+    "phone": "The tree becomes a button with the present name that opens a drawer. Settings stand below each other: name, value, where from.",
+    "a11y": [
+     "A real tree with levels and open state",
+     "Each menu is labelled with its setting",
+     "Values that lost are struck through and stand beside the name of their group; the rule is written out",
+     "The arrow says which setting it explains"
+    ],
+    "copy": [
+     "“Comes from Fitzroy”",
+     "“instead of 2 minutes”",
+     "“Two groups disagree”, not “Conflict”",
+     "“Use the one from above”, not “Inherit”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tree in a drawer, settings as a list"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Tree and settings side by side in landscape"
+    },
+    {
+     "formFactor": "the device itself",
+     "ref": "",
+     "how": "“Set by your company” beside each locked setting"
+    }
+   ],
+   "alternatives": [
+    "device-inventory",
+    "settings-pages/set-for-everyone-or-here",
+    "what-if-test",
+    "permissions/can-this-person-do-this"
+   ],
+   "states": [
+    "default",
+    "settings-of-a-group",
+    "not-saved-yet",
+    "two-groups-disagree",
+    "not-arrived-yet"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/device-access-rules/what-a-device-ends-up-with.html",
+   "preview": "web/settings/device-access-rules/previews/what-a-device-ends-up-with.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/settings/device-access-rules/previews/what-a-device-ends-up-with-phone.jpg"
+  },
+  {
    "id": "report-only-mode",
    "name": "Report-only mode",
    "usefulness": 40,
@@ -786,7 +966,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "device-access-rules/what-a-device-ends-up-with",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/device-access-rules/what-if-test.html",
    "preview": "web/settings/device-access-rules/previews/what-if-test.jpg",
    "previewSize": [

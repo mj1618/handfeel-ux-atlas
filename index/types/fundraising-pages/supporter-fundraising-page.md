@@ -3,7 +3,7 @@
 
 A person you know, what they do for the cause, their own goal, and words from friends.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Runs, birthdays and challenges where many people collect for one charity.
@@ -76,3 +76,4 @@ Name first, then picture, total and amounts, then story, words and team. "Sponso
 - [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md): One column: a big total with its bar, a Donate button, then the story and who gave.
 - [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md): Decide whether to go to an event, and get a place.
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- Alternative to [Fundraising teams and top fundraisers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/teams-by-sum.md): Teams stand in order of what they raised. Open one to join it or give to a person in it, and both sums grow.

@@ -3,7 +3,7 @@
 
 Open leave that was already agreed, press the days you give back, and see what returns to you.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans that change after the yes: come back early, drop one day, or call the whole leave off.

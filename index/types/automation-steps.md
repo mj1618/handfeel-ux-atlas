@@ -4,15 +4,17 @@
 Add steps to an automation, and tell each one when to run, what to use and what to do if it fails.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: if-else step, condition branch, router, switch, paths, workflow logic, delay step, wait step, approval step, human in the loop, expression editor, formula with live result, workflow variables, dynamic values, mapping panel, add a node, node palette, node library panel, block picker, add node menu, placeholder node, add node on edge drop, add first step, error path of a step, on failure, retry on fail, bypass node, mute node, disable step, deactivate block, skip a step, credentials picker, connected account, saved sign-ins.
+13 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: if-else step, condition branch, router, switch, paths, workflow logic, delay step, wait step, approval step, human in the loop, expression editor, formula with live result, workflow variables, dynamic values, mapping panel, add a node, node palette, node library panel, block picker, add node menu, placeholder node, add node on edge drop, add first step, error path of a step, on failure, retry on fail, bypass node, mute node, disable step, deactivate block, skip a step, credentials picker, connected account, saved sign-ins, input and output panes, node input output, data mapping panel, data before and after, drag and drop mapping, loop step, for each, iteration, apply to each, loop over items, split in batches.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If there are more kinds of steps than fit a short menu: **Add a step: list, search or pulled line** (`find-and-place-a-step`). People find a step by looking or by typing, and it lands where they want it.
+- If people must see real data to fill in a step: **Input and output beside the step** (`input-and-output-beside-the-step`). What comes in and what goes out stand on both sides of the settings.
 - If a flow splits two to four ways and people must see it at a glance: **If/else branch** (`if-else-branch`). Each way has its own column, and all meet again below.
 - If conditions sit inside conditions, or it must work on a phone: **If, otherwise if, otherwise as a list** (`nested-if-list`). Depth is only an indent, so ten rules still fit one column.
 - If several ways lead to the same steps, or one order may take more than one way: **Switch with outputs on a canvas** (`router-with-ports`). A line can go to any step, and every match can run.
+- If the same steps must run for every line, file or customer in a list: **Do the same for each item (loop)** (`do-the-same-for-each`). A frame shows what is repeated, and one failure does not stop the rest.
 - If the next step should come later, or when something happens: **Wait step** (`wait-step`). It shows the day it would go on for a real order.
 - If a person must say yes first: **Approval step** (`approval-step`). What they see, the reminder and what happens without an answer are set in one place.
 - If people who know formulas fill the fields: **Expression editor with live result** (`expression-editor`). Any calculation is possible, with its result beside it.
@@ -25,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What it decides | How it looks | Limits | Clear to newcomers | On a phone |
 |---|---|---|---|---|---|
+| Input and output beside the step | What goes in and comes out | Three panes side by side | One step at a time | High, with real data | Three tabs, press to add |
 | Add a step: list, search or pulled line | What comes next, and where | List, search and canvas | None, search finds it | High | Search in a sheet |
 | If/else branch | Which way | Columns side by side | About four ways | High | One path at a time |
 | Approval step | Who and until when | Settings beside the request | One round of people | High | Good |
@@ -36,63 +39,74 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | What to do when a step fails | What a failure does | Settings beside the flow | One plan per step | Medium | Good |
 | Choose the account a step uses | Whose sign-in | One field with a list | One account per step | High | Good |
 | Turn off one step | If it runs at all | Switch on each box | Always for all runs | High | Good |
+| Do the same for each item (loop) | How often | Frame, or a line back | A maximum you set | Medium: frame helps | Good |
 
 ## Options
 
-### 1. Add a step: list, search or pulled line (`find-and-place-a-step`)
+### 1. Input and output beside the step (`input-and-output-beside-the-step`)
+
+Data that comes in at the left, settings in the middle, the result at the right. Drag a value over. Best for: Builders in which each step hands data to the next, used by people who want to see real values. Avoid when: The step has one or two simple fields. A side panel with value chips is calmer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/input-and-output-beside-the-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/input-and-output-beside-the-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/input-and-output-beside-the-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/input-and-output-beside-the-step.html)
+
+### 2. Add a step: list, search or pulled line (`find-and-place-a-step`)
 
 Drag a step from a list, search where the pointer is, or pull a line out and choose what comes next. Best for: Every builder with more than about ten kinds of steps, on a canvas or as a list. Avoid when: There are five steps or fewer: a plain menu under a plus button is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/find-and-place-a-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/find-and-place-a-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/find-and-place-a-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/find-and-place-a-step.html)
 
-### 2. If/else branch (`if-else-branch`)
+### 3. If/else branch (`if-else-branch`)
 
 The flow splits into columns, one per rule, and the last one takes everything else. Best for: Two to four ways with a few steps each, for people who set up automations now and then. Avoid when: Rules sit inside rules, or there are more than four ways: columns get too narrow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/if-else-branch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/if-else-branch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/if-else-branch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/if-else-branch.html)
 
-### 3. Approval step (`approval-step`)
+### 4. Approval step (`approval-step`)
 
 Holds the flow until somebody says yes, with a reminder and a plan for no answer. Best for: Money, discounts, contracts or posts that one or two people must agree to. Avoid when: Several rounds in a fixed order: use an approval route of its own.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/approval-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/approval-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/approval-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/approval-step.html)
 
-### 4. Wait step (`wait-step`)
+### 5. Wait step (`wait-step`)
 
 Wait for a time, until a date, or until something happens, and see the day it goes on. Best for: Reminders, follow-ups and anything that should not happen at once. Avoid when: A person must decide: use an approval.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/wait-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/wait-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/wait-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/wait-step.html)
 
-### 5. If, otherwise if, otherwise as a list (`nested-if-list`)
+### 6. If, otherwise if, otherwise as a list (`nested-if-list`)
 
 Rules and steps in one list; what belongs to a rule is indented under it. Best for: Automations with rules inside rules, and people who set them up on a phone. Avoid when: Several ways must lead to the same later step, or people need to see ways next to each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/nested-if-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/nested-if-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/nested-if-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/nested-if-list.html)
 
-### 6. Expression editor with live result (`expression-editor`)
+### 7. Expression editor with live result (`expression-editor`)
 
 Type text and {{ expressions }} in a window; the result for a real order stands beside it. Best for: People who know spreadsheet formulas or a little code, and values no list foresees. Avoid when: Most people only need a name or a date in another form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/expression-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/expression-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/expression-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/expression-editor.html)
 
-### 7. Value chips with a function list (`value-functions`)
+### 8. Value chips with a function list (`value-functions`)
 
 Put a value into the text as a chip, then choose from a list what it should look like. Best for: Messages and fields with names, dates and amounts, filled in by people who never typed a formula. Avoid when: Calculations with several values, or conditions inside a field.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/value-functions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/value-functions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/value-functions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/value-functions.html)
 
-### 8. Switch with outputs on a canvas (`router-with-ports`)
+### 9. Switch with outputs on a canvas (`router-with-ports`)
 
 One box with an output per rule; drag a line from each output to the step it leads to. Best for: Products with a canvas, and flows where several ways share later steps or more than one rule applies. Avoid when: People set up automations seldom, or mostly on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/router-with-ports.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/router-with-ports.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/router-with-ports-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/router-with-ports.html)
 
-### 9. What to do when a step fails (`when-this-step-fails`)
+### 10. What to do when a step fails (`when-this-step-fails`)
 
 Set for each step: try again and how often, then stop, go on without it, or take a path of its own. Best for: Steps that talk to another company’s system, and flows where a customer waits for the end. Avoid when: Steps that cannot fail, such as Wait. Runs that failed already are repaired in Fix and replay.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/when-this-step-fails.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/when-this-step-fails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/when-this-step-fails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/when-this-step-fails.html)
 
-### 10. Choose the account a step uses (`account-for-this-step`)
+### 11. Choose the account a step uses (`account-for-this-step`)
 
 Pick a saved sign-in inside the step, or add one there, and see which other steps use it. Best for: Products that connect to other systems, where a company has more than one account in them. Avoid when: There is only ever one account per system: then set it up once under Integrations and show nothing here.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/account-for-this-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/account-for-this-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/account-for-this-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/account-for-this-step.html)
 
-### 11. Turn off one step (`turn-off-one-step`)
+### 12. Turn off one step (`turn-off-one-step`)
 
 A switch on each step. Off means grey, the work passes it by, and later steps say what they miss. Best for: Trying things out, a system that is down for a day, a season without the usual gift. Avoid when: The whole automation should pause: use its own switch. A step that depends on the order needs a rule.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/turn-off-one-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/turn-off-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/turn-off-one-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/turn-off-one-step.html)
+
+### 13. Do the same for each item (loop) (`do-the-same-for-each`)
+
+A frame around some steps: they run once for every item in a list. Best for: Order lines, attached files, rows of a sheet: lists where every item needs several steps. Avoid when: One step is enough and the tool already handles whole lists. Or thousands of items: give that to a job of its own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/do-the-same-for-each.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/do-the-same-for-each.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/previews/do-the-same-for-each-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/automation-steps/do-the-same-for-each.html)
 
 ## Pitfalls
 
@@ -107,9 +121,12 @@ A switch on each step. Off means grey, the work passes it by, and later steps sa
 - A preview from one tidy example. Step through several records, one with an empty value.
 - Trying again for ever, or trying a refused value again. Only repeat what may work the next time.
 - A step that is off and forgotten. Keep the number of steps that are off in sight.
+- Output that is older than the settings. Mark it as from before the change until the step has run again.
+- A loop without an upper limit. One wrong list sends 2,400 emails.
+- A loop where the tool already goes through all items by itself. Then the work is done several times.
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=automation-steps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.json

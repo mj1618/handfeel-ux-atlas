@@ -3,7 +3,7 @@
 
 Three buttons in a row: light, dark, or the same as your device.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with accounts and sites people read for long, where many already set dark on their device.

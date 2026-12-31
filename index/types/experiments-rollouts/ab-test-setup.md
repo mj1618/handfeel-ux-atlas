@@ -3,7 +3,7 @@
 
 Set two versions, their shares, what decides and how long, with the test in words beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Testing a page, price, offer or feature when you can wait one to four weeks for an answer.
@@ -85,5 +85,5 @@ One column. The versions stack, the plan comes after the form, and a bar at the 
 - [Staged rollout](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/staged-rollout.md): Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
 - [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - Alternative to [A/B test results](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-results.md): Opens with the verdict in words, then shows the range the real difference lies in.
+- Alternative to [Sample size and test duration calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/how-many-people-the-test-needs.md): Say what change is worth finding; see the weeks and people it takes, and what a smaller one costs.
 - Alternative to [App store page test](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/app-store-page-test.md): Shows people in the store another icon, picture or first words, and counts who installs the app.
-- Alternative to [Push message A/B test](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/push-ab-test.md) in Push messages and announcements: Write two versions, send each to a small part, and the one more people open goes to the rest.

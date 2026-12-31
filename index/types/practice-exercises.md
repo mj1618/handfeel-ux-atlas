@@ -4,7 +4,7 @@
 Practise something new in small tasks, with help when you are stuck and an answer at once.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: matching exercise, match pairs exercise, matching question, word match game, categorise exercise, drag and drop exercise, sentence builder, word order builder, word scramble, ordering question, lesson exercise screen, listen and type exercise, dictation, reveal answer, step by step hints, reading comprehension split screen, passage-based questions, stimulus panel, case study questions.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: matching exercise, match pairs exercise, matching question, word match game, categorise exercise, drag and drop exercise, sentence builder, word order builder, word scramble, ordering question, lesson exercise screen, listen and type exercise, dictation, reveal answer, step by step hints, reading comprehension split screen, passage-based questions, stimulus panel, case study questions, handwriting practice, letter tracing, practice strokes, stroke order animation, kanji stroke order, character writing practice, trace the alphabet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the rule matters: what belongs where: **Sort into groups** (`sort-into-groups`). Nine items in three boxes show whether the rule was understood.
 - If word order is the difficulty: **Build a sentence from word tiles** (`build-the-sentence`). Tiles take spelling out of the way.
 - If a procedure has to be known by heart: **Put steps in order** (`put-steps-in-order`). Whole lines are moved until the order is right, as in the real job.
+- If the hand has to learn a letter or a sign: **Trace a letter, stroke by stroke** (`trace-the-letter`). Shown, traced, then alone: order and direction are judged at each stroke.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sort into groups | Understanding a rule | For all at once | No | 1 minute | Low: items and groups |
 | Build a sentence from word tiles | Word order | When you check | No | 20 seconds | Medium: other right orders |
 | Put steps in order | The order of a procedure | When you check, right ones stay | No | 1 minute | Low: a list of steps |
+| Trace a letter, stroke by stroke | Writing by hand | After each stroke | No, drawing | Half a minute | High: strokes drawn in order |
 
 ## Options
 
@@ -66,6 +68,11 @@ Press the words one after another and they line up as a sentence. Best for: Word
 All lines are there in the wrong order. Drag them, or use the arrows, until they are right. Best for: Procedures, events, rankings: 4 to 8 whole lines. Avoid when: Single words: tiles are quicker than lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/put-steps-in-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/put-steps-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/put-steps-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/put-steps-in-order.html)
 
+### 8. Trace a letter, stroke by stroke (`trace-the-letter`)
+
+Watch the strokes drawn in order, trace them over the grey shape, then write the sign from memory. Best for: First letters for children, a new script for adults: Latin, Japanese, Chinese, Arabic, music signs. Avoid when: Only reading matters, or people have neither a touch screen nor a pen.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/trace-the-letter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/trace-the-letter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/trace-the-letter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/trace-the-letter.html)
+
 ## Pitfalls
 
 - Dragging as the only way. Every drag needs a way by pressing, and one by keyboard.
@@ -78,9 +85,10 @@ All lines are there in the wrong order. Drag them, or use the arrows, until they
 - Tiles that change places after each answer, so the next press hits another word.
 - Speech recognition that says “wrong” when it only did not hear.
 - Everything repeated after one mistake. Bring back only what was missed.
+- Judging how a letter looks when the order of its strokes is what should be learned.
 
 ## Often used with it
 
-[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Staff courses and mentors](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md)
+[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Staff courses and mentors](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=practice-exercises. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.json

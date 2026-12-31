@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure chat about one patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.val { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.val small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.bad { color: var(--bad); } .t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { padding: 0 var(--sp-4) var(--sp-6); text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 640px) { .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+body { height: 100vh; height: 100dvh; overflow: hidden; }
+.app { display: grid; grid-template-columns: 320px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; height: 100%; }
+.side { border-right: 1px solid var(--line); overflow: auto; padding: var(--sp-5) 0; } .side h1 { padding: 0 var(--sp-5) var(--sp-3); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; padding: var(--sp-3) var(--sp-5); border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); } .item[aria-current="true"] { background: var(--wash-2); } .item:focus-visible { outline-offset: -2px; } .item b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .item small { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .item .last { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); line-height: 20px; }
+.main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; height: 100%; min-height: 0; } .pt { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .pt > div { flex: 1; min-width: 0; } #bk { display: none; }
+.log { overflow: auto; padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-4); align-content: start; } .m { display: grid; gap: 4px; max-width: 540px; justify-items: start; } .m.is-me { justify-self: end; justify-items: end; } .m .who { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .m .who b { color: var(--text); font-weight: var(--fw-strong); }
+.tx { white-space: pre-line; margin: 0; padding: 9px 14px; border-radius: var(--r-lg); background: var(--surface-2); line-height: 21px; overflow-wrap: anywhere; } .is-me .tx { background: var(--wash-accent); } .m.is-urgent .tx { border: 1.5px solid var(--bad); background: var(--surface); } .m.is-urgent.is-done .tx { border: 1px solid var(--line-press); }
+.rd { border: 0; background: none; padding: 2px 0; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 20px; cursor: pointer; text-align: left; } .rd:hover { text-decoration: underline; } .urg { display: inline-flex; gap: 5px; align-items: center; color: var(--bad); font-weight: var(--fw-strong); font-size: var(--fs-13); line-height: 20px; } .line { justify-self: center; text-align: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); max-width: 440px; margin: 0; }
+.dos { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .send { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-6) var(--sp-3); border-top: 1px solid var(--line); } .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); } .to .ui-select { width: auto; } .to .quiet { flex: 1 1 160px; } .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; } .txt .ui-textarea { min-height: 44px; height: auto; max-height: 132px; field-sizing: content; resize: none; } .foot { padding: 0; text-align: left; font-size: var(--fs-12); line-height: 16px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .app[data-v="chat"] .side, .app[data-v="list"] .main { display: none; } .side { border: 0; } #bk { display: inline-grid; } .side h1 { padding-inline: var(--sp-4); } .item { padding-inline: var(--sp-4); } .pt { padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-2); } .log { padding: var(--sp-4); } .send { padding: var(--sp-3) var(--sp-4); } .m { max-width: 92%; } }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-v="chat"><aside class="side"><h1 class="h1">Patients</h1><div id="list"></div></aside>
+  <main class="main"><header class="pt"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="bk" aria-label="Back to the patients"><i data-ui-icon="arrow-left"></i></button><div><h2 class="h2" id="pn" tabindex="-1"></h2><p class="quiet" id="pp"></p></div><button class="ui-btn ui-btn--sm" data-ui-popover="team" data-ui-align="end"><i data-ui-icon="users"></i>Team</button></header>
+    <div class="log" id="log" role="log" aria-label="Messages" tabindex="0"></div>
+    <form class="send" id="f"><div class="to"><span class="ui-select ui-select--sm"><select id="to" aria-label="To"></select></span><span class="quiet" id="now"></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="urg"><span>Urgent</span></label></div><div class="txt"><textarea class="ui-textarea" id="t" rows="1" aria-label="Message" data-ui-foot></textarea><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send</button></div><p class="foot">Example data, not medical advice.</p></form></main></div>
+<div class="ui-popover ui-popover--sheet" id="team" popover aria-label="Team" style="width:320px;max-width:100%"></div><div class="ui-popover ui-popover--sheet" id="rd" popover aria-label="Read by" autofocus tabindex="-1"></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ST = ui.state, T0 = Date.now(), START = 14 * 60 + 52;
+const min = () => START + (Date.now() - T0) / 60000, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m) % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+/* you write to a role; who has it now comes from the roster */
+const ROLE = { nurse: ['Nurse on duty', 'Rosa Delgado', 'Priya Raman'], kidney: ['Kidney doctor on call', 'Dr Ines Moreau', 'Dr Paul Nakamura'], ward: ['Ward doctor', 'Dr Samir Haddad', 'Dr Elin Lindqvist'], pharm: ['Pharmacist', 'Tom Keane', 'Uma Nair'], all: ['Whole team', '4 people', ''] };
+if (ST === 'shift-change') [ROLE.nurse[1], ROLE.nurse[2]] = [ROLE.nurse[2], ROLE.nurse[1]];
+let seq = 0; const M = (by, role, to, text, at, o = {}) => ({ id: seq++, by, role, to, text, at, read: [], ...o });
+const CH = [{ n: 'Marion Achterberg', a: '71', born: '4 March 1955', place: 'Ward 4 East, bed 12', un: 0, l: [
+  { line: 'Everybody who looks after her sees this. It is kept in her record.' },
+  M('Rosa Delgado', 'nurse', 'ward', 'She has passed 180 ml of urine since 6 am. The catheter is not blocked.', 14 * 60 + 36, { read: [['Dr Samir Haddad', 14 * 60 + 38]] }),
+  M('me', 'ward', 'kidney', 'Potassium is 6.8 and rising. Can you see her this afternoon?', 14 * 60 + 41, { urgent: true, ans: ['Dr Ines Moreau', 14 * 60 + 43], read: [['Dr Ines Moreau', 14 * 60 + 43], ['Rosa Delgado', 14 * 60 + 44]] }),
+  M('Dr Ines Moreau', 'kidney', 'all', 'I come at 4 pm. Please stop the potassium tablet and repeat the blood at 4:30.', 14 * 60 + 44, { read: [['Dr Samir Haddad', 14 * 60 + 45], ['Rosa Delgado', 14 * 60 + 46], ['Tom Keane', 14 * 60 + 49]] }),
+  M('me', 'ward', 'nurse', 'Tablet is stopped. Can you take the blood at 4:30?', 14 * 60 + 47, { read: [['Rosa Delgado', 14 * 60 + 50]] })] },
+ { n: 'Joseph Mbeki-Ransome', a: '58', born: '19 June 1968', place: 'Ward 1, bed 4', un: 2, l: [M('Dr Hana Suzuki', 'ward', 'ward', 'Scan is moved to 10:30 am tomorrow.', 14 * 60 + 20), M('Lan Nguyen', 'nurse', 'ward', 'He asks whether he may eat tonight.', 14 * 60 + 31)] },
+ { n: 'Greta Lund', a: '84', born: '2 May 1942', place: 'Ward 4 East, bed 3', un: 0, l: [M('Rosa Delgado', 'nurse', 'ward', 'Her daughter is here until 5 pm.', 13 * 60 + 58, { read: [['Dr Samir Haddad', 14 * 60 + 2]] })] }];
+let at = 0; const C = () => CH[at];
+if (ST === 'urgent-ringing') C().l.push(M('Rosa Delgado', 'nurse', 'ward', 'Heart rate has gone down to 42 and she feels dizzy. Please come now.', START, { urgent: true, forMe: true, rang: 1 }));
+if (ST === 'nobody-answers') C().l.push(M('me', 'ward', 'kidney', 'Heart rate is 42. Can you come now?', START - 4, { urgent: true, rang: 2, next: START - 1 }));
+if (ST === 'shift-change') C().l.push({ line: 'Priya Raman is nurse on duty since 2:50 pm. She sees everything above. Rosa Delgado gets no more messages about this patient.' });
+if (ST === 'no-connection') C().l.push(M('me', 'ward', 'nurse', 'Please measure her blood pressure lying down and standing.', START, { fail: true }));
+const nm = (m) => m.by === 'me' ? 'You' : m.by, to = (m) => m.to === 'all' ? 'whole team' : m.forMe || (m.to === 'ward' && m.by !== 'me') ? 'you' : `${ROLE[m.to][0][0].toLowerCase()}${ROLE[m.to][0].slice(1)}`;
+const ring = (m) => { const s = 120 - Math.floor((min() - m.at) * 60) % 120; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function msg(m) { if (m.line) return `<p class="line">${m.line}</p>`; const me = m.by === 'me', wait = m.urgent && !m.ans, r = m.read[m.read.length - 1];
+  const state = m.fail ? '<span class="urg">Not sent, no connection</span>' : wait ? '' : m.ans ? `<button class="rd" data-r="${m.id}">Answered by ${m.ans[0]}, ${clock(m.ans[1])}</button>` : m.read.length ? `<button class="rd" data-r="${m.id}">${m.read.length === 1 ? `Read by ${r[0]}, ${clock(r[1])}` : `Read by ${m.read.length}`}</button>` : me ? '<span class="rd" style="cursor:default">Delivered, not read yet</span>' : '';
+  return `<article class="m${me ? ' is-me' : ''}${m.urgent ? ' is-urgent' + (wait ? '' : ' is-done') : ''}"><span class="who"><b>${nm(m)}</b>${me ? '' : `, ${ROLE[m.role][0].toLowerCase()},`} to ${to(m)}, ${clock(m.at)}</span>${wait ? `<span class="urg">${ui.icon('bell', 'sm')}<span>${m.forMe ? 'Urgent' : `Urgent. Rings ${m.next ? `${ROLE[m.to][2]} now` : ROLE[m.to][1]}, again in <span data-ring="${m.id}">${ring(m)}</span>`}</span></span>` : ''}<p class="tx">${esc(m.text)}</p>${wait && m.next && m.by === 'me' ? `<span class="who">${ROLE[m.to][1]} has not answered since ${clock(m.at)}</span>` : ''}${m.forMe && wait ? `<div class="dos"><button class="ui-btn ui-btn--primary" data-a="come">I’m coming</button><button class="ui-btn" data-a="call"><i data-ui-icon="phone sm"></i>Call 4418</button><button class="ui-btn" data-a="pass">I can’t, pass on</button></div>` : ''}${m.fail ? '<button class="ui-btn ui-btn--sm" data-a="again">Try again</button>' : wait && me ? '<div class="dos"><button class="ui-btn ui-btn--sm" data-a="phone"><i data-ui-icon="phone sm"></i>Call 4620</button><button class="ui-btn ui-btn--sm" data-a="off">No longer urgent</button></div>' : ''}${state}</article>`; }
+const last = (c) => { const l = c.l.filter((m) => !m.line).pop(); return l; };
+function side() { $('list').innerHTML = CH.map((c, i) => { const m = last(c), hot = m.urgent && !m.ans; return `<button type="button" class="item" data-c="${i}"${i === at ? ' aria-current="true"' : ''}><b>${c.n}, ${c.a}</b><small class="t">${clock(m.at)}</small><small>${c.place}</small>${c.un ? `<span class="ui-count ui-count--accent" aria-label="${c.un} not read">${c.un}</span>` : '<span></span>'}<span class="last${hot ? ' bad' : ''}">${hot ? 'Urgent: ' : ''}${nm(m)}: ${esc(m.text)}</span></button>`; }).join(''); }
+function draw(end = true) { const c = C(); $('pn').textContent = `${c.n}, ${c.a}`; $('pp').textContent = `Born ${c.born}. ${c.place}`; $('log').innerHTML = c.l.map(msg).join(''); side(); if (end) $('log').scrollTop = 1e6; }
+const who = () => { const r = ROLE[$('to').value]; $('now').textContent = $('to').value === 'all' ? 'Nurse, doctors and pharmacist' : `${r[1]} now`; };
+$('to').innerHTML = ['nurse', 'kidney', 'pharm', 'all'].map((k) => `<option value="${k}">To: ${ROLE[k][0]}</option>`).join(''); who(); $('to').onchange = who;
+$('team').innerHTML = `<div style="display:grid;gap:var(--sp-3)"><h2 class="h2">Who has which role now</h2><dl class="ui-dl ui-dl--rows">${['nurse', 'ward', 'kidney', 'pharm'].map((k) => `<div><dt>${ROLE[k][0]}</dt><dd>${ROLE[k][1]}${k === 'ward' ? ' (you)' : ''}</dd></div>`).join('')}</dl><p class="quiet">From the roster. When a shift ends, the next person takes over the role and the whole chat.</p></div>`;
+function reply(m) { const c = C(), r = m.to === 'all' ? ROLE.nurse : ROLE[m.to], k = m.to === 'all' ? 'nurse' : m.to; setTimeout(() => { m.read.push([r[1], min()]); if (c === C()) draw(false); }, 2500); if (m.urgent) setTimeout(() => { if (m.ans) return; m.ans = [r[1], min()]; c.l.push(M(r[1], k, 'ward', 'I have it. I’m coming now.', min(), { read: [['Dr Samir Haddad', min()]] })); if (c === C()) draw(); ui.say(`${r[1]} answered`); }, 7000); }
+$('f').onsubmit = (e) => { e.preventDefault(); const t = $('t').value.trim(); if (!t) { $('t').focus(); return; } const m = M('me', 'ward', $('to').value, t, min(), { urgent: $('urg').checked }); C().l.push(m); $('t').value = ''; $('urg').checked = false; draw(); $('t').focus(); reply(m); };
+$('t').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('f').requestSubmit(); } });
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'), r = e.target.closest('[data-r]'), a = e.target.closest('[data-a]')?.dataset.a, L = C().l, u = L.filter((m) => !m.line).pop();
+  if (c) { at = +c.dataset.c; C().un = 0; $('app').dataset.v = 'chat'; draw(); innerWidth > 860 ? $('list').querySelector('[aria-current]').focus() : $('pn').focus(); }
+  else if (r) { const m = L.find((x) => x.id === +r.dataset.r); $('rd').innerHTML = `<dl class="ui-dl">${m.read.map(([n, t]) => `<dt>${n}</dt><dd>${clock(t)}</dd>`).join('')}</dl>`; ui.show($('rd'), r); }
+  else if (a === 'come' || a === 'call') { u.ans = ['you', min()]; L.push(M('me', 'ward', 'nurse', a === 'come' ? 'I’m coming.' : 'I’m calling you now.', min())); draw(); $('t').focus(); reply(L[L.length - 1]); }
+  else if (a === 'pass') { u.forMe = false; u.ans = null; u.next = min(); L.push({ line: `Passed on to ${ROLE.ward[2]}. It stays yours until she answers.` }); draw(); setTimeout(() => { u.ans = [ROLE.ward[2], min()]; draw(); ui.toast(`${ROLE.ward[2]} has it now`, { kind: 'good' }); }, 5000); }
+  else if (a === 'again') { u.fail = false; draw(); reply(u); } else if (a === 'phone') ui.toast('Calling 4620, kidney doctor on call'); else if (a === 'off') { u.urgent = false; draw(); ui.toast('It no longer rings'); } });
+$('bk').onclick = () => { $('app').dataset.v = 'list'; $('list').querySelector('[aria-current]').focus(); };
+setInterval(() => document.querySelectorAll('[data-ring]').forEach((s) => { const m = C().l.find((x) => x.id === +s.dataset.ring); if (m) s.textContent = ring(m); }), 1000);
+draw(); addEventListener('load', () => setTimeout(() => { $('log').scrollTop = 1e6; }, 50));
+</script>
+</body>
+</html>

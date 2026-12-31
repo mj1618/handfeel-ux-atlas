@@ -78,4 +78,4 @@ Then and now stay side by side, the words come below, the shelf has three in a r
 
 - [Report card with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/report-card.md): One table for the term: mark, change, effort and a comment for each subject.
 - [Results chart by subject and over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/results-over-time.md): A bar per subject against the class. Press one for the line of all its tests.
-- [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md): Find a student and see what the school must know about them.
+- [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md): Find a student, see what the school must know, give the class sign-ins and move everybody up a year.

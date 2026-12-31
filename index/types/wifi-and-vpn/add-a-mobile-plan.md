@@ -90,4 +90,4 @@ The same page. Each job stands above its row of plans, the plans share the full 
 
 - [Wi-Fi settings with network list](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn/wifi-network-list.md): The connected network on top, known ones next, then the rest. Press one and type its password.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md): Decide from which devices and places people may get in, and see which devices are not safe.
+- [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md): Decide how company devices are set up and from where people get in, and see which are not safe.

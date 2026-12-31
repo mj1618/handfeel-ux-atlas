@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change case menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .doc { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; outline: 0; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre, .doc figure, .doc .tw { margin: 0 0 16px; }
+  .doc h2 { margin: 32px 0 8px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+  .doc h3 { margin: 24px 0 4px; font-size: var(--fs-16); line-height: 26px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; margin: 0 0 4px; } .doc li > ul, .doc li > ol { margin: 4px 0 0; }
+  .doc b, .doc strong { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc blockquote { padding-left: 16px; border-left: 2px solid var(--line-press); color: var(--text-muted); }
+  .doc hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc pre, .doc code { font-family: var(--font-mono); font-size: 14px; } .doc pre { padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-md); white-space: pre-wrap; }
+  .doc [data-hint]:empty::before, .doc .is-blank::before { content: attr(data-hint); color: var(--text-muted); float: left; height: 0; pointer-events: none; }
+  ::highlight(held) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .title { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; overflow-wrap: anywhere; }
+  .title:empty::before { content: attr(data-hint); color: var(--text-muted); }
+  .top { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .top__name { font-weight: var(--fw-strong); min-width: 0; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .saved { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  /* This option */
+  body { padding: 32px 24px; } main { max-width: 760px; margin: 0 auto; } .ed { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); }
+  .tools { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--line); } .tools .gap { flex: none; width: 1px; height: 20px; margin: 0 6px; background: var(--line-press); } .tools #aa { margin-left: auto; } .aa { font: 600 16px/20px var(--font-ui); }
+  .doc { padding: 24px 28px 28px; min-height: 420px; } .note { margin: 12px 4px 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  #case { width: min(340px, 100vw - 24px); } #case .ui-menu__item { align-items: center; min-height: 52px; } #case .ui-two > span { font-size: 15px; line-height: 22px; } #case .ui-menu__item[aria-checked="true"] .ui-two > span { font-weight: 600; } #case .why { margin: 4px 0 2px; padding: 8px 12px 4px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .round { position: absolute; z-index: 6; display: flex; max-width: calc(100% - 16px); padding: 4px; gap: 2px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .round[hidden] { display: none; } .round button { min-height: 30px; padding: 4px 10px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: 500 13px/20px var(--font-ui); white-space: nowrap; cursor: pointer; } .round button[aria-pressed="true"] { background: var(--on-strong); color: var(--strong); } .round button:focus-visible { outline: 2px solid var(--on-strong); outline-offset: -3px; }
+  @media (max-width: 639px) { body { padding: 16px 12px; } .tools { flex-wrap: wrap; } #aa { min-width: 0; white-space: normal; text-align: start; padding-inline: 6px; } #aa .aa { display: none; } .doc { padding: 20px 16px; } .tools .ui-btn--icon { min-width: 40px; } .round { position: fixed; left: 8px !important; right: 8px; bottom: 12px; top: auto !important; max-width: none; } .round button { flex: 1 1 auto; min-height: 44px; padding: 4px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Change capitals in a text</h1>
+  <div class="ed" id="ed">
+    <div class="tools" role="toolbar" aria-label="Format">
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><span class="gap"></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="bold" data-ui-tip="Bold" data-ui-tip-key="mod+b"><i data-ui-icon="bold"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="italic" data-ui-tip="Italic" data-ui-tip-key="mod+i"><i data-ui-icon="italic"></i></button>
+      <button class="ui-btn ui-btn--ghost" type="button" id="aa" data-ui-menu="case" data-ui-align="end" data-ui-tip="Change case" data-ui-tip-key="shift+F3"><span class="aa" aria-hidden="true">Aa</span><span>Change case</span><i data-ui-icon="chevron-down sm"></i></button>
+    </div>
+    <div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text of the article" spellcheck="false"></div>
+    <div class="round" id="round" role="group" aria-label="Go round the kinds" hidden></div>
+  </div>
+  <p class="note">Mark words, open Change case and see them in every kind. <kbd class="ui-kbd">Shift</kbd> <kbd class="ui-kbd">F3</kbd> goes round without the menu.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="case" popover aria-label="Change case"></div>
+<script>
+const $id = (n) => document.getElementById(n), doc = $id('doc'), menu = $id('case'), ring = $id('round'), esc = ui.escape;
+const TEXT = '<h2>Returns and refunds</h2><p>You can return most items within <b>30 days</b> of delivery. The item must be unused.</p><h2>WHAT WE CANNOT TAKE BACK</h2><p>Gift cards, opened cosmetics and anything made to order.</p><h2>rETURNS FROM ABROAD</h2><p>RETURNS FROM NEW ZEALAND COST $18.50. <b>THE GST COMES BACK</b> WITH THE MONEY. WE SEND YOU A PDF.</p>';
+/* words with their own spelling: they come back in Sentence case and Title Case */
+const NAMES = ['New Zealand', 'Harrow Street', 'GST', 'PDF', 'I'], SMALL = new Set('a an and as at but by for from in nor of on or the to up with'.split(' '));
+const KIND = { sentence: 'Sentence case', lower: 'lower case', upper: 'UPPER CASE', title: 'Title Case' }, RING = ['sentence', 'lower', 'upper', 'title'];
+const extra = () => null, restore = () => {};
+/* one history for typing and for every other change: a copy of the text and the cursor after each step */
+const pathOf = (n) => { const p = []; while (n !== doc) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; }, nodeAt = (p) => p.reduce((n, i) => n.childNodes[i] ?? n, doc);
+const cursor = () => { const s = getSelection(); return s.rangeCount && doc.contains(s.anchorNode) && doc.contains(s.focusNode) ? [pathOf(s.anchorNode), s.anchorOffset, pathOf(s.focusNode), s.focusOffset] : null; };
+const size = (n) => n.nodeType === 3 ? n.length : n.childNodes.length;
+const setCursor = (c) => { if (!c) return; const a = nodeAt(c[0]), b = nodeAt(c[2]); doc.focus({ preventScroll: true }); getSelection().setBaseAndExtent(a, Math.min(c[1], size(a)), b, Math.min(c[3], size(b))); };
+let past = [], ahead = [], now = null, typed = 0;
+const shot = () => ({ h: doc.innerHTML, c: cursor(), x: extra() });
+/* typing without a pause is one step */
+const step = (typing) => { const t = Date.now(); if (!(typing && t - typed < 1200 && past.length)) past.push(now); now = shot(); ahead = []; typed = typing ? t : 0; tools(); };
+const travel = (from, to) => { if (!from.length) return; to.push(now); now = from.pop(); typed = 0; doc.innerHTML = now.h; restore(now.x); setCursor(now.c); tools(); };
+const undo = () => travel(past, ahead), redo = () => travel(ahead, past);
+const tools = () => { const u = $id('undo'), r = $id('redo'); u.disabled = !past.length; r.disabled = !ahead.length; };
+$id('undo').onclick = undo; $id('redo').onclick = redo;
+doc.addEventListener('beforeinput', (e) => { if (e.inputType === 'historyUndo') { e.preventDefault(); undo(); } if (e.inputType === 'historyRedo') { e.preventDefault(); redo(); } });
+doc.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } else if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); redo(); } });
+/* the whole paragraph decides, so half a sentence gets no capital in the middle */
+function convert(text, kind) {
+  const c = [...text], low = c.map((x) => x.toLowerCase()), up = c.map((x) => (x.toUpperCase().length === x.length ? x.toUpperCase() : x)); if (c.join('').length !== text.length) return text;
+  if (kind === 'upper') return up.join(''); if (kind === 'lower') return low.join('');
+  const out = [...low], words = [...text.matchAll(/[\p{L}\p{N}’']+/gu)];
+  words.forEach((w, i) => { const first = !i || /[.?!:]\s+$/.test(text.slice(0, w.index)); if (kind === 'title' ? first || i === words.length - 1 || !SMALL.has(w[0].toLowerCase()) : !i || /[.?!]\s+$/.test(text.slice(0, w.index))) out[w.index] = up[w.index]; });
+  NAMES.forEach((n) => { for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${n}(?![\\p{L}\\p{N}])`, 'giu'))) [...n].forEach((x, i) => { out[m.index + i] = x; }); });
+  return out.join('');
+}
+/* what is marked, or the word the cursor stands in: [{ block, nodes: [{ n, a, b, from }] }] */
+const word = (r) => { const n = r.startContainer; if (!r.collapsed || n.nodeType !== 3) return r; const is = (x) => /[\p{L}\p{N}’']/u.test(x || ''); let a = r.startOffset, b = a; while (is(n.data[a - 1])) a--; while (is(n.data[b])) b++; const q = document.createRange(); q.setStart(n, a); q.setEnd(n, b); return q; };
+let marked = null;
+const mark = () => { const s = getSelection(); if (!s.rangeCount || !doc.contains(s.anchorNode)) return; const r = word(s.getRangeAt(0)); marked = r.collapsed ? null : r.cloneRange(); };
+function parts(r) { const out = [], walk = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) { const block = n.parentElement.closest('p, h2, li') || doc; let g = out.at(-1); if (g?.block !== block) out.push(g = { block, text: '', nodes: [] }); const on = r.intersectsNode(n), a = !on ? 0 : n === r.startContainer ? r.startOffset : 0, b = !on ? 0 : n === r.endContainer ? r.endOffset : n.length; g.nodes.push({ n, a, b, at: g.text.length }); g.text += n.data; } return out.filter((g) => g.nodes.some((x) => x.b > x.a)); }
+const result = (r, kind) => parts(r).map((g) => { const t = convert(g.text, kind); return g.nodes.map((x) => t.slice(x.at + x.a, x.at + x.b)).join(''); }).join(' ').trim();
+const kindOf = (r) => { const t = parts(r).map((g) => g.nodes.map((x) => x.n.data.slice(x.a, x.b)).join('')).join(' ').trim(); return ['upper', 'lower', 'sentence', 'title'].find((k) => result(r, k) === t); };
+function write(r, kind) { const c = cursor(); parts(r).forEach((g) => { const t = convert(g.text, kind); g.nodes.forEach((x) => { if (x.b > x.a) x.n.data = x.n.data.slice(0, x.a) + t.slice(x.at + x.a, x.at + x.b) + x.n.data.slice(x.b); }); }); return c; }
+const save = () => { const p = { a: pathOf(marked.startContainer), ao: marked.startOffset, b: pathOf(marked.endContainer), bo: marked.endOffset }; return () => { marked = document.createRange(); marked.setStart(nodeAt(p.a), p.ao); marked.setEnd(nodeAt(p.b), p.bo); const s = getSelection(); s.removeAllRanges(); s.addRange(marked.cloneRange()); }; };
+const select = () => { doc.focus({ preventScroll: true }); const s = getSelection(); s.removeAllRanges(); s.addRange(marked.cloneRange()); };
+function apply(kind) { if (!marked) return; if (cursor() === null) select(); const back = save(); write(marked, kind); back(); step(); ui.say(`${KIND[kind]}: ${result(marked, kind).slice(0, 80)}`); }
+/* the menu shows each kind in the marked words themselves */
+function fill() { mark(); if (!marked) { menu.innerHTML = '<p class="ui-menu__label">Mark some words first, or put the cursor in a word.</p>'; return; }
+  const is = kindOf(marked), named = NAMES.filter((n) => n.length > 1 && new RegExp(`(?<!\\p{L})${n}(?!\\p{L})`, 'iu').test(marked.toString()));
+  menu.innerHTML = Object.entries(KIND).map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === is}" data-k="${k}" aria-label="${n}, ${esc(result(marked, k).slice(0, 60))}"><i data-ui-icon="check"></i><span class="ui-two"><span>${esc(result(marked, k))}</span><small>${n}</small></span></button>`).join('') + (named.length ? `<p class="why">Sentence and Title Case keep ${named.join(', ').replace(/, ([^,]*)$/, ' and $1')} as they are written.</p>` : '');
+  if (CSS.highlights) CSS.highlights.set('held', new Highlight(marked.cloneRange())); }
+$id('aa').addEventListener('pointerdown', () => mark()); menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { ring.hidden = true; fill(); } else CSS.highlights?.delete('held'); });
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide(menu); select(); apply(b.dataset.k); });
+/* Shift F3: the next kind each time; one step back undoes the whole tour */
+let tour = false;
+function showRing(kind) { const r = marked.getBoundingClientRect(), e = $id('ed').getBoundingClientRect(); ring.innerHTML = RING.map((k) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${KIND[k]}</button>`).join(''); ring.hidden = false; const w = ring.offsetWidth; ring.style.left = Math.max(8, Math.min(e.width - w - 8, r.left - e.left)) + 'px'; ring.style.top = (r.top - e.top > 100 ? r.top - e.top - 46 : r.bottom - e.top + 8) + 'px'; }
+function round(kind) { if (!tour) mark(); if (!marked) { ui.toast('Mark some words first, or put the cursor in a word.'); return; } if (!tour && doc.contains(getSelection().anchorNode)) select(); const is = tour && RING.find((k) => ring.querySelector(`[data-k="${k}"]`)?.getAttribute('aria-pressed') === 'true') || kindOf(marked); let to = kind; if (!to) for (let i = 1; i <= 4; i++) { to = RING[(RING.indexOf(is) + i) % 4]; if (result(marked, to) !== marked.toString().trim()) break; }
+  const back = save(); write(marked, to); back(); if (tour) { now = shot(); } else step(); tour = true; showRing(to); ui.say(KIND[to]); }
+document.addEventListener('keydown', (e) => { if (e.key === 'F3' && e.shiftKey) { e.preventDefault(); round(); } else if (e.key === 'Escape' && !ring.hidden) endTour(); });
+const endTour = () => { tour = false; ring.hidden = true; }; ring.addEventListener('mousedown', (e) => e.preventDefault()); ring.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const k = b.dataset.k; round(k); ring.querySelector(`[data-k="${k}"]`).focus(); } });
+doc.addEventListener('pointerdown', endTour); doc.addEventListener('keydown', (e) => { if (!['Shift', 'F3', 'Control', 'Meta', 'Alt', 'Tab'].includes(e.key)) endTour(); });
+document.querySelectorAll('[data-do]').forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { doc.focus({ preventScroll: true }); document.execCommand(b.dataset.do); }; });
+doc.addEventListener('input', (e) => { step(!e.inputType.startsWith('format')); });
+doc.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+const markBlock = (i, words) => { const b = doc.children[i], r = document.createRange(); r.selectNodeContents(b); if (words) { const n = b.firstChild; r.setStart(n, 0); r.setEnd(n, words); } marked = r; select(); };
+document.addEventListener('ui:state', () => { const s = ui.state; doc.innerHTML = TEXT; past = []; ahead = []; now = shot(); tools(); endTour(); if (menu.matches(':popover-open')) ui.hide(menu);
+  setTimeout(() => { if (s === 'going-round') { markBlock(2); now = shot(); round(); round(); round(); } else if (s === 'nothing-marked') { getSelection().removeAllRanges(); marked = null; $id('aa').click(); } else if (s === 'closed') { doc.focus({ preventScroll: true }); getSelection().collapse(doc.children[1].firstChild, 0); } else { markBlock(s === 'names-kept' ? 5 : 2); now = shot(); $id('aa').click(); } }, 60); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One box with an output per rule; drag a line from each output to the step it leads to.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a canvas, and flows where several ways share later steps or more than one rule applies.
@@ -85,3 +85,4 @@ No canvas. The outputs stand below each other, each with "Goes to" and a list of
 - [If/else branch](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/if-else-branch.md): The flow splits into columns, one per rule, and the last one takes everything else.
 - [If, otherwise if, otherwise as a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/nested-if-list.md): Rules and steps in one list; what belongs to a rule is indented under it.
 - [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- Alternative to [Do the same for each item (loop)](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/do-the-same-for-each.md): A frame around some steps: they run once for every item in a list.

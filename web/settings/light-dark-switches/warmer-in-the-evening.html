@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warmer colours in the evening</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<script>
+  /* The two looks this page can wear. Red for dark places needs the dark one. */
+  const opened = hf.theme, openedDark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  let byUs = false; const setDark = (on) => { const want = on ? (openedDark ? opened : 'plain-dark') : opened; if (hf.theme === want) return; byUs = true; hf.setTheme(want); byUs = false; };
+</script>
+<style>
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding: 32px; } .cols { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 40px; align-items: start; } .cols > * { min-width: 0; }
+  .set { display: grid; gap: 24px; } .set > * { min-width: 0; } .set h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  /* The tint lies over everything and multiplies: white turns amber, black stays black. */
+  #tint { position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; background: rgb(255 255 255); }
+  .warm { display: grid; gap: 4px; } .warm .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+  .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .plan svg { display: block; width: 100%; height: 72px; border-bottom: 1px solid var(--line-press); } .plan .hill { fill: color-mix(in oklab, var(--accent-2) 45%, var(--surface)); } .plan .now { stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .hours { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-12); } .next { font-weight: var(--fw-medium); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .sim { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .win { border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) + 2px); background: var(--surface); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 8px 20px; border-bottom: 1px solid var(--line); } .bar span { color: var(--text-muted); } .bar .ui-avatar { margin-left: auto; }
+  .inside { padding: 20px 24px 12px; } .inside h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .inv { display: grid; grid-template-columns: minmax(0, 1fr) 64px 104px; gap: 4px 12px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .inv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .inv > .ui-num { text-align: right; }
+  html.is-red[data-theme] { --text-muted: var(--text); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .bar span:not(.ui-avatar) { display: none; } .inside { padding: 16px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="cols">
+  <section class="set" aria-labelledby="t"><h1 id="t">Warmer colours in the evening</h1>
+    <div class="ui-field"><span class="ui-label" id="when-l">When</span><div class="ui-segment" role="group" aria-labelledby="when-l" id="when"><button data-value="off">Off</button><button data-value="sun">Sunset to sunrise</button><button data-value="own">Set hours</button></div></div>
+    <div id="own-f" hidden><div class="own"><div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-combo" data-ui-time="15" id="from-c"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="from" data-value="8:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="to">Until</label><div class="ui-combo" data-ui-time="15" id="to-c"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="to" data-value="6:30 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div><p class="ui-error" id="same" style="margin-top:8px" hidden><i data-ui-icon="alert sm"></i><span>Choose two different times.</span></p></div>
+    <div id="rest" class="set">
+      <div class="ui-field"><span class="ui-label" id="look-l">Colour</span><div class="ui-segment" role="group" aria-labelledby="look-l" id="look"><button data-value="warm">Warm</button><button data-value="red">Red, for dark places</button></div></div>
+      <div class="warm" id="warm-f"><label class="ui-label" for="much">How warm</label><input class="ui-range" type="range" id="much" min="10" max="100" step="5"><div class="ends" aria-hidden="true"><span>A little</span><span>Like candlelight</span></div></div>
+      <div class="plan"><svg id="plan" viewBox="0 0 1440 100" preserveAspectRatio="none" role="img"></svg><div class="hours" aria-hidden="true"><span>Midday</span><span>6 pm</span><span>Midnight</span><span>6 am</span><span>Midday</span></div></div>
+      <p class="next" id="next" role="status"></p>
+      <div class="acts"><button class="ui-btn" id="skip"></button><button class="ui-btn" id="cmp">Hold to see normal colours</button></div>
+    </div>
+    <div class="sim"><label for="clock">Try it: move the clock. It is <b id="clock-t"></b></label><input class="ui-range" type="range" id="clock" min="0" max="1435" step="5"></div>
+  </section>
+  <section class="win" aria-label="The product"><div class="bar"><b>Harrow Street</b><span>Invoices</span><span>Customers</span><i class="ui-avatar ui-avatar--5" style="font-style:normal">PR</i></div><div class="inside" id="inv"></div></section>
+</div></main>
+<div id="tint" aria-hidden="true"></div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state;
+  $('#inv').innerHTML = '<h2>Invoices</h2>' + [['Bellbird Primary School', 'Sent', '$4,290.00'], ['Okafor and Daughters', 'Late', '$1,860.50'], ['Marlow Street Dental', 'Sent', '$742.00'], ['Fernhill Property Management', 'Paid', '$12,480.00'], ['Castellano Catering', 'Paid', '$318.40']].map(([n, s, m]) => `<div class="inv"><span>${n}</span><span>${s === 'Late' ? '<span class="ui-badge ui-badge--bad">Late</span>' : `<span class="ui-muted">${s}</span>`}</span><span class="ui-num">${m}</span></div>`).join('');
+  /* Minutes after midnight. The clock slider starts at midday, so that the night lies in one piece in the middle. */
+  const SUN = [1244, 359], FADE = 30, day = (m) => ((m % 1440) + 1440) % 1440, noon = (m) => day(m - 720);
+  const time = (m) => { m = day(m); const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const mins = (t) => { const x = /^(\d+):(\d+)\s*([ap])m$/i.exec(t ?? ''); return x ? (x[1] % 12) * 60 + +x[2] + (x[3].toLowerCase() === 'p' ? 720 : 0) : null; };
+  let when = 'sun', own = [1200, 390], look = 'warm', much = 50, now = 1290, skip = false, cmp = false;
+  if (S === 'day') now = 1000; if (S === 'coming-in') now = 1254; if (S === 'red') { look = 'red'; now = 1380; } if (S === 'set-hours') when = 'own'; if (S === 'off-tonight') skip = true; if (S === 'off') when = 'off';
+  const span = () => when === 'own' ? own : SUN;
+  /* 0 in the day, 1 in the night, and a slope of half an hour at both ends. */
+  const level = (m) => { const [a, b] = span(), len = day(b - a), at = day(m - a); return at >= len ? 0 : Math.min(1, at / Math.min(FADE, len / 2), (len - at) / Math.min(FADE, len / 2)); };
+  const tintAt = (k) => look === 'red' ? [255, 255 - 165 * k, 255 - 195 * k] : [255, 255 - 105 * k * much / 100, 255 - 185 * k * much / 100];
+  function paint() { const k = when === 'off' || skip || cmp ? 0 : level(now); $('#tint').style.background = `rgb(${tintAt(k).map(Math.round).join(' ')})`; const red = look === 'red' && k > 0; document.documentElement.classList.toggle('is-red', red); setDark(red); }
+  const press = (g, v) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+  function draw() {
+    const [a, b] = span(), k = level(now); if (!k) skip = false;
+    press($('#when'), when); press($('#look'), look); $('#own-f').hidden = when !== 'own'; $('#rest').hidden = when === 'off'; $('#warm-f').hidden = look === 'red';
+    $('#much').value = much; $('#much').setAttribute('aria-valuetext', `${much} percent`); $('#clock').value = noon(now); $('#clock').setAttribute('aria-valuetext', time(now)); $('#clock-t').textContent = time(now);
+    const top = 92 - 72 * (look === 'red' ? 1 : much / 100), pts = []; for (let x = 0; x <= 1440; x += 5) pts.push(`${x} ${100 - (100 - top) * level(x + 720)}`);
+    $('#plan').innerHTML = `<path class="hill" d="M0 100L${pts.join('L')}L1440 100Z"/><path class="now" d="M${noon(now)} 0V100"/>`; $('#plan').setAttribute('aria-label', `Warm from ${time(a)} to ${time(b)}. It is ${time(now)}`);
+    $('#next').textContent = skip ? `Normal colours tonight. Warm again tomorrow at ${time(a)}` : !k ? `Normal now. Gets warmer slowly from ${time(a)}${when === 'sun' ? ', sunset in Melbourne' : ''}` : k < 1 && day(now - a) < FADE ? `Getting warmer until ${time(a + FADE)}` : `${look === 'red' ? 'Red' : 'Warm'} until ${time(b)}`;
+    const t = skip ? 'Warm now' : 'Normal colours tonight'; if ($('#skip').textContent !== t) $('#skip').textContent = t; $('#skip').hidden = !k; $('#cmp').hidden = !k || skip; paint();
+  }
+  $('#when').addEventListener('ui:change', (e) => { when = e.detail.value; skip = false; draw(); }); $('#look').addEventListener('ui:change', (e) => { look = e.detail.value; draw(); });
+  /* While the hand is on the slider the page shows the full strength, also in the day. */
+  $('#much').oninput = (e) => { much = +e.target.value; draw(); $('#tint').style.background = `rgb(${tintAt(1).map(Math.round).join(' ')})`; }; $('#much').onchange = () => draw();
+  $('#clock').oninput = (e) => { now = day(+e.target.value + 720); draw(); };
+  $('#skip').onclick = () => { skip = !skip; draw(); };
+  const hold = (on) => () => { if (cmp !== on) { cmp = on; paint(); } }, c = $('#cmp');
+  c.onpointerdown = hold(true); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((t) => c.addEventListener(t, hold(false))); c.oncontextmenu = (e) => e.preventDefault();
+  c.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(true)(); } }; c.onkeyup = hold(false);
+  ['from', 'to'].forEach((id, i) => $(`#${id}-c`).addEventListener('ui:change', () => { const m = mins($(`#${id}`).value); if (m === null) return; const n = [...own]; n[i] = m; $('#same').hidden = n[0] !== n[1]; if (n[0] !== n[1]) { own = n; skip = false; draw(); } }));
+  hf.on('theme', () => { if (!byUs) paint(); });
+  draw();
+})();
+</script>
+</body>
+</html>

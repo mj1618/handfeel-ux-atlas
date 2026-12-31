@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand a device to its next owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 800px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; display: grid; gap: 24px; align-content: start; } .pg > *, .st > * { min-width: 0; }
+h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+.st { display: grid; gap: 24px; } .hd { display: grid; gap: 4px; } .who { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); } .who p { font-size: var(--fs-13); color: var(--text-muted); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); } .rows li:last-child { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 24px 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 60px; padding: 8px 0; } label.row { cursor: pointer; } .row.is-plain { grid-template-columns: 24px minmax(0, 1fr) auto; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; } .two h2 { margin-bottom: 4px; } .two ul { margin: 0; padding: 0; list-style: none; } .two li { display: flex; gap: 8px; padding: 6px 0; } .two li svg { flex: none; margin-top: 1px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .mail { max-width: 420px; } .paper { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+.lap { width: min(100%, 520px); justify-self: center; border: 12px solid var(--strong); border-radius: 18px; background: var(--surface); padding: 40px 28px; display: grid; gap: 16px; justify-items: center; text-align: center; min-height: 340px; align-content: center; } .lap .acts { justify-content: center; }
+@media (max-width: 640px) { .pg { padding-top: 16px; } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .who .ui-segment { width: 100%; } .who .ui-segment button { flex: 1; } .row { grid-template-columns: 24px minmax(0, 1fr) auto; } .row:not(.is-plain) > svg { display: none; } .acts .ui-btn { flex: 1 1 100%; } .lap { border-width: 8px; padding: 32px 16px; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="who"><span class="ui-segment" role="group" aria-label="Whose screen" id="who"><button data-value="old">Old owner</button><button data-value="new">New owner</button></span><p id="whose"></p></div><div id="body" class="st"></div></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state, T = ui.date.today(), day = (n) => ui.date.text(ui.date.addDays(T, n)).replace(/ 20\d\d$/, ''), esc = ui.escape, many = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+  const D = [{ id: 'LT-014', n: 'Laptop LT-014', p: 'Was Priya Raman’s. Erased on 22 Dec', i: 'laptop', pick: true }, { id: 'TB-03', n: 'Tablet TB-03', p: 'Front desk. Erased on 22 Dec', i: 'tablet', pick: true }, { id: 'PH-21', n: 'Phone PH-21', p: 'Still in use by Tom Okafor', i: 'mobile', busy: true }, { id: 'CR-02', n: 'Card reader CR-02', p: 'Not online since 4 Nov', i: 'card' }];
+  /* st: pick, sent (waits for the new owner), asked (the new owner asked, the old one has to answer), done, refused */
+  let who = 'old', st = 'pick', how = '', one = S !== 'release-sent', mail = 'omar@lintonrepairs.example', name = 'Linton Repairs';
+  const set = { 'release-sent': ['old', 'sent'], 'new-owner-stuck': ['new', 'pick'], 'new-owner-asked': ['new', 'asked'], 'owner-answers': ['old', 'asked'], 'no-answer': ['new', 'done', 'late'], refused: ['new', 'refused'], 'ready-to-use': ['new', 'done', 'yes'] }[S]; if (set) [who, st, how = ''] = set; if (S === 'release-sent') D.splice(2, 0);
+  const picked = () => D.filter((d) => d.pick);
+  const goes = () => `<div class="two"><section><h2>Goes with the device</h2><ul><li>${ui.icon('check')}<span>The right to set it up and to lock it</span></li><li>${ui.icon('check')}<span>Warranty until 14 March 2028</span></li></ul></section><section><h2>Stays with Harrow Street</h2><ul><li>${ui.icon('lock')}<span>Backups and files, until you delete them</span></li><li>${ui.icon('lock')}<span>Your app licences, free for another device</span></li></ul></section></div>`;
+  function old() {
+    if (st === 'pick') return `<div class="hd"><h1 id="h" tabindex="-1">Hand over devices</h1><p class="ui-muted">Until you release a device, nobody else can set it up, not even after an erase.</p></div>
+      <ul class="rows">${D.map((d, i) => `<li><label class="row"><input class="ui-check" type="checkbox" data-i="${i}"${d.pick ? ' checked' : ''}${d.busy ? ' disabled' : ''}>${ui.icon(d.i)}<span>${d.n}<small>${d.p}</small></span>${d.busy ? '<span class="ui-small ui-muted">Erase it first</span>' : ''}</label></li>`).join('')}</ul>
+      <div class="ui-field mail"><label class="ui-label" for="mail">Email of the next owner <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="mail" type="email" autocomplete="off" value="${esc(mail)}" aria-describedby="mail-h"><p class="ui-help" id="mail-h">Then only they can set it up. Leave it empty to free it for anybody.</p><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write a whole address, or leave it empty</span></p></div>${goes()}
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="release"></button></div>`;
+    if (st === 'asked') return `<div class="paper"><p class="ui-small ui-muted">Email to Daniel Osei, Harrow Street. Today, 2:14 pm</p><div class="hd"><h1 id="h" tabindex="-1">Did you pass on laptop LT-014?</h1></div><p><b>Linton Repairs</b> (omar@lintonrepairs.example) has this laptop and asks to use it. It is still in your account.</p><p>If you do not answer by <b>${day(15)}</b>, it is released by itself.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="yes">Yes, release it</button><button class="ui-btn" data-do="no">No, it is ours</button></div><p class="ui-small ui-muted">Your files are not on it. They were erased on 22 December.</p></div>`;
+    if (st === 'refused') return `<div class="hd"><h1 id="h" tabindex="-1">LT-014 stays yours</h1><p class="ui-muted">Linton Repairs is told, and cannot ask again for 30 days. Is it lost or stolen? Lock it now.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="lock">Lock LT-014</button><button class="ui-btn" data-do="yes">Release it after all</button></div>`;
+    if (st === 'done' && how) return `<div class="hd"><h1 id="h" tabindex="-1">${one ? 'LT-014 is' : `${many(picked().length, 'device')}`} released</h1><p class="ui-muted">${how === 'late' ? `Nobody answered by ${day(15)}, so it was released by itself.` : 'Linton Repairs can set it up now.'} Backups stay in your account.</p></div><div class="acts"><button class="ui-btn" data-do="again">Start again</button></div>`;
+    const p = picked().length ? picked() : D.slice(0, 1);
+    return `<div class="hd"><h1 id="h" tabindex="-1">${st === 'done' ? `${many(p.length, 'device')} released` : `Waiting for ${esc(name)}`}</h1><p class="ui-muted">${st === 'done' ? 'Whoever has it can set it up now.' : `${esc(mail)} got a link. It ends on ${day(15)}, then the devices are yours as before.`}</p></div><ul class="rows">${p.map((d) => `<li><div class="row is-plain">${ui.icon(d.i)}<span>${d.n}<small>${st === 'done' ? 'Out of your account' : 'Reserved, cannot be set up by others'}</small></span></div></li>`).join('')}</ul><div class="acts">${st === 'sent' ? '<button class="ui-btn" data-do="resend">Send the link again</button><button class="ui-btn" data-do="back">Take it back</button>' : '<button class="ui-btn" data-do="again">Start again</button>'}</div>`;
+  }
+  function neu() {
+    const lap = (i, h, p, a) => `<div class="lap">${i}<h1 id="h" tabindex="-1">${h}</h1><p>${p}</p>${a ? `<div class="acts">${a}</div>` : ''}</div>`, ic = (n) => ui.icon(n);
+    if (st === 'pick') return lap(ic('lock'), 'This laptop still belongs to somebody else', 'It was not released by its last owner, so you cannot set it up yet. We can ask them for you.', '<button class="ui-btn ui-btn--primary" data-do="ask">Ask for this laptop</button><button class="ui-btn" data-do="proof">I have a receipt</button>');
+    if (st === 'asked') return lap(ic('clock'), 'We asked the last owner', `They have until <b>${day(15)}</b>. If they do not answer, the laptop is yours. You get an email, so you can switch it off.`, '<button class="ui-btn" data-do="cancel">Stop asking</button>');
+    if (st === 'refused') return lap(ic('x-circle'), 'The last owner said no', 'They say that it still belongs to them. Take it back to where you bought it, or send us the receipt.', '<button class="ui-btn ui-btn--primary" data-do="proof">Send a receipt</button>');
+    if (st === 'sent') return lap(ic('mail'), 'Harrow Street hands you this laptop', `${many(picked().length, 'device')} for ${esc(mail)}. Take it by ${day(15)}. Nothing of the last owner is on it.`, '<button class="ui-btn ui-btn--primary" data-do="yes">Take it over</button><button class="ui-btn" data-do="decline">It is not for me</button>');
+    return lap(ic('check-circle'), 'This laptop is yours', how === 'late' ? 'The last owner did not answer in 15 days. You can set it up now.' : 'It is out of the old account. You can set it up now.', '<button class="ui-btn ui-btn--primary" data-do="setup">Set it up</button>');
+  }
+  function draw(focus) {
+    $('#who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === who))); $('#whose').textContent = who === 'old' ? 'Daniel Osei, IT at Harrow Street' : 'Omar at Linton Repairs, in front of the laptop';
+    $('#body').innerHTML = who === 'old' ? old() : neu(); btn(); if (focus) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#body')); }
+  }
+  function btn() { const b = $('#release'), n = picked().length; if (!b) return; const t = n ? `Release ${many(n, 'device')}` : 'Choose a device'; if (b.textContent !== t) b.textContent = t; b.disabled = !n; }
+  $('#who').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); });
+  $('#body').addEventListener('change', (e) => { if (e.target.dataset.i) { D[e.target.dataset.i].pick = e.target.checked; btn(); } });
+  $('#body').addEventListener('input', (e) => { if (e.target.id === 'mail') { $('#mail-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  $('#body').addEventListener('click', (e) => {
+    if (e.target.closest('#release')) { const v = $('#mail').value.trim(); if (v && !/^\S+@\S+\.\S+$/.test(v)) { $('#mail-e').hidden = false; $('#mail').setAttribute('aria-invalid', 'true'); return $('#mail').focus(); } mail = v; name = v === 'omar@lintonrepairs.example' ? 'Linton Repairs' : v; how = ''; one = false; st = v ? 'sent' : 'done'; draw(true); return; }
+    const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return;
+    if (k === 'ask') { one = true; st = 'asked'; draw(true); ui.toast('Press “Old owner” above to see the email they get'); } if (k === 'yes') { st = 'done'; how = 'yes'; draw(true); } if (k === 'no') { st = 'refused'; draw(true); }
+    if (k === 'back' || k === 'again') { st = 'pick'; how = ''; mail = mail || 'omar@lintonrepairs.example'; draw(true); if (k === 'back') ui.toast('The devices are yours as before'); } if (k === 'cancel') { st = 'pick'; draw(true); }
+    if (k === 'decline') { st = 'pick'; who = 'old'; draw(true); ui.toast('Harrow Street is told, and keeps the devices'); } if (k === 'resend') ui.toast(`Sent again to ${mail}`); if (k === 'lock') ui.toast('LT-014 locks as soon as it is online'); if (k === 'proof') ui.toast('Choose a photo of the receipt here. A person looks at it within 2 days.'); if (k === 'setup') ui.toast('The set-up starts here');
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

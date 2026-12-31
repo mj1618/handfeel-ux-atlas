@@ -3,7 +3,7 @@
 
 All classes of the next seven days as a list. Narrow it by kind, teacher or time of day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large centres, chains and schools with more than about 50 classes a week, and fans of one teacher

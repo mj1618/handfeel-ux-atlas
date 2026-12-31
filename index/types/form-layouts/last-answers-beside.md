@@ -3,7 +3,7 @@
 
 The old answer stands beside an empty field. Press Same, or type what is true now.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly reviews, renewals, audits, inspections and tax papers, where a changed answer must not slip through.
@@ -88,3 +88,4 @@ Each question becomes a block: name, “Last time: 6 hours” with Same at the r
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md): The form is already filled in. You only check the few doubtful answers.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- Alternative to [Report a change of circumstances](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/report-what-changed.md) in Household and work questions: What you told us stands there. Tick only what is different, and see what it does to your payment.

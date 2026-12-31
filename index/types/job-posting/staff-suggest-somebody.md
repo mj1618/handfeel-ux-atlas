@@ -3,7 +3,7 @@
 
 A colleague shares an open job or names a friend, then sees how far they got and when the reward is paid.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where good people know others in the trade: clinics, kitchens, workshops, software

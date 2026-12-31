@@ -3,7 +3,7 @@
 
 Each service with what is in it, what is not and its price; add some and see the total.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, cleaners, IT support, photographers: work with fixed or typical prices

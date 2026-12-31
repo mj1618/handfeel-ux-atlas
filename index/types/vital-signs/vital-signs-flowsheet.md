@@ -3,7 +3,7 @@
 
 Signs down, times across, values with points coloured. You type in the last column.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospital wards with readings several times a day, and anybody who compares sets.
@@ -79,3 +79,4 @@ Names stay, two old times and Now are in view, scroll sideways for more. The cor
 - [Vital signs form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-form.md): One row per sign: type the value, see the last one and the points beside it, and the score below.
 - [Results table by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-table-by-date.md) in Health record and test result pages: One row per test, one column per date. Values outside the usual range say low or high.
 - [High and low flags](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/high-low-flag.md) in Patient lists: A table of results. An arrow and a word mark only those outside the normal range.
+- Alternative to [Fluid balance chart (intake and output)](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/fluids-in-and-out.md): Press Cup or Glass and it is added to this hour. In, out and the balance add up by themselves.

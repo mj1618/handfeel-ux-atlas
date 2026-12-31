@@ -3,7 +3,7 @@
 
 Six areas in plain words, each with its fee; lawyers, costs and the first talk follow.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms with 3 to 12 areas; also notaries, insurance brokers and other advisers
@@ -85,3 +85,5 @@ Heading and button first, then the picture as a strip, areas under each other. O
 - [Services with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 - [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 - [Team page](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- Alternative to [Case results of a law firm](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/won-for-clients.md): Each case shows the first offer, what was reached and how long it took; pick your problem to filter.
+- Alternative to [Notary website: what to arrange and which papers to bring](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/papers-to-bring.md): Choose what to arrange and tick off the papers to bring; who comes, the cost and a date stand beside.

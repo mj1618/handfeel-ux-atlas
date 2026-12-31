@@ -78,6 +78,6 @@ Fills the screen. Offer and meet-up come up as sheets from the bottom.
 ## Also consider
 
 - [Ask the seller with ready questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/ask-seller-ready-questions.md): A chat with the item on top and questions to press instead of typing.
-- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, offer, bid, name a price and ask on a product: Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md) in Subscribe, sample, offer, bid, name a price and ask: Press an amount below the price, send it, and the seller says yes, no, or names another.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - Alternative to [Money held until the handover code](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/money-held-until-handover.md): Pay first, and we hold it. At the meeting you look, then show a code that pays the seller.

@@ -3,7 +3,7 @@
 
 The app goes dark but the document stays white, with a switch of its own.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors for invoices, quotes, letters, emails and slides: anything others will see on white.

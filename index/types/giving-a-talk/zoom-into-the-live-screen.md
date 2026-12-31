@@ -80,3 +80,4 @@ Two fingers zoom, one finger moves. A Draw button turns the finger into a pen. T
 
 - [Spotlight and magnifier](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk/spotlight.md): All goes dark except a circle around the pointer, or one row of a table.
 - [Draw on the live screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk/draw-on-the-live-screen.md): Press Draw and circle, underline or point with an arrow on the slide while you talk.
+- Alternative to [Screen magnifier (lens, strip or whole page)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/magnifier-over-the-page.md) in Reading comfort and accessibility reports: A lens follows the pointer and enlarges what is under it, pictures too. The page stays as it is.

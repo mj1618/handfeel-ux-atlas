@@ -82,4 +82,4 @@ Name and buttons stand in the middle, buttons 56 px high. The line says "Tap to 
 
 - [Level map with a path](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-map.md): Levels stand along a path and your figure walks to the one you choose.
 - [Loading screen with tips](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/loading-tips.md): Names what is coming, shows a real bar, and gives one tip at a time to read.
-- [Band and video game websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md): Hear or watch something from a band or a new game, then buy it or be told when more comes.
+- [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md): Hear or watch something from a band, a game or a team, then buy it or be told when more comes.

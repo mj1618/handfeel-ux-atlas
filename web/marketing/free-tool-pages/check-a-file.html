@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File checker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+[hidden] { display: none !important; } .tool.is-over { outline: 2px solid var(--accent); outline-offset: 2px; } .start { padding: 24px; } .start .ui-drop { min-height: 260px; align-content: center; justify-content: center; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .top > div:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 16px; } .verdict h2 { font-size: 24px; line-height: 30px; letter-spacing: -.015em; } .verdict h2:focus { outline: 0; } .verdict p { color: var(--text-muted); } .verdict .ok { display: flex; gap: 10px; align-items: center; } .ok .ui-icon { color: var(--good); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); border-top: 1px solid var(--line); } .bad > li + li { border-top: 1px solid var(--line); } .bad { max-height: 470px; overflow: auto; } .bad button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .bad button:hover { background: var(--wash-1); } .bad button[aria-pressed="true"] { background: var(--wash-accent); } .bad button:focus-visible { outline-offset: -2px; } .bad b { overflow-wrap: anywhere; } .bad .how { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; } .bad .ln { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .e { color: var(--bad); } .w { color: var(--warn); }
+.src { border-left: 1px solid var(--line); background: var(--surface-2); border-end-end-radius: var(--r-lg); min-width: 0; overflow: auto; max-height: 470px; padding-block: 8px; font: 13px/24px var(--font-mono); } .src ol { min-width: max-content; } .src li { display: grid; grid-template-columns: 44px 1fr; white-space: pre; padding-inline-end: 16px; } .src li > span:first-child { text-align: end; padding-inline-end: 12px; color: var(--text-muted); } .src .has { background: color-mix(in oklab, var(--tone) 12%, transparent); } .src .has.isE { --tone: var(--bad); } .src .has.isW { --tone: var(--warn); } .src .has > span:first-child { color: var(--text); font-weight: 700; box-shadow: inset 3px 0 var(--tone); } .src .cur { outline: 2px solid var(--accent); outline-offset: -2px; } .src mark { background: color-mix(in oklab, var(--tone, var(--accent)) 14%, transparent); color: var(--text); box-shadow: inset 0 -2px var(--tone, var(--accent)); padding-block: 2px; border-radius: 2px; text-decoration: none; }
+.how3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; } .how3 h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 4px; } .how3 p { color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .src { order: -1; border-left: 0; border-bottom: 1px solid var(--line); max-height: 176px; border-radius: 0; position: sticky; top: 0; z-index: 1; } .bad { max-height: none; } .top .ui-btn { flex: 1 1 auto; } .how3 { grid-template-columns: minmax(0, 1fr); gap: 20px; } .start { padding: 16px; } .start .ui-drop { min-height: 200px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>Check a CSV file</h1><p>Drop in a file and see every fault with its line and how to mend it. The file itself is not changed.</p></div>
+  <section class="tool" id="tool" aria-label="File checker"><input type="file" id="file" accept=".csv,.tsv,.txt" hidden aria-label="Choose a CSV file">
+    <div class="start" id="start"><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop a CSV file here</b><span>or choose one, or paste a table. Up to 20 MB</span><input type="file" accept=".csv,.tsv,.txt" aria-label="Choose a CSV file"></label><p class="fine" style="margin-top:12px"><button class="ui-link" type="button" id="ex">See an example report</button></p></div>
+    <div id="rep" hidden><div class="top"><div><b id="fn"></b> <span class="ui-badge" id="eg">Example</span><br><span class="fine" id="fs"></span></div><button class="ui-btn" type="button" id="save"><i data-ui-icon="download sm"></i>Save report</button><button class="ui-btn ui-btn--primary" type="button" id="other"><i data-ui-icon="upload sm"></i>Check your file</button></div>
+      <div class="verdict"><div><h2 id="v" tabindex="-1"></h2><p id="vp"></p></div><span class="ui-segment" role="group" aria-label="Show" id="show"></span></div>
+      <div class="two" id="two"><ul class="bad" id="bad" aria-label="Faults"></ul><div class="src" id="src" tabindex="0" role="region" aria-label="Your file with line numbers"></div></div></div></section>
+  <p class="fine safe" style="margin-top:12px"><i data-ui-icon="lock sm"></i>Checked in your browser. The file is not sent anywhere.</p>
+  <div class="how3"><section><h2>What is an error?</h2><p>Something that stops an import or puts a value in the wrong column.</p></section><section><h2>What is a warning?</h2><p>Something that is often a mistake, but can be right. You decide.</p></section><section><h2>What is not checked?</h2><p>Whether a name or an amount is true. Nobody can see that from the file.</p></section></div>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const HEAD = 'Invoice,Customer,Due,Total,Paid', GOOD = [HEAD, 'INV-2041,Bellbird Primary School,2026-12-16,4290.00,no', 'INV-2042,"Okafor, Daughters and Co",2026-12-19,618.40,yes', 'INV-2043,Harbour Street Bakery,2026-12-22,1184.75,yes', 'INV-2044,Tidewater Physiotherapy,2027-01-04,352.00,no', 'INV-2045,Northside Veterinary Clinic,2027-01-11,2076.20,no', 'INV-2046,Marlowe and Finch Architects,2027-01-27,13777.61,no', 'INV-2047,Café Lumen,2027-01-29,240.00,no', 'INV-2048,Pell and Rowe Interiors,2027-02-02,1932.00,no'];
+const EX = [HEAD, GOOD[1], 'INV-2042,Okafor, Daughters and Co,2026-12-19,618.40,yes', GOOD[3], 'INV-2044,Tidewater Physiotherapy,04/01/2027,352.00,no', 'INV-2045,Northside Veterinary Clinic,2027-01-11,2 076.20,no', GOOD[6], GOOD[6], 'INV-2047,Caf\u00c3\u00a9 Lumen,2027-01-29,240.00,no', 'INV-2048,Pell and Rowe Interiors,,1932.00,no', 'INV-2049,Quillfeather Books,2027-02-05,87.60,yes', 'INV-2050,Ashgrove Dental,2027-02-08,415.00,no'].join('\n');
+let faults = [], lines = [], name = '', show = 'all', cur = -1, seen = {}, example = true;
+/* cells with the line and column where each starts; a quoted cell may run over several lines */
+function parse(t) { const first = t.split('\n')[0], sep = ['\t', ';', ','].map((s) => [s, first.split(s).length]).sort((a, b) => b[1] - a[1])[0][0], rows = []; let row = [], cell = '', q = false, line = 1, at = 1, col = 0, from = 0, ql = 0;
+  const cut = () => { row.push({ t: cell, c: from }); cell = ''; from = col + 1; }, end = () => { cut(); rows.push({ c: row, line: at }); row = []; at = line + 1; from = 0; };
+  for (let i = 0; i < t.length; i++, col++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; col++; } else q = false; } else { if (ch === '\n') { line++; col = -1; } cell += ch; } } else if (ch === '"' && !cell.trim()) { q = true; ql = line; cell = ''; } else if (ch === sep) cut(); else if (ch === '\n') { end(); line++; col = -1; } else cell += ch; }
+  if (cell || row.length) end(); return { rows, sep, open: q ? ql : 0 }; }
+const DATE = /^\d{4}-\d\d-\d\d$/, DATE2 = /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/, NUM = /^-?\d+([.,]\d+)?$/;
+function check(t) {
+  const out = [], add = (k, line, what, how, mark = '') => out.push({ k, line, what, how, mark }), { rows, sep, open } = parse(t), all = rows.filter((r) => r.c.length > 1 || r.c[0].t.trim());
+  if (open) add('E', open, 'A quote is opened and never closed', 'Put a second " at the end of the cell. Until then the rest of the file is read as one cell.', '"');
+  const H = all[0], n = H.c.length, body = all.slice(1), good = body.filter((r) => r.c.length === n), sepN = { ',': 'comma', ';': 'semicolon', '\t': 'tab' }[sep];
+  H.c.forEach((h, i) => { if (!h.t.trim()) add('E', H.line, `Column ${i + 1} has no heading`, 'Write a name in the first line, or take the column out.'); else if (H.c.findIndex((x) => x.t.trim().toLowerCase() === h.t.trim().toLowerCase()) < i) add('E', H.line, `Two columns are called “${h.t.trim()}”`, 'Give each its own name.', h.t); });
+  if (!open) body.forEach((r) => { if (r.c.length !== n) add('E', r.line, `${many(r.c.length, 'cell')} instead of ${n}`, r.c.length > n ? `A ${sepN} inside a cell splits it. Put that cell in quotes: "${r.c[1].t.trim()}${sep} ${(r.c[2]?.t || '').trim()}".` : `Something is missing. Every line needs ${n - 1} ${sepN}s, also where a cell is empty.`, r.c.length > n ? r.c[1].t + sep + r.c[2].t : ''); });
+  rows.slice(0, rows.indexOf(all.at(-1))).forEach((r) => { if (r.c.length === 1 && !r.c[0].t.trim()) add('W', r.line, 'Empty line', 'Take it out. Some programs stop reading here.'); });
+  H.c.forEach((h, i) => { const cells = good.map((r) => ({ v: r.c[i].t, line: r.line })), full = cells.filter((x) => x.v.trim()), dates = full.filter((x) => DATE.test(x.v.trim())).length, nums = full.filter((x) => NUM.test(x.v.trim())).length, nm = h.t.trim() || `column ${i + 1}`;
+    for (const { v, line } of cells) { const s = v.trim();
+      if (!s) { if (full.length >= cells.length * .8 && cells.length > 3) add('W', line, `“${nm}” is empty`, 'The other lines have one. Fill it in if you know it.'); continue; }
+      if (/\ufffd|\u00c3[\u0080-\u00bf]|\u00e2\u20ac/.test(s)) add('E', line, `Broken letters: “${s}”`, 'The file was saved with the wrong letters. Export it again as “CSV UTF-8”.', s); else if (v !== s) add('W', line, `Space before or after “${s}”`, 'Take it out, or the name will not match.', v);
+      if (dates > full.length / 2 && !DATE.test(s)) add(DATE2.test(s) ? 'W' : 'E', line, DATE2.test(s) ? `“${s}” is written another way` : `“${s}” is not a date`, DATE2.test(s) ? 'The other dates look like 2027-01-31. This one can be read as day or month first.' : 'Write it like the others: 2027-01-31.', s);
+      if (nums > full.length / 2 && !NUM.test(s)) add('E', line, `“${s}” is not a number`, /\d/.test(s) ? 'Only digits and one point: ' + s.replace(/[^\d.-]/g, '') + '.' : 'Write a number, or leave the cell empty.', s); }
+    if (i === 0 && new Set(full.map((x) => x.v)).size > full.length * .7) full.forEach((x, j) => { const o = full.findIndex((y) => y.v === x.v); if (o < j) add('W', x.line, `“${x.v}” is there twice`, `Also in line ${full[o].line}. Delete one if they are the same.`, x.v); }); });
+  return { faults: out.sort((a, b) => a.line - b.line), n, rows: body.length };
+}
+function run(text, fname, eg) {
+  text = text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); name = fname; example = !!eg; lines = text.replace(/\n$/, '').split('\n'); show = 'all'; const bin = /^PK\u0003|^%PDF|\u0000/.test(text), empty = !text.trim();
+  $('start').hidden = true; $('rep').hidden = false; $('fn').textContent = name; $('eg').hidden = !example; $('two').hidden = bin || empty; $('show').hidden = true; $('save').hidden = bin || empty; $('other').lastChild.textContent = example ? 'Check your file' : 'Check another file';
+  if (bin || empty) { faults = []; $('fs').textContent = ''; $('v').textContent = empty ? 'This file is empty' : 'This is not a CSV file'; $('vp').textContent = empty ? 'It has no text in it. Export it again.' : /^%PDF/.test(text) ? 'It is a PDF. Ask for the table as CSV or as a spreadsheet.' : 'It looks like a spreadsheet. Open it there and choose Save as, then “CSV UTF-8”.'; return; }
+  const r = check(text), was = seen[name]; faults = r.faults; seen[name] = faults.length; const e = faults.filter((f) => f.k === 'E').length, w = faults.length - e;
+  $('fs').textContent = `${many(lines.length, 'line')}, ${many(r.n, 'column')}, ${(new Blob([text]).size / 1000).toFixed(1)} KB`;
+  $('v').innerHTML = faults.length ? [e && many(e, 'error'), w && many(w, 'warning')].filter(Boolean).join(' and ') : `<span class="ok">${icon('check-circle')}Nothing is broken</span>`;
+  $('vp').textContent = (was > faults.length ? `${was - faults.length} mended since the last check. ` : '') + (e ? 'Errors stop an import. Mend those first.' : w ? 'It can be imported. Look at the warnings once.' : `All ${r.rows} rows have ${r.n} cells, and dates and numbers can be read.`);
+  $('show').hidden = !(e && w); $('show').innerHTML = [['all', 'All', faults.length], ['E', 'Errors', e], ['W', 'Warnings', w]].map(([k, t, n]) => `<button type="button" data-value="${k}" aria-pressed="${k === 'all'}">${t} ${n}</button>`).join('');
+  cur = faults.length ? 0 : -1; list(); source();
+}
+function list() { const l = faults.map((f, i) => [f, i]).filter(([f]) => show === 'all' || f.k === show); $('bad').innerHTML = l.slice(0, 200).map(([f, i]) => `<li><button type="button" data-i="${i}" aria-pressed="${i === cur}"><span class="${f.k === 'E' ? 'e' : 'w'}">${icon(f.k === 'E' ? 'x-circle' : 'alert')}</span><b><span class="ui-sr">${f.k === 'E' ? 'Error: ' : 'Warning: '}</span>${esc(f.what)}</b><span class="ln">Line ${f.line}</span><span class="how">${esc(f.how)}</span></button></li>`).join('') + (l.length > 200 ? `<li class="fine" style="padding:16px">And ${l.length - 200} more. The saved report has them all.</li>` : ''); $('two').style.gridTemplateColumns = l.length ? '' : 'minmax(0, 1fr)'; $('bad').hidden = !l.length; }
+function source() { const by = {}; faults.forEach((f) => { (by[f.line] ??= []).push(f); }); const c = faults[cur];
+  const mid = c ? c.line : 1, a = lines.length > 400 ? Math.max(1, mid - 200) : 1, b = Math.min(lines.length, a + 399);
+  $('src').innerHTML = '<ol>' + lines.slice(a - 1, b).map((t, j) => { const n = a + j, f = by[n], m = f?.map((x) => x.mark).find((x) => x && t.includes(x)), k = m ? t.indexOf(m) : -1; return `<li data-l="${n}" class="${f ? 'has is' + (f.some((x) => x.k === 'E') ? 'E' : 'W') : ''}${c?.line === n ? ' cur' : ''}"><span>${n}</span><span>${m ? `${esc(t.slice(0, k))}<mark>${esc(m)}</mark>${esc(t.slice(k + m.length))}` : esc(t) || ' '}</span></li>`; }).join('') + '</ol>'; const el = $('src').querySelector('.cur'); if (el) $('src').scrollTop = Math.max(0, el.offsetTop - $('src').offsetTop - 60); }
+const report = () => [`${name}: ${many(faults.length, 'fault')}`, `Checked ${ui.date.text(ui.date.today())}`, '', ...faults.map((f) => `Line ${f.line}  ${f.k === 'E' ? 'ERROR  ' : 'warning'}  ${f.what}. ${f.how}`)].join('\n');
+const take = async (f) => { if (!f) return; if (f.size > 20e6) { ui.toast(`${f.name} is larger than 20 MB`, { kind: 'bad' }); return; } run(await f.text(), f.name); $('v').focus({ preventScroll: true }); };
+$('bad').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; $('bad').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); source(); };
+$('show').addEventListener('ui:change', (e) => { show = e.detail.value; const i = faults.findIndex((f) => show === 'all' || f.k === show); if (show !== 'all' && faults[cur]?.k !== show) cur = i; list(); source(); });
+$('other').onclick = () => $('file').click(); $('file').onchange = () => { take($('file').files[0]); $('file').value = ''; }; $('drop').addEventListener('ui:files', (e) => take(e.detail.files[0])); $('ex').onclick = () => { run(EX, 'invoices-december.csv', true); $('v').focus({ preventScroll: true }); };
+$('save').onclick = () => { const a = document.createElement('a'), n = name.replace(/\.\w+$/, '') + '-report.txt'; a.href = URL.createObjectURL(new Blob([report()])); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(`${n} saved`); };
+for (const [t, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('rep').addEventListener(t, (e) => { e.preventDefault(); $('tool').classList.toggle('is-over', !!on); if (t === 'drop') take(e.dataTransfer.files[0]); });
+document.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text/plain'); if (t?.includes('\n')) { run(t, 'Pasted table'); $('v').focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'start') { $('start').hidden = false; $('rep').hidden = true; } else if (s === 'nothing-broken') { seen['invoices-december.csv'] = 6; run(GOOD.join('\n'), 'invoices-december.csv'); } else if (s === 'wrong-kind') run('PK\u0003\u0004', 'invoices-december.xlsx'); else run(EX, 'invoices-december.csv', true); });
+</script>
+</body>
+</html>

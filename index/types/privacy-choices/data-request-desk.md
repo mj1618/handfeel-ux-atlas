@@ -3,7 +3,7 @@
 
 Staff side: requests sorted by legal date, each with identity check, search and reply.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper.

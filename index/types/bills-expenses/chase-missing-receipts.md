@@ -3,7 +3,7 @@
 
 Who owes which receipts, one button to remind them all, and answers that come back as a photo.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers who close the month with many company cards.

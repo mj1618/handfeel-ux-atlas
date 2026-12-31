@@ -3,7 +3,7 @@
 
 Feed, sleep and nappy, each with the time since the last one and buttons that add in one press.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first screen of a baby app, a carer's log, or any log of three repeating things
@@ -78,3 +78,4 @@ Tiles under each other, sign and time on one line, buttons below across the full
 - [Baby timeline, day and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/baby-timeline.md): Hours run down the page: sleep as blocks, feeds and nappies as marks; seven days side by side.
 - [Breastfeeding timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/breastfeeding-timer.md): Two large circles, left and right. Press the side; the next feed starts on the other one.
 - [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.
+- Alternative to [Baby monitor with picture and sound](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/baby-monitor.md): A dim picture or sound only, lights that show how loud it is, and buttons to talk or play a lullaby.

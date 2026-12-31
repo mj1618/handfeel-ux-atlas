@@ -332,8 +332,8 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Staffing plan by position `staffing-plan-board` | screen | 22 | built | `hiring` | 1 of 2 | Positions with how many are needed; place applicants and returning staff, and see what is still open |
 | Cleaning between guests `turnover-cleaning` | screen | 22 | built | `holiday-rental-hosting` `inspections` | 2 of 2 | Homes to clean today with times, list and photos |
 | Volunteer opportunity finder `volunteer-finder` | screen | 22 | built | `ways-to-give` | 1 of 3 | Find tasks by cause, place and time |
-| Lone worker check-in `lone-worker-check` | component | 21 | mapped |  | 0 of 4 | Say you are safe, or an alarm goes |
-| Look-ahead and weekly work plan `lookahead-plan` | screen | 21 | mapped |  | 0 of 3 | The next weeks by crew, what is in the way, and how much was kept |
+| Lone worker check-in `lone-worker-check` | component | 21 | built | `visit-check-in` | 1 of 4 | Say you are safe, or an alarm goes |
+| Look-ahead and weekly work plan `lookahead-plan` | screen | 21 | built | `gantt` | 1 of 3 | The next weeks by crew, what is in the way, and how much was kept |
 | Public meeting page `public-meeting-page` | page | 21 | mapped |  | 0 of 3 | Agenda, papers, place and minutes of a council meeting |
 | Event and wedding planner `wedding-planner` | screen | 21 | mapped |  | 0 of 2 | Tasks by months left, with budget, guests and suppliers |
 | Embedded board or task `board-embed` | section | 20 | built | `standalone-web-apps` | 1 of 3 | Shows a board or one task inside another page |
@@ -344,8 +344,8 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Booking inside a processing gap `processing-gap` | component | 20 | mapped |  | 0 of 2 | Uses the waiting time in one job to fit in another customer |
 | Research project and supervisor finder `research-project-finder` | page | 20 | mapped |  | 0 of 3 | Find an open research project by field, supervisor and funding |
 | Hotel activity booking `resort-activity-booking` | screen | 20 | mapped |  | 0 of 2 | Guests book spa, tours and tables and charge the room |
-| Volunteer rota `serving-rota` | screen | 20 | mapped |  | 0 of 2 | Teams by week that people accept or decline |
-| School timetable builder `timetable-builder` | screen | 20 | mapped |  | 0 of 2 | Place teachers, rooms and groups with clash marks |
+| Volunteer rota `serving-rota` | screen | 20 | built | `rosters` | 1 of 2 | Teams by week that people accept or decline |
+| School timetable builder `timetable-builder` | screen | 20 | built | `rosters` | 2 of 2 | Place teachers, rooms and groups with clash marks |
 | Create a habit `create-habit` | flow | 19 | mapped |  | 0 of 2 | Name, how often, when and why |
 | Earned value chart `earned-value` | component | 19 | mapped |  | 0 of 2 | Planned, earned and spent as three lines |
 | Earnings calendar `earnings-calendar` | component | 19 | built | `bank-overview-pages` | 1 of 5 | Company results by day, before or after trading |

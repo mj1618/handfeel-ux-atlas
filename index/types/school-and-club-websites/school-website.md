@@ -3,7 +3,7 @@
 
 Six buttons for what parents come for: child is away, term dates, lunch, uniform and more.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most schools: daily visitors are parents who already belong
@@ -80,3 +80,4 @@ The six tasks are rows of 64 px and all stand on the first screen. The picture f
 - [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic, hospital, vet and pharmacy websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
 - [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md): Apply for a school place, say yes to a trip or ask for more time, and see what is still missing.
 - [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md): The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.
+- Alternative to [Alumni page: find your year](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/former-students.md): Press the year you left, see who from your class can be found, come to the reunion, add yourself.

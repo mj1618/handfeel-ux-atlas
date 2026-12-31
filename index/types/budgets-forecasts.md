@@ -4,7 +4,7 @@
 Know whether the money will last, and change course while there is time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check, scenario manager, scenario planning, what-if cases, best case worst case, driver-based planning, driver-based model, planning model, financial model, assumptions, headcount plan, workforce planning, hiring plan, tornado chart, sensitivity analysis, sensitivity chart.
+12 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: budget vs actual, budget tracker, cash flow forecast, cash flow projection, spending limits, variance report, what-if planning, envelope budgeting, zero-based budget, budget planner, 13-week cash flow, runway, safe to spend, affordability check, scenario manager, scenario planning, what-if cases, best case worst case, driver-based planning, driver-based model, planning model, financial model, assumptions, headcount plan, workforce planning, hiring plan, tornado chart, sensitivity analysis, sensitivity chart, budget transfer, virement, budget revision, budget reallocation, budget amendment, original and revised budget.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the plan rests on a few causes, such as visitors, share who buy and price: **Driver-based model** (`results-from-drivers`). One changed cause moves every result, and each result shows what it is made of.
 - If the largest cost is people, and the question is when to hire: **Headcount plan by start date** (`new-jobs-by-start-date`). Moving a start month shows the cost and the size of the team at once.
 - If there are many guesses and time to check only one or two: **Tornado chart: which guess matters most** (`which-guess-matters-most`). It moves each guess alone and puts the one with the largest effect on top.
+- If one line runs short, another has money over, and the total must not grow: **Move budget between lines (budget transfer)** (`move-money-between-lines`). Both lines show what is left before and after, and the first budget stays beside the new one.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Headcount plan by start date | Whom can we hire, and when? | New jobs, month by month | Low: move a start month | Very good: people and months | Good: a bar per job | Medium |
 | Envelope budgeting | What is this money for? | Money you have today | High: every week | Good after the first month | Very good | Medium |
 | 13-week cash flow table | What moves in which week? | 13 weeks, by kind | Medium: checked each week | Fair: many figures | Fair: week by week | High |
+| Move budget between lines (budget transfer) | Which line can give? | Two lines of one budget | Low: a minute per move | Very good: before and after | Good: one side, then the other | Medium, with a yes above limit |
 | Affordability check | Can we buy this, and when? | One purchase | None, uses the forecast | Best: yes, no, or a date | Very good | Medium on top of a forecast |
 | Named scenarios | What if it goes worse? | The same 13 weeks, several ways | Low: change a few guesses | Good: three names, one figure | Good: one scenario at a time | Medium on top of a forecast |
 | Tornado chart: which guess matters most | Which guess to check first? | Each guess alone, low to high | Low: two values per guess | Good after one sentence | Good: a bar per guess | Medium on top of a model |
@@ -79,17 +81,22 @@ Share out the money you have into named envelopes; cover one that is over from a
 Weeks across, money in and out down the side; press a figure to see or move its payments. Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure. Avoid when: An owner only wants to know whether it will be all right: use the line. Take accounting-screen/cash-flow-planner when an owner moves single bills between weeks; this one when somebody checks every kind of payment and the sums must add up.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/thirteen-week-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/thirteen-week-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/thirteen-week-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/thirteen-week-table.html)
 
-### 9. Affordability check (`affordability-check`)
+### 9. Move budget between lines (budget transfer) (`move-money-between-lines`)
+
+Take a sum from one line and give it to another; see what is left on both before you do it. Best for: Companies, schools and public bodies with an agreed yearly budget and a line that runs short. Avoid when: The whole budget has to grow, or a household shares out money it already has.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/move-money-between-lines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/move-money-between-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/move-money-between-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/move-money-between-lines.html)
+
+### 10. Affordability check (`affordability-check`)
 
 Type what something costs; it says yes, no, or the first day you can pay for it. Best for: Owners and managers with one question: can we buy this, and when?. Avoid when: The forecast underneath is poor, or purchases are small and frequent: use limits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/affordability-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/affordability-check.html)
 
-### 10. Named scenarios (`named-scenarios`)
+### 11. Named scenarios (`named-scenarios`)
 
 Careful, Likely and Good: the same forecast with other guesses. Switch, change one, or set them side by side. Best for: Owners who decide on a hire, a loan or a large order and want to see the bad case first. Avoid when: There is no forecast yet, or the question is about one single purchase.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/named-scenarios.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/named-scenarios-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/named-scenarios.html)
 
-### 11. Tornado chart: which guess matters most (`which-guess-matters-most`)
+### 12. Tornado chart: which guess matters most (`which-guess-matters-most`)
 
 Each guess moves alone from low to high. The one with the longest bar stands on top. Best for: Before a decision, when time is short and it is unclear what to look into. Avoid when: Guesses move together, such as price and number sold. Then use scenarios.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/which-guess-matters-most.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/which-guess-matters-most.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/previews/which-guess-matters-most-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/budgets-forecasts/which-guess-matters-most.html)
@@ -108,6 +115,7 @@ Each guess moves alone from low to high. The one with the longest bar stands on 
 - Profit and cash in one figure. GST and loan payments leave the bank but are not costs.
 - A result nobody can take apart. Let people press a figure and see the causes behind it.
 - Counting a new job for the whole year. Count from its first month, and show the full year beside it.
+- Writing a moved budget over the first one. In June nobody can say why the line grew: keep the first budget, the moves and the reasons.
 
 ## Often used with it
 

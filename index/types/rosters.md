@@ -4,7 +4,7 @@
 Plan who works when, fill the gaps, and tell people their shifts.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand, auto scheduling, auto roster, timetable generator, school timetable, AI timetable maker, shift generator, rest rule alert, overtime warning, break compliance, award interpretation, fatigue rules, working time rules.
+12 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand, auto scheduling, auto roster, timetable generator, school timetable, AI timetable maker, shift generator, rest rule alert, overtime warning, break compliance, award interpretation, fatigue rules, working time rules, volunteer rota, volunteer schedule, serving rota, serving team schedule, church rota, accept or decline a shift, timetable builder, master schedule, school timetabling, nurse staffing grid, ward staffing, patient acuity staffing, crew rostering, crew scheduling, driver roster, duty Gantt chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the team is larger than 40, or spread over several places: **Roster by role** (`roster-by-role`). The number of rows follows the posts, not the people.
 - If rest, breaks or overtime are often wrong, and it shows on the payslip: **Warnings for breaks, rest and overtime** (`work-rule-warnings`). Each shift names the rule and the extra cost while you plan, with a change that puts it right.
 - If many people, many rules, and the first draft takes hours: **Timetable made from rules** (`draft-from-rules`). You weigh the wishes and choose between three complete plans.
+- If people help for free and have to be asked: **Volunteer rota with accept or decline** (`volunteers-accept-or-decline`). Yes, no and no answer are visible per name, and a no leads to the next person.
+- If you place school lessons by hand: **School timetable: place lessons from a tray** (`lessons-from-a-tray`). Free places light up, and each clash names the teacher or class in the way.
+- If need depends on how ill the patients are: **Nurse staffing by patient load** (`nurses-for-the-patient-load`). It counts nurses from the patients and shows what a move does to both wards.
+- If duties cross midnight or include a night away: **Crew duties with rest rules** (`duties-with-rest-between`). Bars and rest share one time line, so a duty that breaks the rest cannot be placed.
 
 ## Compare
 
@@ -31,6 +35,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Roster with staffing demand | Shifts of one day | Planner with sales data | By the half hour | Peaks and labour cost | Chart, then lists | High: forecast, chart, dragging |
 | Publish roster changes | People with changes | Planner | As a list to settle | Telling only those concerned | Good: one long page | Low to medium: comparing two versions |
 | Timetable made from rules | People, or lesson times | Planner, once a week or term | Those no plan can fill | A first draft under many rules | Fair: choose, not edit | Very high: a solver |
+| Volunteer rota with accept or decline | Roles, with service days across | Planner, and each volunteer | A red name or empty place | Asking until somebody says yes | Good: one day; answers one press | Medium: requests, answers, reminders |
+| School timetable: place lessons from a tray | Lesson times, days across | Timetable planner | Lessons left in the tray | Placing by hand without clashes | One day, tray below | Medium: clash check, dragging |
+| Nurse staffing by patient load | Wards, shortest first | Person in charge of the shift | Missing nurses as rings | Moving people between wards | Good: ward list, then sheet | Medium: levels and hours |
+| Crew duties with rest rules | Drivers on a time line | Crew planner | Row of duties without driver | Nights, long duties, rest | Fair: thin bars and lists | High: time line, rules, dragging |
 
 ## Options
 
@@ -74,6 +82,26 @@ Before it goes out: what is still wrong, who has a change, and what each one is 
 Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks. Best for: Weeks or terms with many people and rules, where a first draft by hand takes hours. Avoid when: Fewer than ten people, or the rules are only in somebody’s head.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/draft-from-rules.html)
 
+### 9. Volunteer rota with accept or decline (`volunteers-accept-or-decline`)
+
+Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next. Best for: Churches, clubs, food banks and events, where people help every few weeks and have to be asked. Avoid when: People are paid and the planner decides. Then a weekly roster grid is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/volunteers-accept-or-decline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/volunteers-accept-or-decline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/volunteers-accept-or-decline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/volunteers-accept-or-decline.html)
+
+### 10. School timetable: place lessons from a tray (`lessons-from-a-tray`)
+
+Pick a lesson from the tray. Free places light up, and each clash says who or what is taken. Best for: A school or college that builds its timetable by hand, or repairs one that a computer made. Avoid when: There are dozens of classes and nobody has placed anything yet. Let rules make the first draft.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/lessons-from-a-tray.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-from-a-tray.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-from-a-tray-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/lessons-from-a-tray.html)
+
+### 11. Nurse staffing by patient load (`nurses-for-the-patient-load`)
+
+Needed and present nurses per ward, counted from how ill the patients are. Move one and both gaps change. Best for: The person in charge of a hospital at the start of a shift, with several wards and one pool of nurses. Avoid when: Need comes from opening hours or sales. Then use the roster with staffing demand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/nurses-for-the-patient-load.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/nurses-for-the-patient-load.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/nurses-for-the-patient-load-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/nurses-for-the-patient-load.html)
+
+### 12. Crew duties with rest rules (`duties-with-rest-between`)
+
+A line per driver over the week, with duties as bars and rest drawn in. A duty that breaks the rest does not fit. Best for: Trains, buses, planes, ships and long-haul trucks, where duties cross midnight and people sleep away. Avoid when: Everybody has one shift a day between morning and evening. The weekly grid is easier to read.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/duties-with-rest-between.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/duties-with-rest-between.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/duties-with-rest-between-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/duties-with-rest-between.html)
+
 ## Pitfalls
 
 - Draft and published shifts look the same, so people plan their life around a shift nobody has confirmed.
@@ -87,9 +115,11 @@ Say what must hold and what would be nice. You get 3 complete plans and see whic
 - The same people always get late shifts and weekends. Show the count per person before it becomes a fight.
 - Taking a shift from somebody deletes the shift. The work is still there: leave it open.
 - A plan made by the computer without saying which wishes it broke. People find out themselves and stop trusting it.
+- Treating no answer from a volunteer as yes. Show it as its own state, with the days since you asked.
+- A clash that only says “conflict”. Name the teacher, the room or the rest that is missing.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Ward, bed and theatre boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards.md), [On-call schedules and escalation](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rosters. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.json

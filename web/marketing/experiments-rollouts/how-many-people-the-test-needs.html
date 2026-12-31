@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample size and test duration calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+
+.calc { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; } .calc h2, .calc p { margin: 0; }
+.in { display: grid; gap: 24px; } .in .ui-control { max-width: 200px; } .in .ui-segment { justify-self: start; } .worth { padding: 14px 16px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .worth output { font-size: var(--fs-20); font-weight: var(--fw-strong); letter-spacing: -.01em; } .worth .ui-label { display: grid; gap: 2px; }
+.sure summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); list-style: none; } .sure summary::-webkit-details-marker { display: none; } .sure[open] summary .ui-icon { rotate: 180deg; } .sure > div { display: grid; gap: 16px; padding-top: 12px; }
+.out { display: grid; gap: 24px; min-width: 0; } .res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; } .res b { display: block; font: var(--fw-strong) 56px/60px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .res p { font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+.cv { margin: 0; } .cv svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: pointer; overflow: visible; } .cv figcaption { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .cv text { font-size: 13px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .cv .g { stroke: var(--line); } .cv .l { fill: none; stroke: var(--c1); stroke-width: 2.5; } .cv .a { fill: color-mix(in oklab, var(--c1) 10%, transparent); } .cv .p { fill: var(--c1); stroke: var(--surface); stroke-width: 3; } .cv .d { stroke: var(--c1); stroke-dasharray: 3 4; } .cv .now { fill: var(--text); font-weight: 600; font-size: 14px; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; }
+.costs button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; min-height: 32px; text-align: left; } .costs button:hover { text-decoration: underline; } .costs tr[aria-current] { background: var(--wash-accent); } .costs tr[aria-current] td { font-weight: var(--fw-strong); }
+@media (max-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr); gap: 28px; } .out { display: contents; } .res { order: -1; } .res b { font-size: 44px; line-height: 50px; } .res .ui-btn { width: 100%; } .res > div:last-child { width: 100%; } .costs button { min-height: 44px; } .cv text { font-size: 20px; } .cv .now { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">A/B tests</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>How long must the test run?</h1></div>
+    <p class="ui-pagehead__lead">Say what change is worth finding. You get the shoppers and the weeks it takes.</p></header>
+  <div class="calc"><div class="in" id="in">
+    <div class="ui-field"><label class="ui-label" for="base">Shoppers who order now</label><div class="ui-control"><input class="ui-input ui-input--num" id="base" inputmode="decimal" value="52" aria-describedby="base-h"><span class="ui-control__affix">of 100</span></div><p class="ui-help" id="base-h">Of those who reach the checkout.</p><p class="ui-error" id="base-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number between 1 and 98</span></p></div>
+    <div class="ui-field worth"><label class="ui-label" for="eff"><span>Smallest change worth finding</span><output id="eff-o"></output></label><input class="ui-range" type="range" id="eff" min="0.5" max="10" step="0.5" value="3" aria-describedby="eff-h"><p class="ui-help" id="eff-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="vis">Shoppers a week</label><div class="ui-control"><input class="ui-input ui-input--num" id="vis" inputmode="numeric" value="6,000"></div><p class="ui-error" id="vis-e" hidden><i data-ui-icon="alert sm"></i><span>Write how many come in a week, at least 1</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="vl">Versions, with the one you have</span><span class="ui-segment" role="group" aria-labelledby="vl" id="ver"><button type="button" data-value="2" aria-pressed="true">2</button><button type="button" data-value="3" aria-pressed="false">3</button><button type="button" data-value="4" aria-pressed="false">4</button></span></div>
+    <details class="sure"><summary><i data-ui-icon="chevron-down sm"></i><span id="sure-s"></span></summary><div>
+      <div class="ui-field"><span class="ui-label" id="al">Sure that a winner is no accident</span><span class="ui-segment" role="group" aria-labelledby="al" id="conf"><button type="button" data-value="90" aria-pressed="false">90%</button><button type="button" data-value="95" aria-pressed="true">95%</button><button type="button" data-value="99" aria-pressed="false">99%</button></span><p class="ui-help">Statistical significance</p></div>
+      <div class="ui-field"><span class="ui-label" id="pw">Chance to find the change if it is there</span><span class="ui-segment" role="group" aria-labelledby="pw" id="pow"><button type="button" data-value="80" aria-pressed="true">80%</button><button type="button" data-value="90" aria-pressed="false">90%</button></span><p class="ui-help">Statistical power</p></div></div></details>
+  </div>
+  <div class="out"><div class="res"><div role="status"><b id="wk"></b><p id="ppl"></p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="use" type="button">Use in a new test</button></div></div>
+    <div class="ui-alert ui-alert--warn" id="long" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="long-t"></p><p id="long-p"></p></div><button class="ui-btn ui-btn--sm" type="button" id="fix"></button></div>
+    <figure class="cv"><figcaption>A smaller change takes longer to find</figcaption><svg id="cv" viewBox="0 0 720 270" role="img"></svg></figure>
+    <table class="ui-table ui-table--compact costs"><thead><tr><th>To find a change of</th><th class="is-num">Shoppers</th><th class="is-num">Weeks</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), nf = (n) => Math.round(n).toLocaleString('en-AU'), wks = (n) => `${nf(n)} ${n === 1 ? 'week' : 'weeks'}`, pts = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
+const v = { base: 52, eff: 3, vis: 6000, ver: 2, conf: 95, pow: 80 }; let bad = '';
+/* the point on the bell curve with this much to its left (Acklam's formula) */
+function z(p) { const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572], c = [-.007784894002430293, -.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [.007784695709041462, .3224671290700398, 2.445134137142996, 3.754408661907416];
+  if (p > .97575) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  const q = p - .5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+/* people for one version; with more versions each is compared with A, so each comparison has to be surer */
+function need(eff) { const p = v.base / 100, d = eff / 100, q = p + d, al = (1 - v.conf / 100) / (v.ver - 1); return Math.ceil((z(1 - al / 2) * Math.sqrt(2 * p * (1 - p)) + z(v.pow / 100) * Math.sqrt(p * (1 - p) + q * (1 - q))) ** 2 / (d * d)); }
+const raw = (e) => need(e) * v.ver / v.vis, weeks = (e) => Math.max(1, Math.ceil(raw(e) - 1e-9)), most = () => Math.min(10, Math.floor((99 - v.base) * 2) / 2);
+const X = (e) => 56 + (e / 10) * 640, high = () => { const w = weeks(v.eff); return [8, 12, 16, 28, 52, 104, 208].find((t) => t >= w * 1.15) || Math.ceil(w * 1.2); }, Y = (w, t) => 230 - Math.min(1, w / t) * 210;
+function chart() {
+  const t = high(), max = most(), pt = []; for (let e = .3; e <= max + .001; e += .1) { const w = raw(e); if (w <= t) pt.push([X(e), Y(w, t)]); } if (!pt.length) { $('#cv').innerHTML = ''; return; }
+  const path = pt.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(''), cx = X(v.eff), cy = Y(raw(v.eff), t), step = t / 4;
+  $('#cv').innerHTML = [0, 1, 2, 3, 4].map((i) => `<path class="g" d="M56 ${Y(i * step, t)}H696"/><text x="46" y="${Y(i * step, t) + 4}" text-anchor="end">${i * step}</text>`).join('') + `<text x="0" y="12" dy="-6">Weeks</text>` + [2, 4, 6, 8, 10].map((e) => `<text x="${X(e)}" y="254" text-anchor="${e === 10 ? 'end' : 'middle'}">${e}${e === 10 ? ' points' : ''}</text>`).join('') + `<path class="a" d="${path}V230H${pt[0][0]}Z"/><path class="l" d="${path}"/><path class="d" d="M${cx} 230V${cy}"/><circle class="p" cx="${cx}" cy="${cy}" r="9"/><text class="now" x="${cx > 480 ? cx - 14 : cx + 16}" y="${cy - 10}" text-anchor="${cx > 480 ? 'end' : 'start'}">${pts(v.eff)}, ${wks(weeks(v.eff))}</text>`;
+  $('#cv').setAttribute('aria-label', `Weeks needed for each size of change. ${pts(v.eff)}: ${wks(weeks(v.eff))}. The table says the same.`);
+}
+function draw() {
+  const m = most(); $('#eff').max = m; if (v.eff > m) { v.eff = m; } $('#eff').value = v.eff;
+  $('#eff-o').textContent = `${pts(v.eff)}, from ${v.base} to ${+(v.base + v.eff).toFixed(1)} of 100`; $('#eff-h').textContent = `About ${nf(v.vis * v.eff / 100)} more orders a week. If less would not change your mind, do not look for less.`; $('#sure-s').textContent = `${v.conf}% sure, ${v.pow}% chance to find it`;
+  $('#use').disabled = !!bad; if (bad) { $('#wk').textContent = 'Not yet'; $('#ppl').textContent = `First correct ${bad}.`; $('#long').hidden = true; return; }
+  const n = need(v.eff), w = weeks(v.eff); $('#wk').textContent = wks(w); $('#ppl').innerHTML = `<span class="ui-num">${nf(n * v.ver)}</span> shoppers, <span class="ui-num">${nf(n)}</span> for each version`;
+  let e = v.eff; while (e < m && weeks(e) > 8) e += .5; const ok = weeks(e) <= 8; $('#long').hidden = w <= 8; $('#fix').hidden = !ok;
+  if (w > 8) { $('#long-t').textContent = w > 104 ? 'This test would never end' : 'That is too long'; $('#long-p').textContent = ok ? `After about 8 weeks shoppers, seasons and prices have changed. With your numbers, look for ${pts(e)} or more.` : 'You have too few shoppers for an A/B test here. Test an earlier page that more people see, or ask five of them.'; $('#fix').textContent = `Look for ${pts(e)}`; $('#fix').dataset.e = e; }
+  const list = [...new Set([1, 2, 3, 5, 8, v.eff])].filter((x) => x <= m).sort((a, b) => a - b); $('#rows').innerHTML = list.map((x) => `<tr ${x === v.eff ? 'aria-current="true"' : ''}><td><button type="button" data-e="${x}">${pts(x)}</button></td><td class="is-num">${nf(need(x) * v.ver)}</td><td class="is-num">${nf(weeks(x))}</td></tr>`).join('');
+  chart();
+}
+const num = (s) => { const x = s.replace(/[, %]/g, ''); return /^\d+(\.\d+)?$/.test(x) ? +x : NaN; };
+let was = ''; function read(quiet) { const b = num($('#base').value), n = num($('#vis').value), eb = !(b >= 1 && b <= 98), en = !(n >= 1); if (!eb) v.base = b; if (!en) v.vis = n; bad = eb ? 'how many shoppers order now' : en ? 'the shoppers a week' : ''; for (const [id, e] of [['base', eb], ['vis', en]]) if (!e) flag(id, e); else if (!quiet) setTimeout(() => flag(id, isBad(id)), quiet === false ? 250 : 0);
+  /* leaving a field without a change draws nothing, so the button that is being pressed keeps its press */
+  const now = [v.base, v.vis, bad].join(); if (now !== was) { was = now; draw(); } }
+const flag = (id, e) => { $('#' + id).setAttribute('aria-invalid', e); $(`#${id}-e`).hidden = !e; }, isBad = (id) => { const x = num($('#' + id).value); return id === 'base' ? !(x >= 1 && x <= 98) : !(x >= 1); };
+for (const id of ['base', 'vis']) { $('#' + id).oninput = () => read(true); $('#' + id).onchange = () => { read(false); const n = num($('#' + id).value); if (n > 999) ui.write($('#' + id), nf(n)); }; }
+const setE = (e) => { v.eff = Math.max(.5, Math.min(most(), Math.round(e * 2) / 2)); draw(); };
+$('#eff').oninput = (e) => setE(+e.target.value); for (const id of ['ver', 'conf', 'pow']) $('#' + id).addEventListener('ui:change', (e) => { v[id] = +e.detail.value; draw(); });
+$('#rows').onclick = (e) => { const b = e.target.closest('[data-e]'); if (b) { const k = b.dataset.e; setE(+k); $(`#rows [data-e="${k}"]`).focus(); } }; $('#fix').onclick = () => { setE(+$('#fix').dataset.e); $('#eff').focus(); };
+/* press or drag on the curve */
+const pull = (e) => { const r = $('#cv').getBoundingClientRect(); setE(((e.clientX - r.left) / r.width * 720 - 56) / 64); }; let on = false;
+$('#cv').onpointerdown = (e) => { on = true; $('#cv').setPointerCapture(e.pointerId); pull(e); }; $('#cv').onpointermove = (e) => { if (on) pull(e); }; $('#cv').onpointerup = $('#cv').onpointercancel = () => { on = false; };
+$('#use').onclick = () => ui.toast(`New test: ${v.ver} versions, ${wks(weeks(v.eff))}, orders decide`, { kind: 'good' });
+document.addEventListener('ui:state', () => { const s = ui.state, press = (id, x) => $('#' + id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === x)); if (s === 'small-change') v.eff = 1; if (s === 'few-people') { $('#vis').value = '450'; } if (s === 'three-versions') { v.ver = 3; press('ver', '3'); } if (s === 'error') $('#base').value = '520'; read(); }, { once: true });
+</script>
+</body>
+</html>

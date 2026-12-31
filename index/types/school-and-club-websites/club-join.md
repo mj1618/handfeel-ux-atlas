@@ -3,7 +3,7 @@
 
 Three prices and two fields stand beside the picture. Or walk three times for free first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clubs that need members, and links from posters and flyers

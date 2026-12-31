@@ -3,7 +3,7 @@
 
 A score out of 10, and the few things that cost points, each with a button that fixes it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers to hundreds of people or more, and any new sender address

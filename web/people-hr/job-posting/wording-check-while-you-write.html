@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job description writer with wording check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; margin-top: var(--sp-5); } .two > * { min-width: 0; }
+.ed { display: grid; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .ed:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ed > * { grid-area: 1 / 1; box-sizing: border-box; width: 100%; margin: 0; padding: var(--sp-5) var(--sp-6); border: 0; font: 400 16px/27px var(--font-ui); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+.ed textarea { height: 100%; min-height: 360px; resize: none; overflow: hidden; background: none; color: var(--text); outline: 0; } .ed textarea::placeholder { color: var(--text-muted); }
+.back { color: transparent; pointer-events: none; user-select: none; } .back mark { color: transparent; border-radius: 3px; background: color-mix(in oklab, var(--warn) 16%, var(--surface)); box-shadow: 0 2px 0 var(--warn); } .back mark.is-long { background: none; box-shadow: none; text-decoration: underline dotted var(--text-muted) 2px; text-underline-offset: 5px; } .back mark.is-on { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); box-shadow: 0 2px 0 var(--accent); text-decoration: none; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); } .side > * { min-width: 0; }
+.n { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 36px; } .n .nav { display: none; gap: 4px; }
+.its { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .its li { border-top: 1px solid var(--line); } .it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; min-height: 44px; align-items: center; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it small { font-size: var(--fs-13); color: var(--text-muted); } .it:hover b { text-decoration: underline; } .it[aria-expanded="true"] b { font-weight: var(--fw-strong); }
+.fix { display: grid; gap: var(--sp-3); padding: 0 0 var(--sp-4); } .new { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 21px; } .fix .ui-choice { padding-block: 2px; }
+.sw { list-style: none; margin: 0; padding: 0; } .sw li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: var(--sp-2); align-items: center; padding: 9px 0; border-top: 1px solid var(--line); line-height: 20px; overflow-wrap: anywhere; } .sw s { color: var(--text-muted); }
+@media (max-width: 860px) {
+  .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ed > * { padding: var(--sp-4); } .wrap { padding-bottom: var(--sp-4); }
+  .side { bottom: 0; top: auto; z-index: 2; margin-inline: calc(-1 * var(--edge, 32px)); padding: var(--sp-3) var(--edge, 32px) var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); max-height: 62vh; overflow: auto; }
+  .n .nav { display: flex; } .side.is-list .its { border: 0; } .its li { border: 0; } .its li:not(.is-on) { display: none; } .it { padding: 0; pointer-events: none; min-height: 28px; } .fix { padding-bottom: 0; }
+}
+@media (max-width: 640px) { .wrap { --edge: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Job advert: Practice nurse</h1><p class="quiet" id="len"></p></div><div class="row"><button class="ui-btn" type="button" data-ui-menu="tones" data-ui-align="end" id="toneb">Change the tone<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" type="button" id="use">Use this text</button></div></header>
+  <div class="two">
+    <div class="ed"><div class="back" id="back" aria-hidden="true"></div><textarea id="t" aria-label="Text of the advert" aria-describedby="cnt" spellcheck="false" placeholder="Write or paste your advert here."></textarea></div>
+    <aside class="side" id="side" aria-label="Wording check"></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="tones" popover><button class="ui-menu__item" data-tone="friendly"><span>Friendlier</span></button><button class="ui-menu__item" data-tone="plain"><span>Shorter and plainer</span></button><button class="ui-menu__item" data-tone="formal"><span>More formal</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, T = $('t');
+const TEXT = `Elmfield Clinic is seeking a rockstar nurse to dominate our busy treatment room in Fairlea. The successful candidate will be a young self-starter who thrives in a team of six.
+
+What you do
+See your own patients: wounds, vaccinations, blood tests
+Call people back with their results
+The treatment room, which is shared with one other nurse, must be kept ready at all times by you, and anything which runs low is to be ordered by you before it has been used up completely.
+
+What you need
+Registered nurse
+One year in a clinic or on a ward
+Native English speaker
+Driving licence
+Experience with our booking system
+A second language
+First aid certificate
+Weekend work now and then
+
+What you get
+$44.00 to $49.50 an hour, 24 hours a week
+Six weeks of holiday`;
+/* word, why, what to write instead ('' = take it out) */
+const WORDS = [
+  ['rockstar', 'Sounds like a contest. Many good people think: not me.', ['skilled', 'experienced']], ['ninja', 'Sounds like a contest. Many good people think: not me.', ['specialist', 'expert']], ['guru', 'Sounds like a contest. Many good people think: not me.', ['specialist', 'expert']],
+  ['dominate', 'Reads as written for men, and fewer women apply.', ['run', 'look after']], ['aggressive', 'Reads as written for men, and fewer women apply.', ['determined', 'active']], ['competitive', 'Reads as written for men, and fewer women apply.', ['motivated', 'fair']], ['independent', 'Reads as written for men, and fewer women apply.', ['able to work alone', 'trusted']],
+  ['young', 'Leaves out older people. In many places an advert may not ask for an age.', ['', 'motivated']], ['digital native', 'Says young without saying it.', ['good with computers']], ['recent graduate', 'Says young without saying it.', ['new to the job']],
+  ['self-starter', 'Can mean everything. Say what the person does.', ['nurse who works well alone', 'nurse who plans their own day']], ['native English speaker', 'Asks where somebody was born, not how well they speak.', ['Good spoken and written English']],
+  ['salesman', 'Names men only.', ['salesperson']], ['chairman', 'Names men only.', ['chair']], ['manpower', 'Names men only.', ['staff']], ['guys', 'Names men only.', ['everybody']], ['fast-paced', 'Often read as: too few people.', ['busy']], ['work hard, play hard', 'Often read as: long evenings.', ['']]];
+const REWRITE = [['The treatment room, which is shared', 'You keep the treatment room ready, together with one other nurse. You order what runs low.']];
+const TONES = {
+  friendly: ['Friendlier', [['The successful candidate will be', 'You are'], ['is seeking', 'is looking for'], ['who thrives', 'who feels at home'], ['What you need', 'What you bring'], ['is required', 'is what we ask'], ['Applicants must', 'You']]],
+  plain: ['Shorter and plainer', [['The successful candidate will be', 'You are'], ['is seeking', 'needs'], ['who thrives in', 'who likes'], ['at all times', 'always'], ['before it has been used up completely', 'in time'], ['now and then', 'sometimes'], ['in order to', 'to'], ['prior to', 'before']]],
+  formal: ['More formal', [['What you do', 'Your duties'], ['What you need', 'Requirements'], ['What you get', 'We offer'], ['Call people back', 'Contact patients'], ['now and then', 'occasionally'], ['is looking for', 'is seeking'], ['You are', 'The successful candidate will be']]] };
+const NEED = /^(what you need|what you bring|requirements|you must have)\b.*$/im, MOST = 5;
+let kept = new Set(), on = null, tone = null, picks = null, focusFix = false, done = false;
+/* everything worth a look, in the order of the text */
+function look(text) {
+  const out = [];
+  for (const [w, why, to] of WORDS) for (const m of text.matchAll(new RegExp(`(?<![\\p{L}-])${w}(?![\\p{L}-])`, 'giu'))) out.push({ k: `w:${w}`, a: m.index, b: m.index + m[0].length, t: m[0], kind: 'Puts people off', why, to });
+  for (const m of text.matchAll(/[^\n.!?]+[.!?]?/g)) { const n = (m[0].match(/[\p{L}\d’'-]+/gu) || []).length; if (n > 28) { const lead = m[0].length - m[0].trimStart().length, t = m[0].trim(), r = REWRITE.find(([s]) => t.startsWith(s)); out.push({ k: `l:${t.slice(0, 30)}`, a: m.index + lead, b: m.index + lead + t.length, t, long: n, kind: `${n} words, hard to follow`, why: r ? 'Two short sentences, with the person doing it first:' : 'Make two sentences out of it. Up to about 20 words are easy to read.', to: r ? [r[1]] : [] }); } }
+  const h = text.match(NEED); if (h) { const from = h.index + h[0].length + 1, rest = text.slice(from), len = rest.search(/\n\s*\n|$/), list = rest.slice(0, len).split('\n').filter((l) => l.trim()); if (list.length > MOST) out.push({ k: 'must', a: h.index, b: h.index + h[0].length, t: h[0], must: list, from, to_: from + len, kind: `${list.length} must-haves`, why: `Many people only apply when they have all of them. Tick at most ${MOST} that nobody can do without.` }); }
+  return out.filter((i) => !kept.has(i.k)).sort((x, y) => x.a - y.a);
+}
+/* one change the browser can undo */
+function put(a, b, s) { T.focus({ preventScroll: true }); T.setSelectionRange(a, b); if (!(s ? document.execCommand('insertText', false, s) : document.execCommand('delete'))) { T.setRangeText(s, a, b, 'end'); T.dispatchEvent(new Event('input', { bubbles: true })); } }
+let items = [];
+const id = (i) => `${i.k}@${items.filter((x) => x.k === i.k).indexOf(i)}`;
+function marks() { let at = 0, h = ''; const t = T.value; for (const i of items) { if (i.a < at) continue; const inner = items.filter((x) => x !== i && x.a >= i.a && x.b <= i.b); if (inner.length && i.long) { /* a word inside a long sentence keeps its own mark */ let p = i.a; h += esc(t.slice(at, i.a)); for (const x of inner) { h += `<mark class="is-long">${esc(t.slice(p, x.a))}</mark><mark class="${id(x) === on ? 'is-on' : ''}">${esc(t.slice(x.a, x.b))}</mark>`; p = x.b; } h += `<mark class="is-long${id(i) === on ? ' is-on' : ''}">${esc(t.slice(p, i.b))}</mark>`; at = i.b; continue; } h += `${esc(t.slice(at, i.a))}<mark class="${i.long ? 'is-long' : ''} ${id(i) === on ? 'is-on' : ''}">${esc(t.slice(i.a, i.b))}</mark>`; at = i.b; } $('back').innerHTML = `${h}${esc(t.slice(at))}\n`; }
+const cap = (s, like) => like[0] !== like[0].toLowerCase() && s ? s[0].toUpperCase() + s.slice(1) : s;
+function fix(i) {
+  if (i.must) { picks ??= new Set(i.must.slice(0, 3)); return `<p class="p">${i.why}</p><div class="ui-choices" role="group" aria-label="Must-haves">${i.must.map((l, n) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-must="${n}" ${picks.has(l) ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div><div class="row"><button class="ui-btn ui-btn--soft" data-move ${picks.size > MOST || !picks.size ? 'disabled' : ''}>Move ${i.must.length - i.must.filter((l) => picks.has(l)).length} to “Good to have”</button><button class="ui-btn ui-btn--ghost" data-keep>Keep all</button></div>`; }
+  if (i.long) return `<p class="p">${i.why}</p>${i.to.length ? `<p class="new">${esc(i.to[0])}</p>` : ''}<div class="row">${i.to.length ? '<button class="ui-btn ui-btn--soft" data-to="0">Use this</button>' : '<button class="ui-btn ui-btn--soft" data-show>Show it in the text</button>'}<button class="ui-btn ui-btn--ghost" data-keep>Keep mine</button></div>`;
+  return `<p class="p">${i.why}</p><div class="row">${i.to.map((w, n) => `<button class="ui-btn ui-btn--soft ui-btn--wrap" data-to="${n}">${w ? esc(cap(w, i.t)) : 'Take it out'}</button>`).join('')}<button class="ui-btn ui-btn--ghost" data-keep>Keep it</button></div>`;
+}
+function side() {
+  const S = $('side');
+  if (tone) { const [name, list] = TONES[tone], hit = list.filter(([a]) => T.value.includes(a)); S.innerHTML = `<div class="n"><h2 class="h2" id="cnt" tabindex="-1">${name}: ${hit.length ? `${hit.length} change${hit.length === 1 ? '' : 's'}` : 'nothing to change'}</h2></div>${hit.length ? `<ul class="sw">${hit.map(([a, b]) => `<li><s>${esc(a)}</s>${ui.icon('arrow-right', 'sm')}<span>${esc(b)}</span></li>`).join('')}</ul>` : '<p class="p">Your text already reads this way.</p>'}<div class="row">${hit.length ? '<button class="ui-btn ui-btn--soft" data-apply>Change them</button>' : ''}<button class="ui-btn ui-btn--ghost" data-notone>${hit.length ? 'Leave as it was' : 'Back to the check'}</button></div>`; return; }
+  const at = items.findIndex((i) => id(i) === on), back = kept.size ? `<p class="quiet">${kept.size} kept as you wrote it. <button class="ui-link" data-again>Look again</button></p>` : '';
+  if (!T.value.trim()) { S.innerHTML = '<div class="n"><h2 class="h2" id="cnt">Nothing written yet</h2></div><p class="p">Words that put people off, long sentences and too many must-haves are marked while you write.</p><div><button class="ui-btn ui-btn--soft" data-sample>Start from the last nurse advert</button></div>'; return; }
+  if (!items.length) { S.innerHTML = `<div class="n"><h2 class="h2 row" id="cnt" tabindex="-1">${ui.icon('check-circle')}Nothing left to look at</h2></div><p class="p">No words from our list, no sentence over 28 words and at most ${MOST} must-haves.</p>${back}`; return; }
+  S.innerHTML = `<div class="n"><h2 class="h2" id="cnt" tabindex="-1">${items.length} thing${items.length === 1 ? '' : 's'} to look at</h2><span class="nav"><button class="ui-btn ui-btn--icon ui-btn--ghost" data-go="-1" aria-label="The one before">${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--icon ui-btn--ghost" data-go="1" aria-label="The next one">${ui.icon('chevron-right')}</button></span></div><ul class="its">${items.map((i, n) => `<li class="${n === at ? 'is-on' : ''}"><button class="it" type="button" data-i="${n}" aria-expanded="${n === at}"><b>${esc(i.t.length > 34 ? `${i.t.slice(0, 32).trim()}…` : i.t)}</b><small>${i.kind === 'Puts people off' ? '' : i.kind}</small></button>${n === at ? `<div class="fix">${fix(i)}</div>` : ''}</li>`).join('')}</ul>${back}`;
+}
+function draw(pick) {
+  items = look(T.value); if (pick !== undefined) on = items[pick] ? id(items[pick]) : null; if (!items.some((i) => id(i) === on)) on = items[0] ? id(items[0]) : null;
+  const n = (T.value.match(/[\p{L}\d$’'.-]+/gu) || []).length; $('len').textContent = n ? `Elmfield Clinic, Fairlea. ${n} words, ${Math.max(1, Math.round(n / 200))} minute${n > 300 ? 's' : ''} to read` : 'Elmfield Clinic, Fairlea'; if (done) { done = false; use(); } marks(); side();
+}
+const use = () => { const b = $('use'); b.className = `ui-btn ${done ? 'ui-btn--done' : 'ui-btn--primary'}`; b.innerHTML = done ? `${ui.icon('check')}In the job post` : 'Use this text'; b.setAttribute('aria-disabled', done); };
+/* after a fix the next one opens and takes the focus */
+const next = (at) => { draw(Math.min(at, items.length - 1)); side(); const b = $('side').querySelector('.fix button, .fix input') || $('cnt'); b?.focus({ preventScroll: true }); ui.settle($('side')); ui.say($('cnt').textContent); };
+T.addEventListener('input', () => { tone = null; draw(); });
+T.addEventListener('click', () => { if (T.selectionStart !== T.selectionEnd) return; const c = T.selectionStart, i = items.filter((x) => x.a <= c && x.b >= c).sort((x, y) => (x.b - x.a) - (y.b - y.a))[0]; if (i) { tone = null; on = id(i); picks = null; marks(); side(); } });
+$('side').addEventListener('change', (e) => { const m = e.target.dataset.must; if (m === undefined) return; const i = items.find((x) => id(x) === on), l = i.must[m]; e.target.checked ? picks.add(l) : picks.delete(l); side(); $('side').querySelector(`[data-must="${m}"]`).focus({ preventScroll: true }); });
+$('side').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, at = items.findIndex((x) => id(x) === on), i = items[at];
+  if (d.i) { on = id(items[d.i]); picks = null; marks(); side(); $('side').querySelector(`[data-i="${d.i}"]`).focus({ preventScroll: true }); seen(); }
+  if (d.go) { const n = (at + +d.go + items.length) % items.length; on = id(items[n]); picks = null; marks(); side(); $('side').querySelector(`[data-go="${d.go}"]`).focus({ preventScroll: true }); seen(); }
+  if (d.to) { const w = cap(i.to[d.to], i.t); let { a, b: z } = i; if (!w && T.value[z] === ' ') z++; if (/^[aeiou]/i.test(w) && /(^|\s)a $/i.test(T.value.slice(0, a))) { put(a - 1, z, `n ${w}`); } else put(a, z, w); next(at); }
+  if ('show' in d) { T.focus(); T.setSelectionRange(i.a, i.b); }
+  if ('keep' in d) { kept.add(i.k); next(at); } if ('again' in d) { kept.clear(); next(0); }
+  if ('move' in d) { const stay = i.must.filter((l) => picks.has(l)), go = i.must.filter((l) => !picks.has(l)); picks = null; put(i.from, i.to_, `${stay.join('\n')}\n\nGood to have\n${go.join('\n')}`); next(at); }
+  if ('apply' in d) { let t = T.value; for (const [x, y] of TONES[tone][1]) t = t.split(x).join(y); tone = null; put(0, T.value.length, t); draw(0); $('cnt').focus({ preventScroll: true }); ui.toast('Tone changed', { action: 'Undo', onAction() { T.focus(); document.execCommand('undo'); } }); }
+  if ('notone' in d) { tone = null; side(); $('toneb').focus({ preventScroll: true }); } if ('sample' in d) { put(0, 0, TEXT); draw(0); }
+});
+const seen = () => { const m = $('back').querySelector('.is-on'); if (!m) return; const r = m.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight * (matchMedia('(max-width: 860px)').matches ? .5 : 1)) scrollBy(0, r.top - innerHeight * .25); };
+$('tones').addEventListener('click', (e) => { const b = e.target.closest('[data-tone]'); if (b) { tone = b.dataset.tone; side(); setTimeout(() => $('cnt').focus({ preventScroll: true }), 60); } });
+$('use').onclick = () => { if (done) return; done = true; use(); ui.toast(items.length ? `Text is in the job post. ${items.length} marked places are left.` : 'Text is in the job post.', { action: 'Undo', onAction() { done = false; use(); } }); };
+T.value = ui.state === 'empty' ? '' : ui.state === 'nothing-left' ? TEXT.replace('is seeking a rockstar', 'is looking for a skilled').replace('dominate', 'run').replace('The successful candidate will be a young self-starter who thrives', 'You plan your own day and feel at home').replace(/The treatment room, which.*/, REWRITE[0][1]).replace('Native English speaker\nDriving licence', 'Good spoken and written English\n\nGood to have\nDriving licence') : TEXT;
+draw(0); if (ui.state === 'too-many-must-haves') draw(items.findIndex((i) => i.must)); if (ui.state === 'long-sentence') draw(items.findIndex((i) => i.long)); if (ui.state === 'tone') { tone = 'friendly'; side(); }
+</script>
+</body>
+</html>

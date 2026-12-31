@@ -3,7 +3,7 @@
 
 Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements.
@@ -96,4 +96,5 @@ The bubble is a bar at the bottom, on top of the keyboard, as wide as the screen
 - [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - Alternative to [Embed a video, map or page](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/embed-from-elsewhere.md): Paste an address, and it becomes a player, a map, a card or a plain link.
+- Alternative to [Cite while you write](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/cite-while-you-write.md): Type a name, pick the source and add a page. The list at the end builds itself.
 - Alternative to [Cross-reference to a heading or figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/cross-reference.md) in Live values in documents: “See Figure 2” that points to the figure itself, and changes when the figure moves.

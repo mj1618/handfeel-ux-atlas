@@ -3,7 +3,7 @@
 
 Mark a place, say if it is a problem, an idea or fine, and see what others marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Streets, parks, cycle routes, flood risks: wherever the question is “where?”.

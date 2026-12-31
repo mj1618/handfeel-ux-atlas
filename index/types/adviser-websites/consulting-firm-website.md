@@ -3,7 +3,7 @@
 
 Pick the problem that sounds like yours; see a client’s result, the cost and who did it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultancies and agencies with a few problems they solve often
@@ -82,4 +82,5 @@ Problems under each other, the case below. After a press the page scrolls to the
 - [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - [Services with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
 - [Start from your situation](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- Alternative to [Case results of a law firm](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/won-for-clients.md): Each case shows the first offer, what was reached and how long it took; pick your problem to filter.
 - Alternative to [Coach website with “Is this you?”](https://mj1618.github.io/handfeel-ux-atlas/index/types/coach-and-therapist-websites/coach-website.md) in Coach, therapist and tutor websites: Tick the sentences that sound like you and see what we would do and which offer is enough.

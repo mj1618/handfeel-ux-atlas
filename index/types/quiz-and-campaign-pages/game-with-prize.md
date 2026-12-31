@@ -3,7 +3,7 @@
 
 Find six pairs in 60 seconds. Finishing puts you in the draw, and your time on the list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Seasonal promotions, fairs and shop openings with a real prize.
@@ -81,3 +81,5 @@ Three cards per row. The headline goes away while playing so the whole board fit
 - [Live quiz with a host](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/live-quiz.md) in Quizzes and tests: A host runs the questions on a big screen, and everybody answers on their own phone.
 - [Photo campaign wall to join with a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/photo-campaign-wall.md): A wall of pictures from customers. The first place is empty and says "Your cup here".
 - Alternative to [Giveaway page with extra chances](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/extra-chances-to-win.md): One email puts you in the draw. Small tasks after it each add a chance, and you see the count.
+- Alternative to [Prize wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/prize-wheel.md): One press, and chance decides which discount you get. The chance of each prize stands beside the wheel.
+- Alternative to [Draw a winner](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/draw-a-winner.md): For the organiser: take out entries that break the rules, draw by chance, keep reserves and proof.

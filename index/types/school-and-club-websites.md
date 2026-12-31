@@ -4,7 +4,7 @@
 See what is on next, do the usual things, and find out how to join or visit.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: school website, primary school website, school or college site, education website, kindergarten website, club website, community group website, association website, community website, community association site, sports club website, residents association website, membership website, football club website, team website, fixtures and results page, church website, mosque website, temple website, islamic website, faith community site, parish website, synagogue website, trade union website, union website, professional body website, staff association website, workers union site, organization website.
+11 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: school website, primary school website, school or college site, education website, kindergarten website, club website, community group website, association website, community website, community association site, sports club website, residents association website, membership website, football club website, team website, fixtures and results page, church website, mosque website, temple website, islamic website, faith community site, parish website, synagogue website, trade union website, union website, professional body website, staff association website, workers union site, organization website, alumni page, alumni website, former students page, former pupils, old boys and girls, alumni directory, class reunion page, find a classmate.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the club has several teams that play in a league: **Sports club website with next match** (`next-match-and-last-result`). Each team gets its own next match, result, table and squad, in the same order.
 - If a church, mosque or temple wants regulars and guests to find the right hour: **Church, mosque or temple website** (`next-service-and-first-visit`). The next service is the headline, and a first visit is told step by step.
 - If people come to a union or association because something is wrong: **Trade union website: help at work first** (`help-at-work-first`). The problem is the way in. Joining makes sense once they saw what it does for them.
+- If former students want to find each other and hear about reunions: **Alumni page: find your year** (`former-students`). Everybody knows the year they left. It leads to the class, the reunion and a new address, with consent.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Church, mosque or temple website | Members and first-time guests | Day and time | I am new, meet me | When a holiday comes | Times, one talk |
 | School life stories | Families who compare | A large picture of the day | The next hour | When children have left | A story or two |
 | Club news site | Members | The newest story | Read on | After two quiet weeks | One story |
+| Alumni page: find your year | People who left the school | Fifty years to choose from | Your year | When people move | Pass on a few messages |
 | Trade union website: help at work first | People with a problem at work | What is wrong, six answers | My problem | When the law changes | Little: check the advice |
 
 ## Options
@@ -82,7 +84,12 @@ Go through one school day by the clock, for Prep, Year 2 or Year 6, in large pic
 The newest story is on top, large. A line shows where you stopped reading last time. Best for: Clubs and residents’ groups with somebody who likes to write. Avoid when: Fewer than two stories a month: an old date on top looks like a club that is gone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/club-news.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/club-news.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/club-news-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/club-news.html)
 
-### 10. Trade union website: help at work first (`help-at-work-first`)
+### 10. Alumni page: find your year (`former-students`)
+
+Press the year you left, see who from your class can be found, come to the reunion, add yourself. Best for: Schools and colleges whose former students ask after each other, and who hold a reunion now and then. Avoid when: Nobody looks after addresses and consent, or you only want donations.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/former-students.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/former-students.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/former-students-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/former-students.html)
+
+### 11. Trade union website: help at work first (`help-at-work-first`)
 
 The page asks what is wrong at work. Pick it, read what to do today, and join for a fee that follows your pay. Best for: Trade unions, staff and professional associations, and tenants’ or patients’ groups that help with problems. Avoid when: People join for the company of others or for events: start with the next meeting or the price.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/help-at-work-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/help-at-work-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/previews/help-at-work-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/school-and-club-websites/help-at-work-first.html)
@@ -101,6 +108,7 @@ The page asks what is wrong at work. Pick it, read what to do today, and join fo
 - Scores and tables for small children. Leave both out up to about age 10.
 - A first visit page that says “all welcome” and not which door, how long, or what to wear.
 - A union site that opens with campaigns and the names of its board, while somebody has a meeting with the boss at nine.
+- A list of former students that shows people who never agreed, or their addresses.
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Show a change to some people first, compare, then give it to everybody or take it back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: ab testing, split test, experiment, feature flag, feature toggle, feature switch, staged rollout, percentage rollout, gradual release, canary release, kill switch, targeting rules, multivariate test, email split test, holdout, app store page test, app store page tester, store listing experiment, product page optimization, app icon test, screenshot test, ASO test.
+8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: ab testing, split test, experiment, feature flag, feature toggle, feature switch, staged rollout, percentage rollout, gradual release, canary release, kill switch, targeting rules, multivariate test, email split test, holdout, app store page test, app store page tester, store listing experiment, product page optimization, app icon test, screenshot test, ASO test, sample size calculator, test duration calculator, A/B test calculator, power calculator, statistical power, minimum detectable effect, MDE.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you send one email to a long list: **Email A/B test that sends the winner** (`email-test-winner`). A small part of the list tests it, and most people get the better version the same day.
 - If there are more than about ten flags or tests: **Feature flag list** (`feature-flag-list`). It shows what is on for whom, and brings up the ones that can go.
 - If you want more installs of a phone app, and people decide in the store: **App store page test** (`app-store-page-test`). Icon, pictures and first words are tried where people see them, beside other apps.
+- If you want to know before building a test whether it can ever give an answer: **Sample size and test duration calculator** (`how-many-people-the-test-needs`). You say what change is worth finding, and get shoppers and weeks, with the price of looking for less.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Staged rollout | Is it safe for everybody? | Random share that grows | 100%, or taken back | Low: one button | High: live figures, limits |
 | A/B test results | Is it decided yet? | Already set | A decision | Low: read one sentence | High: honest statistics |
 | Feature flag with targeting rules | Who should get it? | People who fit a rule | Nothing: stays until changed | High: conditions, order | High: rules, tester, review |
+| Sample size and test duration calculator | How long must it run? | Nobody yet | Weeks and people | Some: what change matters | Low: one formula |
 | Email A/B test that sends the winner | Which email for the rest? | 10 to 50% test it | Winner sent by itself | Low | Medium |
 | App store page test | Which store page brings installs? | Random people in the store | Winner for the whole store | Low: compare three pictures | High: runs through the store |
 | Feature flag list | What is on now? | Shown for every flag | Old flags removed | Low | Low |
@@ -51,17 +53,22 @@ Opens with the verdict in words, then shows the range the real difference lies i
 Switch a feature on for chosen people with rules in order, and try one person beside them. Best for: Software with plans, countries, staff or test customers who should get a feature earlier or not at all. Avoid when: Everybody should get it in the end and it does not matter who is first: a staged rollout is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/feature-flag-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/feature-flag-rules.html)
 
-### 5. Email A/B test that sends the winner (`email-test-winner`)
+### 5. Sample size and test duration calculator (`how-many-people-the-test-needs`)
+
+Say what change is worth finding; see the weeks and people it takes, and what a smaller one costs. Best for: Teams deciding whether an A/B test is worth building. Avoid when: The test is set up already: show it in the set-up.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/how-many-people-the-test-needs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/how-many-people-the-test-needs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/how-many-people-the-test-needs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/how-many-people-the-test-needs.html)
+
+### 6. Email A/B test that sends the winner (`email-test-winner`)
 
 10% get email A, 10% get B, and the other 80% get the winner a few hours later. Best for: Newsletters and offers to more than about 5,000 people, where the answer is needed the same day. Avoid when: The list is short, or the message has to reach everybody at the same time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/email-test-winner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/email-test-winner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/email-test-winner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/email-test-winner.html)
 
-### 6. App store page test (`app-store-page-test`)
+### 7. App store page test (`app-store-page-test`)
 
 Shows people in the store another icon, picture or first words, and counts who installs the app. Best for: Phone apps with at least a few hundred store visitors a day. Avoid when: Fewer than about 100 people a day find the app: the test would run for months.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/app-store-page-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/app-store-page-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/app-store-page-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/app-store-page-test.html)
 
-### 7. Feature flag list (`feature-flag-list`)
+### 8. Feature flag list (`feature-flag-list`)
 
 Every flag with who gets it, its owner and a switch, and old ones to clean up on top. Best for: Teams with more than about ten flags and tests, and anybody asking "what is on right now?". Avoid when: There are only a few: show them on the settings page of the feature.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/feature-flag-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/previews/feature-flag-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/experiments-rollouts/feature-flag-list.html)
@@ -79,9 +86,10 @@ Every flag with who gets it, its owner and a switch, and old ones to clean up on
 - Saving a flag to production by accident. Name the place on the button and list the changes in words.
 - Flags that stay for years. Give each an owner and a day to look at it again.
 - Choosing the best email by opens. Some mail apps open every message by themselves.
+- Choosing the change to look for because it fits two weeks. Ask what change would alter the decision, then see what it costs.
 
 ## Often used with it
 
-[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Changes to important settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md)
+[Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=experiments-rollouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.json

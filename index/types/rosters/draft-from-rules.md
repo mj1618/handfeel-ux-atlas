@@ -3,7 +3,7 @@
 
 Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weeks or terms with many people and rules, where a first draft by hand takes hours.
@@ -88,3 +88,4 @@ Rules fold into one line on top. The plans stand below each other, then the brok
 - [Warnings for breaks, rest and overtime](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/work-rule-warnings.md): Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.
 - [Roster with staffing demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [School timetable: place lessons from a tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/lessons-from-a-tray.md): Pick a lesson from the tray. Free places light up, and each clash says who or what is taken.

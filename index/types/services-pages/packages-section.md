@@ -3,7 +3,7 @@
 
 Two to four fixed bundles side by side, each with its price and all that is in it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, agencies, photographers, cleaners and gyms whose clients buy the same few things together

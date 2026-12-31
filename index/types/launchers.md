@@ -3,8 +3,8 @@
 
 Let someone open any page or record, or start an action, without going through menus.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: launchers/answers-as-you-type, launchers/go-to-exact-place, launchers/shows-where-it-is-in-the-menu.
-11 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search, calculator in search, inline calculator, unit converter, currency converter, instant answers, command box, run any command, go to line, go to page, go to date, go to cell, go to folder, go to dialog, jump to, name box, search the menus, menu search, find a command, tell me, find action, help menu search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: launchers/answers-as-you-type, launchers/apps-in-folders, launchers/go-to-exact-place, launchers/shows-where-it-is-in-the-menu, launchers/shows-the-next-key.
+13 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search, calculator in search, inline calculator, unit converter, currency converter, instant answers, command box, run any command, go to line, go to page, go to date, go to cell, go to folder, go to dialog, jump to, name box, search the menus, menu search, find a command, tell me, find action, help menu search, which-key, leader key menu, key chords, key sequences, keyboard shortcut hints, app folder, home screen folder, group apps.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people keep a calculator or a converter open next to your product: **Command palette that answers sums and conversions** (`answers-as-you-type`). The palette they already use gives the answer before Enter, ready to paste. Add it to the palette.
 - If people know the page, date, cell or folder they want: **Go to box (page, date, cell, folder)** (`go-to-exact-place`). They type the place itself, and see that it exists before they go.
 - If your product has a menu bar with many commands, and people should learn it: **Menu search that shows the place** (`shows-where-it-is-in-the-menu`). The menu opens with an arrow at the command, so next time they find it alone.
+- If people have 15 apps or more and want to sort them themselves: **App folder that opens in place** (`apps-in-folders`). Dozens of apps fit on one screen, for one press more.
+- If people work by keyboard all day and there are too many keys to remember: **Next keys shown after the first (which-key)** (`shows-the-next-key`). The list appears only when somebody hesitates after the first key.
 
 ## Compare
 
@@ -34,8 +36,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | App launcher grid | Nine-dot button | Change to another app | Medium: two presses, no typing | High: all apps in sight | Good, as a bottom sheet | Low |
 | AI command bar | Typing a sentence, on any page | Change many records at once | Fast for many, slow for one | Medium: limits are invisible | Good, also by dictation | High: AI, checks, undo |
 | Multi-step command palette | Cmd+K, then a command | Fill in a short form | Very fast when repeated | Medium: it asks each question | Works, a form is as good | Medium |
+| App folder that opens in place | Nine-dot button, then a folder | Keep dozens of apps in order | Slow: three presses, or typing | High, but contents are hidden | Good, hold to move | Medium: dragging and its menu |
 | Go to box (page, date, cell, folder) | The place shown, or G | Land on a known place | Very fast | High: it says what to type | Good, sheet with a number pad | Low |
 | Menu search that shows the place | A field in the menu bar | Learn where a command lives | Fast, and Enter does it | High: a field beside the menus | Good, opens the right fold | Medium: menus as data |
+| Next keys shown after the first (which-key) | One key and a short wait | Run commands by letters | Fastest: two keys, no list | Medium: first key must be known | Not made for it | Low: one table of keys |
 
 ## Options
 
@@ -84,15 +88,25 @@ Type what you want in plain words, check the proposed changes, confirm. Best for
 Pick a command, and the same box asks for each detail in turn. Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in. Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form. In the test: Like dictating a booking: each question offers only what is free, and the whole line can be typed at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/step-by-step-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/step-by-step-command.html)
 
-### 10. Go to box (page, date, cell, folder) (`go-to-exact-place`)
+### 10. App folder that opens in place (`apps-in-folders`)
+
+Several apps share one tile. Press it and the folder opens over the grid; drag apps in and out. Best for: Products with 15 or more apps, where each person sorts their own. Avoid when: Up to a dozen apps: a plain grid shows all at once. One fixed order for everybody: groups with headings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/apps-in-folders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/apps-in-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/apps-in-folders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/apps-in-folders.html)
+
+### 11. Go to box (page, date, cell, folder) (`go-to-exact-place`)
 
 Type a page, date, cell or folder. The box says if it exists, and Enter takes you there. Best for: Long documents, calendars, large tables and folders, where somebody was told the place: "see page 14". Avoid when: People know a name but not the place. That is a job for search.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/go-to-exact-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/go-to-exact-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/go-to-exact-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/go-to-exact-place.html)
 
-### 11. Menu search that shows the place (`shows-where-it-is-in-the-menu`)
+### 12. Menu search that shows the place (`shows-where-it-is-in-the-menu`)
 
 Type a command. Its menu opens and an arrow points at it. Enter runs it. Best for: Editors and office tools with a menu bar and 30 commands or more. Avoid when: There are no menus, or people use the same command all day. Give them a command palette or a shortcut.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/shows-where-it-is-in-the-menu.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-where-it-is-in-the-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-where-it-is-in-the-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/shows-where-it-is-in-the-menu.html)
+
+### 13. Next keys shown after the first (which-key) (`shows-the-next-key`)
+
+Press one key, wait a moment, and see every key that can follow and what it does. Best for: Tools used all day by people who like keys: editors, inboxes, front desks. Avoid when: People who come once a week, or work by touch: menus and buttons are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/shows-the-next-key.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-the-next-key.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-the-next-key-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/shows-the-next-key.html)
 
 ## Pitfalls
 
@@ -110,6 +124,8 @@ Type a command. Its menu opens and an arrow points at it. Enter runs it. Best fo
 - Deleting or sending on the first Enter with no undo, or proposing to send something when people only asked to see it.
 - A launcher with no visible button, which touch users and newcomers never find.
 - Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place.
+- A shortcut that waits for a second key without showing that it waits.
+- Apps that can only be sorted by dragging. Offer the same in a menu.
 
 ## Test results
 
@@ -146,6 +162,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=launchers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.json

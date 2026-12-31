@@ -3,7 +3,7 @@
 
 One page of dated figures; press any fact to copy it as a finished sentence.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies, schools and authorities whose figures are often quoted, and fact checkers.
@@ -75,3 +75,4 @@ Four figures in two by two, all lists below each other. The copy mark is always 
 - [Press kit on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-kit-page.md): Pictures, facts, logo and contact on one page, with one button to download it all.
 - [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Press kit builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/put-the-press-kit-together.md): Tick pictures, facts and quotes, fix what is missing or out of date, and publish them as one kit.

@@ -3,7 +3,7 @@
 
 Pick a job you posted before and answer only what has gone out of date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, restaurants and care firms that fill the same jobs every year
@@ -79,3 +79,5 @@ The list is the first page. A job opens as its own page with “Earlier jobs” 
 - [Job post form with live advert](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-post-form.md): Fill in one page on the left; the advert builds itself on the right.
 - [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md): Judge applicants and colleagues fairly, decide, and tell them.
 - Alternative to [Post a job step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-post-step-by-step.md): One question on each screen, with ready answers and the usual pay to choose from.
+- Alternative to [Send one job to several job boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/send-to-several-job-boards.md): Tick job boards with price and reach, mend what one refuses, later stop those that bring nobody.
+- Alternative to [Job description writer with wording check](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/wording-check-while-you-write.md): Words that put people off are marked while you write, each with a better one to take.

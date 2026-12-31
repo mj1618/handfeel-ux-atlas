@@ -3,7 +3,7 @@
  "name": "Payments in and reminders",
  "section": "accounting",
  "job": "Let a business see who owes it money, record what came in, and ask for the rest.",
- "summary": "See and record payments, see who owes, spread, bank and take back payments, send reminders, settle short ones.",
+ "summary": "See and record payments, see who owes, spread, bank and take back payments, hold cheques, remind, settle short ones.",
  "usefulness": 66,
  "aka": [
   "accounts receivable",
@@ -63,7 +63,17 @@
   "paying-in slip",
   "undeposited funds",
   "cash up",
-  "banking cash and cheques"
+  "banking cash and cheques",
+  "post-dated cheques",
+  "post-dated checks",
+  "postdated checks",
+  "PDC",
+  "PDC management",
+  "cheque register",
+  "check register",
+  "cheques on hand",
+  "stale cheque",
+  "uncashed cheques"
  ],
  "tags": [
   "invoices",
@@ -73,7 +83,8 @@
   "money in",
   "debt collection",
   "refunds",
-  "failed payments"
+  "failed payments",
+  "cheques"
  ],
  "decide": [
   {
@@ -130,6 +141,11 @@
    "if": "Cash and cheques are taken to the bank together, and the statement shows one sum",
    "use": "cash-and-cheques-in-one-deposit",
    "because": "It puts the payments on one slip whose total equals that line."
+  },
+  {
+   "if": "Customers give you cheques for later, such as rent or instalments, or you give out your own",
+   "use": "cheques-held-until-their-date",
+   "because": "It says which may be banked this week, what leaves the account and which one needs you."
   }
  ],
  "compare": {
@@ -229,6 +245,14 @@
     "Low: already paid",
     "Good, list then slip",
     "Low, more with bank lines"
+   ],
+   "cheques-held-until-their-date": [
+    "Cheques with a later date",
+    "What may be banked, and when",
+    "Five minutes, once a week",
+    "Low: waits for the date",
+    "Good, a list by week",
+    "Low to medium: bank days"
    ]
   }
  },
@@ -242,7 +266,8 @@
   "Record a payment in a dialog over the invoice list, for quick entry",
   "Thank-you note or receipt after a payment",
   "Count cash by note and coin before the deposit",
-  "Keep a fixed sum of change in the till"
+  "Keep a fixed sum of change in the till",
+  "Cheques due as a list by week or as a calendar"
  ],
  "pitfalls": [
   "Reminding somebody who has paid, because the payment waits in the bank feed. Check the bank before you send, or hold the reminder.",
@@ -259,7 +284,8 @@
   "“Payment failed” without the reason. An expired card needs a new card; an empty account needs a few days. Say which, and offer the step that can work.",
   "Counting money that is still on the way as received.",
   "Deleting a payment that bounced. Book the return against it, so the bank statement and the history still fit.",
-  "Recording six cheques as six bank lines, when the bank shows one."
+  "Recording six cheques as six bank lines, when the bank shows one.",
+  "Counting a post-dated cheque as paid on the day you get it. It is a promise until its date."
  ],
  "usedIn": [
   "accounting-screen",
@@ -282,7 +308,9 @@
   "payment-disputes",
   "returns-refunds",
   "payouts",
-  "status-labels"
+  "status-labels",
+  "cheques",
+  "bank-overview-pages"
  ],
  "sources": [
   {
@@ -490,6 +518,30 @@
    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-create-bank-deposits",
    "publisher": "Microsoft",
    "howUsed": "Lines must add up to the deposit; posted as one sum it is easier to reconcile",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Post-dated cheque entry",
+   "url": "https://docs.frappe.io/erpnext/post-dated-cheque-entry",
+   "publisher": "Frappe",
+   "howUsed": "Number, date on the cheque and the day the bank cleared it are three separate things. Basis for cheques-held-until-their-date.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Post-dated cheque management",
+   "url": "https://help.tallysolutions.com/tally-prime/banking-utilities/post-dated-cheque-managment-tally",
+   "publisher": "Tally Solutions",
+   "howUsed": "Received and issued cheques side by side per month, with number and sum. They count in the books from their date.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage post dated cheques",
+   "url": "https://docs.oracle.com/en/industries/financial-services/banking-cash-management/14.7.1.0.0/colug/manage-dated-cheques.html",
+   "publisher": "Oracle",
+   "howUsed": "What people do with a cheque that waits: give it a later date, hold it, replace it or give it back",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1720,7 +1772,12 @@
     "education",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "getting-paid/cheques-held-until-their-date",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/getting-paid/cash-and-cheques-in-one-deposit.html",
    "preview": "web/accounting/getting-paid/previews/cash-and-cheques-in-one-deposit.jpg",
    "previewSize": [
@@ -1844,7 +1901,12 @@
     "education",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "getting-paid/cheques-held-until-their-date",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/getting-paid/bounced-payment.html",
    "preview": "web/accounting/getting-paid/previews/bounced-payment.jpg",
    "previewSize": [
@@ -1977,6 +2039,128 @@
     731
    ],
    "previewPhone": "web/accounting/getting-paid/previews/late-fee-and-interest-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "cheques-held-until-their-date",
+   "name": "Post-dated cheques by date (cheque register)",
+   "usefulness": 34,
+   "idea": "Cheques you hold or gave out stand by their date, with what the account has after each one.",
+   "bestFor": "Rents, instalments and suppliers in places where cheques with a later date are still common.",
+   "avoidWhen": "All cheques can be banked at once. Then a deposit slip is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody banks a cheque too early or forgets it",
+     "Cheques in and out in one list show if the account will hold",
+     "Those that came back or were never cashed do not get lost"
+    ],
+    "costs": [
+     "Every cheque has to be typed in",
+     "The balance counts these cheques only, not cards or bills",
+     "The paper itself still has to be kept safe"
+    ]
+   },
+   "seenIn": [
+    "ERPNext",
+    "TallyPrime",
+    "Oracle Banking Cash Management"
+   ],
+   "spec": {
+    "anatomy": [
+     "Three figures: to bank this week, leaves your account this week, to sort out, each with a number of cheques",
+     "A red note, only when a cheque of yours would find too little money",
+     "A switch: all, we hold, we gave out",
+     "The list in groups: to sort out, this week, then by month. Date on the cheque, number, who and what for, money in, money out, account after, action",
+     "\"Add a cheque\", and a pencil on each row",
+     "A line that says from which balance the list starts"
+    ],
+    "flow": [
+     "Add a cheque: got it or gave it, name, number, amount, date. The form says on which day it can be banked",
+     "It waits in its week or month",
+     "On its day the row gets \"Bank it\"; that puts it on the deposit slip and into the balance",
+     "One that came back: \"Try again on 8 Jan\" gives it a new date",
+     "One of yours that nobody cashed: \"Cancel cheque\" makes the bill unpaid again",
+     "The pencil changes the date, or gives the cheque back"
+    ],
+    "behaviour": [
+     "Ordered by the day the money moves. A cheque dated on a weekend or a holiday moves on the next working day, and the row says so",
+     "Account after = balance today plus and minus every cheque up to that row. Filters do not change it",
+     "The first row below zero raises the note, with day, sum and name",
+     "This week ends on Sunday",
+     "Never cashed: a cheque of yours that is several months past its date. The number of months is a setting, because banks and countries differ",
+     "A cheque counts as paid on the invoice only when it is banked",
+     "Banking, cancelling and giving back can be undone for ten seconds"
+    ],
+    "states": [
+     "Default: eleven cheques, one can go today, two to sort out",
+     "Account too low: 260.00 short on 31 December",
+     "All in order: nothing to sort out",
+     "We gave out: own cheques only",
+     "Add a cheque: the form",
+     "Nothing held: says what belongs here"
+    ],
+    "keyboard": [
+     "Tab goes through the actions of each row",
+     "In the form Enter saves; the date can be typed: 2 jan",
+     "After an action the focus goes to the title, because the row has moved"
+    ],
+    "phone": "The three figures become lines. Each cheque is a card with name and number, sum with plus or minus, date and action. The balance after each is left out; the note stays.",
+    "a11y": [
+     "Groups are rows in the table with their number of cheques",
+     "Each pencil names the cheque number",
+     "In and out differ by column, on a phone by sign"
+    ],
+    "copy": [
+     "\"The bank is closed that day. You can bank it on Mon 4 Jan.\"",
+     "\"On 31 Dec your account is $260.00 short\"",
+     "\"Came back on 28 Dec: not enough money in the account\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A photo of the cheque fills in name, number, sum and date; a notice on the day it can be banked"
+    },
+    {
+     "formFactor": "calendar",
+     "ref": "",
+     "how": "Each cheque as an entry on the day it can go to the bank"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A list for the folder with the paper cheques, by date"
+    }
+   ],
+   "alternatives": [
+    "getting-paid/cash-and-cheques-in-one-deposit",
+    "getting-paid/bounced-payment",
+    "cheques",
+    "budgets-forecasts/cash-flow-forecast"
+   ],
+   "states": [
+    "default",
+    "account-too-low",
+    "all-in-order",
+    "we-gave-out",
+    "add-a-cheque",
+    "nothing-held"
+   ],
+   "apps": [
+    "accounting",
+    "property"
+   ],
+   "height": 940,
+   "width": "full",
+   "linkedFrom": [],
+   "path": "web/accounting/getting-paid/cheques-held-until-their-date.html",
+   "preview": "web/accounting/getting-paid/previews/cheques-held-until-their-date.jpg",
+   "previewSize": [
+    1020,
+    799
+   ],
+   "previewPhone": "web/accounting/getting-paid/previews/cheques-held-until-their-date-phone.jpg"
   }
  ],
  "created": "2026-12-28",

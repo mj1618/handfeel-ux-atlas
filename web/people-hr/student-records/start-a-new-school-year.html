@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a new school year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); box-sizing: border-box; }
+.wrap > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); }
+.shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-medium); }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+.wrap { max-width: 920px; } .parts { border-top: 1px solid var(--line); } .part { border-bottom: 1px solid var(--line); }
+.hd { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; width: 100%; min-height: 72px; padding: var(--sp-3) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .hd b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hd small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .hd small.warn { color: var(--warn); } .hd .ui-icon { transition: transform var(--dur-2); } .hd[aria-expanded="true"] > .ui-icon:last-child { transform: rotate(180deg); } .ok { color: var(--good); } .hd .todo { color: var(--warn); }
+.bd { padding: var(--sp-2) 0 var(--sp-6) 36px; display: grid; gap: var(--sp-4); } .bd > * { min-width: 0; }
+.row { display: grid; align-items: center; gap: 4px var(--sp-4); padding: 9px 0; border-top: 1px solid var(--line); } .row:last-child { border-bottom: 1px solid var(--line); } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row small.warn { color: var(--warn); }
+.kid { grid-template-columns: minmax(0, 1fr) 96px auto; } .kid .to { font-variant-numeric: tabular-nums; } .term { grid-template-columns: 72px minmax(0, 200px) minmax(0, 200px); } .cls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; } .bd .ui-figs { margin: 0; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-3) var(--sp-4); } .foot p { margin-right: auto; flex: 1 1 260px; } .old { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); } .old p { flex: 1; } .old .ui-icon { flex: none; }
+@media (max-width: 640px) { .bd { padding-left: 0; } .bd .ui-fig { min-width: 0; padding-inline: 10px; } .kid { grid-template-columns: minmax(0, 1fr) auto; } .kid .ui-segment { grid-column: 1 / -1; width: 100%; } .kid .ui-segment button { flex: 1; } .term { grid-template-columns: 1fr 1fr; } .term > :first-child { grid-column: 1 / -1; } .cls { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn { width: 100%; } .old { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="set" style="display:grid;gap:var(--sp-6)"><header><h1 class="h1">Start school year 2027</h1><p class="quiet">Everything is filled in from 2026. Change what is different. Nothing happens until you press Start.</p></header><div class="parts" id="parts"></div>
+    <div class="foot"><p class="quiet" id="say" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="start">Start 2027</button></div></section>
+  <section id="run" hidden style="display:grid;gap:var(--sp-5)"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="sure-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t">Start 2027 for the whole school?</h2></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--start" id="sure-b"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Start 2027</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, ST = ui.state, D = ui.date;
+const KIDS = `Amira Haddad|8B
+Benjamin Achterberg|8A
+Aaliyah Brooks|8C
+Chloe Nguyen|8A|2 students with this name. Born 16 January 2013
+Chloe Nguyen|8B|2 students with this name. Born 2 August 2013
+Dylan Farrow|8C
+Ethan Kowalczyk|8B
+Finn Gallagher|8B
+Grace Tupou|8B
+Hannah Lindqvist|8B
+Harriet Osei|8A
+Isaac Boateng|8B
+Jasper Wu|8B||stay
+Leo Marchetti|8B
+Liam O’Rourke|8C|Left on 4 December|leave
+Mateo Rivas|8B|Two marks are missing|?
+Oliver Pennington|8B
+Priya Raman|8B
+Ruby Okonjo|8B
+Samuel Adeyemi|8B
+Sofia Delgado|8A|On exchange until 26 March|?
+Tobias Nakagawa-Whitfield|8B
+Zara Siddiqui|8B`.split('\n').map((l, id) => { const [name, room, note, go] = l.split('|'); return { id, name, room, note: note || '', go: go === '?' ? '' : go || 'up', ask: go === '?' }; });
+const TERMS = [['2027-01-28', '2027-04-02'], ['2027-04-19', '2027-07-02'], ['2027-07-19', '2027-09-24'], ['2027-10-11', '2027-12-17']];
+const CLS = [['8A', 'Ms Adler', true], ['8B', 'Mr Osei', true], ['8C', 'Mr Vance', true]].map(([from, who, on]) => ({ from, to: '9' + from[1], who, on })), WHO = ['Ms Adler', 'Mr Osei', 'Mr Vance', 'Ms Farouk', 'Ms Tupou'];
+let open = 'kids', tab = 'ask', tasks = true; if (ST === 'dates') open = 'dates'; if (ST === 'classes') open = 'classes'; if (/ready|started|old-year/.test(ST)) { KIDS.forEach((k) => { k.go = k.go || 'up'; k.ask = false; }); open = ''; }
+const to = (k) => k.go === 'up' ? '9' + k.room[1] : k.go === 'stay' ? k.room : k.go === 'leave' ? 'Leaves' : '', num = (g) => KIDS.filter((k) => k.go === g).length, day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, many = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const wrong = () => { for (let i = 0; i < 4; i++) { if (!TERMS[i][0] || !TERMS[i][1]) return `Term ${i + 1} needs both dates`; if (TERMS[i][1] <= TERMS[i][0]) return `Term ${i + 1} ends before it starts`; if (i && TERMS[i][0] <= TERMS[i - 1][1]) return `Term ${i + 1} starts before term ${i} ends`; } return ''; };
+const SUM = { dates: () => wrong() || `${day(TERMS[0][0])} to ${day(TERMS[3][1])}, 4 terms`, classes: () => { const c = CLS.filter((x) => x.on); return c.length ? `${c.map((x) => x.to).join(', ')}${tasks ? ', with last year’s tasks' : ', without tasks'}` : 'No classes are copied'; }, kids: () => `${num('up')} go up, ${many(num('stay'), 'stays', 'stay')}, ${many(num('leave'), 'leaves', 'leave')}${num('') ? `. ${num('')} to decide` : ''}`, old: () => 'Closed for changes. Everybody can still read and print it' };
+const HEAD = { dates: 'Dates and terms', classes: 'Classes to copy', kids: 'Students', old: 'School year 2026' }, bad = (k) => k === 'dates' ? wrong() : k === 'kids' ? num('') : '';
+const BODY = {
+  dates: () => `<div>${TERMS.map((t, i) => `<div class="row term"><b>Term ${i + 1}</b>${[0, 1].map((j) => `<div class="ui-control" data-ui-date data-t="${i}:${j}"><input class="ui-input" aria-label="Term ${i + 1} ${j ? 'ends' : 'starts'}" data-value="${t[j]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>`).join('')}</div>`).join('')}</div>`,
+  classes: () => `<div>${CLS.map((c, i) => `<div class="row cls"><label class="ui-choice"><input class="ui-check" type="checkbox" data-c="${i}"${c.on ? ' checked' : ''}><span class="ui-choice__text"><span>${c.from} becomes <b>${c.to}</b></span><span class="ui-small ui-muted">Starts without students</span></span></label><span class="ui-select"><select data-w="${i}" aria-label="Teacher of ${c.to}">${WHO.map((w) => `<option${w === c.who ? ' selected' : ''}>${w}</option>`).join('')}</select></span></div>`).join('')}</div><label class="ui-choice"><input class="ui-check" type="checkbox" id="tasks"${tasks ? ' checked' : ''}><span class="ui-choice__text"><span>Copy the tasks and tests too</span><span class="ui-small ui-muted">Without marks. Their dates are empty until the teacher sets them.</span></span></label>`,
+  kids: () => { const T = [['ask', 'To decide', KIDS.filter((k) => k.ask)], ['up', 'Go up', KIDS.filter((k) => k.go === 'up')], ['stay', 'Stay', KIDS.filter((k) => k.go === 'stay')], ['leave', 'Leave', KIDS.filter((k) => k.go === 'leave')]].filter((t) => t[0] !== 'ask' || t[2].length); if (!T.some((t) => t[0] === tab)) tab = 'up'; const l = T.find((t) => t[0] === tab)[2];
+    return `<div class="ui-figs" role="tablist" aria-label="Students">${T.map(([v, n, x]) => `<button class="ui-fig" role="tab" aria-controls="kl" data-value="${v}" aria-selected="${v === tab}"><b>${v === 'ask' ? num('') : x.length}</b><span>${n}</span></button>`).join('')}</div><div id="kl">${l.length ? l.map(kid).join('') : '<p class="quiet">Nobody</p>'}</div>`; },
+  old: () => '<p class="ui-small">Marks, notes and attendance of 2026 stay as they are. A principal can open the year again for a correction, and that is written down.</p>' };
+const kid = (k) => `<div class="row kid" data-k="${k.id}"><span><b>${esc(k.name)}</b><small class="${k.go ? '' : 'warn'}">${k.note || 'Class ' + k.room}</small></span><span class="to">${k.go === 'leave' ? '<span class="ui-muted">Leaves</span>' : k.go ? `${k.room} ${k.go === 'stay' ? 'again' : '→ <b>' + to(k) + '</b>'}` : `${k.room} → ?`}</span><span class="ui-segment" role="group" aria-label="${esc(k.name)}">${[['up', 'Goes up'], ['stay', 'Stays'], ['leave', 'Leaves']].map(([v, n]) => `<button data-value="${v}" aria-pressed="${k.go === v}">${n}</button>`).join('')}</span></div>`;
+function heads() { Object.keys(HEAD).forEach((k) => { const b = $('parts').querySelector(`[data-p="${k}"]`), w = bad(k); b.querySelector('small').textContent = SUM[k](); b.querySelector('small').className = w ? 'warn' : ''; b.firstElementChild.outerHTML = `<span class="${w ? 'todo' : k === 'old' ? 'ui-muted' : 'ok'}">${ui.icon(k === 'old' ? 'lock' : w ? 'alert' : 'check')}</span>`; });
+  const n = num(''), w = wrong(); $('start').disabled = !!(n || w); $('say').textContent = w || (n ? `Decide on ${many(n, 'student', 'students')} first.` : 'Ready. You can undo the start for 7 days, until the first mark is entered.'); }
+function draw() { $('parts').innerHTML = Object.keys(HEAD).map((k) => `<section class="part"><h2 style="margin:0;font:inherit"><button class="hd" type="button" data-p="${k}" aria-expanded="${open === k}" aria-controls="b-${k}"><span></span><span><b>${HEAD[k]}</b><small></small></span>${ui.icon('chevron-down', 'sm')}</button></h2><div class="bd" id="b-${k}"${open === k ? '' : ' hidden'}>${open === k ? BODY[k]() : ''}</div></section>`).join(''); heads(); }
+$('parts').addEventListener('click', (e) => { const b = e.target.closest('.hd'); if (b) { open = open === b.dataset.p ? '' : b.dataset.p; draw(); $('parts').querySelector(`[data-p="${b.dataset.p}"]`).focus(); } });
+$('parts').addEventListener('ui:change', (e) => { const r = e.target.closest('[data-k]'), t = e.target.closest('[data-t]'); if (r) { const k = KIDS[+r.dataset.k], was = k.go; k.go = e.detail.value; if (was === k.go) return; const v = k.go; r.outerHTML = kid(k); $('parts').querySelector(`[data-k="${k.id}"] [data-value="${v}"]`).focus(); figs(); heads(); ui.say(`${k.name}: ${v === 'up' ? 'goes up to ' + to(k) : v === 'stay' ? 'stays in ' + k.room : 'leaves'}`); }
+  else if (t) { const [i, j] = t.dataset.t.split(':'); TERMS[i][j] = e.detail.bad ? '' : e.detail.value; heads(); } else if (e.target.closest('.ui-figs') && e.detail.value !== tab) { tab = e.detail.value; const l = KIDS.filter((k) => tab === 'ask' ? k.ask : k.go === tab); $('kl').innerHTML = l.map(kid).join('') || '<p class="quiet">Nobody</p>'; } });
+const figs = () => $('parts').querySelectorAll('.ui-fig').forEach((f) => { f.firstChild.textContent = num(f.dataset.value === 'ask' ? '' : f.dataset.value); });
+$('parts').addEventListener('change', (e) => { const d = e.target.dataset; if (d.c) CLS[d.c].on = e.target.checked; else if (d.w) CLS[d.w].who = e.target.value; else if (e.target.id === 'tasks') tasks = e.target.checked; heads(); });
+$('start').onclick = () => { $('sure-b').innerHTML = [['Dates', SUM.dates()], ['Classes', SUM.classes()], ['Students', SUM.kids()], ['2026', 'Closed for changes']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); ui.open('sure'); };
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'go') { run('2027'); $('run').querySelector('h1').focus(); } });
+function run(y) { $('set').hidden = true; $('run').hidden = false; const old = y === '2026', l = (c) => KIDS.filter((k) => old ? k.room === c.from : to(k) === c.to || (k.go === 'stay' && 0));
+  const rows = (old ? CLS.map((c) => [c.from, KIDS.filter((k) => k.room === c.from).length, c.who === 'x' ? '' : c.who]) : [...CLS.filter((c) => c.on).map((c) => [c.to, l(c).length, c.who]), ...[...new Set(KIDS.filter((k) => k.go === 'stay').map((k) => k.room))].map((r) => [r, KIDS.filter((k) => k.go === 'stay' && k.room === r).length, 'New class, teacher missing'])]);
+  $('run').innerHTML = `<header class="ui-spread"><div class="ui-row"><h1 class="h1" tabindex="-1">Classes ${y}</h1><span class="ui-segment" role="group" aria-label="School year" id="yr"><button data-value="2026" aria-pressed="${old}">2026</button><button data-value="2027" aria-pressed="${!old}">2027</button></span></div></header>${old ? `<div class="old">${ui.icon('lock')}<p>2026 is closed. You can read and print it.</p><button class="ui-btn ui-btn--sm" id="pr">Print</button></div>` : `<div class="old">${ui.icon('check-circle')}<p>2027 is open for the whole school since today. ${many(num('leave'), 'student has', 'students have')} the state Left.</p><button class="ui-btn ui-btn--sm" id="un">Undo the start</button></div>`}<ul class="ui-list ui-list--flush">${rows.map((r) => `<li class="ui-list__row"><span class="ui-two"><span>${r[0]}</span><small>${r[2]}</small></span><span class="ui-list__end">${many(r[1], 'student', 'students')}</span></li>`).join('')}</ul>`;
+  $('yr').addEventListener('ui:change', (e) => { run(e.detail.value); $('yr').querySelector('[aria-pressed="true"]').focus(); }); if ($('pr')) $('pr').onclick = () => print(); if ($('un')) $('un').onclick = () => { $('run').hidden = true; $('set').hidden = false; draw(); $('start').focus(); ui.toast('2026 is open again. Your settings for 2027 are kept.'); }; }
+draw(); if (ST === 'started') run('2027'); if (ST === 'old-year') run('2026');
+</script>
+</body>
+</html>

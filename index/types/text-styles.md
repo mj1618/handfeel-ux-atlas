@@ -4,7 +4,7 @@
 Make written text easy to scan and easy to read.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 81 of 100, which is how likely a normal product needs this. Also called: typography, type scale, text, paragraph, heading, body text, prose, rich text styles, bulleted list, numbered list, checklist, icon list, highlight, mark, byline, metadata line, details line, truncate, ellipsis, line clamp, read more.
+8 options, most useful first. Usefulness 81 of 100, which is how likely a normal product needs this. Also called: typography, type scale, text, paragraph, heading, body text, prose, rich text styles, bulleted list, numbered list, checklist, icon list, highlight, mark, byline, metadata line, details line, truncate, ellipsis, line clamp, read more, marquee text, scrolling text, scrolling ticker text, text that scrolls on hover, overflow marquee, auto-scroll label, long title.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look for one word, or want to come back to a sentence: **Highlighted text** (`highlighted-text`). The eye goes straight to the mark, without reading the rest.
 - If an article, file or call needs its author, date and size: **Byline and details line** (`byline-and-details-line`). One quiet line holds the facts and gives up the least important first.
 - If text of any length has to fit a row, a card or a column: **Truncated text** (`truncated-text`). Rows stay equal, and the rest is one press away.
+- If a long title has one narrow line, nothing may cover its neighbours, and people point at it or choose it: **Text that slides to show the rest (marquee on hover)** (`text-that-slides`). The line keeps its place and its height, and the end can be read without opening anything.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Long reading text | Reading through | 18 px, lines 32 px | 300 words and more | A writer | Lines too long |
 | Rich text styles for editor content | Reading and scanning | 16 px | Any | Customers and colleagues | Tags nobody thought of |
 | Highlighted text | Jumping to a word | As the text around | Any | Search, or the reader | Too much is marked |
+| Text that slides to show the rest (marquee on hover) | A glance, then wait | As the text around | 40 to 120 letters | Anybody | Slow to read, if very long |
 
 ## Options
 
@@ -66,6 +68,11 @@ One container that makes plain HTML from an editor look right, without classes. 
 Marks the words that match a search, or what a reader selected to keep. Best for: Search results, long documents, study and research, reviews. Avoid when: You only want to stress a word while writing: use bold.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/highlighted-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/highlighted-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/highlighted-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/highlighted-text.html)
 
+### 8. Text that slides to show the rest (marquee on hover) (`text-that-slides`)
+
+A cut line slides once to its end when you point at it, then goes back. Short lines stay still. Best for: Titles of songs, recordings, files and tabs, and menus on a television. Avoid when: People compare the ends of several lines, or the text is longer than about 120 letters. Then wrap it or open it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/text-that-slides.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/text-that-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/previews/text-that-slides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/text-styles/text-that-slides.html)
+
 ## Pitfalls
 
 - Grey text that is too light to read
@@ -78,6 +85,7 @@ Marks the words that match a search, or what a reader selected to keep. Best for
 - Two files whose names are cut to the same words
 - Show more when only two words are missing
 - A highlight in the colour of an error
+- Text that slides by itself all the time, in every row: nobody can read the page beside it
 
 ## Often used with it
 

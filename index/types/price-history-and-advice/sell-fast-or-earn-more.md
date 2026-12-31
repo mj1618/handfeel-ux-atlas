@@ -3,7 +3,7 @@
 
 Choose between a lower price that sells in days and a higher one that takes weeks.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sell now and then and have no price in mind: phones, clothes, furniture, cars
@@ -80,4 +80,4 @@ The cards stand under each other with smaller figures, so both and the button fi
 - [Price slider with time to sell](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/price-slider-with-time-to-sell.md): Drag the price and see how fast it would sell and what you would receive.
 - [Suggested price range for sellers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/suggested-price-range.md): Type your price and a marker shows where it lies among what others really got.
 - [Trade-in estimator with condition questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/condition-questions.md) in Trade-in and rental: Pick your model, answer two plain questions, and the price is there.
-- [Falling price auction](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/falling-price.md) in Subscribe, offer, bid, name a price and ask on a product: The price starts high and drops every few seconds. The first person to press buys.
+- [Falling price auction](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/falling-price.md) in Subscribe, sample, offer, bid, name a price and ask: The price starts high and drops every few seconds. The first person to press buys.

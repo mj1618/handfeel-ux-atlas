@@ -3,7 +3,7 @@
 
 A sheet of paper under one bar with every tool, and a list of contents at the left.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor.

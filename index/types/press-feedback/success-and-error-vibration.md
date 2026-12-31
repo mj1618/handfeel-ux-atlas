@@ -3,7 +3,7 @@
 
 Two light taps for done, three hard ones for failed, one long buzz for careful.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, scans, check-ins and deliveries on a phone
@@ -78,4 +78,5 @@ The pattern and its name stand side by side, the button over the full width belo
 - [Basic toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
 - [Urgent announcement (alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/urgent-announcement.md) in Text for screen readers: Cuts the reader off in the middle of a sentence and says the message at once.
 - [Vibration tick at each step](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/vibration-tick-at-each-step.md): A short tick for every step under your thumb, and a longer buzz at the end.
+- Alternative to [Shakes when the answer is wrong (error shake)](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/shakes-when-refused.md): The code field shakes once, empties itself and says in words why it was refused.
 - Alternative to [Small sounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/small-sounds.md): A short sound for sent, failed and something new, always with a switch.

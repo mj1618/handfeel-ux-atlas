@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year sale: correct a sent email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the email itself: always light, like paper. The same in every option of this type */
+  .mail { --ink: var(--text); --page: var(--surface); container-type: inline-size; max-width: 600px; width: 100%; padding: 0; overflow: hidden; font-size: 16px; line-height: 25px; overflow-wrap: anywhere; }
+  .mail__in { background: var(--surface); color: var(--text); } .mail__in.is-dark { color-scheme: dark; --surface: var(--ink); --text: var(--page); --text-muted: color-mix(in oklab, var(--page) 72%, var(--ink)); --line: color-mix(in oklab, var(--page) 20%, var(--ink)); --surface-2: color-mix(in oklab, var(--page) 12%, var(--ink)); }
+  .mb { position: relative; padding: 10px 40px; } .mb > * { margin: 0; }
+  .mb--logo { padding: 26px 40px 18px; font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; text-align: center; }
+  .mb--picture { padding: 0; } .mb--picture > svg { display: block; width: 100%; height: auto; }
+  .mb--heading { padding-top: 28px; } .mb--heading > div { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .mb--button { padding-block: 16px; } .mb.is-center { text-align: center; }
+  .mail__btn { display: inline-block; padding: 11px 24px; border-radius: 6px; background: var(--text); color: var(--surface); font-weight: 600; text-decoration: none; }
+  .goods { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; padding-block: 12px; } .goods > div > svg { display: block; width: 100%; height: auto; border-radius: 4px; } .goods > div:not(.tools) { min-width: 0; font-size: 14px; line-height: 20px; } .goods b { display: block; margin-top: 8px; font-weight: 600; } .goods s { color: var(--text-muted); }
+  .mb hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+  .mb--footer { margin-top: 20px; padding-block: 20px 26px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--text-muted); text-align: center; } .mb--footer u { color: var(--text); }
+  .nopic { display: grid; place-items: center; min-height: 72px; padding: 14px; border: 1px solid var(--line-field); background: var(--surface-2); color: var(--text); font-size: 14px; line-height: 20px; text-align: center; }
+  @container (max-width: 460px) { .mb { padding-inline: 22px; } .mb--picture { padding: 0; } .mb--heading > div { font-size: 24px; line-height: 30px; } .goods { grid-template-columns: minmax(0, 1fr); gap: 14px; } .goods > div:not(.tools) { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; align-content: center; } .goods > div > svg, .goods .nopic { grid-row: 1 / span 2; } .goods b { margin: 0; align-self: end; } }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 16%, var(--page)); } .p-floor { fill: color-mix(in oklab, var(--c2) 26%, var(--page)); } .p-wood { fill: color-mix(in oklab, var(--c2) 58%, var(--page)); } .p-dark { fill: color-mix(in oklab, var(--ink) 88%, var(--page)); } .p-light { fill: var(--page); } .p-sea { fill: color-mix(in oklab, var(--c1) 62%, var(--page)); } .p-pale { fill: color-mix(in oklab, var(--c1) 22%, var(--page)); } .p-sun { fill: color-mix(in oklab, var(--c4) 58%, var(--page)); } .p-leaf { fill: color-mix(in oklab, var(--c6) 70%, var(--page)); } .p-rose { fill: color-mix(in oklab, var(--c5) 40%, var(--page)); }
+  .p-stem { fill: none; stroke: color-mix(in oklab, var(--c6) 70%, color-mix(in oklab, var(--ink) 88%, var(--page))); stroke-width: 3; stroke-linecap: round; }
+  .fix { max-width: 1160px; margin-inline: auto; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; align-items: start; }
+  .fix h2, .fix h3, .fix p { margin: 0; } .left { display: grid; gap: 28px; min-width: 0; }
+  .wrong { display: grid; gap: 14px; } .wrong h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .wrong .ui-segment { justify-self: start; max-width: 100%; }
+  .reach { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block: 1px solid var(--line); } .reach > div { padding: 12px 12px 12px 0; } .reach > div + div { padding-left: 16px; border-left: 1px solid var(--line); } .reach dt { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .reach dd { margin: 0; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .reach .is-hit dd { color: var(--bad); }
+  .step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 14px; } .step > i, .step > svg { width: 28px; height: 28px; } .step__n { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line-press); border-radius: 50%; font-weight: var(--fw-strong); font-size: var(--fs-13); } .step__n.is-done { border-color: var(--good); color: var(--good); } .step__b { display: grid; gap: 14px; min-width: 0; } .step h3 { font-size: var(--fs-16); line-height: 28px; }
+  .mend { display: flex; gap: 8px; align-items: flex-start; } .mend .ui-field { flex: 1; min-width: 0; } .mend > .ui-btn { margin-top: 24px; }
+  .look { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); } .look__h { padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); display: grid; gap: 10px; } .look__h .ui-segment { justify-self: start; } .look__m { height: 560px; overflow: auto; padding: 16px; } .subj { padding-inline: 4px; overflow-wrap: anywhere; } .subj small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .is-bad-spot { outline: 3px solid var(--bad); outline-offset: 4px; border-radius: 4px; } .is-good-spot { outline: 3px solid var(--good); outline-offset: 4px; border-radius: 4px; }
+  .end { display: grid; gap: 16px; justify-items: start; } .end:focus { outline: 0; } .end .ui-dl { width: 100%; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; } .reach { grid-template-columns: 1fr 1fr; } .reach > div:nth-child(3) { border-left: 0; padding-left: 0; } .reach > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .look { position: static; } .look__m { height: 420px; } }
+  @media (max-width: 520px) { .wrong .ui-segment { display: grid; grid-auto-flow: row; justify-self: stretch; } .mend { display: grid; } .mend > .ui-btn { width: 100%; margin: 0; } .step { gap: 4px 10px; } }
+</style>
+</head>
+<body>
+<main class="ui-page fix">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#campaigns">Campaigns</a></li></ol></nav><div class="ui-pagehead__title"><h1>New Year sale</h1><span class="ui-badge">Sent</span></div><p class="ui-pagehead__lead">Sent today at 9:00 am. It is now 9:42 am.</p></header>
+  <div class="cols">
+    <div class="left" id="left">
+      <section class="wrong"><h2 id="w-t">What is wrong in it?</h2>
+        <span class="ui-segment" role="group" aria-labelledby="w-t" id="kind"><button data-value="link" aria-pressed="true">A link</button><button data-value="price" aria-pressed="false">A price or date</button><button data-value="typo" aria-pressed="false">A typing mistake</button></span>
+        <p id="what"></p><dl class="reach" id="reach"></dl></section>
+      <section class="step" id="s1"></section>
+      <section class="step" id="s2"></section>
+    </div>
+    <section class="end" id="end" hidden tabindex="-1"></section>
+    <section class="look" aria-label="The email"><div class="look__h"><span class="ui-segment" role="group" aria-label="Which email" id="which"><button data-value="old" aria-pressed="true">What went out</button><button data-value="new" aria-pressed="false">Second email</button></span><p class="subj"><small>Subject</small><span id="subj"></span></p></div><div class="look__m" tabindex="0" role="region" aria-label="Email preview" id="look"><div class="ui-paper mail"><div class="mail__in" id="letter"></div></div></div></section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, num = (n) => n.toLocaleString('en-AU');
+  /* ---- the email: blocks and pictures ---- */
+  const leaf = (x, y, r) => `<ellipse class="p-leaf" cx="${x}" cy="${y}" rx="15" ry="6.5" transform="rotate(${r} ${x} ${y})"/>`;
+  const PIC = {
+    room: `<rect class="p-wall" width="600" height="270"/><rect class="p-floor" y="222" width="600" height="48"/>
+      <rect class="p-light" x="56" y="36" width="126" height="126" rx="3"/><rect class="p-pale" x="64" y="44" width="52" height="110"/><rect class="p-pale" x="122" y="44" width="52" height="110"/><circle class="p-sun" cx="146" cy="78" r="13"/>
+      <path class="p-light" d="M420 96l-46 126h178l-46-126z" opacity=".55"/><path class="p-sun" d="M432 44h62l24 54H408z"/><rect class="p-dark" x="460" y="98" width="6" height="72"/><rect class="p-dark" x="440" y="168" width="46" height="6" rx="3"/>
+      <rect class="p-wood" x="216" y="174" width="330" height="12" rx="3"/><path class="p-wood" d="M238 186h12l-5 66h-7zM512 186h12v66h-7z"/>
+      <path class="p-stem" d="M296 128c-2-30-10-48-24-66M296 128c2-34 10-50 22-62M296 128c0-26 0-50-2-76"/>${leaf(270, 58, 52)}${leaf(281, 82, 28)}${leaf(320, 62, -44)}${leaf(311, 88, -22)}${leaf(294, 46, 88)}
+      <path class="p-sea" d="M282 122h28c0 14 14 18 14 34 0 12-8 18-14 18h-28c-6 0-14-6-14-18 0-16 14-20 14-34z"/>
+      <path class="p-rose" d="M348 154h52c0 12-10 20-18 20h-16c-8 0-18-8-18-20z"/><path class="p-light" d="M354 142h40c0 6-3 12-6 12h-28c-3 0-6-6-6-12z"/>
+      <path class="p-pale" d="M80 214h112c10 0 14 6 14 14v18H66v-18c0-8 4-14 14-14z"/><path class="p-sea" d="M76 190h120c6 0 8 4 8 10v14H68v-14c0-6 2-10 8-10z"/>`,
+    lamp: '<rect class="p-wall" width="180" height="150"/><path class="p-sun" d="M66 28h48l22 46H44z"/><rect class="p-dark" x="87" y="74" width="6" height="48"/><rect class="p-dark" x="66" y="120" width="48" height="7" rx="3"/>',
+    vase: `<rect class="p-pale" width="180" height="150"/><path class="p-stem" d="M90 72c-2-20-8-32-18-42M90 72c2-22 8-32 18-40"/>${leaf(72, 30, 50)}${leaf(80, 48, 24)}${leaf(110, 32, -46)}<path class="p-sea" d="M76 66h28c0 14 16 20 16 38 0 14-8 22-16 22H76c-8 0-16-8-16-22 0-18 16-24 16-38z"/>`,
+    throw: '<rect class="p-floor" width="180" height="150"/><path class="p-rose" d="M38 60h104c6 0 10 4 10 10v44c0 6-4 10-10 10H38c-6 0-10-4-10-10V70c0-6 4-10 10-10z"/><path class="p-light" d="M28 78h124v7H28zM28 94h124v7H28z"/><path class="p-wood" d="M44 44h92c5 0 8 3 8 8v8H36v-8c0-5 3-8 8-8z"/>',
+  };
+  const pic = (k, alt, off, w = 180, h = 150) => (off ? `<span class="nopic">${alt ? ui.escape(alt) : 'Empty space: this picture has no description'}</span>` : `<svg viewBox="0 0 ${w} ${h}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${PIC[k]}</svg>`);
+  const GOODS = [['lamp', 'Alba table lamp', '$89.00', '$71.20'], ['vase', 'Tide stoneware vase', '$54.00', '$43.20'], ['throw', 'Merino throw, rose stripe', '$160.00', '$128.00']];
+  const TOKEN = '<span class="tok" contenteditable="false">First name</span>';
+  const named = (html, who) => (who == null ? html : html.replace(/<span class="tok"[^>]*>First name<\/span>/g, ui.escape(who)));
+  const SALE = () => [
+    { t: 'logo' }, { t: 'picture', k: 'room', alt: 'A table with a lamp, a blue vase and two bowls', link: 'marlowhome.example/sale' },
+    { t: 'heading', html: '20% off everything until Sunday 10 January' },
+    { t: 'text', html: `Hi ${TOKEN},<br><br>A new year, and a good moment for the lamp you have been thinking about. The price in the basket is already the lower one, so there is no code to type.` },
+    { t: 'button', label: 'Shop the sale', link: 'marlowhome.example/sale', center: false },
+    { t: 'products', n: 3 }, { t: 'text', html: 'Delivery is free over $75. You can send things back until the end of January.' }, { t: 'footer' }];
+  const block = (b, v = {}) => ({
+    logo: () => '<div>Marlow Home</div>', picture: () => pic(b.k, b.alt, v.nopics, 600, 270),
+    heading: () => `<div>${named(b.html, v.who)}</div>`, text: () => `<div>${named(b.html, v.who)}</div>`,
+    button: () => `<span class="mail__btn">${ui.escape(b.label || 'Button')}</span>`, divider: () => '<hr>', space: () => `<div style="height:${b.h || 24}px"></div>`,
+    products: () => GOODS.slice(0, b.n).map(([k, n, was, now]) => `<div>${pic(k, n, v.nopics)}<b>${n}</b><span><s>${was}</s> ${now}</span></div>`).join(''),
+    footer: () => '<div>Marlow Home, 14 Quarry Lane, Fitzroy VIC 3065<br>You get this because you joined our newsletter.<br><u>Unsubscribe</u> &nbsp; <u>Choose what you get</u></div>',
+  })[b.t]();
+  const cls = (b) => `mb mb--${b.t}${b.center ? ' is-center' : ''}${b.t === 'products' ? ' goods' : ''}`;
+  const letter = (blocks, v = {}) => blocks.map((b) => `<div class="${cls(b)}"${b.t === 'products' ? ` style="--n:${b.n}"` : ''}>${block(b, v)}</div>`).join('');
+  /* ---- this option ---- */
+  const GOT = 2837, OPENED = 612, PRESSED = 184, BAD = 'marlowhome.example/slae', PAGES = ['marlowhome.example', 'marlowhome.example/sale', 'marlowhome.example/lamps'];
+  const people = (n) => `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+  const KIND = {
+    link: { what: `The button “Shop the sale” opens <b>${BAD}</b>. That page does not exist.`, hit: [PRESSED, 'pressed the broken link'],
+      subject: 'The link to our sale works now', words: 'The button in our email this morning went to a page that does not exist. That was our mistake. This one works:', head: 'This link works', button: 'Shop the sale' },
+    price: { what: 'The email says <b>20% off everything</b>. The shop takes off 15%.', hit: [57, 'went to the basket'],
+      subject: 'Correction: our sale is 15% off, not 20%', words: 'Our email this morning said 20% off. The right figure is 15%. We are sorry for the mix-up. If you ordered today, you still get your 20%.', head: '15% off everything until Sunday 10 January', button: 'Shop the sale' },
+    typo: { what: 'The email says <b>“Delivry is free over $75”</b>. Everybody understands it.', hit: [0, 'wrote to us about it'],
+      subject: 'Delivery is free over $75', words: 'Our email this morning had a typing mistake in it. Delivery is free over $75.', head: 'A small correction', button: 'Shop the sale' },
+  };
+  const fresh = () => ({ done: false, who: null, view: null, subject: null, words: null }); let kind = 'link', S = fresh(), locked = ui.state === 'cannot-mend', going = 0, timer = 0, address = BAD;
+  /* who should hear of it: follows from whether the mistake is still there for people who open the mail later */
+  const best = () => (kind === 'typo' ? 'none' : kind === 'link' ? (S.done ? 'hit' : 'all') : S.done ? 'none' : 'all');
+  const who = () => S.who ?? best(), k = () => KIND[kind], view = () => S.view ?? (who() === 'none' ? 'old' : 'new');
+  const COUNT = () => ({ hit: k().hit[0], opened: OPENED, all: GOT, none: 0 }), subject = () => S.subject ?? k().subject, words = () => S.words ?? k().words;
+  const WHY = () => ({ link: S.done ? 'The others get the right page when they press.' : 'The link is still broken for everybody who opens the email later.', price: S.done ? 'The email is right now. Nobody needs to know.' : 'Whoever opens it later reads 20% as well.', typo: 'A second email would bother more people than the mistake.' })[kind];
+
+  function first() {
+    const n = S.done ? `<span class="step__n is-done">${icon('check', 'sm')}</span>` : '<span class="step__n">1</span>'; let t, b;
+    if (kind === 'link') {
+      t = 'Mend the link in the emails already sent';
+      b = locked ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This link cannot be mended</p><p>The email went out without counting presses, so the address is written into every copy. A page at ${BAD} that leads to the sale would help too.</p></div></div>`
+        : S.done ? `<p>Mended at 9:43 am. Everybody who presses it from now on lands on <b>${esc(address)}</b>.</p><div><button class="ui-btn ui-btn--sm" data-do="again">Change it again</button></div>`
+        : `<p class="ui-muted">Every press passes through our server, so we can send people somewhere else. The words of the email stay as they are.</p><div class="mend"><div class="ui-field"><label class="ui-label" for="to">Right address</label><input class="ui-input" id="to" value="${esc(address)}" autocomplete="off" spellcheck="false" inputmode="url" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden>${icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="mend">Mend the link</button></div>`;
+    } else if (kind === 'price') { t = 'Make it true'; b = S.done ? '<p>The shop takes off 20% since 9:43 am. The 57 people who saw 15% in the basket get the lower price too.</p><div><button class="ui-btn ui-btn--sm" data-do="again">Take it back to 15%</button></div>' : '<p class="ui-muted">The words in sent emails cannot be changed, but the shop can. This is often cheaper than disappointing people.</p><div><button class="ui-btn ui-btn--primary" data-do="true">Take off 20% in the shop</button></div>'; }
+    else { t = 'Correct it where it can still be changed'; b = S.done ? '<p>Corrected in the web version and in the template.</p>' : '<p class="ui-muted">The words in sent emails stay. The web version and the template for next time can be corrected.</p><div><button class="ui-btn" data-do="true">Correct both</button></div>'; }
+    $('#s1').innerHTML = `${n}<div class="step__b"><h3>${t}</h3>${b}</div>`;
+  }
+  function second() {
+    const c = COUNT(), w = who(), opt = (id, l) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${id}"${w === id ? ' checked' : ''}><span class="ui-choice__text"><span>${l}${best() === id ? ' <span class="ui-badge ui-badge--outline">Suggested</span>' : ''}</span>${best() === id ? `<span class="ui-small ui-muted">${WHY()}</span>` : ''}</span></label>`;
+    const main = locked || S.done || kind === 'typo' || S.who;
+    $('#s2').innerHTML = `<span class="step__n">2</span><div class="step__b"><h3 id="s2-t">Write to people again?</h3><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="s2-t">${c.hit ? opt('hit', `The ${num(c.hit)} who ${k().hit[1]}`) : ''}${opt('opened', `The ${num(OPENED)} who opened it`)}${opt('all', `All ${num(GOT)} who got it`)}${opt('none', 'Nobody, leave it')}</div>
+      <div class="ui-stack" id="write"${w === 'none' ? ' hidden' : ''}><div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" value="${esc(subject())}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="msg">First lines</label><textarea class="ui-textarea" id="msg" rows="4" aria-describedby="msg-h">${esc(words())}</textarea><p class="ui-help" id="msg-h">Say what was wrong and what is right. One sorry is enough.</p></div></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ${main ? 'ui-btn--primary' : ''}" data-do="send">${w === 'none' ? 'Leave it and close' : `Send to ${people(c[w])}`}</button><button class="ui-btn ui-btn--ghost" data-do="test"${w === 'none' ? ' hidden' : ''}>Send me a test</button></div></div>`;
+  }
+  function mail() {
+    const v = view(), b = SALE(), html = (x) => letter([x], { who: 'Hannah' }); $$('#which button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === v)); $('#which button[data-value="new"]').disabled = who() === 'none'; $('#subj').textContent = v === 'new' ? subject() : 'New Year sale: 20% off everything';
+    if (v === 'new') { $('#letter').innerHTML = `${html({ t: 'logo' })}<div class="mb mb--heading"><div>${k().head}</div></div><div class="mb"><div id="p-words">Hi Hannah,<br><br>${esc(words()).replace(/\n/g, '<br>')}</div></div>${html({ t: 'button', label: k().button })}${html({ t: 'footer' })}`; return; }
+    $('#letter').innerHTML = letter(b, { who: 'Hannah' }); const spot = S.done && kind !== 'typo' ? 'is-good-spot' : 'is-bad-spot', el = kind === 'link' ? $('#letter .mail__btn') : kind === 'price' ? $('#letter .mb--heading > div') : $$('#letter .mb--text > div').at(-1);
+    if (kind === 'typo') el.innerHTML = 'Delivry is free over $75. You can send things back until the end of January.'; el.classList.add(spot); const box = $('#look'); box.scrollTop = 0; box.scrollTop = el.getBoundingClientRect().top - box.getBoundingClientRect().top - 300;
+  }
+  function draw() {
+    $('#what').innerHTML = k().what; $$('#kind button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === kind));
+    $('#reach').innerHTML = [[num(GOT), 'Got it'], [num(OPENED), 'Opened it'], [num(k().hit[0]), k().hit[1][0].toUpperCase() + k().hit[1].slice(1), k().hit[0] ? 'is-hit' : ''], [num(GOT - OPENED), 'Not opened yet']].map(([n, t, c]) => `<div class="${c ?? ''}"><dt>${t}</dt><dd>${n}</dd></div>`).join('');
+    first(); second(); mail();
+  }
+  function finish(mode) {
+    const w = who(), n = COUNT()[w]; $('#left').hidden = true; const e = $('#end'); e.hidden = false; $('#which').hidden = true;
+    const fixed = kind === 'link' ? (S.done ? `Mended, goes to ${esc(address)}` : 'Still broken') : kind === 'price' ? (S.done ? 'The shop takes off 20%' : 'The shop takes off 15%') : S.done ? 'Corrected in the web version' : 'Left as it is';
+    e.innerHTML = mode === 'going' ? `<h2 class="ui-title">Goes to ${people(n)} in <span id="sec">${going}</span> seconds</h2><p class="ui-muted">After that it cannot be called back.</p><button class="ui-btn ui-btn--danger ui-btn--lg" data-do="stop">Stop</button>`
+      : `<h2 class="ui-title">${w === 'none' ? 'Closed. Nobody gets a second email' : `Sent to ${people(n)}`}</h2><dl class="ui-dl ui-dl--rows"><div><dt>What was wrong</dt><dd>${{ link: 'One link', price: 'The price', typo: 'A typing mistake' }[kind]}</dd></div><div><dt>Now</dt><dd>${fixed}</dd></div>${w === 'none' ? '' : `<div><dt>Second email</dt><dd>${esc(subject())}</dd></div><div><dt>Not written to</dt><dd class="ui-num">${num(GOT - n)}</dd></div>`}</dl><p class="ui-muted">Both emails stand together in the report, so the figures of the sale stay right.</p><button class="ui-btn" data-do="back">Open it again</button>`;
+    S.view = w === 'none' ? 'old' : 'new'; mail(); e.focus({ preventScroll: true }); ui.settle(e);
+  }
+  const back = () => { clearInterval(timer); $('#end').hidden = true; $('#left').hidden = false; $('#which').hidden = false; S.view = null; draw(); };
+  const fail = (t) => { const i = $('#to'), e = $('#to-e'); e.hidden = false; $('span', e).textContent = t; i.setAttribute('aria-invalid', 'true'); i.focus(); };
+  const DO = {
+    mend(b) {
+      const v = $('#to').value.trim().replace(/^https?:\/\//, '').replace(/\/$/, ''); if (!v) return fail('Write the right address');
+      b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!b.isConnected) return; b.removeAttribute('aria-busy'); if (v === BAD) return fail('This is the broken address'); if (!PAGES.includes(v)) return fail(`${v} does not open either. Try marlowhome.example/sale`);
+        address = v; S.done = true; S.view = null; draw(); $('#s1 .ui-btn').focus(); ui.settle($('#s2')); ui.say('The link is mended'); }, 600);
+    },
+    again() { S.done = false; draw(); const i = $('#to'); if (i) { i.focus(); i.select(); } else $('#s1 .ui-btn').focus(); }, true() { S.done = true; draw(); ($('#s1 .ui-btn') ?? $('#s2 input:checked')).focus(); ui.say('Done'); },
+    send() { if (who() === 'none') return finish('sent'); if (!$('#sub').value.trim()) { $('#sub').setAttribute('aria-invalid', 'true'); return $('#sub').focus(); } going = 10; finish('going'); timer = setInterval(() => { if (hf.paused) return; going -= 1; if (going <= 0) { clearInterval(timer); finish('sent'); ui.say('Sent'); } else $('#sec').textContent = going; }, 1000); },
+    stop() { back(); ui.toast('Stopped. Nobody got it.', { kind: 'info' }); $('[data-do="send"]').focus(); }, back() { back(); $('#s2 input:checked').focus(); }, test: () => ui.toast('Test sent to priya@marlowhome.example', { kind: 'good' }),
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && b.getAttribute('aria-busy') !== 'true') DO[b.dataset.do](b); });
+  $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; S = fresh(); address = BAD; draw(); }); $('#which').addEventListener('ui:change', (e) => { S.view = e.detail.value; mail(); });
+  $('#s2').addEventListener('change', (e) => { if (e.target.name === 'who') { S.who = e.target.value; S.view = null; second(); mail(); $('#s2 input:checked').focus(); } });
+  $('#s2').addEventListener('input', (e) => { if (e.target.id === 'sub') { S.subject = e.target.value; e.target.removeAttribute('aria-invalid'); } else if (e.target.id === 'msg') S.words = e.target.value; else return; if (view() !== 'new') { S.view = 'new'; mail(); } else { $('#subj').textContent = subject(); $('#p-words').innerHTML = `Hi Hannah,<br><br>${esc(words()).replace(/\n/g, '<br>')}`; } });
+  $('#s1').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'to') { e.preventDefault(); $('[data-do="mend"]').click(); } });
+  const st = ui.state; if (st === 'mended' || st === 'sent') { S.done = true; address = 'marlowhome.example/sale'; } if (st === 'wrong-price') kind = 'price'; if (st === 'only-a-typo') kind = 'typo'; if (st === 'default') S.view = 'old';
+  draw(); if (st === 'sent') finish('sent');
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
  "name": "Steps inside an automation",
  "section": "projects",
  "job": "Add steps to an automation, and tell each one when to run, what to use and what to do if it fails.",
- "summary": "Add a step, branches, waiting, approval, values, the account it uses, failures, and turning one step off.",
- "usefulness": 31,
+ "summary": "Add a step, its data in and out, branches, loops, waiting, approval, values, accounts, failures, off switch.",
+ "usefulness": 32,
  "aka": [
   "if-else step",
   "condition branch",
@@ -39,7 +39,18 @@
   "skip a step",
   "credentials picker",
   "connected account",
-  "saved sign-ins"
+  "saved sign-ins",
+  "input and output panes",
+  "node input output",
+  "data mapping panel",
+  "data before and after",
+  "drag and drop mapping",
+  "loop step",
+  "for each",
+  "iteration",
+  "apply to each",
+  "loop over items",
+  "split in batches"
  ],
  "tags": [
   "workflow",
@@ -48,13 +59,20 @@
   "delay",
   "formula",
   "errors",
-  "accounts"
+  "accounts",
+  "data",
+  "loop"
  ],
  "decide": [
   {
    "if": "There are more kinds of steps than fit a short menu",
    "use": "find-and-place-a-step",
    "because": "People find a step by looking or by typing, and it lands where they want it."
+  },
+  {
+   "if": "People must see real data to fill in a step",
+   "use": "input-and-output-beside-the-step",
+   "because": "What comes in and what goes out stand on both sides of the settings."
   },
   {
    "if": "A flow splits two to four ways and people must see it at a glance",
@@ -70,6 +88,11 @@
    "if": "Several ways lead to the same steps, or one order may take more than one way",
    "use": "router-with-ports",
    "because": "A line can go to any step, and every match can run."
+  },
+  {
+   "if": "The same steps must run for every line, file or customer in a list",
+   "use": "do-the-same-for-each",
+   "because": "A frame shows what is repeated, and one failure does not stop the rest."
   },
   {
    "if": "The next step should come later, or when something happens",
@@ -192,6 +215,20 @@
     "Always for all runs",
     "High",
     "Good"
+   ],
+   "input-and-output-beside-the-step": [
+    "What goes in and comes out",
+    "Three panes side by side",
+    "One step at a time",
+    "High, with real data",
+    "Three tabs, press to add"
+   ],
+   "do-the-same-for-each": [
+    "How often",
+    "Frame, or a line back",
+    "A maximum you set",
+    "Medium: frame helps",
+    "Good"
    ]
   }
  },
@@ -203,7 +240,8 @@
   "Public holidays left out when counting working days",
   "The approval request by email, in chat or in the product",
   "Double braces, a hash or an equals sign to start an expression",
-  "Values grouped by the step they come from"
+  "Values grouped by the step they come from",
+  "Three panes over the canvas, or one pane at a time in a side panel"
  ],
  "pitfalls": [
   "No path for everything else. Without one, some records stop and nobody hears about it.",
@@ -216,7 +254,10 @@
   "Comparing with an exact text that people type in five ways. Offer the values as a list.",
   "A preview from one tidy example. Step through several records, one with an empty value.",
   "Trying again for ever, or trying a refused value again. Only repeat what may work the next time.",
-  "A step that is off and forgotten. Keep the number of steps that are off in sight."
+  "A step that is off and forgotten. Keep the number of steps that are off in sight.",
+  "Output that is older than the settings. Mark it as from before the change until the step has run again.",
+  "A loop without an upper limit. One wrong list sends 2,400 emails.",
+  "A loop where the tool already goes through all items by itself. Then the work is done several times."
  ],
  "usedIn": [
   "automation-builders",
@@ -231,7 +272,8 @@
   "approvals",
   "integrations",
   "launchers",
-  "canvas-editors"
+  "canvas-editors",
+  "code-blocks"
  ],
  "sources": [
   {
@@ -377,9 +419,171 @@
    "howUsed": "Test, reconnect, rename and see where a connection is used, without leaving the step.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Use the UI mapper",
+   "url": "https://docs.n8n.io/data/data-mapping/data-mapping-ui/",
+   "publisher": "n8n",
+   "howUsed": "Values are dragged from the input pane into a setting",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Work with data",
+   "url": "https://docs.n8n.io/data/",
+   "publisher": "n8n",
+   "howUsed": "The same data as schema, table or JSON",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Loop Over Items",
+   "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches/",
+   "publisher": "n8n",
+   "howUsed": "A loop output that goes back and a done output that goes on; when no loop is needed",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Iteration",
+   "url": "https://docs.dify.ai/en/guides/workflow/node/iteration",
+   "publisher": "Dify",
+   "howUsed": "One after another or up to 10 at once; stop, go on, or leave out failed items",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use the Apply to each action",
+   "url": "https://learn.microsoft.com/en-us/power-automate/apply-to-each",
+   "publisher": "Microsoft",
+   "howUsed": "Steps inside a frame that runs for each item of a list",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "input-and-output-beside-the-step",
+   "name": "Input and output beside the step",
+   "usefulness": 32,
+   "idea": "Data that comes in at the left, settings in the middle, the result at the right. Drag a value over.",
+   "bestFor": "Builders in which each step hands data to the next, used by people who want to see real values.",
+   "avoidWhen": "The step has one or two simple fields. A side panel with value chips is calmer.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember names of values",
+     "A mistake shows right after running this one step",
+     "Table, tree and fields suit different people"
+    ],
+    "costs": [
+     "Needs a wide screen",
+     "Needs real or sample data before it is useful",
+     "Three panes hide the flow while you work"
+    ]
+   },
+   "seenIn": [
+    "n8n (input pane, parameters, output pane; schema, table, JSON)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: name of the step, its place in the flow, and Run this step",
+     "Left, Input: which earlier step the data is from, which order of three, and the values",
+     "Middle, Settings: customer, amount, text, pay within. A value from the input is a chip; below it stands what it is for this order",
+     "Right, Output: what came out, or why nothing did",
+     "Both data panes switch between Fields, Table and Tree, each on its own"
+    ],
+    "flow": [
+     "Drag Order number into the text. It lands at the pointer as a chip",
+     "Or put the cursor into a field, then press the value",
+     "Check the line under the field: “Thank you for order #10482”",
+     "Press Run this step. After a moment the output is there",
+     "Step to the next order to see the same step with other data"
+    ],
+    "behaviour": [
+     "Pressing a value adds it to the field used last. Its name stands above the values, and the field has a coloured line",
+     "In Customer and Amount a value replaces what was there. In the text it is inserted at the cursor",
+     "Fields: one row per value. Table: one row per order, column heads are dragged. Tree: groups and lists that fold, for nested data",
+     "Changing the order changes all three panes together",
+     "A change after a run marks the output: From before your change",
+     "Running here is a trial: nothing is sent to anybody",
+     "A wrong kind of value fails with a sentence at the output and at the field: “The amount must be a number. It got “Hannah Whitlock””",
+     "Undo with the keyboard also takes back a dragged value"
+    ],
+    "states": [
+     "Default: fields, after a trial",
+     "As table: three orders in, three invoices out",
+     "As tree: with the order lines as a list",
+     "Not run yet",
+     "Changed since: the output is marked as old",
+     "Failed: the amount got a name"
+    ],
+    "keyboard": [
+     "Tab to a value, Enter adds it to the marked field",
+     "Command or Control and Enter: run the step",
+     "Backspace removes a chip",
+     "Arrow keys in the view switch"
+    ],
+    "phone": "Three tabs: Input, Settings, Output. Pressing a value adds it to the marked field, and a message leads there. Running opens Output.",
+    "a11y": [
+     "Dragging is never the only way",
+     "Fields are text boxes with a label, and with the resulting text as description",
+     "“Order number added to Text on the invoice” is announced",
+     "Table and tree are real structures"
+    ],
+    "copy": [
+     "“Input” and “Output”",
+     "“From before your change”",
+     "Names of values in plain words: “Order total”, not order.total"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Three tabs, press instead of drag"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Input and settings side by side, output below"
+    },
+    {
+     "formFactor": "large screen",
+     "ref": "",
+     "how": "The flow stays visible above the panes"
+    }
+   ],
+   "alternatives": [
+    "expression-editor",
+    "value-functions",
+    "automation-builders/try-it-first",
+    "code-blocks/json-viewer"
+   ],
+   "states": [
+    "default",
+    "as-table",
+    "as-tree",
+    "not-run-yet",
+    "changed-since",
+    "failed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/automation-steps/input-and-output-beside-the-step.html",
+   "preview": "web/projects/automation-steps/previews/input-and-output-beside-the-step.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/projects/automation-steps/previews/input-and-output-beside-the-step-phone.jpg"
+  },
   {
    "id": "find-and-place-a-step",
    "name": "Add a step: list, search or pulled line",
@@ -620,6 +824,10 @@
     },
     {
      "ref": "automation-steps/turn-off-one-step",
+     "as": "alternative"
+    },
+    {
+     "ref": "automation-steps/do-the-same-for-each",
      "as": "alternative"
     }
    ],
@@ -1111,7 +1319,12 @@
     "crm",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-steps/input-and-output-beside-the-step",
+     "as": "alternative"
+    }
+   ],
    "path": "web/projects/automation-steps/expression-editor.html",
    "preview": "web/projects/automation-steps/previews/expression-editor.jpg",
    "previewSize": [
@@ -1228,7 +1441,12 @@
     "crm",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-steps/input-and-output-beside-the-step",
+     "as": "alternative"
+    }
+   ],
    "path": "web/projects/automation-steps/value-functions.html",
    "preview": "web/projects/automation-steps/previews/value-functions.jpg",
    "previewSize": [
@@ -1347,7 +1565,12 @@
     "commerce",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-steps/do-the-same-for-each",
+     "as": "alternative"
+    }
+   ],
    "path": "web/projects/automation-steps/router-with-ports.html",
    "preview": "web/projects/automation-steps/previews/router-with-ports.jpg",
    "previewSize": [
@@ -1687,6 +1910,129 @@
     800
    ],
    "previewPhone": "web/projects/automation-steps/previews/turn-off-one-step-phone.jpg"
+  },
+  {
+   "id": "do-the-same-for-each",
+   "name": "Do the same for each item (loop)",
+   "usefulness": 20,
+   "idea": "A frame around some steps: they run once for every item in a list.",
+   "bestFor": "Order lines, attached files, rows of a sheet: lists where every item needs several steps.",
+   "avoidWhen": "One step is enough and the tool already handles whole lists. Or thousands of items: give that to a job of its own.",
+   "tradeoffs": {
+    "gains": [
+     "The repeated part is seen at once",
+     "One item that fails does not hold up the others",
+     "Time and number are known before it runs"
+    ],
+    "costs": [
+     "Loops in loops are hard to follow",
+     "Each item counts as runs in most price plans",
+     "Several at once can finish in any order"
+    ]
+   },
+   "seenIn": [
+    "Dify (iteration as a frame)",
+    "n8n (Loop Over Items, with a line that goes back)",
+    "Power Automate (Apply to each)",
+    "Zapier (Looping)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The flow from top to bottom. The repeated steps stand in a frame with the head “For each order line” and the number",
+     "In the frame: the steps, Add a step inside, and the items with their result",
+     "After the frame: the step that runs once, with what it gets",
+     "Settings: Go through, How many at once, If one item fails, Never more than",
+     "Switch: Frame, or Line back, the same loop drawn as a line from the last step to the head"
+    ],
+    "flow": [
+     "Choose the list to go through. The frame says how many items it has",
+     "Set how many run at once. The help line says how long it takes",
+     "Choose what happens when one fails, and the most it may run",
+     "Press Try it: items tick off one by one, or several together",
+     "The step below the frame shows what it got: 7 results and 1 failure"
+    ],
+    "behaviour": [
+     "1 at once keeps the order. 2 to 10 at once are faster and may finish in another order",
+     "Go on with the others: failed items are marked and handed on as a list of their own. Stop everything: items not started stay not run, and the step after the frame does not run",
+     "An empty list is no error: nothing in the frame runs, the flow goes on",
+     "More items than the limit: the loop does not start at all, instead of stopping half way. Default 500",
+     "Steps in the frame can use values of the present item and everything from before the frame",
+     "Steps after it get one list with all results, in the order of the items",
+     "Changing a setting clears the trial"
+    ],
+    "states": [
+     "Default: frame, 8 order lines",
+     "Line back: the same loop drawn as a line",
+     "Several at once: three run together",
+     "One failed, others go on",
+     "One failed, all stop at item 5",
+     "Nothing in the list",
+     "Too many: 2,400 with a limit of 500"
+    ],
+    "keyboard": [
+     "Tab: view, try, add a step, then the settings",
+     "Up and down in the number field: how many at once",
+     "Enter on Add a step inside: menu of steps"
+    ],
+    "phone": "The frame takes the full width, with the items under its steps. Settings follow below.",
+    "a11y": [
+     "The frame is a named region: Repeated part",
+     "The head announces progress: “5 of 8 done”",
+     "Each item says its result in words, not only by a sign"
+    ],
+    "copy": [
+     "“For each order line”, with the name of the list",
+     "“How many at once”, not “concurrency” or “batch size”",
+     "“Never more than 500 items”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Frame at full width, items below the steps"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Flow and settings side by side"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Shortcuts-like tools read it as “Repeat with each file”"
+    }
+   ],
+   "alternatives": [
+    "if-else-branch",
+    "router-with-ports",
+    "automation-runs/replay-on-the-canvas"
+   ],
+   "states": [
+    "default",
+    "line-back",
+    "several-at-once",
+    "one-failed-others-go-on",
+    "one-failed-all-stop",
+    "nothing-in-the-list",
+    "too-many"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/projects/automation-steps/do-the-same-for-each.html",
+   "preview": "web/projects/automation-steps/previews/do-the-same-for-each.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/projects/automation-steps/previews/do-the-same-for-each-phone.jpg"
   }
  ],
  "created": "2026-12-31",

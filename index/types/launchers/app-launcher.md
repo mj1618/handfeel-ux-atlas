@@ -3,7 +3,7 @@
 
 Press the nine-dot button and pick an app from a grid of icons.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.
@@ -90,6 +90,7 @@ The same button opens the panel as a sheet from the bottom, as wide as the scree
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [App folder that opens in place](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/apps-in-folders.md): Several apps share one tile. Press it and the folder opens over the grid; drag apps in and out.
 - Alternative to [Start menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/web-desktops/start-menu.md) in Desktops in the browser: One button opens search, your pinned programs, recent files and power.
 
 ## Tested by agents, not by people

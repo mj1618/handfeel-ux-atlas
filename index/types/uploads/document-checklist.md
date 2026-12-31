@@ -83,6 +83,7 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - phone: The same list with the camera first, page edges found by themselves, and a message when a paper is sent back.
 - tablet: The list at the left, the chosen paper large at the right.
 - kiosk: A flatbed or passport reader asks for one paper after another.
+- Equivalent to [Photos in, a price back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/price-from-photos.md) in Enquiry and quote request forms: Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
 
 ## Also consider
 
@@ -93,7 +94,6 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - Alternative to [School application form in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/school-application-form.md) in School forms for parents: Child, parents, papers, then a check page. You can send it while a paper is still missing.
 - Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
-- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 
 ## Tested by agents, not by people
 

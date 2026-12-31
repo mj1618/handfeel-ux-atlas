@@ -70,3 +70,4 @@ The same rows with smaller type. Touching does not stop a row, so Pause stays in
 
 - [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
 - [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/as-seen-in.md) in Testimonials and social proof: A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
+- Alternative to [Text that slides to show the rest (marquee on hover)](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/text-that-slides.md) in Text styles and lists: A cut line slides once to its end when you point at it, then goes back. Short lines stay still.

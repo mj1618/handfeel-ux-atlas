@@ -610,9 +610,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Worksheet maker `worksheet-maker` | screen | 22 | built | `quiz-builders` | 1 of 3 | Choose kind, level and number of tasks and get a sheet with answers to print |
 | Call for contributions `write-for-us` | page | 22 | built | `magazine-and-member-websites` | 1 of 1 | What to send and how it is judged |
 | Writing prompt `writing-prompt` | component | 22 | built | `journals` | 1 of 3 | An idea that helps to start writing |
-| Change case menu `change-case-menu` | component | 21 | mapped |  | 0 of 3 | Turns marked text into capitals, small letters or title case |
-| Correct a mass email already sent `correct-a-sent-mass-email` | flow | 21 | mapped |  | 0 of 2 | See the error, mend the link, write again to those hit, or decide to leave it |
-| Press kit builder `press-kit-builder` | screen | 21 | mapped |  | 0 of 0 | Photos, facts, quotes |
+| Change case menu `change-case-menu` | component | 21 | built | `text-editors` | 1 of 3 | Turns marked text into capitals, small letters or title case |
+| Correct a mass email already sent `correct-a-sent-mass-email` | flow | 21 | built | `campaigns` | 1 of 2 | See the error, mend the link, write again to those hit, or decide to leave it |
+| Press kit builder `press-kit-builder` | screen | 21 | built | `press-pages` | 1 of 1 | Photos, facts, quotes |
 | Cook with what I have `recipe-finder` | flow | 21 | built | `meal-planners` | 1 of 4 | Find a recipe from what is in the house |
 | Screen playlist planner `signage-scheduler` | screen | 21 | mapped |  | 0 of 0 | Decide what public screens show and when |
 | Audio description track switch `audio-description-track-switch` | element | 20 | built | `media-players` | 1 of 1 | Turns on a spoken description of scenes |
@@ -622,13 +622,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Embedded chat community `embedded-community` | component | 20 | mapped |  | 0 of 0 | Show who is online in a room elsewhere and join |
 | Embedded design file `embedded-design-file` | component | 20 | built | `embeds` | 1 of 1 | A live design file in the page |
 | Drive or camera connected `external-drives` | component | 20 | built | `photo-libraries` | 1 of 1 | Open, import from or eject a device |
-| File check report `file-validation-report` | component | 20 | mapped |  | 0 of 2 | Checks one file against its format and lists what is broken, to read or save |
+| File check report `file-validation-report` | component | 20 | built | `free-tool-pages` | 1 of 3 | Checks one file against its format and lists what is broken, to read or save |
 | Heading numbering `heading-numbering` | component | 20 | mapped |  | 0 of 2 | Give each heading level its own number pattern that counts by itself through the document |
 | Help page fault finder `help-page-fault-finder` | page | 20 | built | `content-screen` | 1 of 3 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
 | My teams `live-sport-feed` | page | 20 | built | `sports-fixtures` | 1 of 1 | Scores and news of teams you follow |
 | Highlights reel `match-highlights` | screen | 20 | mapped |  | 0 of 0 | Go through the key moments of a match |
 | Review found details `metadata-match-review` | component | 20 | mapped |  | 0 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
-| Moderator team and rights `moderator-team-list` | screen | 20 | mapped |  | 0 of 2 | Who looks after a community, and what each of them may do |
+| Moderator team and rights `moderator-team-list` | screen | 20 | built | `moderator-tools` | 1 of 2 | Who looks after a community, and what each of them may do |
 | Daily quote or card `mood-of-day-card` | component | 20 | mapped |  | 0 of 3 | One small thing a day |
 | Peer review `peer-review` | flow | 20 | mapped |  | 0 of 1 | Learners read and mark each other's work |
 | Pick your own roles `pick-your-own-roles` | component | 20 | mapped |  | 0 of 2 | Members choose interests or topics and get the matching label and rooms |
@@ -636,12 +636,12 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Proofing language for a text `proofing-language-picker` | element | 20 | built | `writing-help` | 1 of 3 | Say which language a passage is in, so spelling and hyphens follow it |
 | Section break ornament `section-break-ornament` | component | 20 | built | `dividers` | 1 of 1 | Small mark between scenes or parts of a text |
 | Text encoding picker `text-encoding-picker` | component | 20 | built | `imports-exports` | 1 of 3 | Choose the character set when text shows wrong signs |
-| Translation word count and cost `translation-cost-report` | screen | 20 | mapped |  | 0 of 2 | Counts new, similar and repeated words of a job and what they cost |
+| Translation word count and cost `translation-cost-report` | screen | 20 | built | `translation-memory` | 1 of 2 | Counts new, similar and repeated words of a job and what they cost |
 | Two-pane file transfer `two-pane-file-transfer` | screen | 20 | built | `file-managers` | 1 of 1 | Local and far files side by side |
 | Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 3 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
 | Virtual office map `virtual-office` | screen | 20 | reviewed | `proximity-audio-floor` | 0 of 0 | Walk up to somebody to start talking |
 | Certificate and key manager `certificate-manager` | screen | 19 | mapped |  | 0 of 0 | Own and other people's keys for signed and secret mail, with trust and expiry |
-| Tracing letters `handwriting-practice` | component | 19 | mapped |  | 0 of 1 | Learn to write a sign, stroke by stroke |
+| Tracing letters `handwriting-practice` | component | 19 | built | `practice-exercises` | 1 of 1 | Learn to write a sign, stroke by stroke |
 | Readings of the day `lectionary` | component | 19 | mapped |  | 0 of 3 | Set texts for this date in the church, synagogue or mosque year, with colour and feast |
 | Screenshot beside the text to translate `screenshot-for-a-translated-text` | component | 19 | mapped |  | 0 of 2 | Shows where a text stands on the real screen, so the translator gets it right |
 | Animated face mask `animated-face-mask` (for show) | element | 18 | mapped |  | 0 of 0 | Your face is replaced by a moving character |

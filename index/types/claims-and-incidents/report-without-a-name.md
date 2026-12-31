@@ -3,7 +3,7 @@
 
 No name is asked. You get a code, and with it you read questions, answer them and see the outcome.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whistleblowing, bullying, theft and safety reports where people fear what follows if they are known.
@@ -88,3 +88,4 @@ One column. The way in with a code stands below the form. The code breaks betwee
 - [Quick incident report, details later](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/quick-incident-report.md): Three answers send the report; people, photos and witness words are added afterwards.
 - [Claim and dispute status](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-status-tracker.md): The title says whose turn it is; below it stand the steps, the days and the money.
 - [Save and come back later](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/save-and-come-back.md) in Multi-step forms: Leave with a link by email or a code, and return on any device to a page of what is left.
+- Alternative to [Report a crime to the police](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-a-crime.md): Asks first whether it is happening now. Then what, when, what was taken and who saw it, up to a crime number.

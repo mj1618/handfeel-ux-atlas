@@ -3,7 +3,7 @@
 
 All lines are there in the wrong order. Drag them, or use the arrows, until they are right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Procedures, events, rankings: 4 to 8 whole lines.
@@ -71,3 +71,4 @@ The same lines, text wraps to two rows. Only the handle drags, so the page still
 
 - [Build a sentence from word tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/build-the-sentence.md): Press the words one after another and they line up as a sentence.
 - [Quiz on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/one-page-quiz.md) in Quizzes and tests: All questions stand on one page like a form. Hand in once, then see each one marked.
+- Alternative to [Trace a letter, stroke by stroke](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/trace-the-letter.md): Watch the strokes drawn in order, trace them over the grey shape, then write the sign from memory.

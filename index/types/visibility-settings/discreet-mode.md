@@ -3,7 +3,7 @@
 
 One switch gives the app a neutral name and icon, empties its alerts and blurs private figures.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money, health, dating, legal and support apps that are opened near other people.
@@ -82,3 +82,4 @@ The switch and its parts first, then the app, the home screen and the alert unde
 
 - [Incognito profile for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/hide-me-for-a-while.md): Take your profile out of sight for an hour, a day or a week; it comes back by itself.
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
+- Alternative to [No screenshots, with a pause](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/no-screenshots-for-now.md): One switch keeps a page out of pictures, shared screens and assistants, with ten minutes off when you need one.

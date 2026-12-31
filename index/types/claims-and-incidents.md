@@ -4,7 +4,7 @@
 Report something that went wrong, add proof, follow the case and object to a decision.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: first notice of loss, fnol, insurance claim, make a claim, report a claim, claims intake, claim form, dispute a charge, chargeback, chargeback request, card dispute, dispute transaction, incident report, incident report form, safety incident report, accident form, accident report, near miss, witness statement, claim tracker, claim status, damage report, appeal, appeal form, reasons for appeal, objection, list of reasons, structured answers, grounds for appeal, complaint with several points, anonymous report, whistleblower report form, whistleblowing, whistleblower line, report something anonymously, speak up line, tip-off form, ethics hotline, report with a code.
+10 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: first notice of loss, fnol, insurance claim, make a claim, report a claim, claims intake, claim form, dispute a charge, chargeback, chargeback request, card dispute, dispute transaction, incident report, incident report form, safety incident report, accident form, accident report, near miss, witness statement, claim tracker, claim status, damage report, appeal, appeal form, reasons for appeal, objection, list of reasons, structured answers, grounds for appeal, complaint with several points, anonymous report, whistleblower report form, whistleblowing, whistleblower line, report something anonymously, speak up line, tip-off form, ethics hotline, report with a code, report a crime, crime report, online police report, police report form, report a theft, stolen bike report, crime reference number, crime number, fraud refund claim for transfers, contest an instant payment, scam reimbursement claim, special return mechanism, APP fraud claim, recall a transfer, Pix MED.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many never finish the form, or cannot fill in forms well: **Incident report by chat** (`incident-report-by-chat`). They tell it in one sentence and are asked only for the rest.
 - If somebody objects to a decision and has more than one reason: **Reasons point by point** (`reasons-point-by-point`). Each reason gets its own proof and its own answer. One large text field gets two words, or two pages.
 - If people could be afraid to be known as the one who reported: **Anonymous report with a return code** (`report-without-a-name`). No name is asked, and the code still lets you ask back and tell them the outcome.
+- If residents report a theft, damage or fraud that is over: **Report a crime to the police** (`report-a-crime`). Danger is asked first and leads to the phone. The rest ends in the crime number an insurer wants.
+- If a customer was tricked into sending a transfer: **Claim back a transfer to a scammer** (`claim-back-a-tricked-transfer`). Minutes count. The money is held at the first press, and the questions come after it.
 
 ## Compare
 
@@ -27,8 +29,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick incident report, details later | Staff, often | After 3 answers | Added afterwards | Very good | Who has it, what is missing | Low to medium |
 | Claim and dispute status | Cases that take days | At once, in the title | Sent when asked for | Good | Whose turn, by when | Medium: needs true dates |
 | Reasons point by point | Objections with several points | After the first reason | Belongs to one reason | Good, one column | Who answers, by when | Low to medium |
+| Report a crime to the police | Crimes that are over | After the first question | Serial numbers, cameras, witnesses | Good, one question a page | A crime number, who reads it | Medium |
 | Anonymous report with a return code | Reports people fear to make | As soon as it is sent | Files, stripped of names | Good, one column | A code, questions, the outcome | Medium: safe storage |
 | Guided photos of the damage | Damage judged from photos | After 4 photos | The photos themselves | Best there | A day for the answer | High: camera and checks |
+| Claim back a transfer to a scammer | Transfers to a scammer | At the first press: money held | The message or a screenshot | Very good | Money in parts, latest day | High: talks to other banks |
 | Incident report by chat | People who avoid forms | After one sentence | One photo in the chat | Good, report folds away | Who has it, its number | High: reading sentences |
 
 ## Options
@@ -58,17 +62,27 @@ The title says whose turn it is; below it stand the steps, the days and the mone
 Write one reason at a time, each with its own proof, then order the list and send it. Best for: Objections, appeals and complaints with more than one point, where somebody has to answer each of them. Avoid when: There is only one thing to say, or the reason can be chosen from a list: card-dispute-by-reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/reasons-point-by-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/reasons-point-by-point-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/reasons-point-by-point.html)
 
-### 6. Anonymous report with a return code (`report-without-a-name`)
+### 6. Report a crime to the police (`report-a-crime`)
+
+Asks first whether it is happening now. Then what, when, what was taken and who saw it, up to a crime number. Best for: Police and city services: theft, damage and fraud that are over, reported from home for the crime number. Avoid when: Somebody is in danger or the offender is still there. The page then only gives the number to call.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-a-crime.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-a-crime.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-a-crime-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/report-a-crime.html)
+
+### 7. Anonymous report with a return code (`report-without-a-name`)
 
 No name is asked. You get a code, and with it you read questions, answer them and see the outcome. Best for: Whistleblowing, bullying, theft and safety reports where people fear what follows if they are known. Avoid when: You must reach the person, or pay them something. Then you need a name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/report-without-a-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-without-a-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/report-without-a-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/report-without-a-name.html)
 
-### 7. Guided photos of the damage (`guided-damage-photos`)
+### 8. Guided photos of the damage (`guided-damage-photos`)
 
 The camera shows an outline for each photo that is needed and asks again if one is blurred. Best for: Car, home and delivery damage, rented things handed back, and anything an expert judges from photos. Avoid when: One photo is enough, or the damage looks different every time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/guided-damage-photos.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/guided-damage-photos.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/guided-damage-photos-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/guided-damage-photos.html)
 
-### 8. Incident report by chat (`incident-report-by-chat`)
+### 9. Claim back a transfer to a scammer (`claim-back-a-tricked-transfer`)
+
+Hold the money first, explain after. Then both banks’ steps, the last day for an answer and what came back. Best for: Banks and payment apps with instant transfers, when a customer sent the money themselves but was tricked. Avoid when: The payment was made by card or without the customer. Those have other rules: use the dispute by reason.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/claim-back-a-tricked-transfer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/claim-back-a-tricked-transfer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/claim-back-a-tricked-transfer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/claim-back-a-tricked-transfer.html)
+
+### 10. Incident report by chat (`incident-report-by-chat`)
 
 Tell it in your own words; a chat asks only what is missing while the report fills in beside it. Best for: People who do not like forms, or who report from a phone between two jobs. Avoid when: Many fields need exact values, or the same person files several reports a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/incident-report-by-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/incident-report-by-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/previews/incident-report-by-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/claims-and-incidents/incident-report-by-chat.html)
@@ -89,9 +103,11 @@ Tell it in your own words; a chat asks only what is missing while the report fil
 - Witness words tidied up by somebody else
 - One large box for all reasons and one heap of papers. Nobody can tell which paper proves what
 - An anonymous form that asks for an email “for updates”. Give a code instead, and say it is the only way back
+- A long crime form that mentions the emergency number only in the small print at the end
+- A form of twenty questions before the bank asks for the money to be held
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Insurance agent tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md), [Delay and lost bag claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Medical bills and insurance claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md), [Insurance agent tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools.md), [Delay and lost bag claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=claims-and-incidents. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.json

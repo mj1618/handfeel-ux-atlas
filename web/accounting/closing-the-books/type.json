@@ -3,7 +3,7 @@
   "name": "Closing the books",
   "section": "accounting",
   "job": "Prove the balances, lock the month or year, and start the next one with the right figures.",
-  "summary": "Account reconciliation, lock dates, year-end closing, opening balances, and the pack for the accountant.",
+  "summary": "Account reconciliation, currency revaluation, lock dates, year end, opening balances, pack for the accountant.",
   "usefulness": 33,
   "aka": [
     "period close",
@@ -24,7 +24,13 @@
     "accountant handover",
     "accountant pack",
     "year-end pack",
-    "invite your accountant"
+    "invite your accountant",
+    "currency revaluation",
+    "exchange rate revaluation",
+    "foreign currency revaluation",
+    "FX revaluation",
+    "unrealised gain and loss",
+    "unrealized gain and loss"
   ],
   "tags": [
     "accounting",
@@ -33,7 +39,9 @@
     "lock",
     "year end",
     "opening balances",
-    "sign-off"
+    "sign-off",
+    "currency",
+    "exchange rate"
   ],
   "decide": [
     {
@@ -70,6 +78,11 @@
       "if": "An outside accountant does the year, and keeps asking for papers",
       "use": "pack-for-the-accountant",
       "because": "Questions, papers and reports are one list, sent once, or opened to them until a day."
+    },
+    {
+      "if": "You have bank accounts, invoices or bills in another currency at month end",
+      "use": "revalue-foreign-balances",
+      "because": "One rate per currency shows the gain or loss per balance, and the entry takes itself back on the first."
     }
   ],
   "compare": {
@@ -137,6 +150,14 @@
         "Sending with papers missing",
         "Send again, or end access",
         "Very good: photo of a paper"
+      ],
+      "revalue-foreign-balances": [
+        "What are foreign balances worth?",
+        "One person",
+        "Monthly",
+        "Posting with a wrong rate",
+        "Take both entries out",
+        "Possible, a long list"
       ]
     }
   },
@@ -147,7 +168,8 @@
     "Reviewer levels: one, two, or none for small companies",
     "Order of steps on the checklist: by topic, by person or by due day",
     "Debit and credit in two columns, or one column with a minus",
-    "A calendar year or any other twelve months"
+    "A calendar year or any other twelve months",
+    "Rates typed by hand, or filled in from a source that is named beside them"
   ],
   "pitfalls": [
     "A “difference” of 1,240.00 with no hint where to look. Offer the entries in the books that nothing in the list explains.",
@@ -159,7 +181,8 @@
     "Closing the year without showing what it books. People fear the button because they cannot see the entry behind it.",
     "Hiding the difference in opening balances in a “temporary” account without a word. Keep it on the screen until it is zero.",
     "Entering trade receivables as one sum without the invoices, so that later payments have nothing to be matched with.",
-    "Using “close”, “lock” and “freeze” for the same thing. Take one word, and say what can no longer be done."
+    "Using “close”, “lock” and “freeze” for the same thing. Take one word, and say what can no longer be done.",
+    "An exchange loss that turns out to be a typing mistake. Compare each new rate with the last one before anything is posted."
   ],
   "usedIn": [
     "accounting-screen"
@@ -171,7 +194,8 @@
     "tax-returns",
     "transaction-history-pages",
     "uploads",
-    "client-accounts"
+    "client-accounts",
+    "international-transfers"
   ],
   "sources": [
     {
@@ -233,6 +257,22 @@
       "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-accounting",
       "publisher": "Microsoft",
       "howUsed": "A company can invite an external accountant into its books from inside the program. Basis for giving access in pack-for-the-accountant.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Exchange rate revaluation",
+      "url": "https://docs.frappe.io/erpnext/exchange-rate-revaluation",
+      "publisher": "Frappe",
+      "howUsed": "One row per account with foreign balance, value in the books, new rate, new value and gain or loss, then a journal entry. Basis for revalue-foreign-balances.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Currency revaluation for accounts payable and accounts receivable",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable",
+      "publisher": "Microsoft",
+      "howUsed": "A preview before posting, totals per currency, and the earlier unrealised gain or loss reversed before a new one is booked",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -933,6 +973,109 @@
       "apps": [
         "accounting"
       ]
+    },
+    {
+      "origin": "sourced",
+      "id": "revalue-foreign-balances",
+      "name": "Currency revaluation",
+      "usefulness": 27,
+      "idea": "Type the rate of the last day; each foreign balance shows its new worth and the gain or loss.",
+      "bestFor": "Businesses with foreign bank accounts, or open invoices and bills in another currency, at the end of a month.",
+      "avoidWhen": "All money is in one currency, or a foreign invoice has just been paid. That gain or loss is final and is booked with the payment.",
+      "tradeoffs": {
+        "gains": [
+          "The rate stands right above the balances it changes",
+          "Catches a wrong decimal point before it is posted",
+          "Shows both entries, so nobody forgets to take the first one back"
+        ],
+        "costs": [
+          "Somebody decides which source of rates counts",
+          "Gains and losses look like money, but nobody was paid",
+          "Has to run before the month is locked"
+        ]
+      },
+      "seenIn": [
+        "ERPNext",
+        "Microsoft Dynamics 365 Finance"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, day and the currency of the books",
+          "The gain or loss of the month in large figures, with \"Not paid out or received\", and the button to post",
+          "One group per currency: its name, a field for the rate, the last rate with the change in percent",
+          "Under it one row per balance: account, foreign balance, in the books, at the new rate, gain or loss",
+          "A last row with the sum",
+          "What gets posted: the entry of the last day, and beside it the same entry with the sides swapped on the first of the next month"
+        ],
+        "flow": [
+          "Open it at the end of the month. Bank accounts and unpaid invoices and bills in other currencies are listed already",
+          "Type or check the rate of the last day for each currency",
+          "Balances, sum and both entries change while you type",
+          "Read the entries, then press \"Post for 30 November\"",
+          "Both entries are posted and the rates are locked. \"Take it out again\" removes both"
+        ],
+        "behaviour": [
+          "New worth = foreign balance × new rate, rounded to cents per balance. Gain or loss = new worth − worth in the books",
+          "What you owe has a minus, so a higher rate there is a loss",
+          "A rate more than 10% away from the last one is marked, is not counted, and stops the posting",
+          "A currency without a rate is not counted; the line under the figure names it",
+          "Entries are added up per account. Gains and losses go to one account of their own",
+          "Comma and point both work in a rate",
+          "Accounts without a foreign balance do not show",
+          "Posting can be undone from the toast"
+        ],
+        "states": [
+          "Default: three currencies, a small gain",
+          "Rate missing: the pound has none, the button waits",
+          "Rate looks wrong: 16.475 in place of 1.6475",
+          "Posted: rates locked, with who and when",
+          "No foreign balances: says what would be listed here"
+        ],
+        "keyboard": [
+          "Tab goes from rate to rate, then to the button",
+          "With a missing or strange rate the button puts the focus into that field"
+        ],
+        "phone": "Each balance is a block: name and gain or loss on the first line, then foreign balance, in the books, now worth. The two entries stand under each other.",
+        "a11y": [
+          "Every rate field has the label \"US dollar: 1 USD =\"",
+          "The sum is a polite live region",
+          "Losses have a minus sign as well as a colour"
+        ],
+        "copy": [
+          "\"Exchange loss for November\", not \"unrealised FX\"",
+          "\"That is 9.9 times the rate of October. Is the decimal point right?\"",
+          "\"Not paid out or received. It only changes what the balances are worth.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same table; the rates open a number pad"
+        },
+        {
+          "formFactor": "spreadsheet",
+          "ref": "",
+          "how": "One row per balance, with the rates in cells of their own on top"
+        }
+      ],
+      "alternatives": [
+        "closing-the-books/account-reconciliation-sheet",
+        "financial-reports/journal-entry-form",
+        "international-transfers"
+      ],
+      "states": [
+        "default",
+        "rate-missing",
+        "rate-looks-wrong",
+        "posted",
+        "no-foreign-balances"
+      ],
+      "apps": [
+        "accounting"
+      ],
+      "height": 820,
+      "width": "full"
     }
   ],
   "created": "2026-12-31"

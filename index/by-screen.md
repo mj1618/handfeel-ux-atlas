@@ -41,7 +41,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - workout-plans (workout routine builder; programme designer): calendar-parts, trees-reordering, meal-planners
 - game-results (level complete; victory screen): game-setup-screens, badges-and-streaks
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
-- home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
+- home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles, timers-and-stopwatches
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
@@ -52,10 +52,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - settings-pages (preferences; configuration page): launchers, saving-changes, team-members, permissions, checkboxes-switches, search-boxes, display-density, first-run
 - profile-security (account page; personal info): extra-checks, avatars, saving-changes, maps, switchers, team-members, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
+- light-dark-switches (dark mode toggle; theme switcher): navbars, segmented-controls, display-density, checkboxes-switches, menus
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, seller-onboarding, confirmations
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, offboarding, team-members, footers, confirmations
 - about-and-version (system information; about this device): help-blocks, multi-step-forms, storage-and-backups, menus, dialogs, long-jobs
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
+- reading-settings (Reading comfort and accessibility reports; text size control): display-density, text-styles, keyboard-focus, status-labels, chart-legends-tooltips, popovers-tooltips
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, share-dialogs
 - support-access (Let a helper into your account or; grant login access): permissions, security-settings, connected-app-access
 - data-protection-rules (sensitive fields; PII): permissions, change-history, document-makers, data-leak-alerts
@@ -83,22 +85,22 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Marketing pages
 
 - landing-pages (home page; homepage): navbars, heroes, feature-sections, proof-sections, calls-to-action, plan-pickers, comparisons, footers
-- contact-pages (get in touch; find us): form-validation, text-fields, maps, calls-to-action, footers
+- contact-pages (get in touch; find us): form-validation, text-fields, maps, calls-to-action, queues-check-in, footers
 - services-pages (what we do; service cards): enquiry-forms, proof-sections, heroes, calls-to-action, feature-sections, plan-pickers, footers
 - videos-in-pages (video section; floating player): heroes, calls-to-action, images, dialogs
 - local-business-pages (Small business website; opening hours): navbars, maps, heroes, proof-sections, location-sharing, footers
 - case-study-pages (customer story; customers page): proof-sections, calls-to-action, comparisons, plan-pickers
-- free-tool-pages (side product; converter page): checkers-calculators, calls-to-action, share-dialogs, footers
+- free-tool-pages (side product; converter page): checkers-calculators, calls-to-action, imports-exports, share-dialogs, footers
 - solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
-- download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs
+- download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs, council-websites
 - portfolio-pages (work samples; project gallery): card-grids, footers
 - course-catalogues (school programme; course catalogue by level): group-bookings, quizzes, comparisons
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms, advert-slots
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, journey-planners, hotel-websites, footers
-- school-pages (Course and school websites; online course website): checkers-calculators, chat-widgets, footers
-- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent
+- school-pages (Course and school websites; online course website): checkers-calculators, chat-widgets, maps, comparisons, footers
+- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent, polls, surveys
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give
 - investor-pages (Investor and annual report; stock page): trend-charts, footers
 
@@ -118,7 +120,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - call-recordings (recent calls; callback list): meeting-notes, search-boxes
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes, emoji-icon-pickers
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
-- moderator-tools (Tools for a team of moderators; removal reasons): change-history, message-threads, triage-queues
+- moderator-tools (Tools for a team of moderators; removal reasons): change-history, message-threads, triage-queues, permissions, team-members
 
 ## Projects
 
@@ -141,7 +143,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs, date-time-fields, versions-suggestions, change-history
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels, where-figures-come-from
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
-- file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, model-and-plan-viewers, share-dialogs
+- file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, model-and-plan-viewers, measure-on-maps-and-plans, share-dialogs
 - file-managers (documents page; files page): wayfinding, bulk-actions, table-filters, card-grids, selects, share-dialogs, menus, confirmations
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
 - changelog-pages (what's new; release notes): product-tours, status-labels, tabs
@@ -203,12 +205,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes, gift-registries
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, share-dialogs
-- buying-choices (Subscribe, offer, bid, name a price and ask on a product; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders
+- buying-choices (Subscribe, sample, offer, bid, name a price and ask; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders, room-planners
 - selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms, product-option-pickers, gift-registries
 - digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, photo-libraries, long-jobs, sync-presence
-- fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
+- fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, stacked-lists, share-dialogs
 - app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts, software-catalogues, ratings
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
 - recipe-pages (cooking page; cook mode): number-fields, tabs

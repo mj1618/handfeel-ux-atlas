@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shakes when the answer is wrong</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h2, p { margin: 0; } main { max-width: 1040px; margin: 0 auto; padding: 32px 24px; }
+  .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); margin-bottom: 14px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; padding-bottom: 32px; } .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; border-top: 1px solid var(--line); padding-top: 24px; } .more > * { min-width: 0; }
+  .code { width: 100%; box-sizing: border-box; height: 84px; padding: 0 12px 0 .3em; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: 44px; font-weight: var(--fw-strong); letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; outline: 0; } .code:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .code[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } .code.is-good { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); } .code:disabled { background: var(--surface-2); } .code::placeholder { color: var(--text-muted); font-weight: var(--fw-regular); opacity: .5; }
+  .still .code { height: 56px; font-size: 26px; border-radius: var(--r-md); }
+  .msg { min-height: 24px; margin-top: 10px; display: flex; gap: 6px; line-height: 24px; } .msg .ui-icon { flex: none; margin-top: 4px; } .msg.bad { color: var(--bad); } .msg.good { color: var(--good); } .main .msg { font-size: var(--fs-16); } .again { margin-top: 4px; }
+  .wave { width: 100%; height: auto; display: block; } .wave path { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .wave .ax { stroke: var(--line-press); stroke-width: 1; } .wave text { font-size: 13px; fill: var(--text-muted); font-family: inherit; }
+  .dots { display: flex; gap: 14px; justify-content: center; margin-bottom: 14px; } .dots i { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 50%; } .dots i.on { background: var(--text); } .dots.is-bad i { border-color: var(--bad); }
+  .pad { display: grid; grid-template-columns: repeat(3, minmax(0, 72px)); gap: 6px; justify-content: center; } .pad .ui-btn { min-height: 44px; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .pad + .msg { justify-content: center; }
+  .trace { position: relative; padding-left: 26px; display: grid; gap: 14px; } .trace svg.line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .trace svg.line path { fill: none; stroke: var(--bad); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .trace .ui-btn { justify-self: start; }
+  @media (max-width: 800px) { main { padding: 20px 16px 32px; } .main, .more { grid-template-columns: minmax(0, 1fr); } .main { gap: 20px; } .code { font-size: 36px; height: 72px; } .pad { grid-template-columns: repeat(3, minmax(0, 96px)); } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Shakes when the answer is wrong</h1>
+<!-- handfeel:component:start -->
+<div class="main"><section><p class="cap" id="c1">A code field. 481205 is right, anything else is refused</p><label class="ui-label" for="code">Code from the email</label><div id="box" style="margin-top:6px"><input class="code" id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" aria-describedby="m1"></div><p class="msg" id="m1" role="alert"></p><button class="ui-btn again" type="button" id="new" hidden>Send a new code</button></section>
+<svg class="wave" viewBox="0 0 420 170" role="img" aria-label="The movement: 8 pixels to the left, 7 to the right, then 5, 3 and 1, in 0.4 seconds"><path class="ax" d="M10 80h400"/><path d="M10 80C30 80 34 16 62 16S92 136 122 136 152 40 182 40 214 104 242 104 274 72 302 72 330 80 350 80H410"/><text x="62" y="10" text-anchor="middle">8 px left</text><text x="122" y="156" text-anchor="middle">7 px right</text><text x="182" y="32" text-anchor="middle">5</text><text x="242" y="124" text-anchor="middle">3</text><text x="302" y="64" text-anchor="middle">1</text><text x="350" y="104" text-anchor="middle">0.4 s, once</text></svg></div>
+<div class="more">
+<section><h2 class="cap">A key pad: the dots shake. 2580 is right</h2><div class="dots" id="dots" role="img" aria-label="0 of 4 digits"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad" role="group" aria-label="PIN"></div><p class="msg" id="m2" role="alert"></p></section>
+<section class="still"><h2 class="cap">Less motion: it stays still, the words are the same</h2><label class="ui-label" for="still">Code from the email</label><div style="margin-top:6px"><input class="code" id="still" inputmode="numeric" autocomplete="off" placeholder="000000" aria-describedby="m3"></div><p class="msg" id="m3" role="alert"></p></section>
+<section><h2 class="cap">A form: a line from the button to the field</h2><form class="trace" id="form" novalidate><svg class="line" aria-hidden="true"></svg><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="m4"><p class="ui-error" id="m4" hidden></p></div><div class="ui-field"><label class="ui-label" for="firm">Company</label><input class="ui-input" id="firm" autocomplete="off" value="Pellrowe Interiors"></div><button class="ui-btn ui-btn--lg">Continue</button><p class="msg good" id="m5" role="status" style="margin:0" hidden></p></form></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Once, 0.4 s, dying away. A second refusal starts it from the beginning, never two on top of each other */
+const shake = (el) => { if (calm.matches) return; el.getAnimations().forEach((x) => x.cancel()); el.animate([0, -8, 7, -5, 3, -1, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 400, easing: 'linear' }); };
+const tell = (m, kind, text) => { m.className = 'msg ' + kind; m.innerHTML = text ? ui.icon(kind === 'good' ? 'check' : 'alert', 'sm') + `<span>${text}</span>` : ''; };
+function code(id, m, moves) {
+  const f = $(id); let tries = 5, busy = false;
+  const refuse = () => { tries--; f.value = ''; f.setAttribute('aria-invalid', 'true'); if (moves) shake($('box')); if (tries > 0) tell($(m), 'bad', `That code is not right. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`); else lock(); };
+  const lock = () => { tries = 0; f.disabled = true; f.value = ''; tell($(m), 'bad', 'Five wrong codes. This one no longer works.'); if (moves) { $('new').hidden = false; $('new').focus({ preventScroll: true }); } else setTimeout(() => { f.disabled = false; tries = 5; f.removeAttribute('aria-invalid'); tell($(m), '', ''); }, 4000); };
+  const accept = () => { f.removeAttribute('aria-invalid'); f.classList.add('is-good'); tell($(m), 'good', 'Right. You are in.'); };
+  f.addEventListener('input', () => { if (busy) return; const t = f.value.replace(/\D/g, '').slice(0, 6); if (t !== f.value) f.value = t; f.classList.remove('is-good'); if (t) f.removeAttribute('aria-invalid'); if ($(m).classList.contains('good')) tell($(m), '', '');
+    if (t.length === 6) { busy = true; f.readOnly = true; setTimeout(() => { busy = false; f.readOnly = false; t === '481205' ? accept() : refuse(); }, 350); } });
+  return { reset() { tries = 5; busy = false; f.disabled = f.readOnly = false; f.value = ''; f.classList.remove('is-good'); f.removeAttribute('aria-invalid'); tell($(m), '', ''); if (moves) $('new').hidden = true; }, refuse, accept, lock, f };
+}
+const one = code('code', 'm1', true), two = code('still', 'm3', false);
+$('new').onclick = () => { one.reset(); tell($('m1'), '', ''); $('m1').textContent = 'A new code is on its way to imogen@pellrowe.example.'; one.f.focus(); };
+/* The key pad */
+let pin = ''; $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button class="ui-btn" type="button">${d}</button>`).join('') + '<span></span><button class="ui-btn" type="button">0</button><button class="ui-btn ui-btn--ghost" type="button" aria-label="Delete the last digit" data-x><i data-ui-icon="arrow-left"></i></button>';
+const dots = () => { $('dots').setAttribute('aria-label', `${pin.length} of 4 digits`); [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i < pin.length)); };
+function key(k) { if (pin.length > 3) return; if (k === 'x') pin = pin.slice(0, -1); else pin += k; $('dots').classList.remove('is-bad'); if (pin.length < 4 && $('m2').textContent) tell($('m2'), '', ''); dots(); if (pin.length === 4) setTimeout(() => { const ok = pin === '2580'; if (ok) tell($('m2'), 'good', 'Right. The till is open.'); else { $('dots').classList.add('is-bad'); shake($('dots')); tell($('m2'), 'bad', 'Wrong PIN. Try again.'); } pin = ''; dots(); }, 250); }
+$('pad').onclick = (e) => { const b = e.target.closest('button'); if (b) key('x' in b.dataset ? 'x' : b.textContent); };
+$('pad').onkeydown = (e) => { if (/^\d$/.test(e.key)) key(e.key); if (e.key === 'Backspace') key('x'); };
+/* The line: out of the button, up the side, into the first field that needs something. Then it goes, and the words stay */
+function line(keep) { const s = document.querySelector('.line'), r = $('form').getBoundingClientRect(), b = $('form').querySelector('button').getBoundingClientRect(), f = $('mail').getBoundingClientRect(), y1 = b.top + b.height / 2 - r.top, y2 = f.top + f.height / 2 - r.top; s.innerHTML = `<path d="M26 ${y1}H8V${y2}H22M17 ${y2 - 5}L23 ${y2}L17 ${y2 + 5}"/>`; const p = s.firstChild, n = p.getTotalLength(); if (keep) return; if (calm.matches) { s.innerHTML = ''; return; } p.animate([{ strokeDasharray: n, strokeDashoffset: n }, { strokeDasharray: n, strokeDashoffset: 0 }], { duration: 450, easing: 'ease-out' }); setTimeout(() => { if (p.isConnected) p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished.then(() => p.remove(), () => {}); }, 1600); }
+function check(keep) { const v = $('mail').value.trim(), t = !v ? 'Type your email address' : !/^\S+@\S+\.\S+$/.test(v) ? 'Add the ending, such as .com' : ''; $('m4').hidden = !t; $('m4').innerHTML = t ? ui.icon('alert', 'sm') + `<span>${t}</span>` : ''; t ? $('mail').setAttribute('aria-invalid', 'true') : $('mail').removeAttribute('aria-invalid'); $('m5').hidden = !!t; if (!t) tell($('m5'), 'good', 'Sent'); if (t) { line(keep); if (!keep) $('mail').focus({ preventScroll: true }); } }
+$('form').onsubmit = (e) => { e.preventDefault(); check(); }; $('mail').oninput = () => { $('m5').hidden = true; };
+document.addEventListener('ui:state', () => { const s = ui.state; one.reset(); two.reset(); pin = ''; dots(); $('dots').classList.remove('is-bad'); tell($('m2'), '', ''); $('mail').value = 'imogen@pellrowe'; $('m4').hidden = $('m5').hidden = true; $('mail').removeAttribute('aria-invalid'); document.querySelector('.line').innerHTML = '';
+  if (s === 'default') { one.refuse(); two.refuse(); requestAnimationFrame(() => check(true)); } if (s === 'accepted') { one.f.value = '481205'; one.accept(); } if (s === 'too-many') { const el = document.activeElement; one.lock(); $('new').blur(); el?.focus?.({ preventScroll: true }); } });
+</script>
+</body>
+</html>

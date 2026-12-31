@@ -3,7 +3,7 @@
 
 Careful, Likely and Good: the same forecast with other guesses. Switch, change one, or set them side by side.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who decide on a hire, a loan or a large order and want to see the bad case first.

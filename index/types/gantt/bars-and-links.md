@@ -3,7 +3,7 @@
 
 Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One project with a fixed end, where tasks wait for each other and a delay in one place moves others: building, events, launches, moving house or office.

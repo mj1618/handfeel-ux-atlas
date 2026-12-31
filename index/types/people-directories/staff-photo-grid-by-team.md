@@ -3,7 +3,7 @@
 
 Large photos with name and job, grouped by team, your own team first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor
@@ -84,6 +84,7 @@ Three faces side by side with name and job below. The teams at the left become a
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Alternative to [Former students directory (alumni)](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/former-students-by-year.md): Find people by the year they left school and where they live, see who helps, write without an address.
 - Alternative to [Attendance on a seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/seating-plan-register.md) in Checking people in at the door: Faces sit where the people sit; press a face to mark it away or late.
 - Alternative to [Class photo list](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/class-photo-list.md) in Student lists and records: The faces of one class with first names. Hide the names to learn them.
 

@@ -80,3 +80,4 @@ The box uses the full width. The styles share the row, the two files stand side 
 - [Page tools (copy link, share, save, print)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/page-tools-row.md): Copy link, share, save and print in one quiet row under the title or at the end.
 - [Mark a passage to keep or share](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/mark-a-passage.md): Select words and a small bar offers keep, quote or a link to them. What you kept stands in one list.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Cite while you write](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/cite-while-you-write.md) in Text and block editors: Type a name, pick the source and add a page. The list at the end builds itself.

@@ -4,7 +4,7 @@
   "section": "onboarding",
   "usefulness": 70,
   "job": "Bring a list of records in, or take it out, without damage or surprises.",
-  "summary": "File settings, column mapping, import preview, people and map matching, import result, paste, export, scheduled export.",
+  "summary": "File settings, column mapping, preview, people, map, web pages, import result, paste, export, scheduled export.",
   "aka": [
     "CSV import",
     "import wizard",
@@ -58,7 +58,13 @@
     "import places",
     "import addresses",
     "map from a spreadsheet",
-    "coordinates to map layers"
+    "coordinates to map layers",
+    "web scraper",
+    "web scraping",
+    "scrape a web page",
+    "crawl a site",
+    "extract data from website",
+    "point and click scraper"
   ],
   "tags": [
     "csv",
@@ -72,7 +78,9 @@
     "pdf",
     "encoding",
     "people",
-    "map"
+    "map",
+    "web page",
+    "scraping"
   ],
   "decide": [
     {
@@ -139,6 +147,11 @@
       "if": "The rows are places: customers, stops, shops, sites",
       "use": "addresses-become-pins",
       "because": "A wrong address looks fine in a table. On a map it is seen at once, and can be put right there."
+    },
+    {
+      "if": "The list is only on a web page, and there is no file",
+      "use": "collect-from-a-web-page",
+      "because": "One press on a name and a price picks all of them, and it can be repeated."
     }
   ],
   "compare": {
@@ -254,6 +267,14 @@
         "One screen, after matching columns",
         "Good, map stays on top",
         "High: address search and map"
+      ],
+      "collect-from-a-web-page": [
+        "In, from a web page",
+        "A page to some hundred pages",
+        "Marks on the page, first rows",
+        "One screen, two presses",
+        "Works, choosing is fiddly",
+        "Very high: pages change"
       ]
     }
   },
@@ -286,7 +307,8 @@
     "A picture exported in dark mode that ends up on white paper. Export in light colours, or ask.",
     "Reading a postcode or phone number as a number. The zero in front is gone, and nobody notices for weeks.",
     "Dropping an address that was not found. Import the record without a pin and say how many there are.",
-    "Pairing two people because the names look alike. Pair by email alone; a name is only a suggestion."
+    "Pairing two people because the names look alike. Pair by email alone; a name is only a suggestion.",
+    "Collecting from a page without asking what its owner allows, or so fast that the site slows down."
   ],
   "usedIn": [
     "first-run",
@@ -313,7 +335,8 @@
     "chart-cards",
     "image-editors",
     "maps",
-    "address-fields"
+    "address-fields",
+    "integrations"
   ],
   "sources": [
     {
@@ -545,6 +568,22 @@
       "url": "https://pro.arcgis.com/en/pro-app/3.4/help/data/geocoding/rematch-locations-converted-from-a-table.htm",
       "publisher": "Esri",
       "howUsed": "Unmatched, matched and tied addresses in groups; choose a candidate, correct the address, or pick the place on the map",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Auto-detect",
+      "url": "https://www.octoparse.com/docs/en/desktop/auto-detect",
+      "publisher": "Octoparse",
+      "howUsed": "The page is scanned for repeated lists, fields and next pages, and the result is checked in a preview. Basis for collect-from-a-web-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Element selector",
+      "url": "https://webscraper.io/documentation/selectors/element-selector",
+      "publisher": "Web Scraper",
+      "howUsed": "Repeated blocks become rows, details inside them columns, one value per block.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2149,6 +2188,118 @@
         "property",
         "commerce",
         "booking"
+      ]
+    },
+    {
+      "id": "collect-from-a-web-page",
+      "name": "Collect rows from a web page (web scraper)",
+      "usefulness": 32,
+      "idea": "Press one name and one price on a page; all alike are found and shown as rows.",
+      "bestFor": "Supplier prices, listings and directories that exist only as a web page",
+      "avoidWhen": "There is a file, a feed or a connection: use that, it does not break. Pages behind a sign-in, or whose owner does not allow it",
+      "tradeoffs": {
+        "gains": [
+          "No file and no code",
+          "One press picks all that are alike",
+          "Can be repeated every week"
+        ],
+        "costs": [
+          "Breaks when the page changes",
+          "Not every site allows it",
+          "Only what everybody can see"
+        ]
+      },
+      "seenIn": [
+        "Octoparse",
+        "Web Scraper (browser extension)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A frame with the address and the page itself",
+          "First rows, right below the page",
+          "At the side “What to collect”: Press it, or Describe it",
+          "Each column with its colour on the page, a name to change, how many were found, and a cross",
+          "Pages: only this one, 2, or all. “The button Next was found at the bottom”",
+          "Do it again: never, every day, every Monday, with the next date",
+          "Foot: “45 products on 4 pages. Nothing is saved yet.” and “Collect 45 rows”"
+        ],
+        "flow": [
+          "Open the page",
+          "Point at a name: all that are alike get a dashed frame. Press: they are a column",
+          "Press a price: the second column. Press the same again to drop it",
+          "Or describe it: “name, price and whether it is in stock”",
+          "Look at the first rows, change the names of columns",
+          "Choose pages and how often, then collect",
+          "See how many came, how many have a gap, and add them"
+        ],
+        "behaviour": [
+          "Alike means: the same place in each repeated block. The block is found from the first press",
+          "A block without the detail stays in with an empty cell, and the column says so: “Found on 11 of 12”",
+          "The first six rows change with every press. Nothing is saved before Collect",
+          "Describing looks for the same details and marks them on the page, so it can be checked. Nothing found: it lists what the page has",
+          "Next is followed page by page with a pause, so the other site is not slowed down",
+          "Every repeat updates the rows it knows and adds new ones. When a column suddenly comes back empty, the old list stays and an email is sent",
+          "Pages that need a sign-in, or whose rules forbid it, are refused with a way on: import a file"
+        ],
+        "states": [
+          "default: name and price chosen",
+          "nothing-chosen",
+          "describe: chosen by words",
+          "needs-sign-in",
+          "not-allowed: the site forbids it",
+          "collected: the result"
+        ],
+        "keyboard": [
+          "Tab: into the page, once",
+          "Arrows: from detail to detail",
+          "Enter or Space: take it, or drop it"
+        ],
+        "phone": "Page on top, rows, then the columns. Works for a quick look; choosing is easier on a computer.",
+        "a11y": [
+          "Details on the page are buttons with aria-pressed",
+          "“Price: 11 alike found” is read out",
+          "Colour and frame, and the name in the list"
+        ],
+        "copy": [
+          "“Found on 11 of 12. The others stay empty”, not “1 error”",
+          "The button carries the number of rows"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Share a page to the app, choose the details there"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A browser extension that marks details on the open page"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "“Get me name and price from this page”, answered with the first rows to check"
+        }
+      ],
+      "alternatives": [
+        "paste-it",
+        "import-from-another-app",
+        "integrations"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "describe",
+        "needs-sign-in",
+        "not-allowed",
+        "collected"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

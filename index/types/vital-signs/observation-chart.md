@@ -3,7 +3,7 @@
 
 One line per sign over coloured bands: the darker the band, the more points. With a table if you like.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rounds, handovers and deciding whether somebody gets worse.
@@ -76,3 +76,4 @@ Name and value above each strip, strips over the full width, every second time i
 - [Vital signs flowsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-flowsheet.md): Signs down, times across, values with points coloured. You type in the last column.
 - [One measurement over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
 - [Threshold coloured line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md) in Chart axes, gaps, limits and marked periods: The line changes colour exactly where it goes past a limit, or below zero.
+- Alternative to [Fluid balance chart (intake and output)](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/fluids-in-and-out.md): Press Cup or Glass and it is added to this hour. In, out and the balance add up by themselves.

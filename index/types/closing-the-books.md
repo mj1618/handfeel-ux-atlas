@@ -4,7 +4,7 @@
 Prove the balances, lock the month or year, and start the next one with the right figures.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: period close, month-end close, year-end close, financial close, close the books, fiscal year close, balance sheet reconciliation, account analysis, accounting period lock, period lock control, freeze entries, conversion balances, trial balance import, roll forward, accountant access, accountant handover, accountant pack, year-end pack, invite your accountant.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: period close, month-end close, year-end close, financial close, close the books, fiscal year close, balance sheet reconciliation, account analysis, accounting period lock, period lock control, freeze entries, conversion balances, trial balance import, roll forward, accountant access, accountant handover, accountant pack, year-end pack, invite your accountant, currency revaluation, exchange rate revaluation, foreign currency revaluation, FX revaluation, unrealised gain and loss, unrealized gain and loss.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person closes the year in one sitting, perhaps once in their life: **Year-end closing wizard** (`year-end-wizard`). It asks one thing at a time and shows the new year before anything is booked.
 - If a company moves over from another system: **Opening balances** (`opening-balances`). Old closing figures go in once, and the difference between the two sides is always in view.
 - If an outside accountant does the year, and keeps asking for papers: **Pack for the accountant** (`pack-for-the-accountant`). Questions, papers and reports are one list, sent once, or opened to them until a day.
+- If you have bank accounts, invoices or bills in another currency at month end: **Currency revaluation** (`revalue-foreign-balances`). One rate per currency shows the gain or loss per balance, and the entry takes itself back on the first.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Year-end closing wizard | What happens if I close? | One person | Yearly, in one go | Closing with errors | Back, or undo | Good |
 | Opening balances | Do the old figures fit? | One person | Once | Starting out of balance | Change until locked | Possible, better on a desktop |
 | Period lock grid by month and area | Which area of which month? | Owners of each area | Several times a month | Changes in one area | Opens until a day | Good, month by month |
+| Currency revaluation | What are foreign balances worth? | One person | Monthly | Posting with a wrong rate | Take both entries out | Possible, a long list |
 
 ## Options
 
@@ -66,6 +68,11 @@ Type or paste the old closing balances until debits and credits are equal. Best 
 Months down, areas across: press a cell to lock it, or open it again until a day. Best for: Teams where payroll, sales and purchases are closed by different people on different days. Avoid when: One person closes everything at once: a single date says the same with less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/period-lock-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/period-lock-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/period-lock-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/period-lock-grid.html)
 
+### 8. Currency revaluation (`revalue-foreign-balances`)
+
+Type the rate of the last day; each foreign balance shows its new worth and the gain or loss. Best for: Businesses with foreign bank accounts, or open invoices and bills in another currency, at the end of a month. Avoid when: All money is in one currency, or a foreign invoice has just been paid. That gain or loss is final and is booked with the payment.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/revalue-foreign-balances.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/revalue-foreign-balances.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/previews/revalue-foreign-balances-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/closing-the-books/revalue-foreign-balances.html)
+
 ## Pitfalls
 
 - A “difference” of 1,240.00 with no hint where to look. Offer the entries in the books that nothing in the list explains.
@@ -78,9 +85,10 @@ Months down, areas across: press a cell to lock it, or open it again until a day
 - Hiding the difference in opening balances in a “temporary” account without a word. Keep it on the screen until it is zero.
 - Entering trade receivables as one sum without the invoices, so that later payments have nothing to be matched with.
 - Using “close”, “lock” and “freeze” for the same thing. Take one word, and say what can no longer be done.
+- An exchange loss that turns out to be a typing mistake. Compare each new rate with the last one before anything is posted.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md), [Payroll tax and booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax.md), [Accounts for several companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts.md), [Repeating and spread journal entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Sending money abroad](https://mj1618.github.io/handfeel-ux-atlas/index/types/international-transfers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Correcting booked transactions](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions.md), [Payroll tax and booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/payroll-tax.md), [Accounts for several companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts.md), [Repeating and spread journal entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/recurring-journals.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=closing-the-books. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.json

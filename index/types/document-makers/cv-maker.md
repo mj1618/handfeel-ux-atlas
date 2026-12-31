@@ -3,7 +3,7 @@
 
 Write your facts once, tick what this job should see, and watch the page in the design you choose.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Job boards, careers offices and staffing firms, and any document made again and again from the same facts: profiles, bids, speaker pages.

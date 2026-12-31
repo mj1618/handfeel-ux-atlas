@@ -3,7 +3,7 @@
  "name": "Privacy settings and data requests",
  "section": "settings",
  "job": "See what is kept about me, change what it is used for, and get a copy or have it deleted.",
- "summary": "Consent, levels, what leaves the device, copies, overview, activity, auto-delete, logs, requests, blanking out.",
+ "summary": "Consent and its statistics, levels, what leaves the device, copies, overview, activity, auto-delete, logs, requests.",
  "usefulness": 56,
  "aka": [
   "privacy settings",
@@ -51,7 +51,13 @@
   "personal data removal",
   "erasure",
   "redact personal data",
-  "former user"
+  "former user",
+  "consent statistics",
+  "consent analytics",
+  "opt-in rate",
+  "cookie acceptance rate",
+  "cookie banner statistics",
+  "consent rate report"
  ],
  "tags": [
   "privacy",
@@ -65,7 +71,9 @@
   "compliance",
   "consent log",
   "anonymise",
-  "erasure"
+  "erasure",
+  "statistics",
+  "opt-in rate"
  ],
  "decide": [
   {
@@ -127,6 +135,11 @@
    "if": "Somebody has to be forgotten, but the orders and totals they are part of must stay",
    "use": "blank-out-a-person",
    "because": "It shows what goes, what stays and who takes over, before the step that nobody can undo."
+  },
+  {
+   "if": "Your team runs the cookie notice and wants to know how many say yes, and what a change did",
+   "use": "how-many-said-yes",
+   "because": "Yes, some, no and no answer add up to everybody, with a mark on the day the notice changed."
   }
  ],
  "compare": {
@@ -234,6 +247,14 @@
     "One person, everywhere",
     "Works: read, choose, confirm",
     "High: every place with the name"
+   ],
+   "how-many-said-yes": [
+    "How many say yes?",
+    "The team behind the notice",
+    "Every month, and after a change",
+    "Nothing: it only shows",
+    "Good, tables become cards",
+    "Medium: count without names"
    ]
   }
  },
@@ -263,7 +284,9 @@
   "Storing only a yes or a no. Without the wording, the date and the place nobody can say later what the yes was for.",
   "Taking an old yes as a yes to a new text. Ask again, and keep to the old limits until there is an answer.",
   "Deleting a person together with their orders, so last year’s totals change. Take away the name and keep the record.",
-  "Blanking out the fields and forgetting the name in other people’s notes and messages."
+  "Blanking out the fields and forgetting the name in other people’s notes and messages.",
+  "A share of yes that leaves out those who never answered. Say of whom it is a share.",
+  "Using the statistics to make No harder to find until the yes goes up."
  ],
  "usedIn": [
   "settings-pages/menu-and-page",
@@ -283,7 +306,9 @@
   "change-history",
   "terms-consent",
   "offboarding",
-  "team-members"
+  "team-members",
+  "trend-charts",
+  "experiments-rollouts"
  ],
  "sources": [
   {
@@ -491,6 +516,14 @@
    "url": "https://docs.frappe.io/erpnext/personal-data-deletion",
    "publisher": "Frappe",
    "howUsed": "A request is verified by email, then an administrator approves it. Personal data is anonymized, and data the law requires a business to keep is left out.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Countries dashboard",
+   "url": "https://docs.didomi.io/analytics/consent-management-platform-cmp-analytics/cmp-dashboards/countries-dashboard",
+   "publisher": "Didomi",
+   "howUsed": "A table and lines by country, with the share of yes beside the share without any choice. Basis for how-many-said-yes.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1961,7 +1994,12 @@
     "health",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "privacy-choices/how-many-said-yes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/privacy-choices/proof-of-consent.html",
    "preview": "web/settings/privacy-choices/previews/proof-of-consent.jpg",
    "previewSize": [
@@ -2107,6 +2145,124 @@
     820
    ],
    "previewPhone": "web/settings/privacy-choices/previews/data-request-desk-phone.jpg"
+  },
+  {
+   "id": "how-many-said-yes",
+   "name": "Cookie consent statistics",
+   "usefulness": 36,
+   "idea": "The share of yes, some, no and no answer over time, by purpose, country and site.",
+   "bestFor": "Marketing, privacy and web teams that run a cookie notice on one or more sites.",
+   "avoidWhen": "You need to prove what one person chose: that is the consent record.",
+   "tradeoffs": {
+    "gains": [
+     "Shows what a new notice did, on the day",
+     "No answer is counted and seen",
+     "Holds no names, so nearly everybody may see it"
+    ],
+    "costs": [
+     "Cannot answer for one person",
+     "Small sites jump from week to week",
+     "Tempts teams to push for more yes"
+    ]
+   },
+   "seenIn": [
+    "Didomi",
+    "Usercentrics"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, and how many visitors saw the notice",
+     "Filters: site, period, and \"Of all visitors\" or \"Of those who answered\"",
+     "One wide bar in four parts with the share, the number and a short meaning for each: Yes to all, Some, No, No answer",
+     "A line of yes to all by week, with a dashed mark \"Notice changed: No as large as Yes\"",
+     "Below the line one sentence: before, after, and what that means",
+     "Three tabs with the same table: by purpose, by country, by site. Columns: bar, yes, no, no answer, visitors"
+    ],
+    "flow": [
+     "Open the page: all sites, 12 weeks, of all visitors",
+     "Point at a week, or move with the arrow keys: the sentence shows its date and share",
+     "Choose a site or a period: bar, line and table follow",
+     "Press \"Of those who answered\": the grey part goes, all shares are worked out again",
+     "Export gives totals, never single visitors"
+    ],
+    "behaviour": [
+     "The four parts always add up to all visitors. No answer counts as no for the cookies",
+     "By purpose: yes to all plus those who ticked this one. By country and site: only yes to all counts as yes",
+     "Rows with fewer than 30 visitors show no shares: \"Fewer than 30, not shown\"",
+     "With few visitors in all, the line under the title says so",
+     "The mark comes from publishing a new notice. Nobody has to write it down",
+     "Weeks start on Monday. The current week is left out until it is over",
+     "By site always lists every site, whatever the filter says",
+     "Colours: yes blue, no orange, no answer grey. Neither is good or bad"
+    ],
+    "states": [
+     "default: all sites, 12 weeks",
+     "by-country: the table by country",
+     "by-site: the table by site",
+     "of-those-who-answered: without the grey part",
+     "few-answers: 36 visitors, with a warning",
+     "nothing-yet: not counted yet"
+    ],
+    "keyboard": [
+     "Tab into the line, then left and right from week to week",
+     "Left and right between the tabs"
+    ],
+    "phone": "Filters one below the other, the four shares two by two, a shorter mark on the line, and a card for each row of the table.",
+    "a11y": [
+     "Every share stands as text beside the bar",
+     "Each week has a name: \"Week of 12 Oct: 65% yes to all\"",
+     "The sentence under the line is a status"
+    ],
+    "copy": [
+     "\"No answer\", not \"Bounce\" or \"Ignored\"",
+     "Say of whom: \"Of all visitors\"",
+     "Report a fall without alarm: fewer yes can mean a fairer notice"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The bar and the sentence first, the tables below"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A weekly email with the four shares and the sentence"
+    }
+   ],
+   "alternatives": [
+    "privacy-choices/proof-of-consent",
+    "privacy-choices/consent-settings-page",
+    "experiments-rollouts"
+   ],
+   "states": [
+    "default",
+    "by-country",
+    "by-site",
+    "of-those-who-answered",
+    "few-answers",
+    "nothing-yet"
+   ],
+   "height": 980,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/privacy-choices/how-many-said-yes.html",
+   "preview": "web/settings/privacy-choices/previews/how-many-said-yes.jpg",
+   "previewSize": [
+    1200,
+    980
+   ],
+   "previewPhone": "web/settings/privacy-choices/previews/how-many-said-yes-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 Count the shelf and the order fills itself, take the photo, then check out.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales reps and merchandisers who visit the same shops every few weeks.
@@ -81,3 +81,4 @@ Each product becomes a block: name and amount on top, two large steppers under i
 - [Repeat the last order](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/repeat-last-order.md) in Order entry by staff: Start from an earlier order; it is filled in, and what changed since is marked.
 - [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md) in Order entry by staff: All products in one list with an amount box beside each; fill in what you need.
 - [Photo report from site](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/photo-report.md) in Inspections and safety checklists: Take many photos first, then sort them by area, draw on them, add a note. The report is ready.
+- Alternative to [Door-to-door list by street (walk list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/door-to-door-list.md): Every door of the street in a row. One press: nobody in, yes, no or come back.

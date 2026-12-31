@@ -4,7 +4,7 @@
 Note something about yourself every day, and see what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat, close the day button, complete diary, complete entry, finish logging, end of day summary, weight forecast.
+15 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat, close the day button, complete diary, complete entry, finish logging, end of day summary, weight forecast, copy meal, copy yesterday, skin tracker, mole tracker, mole map, skin photo diary, migraine diary, headache diary, caffeine tracker, alcohol tracker, CBT journal, thought diary, cognitive distortions, body map of spots, skin progress photos, units of alcohol, caffeine half-life.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If "Good" and "bad" are too rough, as in therapy or coaching: **Mood meter with feeling words** (`mood-meter`). Pleasant or not, and how much energy, lead to an exact word.
 - If people have to say how much they ate and do not know grams: **Portion size by picture** (`portion-by-picture`). They recognise a plate or half a tin at once. Open it from the amount in the food search.
 - If averages come out wrong because people forget to note a meal: **Close the day (complete diary)** (`close-the-day`). Closing asks about the empty meals, and only closed days count.
+- If people eat the same meals again and again: **Same meal as another day (copy meal)** (`same-meal-as-before`). A whole earlier meal goes in with one press, and what differs is unticked.
+- If it is about attacks that come and go, such as migraine: **Headache diary with an attack in progress** (`attack-in-progress`). One press starts the clock. Nobody fills in a form with a headache.
+- If something on the skin has to be watched over weeks or months: **Skin photo log** (`photos-of-the-same-spot`). Same place, same size, two dates beside each other.
+- If people ask whether one more coffee will cost them their sleep: **Caffeine or alcohol still in your body** (`still-in-your-body`). The curve shows what is left at bedtime, before they drink it.
+- If people work on worrying thoughts, alone or with a therapist: **Thought record (CBT)** (`thought-record`). One question at a time leads from the thought to a fairer one.
 
 ## Compare
 
@@ -29,11 +34,16 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Faces scale | One face | Seconds | Nothing by itself | Low | Very good | Low |
 | Cycle calendar | Bleeding, symptoms, temperature | Seconds | Next period, fertile days, ovulation | Medium: an estimate | Good | High: forecast and correction |
 | Food search and add | Several foods at once | Seconds a food | The sum before adding | High | Very good, with barcode | High: search, units, barcodes |
+| Same meal as another day (copy meal) | A whole earlier meal | One press, or a few | What you ate on other days | As exact as the first time | Very good, also by swipe | Low, on top of a diary |
 | Portion size by picture | How much of one food | One press | Grams and calories of it | Medium: a good guess | Very good | Medium: pictures per food |
+| Headache diary with an attack in progress | Start, end, pain, medicine | One press, details later | Days with attacks and medicine | High for times | Made for it: dark, large buttons | Medium: clock, calendar |
 | Cycle ring | Start of a period | Seconds | Today’s place in the cycle | Medium: an estimate | Very good | Medium |
+| Skin photo log | A photo of one spot | Under a minute | What changed between two dates | Good if the photos line up | Made for it | High: camera, overlay, body picture |
 | Photo food diary | A photo and a time | Seconds | When and how regularly you eat | Low: no figures | Made for it | Medium |
 | Close the day (complete diary) | That the day is complete | One to three presses | Where days like this lead | Knows which days are complete | Very good, result on top | Low, on top of a diary |
 | Mood meter with feeling words | One word, and why | Half a minute | Where your feelings gather | High for feelings | Good, in two steps | Low |
+| Caffeine or alcohol still in your body | Drinks and their time | One press a drink | What is left at bedtime | Low: an average curve | Very good | Low |
+| Thought record (CBT) | One bad moment, in seven steps | Five to ten minutes | The feeling before and after | Words, not figures | Good, one question a screen | Low |
 
 ## Options
 
@@ -62,30 +72,55 @@ A month with past, expected and fertile days as bands; press a day to note how y
 Search, scan or pick recent foods; plus takes the usual amount, and several go in at once. Best for: Any food diary, recipe tool, canteen or hospital meal order with a large list of foods. Avoid when: People choose from a short, fixed menu. Then show the menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-search-and-add.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/food-search-and-add.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/food-search-and-add-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/food-search-and-add.html)
 
-### 6. Portion size by picture (`portion-by-picture`)
+### 6. Same meal as another day (copy meal) (`same-meal-as-before`)
+
+Your last dinners in a list: one press adds a whole one, or untick what was different. Best for: Food diaries of people who cook for two days or have the same breakfast every morning. Avoid when: Every meal is new. Then search and add is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/same-meal-as-before.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/same-meal-as-before.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/same-meal-as-before-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/same-meal-as-before.html)
+
+### 7. Portion size by picture (`portion-by-picture`)
 
 Press the plate that looks like yours, a part of the pack, or type grams; the calories follow. Best for: Food diaries, diabetes and diet apps where people eat home-made or served food. Avoid when: Food comes in fixed pieces, such as one banana. Then a number of pieces is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/portion-by-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/portion-by-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/portion-by-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/portion-by-picture.html)
 
-### 7. Cycle ring (`cycle-ring`)
+### 8. Headache diary with an attack in progress (`attack-in-progress`)
+
+One press starts the clock on a dark, quiet screen; the questions come when it is over. Best for: Migraine, cluster headache, cramps, seizures: anything that starts, hurts and ends. Avoid when: The complaint is there all day, every day. Then one entry a day fits better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/attack-in-progress.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/attack-in-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/attack-in-progress-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/attack-in-progress.html)
+
+### 9. Cycle ring (`cycle-ring`)
 
 The cycle is a ring with a mark for today; the middle says how many days to your period. Best for: The home screen of a period tracker, a tile, or a watch. Avoid when: People plan by date or have very irregular cycles. A calendar is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-ring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/cycle-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/cycle-ring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/cycle-ring.html)
 
-### 8. Photo food diary (`photo-food-diary`)
+### 10. Skin photo log (`photos-of-the-same-spot`)
+
+Spots marked on a body; each has its photos by date, two of them side by side or under a slider. Best for: Moles, eczema, wounds, scars, hair, and the time after skin surgery. Avoid when: One photo for a doctor is all you need. Then use a plain upload.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photos-of-the-same-spot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photos-of-the-same-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photos-of-the-same-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/photos-of-the-same-spot.html)
+
+### 11. Photo food diary (`photo-food-diary`)
 
 Photos of meals by the hour, no counting; a week view shows when you eat. Best for: Regular meals, eating disorders in treatment, coaching, allergies, people tired of counting. Avoid when: Exact figures are needed, as with insulin or kidney diets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/photo-food-diary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/photo-food-diary.html)
 
-### 9. Close the day (complete diary) (`close-the-day`)
+### 12. Close the day (complete diary) (`close-the-day`)
 
 Press Close the day; it asks about empty meals and says where days like this lead. Best for: Diaries that work with averages or advice: food, pain, sleep, drinking. Added to a food diary, not used alone. Avoid when: One entry is already the whole day, as with a mood face. Leave out the weight forecast for people with an eating disorder, children, and in pregnancy.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/close-the-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/close-the-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/close-the-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/close-the-day.html)
 
-### 10. Mood meter with feeling words (`mood-meter`)
+### 13. Mood meter with feeling words (`mood-meter`)
 
 Feelings on a field: right is pleasant, up is high energy; press the word that fits. Best for: Therapy, coaching, schools and teams that learn to name feelings. Avoid when: A quick daily check-in. Thirty-six words are too many for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/mood-meter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/mood-meter.html)
+
+### 14. Caffeine or alcohol still in your body (`still-in-your-body`)
+
+Press a drink; a falling curve says how much is left at bedtime and when it is nearly gone. Best for: Sleep and habit apps, and anybody who wonders about a coffee at four. Avoid when: Somebody wants to know if they may drive. No app can say that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/still-in-your-body.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/still-in-your-body.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/still-in-your-body-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/still-in-your-body.html)
+
+### 15. Thought record (CBT) (`thought-record`)
+
+Seven questions, one at a time, lead from a bad moment to a fairer thought. Best for: Therapy between two sessions, and self-help for worry and low mood. Avoid when: People want to note a mood in passing. Seven steps are too many for that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/thought-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/thought-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/thought-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/thought-record.html)
 
 ## Pitfalls
 
@@ -101,9 +136,13 @@ Feelings on a field: right is pleasant, up is high energy; press the word that f
 - Health data sent to advertisers or synced without asking. Say where it is kept.
 - Portion pictures with plates of different sizes. Same plate, same fork, only the food changes.
 - An empty meal counted as zero. Ask, or leave the day out of the average.
+- An app that judges a skin photo. Show the change and say when a doctor should look.
+- Questions during a headache attack. Take the start and the medicine; ask the rest when it is over.
+- A curve of alcohol that people read as permission to drive. Say on the page that it never is.
+- A thought record that asks for a happy thought. Ask for a fairer one, and accept that the feeling stays.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=health-diaries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.json

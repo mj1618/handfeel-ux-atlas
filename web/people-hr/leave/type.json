@@ -3,7 +3,7 @@
   "name": "Leave and absence",
   "section": "people-hr",
   "job": "Ask for time off, answer requests, see who is away, and set the rules.",
-  "summary": "Request with balance, change or cancel, approval, who is away, many at once, year planner, balance, dates and rules.",
+  "summary": "Request, change, approve, who is away, many at once, year planner, balance, rules, overtime back and year end.",
   "usefulness": 54,
   "aka": [
     "time off request",
@@ -38,7 +38,21 @@
     "shorten holiday",
     "cancel approved leave",
     "change approved leave",
-    "return early from leave"
+    "return early from leave",
+    "TOIL",
+    "time off in lieu",
+    "comp time",
+    "compensatory leave",
+    "overtime balance",
+    "flexitime balance",
+    "leave year rollover",
+    "leave carry-over",
+    "carry forward leave",
+    "leave encashment",
+    "holiday rollover",
+    "sell leave",
+    "PTO payout",
+    "use it or lose it"
   ],
   "tags": [
     "leave",
@@ -54,7 +68,9 @@
     "settings",
     "accrual",
     "cancel",
-    "change"
+    "change",
+    "overtime",
+    "year end"
   ],
   "decide": [
     {
@@ -101,6 +117,16 @@
       "if": "Plans change after the leave was agreed",
       "use": "change-or-cancel-approved-leave",
       "because": "You give back single days or all, see what returns, and the old dates hold until the approver agrees."
+    },
+    {
+      "if": "People work over now and then and get the hours back",
+      "use": "time-off-in-lieu",
+      "because": "Each piece of overtime keeps its own end date, so hours are used before they are lost."
+    },
+    {
+      "if": "The leave year ends and days are left over",
+      "use": "what-happens-to-unused-days",
+      "because": "It shows what each person keeps, gets paid or loses while it can still be changed."
     }
   ],
   "compare": {
@@ -184,6 +210,22 @@
         "Before and after giving back",
         "One, whole or some days",
         "Good: sum stays in view"
+      ],
+      "time-off-in-lieu": [
+        "Everybody who works overtime",
+        "Overtime you worked",
+        "No",
+        "In hours, each with its end",
+        "A few hours",
+        "Good: list, then form"
+      ],
+      "what-happens-to-unused-days": [
+        "HR, and each person once",
+        "Days left on the last day",
+        "Everybody’s days, no dates",
+        "Split three ways",
+        "None: it settles the rest",
+        "Good: a block per person"
       ]
     }
   },
@@ -229,7 +271,8 @@
     "bulk-actions",
     "organisation-settings",
     "settings-pages",
-    "workspace-defaults"
+    "workspace-defaults",
+    "time-tracking"
   ],
   "sources": [
     {
@@ -381,6 +424,46 @@
       "url": "https://bamboohr.com/product-updates/edit-past-time-off-requests",
       "publisher": "BambooHR",
       "howUsed": "Leave that has begun or is over is only changed by people with that right.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Time off in lieu",
+      "url": "https://vacationtracker.io/platform/leave-policies/time-off-in-lieu/",
+      "publisher": "Vacation Tracker",
+      "howUsed": "Hours logged in small steps, approved, added to a balance, ending after a set time.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "TOIL explained",
+      "url": "https://help-selecthr.theaccessgroup.com/en/articles/11541317-toil-explained",
+      "publisher": "The Access Group",
+      "howUsed": "A record for each piece of overtime, three months until it ends, hours used and left.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Convert overtime to time off (TOIL)",
+      "url": "https://clockify.me/help/track-time-and-expenses/convert-overtime-to-time-off-toil",
+      "publisher": "Clockify",
+      "howUsed": "A person asks to turn overtime into time off; the manager agrees.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Leave encashment",
+      "url": "https://docs.frappe.io/hr/leave-encashment",
+      "publisher": "Frappe HR",
+      "howUsed": "Unused days paid with the salary: days, limit, amount for one day.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Process leave year-end activities",
+      "url": "https://www.greythr.com/help-admin/leave-management/process-leave-year-end-activities",
+      "publisher": "greytHR",
+      "howUsed": "Year end as a run: days carried on, ended or paid by rule, and taking a run back.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1455,6 +1538,226 @@
       "apps": [
         "hr",
         "projects"
+      ]
+    },
+    {
+      "id": "time-off-in-lieu",
+      "name": "Time off in lieu: overtime as hours to take back",
+      "usefulness": 40,
+      "idea": "Each piece of overtime is hours with an end date. Choose time or money; the oldest go first.",
+      "bestFor": "Teams with overtime now and then: offices, clinics, events, support.",
+      "avoidWhen": "Overtime is always paid. Then it belongs in the timesheet and the pay run.",
+      "tradeoffs": {
+        "gains": [
+          "Shows which hours end first, and when",
+          "Time or money is asked once, for each piece",
+          "Taking hours says when you leave and what is used up"
+        ],
+        "costs": [
+          "Every piece of overtime needs somebody to agree",
+          "Rules on end dates and rates differ by contract",
+          "Hours and days of leave are two balances to explain"
+        ]
+      },
+      "seenIn": [
+        "Vacation Tracker",
+        "Access SelectHR",
+        "Clockify"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Large number: hours to take back, and how many end next",
+          "A question when one is open: 4 h on Thu 17 Dec, time or money, with the date or the amount on each button",
+          "List, oldest first: hours left, what for, a block for each half hour, end date and days until then",
+          "Asked for: hours off and money on its way",
+          "Take hours off: day, hours, leave early or start late, what it means, which entries it uses"
+        ],
+        "flow": [
+          "Add overtime: day, hours, what for. The manager agrees",
+          "Choose time or money for that piece",
+          "Choose a day and hours: the blocks that would be used are hatched, and the time you leave is shown",
+          "Ask. The hours leave the balance at once and come back when you take it back"
+        ],
+        "behaviour": [
+          "Oldest hours first, but only those that have not ended by the chosen day",
+          "When hours end before that day it says so: take those first",
+          "Half-hour steps, at most one working day",
+          "Hours that wait for a yes or for your choice do not count yet",
+          "Red from 14 days before the end",
+          "Not on days the person does not work",
+          "Money = hours × hourly pay × the overtime rate, shown before choosing"
+        ],
+        "states": [
+          "Default: one choice open, 2 hours end soon",
+          "After they end: the chosen day is too late for some",
+          "Too many hours: how many are missing",
+          "Waiting for a yes",
+          "Asked",
+          "Nothing yet"
+        ],
+        "keyboard": [
+          "Arrow up and down in Hours: half an hour",
+          "Enter in the form: ask",
+          "Escape: closes Add overtime"
+        ],
+        "phone": "One column: the number, the open question, the list, then the form. End dates stand under each entry.",
+        "a11y": [
+          "The result of the form is a status",
+          "Blocks are decoration: hours left and used are written beside them",
+          "End dates in words, not only in red"
+        ],
+        "copy": [
+          "“2 h of them end on 6 Jan, in 9 days.”",
+          "“Leaving at 3:00 pm on Tue 5 Jan”",
+          "“Take 4 h off by 17 Mar” beside “Be paid $230.40”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same in one column. A message two weeks before hours end"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Going home late: “Add 1.5 h overtime?”"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A line on the payslip: hours earned, taken and left"
+        }
+      ],
+      "alternatives": [
+        "leave-balance-over-time",
+        "leave-request-with-balance",
+        "time-tracking"
+      ],
+      "states": [
+        "default",
+        "after-they-end",
+        "too-many-hours",
+        "waiting-for-a-yes",
+        "asked",
+        "nothing-yet"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "hr"
+      ]
+    },
+    {
+      "id": "what-happens-to-unused-days",
+      "name": "Unused leave at year end",
+      "usefulness": 39,
+      "idea": "A preview for each person: how many days move on, are paid out or end, before the new year opens.",
+      "bestFor": "The office, once a year, when a limit decides how many days may move on.",
+      "avoidWhen": "All days move on, or none do. Then a rule in the leave types is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody loses days by surprise: it is seen and can be mended first",
+          "Staff choose for themselves, and the office sees who has not",
+          "The cost of paying out is known before the yes"
+        ],
+        "costs": [
+          "Needs a date by which people answer",
+          "Paying days out is not allowed everywhere",
+          "Days booked in the last weeks change the numbers until the end"
+        ]
+      },
+      "seenIn": [
+        "greytHR",
+        "Frappe HR"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the last day of the leave year, and that this is a preview",
+          "The rule as a sentence with fields: up to 5 days move on, to use by 30 June; up to 3 can be paid out; the rest ends",
+          "A row per person: left, move on, paid out, end, pay, what they said",
+          "A sum of all",
+          "Bar: how many days would end, Remind, Open the new leave year",
+          "For staff: their days as blocks, two steppers, what ends, Send my choice"
+        ],
+        "flow": [
+          "Read who would lose days",
+          "Remind those who have not answered, or change one person’s numbers",
+          "Staff say how many to take next year and how many to be paid",
+          "Open the new leave year: shows the sums and names who loses days",
+          "Everybody gets a message. It can be taken back until the pay run"
+        ],
+        "behaviour": [
+          "Paid out first as chosen, then as many as allowed move on, the rest ends",
+          "No answer: as many as allowed move on, nothing is paid",
+          "Changing the rule changes all rows, except those the office changed by hand. These can follow the rule again",
+          "Move on and paid out can never be more than what is left",
+          "Money = days × pay for a day, before tax",
+          "Days that moved on carry their own last day",
+          "Staff can also take the rest as leave before the year ends"
+        ],
+        "states": [
+          "Default: 8.7 days would end",
+          "A person chooses",
+          "Nobody loses days",
+          "About to open: sums and names",
+          "New year open: numbers fixed, with a way back",
+          "Nothing left"
+        ],
+        "keyboard": [
+          "Enter in a number: the same column of the next person",
+          "Tab: move on, paid out, next person",
+          "Escape: closes the question"
+        ],
+        "phone": "Each person is a small block with four figures. Rule on top, bar with both buttons at the bottom.",
+        "a11y": [
+          "Each field is named with person and column",
+          "The sentence in the bar is a status",
+          "Days that end are a number and a word, not only red"
+        ],
+        "copy": [
+          "“8.7 days would end for 3 people”, not “Lapse: 8.7”",
+          "“Daniel Kowalczyk loses 4.5 days and has not answered.”",
+          "“Without an answer, 5 days move on and the rest ends.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The person’s own choice: blocks and two steppers"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Six weeks before: your days, what happens without an answer, and one link"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A list for the accountant: days and money for each person"
+        }
+      ],
+      "alternatives": [
+        "kinds-of-leave",
+        "leave-balance-over-time",
+        "leave-request-with-balance"
+      ],
+      "states": [
+        "default",
+        "person-chooses",
+        "nobody-loses",
+        "about-to-open",
+        "new-year-open",
+        "nothing-left"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "hr",
+        "accounting"
       ]
     }
   ],

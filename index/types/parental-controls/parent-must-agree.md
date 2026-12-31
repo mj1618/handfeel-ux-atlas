@@ -3,7 +3,7 @@
 
 The child enters a parent’s email and waits. The parent proves to be an adult and says yes or no.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games, learning, reading and chat services that children sign up to by themselves.
@@ -92,3 +92,4 @@ In the demo one device at a time, with a switch. In use each side is a full scre
 - [Ask for more time](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/ask-for-more-time.md): The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Permission slip](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/permission-slip.md) in School forms for parents: The trip on one side, "Can Leo go?" on the other. Yes opens health, payment and signature.
+- Alternative to [Pocket money and card for a child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/pocket-money-and-card.md): Weekly pocket money, chores that earn more, what the card may do, and what is saved, on one page.

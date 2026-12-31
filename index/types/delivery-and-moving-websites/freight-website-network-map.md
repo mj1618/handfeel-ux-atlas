@@ -73,4 +73,4 @@ Lists on top, then the map in full width, then the answer. The table becomes car
 
 - [Freight website with quote and tracking in the hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites/freight-website-quote-and-track.md): Two tabs on the first screen: get a price or track. Prices for three ways come right below.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers or buses are, this week and today.
+- [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md): Show the public when classes, films, services, prayers, buses or hearings are, this week and today.

@@ -3,7 +3,7 @@
 
 A button with the current language opens a short list, each written in its own words.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to ten languages, where country and currency do not change with them. With a search box it holds about thirty

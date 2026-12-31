@@ -3,7 +3,7 @@
 
 A short form on one side, with phone, email, hours and addresses beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized firms where one team answers everything

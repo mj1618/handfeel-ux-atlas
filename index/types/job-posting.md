@@ -4,7 +4,7 @@
 Write a job, say where it goes, and send it to the people who can do it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: post a job, create a job, job post form, new vacancy, job ad editor, publish a job, request for a job, request a service, post a task, post a freelance project, job request form, referral form, refer a patient, send a referral, referral to specialist, e-referral, referral link, job requisition, request to hire, headcount request, approval to hire, staff request, employee referrals, staff referral program, staff refer somebody for a job, refer a friend for a job, referral bonus, share a job.
+10 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: post a job, create a job, job post form, new vacancy, job ad editor, publish a job, request for a job, request a service, post a task, post a freelance project, job request form, referral form, refer a patient, send a referral, referral to specialist, e-referral, referral link, job requisition, request to hire, headcount request, approval to hire, staff request, employee referrals, staff referral program, staff refer somebody for a job, refer a friend for a job, referral bonus, share a job, job advert distribution, multiposting, multi-posting, job board integration, post to multiple job boards, applicants by source, job description writer, job description editor, job post editor, gender decoder, inclusive language checker, bias checker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the patient can book without anybody accepting first: **Referral link for the patient** (`referral-link`). One message instead of a form, and you still see whether it was booked.
 - If somebody has to agree before a job may be posted at all: **Job requisition form** (`ask-to-open-a-role`). It asks about money and need, not about the advert. The job post is filled in from it afterwards.
 - If colleagues know good people for the jobs you have open: **Employee referrals** (`staff-suggest-somebody`). Job, link, form and reward are on one page, and nobody has to ask what became of a friend.
+- If the job is written and the question is where it goes, for how much: **Send one job to several job boards** (`send-to-several-job-boards`). Price, reach and refusals stand side by side, and later you see which board was worth it.
+- If few people apply, or always the same kind: **Job description writer with wording check** (`wording-check-while-you-write`). It shows which words and demands put them off and offers better ones, in the text itself.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Job requisition form | Team leads who need somebody | Role, reason, and the budget | About 8 fields | Good: one column | Manager, finance or owner only |
 | Employee referrals | Any colleague | Open jobs with the reward | A name, or one link | Good: share from the phone | Your own hiring team |
 | Referral link for the patient | Doctors, nurses, advisers | The message the patient gets | One line and send | Good: short | The patient, who books |
+| Send one job to several job boards | Whoever hires, often | Job boards with prices | Ticks, one or two gaps | Good: list with a sum | Every board you tick |
+| Job description writer with wording check | Whoever writes the advert | The text with marked words | One press for each mark | Good: one mark at a time | Nobody yet: it improves the text |
 
 ## Options
 
@@ -73,6 +77,16 @@ A colleague shares an open job or names a friend, then sees how far they got and
 Send the patient a link; they book the visit themselves and you see when it is done. Best for: Physiotherapy, eye tests, dietitians, advice centres: services anybody may book. Avoid when: The other service must accept first, it is urgent, or the patient cannot use a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/referral-link.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/referral-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/referral-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/referral-link.html)
 
+### 9. Send one job to several job boards (`send-to-several-job-boards`)
+
+Tick job boards with price and reach, mend what one refuses, later stop those that bring nobody. Best for: Teams that hire often and pay for adverts, once the text of the job is ready. Avoid when: The job goes to your own page and one free board. Two ticks at the end of the job post form do that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/send-to-several-job-boards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/send-to-several-job-boards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/send-to-several-job-boards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/send-to-several-job-boards.html)
+
+### 10. Job description writer with wording check (`wording-check-while-you-write`)
+
+Words that put people off are marked while you write, each with a better one to take. Best for: Teams that write many adverts, or get few or very similar applicants. Avoid when: Jobs are copied from a checked text. Then the check belongs in that text, once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/wording-check-while-you-write.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/wording-check-while-you-write.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/previews/wording-check-while-you-write-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-posting/wording-check-while-you-write.html)
+
 ## Pitfalls
 
 - A preview on another page. People publish without looking.
@@ -88,9 +102,11 @@ Send the patient a link; they book the visit themselves and you see when it is d
 - A request to hire that lies with somebody and nobody can see with whom. Show the name and since when.
 - A friend suggested without being asked. Have the colleague confirm that they know.
 - A reward nobody can follow. Say how much, when, and what it depends on.
+- A wording check that gives a score. People chase the number; show the word and a better one instead.
+- A wording check that gives a score. People chase the number; show the word and a better one instead.
 
 ## Often used with it
 
-[Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Job levels, salary parts and raises](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md)
+[Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Job levels, salary parts and raises](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=job-posting. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting.json

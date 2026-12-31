@@ -308,8 +308,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Laundry care symbols `laundry-care-symbols` | component | 22 | built | `small-marks` | 1 of 7 | Wash, bleach, dry, iron and clean signs with plain meaning |
 | Press ripple `press-ripple` (for show) | element | 22 | mapped |  | 0 of 0 | A ring spreads from where you touched |
 | Stamp or seal `stamp` | element | 22 | built | `page-setup` | 1 of 3 | A large mark on a document: paid, void, approved |
-| Text that slides to show the rest `moving-long-text` | element | 20 | mapped |  | 0 of 2 | Text too long for its space moves past, with a pause |
-| Value with tolerance `tolerance-field` | component | 20 | mapped |  | 0 of 2 | A target with how far off is still fine |
+| Text that slides to show the rest `moving-long-text` | element | 20 | built | `text-styles` | 1 of 2 | Text too long for its space moves past, with a pause |
+| Value with tolerance `tolerance-field` | component | 20 | built | `number-fields` | 1 of 2 | A target with how far off is still fine |
 | Pattern lock `pattern-lock` | component | 18 | reviewed | `pattern-unlock-grid` | 0 of 2 | Draw a line through dots to unlock |
 | Reading aid above characters `ruby-text` | element | 18 | mapped |  | 0 of 2 | Shows how characters sound |
 | Morphing label `morphing-label` (for show) | element | 16 | mapped |  | 0 of 2 | Only the letters that differ move when a word changes |

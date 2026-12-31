@@ -3,7 +3,7 @@
 
 One day by the hour: a line of how many you need, and the shifts that fill it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, cafes, call centres and wards with peaks, and a sales or visitor history to learn from.
@@ -96,4 +96,5 @@ The chart stays, lower, with only the number on each gap. The bars become a list
 - [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - Alternative to [Timetable made from rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md): Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.
+- Alternative to [Nurse staffing by patient load](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/nurses-for-the-patient-load.md): Needed and present nurses per ward, counted from how ill the patients are. Move one and both gaps change.
 - Alternative to [Sales and labour by quarter hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/labour-by-quarter-hour.md) in Clinic and restaurant dashboards: Sales, guests, people on shift and labour share in columns of 15 minutes, with the costly ones red.

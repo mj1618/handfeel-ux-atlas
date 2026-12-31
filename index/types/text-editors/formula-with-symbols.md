@@ -3,7 +3,7 @@
 
 Press Fraction, Root or Sum and fill the boxes, or type the code and see the formula.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lessons, exams, science, engineering, and help pages that explain how a price is worked out.

@@ -3,7 +3,7 @@
 
 Similar sentences from before, with how close they are and which words differ.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help pages, manuals, contracts and product texts that change from version to version.
@@ -76,3 +76,4 @@ Matches stand under the field. Percent and Use share the first line, the sentenc
 
 - [Fill in by itself above a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/fill-in-from-translation-memory.md): Set how close a sentence must be, see what that fills in, then check only the similar ones.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- Alternative to [Word count and cost of a translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/words-and-cost-of-a-job.md): Words sorted into new, similar and repeated, each with its price, and one total for the quote.

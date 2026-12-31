@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a crime to the police</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } [hidden] { display: none !important; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 24px 64px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .where { display: flex; align-items: center; gap: 12px; min-height: 44px; } .where progress { flex: 1; } .step { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  .two { display: grid; gap: 12px; } .danger { display: grid; gap: 16px; padding: 20px; border: 2px solid var(--bad); border-radius: var(--r-lg); font-size: var(--fs-16); line-height: 24px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 150px) 40px; gap: 12px; align-items: start; } .item + .item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); } .item > .ui-btn { margin-top: 26px; }
+  .sum { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-press); } .more { display: grid; gap: 16px; margin: 4px 0 8px 11px; padding: 4px 0 4px 20px; border-left: 1px solid var(--line); }
+  .num { display: grid; gap: 4px; justify-items: start; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .num b { font-size: 36px; line-height: 44px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .num .ui-btn { margin-top: 8px; } dd { overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .wrap { padding: 12px 16px 40px; } .go .ui-btn { flex: 1 1 100%; } .item { grid-template-columns: 104px minmax(0, 1fr) 44px; } .item > :first-child { grid-column: 1 / -1; } .num b { font-size: 30px; line-height: 38px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="where" id="where"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back"><i data-ui-icon="arrow-left"></i></button><progress class="ui-progress" id="bar" aria-label="Report"></progress><span class="ui-small ui-muted ui-num" id="count"></span></div>
+  <section class="step" data-step="now"><div><p class="ui-muted" style="margin-bottom:4px">Report a crime to the police</p><h1 tabindex="-1">Is it happening now, or is anyone in danger?</h1></div>
+    <div class="two" id="now-q"><button class="ui-btn ui-btn--danger ui-btn--xl ui-btn--block" id="yes">Yes</button><button class="ui-btn ui-btn--xl ui-btn--block" id="no">No, it is over</button></div>
+    <div class="danger" id="now-yes" hidden><p><b>Call 000 now.</b> Get to a safe place first. Do not go after them. Nobody reads this form at once.</p><a class="ui-btn ui-btn--danger ui-btn--xl ui-btn--block" href="tel:000"><i data-ui-icon="phone"></i>Call 000</a><button class="ui-btn ui-btn--xl ui-btn--block" id="over">It is over, report it here</button></div></section>
+  <section class="step" data-step="what" hidden><h1 tabindex="-1">What happened?</h1>
+    <div class="ui-field"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What happened" id="what"></div><p class="ui-error" id="what-e" hidden></p></div>
+    <div class="ui-alert ui-alert--info" id="person" role="status" hidden><i data-ui-icon="phone"></i><div class="ui-alert__body"><p class="ui-alert__title" id="person-t"></p><p id="person-p"></p></div></div>
+    <div class="ui-field" id="words-f"><label class="ui-label" for="words">In your own words</label><textarea class="ui-textarea" id="words" rows="3" placeholder="Somebody broke the side window of our van and took the tools."></textarea><p class="ui-error" id="words-e" hidden></p></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="when" hidden><div><h1 tabindex="-1">When and where?</h1><p class="ui-muted">You were not there? The two times around it are enough.</p></div>
+    <div class="ui-fields">
+      <div class="ui-field is-half"><label class="ui-label" for="d1">All was well on</label><div class="ui-control" data-ui-date id="b1"><input class="ui-input" id="d1" data-value="2026-12-27" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="t1">Time, roughly</label><div class="ui-combo" data-ui-time="15" id="c1"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t1" data-value="6:30 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="d2">You noticed it on</label><div class="ui-control" data-ui-date id="b2"><input class="ui-input" id="d2" data-value="2026-12-28" data-max="2026-12-28" aria-describedby="d2-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="d2-e" hidden></p></div>
+      <div class="ui-field is-half"><label class="ui-label" for="t2">Time, roughly</label><div class="ui-combo" data-ui-time="15" id="c2"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t2" data-value="7:15 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="place">Place</label><input class="ui-input" id="place" placeholder="Street and suburb" autocomplete="off" aria-describedby="place-e"><p class="ui-error" id="place-e" hidden></p></div></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="taken" hidden><div><h1 tabindex="-1">What was taken?</h1><p class="ui-muted">With a serial number we can tell that a found thing is yours.</p></div>
+    <div><div id="items"></div><p class="ui-error" id="items-e" hidden></p></div><div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus sm"></i>Add another</button></div><p class="sum"><span>Worth together</span><b class="ui-num" id="sum"></b></p>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="seen" hidden><h1 tabindex="-1">Who or what could have seen it?</h1>
+    <fieldset class="ui-choices" id="seen"><legend class="ui-sr">Choose all that fit</legend>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="person"><span>A person saw something</span></label><div class="more" data-more="person" hidden><div class="ui-field"><label class="ui-label" for="wit">Name and phone, if you know them</label><input class="ui-input" id="wit" autocomplete="off"></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="camera"><span>There is a camera nearby</span></label><div class="more" data-more="camera" hidden><div class="ui-field"><label class="ui-label" for="cam">Whose is it, and where?</label><input class="ui-input" id="cam" autocomplete="off"><p class="ui-help">Many cameras delete after a few days. Ask them today to keep the pictures.</p></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="who"><span>I think I know who did it</span></label><div class="more" data-more="who" hidden><div class="ui-field"><label class="ui-label" for="sus">Who, and why do you think so?</label><textarea class="ui-textarea" id="sus" rows="2"></textarea></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="none"><span>Nobody, as far as I know</span></label></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="check" hidden><h1 tabindex="-1">Check and send</h1><dl class="ui-dl ui-dl--rows" id="rows"></dl>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="name">Your name</label><input class="ui-input" id="name" value="Malik Osei" autocomplete="name"></div><div class="ui-field is-half"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" value="03 5550 0142" autocomplete="tel" aria-describedby="phone-e"><p class="ui-error" id="phone-e" hidden></p></div></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send report</button></div></section>
+  <section class="step" data-step="sent" hidden><h1 tabindex="-1">Your report is in</h1>
+    <div class="num"><span>Crime number</span><b>26/418 207</b><button class="ui-btn" data-ui-copy="26/418207"><i data-ui-icon="copy"></i>Copy</button></div><p>Your insurance asks for this number and for the list of what was taken.</p>
+    <ol class="ui-timeline"><li class="is-done"><span>Report sent</span><time>Today, 2:14 pm</time></li><li class="is-now"><b>An officer reads it and calls if something is missing</b><time>By Wednesday 30 December</time></li><li class="is-next"><span>We write to you what we do, also when we cannot go on</span><time>By Monday 11 January</time></li></ol>
+    <div class="go"><button class="ui-btn ui-btn--lg" id="again">Add something to the report</button></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)], S = ui.state, esc = ui.escape;
+  const err = (id, text) => { const p = $(id); if (!p) return; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; p.hidden = !text; const f = $(id.slice(0, -2)); if (f?.matches('input, textarea')) text ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); };
+  const WHAT = [['theft', 'Something was stolen'], ['break', 'Somebody broke in', 'Into a home, a shop or a vehicle'], ['damage', 'Something was damaged on purpose'], ['hurt', 'Somebody was attacked or threatened'], ['online', 'Tricked out of money'], ['other', 'Something else']];
+  const TALK = { hurt: ['We want to talk with you about this', 'Call the station on 03 5550 0140, day and night. You choose where we meet, and you can bring somebody. You need no form.'], online: ['Call your bank first', 'It may still be able to hold the money. Then come back and report it here, with the claim number of the bank.'] };
+  $('what').innerHTML = WHAT.map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="${v}"><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join('');
+  const kind = () => document.querySelector('[name=what]:checked')?.value, steps = () => ['now', 'what', 'when', ...(['theft', 'break', undefined].includes(kind()) ? ['taken'] : []), 'seen', 'check'];
+  let now = 'now', fixing = false, sent = false, n = 0;
+  const num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+  function go(step, quiet) { now = step; all('.step').forEach((s) => { s.hidden = s.dataset.step !== step; }); const list = steps(), i = list.indexOf(step), sec = document.querySelector(`[data-step=${step}]`);
+    $('where').hidden = step === 'sent'; $('bar').max = list.length; $('bar').value = i + 1; $('count').textContent = `${i + 1} of ${list.length}`; $('back').style.visibility = i <= 0 && $('now-yes').hidden ? 'hidden' : ''; all('[data-next]').forEach((b) => { b.textContent = fixing ? 'Back to the check' : 'Continue'; });
+    if (step === 'taken' && !$('items').children.length) addItem(); if (step === 'check') check(); if (!quiet) { scrollTo(0, 0); sec.querySelector('h1').focus({ preventScroll: true }); ui.settle(sec); } }
+  const danger = (on) => { $('now-q').hidden = on; $('now-yes').hidden = !on; $('back').style.visibility = on ? '' : 'hidden'; };
+  $('yes').onclick = () => { danger(true); ui.settle($('now-yes')); $('now-yes').querySelector('a').focus(); }; $('no').onclick = () => go('what'); $('over').onclick = () => { danger(false); go('what'); };
+  function addItem(a = '', v = '', s = '') { const i = ++n, d = document.createElement('div'); d.className = 'item'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Thing that was taken');
+    d.innerHTML = `<div class="ui-field"><label class="ui-label" for="a${i}">What</label><input class="ui-input" id="a${i}" data-f="a" autocomplete="off" placeholder="Make and kind"></div><div class="ui-field"><label class="ui-label" for="v${i}">Worth</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="v${i}" data-f="v" inputmode="decimal" autocomplete="off"></div></div><div class="ui-field"><label class="ui-label" for="s${i}">Serial number</label><input class="ui-input" id="s${i}" data-f="s" autocomplete="off" placeholder="If you have it"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop aria-label="Remove">${ui.icon('x', 'sm')}</button>`;
+    $('items').append(d); d.querySelector('[data-f=a]').value = a; d.querySelector('[data-f=v]').value = v; d.querySelector('[data-f=s]').value = s; sum(); return d; }
+  const items = () => all('.item').map((d) => all('[data-f]', d).map((x) => x.value.trim())).filter(([a]) => a);
+  const sum = () => { $('sum').textContent = ui.money(all('[data-f=v]').reduce((t, x) => t + num(x.value), 0)); all('[data-drop]').forEach((b) => { b.style.visibility = $('items').children.length > 1 ? '' : 'hidden'; }); };
+  $('add').onclick = () => addItem().querySelector('input').focus(); $('items').addEventListener('input', () => { sum(); err('items-e', ''); });
+  $('items').onclick = (e) => { const b = e.target.closest('[data-drop]'); if (!b) return; const d = b.closest('.item'), after = d.nextElementSibling, name = d.querySelector('input').value.trim(); d.remove(); sum(); (after ?? $('items').lastElementChild).querySelector('input').focus(); if (name) ui.toast(`${name} removed`, { action: 'Undo', onAction() { after?.isConnected ? after.before(d) : $('items').append(d); sum(); d.querySelector('input').focus(); } }); };
+  $('what').addEventListener('change', () => { err('what-e', ''); talk(); }); $('words').addEventListener('input', () => err('words-e', '')); $('place').addEventListener('input', () => err('place-e', '')); $('phone').addEventListener('input', () => err('phone-e', ''));
+  function talk() { const t = TALK[kind()], stop = kind() === 'hurt'; $('person').hidden = !t; if (t) { $('person-t').textContent = t[0]; $('person-p').textContent = t[1]; } $('words-f').hidden = stop; document.querySelector('[data-step=what] [data-next]').hidden = stop; }
+  $('seen').addEventListener('change', (e) => { const x = e.target; if (x.type !== 'checkbox') return; if (x.checked) all('[type=checkbox]', $('seen')).forEach((o) => { if (o !== x && (x.value === 'none' || o.value === 'none')) o.checked = false; }); more(); if (x.checked) document.querySelector(`[data-more=${x.value}] .ui-input, [data-more=${x.value}] .ui-textarea`)?.focus(); });
+  const has = (v) => document.querySelector(`#seen [value=${v}]`).checked, more = () => all('[data-more]').forEach((m) => { m.hidden = !has(m.dataset.more); });
+  const day = (id) => ui.date.fromIso($(id).uiValue), at = (b, t) => `${day(b).getDate()} ${ui.date.MONTHS[day(b).getMonth()]}, ${$(t).value}`;
+  const mins = (t) => { const m = /(\d+)(?::(\d+))?\s*([ap])/i.exec(t); return m ? (m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] ?? 0) : 0; };
+  const OK = { what() { const k = kind(), w = $('words').value.trim(); err('what-e', k ? '' : 'Choose what fits best.'); err('words-e', w ? '' : 'Say in a sentence what happened.'); if (!k) document.querySelector('[name=what]').focus(); else if (!w) $('words').focus(); return !!k && !!w; },
+    when() { if (!$('b1').uiValue || !$('b2').uiValue) { $($('b1').uiValue ? 'd2' : 'd1').focus(); return false; } const late = +day('b2') + mins($('t2').value) * 6e4 < +day('b1') + mins($('t1').value) * 6e4, p = $('place').value.trim(); err('d2-e', late ? 'This is before all was well. Check the two days.' : ''); err('place-e', p ? '' : 'Enter a street and suburb.'); if (late) $('d2').focus(); else if (!p) $('place').focus(); return !late && !!p; },
+    taken() { const ok = items().length > 0; err('items-e', ok ? '' : 'Name at least one thing.'); if (!ok) document.querySelector('[data-f=a]').focus(); return ok; } };
+  function next() { if (!(OK[now]?.() ?? true)) return; const list = steps(); if (fixing) { fixing = false; go('check'); } else go(list[list.indexOf(now) + 1]); }
+  all('[data-next]').forEach((b) => { b.onclick = next; });
+  $('back').onclick = () => { if (now === 'now') { danger(false); $('yes').focus(); return; } if (fixing) { fixing = false; go('check'); return; } const list = steps(); go(list[list.indexOf(now) - 1]); };
+  function check() { const it = items(), see = [has('person') && `A person: ${esc($('wit').value.trim()) || 'name not known'}`, has('camera') && `A camera: ${esc($('cam').value.trim()) || 'place not given'}`, has('who') && `You name somebody: ${esc($('sus').value.trim())}`].filter(Boolean);
+    const row = (t, v, to) => `<div><dt>${t}</dt><dd>${v}</dd><button class="ui-btn ui-btn--link" type="button" data-fix="${to}" aria-label="Change: ${t}">Change</button></div>`;
+    $('rows').innerHTML = row('What', `${WHAT.find(([v]) => v === kind())[1]}<br>${esc($('words').value.trim())}`, 'what') + row('When', `Between ${at('b1', 't1')} and ${at('b2', 't2')}`, 'when') + row('Where', esc($('place').value.trim()), 'when') + (steps().includes('taken') ? row('Taken', `${it.map(([a, , s]) => esc(a) + (s ? ` <span class="ui-muted">(${esc(s)})</span>` : '')).join('<br>')}<br><b>${$('sum').textContent}</b>`, 'taken') : '') + row('Seen by', see.join('<br>') || 'Nobody, as far as you know', 'seen'); $('send').textContent = sent ? 'Send the changes' : 'Send report'; }
+  $('rows').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (b) { fixing = true; go(b.dataset.fix); } };
+  $('send').onclick = () => { if ($('phone').value.replace(/\D/g, '').length < 8) { err('phone-e', 'Enter a number where we can reach you.'); $('phone').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('send').removeAttribute('aria-busy'); sent = true; go('sent'); }, 700); };
+  $('again').onclick = () => go('check');
+  queueMicrotask(() => { if (S === 'happening-now') danger(true); if (S !== 'default' && S !== 'happening-now') { document.querySelector('[value=break]').checked = true; $('words').value = 'Somebody broke the side window of our van and took the tools.'; $('place').value = 'Outside 14 Harrow Street, Fitzroy'; addItem('Drill set, Kestrel K18', '640', 'K18-220931'); addItem('Laser level', '385', ''); addItem('Petty cash box', '120', ''); document.querySelector('#seen [value=camera]').checked = true; more(); $('cam').value = 'Bakery at number 12, over the door'; talk(); }
+    const to = { 'what-was-taken': 'taken', 'who-saw-it': 'seen', check: 'check', sent: 'sent' }[S]; sent = S === 'sent'; if (to) setTimeout(() => go(to, true), 80); else go('now', true); });
+});
+</script>
+</body>
+</html>

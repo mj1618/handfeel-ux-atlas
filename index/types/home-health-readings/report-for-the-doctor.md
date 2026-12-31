@@ -3,7 +3,7 @@
 
 Choose dates and parts; average, highest values and your questions stand on one or two sheets.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The step after any of the other ways: somebody has weeks of readings and a visit coming up.

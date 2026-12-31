@@ -3,7 +3,7 @@
 
 Large pictures with length and title. Press one and it plays over the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help videos, lessons, talks and product films, from six to a few hundred
@@ -78,3 +78,4 @@ One video per row, search above the topics. The player fills the width with Prev
 - [Video list beside the player](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/video-list-beside-player.md): The player on the left, small pictures on the right. Press one and it plays in place.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - Alternative to [Channel page of one maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/channel-of-one-maker.md): All videos of one maker: a short film for newcomers, the newest for followers, then rows by series.
+- Alternative to [Talk and sermon archive](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/talks-by-series-and-speaker.md): Find one talk among years of them by series, speaker or passage, then hear, watch or read it.

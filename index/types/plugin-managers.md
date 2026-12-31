@@ -4,7 +4,7 @@
 Turn parts of a product on and off, and know what each one changes.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: plugin manager, installed plugins, extensions manager, manage add-ons, add-ons list, app manager, extension settings, plugin settings, extension options, module settings, feature switches, feature toggles, enable features, optional features, apps on or off, widget manager, labs, beta features, early access, feature preview, experiments.
+8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: plugin manager, installed plugins, extensions manager, manage add-ons, add-ons list, app manager, extension settings, plugin settings, extension options, module settings, feature switches, feature toggles, enable features, optional features, apps on or off, widget manager, labs, beta features, early access, feature preview, experiments, uninstaller, uninstall a plugin, repair a plugin, repair or remove, keep my data on uninstall, modify, repair, remove, clean uninstall.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If updates can break a shop, or fix a security hole: **Plugin updates** (`plugin-updates`). Urgent, safe and risky updates are apart, each with a way back.
 - If parts do not work without each other: **Modules with dependencies** (`modules-with-dependencies`). It names everything that goes on or off too, before it happens.
 - If you want people to try something unfinished: **Labs and beta features** (`beta-features`). They choose it, know the gaps, tell you what is wrong, and can go back.
+- If a plugin or program has data that somebody may want back, or it is broken: **Uninstall or repair, and keep your data** (`remove-and-choose-what-stays`). Repair stands beside Remove, each kind of data gets its own tick, and the end says what is still there.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Plugin updates | One new version | 1 to 20 | Before, in words | Only how to update | Good | High: needs a way back |
 | Modules with dependencies | One module | 5 to 40 | Before, the whole chain | Elsewhere in the product | Good | High: rules between modules |
 | Plugin settings page | One setting | One plugin | In a preview | The whole page | Good, preview first | Medium |
+| Uninstall or repair, and keep your data | One kind of data | One plugin | Before, and again after | What stays, by tick | Good | High: must find everything |
 
 ## Options
 
@@ -66,6 +68,11 @@ Press a switch and see which other modules must go on or off with it, before it 
 One page for one plugin: on or off, its settings in sections, a live preview, and Save. Best for: Plugins with an account, many settings, or a result that people see or print. Avoid when: There are three switches to set. A panel in the list is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/plugin-settings-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/plugin-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/plugin-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/plugin-settings-page.html)
 
+### 8. Uninstall or repair, and keep your data (`remove-and-choose-what-stays`)
+
+Choose repair, change or remove, tick the data you want to keep, and see at the end what is left. Best for: Plugins and programs that hold something of value: reviews, records, photos, long settings. Avoid when: The plugin keeps nothing. Then Remove with Undo in the list is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/remove-and-choose-what-stays.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/remove-and-choose-what-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/previews/remove-and-choose-what-stays-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/plugin-managers/remove-and-choose-what-stays.html)
+
 ## Pitfalls
 
 - A switch that says nothing about its effect. Name what appears, and what stops.
@@ -81,6 +88,6 @@ One page for one plugin: on or off, its settings in sections, a live preview, an
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Linked files of a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Linked files of a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-project-files.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=plugin-managers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.json

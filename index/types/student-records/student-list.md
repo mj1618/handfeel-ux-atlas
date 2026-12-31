@@ -3,7 +3,7 @@
 
 One row per student: class, what to know, first contact and state. One search box finds them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: School offices, tutoring companies and clubs with 30 to a few thousand learners.
@@ -81,3 +81,4 @@ Each row becomes a block: name and class, contact and phone under it, then the r
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
 - [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md) in Patient lists: One row per patient: last visit, next visit and what is due. The latest due one is first.
 - [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md): Find a customer, company or lead, or pick the group you want to work with.
+- Alternative to [Start a new school year](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/start-a-new-school-year.md): Dates, classes and students filled in from last year. Decide on the few exceptions, then start.

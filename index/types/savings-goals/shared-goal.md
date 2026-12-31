@@ -77,4 +77,5 @@ The same order in one column. A request stands above the total. Dialogs are shee
 
 - [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md): One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Pocket money and card for a child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/pocket-money-and-card.md) in Parental controls and child accounts: Weekly pocket money, chores that earn more, what the card may do, and what is saved, on one page.
 - Alternative to [Group challenge with ranking](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/group-challenge.md) in Workout plans and challenges: A month of moving 30 minutes a day. See your place, log today, cheer the others.

@@ -3,7 +3,7 @@
  "name": "Number, money and slider fields",
  "section": "inputs",
  "job": "Let someone enter a number, an amount of money or a range.",
- "summary": "Number and money inputs, steppers, readings, cases, tally, sliders from an end or the middle, splits, measures, pay.",
+ "summary": "Number and money inputs, steppers, readings, tolerances, cases, tally, sliders, splits, measures and pay.",
  "usefulness": 88,
  "aka": [
   "stepper",
@@ -95,7 +95,17 @@
   "slider from the middle",
   "plus and minus slider",
   "balance slider",
-  "adjustment slider"
+  "adjustment slider",
+  "tolerance field",
+  "value with tolerance",
+  "plus or minus field",
+  "plus-minus input",
+  "target and tolerance",
+  "upper and lower limit",
+  "deviation",
+  "acceptable range",
+  "spec limits",
+  "symmetrical tolerance"
  ],
  "tags": [
   "number",
@@ -113,7 +123,9 @@
   "precision",
   "reading",
   "blood pressure",
-  "adjust"
+  "adjust",
+  "tolerance",
+  "limits"
  ],
  "decide": [
   {
@@ -210,6 +222,11 @@
    "if": "A value goes up or down from where it is now, and no change is a real answer",
    "use": "slider-from-the-middle",
    "because": "Zero has its own place in the middle, holds the handle, and is two presses away."
+  },
+  {
+   "if": "A thing never comes out exact, and somebody has to know what is still fine",
+   "use": "value-with-tolerance",
+   "because": "Target and tolerance are typed as on a drawing, and the two limits are worked out and written below."
   }
  ],
  "compare": {
@@ -373,6 +390,14 @@
     "Yes, while dragging",
     "Good: holds at zero",
     "Low to medium"
+   ],
+   "value-with-tolerance": [
+    "Yes, with its limits",
+    "Yes, but 0 means exact",
+    "No",
+    "Yes, lowest and highest",
+    "Decimal keypad, stacked plus and minus",
+    "Medium: reading 900 ±2, percent"
    ]
   }
  },
@@ -389,7 +414,8 @@
   "Metric or Imperial as one switch for the whole page, when all fields change together",
   "Shares as parts (2 to 1 to 1) or as money instead of percent",
   "A range of a fixed length, without handles at its ends",
-  "Another pair in the same frame: a match result 3 : 1, tyre pressure front and rear, a fraction"
+  "Another pair in the same frame: a match result 3 : 1, tyre pressure front and rear, a fraction",
+  "Tolerance in the same unit or in percent"
  ],
  "pitfalls": [
   "A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press",
@@ -420,7 +446,9 @@
   "A slow handle that jumps to the finger when the drag ends, so the exact place is lost",
   "Two loose boxes for one reading. People save half of it, and nobody notices that the numbers are the wrong way round.",
   "A slider from minus to plus that fills from the left end: at zero it looks half full",
-  "A middle that cannot be hit again. Let the handle hold at zero, and give a way back"
+  "A middle that cannot be hit again. Let the handle hold at zero, and give a way back",
+  "An empty tolerance read as zero, so that nearly every piece is refused",
+  "Showing only 900 ±2 and leaving the sum to people at the bench. Write 898 to 902 as well"
  ],
  "usedIn": [
   "product-editors",
@@ -434,7 +462,8 @@
   "booking-screen",
   "event-pages",
   "job-posting",
-  "image-editors"
+  "image-editors",
+  "inspections"
  ],
  "goesWith": [
   "text-fields",
@@ -793,6 +822,22 @@
    "url": "https://docs.darktable.org/usermanual/development/en/darkroom/processing-modules/module-controls/",
    "publisher": "darktable",
    "howUsed": "Two presses on a slider or its label set it back to its start value.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Tolerance Options",
+   "url": "https://cad.onshape.com/help/Content/Home/tolerance_options.htm",
+   "publisher": "Onshape",
+   "howUsed": "Symmetrical takes one value, deviation and limits take an upper and a lower one",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "About Displaying Lateral Tolerances",
+   "url": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-03B368E2-A8C6-4885-A6EC-AEBD9BD3B540.htm",
+   "publisher": "Autodesk",
+   "howUsed": "Equal values are written with ±, others with plus above minus, or as highest and lowest value",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1864,6 +1909,10 @@
    "linkedFrom": [
     {
      "ref": "number-fields/drag-the-whole-span",
+     "as": "alternative"
+    },
+    {
+     "ref": "number-fields/value-with-tolerance",
      "as": "alternative"
     },
     {
@@ -3162,6 +3211,120 @@
    "previewPhone": "web/inputs/number-fields/previews/slider-that-slows-down-phone.jpg"
   },
   {
+   "id": "value-with-tolerance",
+   "name": "Value with tolerance (plus or minus)",
+   "usefulness": 34,
+   "idea": "A target and how far off is still fine, in one box. Below it the lowest and highest value.",
+   "origin": "sourced",
+   "apps": [
+    "commerce",
+    "logistics",
+    "any"
+   ],
+   "bestFor": "Product specifications, purchase orders for parts, quality checks, filling weights, temperatures",
+   "avoidWhen": "There is no target, only a lowest and a highest value. Use two plain fields",
+   "tradeoffs": {
+    "gains": [
+     "One value to read, as people write it by hand",
+     "Nobody adds and subtracts at the bench",
+     "The same limits check the measured value"
+    ],
+    "costs": [
+     "The sign ± is not known to everybody",
+     "Two forms, and people have to find the switch"
+    ]
+   },
+   "seenIn": [
+    "Onshape",
+    "AutoCAD",
+    "Drawings and product sheets"
+   ],
+   "spec": {
+    "anatomy": [
+     "One frame: the target large, then ± and the tolerance, then the unit",
+     "Different above and below: the tolerance becomes two lines, + above −",
+     "Under it a tick “Different above and below” and a switch between the unit and %",
+     "The result in words: “Fine from 898 to 902 mm”",
+     "A bar with the lowest value, the target and the highest value. The fine part always takes the middle half",
+     "Where things are checked: a field for the measured value, a mark on the bar, and the answer in words"
+    ],
+    "flow": [
+     "Type 900, Tab, 2. The limits change with every key",
+     "Or type it all into the first box: 900 ±2, 30 +0.1 −0.5, 500 ±3%, 898 to 902. On leaving it is shared out",
+     "Tick Different above and below: both lines start with the old value",
+     "Change to %: 2 mm of 900 becomes 0.222%. The box shows three decimals, but the exact share is kept, so the limits stay 898 and 902",
+     "Type a measured value: “Fine, 1.4 mm over the target” or “0.2 mm too little”"
+    ],
+    "behaviour": [
+     "Empty and 0 differ. Empty asks: “Say how far off is still fine. Type 0 if it must be exact.” 0 says “Only 900 mm is fine”",
+     "The limits themselves are fine",
+     "A minus typed into the tolerance is taken off: the sign is already there",
+     "Going back to one value takes the smaller of the two, never the larger",
+     "Percent is always a share of the target",
+     "0,5 and 0.5 are both a half. 1,200 is twelve hundred",
+     "Errors come on leaving the box, not while typing",
+     "Store the target and the tolerance as typed, not only the limits"
+    ],
+    "states": [
+     "The same both ways",
+     "Different above and below",
+     "In percent",
+     "Exact: tolerance 0",
+     "Tolerance or target missing",
+     "Lower limit below zero"
+    ],
+    "keyboard": [
+     "Tab: target, tolerance, below, tick, unit",
+     "±: from the target to the tolerance",
+     "Each box is marked on entry, so typing replaces it"
+    ],
+    "phone": "The box takes the whole width, plus and minus are 40 px high each, and the two examples stand below each other.",
+    "a11y": [
+     "The group has the name of the measure. The boxes are “Target”, “Plus or minus”, or “Allowed above” and “Allowed below”",
+     "The limits are read out after a change",
+     "Outside is said in words, not only by a red mark"
+    ],
+    "copy": [
+     "“Fine from … to …”, not “LSL” and “USL”",
+     "“0.2 mm too little” says what to do next"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same box. At the bench a gauge sends the measured value by Bluetooth"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the answer: fine, or how much too little"
+    }
+   ],
+   "alternatives": [
+    "number-fields/two-part-reading",
+    "number-fields/measure-with-its-unit",
+    "number-fields/range-over-stock"
+   ],
+   "states": [
+    "default",
+    "percent",
+    "exact",
+    "missing",
+    "below-nothing"
+   ],
+   "height": 480,
+   "width": "container",
+   "linkedFrom": [],
+   "path": "web/inputs/number-fields/value-with-tolerance.html",
+   "preview": "web/inputs/number-fields/previews/value-with-tolerance.jpg",
+   "previewSize": [
+    960,
+    431
+   ],
+   "previewPhone": "web/inputs/number-fields/previews/value-with-tolerance-phone.jpg"
+  },
+  {
    "id": "two-part-reading",
    "name": "Two-part reading (120 over 80)",
    "usefulness": 26,
@@ -3277,7 +3440,12 @@
    "apps": [
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "number-fields/value-with-tolerance",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/number-fields/two-part-reading.html",
    "preview": "web/inputs/number-fields/previews/two-part-reading.jpg",
    "previewSize": [

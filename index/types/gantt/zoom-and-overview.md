@@ -3,7 +3,7 @@
 
 A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans longer than about four months or fifty bars, where people lose their place between the whole and the detail.

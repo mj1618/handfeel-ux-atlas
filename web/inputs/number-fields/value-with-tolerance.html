@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value with tolerance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2 { margin: 0; } .stage { max-width: 960px; margin: 0 auto; padding: 32px 24px; } .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0; }
+  /* One frame around target, tolerance and unit: it is one value */
+  .tol { display: flex; align-items: stretch; width: 100%; max-width: 380px; box-sizing: border-box; min-height: 68px; margin-top: 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: clip; } .tol:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .tol.is-bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .tol input { min-width: 0; width: 100%; box-sizing: border-box; border: 0; margin: 0; background: none; color: var(--text); font: inherit; font-variant-numeric: tabular-nums; outline: 0; } .tol input:focus { background: var(--wash-accent); } .goal { flex: 1 1 0; min-width: 0; display: flex; align-items: center; } .goal i { font-style: normal; color: var(--text-muted); margin-left: -4px; padding-right: 6px; } .goal i[hidden] { display: none; } .goal input { height: 100%; padding: 0 12px; font-size: var(--fs-32); font-weight: var(--fw-strong); text-align: right; }
+  .by { flex: 0 0 112px; display: grid; } .by label { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; min-width: 0; } .by b { font-weight: var(--fw-regular); font-size: var(--fs-24); color: var(--text-muted); text-align: center; } .by input { height: 100%; padding: 0 6px; font-size: var(--fs-24); } .by.is-two input, .by.is-two b { font-size: 18px; } .by.is-two { grid-template-rows: 1fr 1fr; } .by.is-two label + label { border-top: 1px solid var(--line); }
+  .unit { flex: none; display: grid; place-items: center; min-width: 56px; padding: 0 12px; border-left: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 10px; } .bad:empty { display: none; } .bad { margin-top: 8px; }
+  .fine { margin-top: 20px; font-size: var(--fs-20); line-height: 28px; min-height: 28px; } .fine b { white-space: nowrap; }
+  .scale { position: relative; height: 74px; margin-top: 12px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .scale .ln { position: absolute; left: 0; right: 0; top: 20px; height: 12px; background: var(--surface-2); border-radius: 6px; } .scale .ok { position: absolute; top: 20px; height: 12px; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); border-inline: 2px solid var(--accent); box-sizing: border-box; min-width: 4px; } .scale .go { position: absolute; top: 14px; width: 2px; height: 24px; margin-left: -1px; background: var(--text); }
+  .scale span { position: absolute; top: 42px; transform: translateX(-50%); text-align: center; line-height: 16px; white-space: nowrap; } .scale small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .scale .now { position: absolute; top: 0; width: 0; height: 0; margin-left: -7px; border: 7px solid transparent; border-top: 11px solid var(--text); } .scale .now.is-out { border-top-color: var(--bad); }
+  .test { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; align-items: center; margin-top: 12px; } .test .ui-label { grid-column: 1 / -1; } .test p { display: flex; gap: 6px; } .test p .ui-icon { flex: none; margin-top: 2px; } .test .is-out { color: var(--bad); }
+  @media (max-width: 760px) { .stage { padding: 20px 16px 32px; } .grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .tol { max-width: none; } .goal input { font-size: 28px; } .test { grid-template-columns: 120px minmax(0, 1fr); } .by { flex-basis: 96px; } .by.is-two input { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Value with tolerance</h1><div class="grid">
+<!-- handfeel:component:start -->
+<section id="x"></section><section id="y"></section>
+<!-- handfeel:component:end -->
+</div></main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* 1,200 is twelve hundred, 0,5 is a half. A comma counts as thousands only before exactly three digits, and never after a zero */
+const num = (t) => { t = t.trim().replace(/−/g, '-').replace(/\s/g, ''); if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); t = t.replace(',', '.'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : null; };
+const show = (n) => String(+n.toFixed(4)).replace('-', '−');
+function field(id, cap, label, unit) {
+  let two = false, pct = false;
+  $(id).innerHTML = `<h2 class="cap">${cap}</h2><fieldset><legend class="ui-label">${label}</legend><div class="tol" id="${id}-f"><label class="goal"><span class="ui-sr">Target</span><input id="${id}-t" inputmode="text" autocomplete="off" aria-describedby="${id}-e ${id}-r"><i id="${id}-tu" hidden>${unit}</i></label><div class="by" id="${id}-by"><label><b id="${id}-s" aria-hidden="true">±</b><input id="${id}-u" inputmode="decimal" autocomplete="off" aria-label="Plus or minus" aria-describedby="${id}-e ${id}-r"></label><label id="${id}-lb"><b aria-hidden="true">−</b><input id="${id}-l" inputmode="decimal" autocomplete="off" aria-label="Allowed below" aria-describedby="${id}-e ${id}-r"></label></div><span class="unit" id="${id}-un">${unit}</span></div>
+    <p class="ui-error bad" id="${id}-e" role="alert"></p><div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="${id}-2"><span>Different above and below</span></label><span class="ui-segment" role="group" aria-label="Tolerance in"><button type="button" aria-pressed="true" data-value="unit">${unit}</button><button type="button" aria-pressed="false" data-value="pct">%</button></span></div></fieldset>
+    <p class="fine" id="${id}-r" role="status"></p><div class="scale" id="${id}-g" aria-hidden="true"></div><div class="test"><label class="ui-label" for="${id}-m">Measured</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}-m" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">${unit}</span></div><p id="${id}-v" role="status"></p></div>`;
+  const el = (k) => $(`${id}-${k}`), T = el('t'), U = el('u'), L = el('l'), M = el('m');
+  /* What is written means the same after a switch: 2 mm of 900 becomes 0.22% */
+  const val = (i) => (i.dataset.shown === i.value && i.value ? +i.dataset.full : num(i.value)), put = (i, n) => { i.value = i.dataset.shown = show(+n.toFixed(3)); i.dataset.full = n; };
+  const read = () => { const t = num(T.value), u = val(U), l = two ? val(L) : u; if (t === null || u === null || l === null) return null; const f = pct ? Math.abs(t) / 100 : 1; return { t, lo: t - Math.abs(l) * f, hi: t + Math.abs(u) * f }; };
+  function flaw() { const t = num(T.value), u = num(U.value), l = num(L.value); if (!T.value.trim()) return ['Type the target.', T]; if (t === null) return [`Write the target as a number, such as 900, or all at once: 900 ±2.`, T]; if (!U.value.trim() || (two && !L.value.trim())) return ['Say how far off is still fine. Type 0 if it must be exact.', U.value.trim() ? L : U]; if (u === null || (two && l === null)) return ['Write the tolerance as a number, such as 2 or 0.5.', u === null ? U : L]; const r = read(); if (t >= 0 && r.lo < 0) return [`The lower limit would be ${show(r.lo)} ${unit}. Less than nothing is not possible.`, two ? L : U]; return null; }
+  function tell(f) { el('f').classList.toggle('is-bad', !!f); for (const i of [T, U, L]) f && f[1] === i ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); const t = f ? f[0] : ''; if (el('e').textContent !== t) el('e').innerHTML = t ? ui.icon('alert', 'sm') + `<span>${t}</span>` : ''; }
+  function draw() {
+    const r = flaw() ? null : read(), same = r && r.lo === r.hi, text = !r ? 'Fine from … to …' : same ? `Only <b>${show(r.t)} ${unit}</b> is fine` : `Fine from <b>${show(r.lo)}</b> to <b>${show(r.hi)} ${unit}</b>`; if (el('r').innerHTML !== text) el('r').innerHTML = text; el('r').classList.toggle('ui-muted', !r);
+    const m = num(M.value); if (!r) { el('g').innerHTML = '<i class="ln"></i>'; el('v').textContent = ''; return; }
+    /* The fine part always takes the middle half, so even a very small tolerance can be seen */
+    const w = r.hi - r.lo || 1, at = (v) => Math.max(1.5, Math.min(98.5, 25 + ((v - r.lo) / w) * 50)), out = m !== null && (m < r.lo - 1e-9 || m > r.hi + 1e-9), a = same ? 50 : 25, z = same ? 50 : 75, g = same ? 50 : at(r.t), tag = (p, n, s) => `<span style="left:${p}%">${n}<small>${s}</small></span>`;
+    el('g').innerHTML = `<i class="ln"></i><i class="ok" style="left:${a}%;width:${z - a}%"></i><i class="go" style="left:${g}%"></i>${m === null ? '' : `<i class="now ${out ? 'is-out' : ''}" style="left:${same ? (m === r.t ? 50 : m < r.t ? 8 : 92) : at(m)}%"></i>`}${same ? tag(50, show(r.t), 'exact') : tag(25, show(r.lo), 'lowest') + (g > 38 && g < 62 ? tag(g, show(r.t), 'target') : '') + tag(75, show(r.hi), 'highest')}`;
+    const v = el('v'); v.className = out ? 'is-out' : ''; const d = m === null ? '' : out ? `${show(m < r.lo ? r.lo - m : m - r.hi)} ${unit} too ${m < r.lo ? 'little' : 'much'}` : m === r.t ? 'Exactly on target' : `Fine, ${show(Math.abs(m - r.t))} ${unit} ${m < r.t ? 'under' : 'over'} the target`; v.innerHTML = d ? ui.icon(out ? 'x-circle' : 'check', 'sm') + `<span>${d}</span>` : M.value.trim() ? 'Write a number, such as 900.5' : '';
+  }
+  const split = (v) => { two = v; el('2').checked = v; el('by').classList.toggle('is-two', v); el('lb').hidden = !v; el('lb').style.display = v ? '' : 'none'; el('s').textContent = v ? '+' : '±'; U.setAttribute('aria-label', v ? 'Allowed above' : 'Plus or minus'); };
+  const percent = (v) => { pct = v; $(id).querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'pct') === v)); el('un').textContent = v ? '%' : unit; el('tu').hidden = !v; };
+  /* The whole value in one go, as it stands on a drawing: 900 ±2, 30 +0 -0.5, 898 to 902, 500 ± 3% */
+  function whole(text) { const n = '(\\d[\\d.,]*)', s = text.replace(/−|–/g, '-').trim(), hit = (r) => new RegExp('^' + r + '$', 'i').exec(s); let x;
+    const tail = '\\s*(%?)\\s*[a-zµ]*'; if ((x = hit(`${n}\\s*(?:±|\\+\\/-|\\+-)\\s*${n}${tail}`))) { percent(!!x[3]); split(false); ui.write(T, x[1]); ui.write(U, x[2]); return true; }
+    if ((x = hit(`${n}\\s*\\+\\s*${n}\\s*%?\\s*\\/?\\s*-\\s*${n}${tail}`))) { percent(!!x[4]); split(true); ui.write(T, x[1]); ui.write(U, x[2]); ui.write(L, x[3]); return true; }
+    if ((x = hit(`${n}\\s*(?:to|-)\\s*${n}\\s*[a-zµ]*`)) && num(x[1]) < num(x[2])) { const a = num(x[1]), b = num(x[2]); percent(false); split(false); ui.write(T, show((a + b) / 2)); ui.write(U, show((b - a) / 2)); return true; } return false; }
+  T.addEventListener('change', () => { if (whole(T.value)) ui.say(el('r').textContent); draw(); });
+  T.addEventListener('keydown', (e) => { if (e.key === 'Enter' && whole(T.value)) draw(); if (e.key === '±') { e.preventDefault(); U.focus(); } });
+  for (const i of [T, U, L]) { i.addEventListener('focus', () => i.select()); i.addEventListener('input', () => { if (el('f').classList.contains('is-bad')) tell(flaw()); draw(); }); i.addEventListener('blur', () => setTimeout(() => { if (!el('f').contains(document.activeElement)) { tell(flaw()); draw(); } }, 200)); }
+  for (const i of [U, L]) i.addEventListener('change', () => { const v = num(i.value); if (v !== null && v < 0) { ui.write(i, show(-v)); draw(); } });
+  M.addEventListener('input', draw);
+  el('2').addEventListener('change', () => { const v = el('2').checked; if (v) { L.value = U.value; Object.assign(L.dataset, U.dataset); } else { const a = num(U.value), b = num(L.value); if (a !== null && b !== null) U.value = show(Math.min(Math.abs(a), Math.abs(b))); } split(v); tell(null); draw(); });
+  $(id).querySelector('.ui-segment').addEventListener('ui:change', (e) => { const v = e.detail.value === 'pct', t = Math.abs(num(T.value)); if (v === pct) return; if (t) for (const i of [U, L]) { const n = val(i); if (n !== null) put(i, v ? n / t * 100 : n * t / 100); } percent(v); draw(); });
+  return { set(t, u, l, m, p = false) { percent(p); split(l !== null); T.value = t; U.value = u; L.value = l ?? ''; M.value = m; tell(null); draw(); }, tell() { tell(flaw()); draw(); }, whole(s) { T.value = s; whole(s); draw(); } };
+}
+const X = field('x', 'The same both ways', 'Shelf length', 'mm'), Y = field('y', 'Different above and below', 'Table leg, diameter', 'mm');
+document.addEventListener('ui:state', () => { const s = ui.state; X.set('900', '2', null, '901.4'); Y.set('30', '0.1', '0.5', '29.3');
+  if (s === 'percent') { X.set('900', '1.5', null, '901.4', true); Y.set('30', '1', '3', '29.3', true); } if (s === 'missing') { X.set('900', '', null, ''); X.tell(); Y.set('', '0.1', '0.5', ''); Y.tell(); } if (s === 'exact') { X.set('900', '0', null, '900'); Y.set('30', '0', '0.5', '30.2'); } if (s === 'below-nothing') { X.set('2', '3', null, ''); X.tell(); } });
+</script>
+</body>
+</html>

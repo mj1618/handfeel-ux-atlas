@@ -3,7 +3,7 @@
 
 Four kinds of work with an example and a price, how many places are open, and the queue with each order in it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Illustrators, tattooists, dressmakers, furniture makers, instrument builders: one person, few orders at a time.

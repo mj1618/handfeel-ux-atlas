@@ -3,7 +3,7 @@
 
 A price range narrows with each answer. Your email comes last, only to keep it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painting, roofing, moving, cleaning, printing: prices that follow a few facts
@@ -81,5 +81,6 @@ The range and its bar stay at the top while the questions scroll under them. Wha
 - [Instant quote form](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
 - [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 - [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md) in Quotes and approvals by customers: Type what you can spend, and see which lines change and what you give up.
-- Alternative to [Wedding cost calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/wedding-cost-calculator.md) in Wedding venue and catering websites: Move the guests, pick month, day and food. One total changes with it, and says what would save most.
+- Alternative to [Photos in, a price back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/price-from-photos.md): Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
+- Alternative to [Wedding cost calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/wedding-cost-calculator.md) in Wedding, party and catering websites: Move the guests, pick month, day and food. One total changes with it, and says what would save most.
 - Alternative to [Assembly estimate by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/assembly-estimate.md) in Job costing and estimates: Type the size of a room, choose the work, and quantities, hours and materials follow.

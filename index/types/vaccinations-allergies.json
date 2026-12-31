@@ -3,7 +3,7 @@
  "name": "Vaccinations and allergies",
  "section": "people-hr",
  "job": "See what was given, what is due and what to avoid",
- "summary": "Vaccination record, schedule grid, vaccines by age, vaccine card with code, allergy list, care cards, symptom checker.",
+ "summary": "Vaccination record, schedule grid, vaccines by age, card with code, session day, allergies, care cards, symptom checker.",
  "usefulness": 39,
  "aka": [
   "immunisation record",
@@ -21,7 +21,13 @@
   "triage card",
   "urgent care card",
   "symptom checker",
-  "non-urgent, urgent, emergency"
+  "non-urgent, urgent, emergency",
+  "vaccine clinic flow",
+  "school vaccination session",
+  "mass vaccination",
+  "record a vaccination",
+  "batch number scan",
+  "observation period after vaccination"
  ],
  "tags": [
   "health",
@@ -32,7 +38,9 @@
   "triage",
   "clinic",
   "school",
-  "children"
+  "children",
+  "session",
+  "batch"
  ],
  "decide": [
   {
@@ -69,6 +77,11 @@
    "if": "People do not know which level is theirs",
    "use": "symptom-checker",
    "because": "It asks the dangerous signs first and gives one answer."
+  },
+  {
+   "if": "Staff vaccinate many people in a row",
+   "use": "vaccination-day",
+   "because": "It leads through questions, batch and arm, and watches the time afterwards."
   }
  ],
  "compare": {
@@ -136,6 +149,14 @@
     "Show or send",
     "An issuer and a reader",
     "Best place for it"
+   ],
+   "vaccination-day": [
+    "Who is next, who may leave?",
+    "Staff on the day",
+    "The person now",
+    "Vaccinated, start 15 minutes",
+    "Queue and today’s batches",
+    "Three parts with a switch"
    ]
   }
  },
@@ -147,7 +168,9 @@
   "A picture of the paper card beside each past dose",
   "Severity as three steps instead of words with examples",
   "A note card for doctors with codes beside the plain names",
-  "Care cards with an icon, or in several languages"
+  "Care cards with an icon, or in several languages",
+  "One or two doses in the same session, one per arm",
+  "Waiting time of 15 or 30 minutes, by vaccine and person"
  ],
  "pitfalls": [
   "Saying “not vaccinated” when there is only no record.",
@@ -161,7 +184,8 @@
   "A phone number on a care card that nobody answers at night.",
   "A symptom checker that names illnesses. Say where to go, and let clinicians sign off every rule.",
   "More on the code than the door needs to know.",
-  "All demo advice here is an example. Do not take medical wording from it."
+  "All demo advice here is an example. Do not take medical wording from it.",
+  "Keeping the arm or the answers from the person before. Only the batch may stay."
  ],
  "usedIn": [
   "patient-records",
@@ -257,6 +281,22 @@
    "url": "https://www.nhs.uk/conditions/fever-in-children/",
    "publisher": "NHS",
    "howUsed": "Shows self-care, urgent and emergency advice on one page. Our own wording is an example and shorter.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Vaccine administration: after giving vaccine",
+   "url": "https://cdc.gov/vaccines/hcp/administration/after.html",
+   "publisher": "CDC",
+   "howUsed": "15 minutes of observation for most vaccines and 30 for some people, and what has to be written down: date, maker, lot number, who gave it. Used for the clock and the record.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Record vaccinations",
+   "url": "https://guide.ravs.england.nhs.uk/record-vaccinations/",
+   "publisher": "NHS England",
+   "howUsed": "Order of the questions: person, date, vaccinator, vaccine and batch, consent, body site, then check. Batches are entered before the session.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -733,7 +773,12 @@
    "apps": [
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "vaccinations-allergies/vaccination-day",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/vaccinations-allergies/vaccination-schedule-grid.html",
    "preview": "web/people-hr/vaccinations-allergies/previews/vaccination-schedule-grid.jpg",
    "previewSize": [
@@ -1097,6 +1142,127 @@
     760
    ],
    "previewPhone": "web/people-hr/vaccinations-allergies/previews/vaccine-card-with-code-phone.jpg"
+  },
+  {
+   "id": "vaccination-day",
+   "name": "Vaccination session",
+   "usefulness": 30,
+   "idea": "Next person, three health questions, scan the batch, which arm. Then a clock until each may leave.",
+   "bestFor": "Staff at a school, a pharmacy or a clinic who vaccinate many people in a row with one or two vaccines.",
+   "avoidWhen": "One patient is in the room and several vaccines are due. Record them in the schedule grid.",
+   "tradeoffs": {
+    "gains": [
+     "One screen from calling the person to sending them home",
+     "An expired batch cannot be used by mistake",
+     "Nobody is forgotten in the waiting area"
+    ],
+    "costs": [
+     "Made for a session, not for a single visit",
+     "Needs a list of today’s batches before you start",
+     "The questions differ by vaccine and have to be kept up to date"
+    ]
+   },
+   "seenIn": [
+    "Record a vaccination service by NHS England"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: vaccine and date, how many are done and to go",
+     "Left: Next, in order of arrival, with age and since when they are here",
+     "Middle, the largest: the person now, with birth date, vaccine and allergies, then 1. Ask, 2. Scan the batch, 3. Where, and one button",
+     "Right: Waiting after, one row per person with a clock, until when, and Feels unwell"
+    ],
+    "flow": [
+     "Ask the three questions and press No or Yes",
+     "Scan the vial or type the number. The line below says good until when and how many doses are left",
+     "Choose the arm",
+     "The button says what is still missing, and in the end “Vaccinated, start 15 minutes”",
+     "The person moves to the right with a running clock, and the next one stands in the middle",
+     "At zero the row says “May leave”. Press Has left when they go"
+    ],
+    "behaviour": [
+     "Any Yes stops: ask the doctor in charge, then “Doctor says go on” or “Not today”. Both are written down",
+     "The batch stays from the person before, with “Same vial as before”. The arm and the answers never do",
+     "Expired, unknown or empty batch: refused with the reason and what to do",
+     "Doses left go down by one each time",
+     "Waiting time 15 minutes, as the CDC recommends for most vaccines; some people need 30. Set it per vaccine and per person",
+     "Feels unwell stops the clock, calls the doctor and puts the row on top. When well again the time starts anew",
+     "Order at the right: unwell, then who may leave soonest",
+     "Pressing somebody in Next calls them out of turn; the person in the middle goes back to the top of the list",
+     "Undo after the press brings back the person, the answers and the dose",
+     "Saved: person, vaccine, batch, expiry, arm, time, who gave it"
+    ],
+    "states": [
+     "Default: Mia is next, nothing answered",
+     "Reaction before: the stop with the doctor’s answer",
+     "Batch out of date: refused, take another",
+     "May leave: a clock has run out",
+     "Unwell: on top, the doctor is called",
+     "Queue empty: how many were done and how many still wait"
+    ],
+    "keyboard": [
+     "Tab: questions, batch, arm, button",
+     "A scanner types the number and Enter: it is checked at once",
+     "After the button: focus on the next name"
+    ],
+    "phone": "Three parts with a switch: Next, Now, After, with their counts. It says “After, unwell” when somebody needs help.",
+    "a11y": [
+     "Questions are groups of two buttons named by the question",
+     "The result of the scan is read out",
+     "A clock that ends is read out once, the running seconds are not",
+     "Unwell is a word at the top of the list, not only red"
+    ],
+    "copy": [
+     "Questions in plain words: “Ever a bad reaction to a vaccine?”",
+     "“Put it aside and take another”",
+     "The disabled button says why"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One nurse with one phone: the camera scans the vial"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The usual form at a table in a school hall"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "In the waiting area: first names and until when, nothing else"
+    }
+   ],
+   "alternatives": [
+    "vaccinations-allergies/vaccination-schedule-grid",
+    "queues-check-in",
+    "patient-forms"
+   ],
+   "states": [
+    "default",
+    "reaction-before",
+    "batch-out-of-date",
+    "may-leave",
+    "unwell",
+    "queue-empty"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "health",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/vaccinations-allergies/vaccination-day.html",
+   "preview": "web/people-hr/vaccinations-allergies/previews/vaccination-day.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/people-hr/vaccinations-allergies/previews/vaccination-day-phone.jpg"
   }
  ],
  "created": "2026-12-31",

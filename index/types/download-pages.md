@@ -4,7 +4,7 @@
 Get the right file for this device and know how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog, driver download finder, drivers and downloads page, support downloads by model, firmware downloads, find my driver, serial number lookup.
+9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog, driver download finder, drivers and downloads page, support downloads by model, firmware downloads, find my driver, serial number lookup, form library, forms library, find a form, forms and publications, government forms, form finder, form number search.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your users have a terminal open: a command line tool, a library, a server: **Install command to copy** (`install-command`). One line to copy, and it can be put into scripts and notes.
 - If your app runs in the browser and people use it often: **Install box with pictures (PWA)** (`install-box-with-pictures`). No store and no file. The browser asks, with your pictures in the box.
 - If the file has to fit a printer, scanner or other thing the visitor owns: **Driver finder by model or serial number** (`driver-for-my-model`). The number on the label decides, so nobody picks from 40 files.
+- If an office has many forms, and people know a number, an old name or only the need: **Find a form by number or need** (`find-a-form`). One field reads all three, online comes before paper, and old editions are caught.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Table of all files | Any file, any version | One, after looking | The visitor | Checksums, version dates | Generated at each release | IT and experts |
 | App store listing | Phone app | One or two | The store | Ratings, pictures | New pictures with each redesign | Phone users |
 | Install command to copy | Tool in the terminal | Copy, paste, Enter | The package tool | Script can be read first | Several package tools | Developers |
+| Find a form by number or need | An official form | Search, then one | The newest, unless yours still counts | Number, edition, what you need | Words, editions, old numbers | Anybody dealing with an office |
 | Install box with pictures (PWA) | Web app with an icon | Two | Always the newest | Pictures, web address | Two fields in the manifest | People who already use it |
 
 ## Options
@@ -68,7 +70,12 @@ The page in the store: icon, name, rating, and a row of pictures or a film that 
 One line for your terminal with a Copy button, for each system and package tool. Best for: Command line tools, libraries, servers, anything developers install. Avoid when: People who have never opened a terminal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-command.html)
 
-### 8. Install box with pictures (PWA) (`install-box-with-pictures`)
+### 8. Find a form by number or need (`find-a-form`)
+
+Type a form number, an old number or what you want to do; fill it in online or take the PDF. Best for: Councils, tax and health offices, universities, HR: twenty forms or more. Avoid when: Fewer than about ten forms: a plain list is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/find-a-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/find-a-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/find-a-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/find-a-form.html)
+
+### 9. Install box with pictures (PWA) (`install-box-with-pictures`)
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe. Best for: Web apps people use every week: accounting, booking, chat, dashboards. Avoid when: First-time visitors, or features that need a real phone app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-box-with-pictures.html)
@@ -87,11 +94,10 @@ The browser asks “Install?” with the app’s icon, a line of text and pictur
 - Store pictures that are all mood and no screen, or a text cut in two by the gap between two pictures.
 - An install box on the first visit. Wait until somebody has come back.
 - A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
-- A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
-- A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
+- Old editions of a form that people still have at home. Let them type the number and edition, and say if you take it.
 
 ## Often used with it
 
-[App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Open in app and leaving pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md)
+[App download page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-download-designs.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Hero designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Open in app and leaving pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages.md), [App pages and install prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings.md), [Code package and project pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=download-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.json

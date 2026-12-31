@@ -3,7 +3,7 @@
 
 Faces of current students. Filter by course or country, choose one and send your question.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges, courses, clubs and employers where people want to hear it from somebody like them

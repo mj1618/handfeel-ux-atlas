@@ -3,7 +3,7 @@
   "name": "A/B tests and feature rollouts",
   "section": "marketing",
   "job": "Show a change to some people first, compare, then give it to everybody or take it back.",
-  "summary": "A/B test setup and results, app store test, staged rollout, flags with rules, email test, flag list.",
+  "summary": "A/B test setup, sample size, results, app store test, staged rollout, flags with rules, email test, flag list.",
   "usefulness": 42,
   "aka": [
     "ab testing",
@@ -27,7 +27,14 @@
     "product page optimization",
     "app icon test",
     "screenshot test",
-    "ASO test"
+    "ASO test",
+    "sample size calculator",
+    "test duration calculator",
+    "A/B test calculator",
+    "power calculator",
+    "statistical power",
+    "minimum detectable effect",
+    "MDE"
   ],
   "tags": [
     "testing",
@@ -35,7 +42,9 @@
     "flags",
     "statistics",
     "audience",
-    "app store"
+    "app store",
+    "sample size",
+    "calculator"
   ],
   "decide": [
     {
@@ -72,6 +81,11 @@
       "if": "You want more installs of a phone app, and people decide in the store",
       "use": "app-store-page-test",
       "because": "Icon, pictures and first words are tried where people see them, beside other apps."
+    },
+    {
+      "if": "You want to know before building a test whether it can ever give an answer",
+      "use": "how-many-people-the-test-needs",
+      "because": "You say what change is worth finding, and get shoppers and weeks, with the price of looking for less."
     }
   ],
   "compare": {
@@ -131,6 +145,13 @@
         "Winner for the whole store",
         "Low: compare three pictures",
         "High: runs through the store"
+      ],
+      "how-many-people-the-test-needs": [
+        "How long must it run?",
+        "Nobody yet",
+        "Weeks and people",
+        "Some: what change matters",
+        "Low: one formula"
       ]
     }
   },
@@ -156,7 +177,8 @@
     "Percentages without people. \"10%\" means little, \"430 of 4,464 a week\" can be judged.",
     "Saving a flag to production by accident. Name the place on the button and list the changes in words.",
     "Flags that stay for years. Give each an owner and a day to look at it again.",
-    "Choosing the best email by opens. Some mail apps open every message by themselves."
+    "Choosing the best email by opens. Some mail apps open every message by themselves.",
+    "Choosing the change to look for because it fits two weeks. Ask what change would alter the decision, then see what it costs."
   ],
   "usedIn": [
     "analytics-screen",
@@ -173,7 +195,8 @@
     "confirmations",
     "alert-watch",
     "app-download-designs",
-    "download-pages"
+    "download-pages",
+    "checkers-calculators"
   ],
   "sources": [
     {
@@ -270,6 +293,30 @@
       "url": "https://support.google.com/googleplay/android-developer/answer/12053285?hl=en",
       "publisher": "Google",
       "howUsed": "Icon, graphics and text against the current page, by installs, with a calculator for the time needed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sample size calculator",
+      "url": "https://www.evanmiller.org/ab-testing/sample-size.html",
+      "publisher": "Evan Miller",
+      "howUsed": "Rate now, smallest effect, power and significance give the people for each version. Basis for the fields of our calculator.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "A/B test sample size calculator",
+      "url": "https://www.optimizely.com/tools/sample-size-calculator",
+      "publisher": "Optimizely",
+      "howUsed": "Three fields, 95% as the usual setting, the answer for each version.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "A/B test sample size and duration calculator",
+      "url": "https://wingify.com/tools/ab-test-duration-calculator/",
+      "publisher": "Wingify",
+      "howUsed": "Asks for visitors and gives days; advises at least a full week and a larger target when it takes too long.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1042,6 +1089,108 @@
         "everybody"
       ],
       "height": 1000,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "how-many-people-the-test-needs",
+      "name": "Sample size and test duration calculator",
+      "usefulness": 37,
+      "idea": "Say what change is worth finding; see the weeks and people it takes, and what a smaller one costs.",
+      "bestFor": "Teams deciding whether an A/B test is worth building",
+      "avoidWhen": "The test is set up already: show it in the set-up",
+      "tradeoffs": {
+        "gains": [
+          "Stops tests that could never show anything",
+          "The curve makes the price of a small effect obvious",
+          "Nobody has to know what power means"
+        ],
+        "costs": [
+          "Guesses go in, so the answer is a guess",
+          "One more page before the real work"
+        ]
+      },
+      "seenIn": [
+        "Evan Miller: rate, effect, power and significance",
+        "Optimizely: sample size for each version",
+        "Wingify: days, with advice when it takes too long"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading \"How long must the test run?\"",
+          "Left: shoppers who order now (52 of 100); in a grey box the smallest change worth finding, as a slider with \"3 points, from 52 to 55 of 100\" and \"About 180 more orders a week\"; shoppers a week; versions 2, 3 or 4; folded away \"95% sure, 80% chance to find it\"",
+          "Right: the answer, very large (\"2 weeks\"), and \"8,698 shoppers, 4,349 for each version\", with \"Use in a new test\"",
+          "A curve: weeks against the size of the change, with your point on it",
+          "A table: 1, 2, 3, 5 and 8 points with shoppers and weeks, yours marked"
+        ],
+        "flow": [
+          "Write what you know: how many order now, how many come.",
+          "Move the slider until the gain is just worth the work.",
+          "Read the weeks. Too long? Take the offered larger change, or see that a test makes no sense here.",
+          "Press \"Use in a new test\". The set-up opens with these numbers."
+        ],
+        "behaviour": [
+          "For each version n = (z(1 - a/2) * sqrt(2p(1 - p)) + z(power) * sqrt(p(1 - p) + q(1 - q)))² / (q - p)², rounded up. p is the rate now, q the rate with the change, a = 1 - how sure",
+          "With 3 or 4 versions each is compared with the first, and a is divided by the number of comparisons",
+          "Weeks = people for all versions / shoppers a week, rounded up to whole weeks, at least 1",
+          "More than 8 weeks: a warning with the smallest change that fits into 8 weeks, as a button. If none does: advice to test a page more people see, or to ask five of them",
+          "Slider from 0.5 to 10 points in half points; it stops where the rate would pass 99",
+          "The curve can be pressed or dragged, a row of the table pressed: both move the slider",
+          "The scale of the curve goes up in steps (8, 12, 16, 28, 52, 104 weeks), so it does not jump at each move",
+          "Everything changes while you type. Errors appear after leaving the field"
+        ],
+        "states": [
+          "default: 3 points, 2 weeks",
+          "small-change: 1 point, 14 weeks, too long",
+          "few-people: 450 shoppers a week, 20 weeks",
+          "three-versions: more people, surer comparisons",
+          "error: 520 of 100"
+        ],
+        "keyboard": [
+          "Arrow keys on the slider change by half a point",
+          "Enter on a row of the table takes that change; the focus stays there",
+          "The curve is for the pointer; slider and table do the same"
+        ],
+        "phone": "The answer stands above the fields, so it is in view while the slider moves. Curve and table follow.",
+        "a11y": [
+          "The answer is a status",
+          "The curve has one sentence as its label and the table with the same numbers under it",
+          "\"Statistical significance\" and \"Statistical power\" stand under the plain questions"
+        ],
+        "copy": [
+          "\"Smallest change worth finding\", not \"MDE\"",
+          "Points and \"from 52 to 55 of 100\", so nobody mixes up points and percent",
+          "\"That is too long\", then what to do"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same calculator with the answer on top."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Fields and answer side by side from 900 px, below that in one column."
+        }
+      ],
+      "alternatives": [
+        "ab-test-setup",
+        "ab-test-results",
+        "free-tool-pages/calculator-page"
+      ],
+      "states": [
+        "default",
+        "small-change",
+        "few-people",
+        "three-versions",
+        "error"
+      ],
+      "height": 900,
       "width": "full",
       "apps": [
         "any"

@@ -3,7 +3,7 @@
 
 The steps before the year can close, in any order, with proof, a person and what is left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose year end takes weeks and passes between the office and an outside accountant.

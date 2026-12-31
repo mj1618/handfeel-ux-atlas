@@ -3,7 +3,7 @@
 
 A few fixed times in large type, with length and who it is for.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Churches, temples, clubs, clinics, guided tours, office hours: one to five fixed times

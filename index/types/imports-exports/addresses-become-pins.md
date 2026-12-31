@@ -3,7 +3,7 @@
 
 See every row as a pin, then settle the addresses that were not found or fit two places.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer, shop and site lists for delivery rounds, visits, territories or a store finder.

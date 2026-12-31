@@ -4,7 +4,7 @@
 Let someone find a font by its name, its look or its use.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font, type tester, font tester, font preview, font specimen, waterfall, test drive a font, try a font, variable font, variable font axis sliders, weight width slant sliders, font axes, wght wdth slnt, font manager, font management, font library, activate fonts, font sets, font collections, duplicate fonts, install fonts.
+10 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: font picker, font menu, font selector, font chooser, typeface picker, type chooser, font dialog, font dropdown, font family picker, font pairing picker, panel font picker, font chooser with local fonts, local fonts, font browser, similar fonts, missing font, replace font, type tester, font tester, font preview, font specimen, waterfall, test drive a font, try a font, variable font, variable font axis sliders, weight width slant sliders, font axes, wght wdth slnt, font manager, font management, font library, activate fonts, font sets, font collections, duplicate fonts, install fonts, font comparison, compare fonts, compare two fonts, overlay letters, font overlay, letterform comparison, font diff, superimpose fonts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one font is on the shortlist, and you must be sure before you buy or use it: **Type tester for one font** (`test-one-font`). Your own words in all sizes and weights and on a page show what a name in a list cannot.
 - If your font is variable, and a weight or width between the usual ones is wanted: **Variable font sliders** (`variable-font-sliders`). Every step in between is there, and the sample changes while you drag. The named stops keep it simple.
 - If hundreds of fonts belong to different clients or projects, and most are not needed today: **Font library with sets to switch on and off** (`font-library-with-sets`). One switch turns a whole set on, and nothing goes that an open document still needs.
+- If two fonts look nearly the same, and somebody has to say what the difference is: **Two fonts over each other (font comparison)** (`two-fonts-over-each-other`). Laid over each other, a wider R or a lower a is seen at once. Side by side the eye has to remember.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Similar fonts and missing font | A font you know | 5 nearest of any number | One font name | 2 | High: measuring every font |
 | Variable font sliders | One font and its axes | 1 with every step | None, stops have names | 1 for a stop, or drag | Medium, if the font is variable |
 | Font library with sets to switch on and off | Sets by client or project | Thousands | None for sets | 1 turns on a set | High: installing, files, documents |
+| Two fonts over each other (font comparison) | Two fonts | 2 at a time | None | 2 menus, then 1 | Medium: lining up letters |
 
 ## Options
 
@@ -80,6 +82,11 @@ One font with a slider each for weight, width and slant. The sample changes whil
 Fonts are kept in sets by client or project. One switch turns a whole set on or off. Best for: Agencies, printers, publishers and brand teams with hundreds of fonts. Avoid when: People only choose a font for a text: give them a menu. A handful of fonts needs no sets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-library-with-sets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-library-with-sets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/font-library-with-sets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/font-library-with-sets.html)
 
+### 10. Two fonts over each other (font comparison) (`two-fonts-over-each-other`)
+
+The same letters in two fonts, one filled and one as an outline, laid on top of each other. Best for: Replacing a licensed font by a free one, checking a new version of a brand font, learning about type. Avoid when: People only look for something that suits them. Use a browser or cards.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/two-fonts-over-each-other.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/two-fonts-over-each-other.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/previews/two-fonts-over-each-other-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/font-pickers/two-fonts-over-each-other.html)
+
 ## Pitfalls
 
 - Two hundred names in plain letters: people try them one after the other
@@ -98,6 +105,8 @@ Fonts are kept in sets by client or project. One switch turns a whole set on or 
 - A sample that grows and pushes the sliders away while somebody drags them
 - Turning off a set, and with it a font that another set or an open document needs
 - Removing a font without saying which documents use it
+- Two fonts over each other in red and green: some people cannot tell them apart. Fill one and outline the other
+- Laying whole words over each other only. After three letters nothing meets any more. Show single letters as well
 
 ## Often used with it
 

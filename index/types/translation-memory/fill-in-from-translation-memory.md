@@ -3,7 +3,7 @@
 
 Set how close a sentence must be, see what that fills in, then check only the similar ones.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New versions of long texts, where most sentences were translated before.
@@ -77,3 +77,4 @@ Slider, then the button in full width. Each sentence is a block: English, German
 ## Also consider
 
 - [Translation memory matches](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/translation-memory-matches.md): Similar sentences from before, with how close they are and which words differ.
+- Alternative to [Word count and cost of a translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory/words-and-cost-of-a-job.md): Words sorted into new, similar and repeated, each with its price, and one total for the quote.

@@ -3,7 +3,7 @@
 
 What the accountant asked, the papers and the reports in one list. Send it, or let them look in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small businesses with an accountant outside the company who does the year or the tax return.

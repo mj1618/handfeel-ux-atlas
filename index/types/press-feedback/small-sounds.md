@@ -3,7 +3,7 @@
 
 A short sound for sent, failed and something new, always with a switch.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tills, kitchens, chats and tools that people use with their eyes elsewhere
@@ -72,3 +72,4 @@ Same rows below each other. The silent switch of the phone wins over the page.
 - [Success and error vibration](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/success-and-error-vibration.md): Two light taps for done, three hard ones for failed, one long buzz for careful.
 - [Alert sound list](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/alert-sound-list.md) in Sound, voice and playback settings: A list of sounds. Press one: it plays and it is chosen.
 - [A sound for each event](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/sound-for-each-event.md) in Sound, voice and playback settings: One row for each event with its sound and its buzz. Two alike are pointed out.
+- Alternative to [Shakes when the answer is wrong (error shake)](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/shakes-when-refused.md): The code field shakes once, empties itself and says in words why it was refused.

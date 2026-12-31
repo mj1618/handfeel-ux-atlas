@@ -3,7 +3,7 @@
 
 Every plugin in one table: what it does, its version, when it was last used, and a switch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a plugin or app store, where a company adds five or more.
@@ -88,4 +88,4 @@ Each plugin is a card: icon, name and purpose on top, switch and menu at the rig
 - [Integration directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
 - Alternative to [Skills the AI can load](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/skills-it-can-load.md) in AI settings: A list of know-how documents, each with a switch. The AI opens the right one and says so.
 - Alternative to [Plugin updates](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/plugin-updates.md): Updates in three groups: do today, safe, and look first. Each says what will change.
-- Alternative to [App catalogue for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/staff-app-catalogue.md) in Company devices looked after from afar: Apps the company allows. Free ones install at once, paid ones ask what you need them for.
+- Alternative to [Uninstall or repair, and keep your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/remove-and-choose-what-stays.md): Choose repair, change or remove, tick the data you want to keep, and see at the end what is left.

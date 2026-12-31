@@ -3,7 +3,7 @@
 
 Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any blood pressure log, older people, tablets at a reception, and as the fallback for every other way.

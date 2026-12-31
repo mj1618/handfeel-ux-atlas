@@ -3,7 +3,7 @@
 
 A drawn keyboard shows which keys are free. Pick an action, then press its new key.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, help desks, order desks and trading tools with more than about 15 shortcuts.
@@ -83,3 +83,4 @@ The keyboard shows letters only, without names, to see what is free. The line ab
 
 - [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/keyboard-shortcuts.md) in Settings pages: Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Mouse, touchpad and pen with a test area](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/mouse-and-pen-with-a-test-area.md): Move a slider and try it at once beside it: point, double-click, scroll, draw, or watch a gesture.

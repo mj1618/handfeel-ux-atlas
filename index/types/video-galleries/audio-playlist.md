@@ -3,7 +3,7 @@
 
 A small player on top, the songs below as lines. Press a line to hear it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music, podcasts, sermons and lessons to listen to, as a block in a page
@@ -76,4 +76,5 @@ Cover 88 px beside the name, time line and buttons over the whole width, then th
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - [Playlist with Play all](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/playlist-with-play-all.md): A named list with one button that plays it from first to last. Drag the rows to change the order.
 - [Playlist blended with a friend](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/blended-playlist.md): One list from what two people listen to. Small faces show whose song it is.
+- Alternative to [Talk and sermon archive](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/talks-by-series-and-speaker.md): Find one talk among years of them by series, speaker or passage, then hear, watch or read it.
 - Alternative to [Music home with my library first](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/music-library-first.md) in Film and music start pages: Your own playlists and albums stay in view. The six you play most lately are one press away.

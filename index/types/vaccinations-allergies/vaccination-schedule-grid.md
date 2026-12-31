@@ -3,7 +3,7 @@
 
 Vaccines down, ages across. Each cell says given, overdue or the year it is due.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nurses and doctors who plan catch-up visits and record what they gave.
@@ -78,3 +78,4 @@ The vaccine names stay at the left, the ages scroll, and it opens at the present
 - [Vaccination record](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccination-record.md): What is due stands on top, then one row per vaccine with doses, last date and next.
 - [Vaccines by age timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccines-by-age.md): One stop per visit from birth on. The next one is open, with its vaccines and Book a time.
 - [Matrix table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
+- Alternative to [Vaccination session](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccination-day.md): Next person, three health questions, scan the batch, which arm. Then a clock until each may leave.

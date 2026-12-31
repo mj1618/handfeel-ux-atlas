@@ -3,7 +3,7 @@
 
 A small A and a large A. Press until the text is right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, help pages and public sites where size is the one thing people ask for.
@@ -71,3 +71,4 @@ The same buttons, 48 px high, above the title. Lines wrap, nothing scrolls sidew
 - [Reading menu with sliders (Aa)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-menu.md): One Aa button opens size, line spacing, line length, letters and page colour.
 - [Zoom control](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/zoom-control.md) in Row density and display settings: Minus, slider and plus under the sheet make everything in it smaller or larger.
 - [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- Alternative to [Screen magnifier (lens, strip or whole page)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/magnifier-over-the-page.md): A lens follows the pointer and enlarges what is under it, pictures too. The page stays as it is.

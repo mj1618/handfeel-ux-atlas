@@ -3,7 +3,7 @@
 
 Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone and desktop apps, health, notes, voice, AI and children’s products: wherever people fear that something is sent

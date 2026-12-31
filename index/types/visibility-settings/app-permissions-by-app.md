@@ -3,7 +3,7 @@
 
 Pick an app and see all it may use, each with its reason and its own answer.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, desktops, browsers and platforms with apps that reach camera, files, contacts or location
@@ -76,6 +76,6 @@ The list first. An app opens over it with All apps as the way back, and the focu
 - [Permissions by type, with recent use](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/permissions-by-type.md): Choose camera or location and see which apps used it today, when, and may they again.
 - [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
 - [Permission on click](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- Alternative to [No screenshots, with a pause](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/no-screenshots-for-now.md): One switch keeps a page out of pictures, shared screens and assistants, with ten minutes off when you need one.
 - Alternative to [Site permissions panel at the address bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md): A small panel at the address: camera, microphone, alerts and sound of the site you are on.
 - Alternative to [Sharing check person by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-leak-alerts/sharing-check-by-person.md) in Leak alerts and safety checks: Go through people and apps one by one, see what each gets, and switch things off.
-- Alternative to [Allow or block each AI crawler](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-training-opt-out/allow-or-block-each-crawler.md) in Keep your work out of AI training: A table of the AI crawlers that came, with what they took and Allow or Block for each.

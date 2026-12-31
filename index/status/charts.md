@@ -297,14 +297,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | RFM grid `rfm-grid` | component | 20 | mapped |  | 0 of 2 | Customers in boxes by how recent, often and much they buy |
 | Risk score scale `risk-score-scale` | component | 20 | built | `start-investing` | 1 of 3 | Puts a score on a low to high line, with what it means |
 | Run chart `run-chart` | component | 20 | built | `chart-tools` | 1 of 1 | A measure in time order around its median |
-| Sample size calculator `sample-size-calculator` | component | 20 | mapped |  | 0 of 2 | How many people a test needs and how long it takes |
+| Sample size calculator `sample-size-calculator` | component | 20 | built | `experiments-rollouts` | 1 of 2 | How many people a test needs and how long it takes |
 | Series search `series-search` | element | 20 | built | `trend-charts` | 1 of 3 | Find one line among many |
 | Statistics release page `statistics-release-page` | page | 20 | mapped |  | 0 of 2 | Main findings, charts and data for an official release |
 | Table relations editor `table-relations-editor` | screen | 20 | built | `database-schema` | 1 of 3 | Say how tables join before you report on them |
 | Trusted report mark `trusted-report-mark` | element | 20 | built | `content-freshness` | 1 of 1 | Shows that a figure or report was checked, and by whom |
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | mapped |  | 0 of 1 | New, returning, revived and lost users per period |
 | Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
-| Consent statistics `consent-statistics` | screen | 19 | mapped |  | 0 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
+| Consent statistics `consent-statistics` | screen | 19 | built | `privacy-choices` | 1 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
 | Density plot `density-plot` | component | 19 | built | `pattern-charts` | 1 of 3 | Smooth curve of how values are spread |
 | Home energy balance `home-energy-balance` | screen | 19 | mapped |  | 0 of 2 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
 | Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |

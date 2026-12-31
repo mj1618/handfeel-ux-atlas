@@ -3,7 +3,7 @@
 
 Tests, medicines, diet and nursing gather in one basket; a ready set fills it, one signature sends it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals and clinics where one decision leads to several orders to different places.

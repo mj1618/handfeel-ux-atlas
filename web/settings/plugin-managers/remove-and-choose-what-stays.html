@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove a plugin and choose what stays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.pg { max-width: 760px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; display: grid; gap: 24px; } .pg > *, .st > * { min-width: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.st { display: grid; gap: 24px; } .hd { display: grid; gap: 4px; }
+.things { list-style: none; margin: 0; padding: 0; } .things li { border-top: 1px solid var(--line); } .things li:last-child { border-bottom: 1px solid var(--line); }
+.thing { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 8px 0; } label.thing { cursor: pointer; } .thing small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .thing .fate { font-weight: var(--fw-medium); } .thing .is-gone { color: var(--bad); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .steps { list-style: none; margin: 0; padding: 0; } .steps li { display: flex; gap: 12px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); color: var(--text-muted); } .steps li.is-now { color: var(--text); font-weight: var(--fw-medium); } .steps li > :first-child { width: 20px; height: 20px; flex: none; }
+.why { display: flex; flex-wrap: wrap; gap: 8px; } .top { display: grid; gap: 8px; }
+@media (max-width: 560px) { .pg { padding-top: 20px; } h1 { font-size: 22px; line-height: 28px; } .acts .ui-btn { flex: 1 1 100%; } .thing { grid-template-columns: 24px minmax(0, 1fr); } .thing > :nth-child(3) { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state;
+  const WAYS = { fix: ['Repair', 'It is on but does something wrong. Puts its files back, touches nothing of yours.'], part: ['Change what is installed', 'Take off one part and keep the rest.'], out: ['Remove', 'It stops and leaves the shop. You choose what stays.'] };
+  const THINGS = [{ id: 'reviews', n: '318 reviews', p: 'Written by customers. Nobody can write them again.', mb: 2.4, keep: true }, { id: 'set', n: 'Settings', p: 'Email text, colours and the 7-day delay', mb: 0.1, keep: true }, { id: 'pics', n: '64 customer photos', p: 'Also in your media library', mb: 38, keep: false }, { id: 'log', n: 'Record of emails sent', p: 'Who was asked for a review, and when', mb: 6.2, keep: false }];
+  const PARTS = [{ n: 'Review emails', p: 'Asks for a review 7 days after delivery', on: true }, { n: 'Stars on product pages', p: 'Under the price', on: true }, { n: 'Questions and answers', p: 'Not used since May', on: false }];
+  const WHY = ['Do not need it any more', 'It did not work', 'Too expensive', 'Found something better'];
+  let way = { repair: 'fix', 'change-parts': 'part' }[S] || 'out', at = 0, why = '', timer, view = 'choose', bit = true;
+  if (S === 'keep-nothing') THINGS.forEach((t) => { t.keep = false; });
+  const kept = () => THINGS.filter((t) => t.keep), mb = (a) => { const n = a.reduce((s, t) => s + t.mb, 0); return n < 1 ? 'under 1 MB' : `${n < 10 ? n.toFixed(1) : Math.round(n)} MB`; };
+  const STEPS = { fix: ['Compare its files with version 2.8.4', 'Put back 2 damaged files', 'Start it again'], part: ['Take off what you unticked', 'Start it again'], out: ['Switch it off', 'Take the stars off 212 product pages', 'Set aside what you keep', 'Delete the rest'] };
+  const FATE = (t) => t.keep ? '<span class="fate">Stays</span>' : '<span class="fate is-gone">Deleted</span>';
+  function choose() {
+    $('#pg').innerHTML = `<div class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Plugins</a></li></ol></nav><div class="hd"><h1 id="h" tabindex="-1">Repair or remove Review Stars</h1><p class="ui-muted">Version 2.8.4 from Brightside Apps, 47 MB with its data</p></div></div>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What to do" id="ways">${Object.entries(WAYS).map(([k, [n, p]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}"${k === way ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${p}</span></span></label>`).join('')}</div><div class="st" id="more"></div>`;
+    more();
+  }
+  function more() {
+    $('#more').innerHTML = way === 'out' ? `<section><h2>Tick what you want to keep</h2><ul class="things" style="margin-top:8px">${THINGS.map((t, i) => `<li><label class="thing"><input class="ui-check" type="checkbox" data-i="${i}"${t.keep ? ' checked' : ''}><span>${t.n}<small>${t.p}</small></span><span id="f${i}">${FATE(t)}</span></label></li>`).join('')}</ul></section><p id="sum" role="status"></p><div class="acts"><button class="ui-btn ui-btn--danger" id="go">Remove Review Stars</button><button class="ui-btn" id="no">Leave it as it is</button></div>`
+      : way === 'part' ? `<ul class="things">${PARTS.map((t, i) => `<li><label class="thing"><input class="ui-check" type="checkbox" data-p="${i}"${t.on ? ' checked' : ''}><span>${t.n}<small>${t.p}</small></span></label></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary" id="go">Change plugin</button><button class="ui-btn" id="no">Leave it as it is</button></div>`
+      : `<p>Reviews, settings and photos stay as they are. Takes about a minute, and the stars are missing from product pages for that long.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="go">Repair plugin</button><button class="ui-btn" id="no">Leave it as it is</button></div>`;
+    sum();
+  }
+  function sum() { if (way !== 'out') return; const k = kept(), g = THINGS.filter((t) => !t.keep); $('#sum').innerHTML = k.length ? `${mb(k)} stays in your shop, for as long as you like. Add the plugin again and it finds everything.` : '<b>Nothing stays.</b> 318 reviews are deleted, and nobody can get them back.'; }
+  function run() {
+    view = 'run'; const s = STEPS[way];
+    $('#pg').innerHTML = `<div class="hd"><h1 id="h" tabindex="-1">${{ fix: 'Repairing', part: 'Changing', out: 'Removing' }[way]} Review Stars</h1><p class="ui-muted">You can leave this page. It goes on.</p></div><progress class="ui-progress" max="${s.length}" value="${at}" aria-label="Progress"></progress><ol class="steps">${s.map((t, i) => `<li class="${i === at ? 'is-now' : ''}">${i < at ? ui.icon('check') : i === at ? '<span class="ui-spinner ui-spinner--sm"></span>' : '<span></span>'}<span>${t}</span></li>`).join('')}</ol>${at === 0 ? '<div class="acts"><button class="ui-btn" id="stop">Cancel</button></div>' : ''}`;
+  }
+  const tick = () => { timer = setTimeout(() => { at++; if (at >= STEPS[way].length) done(true); else { run(); tick(); } }, 900); };
+  function done(focus) {
+    view = 'done'; const k = kept();
+    $('#pg').innerHTML = way !== 'out' ? `<div class="hd"><h1 id="h" tabindex="-1">Review Stars ${way === 'fix' ? 'is repaired' : 'is changed'}</h1><p class="ui-muted">${way === 'fix' ? '2 damaged files were put back. Your reviews and settings are as before.' : `${PARTS.filter((p) => p.on).map((p) => p.n).join(' and ') || 'No part'} on.`}</p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="back">Back to plugins</button>${way === 'fix' ? '<button class="ui-btn" id="still">Still not right? Remove it</button>' : ''}</div>`
+      : `<div class="hd"><h1 id="h" tabindex="-1">Review Stars is removed</h1><p class="ui-muted">Product pages no longer show stars.</p></div>
+      <section><h2>Still in your shop</h2><ul class="things" style="margin-top:8px">${k.map((t) => `<li><div class="thing">${ui.icon('check')}<span>${t.n}<small>You kept this, ${mb([t])}</small></span><button class="ui-btn ui-btn--sm" data-wipe="${t.id}" aria-label="Delete ${t.n}">Delete</button></div></li>`).join('')}${bit ? `<li><div class="thing">${ui.icon('alert')}<span>A line in your page footer<small>Somebody changed the footer by hand, so it was left alone. It shows nothing.</small></span><button class="ui-btn ui-btn--sm" id="bit">Take it out</button></div></li>` : ''}${k.length || bit ? '' : '<li><p style="padding:16px 0">Nothing. No file, setting or review of this plugin is left.</p></li>'}</ul></section>
+      <section class="st" style="gap:8px"><h2>Why did you remove it? <span class="ui-muted" style="font-weight:400">Optional</span></h2><div class="why" role="group" aria-label="Why did you remove it?">${WHY.map((w) => `<button class="ui-btn ui-btn--toggle" aria-pressed="${w === why}" data-why>${w}</button>`).join('')}</div><p class="ui-small ui-muted" id="thx" role="status">${why ? 'Thank you. Sent to Brightside Apps without your name.' : ''}</p></section>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="back">Back to plugins</button><button class="ui-btn" id="again">Put it back</button></div>`;
+    if (focus) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#pg')); }
+  }
+  $('#pg').addEventListener('change', (e) => { const t = e.target; if (t.name === 'w') { way = t.value; more(); } if (t.dataset.i) { const x = THINGS[t.dataset.i]; x.keep = t.checked; $(`#f${t.dataset.i}`).innerHTML = FATE(x); sum(); } if (t.dataset.p) PARTS[t.dataset.p].on = t.checked; });
+  $('#pg').addEventListener('click', (e) => {
+    const b = e.target.closest('button, a'); if (!b) return; if (b.matches('a')) e.preventDefault();
+    if (b.id === 'go') { at = 0; run(); $('#h').focus(); tick(); } if (b.id === 'stop') { clearTimeout(timer); choose(); $('#h').focus(); ui.toast('Cancelled. Nothing was changed.'); }
+    if (b.id === 'no') ui.toast('Review Stars stays as it is'); if (b.id === 'back') ui.toast('The list of plugins opens here');
+    if (b.id === 'still') { way = 'out'; choose(); $('#h').focus(); } if (b.id === 'again') { way = 'fix'; choose(); $('#h').focus(); ui.toast(kept().length ? 'Review Stars is back, with what you kept' : 'Review Stars is back, and starts empty'); }
+    if (b.id === 'bit') { bit = false; done(); $('#h').focus(); ui.toast('The line was taken out', { action: 'Undo', onAction() { bit = true; if (view === 'done') done(); } }); }
+    if (b.dataset.wipe) { const t = THINGS.find((x) => x.id === b.dataset.wipe); t.keep = false; done(); $('#h').focus(); ui.toast(`${t.n} deleted`, { action: 'Undo', ms: 10000, onAction() { t.keep = true; if (view === 'done') done(); } }); }
+    if (b.hasAttribute('data-why')) { why = why === b.textContent ? '' : b.textContent; document.querySelectorAll('[data-why]').forEach((x) => x.setAttribute('aria-pressed', String(x.textContent === why))); $('#thx').textContent = why ? 'Thank you. Sent to Brightside Apps without your name.' : ''; }
+  });
+  if (S === 'removing') { at = 1; run(); } else if (S === 'removed') done(); else if (S === 'repaired') { way = 'fix'; done(); } else choose();
+})();
+</script>
+</body>
+</html>

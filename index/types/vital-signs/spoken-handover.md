@@ -3,7 +3,7 @@
 
 Press and talk. Your words are sorted into four parts, and figures are compared with the record.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shifts that do not overlap, home care on the road, and people who write slowly.

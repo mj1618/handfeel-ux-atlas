@@ -3,7 +3,7 @@
 
 Share out the money you have into named envelopes; cover one that is over from another.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Households, clubs, small teams and sole traders who want to decide what each dollar is for
@@ -89,4 +89,4 @@ Name and Left on the first line, Put in under it, Spent is left out unless it is
 - [Monthly budget grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
 - Alternative to [Joint account: who paid what](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/who-paid-what.md) in Bank account overview pages: Each payment shows who made it. The top says what each put in and how far apart you are.
 - Alternative to [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
-- Alternative to [New savings goal form with auto-save](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/new-goal-form.md) in Savings goals: Name, picture, amount and auto-save on one page; a card beside it says when you get there.
+- Alternative to [Move budget between lines (budget transfer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/move-money-between-lines.md): Take a sum from one line and give it to another; see what is left on both before you do it.

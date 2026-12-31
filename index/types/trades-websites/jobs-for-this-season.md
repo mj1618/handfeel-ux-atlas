@@ -3,7 +3,7 @@
 
 What needs doing this month, each job with its price and last sensible date. Add some and pick a day.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gardeners, pool and roof care, chimney sweeps, tyre shops: work that has its time of the year
@@ -82,3 +82,4 @@ Months scroll sideways. Each job is a row with a small picture at the left, pric
 - [Licences and past jobs first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/licences-and-past-jobs-first.md): Licence, insurance and guarantee to open and check, beside one job before and after.
 - [Destination guide by month and days](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/what-to-do-this-season.md) in Plan your visit pages: Choose the month and how many days. A plan, the events and the places to stay change with it.
 - Alternative to [Handyman website: small jobs by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/small-jobs-by-the-hour.md): Tick several small jobs and see the hours fill one visit with its price. Then pick a day.
+- Alternative to [Pool and tree care by regular visits](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/care-plan-by-visits.md): Choose how often they come, see each visit of the year, and pay one price a month.

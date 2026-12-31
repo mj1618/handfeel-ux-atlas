@@ -85,6 +85,7 @@ The same list. Explanations wrap under the name, amounts keep their column. Copy
 - [Calculator field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
 - Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
 - Alternative to [Weight-based dose calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/weight-based-dose.md) in Medical calculators and triage: Type the weight; see how many millilitres to draw up, on a syringe.
+- Alternative to [Drip and pump rate calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/drip-rate.md) in Medical calculators and triage: Volume, time and speed belong together: type two, get the third, and count along with the drops.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Who reads it and how many, each kind of advert at real size with its price, then an enquiry.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters, trade papers, podcasts, guides and communities with an audience that firms want to reach

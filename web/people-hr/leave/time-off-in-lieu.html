@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time off in lieu: overtime as hours to take back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-6); } .two > * { min-width: 0; }
+.big { margin: 0; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.new { margin-bottom: var(--sp-6); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .new p { margin: 2px 0 var(--sp-3); line-height: 21px; } .new .ui-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .new b { font-weight: var(--fw-strong); }
+.es { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .es li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 156px; gap: 2px var(--sp-4); align-items: center; padding: 11px 0; border-top: 1px solid var(--line); line-height: 20px; } .es small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .es b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .es .end { text-align: right; font-variant-numeric: tabular-nums; } .es .soon { color: var(--bad); font-weight: var(--fw-medium); } .es .gone { color: var(--text-muted); }
+.cells { display: flex; gap: 2px; margin-top: 6px; } .cells i { width: 11px; height: 10px; border-radius: 2px; background: var(--primary); } .cells i.is-use { background: repeating-linear-gradient(135deg, var(--primary) 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--primary); outline-offset: -1px; } .cells i.is-out { background: none; outline: 1px solid var(--line-press); outline-offset: -1px; }
+.take { display: grid; gap: var(--sp-4); } .ans { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .ans li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 20px; font-variant-numeric: tabular-nums; }
+.say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; } .say .ui-icon { flex: none; margin-top: 1px; } .say.bad .ui-icon { color: var(--bad); } .say.warn .ui-icon { color: var(--warn); }
+.fine { margin-top: var(--sp-10); } .take .ui-stepper { width: 160px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .es li { grid-template-columns: 76px minmax(0, 1fr); } .es .end { grid-column: 2; text-align: left; } .new .ui-choices { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="ui-spread"><h1 class="h1">Overtime to take back</h1><button class="ui-btn" type="button" data-ui-dialog="log"><i data-ui-icon="plus"></i>Add overtime</button></header>
+  <div class="two">
+    <section><p class="big" id="sum" role="status"></p><p class="quiet" id="lead"></p>
+      <div id="new" style="margin-top:var(--sp-6)"></div><h2 class="h2" id="lh">Hours you can take, oldest first</h2><ul class="es" id="es"></ul><div id="booked"></div></section>
+    <form class="take" id="take" novalidate><h2 class="h2">Take hours off</h2>
+      <div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" id="daybox" data-ui-date><input class="ui-input" id="day" data-value="2027-01-05" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="hrs">Hours</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Half an hour less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="hrs" type="number" min="0.5" max="7.5" step="0.5" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Half an hour more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <span class="ui-segment" role="group" aria-label="When on that day" id="part"><button type="button" aria-pressed="true" data-value="end">Leave early</button><button type="button" aria-pressed="false" data-value="start">Start late</button></span>
+      <div id="calc" role="status"></div><button class="ui-btn ui-btn--primary" id="ask"></button></form>
+  </div>
+  <p class="quiet fine">Example rules, not legal advice: hours end three months after the overtime, and paid overtime is one and a half times the usual $38.40.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="log" aria-labelledby="log-t"><button class="ui-sheet__grip" type="button"></button><form id="logf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="log-t">Add overtime</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ld">Day</label><div class="ui-control" id="ldbox" data-ui-date><input class="ui-input" id="ld" data-value="2026-12-24" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="lh2">Hours over</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Half an hour less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="lh2" type="number" min="0.5" max="12" step="0.5" value="1.5"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Half an hour more"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="lw">What for</label><input class="ui-input" id="lw" autocomplete="off" placeholder="Such as: stocktake ran late"><p class="ui-error" id="lwe" hidden><i data-ui-icon="alert sm"></i><span>Write what it was for, so that Grace can agree</span></p></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to Grace</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, day = D.fromIso, S = ui.state, NOW = '2026-12-28', RATE = 38.4 * 1.5, FULL = 7.5;
+const short = (s) => `${day(s).getDate()} ${D.MONTHS[day(s).getMonth()].slice(0, 3)}`, wd = (s) => `${D.DAYS[day(s).getDay()].slice(0, 3)} ${short(s)}`, h = (n) => `${Math.round(n * 10) / 10} h`, gap = (a, b) => Math.round((day(b) - day(a)) / 864e5), ends = (s) => D.iso(D.addMonths(day(s), 3));
+const r = (n) => Math.round(n * 10) / 10, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+/* one entry for each piece of overtime: hours worked, hours still left, where it stands */
+let E = [{ id: 1, on: '2026-10-06', n: 4, left: 2, why: 'Stocktake ran late' }, { id: 2, on: '2026-11-12', n: 3, left: 3, why: 'New phones set up' }, { id: 3, on: '2026-12-02', n: 2.5, left: 2.5, why: 'Cover for Aisha' }, { id: 4, on: '2026-12-17', n: 4, left: 4, why: 'Office move', ask: true }];
+let took = [], paid = [], ids = 9;
+if (S === 'nothing-yet') E = []; if (S === 'waiting-for-a-yes') { E[3].ask = false; E.push({ id: 5, on: '2026-12-24', n: 1.5, left: 1.5, why: 'Late delivery', wait: true }); }
+const ready = () => E.filter((e) => !e.ask && !e.wait && e.left > 0).sort((a, b) => a.on < b.on ? -1 : 1), sum = (l) => r(l.reduce((t, e) => t + e.left, 0));
+/* which hours a day off uses: the oldest that have not ended by then */
+function plan() { const on = $('daybox').uiValue ?? '2027-01-05', want = +$('hrs').value || 0, ok = ready().filter((e) => ends(e.on) >= on), lost = ready().filter((e) => ends(e.on) < on), use = []; let need = want; for (const e of on ? ok : []) { if (need <= 0) break; const n = Math.min(e.left, need); use.push([e, n]); need = r(need - n); } return { on, want, use, lost, short: need, free: on && (![1, 2, 3, 4].includes(day(on).getDay()) || on === '2027-01-01'), have: sum(ok) }; }
+const cells = (e, p) => { const u = (p.use.find(([x]) => x === e)?.[1] || 0) * 2, l = e.left * 2, t = e.n * 2; return `<span class="cells" aria-hidden="true">${Array.from({ length: t }, (_, i) => `<i class="${i >= l ? 'is-out' : i >= l - u ? 'is-use' : ''}"></i>`).join('')}</span>`; };
+function draw() {
+  const L = ready(), p = plan(), first = L[0], n = E.find((e) => e.ask), bad = p.short > 0 || p.free || !p.on;
+  $('sum').innerHTML = `${sum(L)} <small>hours to take back</small>`; $('lead').textContent = first ? `${h(first.left)} of them end on ${short(ends(first.on))}, in ${gap(NOW, ends(first.on))} days.` : 'Overtime you want back as time turns up here.';
+  $('new').innerHTML = n ? `<div class="new"><h2 class="h2">${h(n.n)} on ${wd(n.on)}: time or money?</h2><p class="quiet">${n.why}. Grace agreed on ${short('2026-12-21')}.</p><div class="ui-choices"><button class="ui-btn ui-btn--lg" data-as="time">Take ${h(n.n)} off by ${short(ends(n.on))}</button><button class="ui-btn ui-btn--lg" data-as="pay">Be paid $${(n.n * RATE).toFixed(2)}</button></div></div>` : '';
+  $('lh').hidden = !E.length; const wait = E.filter((e) => e.wait);
+  $('es').innerHTML = L.length + wait.length ? [...L, ...wait].map((e) => { const d = gap(NOW, ends(e.on)); return `<li><span><b>${h(e.left)}</b>${e.left < e.n ? `<small>of ${h(e.n)}</small>` : ''}</span><span>${ui.escape(e.why)}<small>${wd(e.on)}</small>${e.wait ? '' : cells(e, p)}</span><span class="end">${e.wait ? '<span class="ui-status">Grace has to agree</span>' : `<span class="${d <= 14 ? 'soon' : ''}">Ends ${short(ends(e.on))}</span><small>in ${d} days</small>`}</span></li>`; }).join('') : ''; $('es').hidden = !(L.length + wait.length);
+  if (!E.length) $('es').insertAdjacentHTML('afterend', $('em') ? '' : `<div class="ui-empty" id="em">${ui.art('calendar')}<h3>No overtime yet</h3><p>Add hours you worked over. Once Grace agrees, choose time or money.</p></div>`); else $('em')?.remove();
+  const rows = [...took.map((t, i) => [`${wd(t.on)}, ${t.text}`, `${h(t.n)} off`, `<button class="ui-btn ui-btn--sm" data-back="${i}">Take back</button>`]), ...paid.map((e) => [`${wd(e.on)}, ${ui.escape(e.why)}`, `$${(e.n * RATE).toFixed(2)}`, '<span class="ui-muted ui-small">In your next pay</span>'])];
+  $('booked').innerHTML = rows.length ? `<h2 class="h2" style="margin-top:var(--sp-6)">Asked for</h2><ul class="es">${rows.map(([a, b, c]) => `<li style="grid-template-columns:92px minmax(0,1fr) auto"><b>${b}</b><span>${a}</span><span>${c}</span></li>`).join('')}</ul>` : '';
+  const at = $('part').querySelector('[aria-pressed="true"]').dataset.value, all = p.want >= FULL, t = all ? 'whole day' : at === 'end' ? `leaving at ${clock(1020 - p.want * 60)}` : `starting at ${clock(540 + p.want * 60)}`; $('take').dataset.t = t;
+  $('calc').innerHTML = !p.on ? '<p class="p ui-muted">Choose a day.</p>' : p.free ? `<p class="say bad">${ui.icon('alert')}<span>You do not work on ${wd(p.on)}. You work Monday to Thursday.</span></p>` : p.short > 0 ? `<p class="say bad">${ui.icon('alert')}<span>${p.have ? `You have ${h(p.have)} for that day, ${h(p.short)} too few.` : 'You have no hours for that day.'}${p.lost.length ? ` ${h(sum(p.lost))} end before it.` : ''}</span></p>`
+    : `<p class="p"><b class="ui-strong">${t[0].toUpperCase()}${t.slice(1)}</b> on ${wd(p.on)}</p><ul class="ans" style="margin-top:8px">${p.use.map(([e, n]) => `<li><span>${h(n)} from ${short(e.on)}</span><span class="ui-muted">${n === e.left ? 'all used' : `${h(e.left - n)} left`}</span></li>`).join('')}</ul>${p.lost.length ? `<p class="say warn" style="margin-top:8px">${ui.icon('alert')}<span>${h(sum(p.lost))} end on ${short(ends(p.lost[0].on))}, before that day. Take those first.</span></p>` : ''}`;
+  $('ask').textContent = `Ask for ${h(p.want)} off`; $('ask').disabled = bad || !p.want;
+}
+$('daybox').addEventListener('ui:change', draw); $('hrs').addEventListener('input', draw); $('part').addEventListener('ui:change', draw);
+$('take').onsubmit = (e) => { e.preventDefault(); const p = plan(); if ($('ask').disabled || p.short > 0) return; p.use.forEach(([x, n]) => { x.left = r(x.left - n); }); const t = { on: p.on, n: p.want, text: $('take').dataset.t, use: p.use }; took.push(t); $('daybox').uiSet(''); draw(); ui.settle($('take')); ui.toast(`Asked Grace for ${h(p.want)} off on ${wd(p.on)}`, { action: 'Undo', onAction: () => back(took.indexOf(t)) }); };
+const back = (i) => { const [t] = took.splice(i, 1); t?.use.forEach(([e, n]) => { e.left = r(e.left + n); }); draw(); };
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.back) { back(+b.dataset.back); $('ask').focus({ preventScroll: true }); ui.toast('Taken back. The hours are yours again.'); }
+  if (b.dataset.as) { const e = E.find((x) => x.ask), pay = b.dataset.as === 'pay'; e.ask = false; if (pay) { E = E.filter((x) => x !== e); paid.push(e); } draw(); $('day').focus({ preventScroll: true }); ui.settle($('new')); ui.toast(pay ? `$${(e.n * RATE).toFixed(2)} comes with your next pay` : `${h(e.n)} added, to take by ${short(ends(e.on))}`, { action: 'Undo', onAction() { if (pay) { paid = paid.filter((x) => x !== e); E.push(e); } e.ask = true; draw(); } }); } });
+$('logf').onsubmit = (e) => { e.preventDefault(); const w = $('lw').value.trim(), on = $('ldbox').uiValue; $('lwe').hidden = !!w; $('lw').toggleAttribute('aria-invalid', !w); if (!w) { $('lw').setAttribute('aria-invalid', 'true'); $('lw').focus(); return; } if (!on) { $('ld').focus(); return; } const n = +$('lh2').value; E.push({ id: ids++, on, n, left: n, why: w, wait: true }); $('lw').value = ''; ui.close('log'); draw(); ui.toast(`${h(n)} sent to Grace`); };
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (S === 'after-they-end') { $('daybox').uiSet('2027-01-12'); $('hrs').value = 4; } if (S === 'too-many-hours') { $('hrs').value = 7.5; $('daybox').uiSet('2027-02-15'); } if (S === 'asked') { draw(); $('take').requestSubmit(); } draw(); }));
+</script>
+</body>
+</html>

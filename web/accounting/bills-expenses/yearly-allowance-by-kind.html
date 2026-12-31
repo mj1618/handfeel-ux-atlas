@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My allowance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h2, h3 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .top span { margin-left: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+  .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .lead h2 { font-size: var(--fs-20); line-height: 28px; text-wrap: balance; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .kind { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .kind:hover { background: var(--wash-1); } .kind[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .kind:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kind b { font-weight: var(--fw-strong); } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .big small { font-size: var(--fs-14); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+  .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--surface-2); margin: 4px 0; } .bar i { flex: none; background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .bar .w { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--text) 62%, var(--surface)) 0 2px, color-mix(in oklab, var(--text) 18%, var(--surface)) 2px 5px); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; } .two h3 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; }
+  .yn { margin: 0 0 var(--sp-4); padding: 0; list-style: none; } .yn li { display: flex; gap: 8px; padding: 5px 0; } .yn .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .form { display: grid; gap: var(--sp-5); } .get { display: grid; gap: 2px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .get b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .kinds { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .kind { padding: 14px 16px; gap: 4px; } .big { font-size: 24px; line-height: 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .lead .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#home" aria-label="Back to home"><i data-ui-icon="arrow-left"></i></a><h1>My allowance</h1><span class="t">Malik Osei</span></header>
+<main class="wrap">
+  <div class="lead"><div><h2 id="sum" aria-live="polite" tabindex="-1"></h2><p class="t" id="sum-s"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="new"><i data-ui-icon="receipt"></i>Claim with a receipt</button></div>
+  <div class="kinds" role="group" aria-label="Categories" id="kinds"></div>
+  <div class="two"><section aria-labelledby="c-h"><h3 id="c-h"></h3><div id="claims"></div></section><section aria-labelledby="w-h"><h3 id="w-h"></h3><ul class="yn" id="yn"></ul><p class="t" id="rule"></p></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="claim" aria-labelledby="cl-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cl-t">Claim with a receipt</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <div><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="receipt"></i><b id="d-n">Add the receipt</b><span id="d-s">Photo or PDF</span><input type="file" accept="image/*,.pdf" autofocus aria-label="Choose the receipt" aria-describedby="e-r"></label><p class="ui-error" id="e-r" hidden><i data-ui-icon="alert sm"></i><span>Add a photo or a PDF of the receipt.</span></p></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="cat">Category</label><span class="ui-select"><select id="cat"></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="amt">You paid</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="e-a"></div><p class="ui-error" id="e-a" hidden><i data-ui-icon="alert sm"></i><span>Write the sum on the receipt.</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">What was it?</label><input class="ui-input" id="what" autocomplete="off" aria-describedby="e-w"><p class="ui-error" id="e-w" hidden><i data-ui-icon="alert sm"></i><span>A few words, such as “Gym, January”.</span></p></div></div>
+    <div class="get" aria-live="polite"><span class="t">You get back</span><b id="g-n"></b><span class="t" id="g-s"></span></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send claim</button></div></form></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), E = ui.escape, m = (c) => ui.money(c / 100);
+  /* sums in cents. keep: how much of the rest moves to next year */
+  const KIND = {
+    sport: { name: 'Sport and health', year: 60000, keep: 0, yes: ['Gym, pool and class fees', 'Sports club membership', 'Running shoes, a racket, a bike helmet'], no: ['Food supplements', 'Tickets to watch sport'] },
+    learn: { name: 'Learning', year: 150000, keep: 50000, yes: ['Courses and exams', 'Books and online lessons', 'Conference tickets'], no: ['A laptop or phone: ask IT', 'Travel to a course: use an expense report'] },
+    travel: { name: 'Travel to work', year: 90000, keep: 0, yes: ['Bus, train and tram passes', 'Bike repairs and servicing'], no: ['Fuel and parking', 'Trips for work: use an expense report'] } };
+  const C = (k, what, on, paid, got, st, why) => ({ k, what, on, paid, got, st, why });
+  const START = () => [C('sport', 'Pool pass, 10 visits', '14 Dec', 9500, 9500, 'paid'), C('sport', 'Gym, July to December', '2 Jul', 32500, 32500, 'paid'), C('learn', 'Spreadsheet course for finance teams', '20 Dec', 32000, 32000, 'wait'), C('learn', 'Two books on management', '6 Oct', 8900, 8900, 'paid'), C('learn', 'Headphones', '3 Sep', 24900, 0, 'no', 'Headphones do not count as learning. Ask IT if you need them for work.'), C('travel', 'Tram and train pass, October to December', '1 Oct', 45000, 45000, 'paid'), C('travel', 'Tram and train pass, July to September', '1 Jul', 45000, 45000, 'paid')];
+  let L, at, fresh, file;
+  const used = (k, s) => L.filter((c) => c.k === k && c.st !== 'no' && (!s || c.st === s)).reduce((t, c) => t + c.got, 0), left = (k) => KIND[k].year - used(k), lost = (k) => Math.max(0, left(k) - KIND[k].keep);
+  const end = (k) => fresh ? ['', 'Use it by 31 December 2027'] : !left(k) ? ['', 'All used. New money on 1 January'] : !lost(k) ? ['', `${m(left(k))} moves to 2027`] : KIND[k].keep ? ['warn', `${m(lost(k))} is lost after Thursday, ${m(KIND[k].keep)} moves to 2027`] : ['warn', 'Lost after Thursday, 31 December'];
+  function draw() {
+    const all = Object.keys(KIND), gone = all.reduce((t, k) => t + lost(k), 0);
+    $('sum').textContent = fresh ? `${m(all.reduce((t, k) => t + left(k), 0))} to spend in 2027` : gone ? `Buy something by Thursday, or ${m(gone)} is lost` : 'Nothing will be lost this year';
+    $('sum-s').textContent = fresh ? 'Receipts from 2026 can still be sent until 31 January.' : 'Bought by 31 December, receipt sent by 31 January.';
+    $('kinds').innerHTML = all.map((k) => { const K = KIND[k], w = used(k, 'wait'), [cl, t] = end(k), p = (c) => `style="width:${c / K.year * 100}%"`; return `<button class="kind" type="button" data-k="${k}" aria-pressed="${k === at}"><b>${K.name}</b><span class="big">${m(left(k))} <small>left of ${m(K.year).replace('.00', '')}</small></span><span class="bar" aria-hidden="true"><i ${p(used(k) - w)}></i><i class="w" ${p(w)}></i></span><span class="t">${m(used(k) - w)} paid back${w ? `, ${m(w)} being checked` : ''}</span><span class="t ${cl}">${t}</span></button>`; }).join('');
+    const K = KIND[at], cs = L.filter((c) => c.k === at); $('c-h').textContent = `${K.name}: your claims`; $('w-h').textContent = 'What counts';
+    $('claims').innerHTML = cs.length ? `<ul class="ui-list ui-list--flush">${cs.map((c) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${E(c.what)}</span><small>${c.on}${c.got && c.got < c.paid ? `, you paid ${m(c.paid)}` : ''}</small>${c.why ? `<small>${c.why}</small>` : ''}</span><span class="ui-list__end"><span class="ui-two" style="text-align:right"><span class="ui-num">${m(c.st === 'no' ? c.paid : c.got)}</span><small>${c.st === 'paid' ? 'Paid with wages' : c.st === 'wait' ? 'Being checked' : '<span class="bad">Not paid back</span>'}</small></span></span></li>`).join('')}</ul>` : '<p class="ui-muted">No claims yet. Buy something that counts, keep the receipt and claim it here.</p>';
+    $('yn').innerHTML = K.yes.map((x) => `<li>${ui.icon('check', 'sm')}<span>${x}</span></li>`).join('') + K.no.map((x) => `<li class="ui-muted">${ui.icon('x', 'sm')}<span><span class="ui-sr">Does not count: </span>${x}</span></li>`).join('');
+    $('rule').textContent = K.keep ? `Up to ${m(K.keep).replace('.00', '')} that you do not use moves to the next year.` : 'What you do not use does not move to the next year.';
+  }
+  const read = () => { const s = $('amt').value.replace(/[$,\s]/g, ''); return s && +s > 0 ? Math.round(+s * 100) : 0; };
+  function get() { const k = $('cat').value, a = read(), l = left(k), g = Math.min(a, l); $('g-n').textContent = m(g); $('g-s').textContent = !l ? `Nothing is left in ${KIND[k].name}.` : a > l ? `That is all that is left. You pay the other ${m(a - l)} yourself.` : a ? `${m(l - a)} is left in ${KIND[k].name} after this.` : `${m(l)} is left in ${KIND[k].name}.`; }
+  const cats = () => { $('cat').innerHTML = Object.entries(KIND).map(([k, K]) => `<option value="${k}"${k === at ? ' selected' : ''}>${K.name}, ${m(left(k))} left</option>`).join(''); };
+  const pic = (n) => { file = n; $('d-n').textContent = n || 'Add the receipt'; $('d-s').textContent = n ? 'Press to change it' : 'Photo or PDF'; $('e-r').hidden = true; };
+  const err = (id, i, on) => { $(id).hidden = !on; if (on) $(i).setAttribute('aria-invalid', 'true'); else $(i).removeAttribute('aria-invalid'); return on; };
+  function start() { cats(); $('f').reset(); $('cat').value = at; pic(''); err('e-a', 'amt'); err('e-w', 'what'); get(); }
+  $('kinds').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; at = b.dataset.k; draw(); $('kinds').querySelector(`[data-k="${at}"]`).focus(); };
+  $('new').onclick = () => { start(); ui.open('claim', $('new')); };
+  $('drop').addEventListener('ui:files', (e) => { if (e.detail.files[0]) pic(e.detail.files[0].name); });
+  $('cat').onchange = get; $('amt').oninput = () => { if (read()) err('e-a', 'amt'); get(); }; $('amt').onchange = () => { if (read()) ui.write($('amt'), ui.money(read() / 100, '')); }; $('what').oninput = () => { if ($('what').value.trim()) err('e-w', 'what'); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const k = $('cat').value, a = read(), w = err('e-w', 'what', !$('what').value.trim()), b = err('e-a', 'amt', !a); $('e-r').hidden = !!file; if (!file) $('drop').querySelector('input').focus(); else if (b) $('amt').focus(); else if (w) $('what').focus(); if (!file || a <= 0 || w) return;
+    const g = Math.min(a, left(k)); if (!g) { ui.toast(`Nothing is left in ${KIND[k].name}. Choose another category.`, { kind: 'warn' }); $('cat').focus(); return; }
+    const c = C(k, $('what').value.trim(), 'Today', a, g, 'wait'); L.unshift(c); at = k; ui.close('claim'); draw(); ui.toast(`Claim for ${m(g)} sent`, { kind: 'good', action: 'Undo', onAction() { L = L.filter((x) => x !== c); draw(); } }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; L = START(); at = 'sport'; fresh = s === 'new-year'; if (fresh) L = []; if (s === 'refused') at = 'learn'; if (s === 'all-used') at = 'travel';
+    draw(); if (s === 'more-than-left') queueMicrotask(() => { start(); pic('IMG_2291.jpg'); $('amt').value = '240.00'; $('what').value = 'Running shoes'; get(); ui.open('claim', $('new')); }); else if ($('claim').open) ui.close('claim'); });
+}
+</script>
+</body>
+</html>

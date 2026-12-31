@@ -4,7 +4,7 @@
 Find a lot in a coming sale, see what it should fetch, and bid on it before it is gone.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: auction catalogue, lot list, auction lot catalogue, live bidding, webcast auction, event auction, live auction bidding, online auction website, auction website, timed auction, absentee bid, commission bid, soft close, extended bidding, swipe to bid, auction estimate.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: auction catalogue, lot list, auction lot catalogue, live bidding, webcast auction, event auction, live auction bidding, online auction website, auction website, timed auction, absentee bid, commission bid, soft close, extended bidding, swipe to bid, auction estimate, property auction, house auction, real estate auction, land auction, legal pack, bidder registration, proof of funds, auction deposit.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If buyers cannot be there, or want several lots on a budget: **Highest bids left before the sale** (`absentee-bids-with-a-limit`). They see the most they can end up paying before they send anything.
 - If you need things to sell more than you need buyers: **Online valuation: what is mine worth** (`online-valuation`). Past prices answer at once, and pictures bring a real estimate.
 - If you sell small things live, on phones, one every half minute: **Slide to bid** (`slide-to-bid`). A slide is quick and is never done by accident.
+- If you sell houses or land, and the winning bid is a contract: **Property auction with legal papers and deposit** (`home-with-legal-papers`). Nobody can bid before the papers are read, the money is shown and the deposit is there.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live auction with video and bid button | Buyers on the day | Yes | One press, next amount | When the hammer falls | High: crew and video |
 | Timed auction with a clock that starts again | Buyers on the evening | At the end, yes | Press, then confirm | A minute after the last bid | Low |
 | Auction house website | Buyers and sellers | No | Highest amount per lot | At the live sale | Medium: a new front per sale |
+| Property auction with legal papers and deposit | Buyers of houses and land | No, it bids for you | A limit, after three steps | At a set time, or later | High: papers and money to check |
 | Highest bids left before the sale | Buyers of several lots | No | All amounts on one page | At the live sale | Medium: bids carried out in order |
 | Online valuation: what is mine worth | Sellers | No | Does not apply | Answer in 3 working days | High: specialists answer |
 | Slide to bid | Fans of a live seller | Yes | Slide to the end | Ten seconds after the last bid | High: somebody is on air |
@@ -51,17 +53,22 @@ Lots close one after another. A late bid gives that lot a full minute again. Bes
 The next sale fills the first screen, then the coming dates, estimates and past prices. Best for: An auction house with a few sales a month that also needs things to sell. Avoid when: A marketplace where thousands of sellers start auctions at any time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/auction-house-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/auction-house-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/auction-house-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/auction-house-website.html)
 
-### 5. Highest bids left before the sale (`absentee-bids-with-a-limit`)
+### 5. Property auction with legal papers and deposit (`home-with-legal-papers`)
+
+Three things come before the first bid on a house: read the papers, show the money, leave a deposit. Best for: Houses, land and other lots where the winning bid is a binding contract. Avoid when: Things people can give back or pay with a card. There the three steps are only in the way.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/home-with-legal-papers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/home-with-legal-papers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/home-with-legal-papers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/home-with-legal-papers.html)
+
+### 6. Highest bids left before the sale (`absentee-bids-with-a-limit`)
 
 Write your highest bid beside each marked lot, say “only one of these”, and set a total limit. Best for: Live sales on a working day, and buyers who want several lots but cannot pay for all. Avoid when: People want one lot only: a single field on the lot is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/absentee-bids-with-a-limit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/absentee-bids-with-a-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/absentee-bids-with-a-limit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/absentee-bids-with-a-limit.html)
 
-### 6. Online valuation: what is mine worth (`online-valuation`)
+### 7. Online valuation: what is mine worth (`online-valuation`)
 
 Say what it is and see past prices at once. Three pictures bring a real estimate. Best for: Auction houses, dealers and resale shops that need people to bring things in. Avoid when: You sell new goods, or a price can be worked out from a model number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/online-valuation.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/online-valuation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/online-valuation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/online-valuation.html)
 
-### 7. Slide to bid (`slide-to-bid`)
+### 8. Slide to bid (`slide-to-bid`)
 
 Slide the knob to the far end to bid. A plain touch does nothing. Best for: Fast live selling on phones, where a new item comes every half minute. Avoid when: Bids are large, or most people sit at a computer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/slide-to-bid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/slide-to-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/previews/slide-to-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/auction-houses/slide-to-bid.html)
@@ -81,6 +88,6 @@ Slide the knob to the far end to bid. A plain touch does nothing. Best for: Fast
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Fundraising pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Fundraising pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md), [Subscribe, sample, offer, bid, name a price and ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=auction-houses. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses.json

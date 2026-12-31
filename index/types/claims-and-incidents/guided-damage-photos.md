@@ -3,7 +3,7 @@
 
 The camera shows an outline for each photo that is needed and asks again if one is blurred.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car, home and delivery damage, rented things handed back, and anything an expert judges from photos.
@@ -81,5 +81,6 @@ The place it is made for. The list becomes a strip of small pictures over the ca
 - [Insurance claim, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/insurance-claim-step-by-step.md): First asks if everyone is safe, then one short question per screen, up to a claim number.
 - [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
 - [Document checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
+- Alternative to [Photos in, a price back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/price-from-photos.md) in Enquiry and quote request forms: Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
 - Alternative to [Condition photos at pick-up and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photos-before-and-after.md) in Trade-in and rental: The same sides are photographed at pick-up and return, and only what is new is asked about.
 - Alternative to [Damaged bag report on a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims/damaged-bag-report.md) in Delay and lost bag claims: Press the broken places on a picture of the bag, add photos, and choose repair, a new case or money.

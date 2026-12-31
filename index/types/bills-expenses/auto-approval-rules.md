@@ -3,7 +3,7 @@
 
 Set a limit for a supplier and see which past bills it would have approved.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Bills that repeat with small changes: water, phone, software, cleaning.

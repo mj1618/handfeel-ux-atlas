@@ -3,7 +3,7 @@
 
 One column: a big total with its bar, a Donate button, then the story and who gave.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person or group that needs a sum: a repair, a trip, a hospital bill.
@@ -81,4 +81,4 @@ The same column. When Donate has scrolled away it comes back as a bar at the bot
 - [Supporter’s own fundraising page](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/supporter-fundraising-page.md): A person you know, what they do for the cause, their own goal, and words from friends.
 - Alternative to [Crowdfunding page with rewards](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/crowdfunding-page-with-rewards.md): The story on the left, the total and the reward levels to choose from on the right.
 - Alternative to [Group gift](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/group-gift.md) in Gift registries: One big gift. Many people give a part, until nothing is missing.
-- Alternative to [Cash fund](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/cash-fund.md) in Gift registries: Give money as pieces of a trip: a night, a dinner, a boat ride, or any amount.
+- Alternative to [Fundraising teams and top fundraisers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/teams-by-sum.md): Teams stand in order of what they raised. Open one to join it or give to a person in it, and both sums grow.

@@ -3,7 +3,7 @@
 
 The agreed words for this sentence stand beside the field; press one to put it in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translation-memory.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everyday translation work, sentence by sentence, with a list of agreed words.

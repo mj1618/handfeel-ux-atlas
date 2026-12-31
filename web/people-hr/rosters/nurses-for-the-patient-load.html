@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurse staffing by patient load</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all roster options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1080px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .strip { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; }
+    .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: var(--sp-4) 0 var(--sp-3); }
+    .strip button { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; }
+    .strip b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .strip small { min-height: 16px; font-size: var(--fs-12); line-height: 16px; color: var(--bad); white-space: nowrap; }
+    .strip button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .strip button[aria-pressed="true"] small { color: inherit; }
+  }
+/* ---- this option ---- */
+[hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); margin-top: var(--sp-5); align-items: start; }
+  .sum { margin: 0; color: var(--text-muted); } .sum b { color: var(--text); font-weight: var(--fw-strong); } .again { margin-left: var(--sp-3); }
+  .rows { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); }
+  .w { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 1.7fr) 96px 104px; gap: 4px var(--sp-4); align-items: center; width: 100%; min-height: 68px; padding: 10px var(--sp-3); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .w:hover { background: var(--wash-1); } .w[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .w:focus-visible { outline-offset: -2px; }
+  .w b { font-weight: var(--fw-strong); } .w small, .q small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .w .gap { text-align: right; font-variant-numeric: tabular-nums; } .w .gap b { font-size: var(--fs-16); } .w .is-short b { color: var(--bad); } .w .need { font-variant-numeric: tabular-nums; }
+  .pips { display: flex; flex-wrap: wrap; gap: 5px; } .pips i { box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; background: var(--text-muted); } .pips .no { background: none; border: 2px dashed var(--bad); } .pips .more { background: none; border: 2px solid var(--text-muted); } .pips .new { background: var(--accent); border-color: var(--accent); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-3) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 7px; } .key .pips i { width: 14px; height: 14px; }
+  .side { position: sticky; top: var(--sp-4); } .p { display: grid; gap: var(--sp-4); } .p h3 b { color: var(--text); font-weight: var(--fw-strong); } .p h3 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .p p { margin: 0; } .p ul { list-style: none; margin: 4px 0 0; padding: 0; } .p .q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); } .p .q:last-child { border-bottom: 1px solid var(--line); } .q b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .q small.warn { color: var(--warn); }
+  .ill { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; } .ill > span small { color: var(--text-muted); font-size: var(--fs-13); } .st { display: grid; grid-template-columns: auto 28px auto; align-items: center; text-align: center; font-variant-numeric: tabular-nums; } .p summary { cursor: pointer; min-height: 32px; padding: 6px 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .moved { margin-top: var(--sp-6); } .foot { margin: var(--sp-8) 0 0; }
+  @media (max-width: 1080px) and (min-width: 861px) { .two { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-5); } .w { grid-template-columns: minmax(120px, 1fr) minmax(0, 1.2fr) 80px 90px; padding-inline: 6px; } }
+  @media (max-width: 860px) { .two { display: block; } .side { display: none; } .top__end { margin-left: 0; width: 100%; } .top__end .ui-segment { flex: 1; } .w { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .w .need { grid-column: 1 / -1; grid-row: 2; font-size: var(--fs-13); } .w .need small { display: inline; } .w .need small::before { content: ', '; } .w .gap { grid-row: 1; grid-column: 2; } .w .pips { grid-column: 1 / -1; grid-row: 3; } .w[aria-pressed="true"] { background: none; box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1">Nurses per ward, Monday 28 December</h1><div class="top__end"><span class="ui-segment" role="group" aria-label="Shift" id="shift"><button data-value="0" aria-pressed="true">Early</button><button data-value="1" aria-pressed="false">Late</button><button data-value="2" aria-pressed="false">Night</button></span></div></header>
+  <div class="two"><div><p class="sum"><span id="sum" aria-live="polite"></span><button class="ui-btn ui-btn--sm again" id="again" hidden>Sort again</button></p><ul class="rows" id="rows"></ul>
+    <ul class="key"><li><span class="pips"><i></i></span>On the ward</li><li><span class="pips"><i class="no"></i></span>Missing</li><li><span class="pips"><i class="more"></i></span>More than needed</li><li><span class="pips"><i class="new"></i></span>Moved here</li></ul><section class="moved" id="moved" hidden></section></div>
+  <aside class="side" aria-label="The chosen ward"><div class="p" id="side"></div></aside></div>
+  <p class="quiet foot">Example data, not medical advice. The hours of care per patient are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="The chosen ward"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="p" id="sheet-b"></div></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), ST = ui.state, H = 8; /* hours in a shift */
+/* how much care a patient needs, in nurse hours per shift: invented figures */
+const CARE = [['Light', 'Looks after themselves', .7], ['Regular', 'Help and medicine', 1.5], ['Heavy', 'Close watch, two nurses to turn', 3], ['One to one', 'A nurse stays at the bed', 8]];
+/* ward | what it is | patients per level | who is there early / late / night */
+const W = `4e|Ward 4 East|General medicine|8 10 6 1|Rosa Delgado,Ben Achterberg,Priya Raghunathan,Daniel Kowalczyk/Sofia Papadopoulos-Whitmore,Luca Ferrante,Ruth Pennington,Omar Siddiqui,Emi Nakagawa,Lan Nguyen/Paul Farrow,Karin Lindqvist,Jo Wu,Minh Tran
+5w|Ward 5 West|Heart|4 8 5 0|Aisha Bello,Jordan Ellery,Tomasz Wieczorek/Elena Rivas,Sione Tupou,Marta Zielinska/Helen Sorokin,Kwame Osei,Yuki Tanaka,Denise Brooks
+2n|Ward 2 North|Surgery|10 8 2 0|Hana Suzuki,Grace Nakamura,Malik Osei,Imogen Kessler,Mei-Lin Hartono/Declan Gallagher,Carmen Vidal,Abena Boateng/Lakshmi Raman,Joost Visser,Siobhan Byrne,Ngozi Eze
+3c|Ward 3|Children|9 5 1 0|Zara Haddad,Ethan Moore,Chloe Martin/Harriet Lane,Liam Doyle/Dylan Price,Ruby Clarke
+ic|Intensive care|Intensive care|0 0 0 6|Ines Moreau,Samir Aziz,Elin Dahl,Nina Ferrera,Marcus Bell,Ola Adebayo,Nora Whitfield/Owen Hart,Mira Shah,Jonas Weber,Tara Quinn,Luis Ortega,Beth Sims/Anna Rossi,Felix Braun,Kate Miles,Ravi Patel,Sam Cole,Ivy Chen
+1k|Ward 1|Kidneys|6 7 2 0|Peter Novak,Leah Stone,Hugo Lima/Fay Archer,Dev Mehta,Rita Kaur/Alan Reid,Joan Kemp
+6b|Ward 6|Bones and joints|12 8 2 0|Clara Voss,Musa Diallo,Gwen Parry,Ian Frost/Tess Grant,Bruno Reis,Amy Holt,Nadia Popov/Erik Lund,Pia Conti,Max Boyd
+7o|Ward 7|Older people|5 12 4 0|Sana Iqbal,Tom Keane,Vera Lang,Bill Noonan/Olive Marsh,Joe Rizzo,Uma Nair,Dan Pike/Cora Finn,Lars Holm,May Tan,Zoe Webb`.split('\n').map((l) => { const [id, name, kind, ill, who] = l.split('|'); return { id, name, kind, ill: ill.split(' ').map(Number), who: who.split('/').map((x) => x.split(',').map((n) => ({ n, from: id }))) }; });
+const HARD = { ic: 'intensive care', '5w': 'heart', '3c': 'children' }, KNOWS = { 'Hana Suzuki': ['5w'], 'Ola Adebayo': ['5w', 'ic'], 'Nora Whitfield': ['5w', 'ic'], 'Peter Novak': ['5w'] };
+let sh = 0, at = '4e', order = [], hist = [];
+const ward = (id) => W.find((w) => w.id === id), hours = (w) => w.ill.reduce((t, n, i) => t + n * CARE[i][2], 0), need = (w) => Math.max(w.ill.some(Boolean) ? 2 : 0, Math.ceil(hours(w) / H - .25)), has = (w) => w.who[sh].length, gap = (w) => has(w) - need(w), many = (n, x) => `${n} ${x}${n === 1 ? '' : 's'}`;
+/* the red flag in the English guidance: more than 8 hours or a quarter of the nurse time is missing */
+const flag = (w) => { const s = hours(w) - has(w) * H; return s > 8 || s > hours(w) / 4; };
+const words = (g) => g < 0 ? `${-g} short` : g > 0 ? `${g} to spare` : 'Enough', sorted = () => [...W].sort((a, b) => gap(a) - gap(b) || (hours(b) - has(b) * H) - (hours(a) - has(a) * H)).map((w) => w.id);
+if (ST === 'nobody-to-spare') { W.forEach((w) => { if (gap(w) > 0) w.who[0].length = need(w); }); }
+if (ST === 'all-covered') { [['2n', '4e', 0], ['2n', '4e', 0], ['ic', '5w', 5]].forEach(([a, b, i]) => { const [x] = ward(a).who[0].splice(i, 1); ward(b).who[0].push(x); hist.unshift({ x, a, b, sh: 0 }); }); }
+order = sorted(); if (ST === 'all-covered') at = '4e';
+function draw(focus) {
+  const short = W.filter((w) => gap(w) < 0), n = short.reduce((t, w) => t - gap(w), 0), spare = W.reduce((t, w) => t + Math.max(0, gap(w)), 0);
+  $('sum').innerHTML = n ? `<b class="bad">${many(n, 'nurse')} missing</b> on ${many(short.length, 'ward')}, ${spare} to spare elsewhere` : '<b>Every ward has enough nurses</b>'; $('again').hidden = sorted().every((id, i) => gap(ward(id)) === gap(ward(order[i])));
+  $('rows').innerHTML = order.map(ward).map((w) => { const g = gap(w), k = has(w), nn = need(w), p = w.who[sh]; return `<li><button type="button" class="w" data-w="${w.id}" aria-pressed="${w.id === at}"><span><b>${w.name}</b><small>${w.kind === w.name ? '' : w.kind + ', '}${many(w.ill.reduce((a, b) => a + b), 'patient')}</small></span><span class="pips" aria-hidden="true">${p.map((x, i) => `<i class="${i >= nn ? 'more ' : ''}${x.from !== w.id ? 'new' : ''}"></i>`).join('')}${'<i class="no"></i>'.repeat(Math.max(0, -g))}</span><span class="need">${k} of ${nn}<small>${Math.round(hours(w))} h of care</small></span><span class="gap ${g < 0 ? 'is-short' : ''}">${g ? `<b>${words(g)}</b>` : `<span class="ui-muted">Enough</span>`}${flag(w) ? '<small class="bad">Red flag</small>' : ''}</span></button></li>`; }).join('');
+  const m = hist.filter((h) => h.sh === sh); $('moved').hidden = !m.length; $('moved').innerHTML = `<h2 class="h2">Moved this shift</h2><ul class="ui-list ui-list--flush">${m.map((h) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${h.x.n}</span><small>${ward(h.a).name} to ${ward(h.b).name}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-back="${hist.indexOf(h)}" aria-label="Send ${h.x.n} back">Send back</button></span></li>`).join('')}</ul>`;
+  const open = document.querySelector('#side details')?.open || document.querySelector('#sheet-b details')?.open; $('side').innerHTML = $('sheet-b').innerHTML = panel(open); if (focus) $('rows').querySelector(`[data-w="${at}"]`).focus(); }
+function panel(open) { const w = ward(at), g = gap(w), l = W.filter((x) => x !== w).flatMap((x) => x.who[sh].map((p) => ({ p, x, left: gap(x) - 1, odd: HARD[w.id] && !(KNOWS[p.n] || []).includes(w.id) && p.from !== w.id })));
+  const row = (o) => `<li class="q"><span><b>${o.p.n}</b>${o.odd ? `<small class="warn">Has not worked in ${HARD[w.id]}</small>` : ''}</span><button class="ui-btn ui-btn--sm" data-move="${o.x.id}:${o.x.who[sh].indexOf(o.p)}" aria-label="Move ${o.p.n} here">Move here</button></li>`;
+  const ok = l.filter((o) => o.left >= 0).sort((a, b) => !!a.odd - !!b.odd || b.left - a.left), froms = [...new Set(ok.map((o) => o.x))];
+  return `<div><h2 class="h2">${w.name}</h2><p class="${g < 0 ? 'bad' : ''}">Needs ${need(w)}, has ${has(w)}. ${g < 0 ? `${words(g)}.` : g > 0 ? `${words(g)}.` : ''}</p></div>
+  ${g < 0 ? ok.length ? froms.map((x) => { const r = ok.filter((o) => o.x === x), n = gap(x); return `<div><h3><b>${x.name}</b>, ${words(n)}. After this ${n > 1 ? `${n - 1} to spare` : 'just enough'}</h3><ul>${r.slice(0, 3).map(row).join('')}</ul></div>`; }).join('') : `<div class="ui-stack ui-stack--sm"><p><b>No ward has a nurse to spare.</b> Moving somebody would leave another ward short.</p><div><button class="ui-btn ui-btn--primary" data-pool>Ask the staff pool for ${-g}</button></div></div>` : ''}
+  <details${g >= 0 || open ? ' open' : ''}><summary>How ill the patients are</summary><div class="ill">${CARE.map((c, i) => `<span>${c[0]}<br><small>${c[1]}</small></span><span class="st"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ill="${i}:-1" aria-label="One fewer, ${c[0].toLowerCase()}"${w.ill[i] ? '' : ' disabled'}>${ui.icon('minus', 'sm')}</button><b>${w.ill[i]}</b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ill="${i}:1" aria-label="One more, ${c[0].toLowerCase()}">${ui.icon('plus', 'sm')}</button></span>`).join('')}</div></details>`; }
+const home = () => (innerWidth > 860 ? $('side') : $('sheet-b'));
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.w) { at = d.w; draw(true); if (innerWidth <= 860) ui.open('sheet', $('rows').querySelector(`[data-w="${at}"]`)); }
+  else if (d.move) { const [a, i] = d.move.split(':'), before = gap(ward(a)), [x] = ward(a).who[sh].splice(+i, 1), h = { x, a, b: at, sh }; ward(at).who[sh].push(x); hist.unshift(h); if ($('sheet').open) ui.close('sheet'); draw(true); ui.settle($('side')); ui.toast(`${x.n} moves to ${ward(at).name}. ${ward(a).name}: ${words(before).toLowerCase()}, now ${words(gap(ward(a))).toLowerCase()}.`, { action: 'Undo', onAction: () => back(h) }); }
+  else if (d.back) back(hist[+d.back]);
+  else if (d.ill) { const [i, n] = d.ill.split(':').map(Number); ward(at).ill[i] += n; draw(); const t = home().querySelector(`[data-ill="${d.ill}"]`); (t.disabled ? home().querySelector(`[data-ill="${i}:1"]`) : t).focus(); ui.say(`Needs ${need(ward(at))}, has ${has(ward(at))}`); }
+  else if ('pool' in d) { b.textContent = 'Pool asked at 7:05 am'; b.disabled = true; ui.toast('The staff pool is asked. You see here when somebody says yes.'); } });
+function back(h) { const l = ward(h.b).who[h.sh], i = l.indexOf(h.x); if (i < 0) return; l.splice(i, 1); ward(h.a).who[h.sh].push(h.x); hist.splice(hist.indexOf(h), 1); draw(true); }
+$('again').onclick = () => { order = sorted(); draw(true); }; $('shift').addEventListener('ui:change', (e) => { sh = +e.detail.value; order = sorted(); at = order[0]; draw(); });
+if (ST === 'patients-got-worse') { at = '1k'; const w = ward('1k'); w.ill = [4, 6, 5, 1]; order = sorted(); setTimeout(() => { $('side').querySelector('details').open = true; }); }
+draw();
+</script>
+</body>
+</html>

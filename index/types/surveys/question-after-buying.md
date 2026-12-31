@@ -3,7 +3,7 @@
 
 One question on the thank-you page, right after the order. One press answers it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online shops, bookings and sign-ups that want to know how people found them or why they bought
@@ -87,3 +87,4 @@ News first, then the question, then the order. Answers stay in two columns as bu
 - [In-app survey card](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
 - [Survey that starts in the email](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/starts-in-the-email.md): Press a number in the email. That answer is saved, and the page offers the rest.
+- Alternative to [Survey on a shared tablet (kiosk)](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/on-a-shared-tablet.md): One tablet for everybody: large answers to press, and it clears itself for the next person.

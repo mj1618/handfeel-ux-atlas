@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send one job to several job boards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+body { --w: 1080px; } .wrap { padding-bottom: 120px; }
+.list { list-style: none; margin: var(--sp-5) 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.hd, .b { display: grid; grid-template-columns: 28px minmax(0, 1.5fr) minmax(0, 1fr) 150px 84px; gap: 0 var(--sp-4); } .hd { margin-top: var(--sp-6); padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .hd + .list { margin-top: 0; } .hd > :last-child { text-align: right; }
+.b { align-items: start; padding: 13px 0; border-top: 1px solid var(--line); line-height: 20px; } .b > * { min-width: 0; } .b label { cursor: pointer; } .b label b { font-weight: var(--fw-medium); } .b small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .b .cost { text-align: right; font-variant-numeric: tabular-nums; }
+.stop { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); } .stop p { display: flex; gap: 6px; margin: 0; } .stop p .ui-icon { flex: none; margin-top: 2px; } .stop.is-bad .ui-icon { color: var(--bad); } .stop.is-ok .ui-icon { color: var(--good); } .stop .ui-input { width: 150px; }
+.off label { color: var(--text-muted); cursor: default; }
+.bar { position: fixed; inset: auto 0 0; z-index: 3; background: var(--surface); border-top: 1px solid var(--line-press); } .bar > div { max-width: var(--w); margin: 0 auto; padding: var(--sp-3) var(--sp-8); display: flex; align-items: center; gap: var(--sp-4); } .bar p { margin: 0 auto 0 0; line-height: 20px; } .bar b { font-size: var(--fs-20); line-height: 26px; } .bar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.r { width: 100%; border-collapse: collapse; margin-top: var(--sp-5); } .r th { padding: 0 var(--sp-3) 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; } .r td { padding: 13px var(--sp-3); border-top: 1px solid var(--line); text-align: right; vertical-align: top; line-height: 20px; font-variant-numeric: tabular-nums; } .r tr > :first-child { text-align: left; padding-left: 0; } .r tr > :last-child { padding-right: 0; } .r b { font-weight: var(--fw-medium); } .r small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .r .meter { display: block; height: 6px; margin-top: 7px; border-radius: 3px; background: var(--primary); min-width: 2px; margin-left: auto; } .r .is-off td { color: var(--text-muted); } .r .is-off .meter { background: var(--text-muted); } .r tfoot td { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+.adv { margin-top: var(--sp-5); } .later { margin-top: var(--sp-6); }
+@media (max-width: 760px) {
+  .hd { display: none; } .hd + .list { margin-top: var(--sp-5); } .b { grid-template-columns: 28px minmax(0, 1fr) auto; } .b .reach { grid-column: 2 / -1; grid-row: 2; } .b .when { grid-column: 2 / -1; } .b .cost { grid-row: 1; grid-column: 3; } .bar > div { padding: var(--sp-3) var(--sp-4); }
+  .r thead { display: none; } .r, .r tbody, .r tfoot { display: block; } .r tr { display: grid; grid-template-columns: .8fr 1.3fr .8fr .8fr; gap: 6px var(--sp-3); padding: 12px 0; border-top: 1px solid var(--line); } .r td { display: block; padding: 0; border: 0 !important; text-align: left; } .r tr > :first-child { grid-column: 1 / 4; } .r td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .r .act { grid-column: 4; grid-row: 1; text-align: right; } .r tfoot tr > :first-child { grid-column: 1 / -1; } .r .act:empty { display: none; } .r .meter { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="pick">
+  <h1 class="h1" id="h1" tabindex="-1">Where should this job go?</h1><p class="quiet">Practice nurse, 24 hours a week in Fairlea. Shows until 24 January 2027.</p>
+  <div class="hd" aria-hidden="true"><span></span><span>Job board</span><span>Who looks there</span><span>Live</span><span>Price</span></div>
+  <ul class="list" id="list" aria-label="Job boards"></ul>
+</main>
+<div class="bar" id="bar" data-ui-foot><div><p role="status"><b class="ui-num" id="sum"></b><small id="sub"></small></p><button class="ui-btn ui-btn--lg" id="back" type="button" hidden>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button"></button></div></div>
+<main class="wrap" id="run" hidden>
+  <div class="ui-spread"><div><h1 class="h1" id="h2" tabindex="-1"></h1><p class="quiet" id="runsub"></p></div><button class="ui-btn" id="more" type="button"><i data-ui-icon="plus"></i>Add a board</button></div>
+  <div id="tip"></div><table class="r"><thead><tr><th scope="col">Job board</th><th scope="col">Applied</th><th scope="col">Could do the job</th><th scope="col">Spent</th><th scope="col">Price for one</th><th scope="col"><span class="ui-sr">Stop</span></th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+  <p class="later quiet" id="later"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body" id="ask-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="send" id="ask-ok"></button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, money = (n) => n ? `$${n.toLocaleString('en-AU')}` : 'Free';
+/* need = what the board refuses until it is mended; no = it never takes this job; res = [applied, could do the job] after 14 days */
+const B = [
+  { id: 'own', name: 'Our careers page', reach: 'People who know the clinic', when: 'At once', cost: 0, on: true, res: [6, 3] },
+  { id: 'town', name: 'Fairlea Town Jobs', reach: '3,100 people nearby a month', when: 'Within 2 hours', cost: 0, on: true, res: [14, 2] },
+  { id: 'nurse', name: 'Nurses’ association board', reach: '900 nurses a month', when: '1 working day, a person reads it', cost: 95, on: true, need: { why: 'It wants the clinic’s licence number.', label: 'Licence number', done: 'Licence number sent only to this board' }, res: [7, 6] },
+  { id: 'nat', name: 'National job site', reach: '41,000 people a month', when: 'Within 2 hours', cost: 180, per: '$6 a day, 30 days', spent: 84, on: true, res: [23, 1] },
+  { id: 'health', name: 'Health Careers Weekly', reach: '6,200 health workers a month', when: 'Next issue, 4 January', cost: 240, per: 'for one issue', need: { why: 'Titles need the registration in them.', fix: 'Use “Practice nurse (RN)” there', done: 'Title there: Practice nurse (RN)' }, res: [3, 2] },
+  { id: 'uni', name: 'University careers service', reach: '1,400 students', when: '', cost: 0, no: 'Takes only jobs for students. This one asks for a year of experience.' },
+  { id: 'quick', name: 'QuickShift app', reach: '5,000 people nearby', when: '', cost: 0, no: 'Takes only single shifts, not jobs with fixed hours.' }];
+let sent = false, day = 0;
+const on = () => B.filter((b) => b.on && !b.no && !b.live), stuck = () => on().filter((b) => b.need && !b.ok), total = (l = on()) => l.reduce((t, b) => t + b.cost, 0), many = (n) => `${n} board${n === 1 ? '' : 's'}`;
+const extra = (b) => b.live ? '' : b.no ? `<div class="stop is-bad"><p>${ui.icon('x-circle', 'sm')}<span>${b.no}</span></p></div>`
+  : !b.need || !b.on ? (b.need && !b.ok ? `<div class="stop"><small>${b.need.why}</small></div>` : '')
+  : b.ok ? `<div class="stop is-ok"><p>${ui.icon('check', 'sm')}<span>${b.need.done}</span></p><button class="ui-link ui-small" type="button" data-undo="${b.id}">Change</button></div>`
+  : `<div class="stop is-bad"><p>${ui.icon('alert', 'sm')}<span id="w-${b.id}">${b.need.why}</span></p>${b.need.fix ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${b.id}">${b.need.fix}</button>` : `<form class="row" data-form="${b.id}" novalidate><label class="ui-sr" for="n-${b.id}">${b.need.label}</label><input class="ui-input ui-input--sm" id="n-${b.id}" placeholder="Such as FC-20418" autocomplete="off" aria-describedby="w-${b.id}"><button class="ui-btn ui-btn--sm">Add</button></form>`}</div>`;
+const row = (b) => `<li class="b ${b.no ? 'off' : ''}" data-b="${b.id}">${b.no ? '<span></span>' : b.live ? `<span>${ui.icon('check')}</span>` : `<input class="ui-check ui-check--lg" type="checkbox" id="c-${b.id}" ${b.on ? 'checked' : ''}>`}<label ${b.no || b.live ? '' : `for="c-${b.id}"`}><b>${b.name}</b></label><span class="reach ui-small">${b.reach}</span><span class="when ui-small ui-muted">${b.no ? '' : b.when}</span><span class="cost">${b.no ? '<span class="ui-muted ui-small">Not possible</span>' : b.live ? `<span class="ui-muted ui-small">${b.off ? 'Stopped' : 'Sent'}</span>` : `${money(b.cost)}${b.per ? `<small>${b.per}</small>` : ''}`}</span>${extra(b)}</li>`;
+function sums() { const n = on().length, s = stuck().length; $('sum').textContent = money(total()); $('back').hidden = !sent; $('sub').textContent = `${many(n)}${sent ? ' more' : ''}${s ? `, ${s} still need${s === 1 ? 's' : ''} something` : ''}`; $('send').textContent = n ? `Send to ${many(n)}` : 'Send'; }
+function draw(id) { if (id) document.querySelector(`[data-b="${id}"]`).outerHTML = row(B.find((b) => b.id === id)); else $('list').innerHTML = B.map(row).join(''); sums(); }
+$('list').addEventListener('change', (e) => { if (e.target.type !== 'checkbox') return; const id = e.target.id.slice(2); B.find((b) => b.id === id).on = e.target.checked; draw(id); $(`c-${id}`).focus({ preventScroll: true }); });
+const mend = (id, ok) => { const b = B.find((x) => x.id === id); b.ok = ok; draw(id); (ok ? $(`c-${id}`) : document.querySelector(`[data-b="${id}"] .stop :is(input, button)`)).focus({ preventScroll: true }); ui.say(ok ? `${b.name} takes it now` : b.need.why); };
+$('list').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (d?.fix) mend(d.fix, true); if (d?.undo) mend(d.undo, false); });
+$('list').addEventListener('submit', (e) => { e.preventDefault(); const id = e.target.dataset.form, i = $(`n-${id}`); if (i.value.trim().length < 4) { i.setAttribute('aria-invalid', 'true'); $(`w-${id}`).textContent = 'Write the licence number, such as FC-20418.'; i.focus(); return; } mend(id, true); });
+$('send').onclick = () => {
+  if (!on().length) { ui.toast('Tick at least one job board.', { kind: 'bad' }); document.querySelector('#list input').focus(); return; }
+  const s = stuck(); if (s.length) { const f = document.querySelector(`[data-b="${s[0].id}"] .stop :is(input, button)`); f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); if (f.matches('input')) f.setAttribute('aria-invalid', 'true'); ui.say(`${s[0].name}: ${s[0].need.why}`); return; }
+  if (!total()) return go(); $('ask-t').textContent = `Send for up to $${total()}?`; $('ask-b').innerHTML = `<dl class="ui-dl ui-dl--rows">${on().map((b) => `<div><dt>${b.name}</dt><dd class="ui-num">${money(b.cost)}</dd></div>`).join('')}</dl><p class="quiet" style="margin-top:12px">From the card ending 4471. The national job site is charged by the day: stop it, and the rest costs nothing.</p>`; $('ask-ok').textContent = 'Send and pay'; ui.open('ask', $('send'));
+};
+$('back').onclick = () => { B.forEach((b) => { if (!b.live) b.on = false; }); go(); };
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'send') go(); });
+function go(d = day) { on().forEach((b) => { b.live = true; b.fresh = sent; }); sent = true; day = d; $('pick').hidden = $('bar').hidden = true; $('run').hidden = false; document.documentElement.style.setProperty('--bar-bottom', '0px'); run(); scrollTo(0, 0); $('h2').focus({ preventScroll: true }); ui.settle($('run')); }
+const paid = (b) => day && !b.fresh && b.spent || b.cost;
+const got = (b) => day && !b.fresh ? b.res : [0, 0];
+function run() {
+  const L = B.filter((b) => b.live), most = Math.max(1, ...L.map((b) => got(b)[0])), sum = (f) => L.reduce((t, b) => t + f(b), 0), act = L.filter((b) => !b.off).length;
+  $('h2').textContent = day ? `Practice nurse: ${sum((b) => got(b)[0])} people applied` : `Practice nurse goes to ${many(L.length)}`; $('runsub').textContent = day ? `14 days on ${many(L.length)}${act < L.length ? `, ${act} still running` : ''}. Shows until 24 January 2027.` : 'Each board says when it is live. Applications all arrive in your Jobs inbox.';
+  const poor = day && L.find((b) => b.id === 'nat' && !b.off); $('tip').innerHTML = poor ? `<div class="ui-alert ui-alert--warn adv">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">National job site: 23 applied, 1 could do the job</p><p>It costs $6 a day until you stop it. The nurses’ board brought six for $95.</p></div></div>` : '';
+  $('rows').innerHTML = L.map((b) => { const [a, g] = got(b); return `<tr class="${b.off ? 'is-off' : ''}"><td><b>${b.name}</b><small>${b.off ? 'Stopped today' : day && !b.fresh ? 'Live' : b.id === 'own' ? 'Live now' : `On its way: ${b.when[0].toLowerCase()}${b.when.slice(1)}`}</small></td><td data-l="Applied">${day && !b.fresh ? a : '–'}</td><td data-l="Could do the job">${day && !b.fresh ? `<b>${g}</b><span class="meter" style="width:${g / 6 * 100}%"></span>` : '–'}</td><td data-l="Spent">${money(paid(b))}</td><td data-l="For one">${day && !b.fresh && b.cost ? `$${Math.round(paid(b) / g)}` : '–'}</td><td class="act"><button class="ui-btn ui-btn--sm" type="button" data-stop="${b.id}">${b.off ? 'Start again' : 'Stop'}</button></td></tr>`; }).join('');
+  $('foot').innerHTML = day ? `<tr><td>All together</td><td data-l="Applied">${sum((b) => got(b)[0])}</td><td data-l="Could do the job">${sum((b) => got(b)[1])}</td><td data-l="Spent">${money(sum(paid))}</td><td data-l="For one">$${Math.round(sum(paid) / sum((b) => got(b)[1]))}</td><td class="act"></td></tr>` : '';
+  $('later').innerHTML = day ? '“Could do the job” are the people you moved on from the inbox.' : '<button class="ui-link" type="button" id="skip">See it 14 days later</button>';
+}
+$('run').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'skip') B.forEach((x) => { x.fresh = false; }); if (b.id === 'skip') { day = 14; run(); $('h2').focus({ preventScroll: true }); }
+  if (b.id === 'more') { $('run').hidden = true; $('pick').hidden = $('bar').hidden = false; $('h1').focus({ preventScroll: true }); draw(); }
+  if (b.dataset.stop) { const x = B.find((y) => y.id === b.dataset.stop); x.off = !x.off; run(); document.querySelector(`[data-stop="${x.id}"]`).focus({ preventScroll: true }); ui.toast(x.off ? `${x.name} stopped. Nobody new sees it there.` : `${x.name} runs again.`, x.off ? { action: 'Undo', onAction() { x.off = false; run(); } } : {}); } });
+document.documentElement.style.setProperty('--bar-bottom', '76px');
+if (S !== 'default') B[2].ok = true; if (S === 'nothing-chosen') B.forEach((b) => { b.on = false; }); draw(); if (S === 'just-sent') go(); if (S === 'after-14-days') go(14); if (S === 'one-stopped') { B[3].off = true; go(14); }
+</script>
+</body>
+</html>

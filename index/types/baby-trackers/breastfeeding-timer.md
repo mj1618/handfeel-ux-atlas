@@ -3,7 +3,7 @@
 
 Two large circles, left and right. Press the side; the next feed starts on the other one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Breastfeeding in the first months
@@ -74,3 +74,4 @@ The circles share the width, about 165 px each, within reach of either thumb. Fi
 ## Also consider
 
 - [Baby tracker home](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/baby-tracker-home.md): Feed, sleep and nappy, each with the time since the last one and buttons that add in one press.
+- Alternative to [Contraction timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/time-between-contractions.md): One big button for start and stop. It works out length and gap, and says when to ring.

@@ -3,7 +3,7 @@
 
 Allergies on top, then a block each for medicines, conditions, results and more.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record.

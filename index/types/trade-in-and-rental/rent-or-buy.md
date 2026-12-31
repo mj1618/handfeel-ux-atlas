@@ -74,7 +74,7 @@ The two cards stay beside each other. The rest follows in one column.
 
 ## Also consider
 
-- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
+- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, sample, offer, bid, name a price and ask: Two choices with their prices: only this time, or again by itself for less.
 - [Rental length buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-length-buttons.md): Choose one day, three days, a week or a month; the return day is worked out.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - Alternative to [Rental calendar on the product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/rental-calendar.md): Press the first and the last day; taken days are crossed out and the total appears.

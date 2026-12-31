@@ -3,7 +3,7 @@
 
 Devices down, places across. Each cell says let in, ask for a code or block.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small and mid-size teams without a security specialist, who want one page that shows everything.

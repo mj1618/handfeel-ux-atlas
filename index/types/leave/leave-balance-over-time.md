@@ -3,7 +3,7 @@
 
 A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip.
@@ -86,7 +86,8 @@ The answer, the field, the line at full width with every third month named, then
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Suggested leave dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 - Alternative to [Leave types setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/kinds-of-leave.md): The rules behind time off: days a year, how they build up, what ends, who says yes, and what one person gets.
-- Alternative to [Final pay calculation](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md) in Offboarding: Set the last day, leave and notice, and see the last payment add up line by line.
+- Alternative to [Time off in lieu: overtime as hours to take back](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/time-off-in-lieu.md): Each piece of overtime is hours with an end date. Choose time or money; the oldest go first.
+- Alternative to [Unused leave at year end](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/what-happens-to-unused-days.md): A preview for each person: how many days move on, are paid out or end, before the new year opens.
 
 ## Tested by agents, not by people
 

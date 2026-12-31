@@ -3,7 +3,7 @@
 
 What happened, what would put it right, and the days on which you get an answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms and offices that must answer complaints in writing: banks, energy, health, housing, trades

@@ -3,7 +3,7 @@
   "name": "Contact pages",
   "section": "marketing",
   "job": "Reach the right person and know when they will answer.",
-  "summary": "All ways beside a form, channels side by side, by topic, answers first, by place, a booked call, or a formal complaint.",
+  "summary": "All ways beside a form, channels, by topic, answers first, places, booked call, call back in turn, or a complaint.",
   "usefulness": 69,
   "aka": [
     "contact us",
@@ -29,7 +29,16 @@
     "complaints page",
     "grievance form",
     "dispute form",
-    "complaints procedure"
+    "complaints procedure",
+    "call back",
+    "callback request",
+    "request a callback",
+    "virtual hold",
+    "virtual queue",
+    "keep my place in the queue",
+    "call-back offer",
+    "hold position message",
+    "queue position"
   ],
   "tags": [
     "contact",
@@ -40,7 +49,9 @@
     "locations",
     "callback",
     "marketing site",
-    "complaint"
+    "complaint",
+    "queue",
+    "waiting time"
   ],
   "decide": [
     {
@@ -82,6 +93,11 @@
       "if": "Somebody has a complaint that needs a written answer by a date",
       "use": "formal-complaint",
       "because": "It asks what happened and what would put it right, gives a case number, and names the day of each answer and who decides after that."
+    },
+    {
+      "if": "Phones are often busy, and people need an answer today",
+      "use": "keep-my-place-and-ring-me",
+      "because": "They hang up, keep their place and are called in turn. Booking a call fixes a later day instead."
     }
   ],
   "compare": {
@@ -149,6 +165,14 @@
         "Same dates, counted in working days",
         "Dates, names, ombudsman details",
         "Dates in short, then the form"
+      ],
+      "keep-my-place-and-ring-me": [
+        "Your place and the minutes",
+        "None: 2 fields, then a call",
+        "Whoever is free next",
+        "A place for tomorrow morning",
+        "High: tied to the phone system",
+        "Place, number, one button"
       ]
     }
   },
@@ -176,7 +200,8 @@
     "Showing only \"open until 4 pm\". People also ask about the days ahead, so give the week and the coming holidays.",
     "A sticky phone header that covers the confirmation after sending. Scroll the heading clear of it.",
     "Emptying a choice in silence. If a new topic changes who answers or which times are free, keep what still fits and say what does not.",
-    "Hiding the way to a person behind answers and never opening it. One search or one No has to be enough, and an emergency number is never hidden."
+    "Hiding the way to a person behind answers and never opening it. One search or one No has to be enough, and an emergency number is never hidden.",
+    "Offering a call back without a time. Say the place, the minutes and the number you call from, and what happens if nobody picks up."
   ],
   "usedIn": [
     "landing-pages",
@@ -191,7 +216,8 @@
     "slot-pickers",
     "maps",
     "about-pages",
-    "calls-to-action"
+    "calls-to-action",
+    "queues-check-in"
   ],
   "sources": [
     {
@@ -328,6 +354,22 @@
       "publisher": "GOV.UK",
       "howUsed": "Complaining online, by phone or by post",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Set up queued callbacks",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/setup-queued-cb.html",
+      "publisher": "Amazon Web Services",
+      "howUsed": "People keep their place by the time they first called, whether they wait on the line or hang up. Basis for the order in keep-my-place-and-ring-me.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "About callbacks",
+      "url": "https://help.genesys.cloud/articles/about-callbacks/",
+      "publisher": "Genesys",
+      "howUsed": "Call back when nobody is free, offered on the line or by a box on the website; staff can place, pass on or dismiss it.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1148,6 +1190,117 @@
         "errors",
         "sent",
         "answered"
+      ]
+    },
+    {
+      "id": "keep-my-place-and-ring-me",
+      "name": "Keep my place and call me back",
+      "usefulness": 40,
+      "idea": "See your place in the phone queue, leave your number, hang up, and get the call when it is your turn.",
+      "bestFor": "Support and repair lines with waits of more than about 5 minutes",
+      "avoidWhen": "Somebody usually picks up at once, or you cannot say how long it takes",
+      "tradeoffs": {
+        "gains": [
+          "Nobody listens to music for 20 minutes",
+          "The caller sees the place move and can go on with the day",
+          "Nobody loses the place by missing one call"
+        ],
+        "costs": [
+          "Needs live numbers from the phone system",
+          "People miss calls from numbers they do not know",
+          "A wrong forecast annoys more than none"
+        ]
+      },
+      "seenIn": [
+        "Amazon Connect: queued callback, keeps the place of the first call",
+        "Genesys Cloud: callbacks from the line or from a box on the website"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading \"Keep your place, we call you\" and one line why",
+          "A box with two large figures (7th, 20 min), the queue as a row of circles with \"You\" at the end, phone number, what it is about, one button",
+          "Beside it: the number to ring, with what the voice says (\"You are 7th. The wait is about 20 minutes. Press 1 to hang up and keep your place.\"), and the emergency number that is answered first",
+          "While waiting: the heading is the time of the call, the figures count down, and \"Not a good moment?\" offers Let 3 people go first, Change number, Give up my place"
+        ],
+        "flow": [
+          "Write the number, press \"Keep my place and call me\".",
+          "The heading becomes \"We call you at about 10:52 am\". A text brings a link to this page.",
+          "The place moves. At the front it says \"You are next\", then \"We are calling you now\" with the number that rings.",
+          "Not picked up: one more try after 10 minutes, and \"Call me now\". The place at the front is kept for an hour."
+        ],
+        "behaviour": [
+          "The place counts from the moment of joining, the same as for people who stay on the line",
+          "Minutes = people before you times the average call, plus 2. Rounded, always with \"about\"",
+          "Figures are fetched every 20 seconds (the demo moves one caller every 6 seconds). Only the figures change, so buttons keep their focus",
+          "\"Let 3 people go first\" adds three places and can be undone. It is also there when you are next",
+          "Changing the number keeps the place. Giving up can be undone",
+          "The person who calls knows what it is about",
+          "Two or fewer waiting: the page offers the number to ring instead",
+          "On the phone the same offer comes after the place is said; 1 keeps the place for the number that is ringing"
+        ],
+        "states": [
+          "default: the offer, 7th, 20 minutes",
+          "waiting: 4th, with the time of the call",
+          "next: about 2 minutes, keep the phone near",
+          "calling: the number that is ringing, \"My phone is not ringing\"",
+          "missed: when we try again",
+          "nobody-waiting: ring now",
+          "closed: a place for tomorrow, called from 8:06"
+        ],
+        "keyboard": [
+          "Tab: number, topic, button",
+          "Enter in the number field joins",
+          "After each step the focus goes to the heading"
+        ],
+        "phone": "One column: figures, queue, number, button; the ways to ring come after it. The page title shows \"4th, 11 min\", so a tab can be left open.",
+        "a11y": [
+          "The two figures are a description list, the row of circles has one label: \"6 people before you\"",
+          "Only the last two places, \"next\" and \"calling\" are announced, not every change",
+          "A wrong number is explained under the field when joining"
+        ],
+        "copy": [
+          "Say the time of day, not only minutes: \"at about 10:52 am\"",
+          "\"We call from 0808 157 0142\", so people pick up",
+          "\"We could not reach you. Nothing is lost.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The text with the link opens the same page; the place also fits a lock screen notice."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Place and minutes, a tap on the wrist when you are next."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The line says the place and the minutes, then \"Press 1 to hang up and keep your place\"."
+        }
+      ],
+      "alternatives": [
+        "book-a-call-page",
+        "contact-channels-grid",
+        "queues-check-in/queue-status-page",
+        "enquiry-forms/short-form-we-call-back"
+      ],
+      "states": [
+        "default",
+        "waiting",
+        "next",
+        "calling",
+        "missed",
+        "nobody-waiting",
+        "closed"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

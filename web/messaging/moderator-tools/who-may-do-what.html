@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderator team and rights</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: 820px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .post > .ui-avatar { margin-top: 2px; } .post__body { min-width: 0; display: grid; gap: 6px; justify-items: start; }
+  .post__head { width: 100%; display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; } .post__who > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+  .wrap { max-width: 1060px; } .top { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } .top p { grid-column: 1; } .top > .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px; align-items: start; }
+  .mem { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .mem:hover { background: var(--wash-1); } .mem[aria-current=true] { background: var(--wash-accent); } .mem b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .mem small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .mem > :last-child { text-align: right; } .mem .old { color: var(--warn); }
+  .team { border-top: 1px solid var(--line-press); } .role { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .role:focus { outline: 0; } .role__h { display: flex; gap: 12px; align-items: center; } .role__h > div { flex: 1; min-width: 0; } .role h2 { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .role h3 { font-size: var(--fs-14); margin-bottom: 8px; }
+  .rs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .rs label { position: relative; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .rs label:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .rs label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; } .rs label:has(:disabled) { cursor: default; } .rs input { position: absolute; opacity: 0; inset: 0; } .rs b { font-weight: var(--fw-strong); } .rs small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .ticks { display: grid; } .ticks .ui-choice { padding: 6px 0; } .own { min-height: 20px; margin-top: 6px; font-size: var(--fs-13); color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 100%; font-size: var(--fs-13); color: var(--text-muted); } .foot .end { margin-left: auto; } #back { display: none; }
+  @media (max-width: 940px) { .two { grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; } }
+  @media (max-width: 860px) { .mem { grid-template-columns: 32px minmax(0, 1fr) minmax(0, 38%); } .two { grid-template-columns: minmax(0, 1fr); } .two:not(.is-open) .role, .two.is-open .teambox, .wrap:has(.is-open) .top { display: none; } #back { display: inline-flex; justify-self: start; } .role { border: 0; padding: 0; background: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><h1>Moderators</h1><p>Who looks after the community, and what each of them may do.</p><button class="ui-btn ui-btn--primary" id="inv" type="button">Invite</button></header>
+  <div class="two" id="two"><div class="teambox"><div class="team" id="team"></div></div><section class="role" id="role" tabindex="-1" aria-label="Rights"></section></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Invite a moderator</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="who">Member</label><div class="ui-combo" data-ui-combo id="pick"><div class="ui-control"><input class="ui-input" id="who" placeholder="Name of a member" autofocus aria-describedby="who-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show members"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Members">
+    <div class="ui-option" role="option" data-value="priya"><span class="ui-two"><span>Priya Raghunathan</span><small>318 posts, nothing removed</small></span></div><div class="ui-option" role="option" data-value="nadia"><span class="ui-two"><span>Nadia Haddad</span><small>96 posts, nothing removed</small></span></div><div class="ui-option" role="option" data-value="marcus"><span class="ui-two"><span>Marcus Whitlam</span><small>112 posts, 3 removed</small></span></div></div></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a member from the list</span></p></div>
+    <div><p class="ui-label" id="ir-t">Start as</p><div class="rs" id="irole" role="radiogroup" aria-labelledby="ir-t"></div></div><p class="ui-help">You can change every single right later. The invitation is open for 14 days.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send" type="button">Send invitation</button></div></dialog>
+<script>
+/* ---- Shared by every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. You are Imogen, one of four moderators. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], marcus: ['Marcus Whitlam', 'MW', 3], dean: ['Dean Corrigan', 'DC', 2], hyejin: ['Hye-jin Park', 'HP', 4], tomasz: ['Tomasz Wierzbicki', 'TW', 6], nadia: ['Nadia Haddad', 'NH', 1], owen: ['Owen Achterberg-Lindqvist', 'OA', 2], bea: ['Bea Stanhope', 'BS', 6], tess: ['Tess Vandermeer', 'TV', 3], malik: ['Malik Osei', 'MO', 2], imogen: ['Imogen Kearney', 'IK', 1], ruth: ['Ruth Delacroix', 'RD', 4] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`, nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TEAM = ['imogen', 'tess', 'malik', 'ruth'], RULES = { rude: 'Rude or abusive', spam: 'Spam or advertising', priv: 'Private details', off: 'Wrong place', twice: 'Asked before' };
+const post = (who, at, words, { by = '', end = '', under = '' } = {}) => `<article class="post">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b>${by}<span>${at}</span></div>${end}</div><p class="post__text">${esc(words)}</p>${under}</div></article>`;
+/* ---- This option ---- */
+const RIGHTS = [['posts', 'Remove and put back posts'], ['threads', 'Close and move threads'], ['mail', 'Answer messages to the moderators'], ['warn', 'Warn members and pause them'], ['ban', 'Block members for good'], ['rules', 'Change rules and automatic filters'], ['look', 'Change name, pictures and front page'], ['team', 'Invite moderators and set their rights']];
+const ROLES = { helper: ['Helper', 'Keeps posts tidy', ['posts', 'threads']], moderator: ['Moderator', 'Also deals with members', ['posts', 'threads', 'mail', 'warn', 'ban']], lead: ['Lead', 'Everything', RIGHTS.map(([r]) => r)] };
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x)), roleOf = (r) => Object.keys(ROLES).find((k) => same(r, ROLES[k][2])), label = (m) => m.owner ? 'Owner' : roleOf(m.r) ? ROLES[roleOf(m.r)][0] : 'Own choice';
+const mk = (id, role, last, by, o = {}) => ({ id, r: [...(ROLES[role]?.[2] ?? role)], last, by, ...o });
+let T = [mk('imogen', 'lead', 'Today', 'Started it in May 2023', { owner: true }), mk('tess', 'lead', 'Today', 'Invited by Imogen, June 2023'), mk('malik', 'moderator', 'Today', 'Invited by Tess, March 2025'), mk('ruth', ['posts', 'threads', 'mail', 'rules'], 'Yesterday', 'Invited by Imogen, September 2025'), mk('tomasz', 'moderator', '14 September', 'Invited by Malik, April 2026', { old: 105 }), mk('hyejin', 'helper', '', 'Invited by you, Saturday', { wait: 12 })];
+let me = ui.state === 'only-reading' ? 'malik' : 'imogen', cur = { inactive: 'tomasz', 'own-choice': 'ruth', invited: 'hyejin' }[ui.state] ?? 'malik', draft = null;
+const M = (id = cur) => T.find((m) => m.id === id), may = () => me === 'imogen', roles = (name, on, off) => Object.entries(ROLES).map(([k, [n, d]]) => `<label><input type="radio" name="${name}" value="${k}"${on === k ? ' checked' : ''}${off ? ' disabled' : ''}><b>${n}</b><small>${d}</small></label>`).join('');
+function list() {
+  $('#team').innerHTML = T.map((m) => `<button class="mem" type="button" data-m="${m.id}" aria-current="${m.id === cur}">${face(m.id)}<span><b>${nameOf(m.id)}</b>${m.id === me ? ' (you)' : ''}<small>${m.wait ? 'Has not answered yet' : m.by}</small></span><span>${label(m)}<small class="${m.old ? 'old' : ''}">${m.wait ? `${m.wait} days left` : m.old ? `Not active since ${m.last}` : `Active ${m.last.toLowerCase()}`}</small></span></button>`).join('');
+}
+function side() {
+  const m = M(), r = draft ?? m.r, off = !may() || m.owner, on = roleOf(r), dirty = draft && !same(draft, m.r), n = first(m.id);
+  $('#role').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="back" type="button">${icon('chevron-left', 'sm')}All moderators</button><div class="role__h">${face(m.id, 'lg')}<div><h2>${nameOf(m.id)}</h2><p class="ui-small ui-muted">${m.by}</p></div></div>
+    ${m.old ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">No step as a moderator for ${m.old} days</p><p>Tomasz still writes in the community. An unused account with rights is a risk.</p>${m.asked ? '<p>You asked him just now.</p>' : `<div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" data-do="ask" type="button">Ask if he goes on</button></div>`}</div></div>` : ''}
+    ${off ? `<p class="ui-muted">${m.owner ? 'The owner may do everything. Only the owner can pass this on.' : 'Only Imogen and Tess can change rights.'}</p>` : ''}
+    <div><h3 id="r-t">Role</h3><div class="rs" role="radiogroup" aria-labelledby="r-t">${roles('role', on, off)}</div><p class="own" id="own" aria-live="polite">${on ? '' : 'Own choice: the ticks fit no ready role.'}</p></div>
+    <fieldset class="ticks"><legend class="ui-sr">May do</legend><h3 aria-hidden="true">${m.wait ? `${n} will be able to` : `${n} may`}</h3>${RIGHTS.map(([k, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${r.includes(k) ? ' checked' : ''}${off ? ' disabled' : ''}><span>${t}</span></label>`).join('')}</fieldset>
+    ${off ? (m.id === me && !m.owner ? '<div class="foot"><button class="ui-btn ui-btn--danger-quiet" data-do="out" type="button">Leave the team</button></div>' : '') : `<div class="foot"><p id="say"${dirty ? '' : ' hidden'}></p><button class="ui-btn ui-btn--primary" data-do="save" type="button"${dirty ? '' : ' hidden'}>Save</button><button class="ui-btn" data-do="undo" type="button"${dirty ? '' : ' hidden'}>Cancel</button><button class="ui-btn ui-btn--danger-quiet end" data-do="out" type="button">${m.wait ? 'Take the invitation back' : 'Take out of the team'}</button></div>`}`;
+  tellChange();
+}
+/* a tick only changes what depends on it, so the box that was pressed stays where it is */
+function tellChange() {
+  const m = M(), dirty = draft && !same(draft, m.r), s = $('#say'); if (!s) return; s.hidden = !dirty; $$('[data-do=save],[data-do=undo]').forEach((b) => { b.hidden = !dirty; }); if (!dirty) return;
+  const plus = draft.filter((x) => !m.r.includes(x)).length, minus = m.r.filter((x) => !draft.includes(x)).length; s.textContent = `${[plus && `${plus} ${plus === 1 ? 'right' : 'rights'} more`, minus && `${minus} ${minus === 1 ? 'right' : 'rights'} less`].filter(Boolean).join(', ')}. ${first(m.id)} gets a message.`;
+}
+const draw = () => { list(); side(); };
+$('#team').onclick = (e) => { const b = e.target.closest('.mem'); if (!b) return; cur = b.dataset.m; draft = null; draw(); $('#two').classList.add('is-open'); if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('#role').focus({ preventScroll: true }); } else $(`[data-m="${cur}"]`).focus(); };
+$('#role').addEventListener('change', (e) => {
+  draft ??= [...M().r]; if (e.target.name === 'role') { draft = [...ROLES[e.target.value][2]]; $$('.ticks input').forEach((c) => { c.checked = draft.includes(c.value); }); } else draft = $$('.ticks input:checked').map((c) => c.value);
+  const on = roleOf(draft); $$('[name=role]', $('#role')).forEach((x) => { x.checked = x.value === on; }); $('#own').textContent = on ? '' : 'Own choice: the ticks fit no ready role.'; tellChange();
+});
+$('#role').addEventListener('click', (e) => {
+  if (e.target.closest('#back')) { $('#two').classList.remove('is-open'); draft = null; draw(); $(`[data-m="${cur}"]`).focus(); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return; const m = M(), n = first(m.id);
+  if (b.dataset.do === 'undo') { draft = null; side(); $('#role').focus({ preventScroll: true }); }
+  if (b.dataset.do === 'ask') { m.asked = true; side(); $('#role').focus({ preventScroll: true }); ui.toast(`Message sent to ${n}. If he does not answer in 14 days, you are asked again.`, { kind: 'good' }); }
+  if (b.dataset.do === 'save') { if (!draft.length) { $('#say').textContent = 'Tick at least one right, or take him out of the team.'; $('.ticks input').focus(); return; } const was = m.r; m.r = draft; draft = null; draw(); $('#role').focus({ preventScroll: true }); ui.toast(`Saved. ${n} is now ${label(m) === 'Own choice' ? 'moderator with rights of your choice' : label(m).toLowerCase()}.`, { action: 'Undo', onAction() { m.r = was; draw(); } }); }
+  if (b.dataset.do === 'out') { const was = [...T]; T = T.filter((x) => x !== m); cur = T.find((x) => !x.owner && x.id !== me)?.id ?? T[0].id; draft = null; $('#two').classList.remove('is-open'); draw(); $(`[data-m="${cur}"]`).focus({ preventScroll: true }); ui.toast(m.wait ? 'Invitation taken back' : `${n} is out of the team. What ${n} did stays in the log.`, { ms: 10000, action: 'Undo', onAction() { T = was; cur = m.id; draw(); } }); }
+});
+$('#irole').innerHTML = roles('irole', 'helper'); $('#inv').hidden = !may(); $('#inv').onclick = (e) => ui.open('ask', e.currentTarget);
+$('#pick').addEventListener('ui:change', () => { $('#who-e').hidden = true; $('#who').removeAttribute('aria-invalid'); });
+$('#send').onclick = () => { const id = $('#pick').uiValue; if (!PEOPLE[id] || T.some((m) => m.id === id)) { $('#who-e').hidden = false; $('#who-e span').textContent = PEOPLE[id] ? `${nameOf(id)} is already in the team` : 'Choose a member from the list'; $('#who').setAttribute('aria-invalid', 'true'); $('#who').focus(); return; } T.push(mk(id, $('[name=irole]:checked').value, '', 'Invited by you, just now', { wait: 14 })); cur = id; draft = null; ui.close('ask'); draw(); $('#pick').uiSet(''); ui.toast(`Invitation sent to ${nameOf(id)}`, { kind: 'good' }); };
+draw(); if (['own-choice', 'inactive', 'invited'].includes(ui.state)) $('#two').classList.add('is-open'); if (ui.state === 'invite') addEventListener('load', () => ui.open('ask', $('#inv')));
+</script>
+</body>
+</html>

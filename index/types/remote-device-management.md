@@ -4,7 +4,7 @@
 Look after phones and computers that are somewhere else: help, lock, set up or wipe them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: MDM, mobile device management, endpoint management, remote wipe, remote lock, restart from afar, remote desktop, screen control, support session, remote control bar, company app store, self-service software, apps and features, uninstall, kiosk mode, assigned access, guided access, screen pinning, factory reset, erase device, reset and recovery.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: MDM, mobile device management, endpoint management, remote wipe, remote lock, restart from afar, remote desktop, screen control, support session, remote control bar, company app store, self-service software, apps and features, uninstall, kiosk mode, assigned access, guided access, screen pinning, factory reset, erase device, reset and recovery, remote desktop view, remote access to my computer, VNC in the browser, RDP web client, trackpad mode, transfer device ownership, release a device from my account, claim a device, second-hand device still registered, SIM management, SIM and plan manager, phone lines, eSIM, mobile fleet, line list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a device changes hands or has to start again: **Reset or erase a device** (`reset-or-erase`). What stays and what is deleted is in view before the button.
 - If the same has to be done on many devices: **Bulk device actions** (`bulk-device-actions`). One question for all, then a result for each.
 - If a tablet stands in public and may do one thing only: **Kiosk mode setup** (`kiosk-mode-setup`). The app, the way out and the end are set on one page, with the tablet beside it.
+- If you want to work on your own computer that stands somewhere else: **Remote desktop in the browser** (`your-other-computer-in-the-page`). Its screen fills the page, with special keys, two finger modes and a way through a slow line.
+- If you pay for the phone numbers and data of staff: **Phone numbers and SIM cards of staff** (`numbers-and-sim-cards`). Unused lines come first with what they cost, and the SIM or plan changes in the row.
+- If a device is sold or given away, or the new owner is locked out: **Transfer device ownership** (`hand-to-the-next-owner`). Either side can start, and no answer by the date releases it.
 
 ## Compare
 
@@ -28,6 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Installed apps list | IT or the owner | One device's apps | Yes, install again | Shows the last known list |
 | Bulk device actions | IT | Up to 100 devices | All but Erase | Waits, listed separately |
 | Kiosk mode setup | IT or a shop manager | One shared tablet | Yes, any time | Locks when online |
+| Remote desktop in the browser | You, away from your desk | Your own far computer | Yes, disconnect any time | Says so, or wakes it |
+| Phone numbers and SIM cards of staff | Whoever pays the phone bill | Numbers, not devices | All but ending a number | Does not matter |
+| Transfer device ownership | Old and new owner | Devices that change hands | Until the other side takes it | Released all the same |
 
 ## Options
 
@@ -66,6 +72,21 @@ Tick many devices, choose one action, then see for each whether it worked. Best 
 Pick the one app, a PIN to get out and for how long. The tablet beside it shows the result. Best for: Tablets at a counter, for check-in, prices, feedback or a class. Avoid when: Staff need several apps on the device: then hide the rest instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/kiosk-mode-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/kiosk-mode-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/kiosk-mode-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/kiosk-mode-setup.html)
 
+### 8. Remote desktop in the browser (`your-other-computer-in-the-page`)
+
+Your own far computer fills the page. Work on it with mouse, keyboard or finger. Best for: People who left a file or a program on the computer at work or at home, and hosted desktops. Avoid when: You help somebody else on their screen: they have to agree first, so use the support session.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/your-other-computer-in-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/your-other-computer-in-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/your-other-computer-in-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/your-other-computer-in-the-page.html)
+
+### 9. Phone numbers and SIM cards of staff (`numbers-and-sim-cards`)
+
+Every number with its person, plan, data and SIM in a row. Unused ones stand on top. Best for: Companies with ten to a few hundred numbers, and phone companies that sell to them. Avoid when: You look after the phone itself: apps, lock and wipe belong to the device page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/numbers-and-sim-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/numbers-and-sim-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/numbers-and-sim-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/numbers-and-sim-cards.html)
+
+### 10. Transfer device ownership (`hand-to-the-next-owner`)
+
+The old owner releases a device, or the new one asks for it. No answer by the date frees it. Best for: Anything tied to an account that is sold on: laptops, phones, cameras, card readers, bikes, cars. Avoid when: The device stays in the company and only changes desks: reset it and give it a new name.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/hand-to-the-next-owner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/hand-to-the-next-owner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/previews/hand-to-the-next-owner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/remote-device-management/hand-to-the-next-owner.html)
+
 ## Pitfalls
 
 - Saying "Locked" when the command was only sent: say "waits until it is online"
@@ -76,9 +97,11 @@ Pick the one app, a PIN to get out and for how long. The tablet beside it shows 
 - App requests that vanish: name who decides and by when
 - Removing an app the company needs, which comes back an hour later
 - Turning many devices off at once in the middle of opening hours
+- An erased device that still belongs to the old account: the buyer cannot set it up. Release it in the same step
+- A remote desktop on a phone that only offers touch: small buttons of a computer cannot be hit with a finger
 
 ## Often used with it
 
-[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Let a helper into your account or screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md)
+[Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Company devices and access rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules.md), [Let a helper into your account or screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-access.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Wi-Fi, VPN and mobile plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/wifi-and-vpn.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=remote-device-management. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.json

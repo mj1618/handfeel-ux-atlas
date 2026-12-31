@@ -3,7 +3,7 @@
 
 Four parts under each other. Each starts with its answer in one line; More opens the rest.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parent evenings, handovers, relief staff, and everybody who reads a record more often than changing it.

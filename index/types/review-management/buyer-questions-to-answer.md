@@ -85,5 +85,5 @@ First the list, then one question over the whole screen with “Questions” to 
 
 - [Review inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
 - [Drafted replies to approve](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/drafted-replies.md): Each review already has a draft; change what you want and post the ticked ones.
-- [Product questions and answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md) in Subscribe, offer, bid, name a price and ask on a product: Search what others asked. If nobody has, your words become a question to the shop or to owners.
+- [Product questions and answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/product-questions.md) in Subscribe, sample, offer, bid, name a price and ask: Search what others asked. If nobody has, your words become a question to the shop or to owners.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.

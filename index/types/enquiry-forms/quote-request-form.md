@@ -3,7 +3,7 @@
 
 All details on one page, and beside it what you get back for them: questions, a range or a price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business buyers, agencies, printers, manufacturers: people who have the facts
@@ -81,4 +81,4 @@ One column. The stage you have reached stays at the top in two lines with what t
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - Alternative to [Upload a drawing for a price](https://mj1618.github.io/handfeel-ux-atlas/index/types/manufacturer-and-it-firm-websites/upload-a-drawing-for-a-price.md) in Manufacturer and IT firm websites: Drop a drawing and read whether it can be made, what it costs per piece and when it comes.
 - Alternative to [Job request with photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-request-with-photos.md) in Posting a job: Say what needs doing, add photos, a place and a time, and ask for offers.
-- Alternative to [Catering website with menus per guest](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/catering-website.md) in Wedding venue and catering websites: Say how many guests. Every menu shows its total and its price per guest, then ask for a fixed price.
+- Alternative to [Catering website with menus per guest](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/catering-website.md) in Wedding, party and catering websites: Say how many guests. Every menu shows its total and its price per guest, then ask for a fixed price.

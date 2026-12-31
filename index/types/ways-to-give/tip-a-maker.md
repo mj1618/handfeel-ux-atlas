@@ -3,7 +3,7 @@
 
 A small card beside the work: three sums, a few words to the maker, once or every month.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writers, cooks, musicians, open source and streamers who give their work away and have their own page.

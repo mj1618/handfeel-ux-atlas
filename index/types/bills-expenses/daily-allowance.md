@@ -3,7 +3,7 @@
 
 Give place, days and hours, tick the meals you were given, and see the sum for each day.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies and public bodies that pay travellers a fixed sum a day.
@@ -80,3 +80,4 @@ Trip fields stacked in pairs, sum and button next, then a block per day with thr
 - [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - [Business trip request (pre-trip approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/ask-before-a-trip.md): Say why, when and what it will cost; the travel rules answer beside it before anybody books.
+- Alternative to [Staff allowance by category (allowance wallet)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/yearly-allowance-by-kind.md): What you have left for sport, learning and travel to work, and a claim that takes from it.

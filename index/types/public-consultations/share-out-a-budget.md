@@ -3,7 +3,7 @@
 
 Choose projects until the money is used. What is left is always in view.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Participatory budgets: a fixed sum, real prices, and residents who decide.
@@ -75,3 +75,4 @@ Box becomes a bar at the bottom: money left, thin bar, Vote. The list of what yo
 
 - [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
 - [Percentages that add up to 100](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/split-to-100.md) in Number, money and slider fields: Give each row a share; the total says what is left until it is exactly 100%.
+- Alternative to [Balance the public budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/balance-the-budget.md): Every service has a slider. Cut one or raise a tax, read what follows, until the money is enough.

@@ -4,7 +4,7 @@
 See what was given, what is due and what to avoid
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: immunisation record, immunization record, vaccination record, vaccine card, immunisation schedule, vaccine schedule, immunisation history, allergies and reactions, adverse reactions, care card, care advice card, when to get care, triage card, urgent care card, symptom checker, non-urgent, urgent, emergency.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: immunisation record, immunization record, vaccination record, vaccine card, immunisation schedule, vaccine schedule, immunisation history, allergies and reactions, adverse reactions, care card, care advice card, when to get care, triage card, urgent care card, symptom checker, non-urgent, urgent, emergency, vaccine clinic flow, school vaccination session, mass vaccination, record a vaccination, batch number scan, observation period after vaccination.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If anybody gives medicine, vaccines or food: **Allergy list** (`allergy-list`). The severe one is first, and “not asked” never looks like “none”.
 - If a health text must say when to get help: **Care cards: emergency, urgent, routine, self-care** (`care-card`). Heading, colour and button say the same thing.
 - If people do not know which level is theirs: **Symptom checker** (`symptom-checker`). It asks the dangerous signs first and gives one answer.
+- If staff vaccinate many people in a row: **Vaccination session** (`vaccination-day`). It leads through questions, batch and arm, and watches the time afterwards.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Symptom checker | Where do I go now? | Worried people | One question | None of these | Tested rules | Good |
 | Vaccines by age timeline | What comes next? | Parents | The next visit | Book a time | Birth date | Good, one column |
 | Vaccine card with QR code | Can I prove it? | The holder and a checker | Up to date, and the code | Show or send | An issuer and a reader | Best place for it |
+| Vaccination session | Who is next, who may leave? | Staff on the day | The person now | Vaccinated, start 15 minutes | Queue and today’s batches | Three parts with a switch |
 
 ## Options
 
@@ -66,6 +68,11 @@ One stop per visit from birth on. The next one is open, with its vaccines and Bo
 A card to show at the door. The code proves it, and you choose how much it tells. Best for: Schools, childcare, travel, workplaces and events that must check a vaccination. Avoid when: Nobody has to check it. Then a statement to download is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccine-card-with-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/previews/vaccine-card-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/previews/vaccine-card-with-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/vaccine-card-with-code.html)
 
+### 8. Vaccination session (`vaccination-day`)
+
+Next person, three health questions, scan the batch, which arm. Then a clock until each may leave. Best for: Staff at a school, a pharmacy or a clinic who vaccinate many people in a row with one or two vaccines. Avoid when: One patient is in the room and several vaccines are due. Record them in the schedule grid.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccination-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/previews/vaccination-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/previews/vaccination-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/vaccinations-allergies/vaccination-day.html)
+
 ## Pitfalls
 
 - Saying “not vaccinated” when there is only no record.
@@ -80,6 +87,7 @@ A card to show at the door. The code proves it, and you choose how much it tells
 - A symptom checker that names illnesses. Say where to go, and let clinicians sign off every rule.
 - More on the code than the door needs to know.
 - All demo advice here is an example. Do not take medical wording from it.
+- Keeping the arm or the answers from the person before. Only the batch may stay.
 
 ## Often used with it
 

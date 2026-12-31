@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone numbers and SIM cards of staff</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; } .use { display: grid; gap: 4px; min-width: 130px; } .use .ui-progress { width: 100%; } .use span { font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .nm { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .bad { color: var(--bad); }
+.q { display: grid; place-items: center; gap: 12px; padding: 8px 0; text-align: center; } .q svg { width: 168px; height: 168px; } .tbl td { vertical-align: middle; } #tools .ui-control { flex: 1 1 220px; max-width: 320px; }
+@media (max-width: 640px) { .use { min-width: 0; } #tools .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Phone numbers</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="order"><i data-ui-icon="plus"></i>New number</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div id="full" class="ui-stack">
+    <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+    <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a number or person" placeholder="Number or person"></div><button class="ui-btn" id="stopall" hidden></button></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow tbl"><thead><tr><th>Number</th><th>Person</th><th>Plan</th><th>Data this month</th><th>SIM</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div><div id="none"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close id="no">Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></dialog>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state, esc = ui.escape, many = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`, PLAN = { s: ['Small', 5, 15], m: ['Medium', 20, 28], l: ['Large', 60, 45] };
+  /* number, person, team, plan, GB used, SIM, state, last used */
+  const A = [['0491 570 006', '', '', 'm', 0, 'Card 8821', 'idle', 'Not used since 14 Aug'], ['0491 570 110', 'Grace Liu', 'Left on 30 Nov', 'm', 0, 'eSIM', 'idle', 'Not used since 30 Nov'], ['0491 570 156', '', '', 's', 0, 'Card 9034', 'idle', 'Never used'],
+    ['0491 570 157', 'Tom Okafor', 'Deliveries', 's', 6.8, 'Card 7710', 'on'], ['0491 570 158', 'Priya Raman', 'Office', 'm', 11.2, 'eSIM', 'on'], ['0491 570 159', 'Mei Tan', 'Carlton store', 'm', 18.9, 'eSIM', 'on'], ['0491 570 313', 'Konstantina Papadimitriou-Wentworth', 'Sales', 'l', 41.5, 'eSIM', 'on'], ['0491 570 737', 'Marcus Hale', 'Deliveries', 's', 2.1, 'Card 7715', 'stop', 'Lost, stopped on 27 Dec'], ['0491 571 266', 'Daniel Osei', 'IT', 'm', 7.4, 'eSIM', 'on'], ['0491 571 491', 'Card reader CR-02', 'Fitzroy store', 's', .3, 'Card 8102', 'on'], ['0491 571 804', 'Hassan Aziz', 'Sales', 'l', 22, 'eSIM', 'on']];
+  let L = A.map(([n, who, team, plan, gb, sim, st, note = '']) => ({ n, who, team, plan, gb, sim, st, note })), show = S === 'over-the-plan' ? 'over' : S === 'not-used' ? 'idle' : 'all', cur, act;
+  if (S === 'no-numbers') L = []; if (S === 'all-in-use') L = L.filter((l) => l.st === 'on' && l.gb <= PLAN[l.plan][1]);
+  const over = (l) => l.st === 'on' && l.gb > PLAN[l.plan][1], RANK = (l) => l.st === 'idle' ? 0 : over(l) ? 1 : l.st === 'stop' ? 2 : 3, F = { all: ['All numbers', () => true], idle: ['Not used', (l) => l.st === 'idle'], over: ['Over the plan', over], stop: ['Stopped', (l) => l.st === 'stop'] }, cost = (a) => a.reduce((s, l) => s + PLAN[l.plan][2], 0);
+  function draw() {
+    const q = $('#q').value.trim(), idle = L.filter(F.idle[1]); $('#lead').textContent = L.length ? `${many(L.length, 'number')}, $${cost(L)} a month.${idle.length ? ` $${cost(idle)} of it for ${idle.length} nobody uses.` : ' All of them are used.'}` : '';
+    $('#figs').innerHTML = Object.entries(F).map(([k, [t, f]]) => { const n = L.filter(f).length; return `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === show}" tabindex="${k === show ? 0 : -1}"><b>${n}</b><span>${t}</span></button>`; }).join('');
+    const R = L.filter(F[show][1]).filter((l) => !q || ui.matches(`${l.n} ${l.n.replaceAll(' ', '')} ${l.who} ${l.team} ${l.sim}`, q)).sort((a, b) => RANK(a) - RANK(b));
+    $('#rows').innerHTML = R.map((l) => { const [pn, max, c] = PLAN[l.plan]; return `<tr data-n="${l.n}"><td data-m="title"><span class="nm">${ui.mark(l.n, q)}</span></td><td data-m="meta"><span class="ui-two"><span>${l.who ? ui.mark(l.who, q) : '<span class="ui-muted">Nobody</span>'}</span>${l.team ? `<small>${esc(l.team)}</small>` : ''}</span></td><td data-m="meta-end"><span class="ui-two"><span>${pn}, ${max} GB</span><small>$${c} a month</small></span></td><td data-m="status">${l.st === 'idle' || l.st === 'stop' ? `<span class="${l.st === 'idle' ? 'ui-badge ui-badge--warn' : 'ui-badge'}">${l.note}</span>` : `<span class="use"><span class="${over(l) ? 'bad' : ''}">${l.gb} of ${max} GB${over(l) ? ', over' : ''}</span><progress class="ui-progress ${over(l) ? 'ui-progress--bad' : ''}" max="${max}" value="${Math.min(l.gb, max)}" aria-label="Data used"></progress></span>`}</td><td data-m="status-end">${l.sim}</td><td data-m="end" class="is-num"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="Change ${l.n}">${ui.icon('more')}</button></td></tr>`; }).join('');
+    $('#wrap').hidden = !R.length; $('#stopall').hidden = !(show === 'idle' && idle.length); $('#stopall').textContent = `End all ${idle.length}, save $${cost(idle)} a month`; $('#figs').hidden = $('#tools').hidden = !L.length;
+    $('#none').innerHTML = R.length ? '' : !L.length ? `<div class="ui-empty"><i data-ui-art="box"></i><h3>No numbers yet</h3><p>Order a number, or bring the ones your staff have now.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-first>Order a number</button><button class="ui-btn" data-bring>Bring numbers here</button></div></div>` : `<div class="ui-empty"><h3>${q ? `Nothing found for “${esc(q)}”` : { idle: 'Every number is used', over: 'Nobody is over the plan', stop: 'No number is stopped' }[show]}</h3><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${L.length}</button></div></div>`;
+  }
+  const item = (d, i, t, x = '') => `<button class="ui-menu__item ${x}" data-do="${d}">${ui.icon(i)}<span>${t}</span></button>`;
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; cur = L.find((l) => l.n === b.closest('tr').dataset.n); $('#menu').innerHTML = `<div class="ui-menu__label">${cur.n}</div>${item('who', 'user', cur.who ? 'Give to somebody else' : 'Give to somebody')}${item('plan', 'layers', 'Change the plan')}${item('sim', 'mobile', 'Swap the SIM')}${cur.st === 'stop' ? item('go', 'play', 'Let it work again') : item('stop', 'pause', 'Stop for now')}<div class="ui-menu__sep"></div>${item('end', 'trash', 'End this number', 'ui-menu__item--danger')}`; ui.show($('#menu'), b, { align: 'end' }); });
+  const radio = (n, o, v) => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="${n}">${o.map(([k, t, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${k}"${k === v ? ' checked autofocus' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${p}</span></span></label>`).join('')}</div>`, val = () => $('#db input[name=r]:checked')?.value;
+  const QR = () => { let s = ''; for (let i = 0; i < 441; i++) { const x = i % 21, y = i / 21 | 0, c = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7, f = c(0, 0) ? [x, y] : c(14, 0) ? [x - 14, y] : c(0, 14) ? [x, y - 14] : null, on = f ? (f[0] % 6 === 0 || f[1] % 6 === 0 || (f[0] > 1 && f[0] < 5 && f[1] > 1 && f[1] < 5)) : (x * 7 + y * 13 + x * y * 3) % 5 < 2; if (on) s += `M${x} ${y}h1v1h-1z`; } return `<svg viewBox="-2 -2 25 25" role="img" aria-label="Code to scan (a picture in this demo)"><path fill="var(--surface)" d="M-2-2h25v25h-25z"/><path fill="var(--text)" d="${s}"/></svg>`; };
+  const who = () => cur.who || 'whoever gets it', D = {
+    who: () => [`Who gets ${cur.n}?`, `<div class="ui-field"><label class="ui-label" for="per">Person or device</label><input class="ui-input" id="per" value="" placeholder="Name" autofocus></div><p class="ui-small ui-muted">They get an email with a code for the SIM. ${cur.who ? `It stops working for ${esc(cur.who)}.` : ''}</p>`, 'Give number'],
+    plan: () => [`Plan for ${cur.n}`, radio('Plan', Object.entries(PLAN).map(([k, [n, g, c]]) => [k, `${n}, ${g} GB`, `$${c} a month${k === cur.plan ? ', now' : ''}${cur.gb > g ? '. Too small this month' : ''}`]), cur.plan) + `<p class="ui-small ui-muted">${cur.gb ? `${cur.gb} GB used this month. ` : ''}A larger plan starts now, a smaller one on 1 January.</p>`, 'Change plan'],
+    sim: () => ['Swap the SIM', radio('New SIM', [['e', 'eSIM', 'Works in two minutes, no card'], ['c', 'A card you have here', 'Type the last 4 digits printed on it']], 'e') + `<div class="ui-field" id="cf" hidden><label class="ui-label" for="cd">Last 4 digits of the new card</label><input class="ui-input ui-input--code" id="cd" inputmode="numeric" maxlength="4" autocomplete="off"></div><p class="ui-small ui-muted">The number stays ${cur.n}. ${cur.sim} stops as soon as the new one works.</p>`, 'Swap SIM'],
+    stop: () => [`Stop ${cur.n} for now`, radio('Why', [['lost', 'Lost or stolen', 'Stops at once, also the SIM. Calls go to voicemail'], ['away', 'On leave', 'Calls go to voicemail until you let it work again']], 'lost') + `<p class="ui-small ui-muted">You still pay $${PLAN[cur.plan][2]} a month. The number is kept.</p>`, 'Stop number'],
+    end: () => [`End ${cur.n} for good?`, `<p>It stops working for ${esc(who())} today, and somebody else may get the number later. You save $${PLAN[cur.plan][2]} a month.</p>`, 'End number'],
+    all: () => { const i = L.filter(F.idle[1]); return [`End ${many(i.length, 'number')} for good?`, `<p>${i.map((l) => `<span class="nm">${l.n}</span>`).join('<br>')}</p><p>You save $${cost(i)} a month. Somebody else may get these numbers later.</p>`, `End ${many(i.length, 'number')}`]; } };
+  function ask(k, by) { act = k; const [t, b, ok] = D[k](); $('#dt').textContent = t; $('#db').innerHTML = b + '<p class="ui-error" id="er" hidden></p>'; $('#ok').textContent = ok; $('#ok').className = `ui-btn ${k === 'end' || k === 'all' ? 'ui-btn--danger' : 'ui-btn--primary'}`; $('#dlg .ui-dialog__foot [data-ui-close]').textContent = 'Cancel'; $('#ok').hidden = false; $('#no').toggleAttribute('autofocus', k === 'end' || k === 'all'); ui.open('dlg', by); }
+  $('#menu').addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return; const by = $(`[data-n="${cur.n}"] [data-more]`); ui.hide($('#menu')); if (k === 'go') return save({ st: 'on', note: '' }, `${cur.n} works again`); ask(k, by); });
+  $('#db').addEventListener('change', (e) => { if (act === 'sim' && e.target.name === 'r') { $('#cf').hidden = e.target.value !== 'c'; if (e.target.value === 'c') $('#cd').focus(); } });
+  function save(x, words) { const was = L.map((l) => ({ ...l })); Object.assign(cur, x); draw(); ui.toast(words, { action: 'Undo', onAction() { L = was; draw(); } }); }
+  const no = (t, f) => { $('#er').textContent = t; $('#er').hidden = false; f.focus(); };
+  $('#ok').onclick = () => {
+    if (act === 'who') { const v = $('#per').value.trim(); if (!v) return no('Write who gets it', $('#per')); ui.close('dlg'); return save({ who: v, team: '', st: 'on', note: '' }, `${cur.n} belongs to ${v} now`); }
+    if (act === 'plan') { const v = val(); ui.close('dlg'); if (v === cur.plan) return; const less = PLAN[v][2] < PLAN[cur.plan][2]; return save({ plan: v }, `${PLAN[v][0]} plan ${less ? 'from 1 January' : 'from now on'}`); }
+    if (act === 'stop') { const v = val(); ui.close('dlg'); return save({ st: 'stop', note: v === 'lost' ? 'Lost, stopped today' : 'On leave, stopped today' }, `${cur.n} is stopped`); }
+    if (act === 'sim') { if (val() === 'c') { const v = $('#cd').value.trim(); if (!/^\d{4}$/.test(v)) return no('Type the 4 digits after the last space on the card', $('#cd')); ui.close('dlg'); return save({ sim: `Card ${v}` }, `${cur.n} moves to card ${v}`); } cur.sim = 'eSIM'; draw(); $('#dt').textContent = 'Scan this with the new phone'; $('#db').innerHTML = `<div class="q">${QR()}<p>${cur.n}. The old SIM works until this one does. The code ends in 24 hours.</p><button class="ui-btn" id="sendc">Send it to ${esc(who())} instead</button></div>`; $('#ok').hidden = true; $('#dlg .ui-dialog__foot [data-ui-close]').textContent = 'Done'; $('#sendc').focus(); return; }
+    if (act === 'end' || act === 'all') { const was = [...L], n = act === 'all' ? L.filter(F.idle[1]).length : 1; L = L.filter((l) => act === 'all' ? l.st !== 'idle' : l !== cur); ui.close('dlg'); if (act === 'all') show = 'all'; draw(); $('#q').focus(); ui.toast(`${many(n, 'number')} ended. You can bring ${n === 1 ? 'it' : 'them'} back today.`, { action: 'Undo', ms: 10000, onAction() { L = was; draw(); } }); }
+  };
+  $('#db').addEventListener('click', (e) => { if (e.target.id === 'sendc') { ui.close('dlg'); ui.toast(`The code was sent to ${who()}`); } }); $('#db').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('#ok').click(); } });
+  $('#figs').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); $('#figs [aria-selected=true]').focus(); }); $('#q').oninput = draw; $('#stopall').onclick = (e) => ask('all', e.currentTarget);
+  const order = () => ui.toast('Choose a plan and a person for the new number here'); $('#order').onclick = order;
+  $('#none').addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { $('#q').value = ''; show = 'all'; draw(); $('#q').focus(); } if (e.target.closest('[data-first]')) order(); if (e.target.closest('[data-bring]')) ui.toast('Paste a list of numbers here'); });
+  draw(); if (S === 'swap-the-sim' || S === 'stop-for-now') addEventListener('load', () => { cur = L.find((l) => l.who === 'Tom Okafor'); ask(S === 'swap-the-sim' ? 'sim' : 'stop'); });
+})();
+</script>
+</body>
+</html>

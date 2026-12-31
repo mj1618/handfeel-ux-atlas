@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie consent statistics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; } .page { max-width: 1080px; margin-inline: auto; width: 100%; }
+.fil { display: flex; flex-wrap: wrap; gap: 8px 12px; } .fil .ui-select { width: auto; min-width: 180px; }
+.big { display: grid; gap: 12px; } .split { display: flex; height: 44px; gap: 2px; border-radius: var(--r-md); overflow: hidden; } .split span { min-width: 3px; transition: flex-grow var(--dur-3) var(--ease-out); }
+.yes { background: var(--c1); } .some { background: color-mix(in oklab, var(--c1) 48%, var(--surface)); } .no { background: var(--c2); } .none { background: color-mix(in oklab, var(--text) 22%, var(--surface)); }
+.key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin: 0; padding: 0; list-style: none; } .key li { display: grid; gap: 2px; } .key b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; } .key span { display: flex; gap: 8px; align-items: center; font-size: var(--fs-14); } .key i { width: 10px; height: 10px; border-radius: 3px; flex: none; } .key small { font-size: var(--fs-13); color: var(--text-muted); }
+.time svg { display: block; width: 100%; height: 220px; overflow: visible; } .time text { font: 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .time .ln { fill: none; stroke: var(--c1); stroke-width: 2.5; } .time .gr { fill: none; stroke: var(--line); } .time .mk { fill: none; stroke: var(--text); stroke-dasharray: 3 3; } .time .mt { fill: var(--text); font-weight: 500; } .time .hit { fill: transparent; } .time .hit:hover, .time .hit:focus { fill: var(--wash-1); outline: 0; } .time .dot { fill: var(--c1); }
+.mini { display: flex; height: 12px; gap: 1px; border-radius: 4px; overflow: hidden; min-width: 160px; } .t td { vertical-align: middle; } .t { min-width: 0; }
+@media (max-width: 640px) { .key { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fil .ui-select { flex: 1 1 100%; } .mini { min-width: 0; width: 100%; } .hd { display: grid; gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cookie answers</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Export</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="fil"><span class="ui-select"><select id="site" aria-label="Site"><option value="all">All 3 sites</option><option value="0">northfield.example</option><option value="1">shop.northfield.example</option><option value="2">northfield.example/nz</option></select></span><span class="ui-select"><select id="per" aria-label="Period"><option value="12">Last 12 weeks</option><option value="4">Last 4 weeks</option></select></span><span class="ui-segment" role="group" aria-label="Share of" id="of"><button data-value="all" aria-pressed="true">Of all visitors</button><button data-value="ans" aria-pressed="false">Of those who answered</button></span></div>
+  <div id="none" hidden></div>
+  <div id="data" class="ui-stack ui-stack--lg" style="gap:32px">
+    <section class="big" aria-label="Answers"><div class="split" id="split" aria-hidden="true"></div><ul class="key" id="key"></ul></section>
+    <section class="time"><div class="ui-heading"><h2 id="tt"></h2></div><svg id="line" role="group" aria-label="Share of yes by week"></svg><p class="ui-small ui-muted" id="read" role="status"></p></section>
+    <section><div class="ui-tabs" role="tablist" aria-label="Break down" id="tabs"><button class="ui-tab" role="tab" aria-controls="tb" data-value="use">By purpose</button><button class="ui-tab" role="tab" aria-controls="tb" data-value="land">By country</button><button class="ui-tab" role="tab" aria-controls="tb" data-value="site">By site</button></div>
+      <div id="tb" class="ui-tablewrap"><table class="ui-table ui-table--reflow t"><thead><tr><th id="c1"></th><th>Answers</th><th class="is-num">Yes</th><th class="is-num">No</th><th class="is-num" id="c4">No answer</th><th class="is-num">Visitors</th></tr></thead><tbody id="rows"></tbody></table></div><p class="ui-small ui-muted" id="foot" style="margin-top:12px"></p></section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), S = ui.state, N = (n) => Math.round(n).toLocaleString('en-AU'), P = (x) => Math.round(x * 100) + '%';
+  /* Per site and week: visitors, and the shares yes to all, some, no. What is left gave no answer. The notice changed before week 8: No became as large as Yes. */
+  const SITES = [['northfield.example', 5200, 0], ['shop.northfield.example', 2900, .05], ['northfield.example/nz', 740, -.04]];
+  const WOB = [0, .012, -.008, .006, .014, -.01, .004, 0, -.012, .006, .01, .002], CH = 7;
+  const week = (s, w) => { const v = Math.round(SITES[s][1] * (1 + WOB[(w + s * 3) % 12] * 6)), after = w >= CH, yes = (after ? .47 : .64) + SITES[s][2] + WOB[w], some = after ? .1 : .05, no = (after ? .27 : .09) + WOB[(w + 5) % 12] / 2; return { v, yes: v * yes, some: v * some, no: v * no }; };
+  const add = (a) => a.reduce((t, x) => { for (const k in t) t[k] += x[k]; return t; }, { v: 0, yes: 0, some: 0, no: 0 });
+  const date = (w) => ui.date.text(ui.date.addDays(ui.date.today(), (w - 12) * 7)).replace(/^\w{3},? /, '').replace(/ 20\d\d$/, '');
+  let site = 'all', per = 12, of = 'all', tab = S === 'by-country' ? 'land' : S === 'by-site' ? 'site' : 'use', few = S === 'few-answers', empty = S === 'nothing-yet'; if (S === 'of-those-who-answered') of = 'ans'; if (few) { site = '2'; per = 4; }
+  const ids = () => site === 'all' ? [0, 1, 2] : [+site], weeks = () => Array.from({ length: per }, (_, i) => 12 - per + i), scale = () => few ? .012 : 1;
+  const sum = (ss = ids(), ws = weeks()) => { const t = add(ss.flatMap((s) => ws.map((w) => week(s, w)))); for (const k in t) t[k] = Math.round(t[k] * scale()); return t; };
+  const base = (t) => of === 'all' ? t.v : t.yes + t.some + t.no;
+  function draw() {
+    const t = sum(), b = base(t), none = t.v - t.yes - t.some - t.no;
+    $('#site').value = site; $('#per').value = per; $('#none').hidden = !empty; $('#data').hidden = empty; $('.fil').hidden = empty; $('#csv').hidden = empty; $('#of').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.value === of)));
+    if (empty) { $('#lead').textContent = ''; $('#none').innerHTML = `<div class="ui-empty"><i data-ui-art="search"></i><h3>No answers counted yet</h3><p>Counting starts when the notice is on your site. The first figures appear the day after.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="put">Put the notice on a site</button></div></div>`; return; }
+    $('#lead').textContent = `${N(t.v)} visitors saw the notice. ${few ? 'That is few: one person moves the figures.' : 'Counted without names.'}`;
+    const parts = [['yes', 'Yes to all', t.yes, 'All three purposes'], ['some', 'Some', t.some, 'At least one purpose'], ['no', 'No', t.no, 'Only what the site needs'], ...(of === 'all' ? [['none', 'No answer', none, 'Closed it or left. Counts as no']] : [])];
+    $('#split').innerHTML = parts.map(([k, , n]) => `<span class="${k}" style="flex:${n / b} 0 0"></span>`).join(''); $('#key').innerHTML = parts.map(([k, l, n, s]) => `<li><span><i class="${k}"></i>${l}</span><b>${P(n / b)}</b><small>${N(n)}. ${s}</small></li>`).join('');
+    line(); table();
+  }
+  function line() {
+    const svg = $('#line'), W = Math.max(280, svg.clientWidth || svg.parentNode.clientWidth), H = 220, L = 40, B = 28, T = 24, ws = weeks(), n = ws.length, x = (i) => L + (W - L - 12) * (n > 1 ? i / (n - 1) : 0), y = (p) => T + (H - T - B) * (1 - p);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const v = ws.map((w) => { const t = add(ids().map((s) => week(s, w))); return t.yes / base(t); });
+    const mk = ws.indexOf(CH), step = W < 560 && n > 6 ? 3 : n > 6 ? 2 : 1, bw = (W - L) / n;
+    svg.innerHTML = [0, .5, 1].map((p) => `<path class="gr" d="M${L} ${y(p)}H${W}"/><text x="0" y="${y(p) + 4}">${P(p)}</text>`).join('') + ws.map((w, i) => (i % step ? '' : `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? 'middle' : 'start'}">${date(w)}</text>`)).join('') + `<path class="ln" d="M${v.map((p, i) => `${x(i)} ${y(p)}`).join('L')}"/>` + (mk > 0 ? `<path class="mk" d="M${(x(mk) + x(mk - 1)) / 2} ${T - 6}V${H - B}"/><text class="mt" x="${(x(mk) + x(mk - 1)) / 2 + 8}" y="${T + 4}">${W < 560 ? 'Notice changed' : 'Notice changed: No as large as Yes'}</text>` : '') + v.map((p, i) => `<circle class="dot" cx="${x(i)}" cy="${y(p)}" r="3.5"/><rect class="hit" tabindex="${i ? -1 : 0}" role="img" data-i="${i}" x="${x(i) - bw / 2}" y="${T}" width="${bw}" height="${H - T - B}" aria-label="Week of ${date(ws[i])}: ${P(p)} yes to all"/>`).join('');
+    $('#tt').textContent = 'Yes to all, week by week'; rest = mk > 0 ? `${P(v.slice(0, mk).reduce((a, c) => a + c) / mk)} before the change, ${P(v.slice(mk).reduce((a, c) => a + c) / (n - mk))} after. Fewer say yes, more say no.` : 'The notice did not change in this period.'; $('#read').textContent = rest;
+  }
+  let rest = '';
+  const over = (e) => { const h = e.target.closest?.('.hit'); $('#read').textContent = h ? h.getAttribute('aria-label') : rest; };
+  $('#line').addEventListener('pointerover', over); $('#line').addEventListener('focusin', over); $('#line').addEventListener('pointerleave', () => { $('#read').textContent = rest; }); $('#line').addEventListener('focusout', () => { $('#read').textContent = rest; });
+  $('#line').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], h = [...document.querySelectorAll('.hit')], i = h.indexOf(document.activeElement); if (d && h[i + d]) { e.preventDefault(); h[i].tabIndex = -1; h[i + d].tabIndex = 0; h[i + d].focus(); } });
+  function table() {
+    const t = sum(), a = t.yes + t.some + t.no; let R;
+    if (tab === 'use') R = [['Visit statistics', t.yes + t.some * .82], ['Product suggestions', t.yes + t.some * .55], ['Ads on other websites', t.yes + t.some * .12]].map(([n, y]) => [n, y, a - y, t.v]);
+    if (tab === 'land') R = [['Australia', site === '2' ? .11 : .67, .53, .24], ['New Zealand', site === '2' ? .67 : .11, .55, .23], ['Germany', .09, .38, .41], ['United Kingdom', .08, .49, .3], ['Other countries', .05, .5, .22]].map(([n, k, y, o]) => [n, t.v * k * y, t.v * k * o, t.v * k]);
+    if (tab === 'site') R = SITES.map(([n], i) => { const s = sum([i]); return [n, s.yes, s.some + s.no, s.v]; });
+    $('#c1').textContent = { use: 'Purpose', land: 'Country', site: 'Site' }[tab]; $('#c4').hidden = of !== 'all';
+    $('#rows').innerHTML = R.map(([n, y, o, v]) => { const b = of === 'all' ? v : y + o, low = v < 30, q = (z) => low ? '–' : P(z / b), nn = Math.max(0, v - y - o); return `<tr><td data-m="title">${n}</td><td data-m="meta">${low ? '<span class="ui-muted">Fewer than 30, not shown</span>' : `<span class="mini" role="img" aria-label="${P(y / b)} yes, ${P(o / b)} no"><span class="yes" style="flex:${y / b}"></span><span class="no" style="flex:${o / b}"></span>${of === 'all' ? `<span class="none" style="flex:${nn / b}"></span>` : ''}</span>`}</td><td class="is-num" data-m="end">${q(y)}</td><td class="is-num">${q(o)}</td>${of === 'all' ? `<td class="is-num">${q(nn)}</td>` : ''}<td class="is-num" data-m="meta-end">${low ? 'under 30' : N(v)}</td></tr>`; }).join('');
+    $('#foot').textContent = tab === 'use' ? 'One person can say yes to one purpose and no to another.' : tab === 'site' ? 'Yes means yes to all. Some counts as no here. All sites, whichever is chosen above.' : 'Yes means yes to all. Some counts as no here. Country comes from the connection.';
+  }
+  $('#site').onchange = (e) => { site = e.target.value; few = false; draw(); }; $('#per').onchange = (e) => { per = +e.target.value; draw(); }; $('#of').addEventListener('ui:change', (e) => { of = e.detail.value; draw(); }); $('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; if (!empty) table(); });
+  $('#csv').onclick = () => ui.toast(`cookie-answers-${per}-weeks.csv is ready. Totals only, no visitors.`); $('#none').addEventListener('click', (e) => { if (e.target.id === 'put') ui.toast('The set-up of the notice opens here'); });
+  $('#tabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.value === tab)));
+  let w = 0; new ResizeObserver(() => { const n = $('#data').clientWidth; if (n && n !== w) { w = n; line(); } }).observe($('#data')); draw();
+})();
+</script>
+</body>
+</html>

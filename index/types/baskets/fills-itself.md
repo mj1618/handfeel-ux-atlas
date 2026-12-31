@@ -82,5 +82,5 @@ One column: lines, rules, summary. The rule opens as a sheet. The total and Chec
 ## Also consider
 
 - [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.
-- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid, name a price and ask on a product: Two choices with their prices: only this time, or again by itself for less.
+- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, sample, offer, bid, name a price and ask: Two choices with their prices: only this time, or again by itself for less.
 - [Full cart page](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.

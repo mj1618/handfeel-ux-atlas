@@ -3,7 +3,7 @@
 
 Two questions say at once whether it fits and at which level. Only then come the details.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programmes with conditions, where many ask and some must be turned down
@@ -75,3 +75,4 @@ Questions fill the screen, the answer comes right under them, the steps follow.
 - [Partner programme page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-programme-page.md): Pick your kind of partner, see what each side gives, and which level your clients would bring.
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- Alternative to [Franchise page: open your own branch](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/open-your-own-branch.md): What it costs, what a usual first year leaves you, free areas and the steps to opening day.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey on a shared tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, p { margin: 0; } body { background: var(--surface-2); }
+  .room { min-height: 100dvh; box-sizing: border-box; display: grid; place-content: center; justify-items: center; grid-template-columns: minmax(0, 860px); padding: 20px; }
+  .tab { width: 100%; height: 630px; position: relative; box-sizing: border-box; border: 22px solid var(--strong); border-radius: 40px; background: var(--surface); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .stand { width: 46%; height: 14px; background: color-mix(in oklab, var(--text) 32%, var(--surface-2)); border-radius: 0 0 14px 14px; }
+  .top, .bot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px; min-height: 56px; } .who { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); color: inherit; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  .bot .ui-btn { min-height: 48px; } .bot p { color: var(--text-muted); }
+  .st { align-self: center; padding: 0 28px; display: grid; gap: 28px; min-width: 0; } .st h1 { font-size: 34px; line-height: 42px; letter-spacing: -.02em; text-align: center; text-wrap: balance; } .st h1:focus { outline: 0; } .st > p { text-align: center; font-size: var(--fs-16); line-height: 24px; }
+  .as { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .as.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .a { min-height: 76px; min-width: 0; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: 19px; line-height: 25px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere; } .a:active { background: var(--wash-3); } .a[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } @media (hover: hover) { .a:not([aria-pressed="true"]):hover { background: var(--wash-1); } }
+  .is-5 .a { flex-direction: column; justify-content: center; min-height: 176px; padding: 12px 6px; font-size: 18px; text-align: center; } .face { width: 76px; height: 76px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; } .face .e { fill: currentColor; stroke: none; }
+  .mid { display: grid; gap: 14px; justify-items: center; } .mid .ui-btn { min-height: 60px; min-width: 220px; font-size: 18px; } .left { font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: center; }
+  .pin { display: flex; gap: 16px; justify-content: center; height: 16px; } .pin i { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 50%; } .pin i.on { background: var(--text); } .pad { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; justify-content: center; } .pad .a { min-height: 56px; justify-content: center; padding: 0; font-size: 22px; font-variant-numeric: tabular-nums; } .st.is-staff { gap: 16px; } .st.is-staff h1 { font-size: 26px; line-height: 32px; }
+  .facts { width: min(420px, 100%); margin: 0 auto; font-size: var(--fs-16); } .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .facts dt, .facts dd { margin: 0; } .facts dd { font-weight: var(--fw-strong); text-align: right; }
+  @media (max-width: 760px) { body { background: var(--surface); } .room { padding: 0; align-content: stretch; } .tab { height: auto; min-height: 100dvh; border: 0; border-radius: 0; } .stand { display: none; } .top, .bot { padding-inline: 16px; } .st { padding: 0 16px; gap: 20px; } .st h1 { font-size: 26px; line-height: 32px; } .as, .as.is-5 { grid-template-columns: minmax(0, 1fr); gap: 8px; } .a { min-height: 64px; } .is-5 .a { flex-direction: row; justify-content: flex-start; min-height: 72px; padding: 8px 16px; gap: 16px; text-align: left; } .face { width: 48px; height: 48px; } .bot { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="room">
+<!-- handfeel:component:start -->
+<div class="tab" id="tab"><header class="top"><button class="who" type="button" id="who">Harrow Office</button><span class="ui-muted ui-num" id="n"></span></header><section class="st" id="st" aria-labelledby="q"></section><footer class="bot" id="bot"></footer></div><div class="stand" aria-hidden="true"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id), PAUSE = 30, LAST = 10, THANKS = 6, PIN = '2580';
+const MOUTH = ['M20 46q12-14 24 0', 'M21 44q11-8 22 0', 'M21 42h22', 'M21 40q11 8 22 0', 'M19 38q13 17 26 0'];
+const face = (i) => `<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle class="e" cx="23" cy="26" r="3"/><circle class="e" cx="41" cy="26" r="3"/><path d="${MOUTH[i]}"/></svg>`;
+const Q = [{ q: 'How was picking up your order today?', five: true, o: ['Very bad', 'Bad', 'All right', 'Good', 'Very good'] }, { q: 'What should we do better?', many: true, o: ['A shorter wait', 'Clearer signs', 'Complete orders', 'A friendlier welcome', 'Easier parking', 'Nothing, it was fine'] }, { q: 'How long did you wait?', o: ['Less than 2 minutes', '2 to 5 minutes', '5 to 10 minutes', 'Longer'] }];
+let a = [null, [], null], at = 0, view = 'ask', left = 0, idle = 0, today = 23, waiting = 0, pin = '', go = 0, wrong = false, hold = 0;
+/* One second clock for everything that runs out */
+const wipe = () => { a = [null, [], null]; at = 0; view = 'ask'; idle = 0; clearTimeout(go); go = 0; };
+function draw(focus = true) {
+  const st = $('st'), bot = $('bot'); st.className = 'st' + (view === 'pin' || view === 'staff' ? ' is-staff' : ''); $('n').textContent = view === 'ask' ? `${at + 1} of ${Q.length}` : '';
+  bot.innerHTML = '';
+  if (view === 'ask') { const q = Q[at], v = a[at], on = (o) => q.many ? v.includes(o) : v === o;
+    st.innerHTML = `<h1 id="q" tabindex="-1">${q.q}</h1><div class="as ${q.five ? 'is-5' : ''}" role="group" aria-labelledby="q">${q.o.map((o, i) => `<button class="a" type="button" data-v="${o}" aria-pressed="${on(o)}">${q.five ? face(i) : ''}<span>${o}</span>${on(o) && !q.five ? ui.icon('check') : ''}</button>`).join('')}</div>`;
+    bot.innerHTML = at ? `<span class="ui-row"><button class="ui-btn ui-btn--lg" type="button" data-do="back">${ui.icon('arrow-left')}Back</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="again">Start again</button></span>${q.many ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="next">${v.length ? 'Next' : 'Skip'}</button>` : ''}` : '<p>3 questions. No name, no email. The screen clears itself after you.</p>'; }
+  if (view === 'idle') st.innerHTML = `<h1 id="q" tabindex="-1">Are you still there?</h1><div class="mid"><div class="left" id="left" aria-hidden="true">${left}</div><p>Your answers are hidden and will be cleared.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="stay">Yes, go on</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-do="again">Start again</button></div>`;
+  if (view === 'thanks') st.innerHTML = `<h1 id="q" tabindex="-1">Thank you. Your answers are in.</h1><div class="mid"><p>${waiting ? 'No network just now. They are kept on this tablet and sent later.' : 'We talk about them every Friday, with the whole team.'}</p><button class="ui-btn ui-btn--xl" type="button" data-do="again">Next person</button><p class="ui-muted">Clears itself in <span id="left" class="ui-num">${left}</span></p></div>`;
+  if (view === 'pin') { st.innerHTML = `<h1 id="q" tabindex="-1">Staff code</h1><div class="pin" role="img" aria-label="0 of 4 digits">${'<i></i>'.repeat(4)}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button class="a" type="button" data-d="${d}">${d}</button>`).join('')}<span></span><button class="a" type="button" data-d="0">0</button><button class="a" type="button" data-d="x" aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div><p class="ui-small" id="pm" role="status">In this demo the code is 2580.</p>`; bot.innerHTML = '<button class="ui-btn ui-btn--lg" type="button" data-do="again">Back to the survey</button>'; }
+  if (view === 'staff') { st.innerHTML = `<h1 id="q" tabindex="-1">Survey at the pick-up counter</h1><dl class="facts"><div><dt>Finished today</dt><dd class="ui-num">${today}</dd></div><div><dt>Stopped early, not counted</dt><dd class="ui-num">4</dd></div><div><dt>Waiting for the network</dt><dd class="ui-num">${waiting}</dd></div></dl>`; bot.innerHTML = '<button class="ui-btn ui-btn--lg" type="button" data-do="again">Back to the survey</button><button class="ui-btn ui-btn--lg" type="button" data-do="close">Close the survey</button>'; }
+  if (focus) { $('q').focus({ preventScroll: true }); ui.settle($('tab'), 400); }
+}
+function next() { go = 0; if (at < Q.length - 1) at++; else { view = 'thanks'; left = THANKS; today++; if (off) waiting++; } draw(); }
+let off = false;
+$('tab').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || go) return; idle = 0; const d = b.dataset;
+  if (d.v) { const q = Q[at]; if (q.many) { const none = q.o.at(-1), l = a[at]; a[at] = l.includes(d.v) ? l.filter((x) => x !== d.v) : d.v === none ? [none] : [...l.filter((x) => x !== none), d.v]; } else a[at] = d.v;
+    $('st').querySelectorAll('.a').forEach((x) => { const on = q.many ? a[at].includes(x.dataset.v) : x === b; x.setAttribute('aria-pressed', on); if (!q.five) { x.querySelector('.ui-icon')?.remove(); if (on) x.insertAdjacentHTML('beforeend', ui.icon('check')); } });
+    if (q.many) $('bot').querySelector('[data-do="next"]').textContent = a[at].length ? 'Next' : 'Skip'; else go = setTimeout(next, 450); }
+  if (d.d) { if (d.d === 'x') pin = pin.slice(0, -1); else if (pin.length < 4) pin += d.d; dots(); if (pin.length === 4) { if (pin === PIN) { pin = ''; view = 'staff'; draw(); } else { pin = ''; setTimeout(dots, 250); $('pm').textContent = 'That code is not right. Try again, or go back to the survey.'; } } }
+  if (d.do === 'back') { at--; draw(); } if (d.do === 'next') next(); if (d.do === 'stay') { view = 'ask'; draw(); } if (d.do === 'again') { wipe(); draw(); } if (d.do === 'close') ui.toast('The survey would close and show the tablet’s own start screen');
+});
+const dots = () => { const p = document.querySelector('.pin'); if (!p) return; p.setAttribute('aria-label', `${pin.length} of 4 digits`); [...p.children].forEach((i, n) => i.classList.toggle('on', n < pin.length)); };
+/* Staff hold the name for two seconds. Nobody finds it by accident, and nothing on the screen invites to it */
+const down = () => { if (hold || view === 'pin' || view === 'staff') return; hold = setTimeout(() => { hold = 0; pin = ''; idle = 0; clearTimeout(go); go = 0; view = 'pin'; draw(); }, 2000); }, up = () => { clearTimeout(hold); hold = 0; };
+$('who').addEventListener('pointerdown', down); for (const t of ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur']) $('who').addEventListener(t, up); $('who').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') down(); }); $('who').addEventListener('contextmenu', (e) => e.preventDefault());
+for (const t of ['pointerdown', 'keydown']) $('tab').addEventListener(t, () => { idle = 0; });
+setInterval(() => {
+  if (frozen || window.hf?.paused) return;
+  if (view === 'idle' || view === 'thanks') { left--; if (left <= 0) { wipe(); draw(); } else $('left').textContent = left; return; }
+  if (view === 'ask' && !at && !a[0]) return; idle++; if (idle >= PAUSE) { if (view === 'ask') { view = 'idle'; left = LAST; } else wipe(); idle = 0; draw(); ui.say(view === 'idle' ? 'Are you still there? The survey starts again in 10 seconds.' : ''); }
+}, 1000);
+let frozen = false;
+document.addEventListener('ui:state', () => { const s = ui.state; wipe(); off = s === 'no-network'; waiting = off ? 3 : 0; today = 23; pin = ''; frozen = false;
+  if (s === 'several-answers') { a[0] = 'All right'; a[1] = ['A shorter wait', 'Clearer signs']; at = 1; } if (s === 'still-there') { a[0] = 'All right'; at = 1; view = 'idle'; left = LAST; } if (s === 'thanks' || off) { view = 'thanks'; left = THANKS; if (off) waiting = 4; } if (s === 'staff-code') view = 'pin'; if (s === 'staff') view = 'staff';
+  draw(false); });
+/* Opened by its address, a screen that runs out waits until somebody touches it */
+if (['still-there', 'thanks', 'no-network'].includes(ui.state)) { frozen = true; addEventListener('pointermove', () => { frozen = false; }, { once: true }); addEventListener('keydown', () => { frozen = false; }, { once: true }); }
+document.addEventListener('ui:state', () => { frozen = ['still-there', 'thanks', 'no-network'].includes(ui.state); });
+</script>
+</body>
+</html>

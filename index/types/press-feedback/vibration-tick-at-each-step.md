@@ -3,7 +3,7 @@
 
 A short tick for every step under your thumb, and a longer buzz at the end.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sliders with steps, wheels, steppers, and dragging a row past others

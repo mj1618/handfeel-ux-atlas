@@ -3,7 +3,7 @@
 
 Press the picture that looks like it. Read how dangerous it is, what to do now and the price.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pest control, and other trades where people see a sign but not the cause: damp, roof, trees, cars

@@ -3,7 +3,7 @@
 
 One card per budget: who looks after it, what is left, and a button to ask for more.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where several people order, pay by card or run a project
@@ -92,4 +92,4 @@ One card per row in the same order, the question first. The dialogs come up from
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
 - Alternative to [Company card list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
 - Alternative to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
-- Alternative to [Affordability check](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/affordability-check.md): Type what something costs; it says yes, no, or the first day you can pay for it.
+- Alternative to [Move budget between lines (budget transfer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/move-money-between-lines.md): Take a sum from one line and give it to another; see what is left on both before you do it.

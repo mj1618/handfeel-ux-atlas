@@ -4,7 +4,7 @@
 Pay everybody the right amount on time, and explain each amount.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: payroll, run payroll, payslip, pay stub, paycheck, wages, salary run, payroll review, payroll approval, payroll variance, pay correction, gross to net, wage run, payroll dashboard, payroll report, payroll overview, payroll home, payroll cost by month, contractor payments, freelancer portal, pay contractors, contractor invoices, contractor onboarding, self-billing, contractor compliance.
+9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: payroll, run payroll, payslip, pay stub, paycheck, wages, salary run, payroll review, payroll approval, payroll variance, pay correction, gross to net, wage run, payroll dashboard, payroll report, payroll overview, payroll home, payroll cost by month, contractor payments, freelancer portal, pay contractors, contractor invoices, contractor onboarding, self-billing, contractor compliance, payslip archive, all payslips, pay stub history, annual pay statement, year-end tax form, W-2 download, P60, former employee payslips.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you build a whole payroll product: **Pay run changes review** (`pay-run-changes-review`). Start with it as the last step after the table. Then add the payslip and the correction.
 - If people open payroll and ask: when is the next pay, is it ready, what did we spend?: **Payroll dashboard** (`next-run-and-year-so-far`). It answers the three in that order and leads into the pay run. It does not replace the review.
 - If you pay freelancers or contractors, not only employees: **Contractors paid by invoice** (`contractors-by-invoice`). Papers, contract and approved hours meet in one invoice, and a missing paper stops only the payment.
+- If somebody needs old payslips or the yearly tax form: **All payslips and tax forms by year** (`all-payslips-by-year`). One place by year, with the last three ready for a bank, also after they have left.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pay run table | Payroll | Everybody, every figure | Before approving | Reading the rows | Up to a few hundred | One person at a time |
 | Pay run changes review | Payroll or the approver | Only blockers and differences | Just before the money leaves | Comparing with last pay | Best: size hardly matters | Good: same list, shorter rows |
 | Explained payslip | Each employee | One pay, step by step | On payday and after | Naming each difference | One person | Made for it |
+| All payslips and tax forms by year | Each employee, also former ones | Years with their papers | Any day, often for a bank | Sum of the year | One person | Good: years as a strip |
 | Payroll dashboard | Payroll and the owner | Next pay, then the year | Any day | Naming what is missing | Any: it shows sums | Good: next pay comes first |
 | Step-by-step pay run | Owner or office manager | One question at a time | Each pay period | Asking what is different | Up to about 50 | Good: one step per screen |
 | Pay correction | Payroll | One pay, before and after | After the money left | Somebody reported it | One person | Good: stacked lines |
@@ -49,27 +51,32 @@ Shows only who gets a different amount than last time, by how much and why. Best
 The amount in your account, why it differs from last time, and each step from gross to net. Best for: Everybody who gets paid, on a phone on payday. The formal payslip is one press away. Avoid when: Only the formal document is needed, such as a file for a bank or an auditor.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/explained-payslip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/explained-payslip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/explained-payslip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/explained-payslip.html)
 
-### 4. Payroll dashboard (`next-run-and-year-so-far`)
+### 4. All payslips and tax forms by year (`all-payslips-by-year`)
+
+Years at the side, each with its payslips and tax form. Download one, a year, or the last three. Best for: Every staff portal. People come for a bank, a landlord or the tax return, also after they have left. Avoid when: The question is why this pay differs. That is the explained payslip.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/all-payslips-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/all-payslips-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/all-payslips-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/all-payslips-by-year.html)
+
+### 5. Payroll dashboard (`next-run-and-year-so-far`)
 
 The next pay with its deadline and what is missing, then the cost of each month and its pay runs. Best for: The first page of a payroll product, and owners who ask what staff cost. Avoid when: Payroll is one press a month for five people: the pay run itself is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/next-run-and-year-so-far.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/next-run-and-year-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/next-run-and-year-so-far-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/next-run-and-year-so-far.html)
 
-### 5. Step-by-step pay run (`step-by-step-pay-run`)
+### 6. Step-by-step pay run (`step-by-step-pay-run`)
 
 Four questions, one per screen: who, hours, extras, is this right. Then pay. Best for: Small companies where the owner or office manager runs payroll next to other work. Avoid when: A payroll clerk does it every week: four screens are slower than one table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/step-by-step-pay-run.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/step-by-step-pay-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/step-by-step-pay-run-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/step-by-step-pay-run.html)
 
-### 6. Pay correction (`pay-correction`)
+### 7. Pay correction (`pay-correction`)
 
 Type what it should have been next to what was paid. The rest is worked out. Best for: One person was paid too little or too much, and the pay run has left. Avoid when: The pay run can still be taken back: then change it there. Or many people are wrong in the same way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-correction.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-correction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/pay-correction.html)
 
-### 7. Contractors paid by invoice (`contractors-by-invoice`)
+### 8. Contractors paid by invoice (`contractors-by-invoice`)
 
 The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there. Best for: Paying freelancers for hours or fixed sums, with papers that have to be valid. Avoid when: The people are employees, or each contractor sends an invoice of their own that only has to be paid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/contractors-by-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/contractors-by-invoice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/contractors-by-invoice.html)
 
-### 8. Pay preview before payday (`pay-preview-before-payday`)
+### 9. Pay preview before payday (`pay-preview-before-payday`)
 
 Staff see their draft pay two days early and say what is missing while it can be fixed. Best for: Shift and hourly work, where clock times, overtime and claims are often incomplete. Avoid when: Pay is the same every time, or there is no time between the end of the period and payday.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-preview-before-payday.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-preview-before-payday.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/previews/pay-preview-before-payday-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/pay-runs/pay-preview-before-payday.html)
@@ -92,6 +99,6 @@ Staff see their draft pay two days early and say what is missing while it can be
 
 ## Often used with it
 
-[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Sales targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets.md)
+[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pay-runs. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.json

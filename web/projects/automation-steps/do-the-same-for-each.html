@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do the same for each item: a loop in a flow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } h1, h2, h3, p { margin: 0; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; min-height: 100dvh; }
+  .flow { padding: 24px 32px 48px; } .side { padding: 24px; border-left: 1px solid var(--line); background: var(--surface); } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .side > p { margin: 2px 0 20px; color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; max-width: 640px; margin: 0 auto 20px; }
+  .col { max-width: 640px; margin: 0 auto; display: grid; justify-items: center; }
+  .step { display: flex; align-items: center; gap: 12px; width: 280px; max-width: 100%; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); line-height: 20px; } .step > .ui-icon { flex: none; color: var(--text-muted); } .step > span { flex: 1; min-width: 0; } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .step.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .v { width: 1px; height: 26px; background: var(--line-field); } .v.s { height: 18px; }
+  .loop { position: relative; width: 100%; border: 2px solid var(--accent); border-radius: 14px; background: color-mix(in oklab, var(--accent) 5%, var(--surface)); } .loop > header { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 12px 16px; border-bottom: 1px solid color-mix(in oklab, var(--accent) 30%, var(--surface)); } .loop h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .loop h2 svg { color: var(--accent); flex: none; } .loop header p { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .in { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px; padding: 16px; align-items: start; } .do { display: grid; justify-items: center; min-width: 0; } .do .step { width: 100%; } .plus { background: var(--surface); }
+  .its { margin: 0; padding: 0; list-style: none; display: grid; min-width: 0; } .its li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 30px; padding: 4px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .its li:last-child { border-bottom: 0; } .its .mk { display: grid; place-items: center; width: 16px; height: 16px; } .its .mk::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line-field); } .its .has::before { display: none; } .its small { color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .its .is-bad, .its .is-bad small { color: var(--bad); } .its .is-good .mk { color: var(--good); } .its .is-now { font-weight: var(--fw-medium); }
+  .msg { padding: 8px 0; line-height: 20px; }
+  /* the other way to draw it: a line that goes back */
+  .do { position: relative; } .vv, .bk, .again { display: none; }
+  .is-line .loop { border-color: transparent; background: none; } .is-line .loop > header { justify-content: center; width: min(280px, 100% - 64px); margin-left: 64px; padding: 8px 12px; border: 2px solid var(--accent); border-radius: var(--r-lg); background: var(--surface); } .is-line .in { padding: 0 0 0 64px; background: linear-gradient(var(--line-field), var(--line-field)) 204px 0 / 1px 100% no-repeat; } .is-line .its { padding-top: 20px; } .is-line .msg, .is-line .in > .ui-alert { margin-top: 26px; }
+  .is-line .vv { display: block; width: 1px; height: 26px; } .is-line .do::before { content: ""; position: absolute; left: -44px; top: -32px; bottom: 25px; width: 42px; border: solid var(--accent); border-width: 2px 0 0 2px; border-radius: 12px 0 0 0; } .is-line .bk { display: block; position: absolute; left: -44px; bottom: 13px; width: calc(50% - 22px); height: 14px; border: solid var(--accent); border-width: 0 0 2px 2px; border-radius: 0 0 0 12px; } .is-line .do::after { content: ""; position: absolute; left: -13px; top: -36px; width: 9px; height: 9px; border: solid var(--accent); border-width: 2px 2px 0 0; rotate: 45deg; }
+  .is-line .again { display: block; position: absolute; left: -43px; top: 40%; translate: -50% 0; padding: 4px 3px; background: var(--bg); font-size: var(--fs-13); line-height: 16px; color: var(--text-muted); text-align: center; } .is-line .bef, .is-line .aft { justify-self: start; margin-left: 66px; } .is-line .col > .v { justify-self: start; margin-left: 206px; } .plus { position: relative; }
+  .set { display: grid; gap: 22px; } .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .line .ui-stepper { flex: none; } .line .ui-control { width: 110px; flex: none; } .set .ui-help { margin: 0; } .tryit { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+  @media (max-width: 1040px) { .page { grid-template-columns: minmax(0, 1fr) 330px; } .in { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 48px; } .flow { padding: 16px 16px 24px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } .bar .ui-btn { width: 100%; } .is-line .in { background: none; } .is-line .do .v, .is-line .vv { background: var(--line-field); } .is-line .bef, .is-line .aft { width: min(280px, 100% - 66px); } .is-line .its { padding-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="flow" id="flow" aria-label="The flow"><div class="bar"><span class="ui-segment" role="group" aria-label="Draw the loop as" id="how"><button data-value="frame" aria-pressed="true">Frame</button><button data-value="line" aria-pressed="false">Line back</button></span><button class="ui-btn" id="play"><i data-ui-icon="play sm"></i>Try it with order #10482</button></div><div class="col" id="col"></div></section>
+  <aside class="side" aria-labelledby="t"><h1 id="t">For each item</h1><p>Runs the steps inside once per item</p>
+    <div class="set">
+      <div class="ui-field"><label class="ui-label" for="list">Go through</label><span class="ui-select"><select id="list"><option value="lines">Order lines</option><option value="files">Files the customer sent</option><option value="all">All customers</option></select></span><p class="ui-help" id="list-h"></p></div>
+      <div class="ui-field"><label class="ui-label" for="par">How many at once</label><div class="line"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="par" type="number" min="1" max="10" value="1" aria-describedby="par-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><p class="ui-help" id="par-h"></p></div>
+      <div class="ui-field"><span class="ui-label" id="bad-l">If one item fails</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="bad-l">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="bad" value="skip"><span class="ui-choice__text"><span>Go on with the others</span><span class="ui-small ui-muted">You get a list of those that failed</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="bad" value="stop"><span class="ui-choice__text"><span>Stop everything</span><span class="ui-small ui-muted">The next step does not run</span></span></label></div></div>
+      <div class="ui-field"><label class="ui-label" for="max">Never more than</label><div class="line"><div class="ui-control"><input class="ui-input ui-input--num" id="max" inputmode="numeric" value="500" aria-describedby="max-h"></div><span>items</span></div><p class="ui-help" id="max-h">With more, it does not start, and you are told.</p></div>
+    </div></aside>
+</main>
+<script>
+/* Larkfield Supplies: order #10482 as in the other options */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon } = ui, SEC = 3;
+  const ITEMS = ['Desk lamp', 'Monitor arm', 'Office chair', 'Cable tray', 'Whiteboard, 180 cm', 'Footrest', 'Filing cabinet', 'Coat stand'], BAD = 4, COUNT = { lines: 8, files: 0, all: 2400 }, NAME = { lines: 'order line', files: 'file', all: 'customer' };
+  let how, st, timer, ended; const nf = (n) => n.toLocaleString('en-AU');
+  const par = () => Math.max(1, Math.min(10, Math.round(+$('#par').value) || 1)), max = () => Number($('#max').value.replace(/[, ]/g, '')), stopAll = () => $('[name=bad]:checked')?.value === 'stop', list = () => $('#list').value, tooMany = () => COUNT[list()] > max();
+  const time = (s) => (s < 60 ? `${s} seconds` : s < 5400 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1).replace('.0', '')} hours`);
+  const step = (ic, t, s = '', cls = '') => `<div class="step ${cls}">${icon(ic)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></div>`;
+  const loopIcon = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5V8a3 3 0 0 1 3-3h9M13 2.5 15.5 5 13 7.5M16.5 10.5V12a3 3 0 0 1-3 3h-9M7 17.5 4.5 15 7 12.5"/></svg>';
+  function draw() {
+    const n = COUNT[list()], ok = st.filter((x) => x === 'ok').length, bad = st.filter((x) => x === 'bad').length, now = st.filter((x) => x === 'now').length, idle = !ended && !now && !ok && !bad, one = NAME[list()];
+    $('#flow').className = `flow${how === 'line' ? ' is-line' : ''}`; for (const b of $('#how').children) b.setAttribute('aria-pressed', b.dataset.value === how);
+    const head = tooMany() ? `${nf(n)} items, the limit is ${nf(max())}` : !n ? 'The list is empty' : idle ? `${nf(n)} times for this order` : ended === 'stop' ? `Stopped at item ${BAD + 1} of ${n}` : ended ? `${ok} done, ${bad} failed` : `${ok + bad} of ${n} done`;
+    const WORD = { ok: 'Reserved', bad: 'Not in stock', now: 'Running', no: 'Not run' };
+    const rows = list() === 'lines' ? `<ul class="its" aria-label="Items of the trial">${ITEMS.map((t, i) => { const s = ended === 'stop' && !st[i] ? 'no' : st[i]; return `<li class="${s === 'ok' ? 'is-good' : s === 'bad' ? 'is-bad' : s === 'now' ? 'is-now' : ''}"><span class="mk${['ok', 'bad', 'now'].includes(s) ? ' has' : ''}">${s === 'ok' ? icon('check', 'sm') : s === 'bad' ? icon('x', 'sm') : s === 'now' ? '<span class="ui-spinner ui-spinner--sm"></span>' : ''}</span><span>${t}</span><small>${WORD[s] || ''}</small></li>`; }).join('')}</ul>` : !n ? '<p class="msg">This order has no files. The steps inside do not run, and the flow goes on below.</p>' : tooMany() ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This would not start</p><p>Raise the limit, or choose a shorter list.</p></div></div>` : `<p class="msg">First Tilda Marsh, then Hannah Whitlock and ${nf(n - 2)} more.</p>`;
+    $('#col').innerHTML = `${step('cart', 'An order is placed', '#10482, Hannah Whitlock', 'bef')}<div class="v"></div>
+      <section class="loop" aria-label="Repeated part"><header><h2>${loopIcon}For each ${one}</h2><p role="status">${head}</p></header><div class="in"><div class="do"><i class="vv"></i><i class="bk"></i><span class="again">next<br>item</span>${step('box', list() === 'files' ? 'Save the file' : list() === 'all' ? 'Look up the last order' : 'Reserve it', list() === 'lines' ? 'In the warehouse' : '', now ? 'is-on' : '')}<div class="v s"></div>${step('list-check', list() === 'lines' ? 'Add it to the packing list' : 'Add a line to the report')}<div class="v s"></div><button class="ui-btn ui-btn--sm plus" id="plus" data-ui-menu="kinds">${icon('plus', 'sm')}Add a step inside</button></div>${rows}</div></section>
+      <div class="v"></div>${step('mail', 'Email the customer', !n || tooMany() ? (n ? 'Not reached' : 'Gets an empty list') : ended === 'stop' ? 'Not reached' : ended ? `Gets ${ok} results and ${bad} failure` : `Once, after all ${nf(n)}`, 'aft')}`;
+    extra.forEach((t) => { const p = $('#plus'); p.insertAdjacentHTML('beforebegin', `${step('tag', t)}<div class="v s"></div>`); });
+    $('#list-h').textContent = n ? `${nf(n)} ${one}s${list() === 'all' ? '' : ' in order #10482'}` : 'None in order #10482'; $('#par-h').textContent = par() === 1 ? `One after another, in order. ${n && !tooMany() ? `About ${time(n * SEC)}` : ''}` : `They may finish in another order. ${n && !tooMany() ? `About ${time(Math.ceil(n / par()) * SEC)}` : ''}`;
+    $('#max').setAttribute('aria-invalid', !(max() > 0)); $('#max-h').textContent = max() > 0 ? 'With more, it does not start, and you are told.' : 'Type a number, such as 500';
+  }
+  let extra = [];
+  const reset = () => { clearTimeout(timer); timer = null; st = ITEMS.map(() => null); ended = null; };
+  function finish(i) { st[i] = i === BAD ? 'bad' : 'ok'; }
+  function play() {
+    reset(); if (list() !== 'lines') { draw(); return ui.toast(tooMany() ? 'It did not start: too many items' : COUNT[list()] ? 'A trial uses order lines only' : 'Nothing to repeat. The email got an empty list', {}); }
+    const tick = () => { for (let i = 0; i < st.length; i++) if (st[i] === 'now') finish(i); if (stopAll() && st[BAD] === 'bad') ended = 'stop'; else for (let k = 0, i = 0; k < par() && i < st.length; i++) if (!st[i]) { st[i] = 'now'; k++; } if (!ended && !st.includes('now')) ended = 'go'; draw(); if (ended) return ui.say(ended === 'stop' ? 'Stopped at item 5' : '7 done, 1 failed. The next step runs'); timer = setTimeout(tick, 750); }; tick();
+  }
+  $('#play').onclick = play; $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+  $('.set').addEventListener('input', () => { reset(); draw(); }); $('#par').addEventListener('change', () => { $('#par').value = par(); });
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a step inside">${['Print a label', 'Tag it “Reserved”', 'Tell the warehouse in chat'].map((t) => `<button class="ui-menu__item"><span>${t}</span></button>`).join('')}</div>`);
+  $('#kinds').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#kinds')); const t = b.textContent; extra.push(t); reset(); draw(); $('#plus').focus(); ui.toast(`${t}: runs once per item`, { action: 'Undo', onAction() { extra = extra.filter((x) => x !== t); draw(); } }); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; reset(); extra = []; how = s === 'line-back' ? 'line' : 'frame'; $('#list').value = s === 'nothing-in-the-list' ? 'files' : s === 'too-many' ? 'all' : 'lines'; $('#par').value = s === 'several-at-once' ? 3 : 1; $('#max').value = '500';
+    $(`[name=bad][value=${s === 'one-failed-all-stop' ? 'stop' : 'skip'}]`).checked = true;
+    if (s === 'several-at-once') st = ['ok', 'ok', 'ok', 'now', 'now', 'now', null, null]; if (s === 'one-failed-others-go-on') { ITEMS.forEach((_, i) => finish(i)); ended = 'go'; } if (s === 'one-failed-all-stop') { for (let i = 0; i <= BAD; i++) finish(i); ended = 'stop'; } draw();
+  });
+})();
+</script>
+</body>
+</html>

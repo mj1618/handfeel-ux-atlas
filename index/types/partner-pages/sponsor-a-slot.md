@@ -3,7 +3,7 @@
 
 Choose one thing, such as the coffee or a newsletter date, and see your name on it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Events, newsletters, podcasts and clubs with single things or dates to sell

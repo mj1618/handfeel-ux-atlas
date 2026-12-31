@@ -4,7 +4,7 @@
  "section": "settings",
  "usefulness": 37,
  "job": "Decide what others see, what apps and sites may use, and who cannot reach you.",
- "summary": "Profile levels, private accounts, site password, app and site permissions, discreet mode, block lists, muted words.",
+ "summary": "Profile levels, private accounts, site password, permissions, discreet mode, no screenshots, block lists, muted words.",
  "aka": [
   "privacy settings",
   "profile visibility",
@@ -46,7 +46,16 @@
   "permission dashboard",
   "shoulder-surf guard",
   "site information",
-  "lock icon panel"
+  "lock icon panel",
+  "screenshot blocked",
+  "screenshot blocked notice",
+  "screenshot protection",
+  "screen security",
+  "prevent screenshots",
+  "block screen recording",
+  "hide from screen sharing",
+  "block assistants from reading the screen",
+  "secure screen"
  ],
  "tags": [
   "privacy",
@@ -57,7 +66,9 @@
   "password",
   "anonymous",
   "discreet",
-  "browser"
+  "browser",
+  "screenshots",
+  "screen sharing"
  ],
  "decide": [
   {
@@ -114,6 +125,11 @@
    "if": "A site cannot use the camera, or uses something it should not",
    "use": "this-site-only",
    "because": "The switches are at the address, right where the trouble is."
+  },
+  {
+   "if": "Pay, health or chats must not land in pictures, on shared screens or with an assistant",
+   "use": "no-screenshots-for-now",
+   "because": "The page is empty in the picture, and ten minutes off are one press away."
   }
  ],
  "compare": {
@@ -201,6 +217,13 @@
     "At once or after reload",
     "Site may complain",
     "Forgetting to reload"
+   ],
+   "no-screenshots-for-now": [
+    "Pages with money or health",
+    "Page by page, or for minutes",
+    "At once",
+    "An empty window in a call",
+    "Blocking screen readers too"
    ]
   }
  },
@@ -215,7 +238,8 @@
   "Zoom, text size and pop-ups in the same panel as the permissions of a site",
   "Show an amount while the finger is on it, or for 5 seconds after a press",
   "Turn the phone face down to blur, or press an eye",
-  "A dimmer picture from the side, where the phone or a screen filter can do it"
+  "A dimmer picture from the side, where the phone or a screen filter can do it",
+  "Ten minutes, one hour, or until the app is closed"
  ],
  "pitfalls": [
   "Levels named Public, Restricted and Limited, so nobody knows who that is",
@@ -351,6 +375,22 @@
    "url": "https://support.apple.com/guide/safari/customize-settings-per-website-ibrw7f78f7fe/mac",
    "publisher": "Apple",
    "howUsed": "Settings of the present site opened from the address field: zoom, camera, microphone, location, pop-ups",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "By Default, Signal Doesn’t Recall",
+   "url": "https://signal.org/blog/signal-doesnt-recall/",
+   "publisher": "Signal",
+   "howUsed": "Screen security is on from the start, easy to switch off, with a warning and a question. It may disturb screen readers and magnifiers. Basis for no-screenshots-for-now.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Secure sensitive activities",
+   "url": "https://developer.android.com/security/fraud-prevention/activities",
+   "publisher": "Google",
+   "howUsed": "One flag keeps a window out of screenshots and off displays that are not secure.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -802,15 +842,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "visibility-settings/no-screenshots-for-now",
+     "as": "alternative"
+    },
+    {
      "ref": "visibility-settings/this-site-only",
      "as": "alternative"
     },
     {
      "ref": "data-leak-alerts/sharing-check-by-person",
-     "as": "alternative"
-    },
-    {
-     "ref": "ai-training-opt-out/allow-or-block-each-crawler",
      "as": "alternative"
     }
    ],
@@ -1257,7 +1297,12 @@
     "any"
    ],
    "origin": "sourced",
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "visibility-settings/no-screenshots-for-now",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/visibility-settings/discreet-mode.html",
    "preview": "web/settings/visibility-settings/previews/discreet-mode.jpg",
    "previewSize": [
@@ -1265,6 +1310,118 @@
     427
    ],
    "previewPhone": "web/settings/visibility-settings/previews/discreet-mode-phone.jpg"
+  },
+  {
+   "id": "no-screenshots-for-now",
+   "name": "No screenshots, with a pause",
+   "usefulness": 31,
+   "idea": "One switch keeps a page out of pictures, shared screens and assistants, with ten minutes off when you need one.",
+   "bestFor": "Pay, bank, health and chat pages that end up in pictures or on a shared screen by accident.",
+   "avoidWhen": "People need pictures of the page for their work every day, or you want to stop somebody who has a second phone.",
+   "tradeoffs": {
+    "gains": [
+     "No accident in a video call",
+     "The pause ends by itself, so nobody forgets to switch it on again",
+     "The message offers another way, such as a PDF"
+    ],
+    "costs": [
+     "Works only in an app on the phone or computer. A web page cannot do it",
+     "Does not help against a photo of the screen",
+     "Bug reports without a picture"
+    ]
+   },
+   "seenIn": [
+    "Signal",
+    "Banking apps on Android"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A card with the name, the switch, and what it does in one line",
+     "“Need one picture?” with “Allow for 10 minutes”",
+     "Three ticks: screenshots, recordings and shared screens, assistants that read the screen",
+     "What was prevented this week, to open",
+     "Beside it the page as you see it, and as the picture shows it",
+     "The message on the page: “Screenshot prevented”, with Allow for 10 minutes, Save the payslip as a PDF and Leave it hidden"
+    ],
+    "flow": [
+     "Take a screenshot of the page",
+     "The picture is empty, and a message says so and why",
+     "Press Allow for 10 minutes and take it again",
+     "A clock counts down. After ten minutes the page is hidden again",
+     "Or press Block again now"
+    ],
+    "behaviour": [
+     "On from the start for pages with money or health on them",
+     "The message comes at the moment of the picture, on the page itself, never as an alert from elsewhere",
+     "The pause holds for this device only and ends also when the app is closed",
+     "Switching off for good asks once, with the ten minutes as the other choice",
+     "Unticking all three is the same as switching off",
+     "Screen readers and magnifiers keep working: they are never blocked together with assistants"
+    ],
+    "states": [
+     "default: on, with the page and its empty picture",
+     "prevented: a screenshot was just prevented",
+     "assistant-stopped: an assistant asked to read the page",
+     "paused: allowed, with 9:48 left",
+     "pause-ends: the last seconds of the pause",
+     "off: off, with what that means"
+    ],
+    "keyboard": [
+     "Tab: switch, pause, the three ticks",
+     "Space: switch on or off",
+     "Escape: closes the message and leaves the page hidden"
+    ],
+    "phone": "The message slides up over the page, right after the picture. The clock stands in the settings, and a small one in the app’s top bar.",
+    "a11y": [
+     "The message is read out and takes focus, and gives it back when it closes",
+     "The time left is read out at the start and at the end, not every second",
+     "Do not hide the page from screen readers"
+    ],
+    "copy": [
+     "“Screenshot prevented”, not “Action not allowed”",
+     "“This page shows your pay, so the picture is empty.”",
+     "Say when it ends: “At 2:24 pm they are blocked again, by itself.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The system blocks the picture. The app shows the message when it comes back."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "In a call, the others see an empty window with the name of the app."
+    }
+   ],
+   "alternatives": [
+    "discreet-mode",
+    "app-permissions-by-app",
+    "privacy-choices"
+   ],
+   "states": [
+    "default",
+    "prevented",
+    "assistant-stopped",
+    "paused",
+    "pause-ends",
+    "off"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/visibility-settings/no-screenshots-for-now.html",
+   "preview": "web/settings/visibility-settings/previews/no-screenshots-for-now.jpg",
+   "previewSize": [
+    1080,
+    538
+   ],
+   "previewPhone": "web/settings/visibility-settings/previews/no-screenshots-for-now-phone.jpg"
   },
   {
    "id": "post-anonymously",

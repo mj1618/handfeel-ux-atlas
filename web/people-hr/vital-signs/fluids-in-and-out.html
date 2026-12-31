@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid balance chart: intake and output by hour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+h1, h2, h3, p { margin: 0; }
+h1:focus { outline: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-5) var(--sp-8); align-items: start; }
+.wrap > * { min-width: 0; }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+th, td { height: 33px; padding: 0 12px; text-align: right; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { height: 30px; font-size: var(--fs-13); color: var(--text-muted); } thead .g th { height: 32px; color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-14); text-align: center; }
+th:first-child { text-align: left; color: var(--text-muted); } .sum { font-weight: var(--fw-strong); } .l { border-left: 1px solid var(--line); }
+td.c { padding: 0; } td.c button { width: 100%; height: 32px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; } td.c button:hover { box-shadow: inset 0 0 0 2px var(--line-field); } td.c button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+tr.is-now > * { background: var(--wash-accent); } tr.is-now th { color: var(--text); font-weight: var(--fw-medium); }
+tr.tot > * { height: 44px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); color: var(--text); } tr.next > * { color: var(--text-muted); }
+.bal { display: grid; grid-template-columns: minmax(30px, 1fr) 58px; gap: 8px; align-items: center; } .bal i { position: relative; display: block; height: 10px; } .bal i::before { content: ""; position: absolute; left: 35%; top: -4px; bottom: -4px; width: 1px; background: var(--line-field); } .bal i b { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+.side { display: grid; gap: var(--sp-6); } .lim { display: grid; gap: 8px; } .lim .n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } .lim .n b { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .lim.is-over .n b { color: var(--bad); }
+.add { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .add .ui-segment { width: 100%; } .add .ui-segment button { flex: 1; }
+.sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .sizes button { min-height: 60px; padding: 8px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; line-height: 20px; cursor: pointer; } .sizes button:hover { background: var(--wash-1); } .sizes button:active { background: var(--wash-3); } .sizes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .sizes small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.other { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .when { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .when .ui-select { min-width: 0; }
+.ent { display: grid; gap: 12px; width: 300px; max-width: 100%; } .ent ul { margin: 0; padding: 0; list-style: none; } .ent li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); line-height: 20px; } .ent .is-out > :nth-child(-n+2) { text-decoration: line-through; color: var(--text-muted); } .ent small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+footer { padding: 0 16px 24px; text-align: center; color: var(--text-muted); }
+@media (max-width: 1000px) { .wrap { grid-template-columns: minmax(0, 1fr); } .side { order: 1; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); } .chart { order: 2; } .al { order: 0; } }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 29px; } .dt { display: none; } th, td { height: 44px; } td.c button { height: 43px; } .bal { grid-template-columns: minmax(24px, 1fr) 54px; gap: 4px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .ent { width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="h" tabindex="-1"></h1><p class="quiet">Walter Okonkwo-Hale, bed 2, 78 years, pneumonia. Since midnight</p></div>
+    <span class="ui-segment" role="group" aria-label="Rows" id="by"><button data-value="hour" aria-pressed="true">By hour</button><button data-value="shift" aria-pressed="false">By shift</button></span></header>
+  <div class="ui-alert ui-alert--bad al" id="al" style="grid-column:1/-1" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="al-t"></p><p id="al-p"></p></div><button class="ui-btn ui-btn--sm" id="told">Doctor told</button></div>
+  <section class="chart" aria-label="Chart"><div class="box"><table id="tb"></table></div></section>
+  <aside class="side">
+    <section class="lim" id="lim" aria-label="Limit for today"></section>
+    <form class="add" id="f" novalidate aria-label="Write down">
+      <span class="ui-segment" role="group" aria-label="In or out" id="dir"><button type="button" data-value="in" aria-pressed="true">In</button><button type="button" data-value="out" aria-pressed="false">Out</button></span>
+      <div class="sizes" id="sizes"></div>
+      <div class="other"><div class="ui-field"><label class="ui-label" for="ml" id="ml-l">Other amount</label><div class="ui-control"><input class="ui-input ui-input--num" id="ml" inputmode="numeric" autocomplete="off" aria-describedby="err"><span class="ui-control__affix">ml</span></div></div><button class="ui-btn ui-btn--lg ui-btn--primary">Add</button></div>
+      <p class="ui-error" id="err" hidden></p>
+      <div class="when"><label class="ui-label" for="at">Time</label><span class="ui-select ui-select--sm"><select id="at"></select></span></div>
+    </form>
+  </aside>
+</main>
+<footer>Example data, not medical advice.</footer>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="What was written down"></div>
+<script>
+/* The same patient as in the other options: Walter Okonkwo-Hale, Monday 28 December, 2:40 pm */
+(() => {
+  const $ = (id) => document.getElementById(id), LIMIT = 1500, NOW = 14, LOW = 30;
+  const t = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`, n = (x) => Math.abs(x).toLocaleString('en-AU'), sign = (x) => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + n(x);
+  const SIZES = { in: [['Cup', 150], ['Glass', 200], ['Mug', 250], ['Half a cup', 75], ['Soup', 200], ['Yoghurt', 100]], out: [['Urine', 'pee'], ['Vomit', 'oth'], ['Drain', 'oth']] };
+  const who = (h) => (h < 7 ? 'Amara Osei' : 'Imogen Kerr');
+  const SHIFTS = [['Night', 'until 7 am', 0, 7], ['Day', '7 am to 3 pm', 7, 15], ['Evening', 'from 3 pm', 15, 24]];
+  let list, by = 'hour', dir = 'in', kind = 'Urine', told = false, id = 0;
+  const put = (h, col, what, ml, at) => { const e = { id: ++id, h, col, what, ml, at: at || t(h), by: who(h) }; list.push(e); return e; };
+  const sum = (col, a, b) => list.filter((e) => !e.off && col.includes(e.col) && e.h >= a && e.h < b).reduce((s, e) => s + e.ml, 0);
+  const IN = ['drink', 'drip'], OUT = ['pee', 'oth'];
+  function cell(col, a, b, cls = '') {
+    const v = sum(Array.isArray(col) ? col : [col], a, b), any = list.some((e) => col.includes(e.col) && e.h >= a && e.h < b);
+    return `<td class="c ${cls}">${any ? `<button type="button" data-a="${a}" data-b="${b}" data-col="${col}">${n(v)}</button>` : ''}</td>`;
+  }
+  const bar = (v, top) => { const w = Math.min(Math.abs(v) / top, 1) * (v < 0 ? 35 : 65); return `<div class="bal"><i aria-hidden="true"><b style="${v < 0 ? `right:65%` : `left:35%`};width:${w}%"></b></i><span>${sign(v)}</span></div>`; };
+  function draw() {
+    const total = sum(IN, 0, 24), out = sum(OUT, 0, 24), b = total - out, left = LIMIT - total;
+    $('h').textContent = !list.length ? 'Nothing written down today' : b ? `${n(b)} ml more ${b > 0 ? 'in than out' : 'out than in'}` : 'In and out are equal';
+    const run = []; let r = 0; for (let h = 0; h <= NOW; h++) { r += sum(IN, h, h + 1) - sum(OUT, h, h + 1); run.push(r); } const top = Math.max(400, ...run.map(Math.abs));
+    const row = (name, a, z, now, val) => `<tr class="${now ? 'is-now' : ''}"><th scope="row">${name}</th>${cell('drink', a, z, 'dt l')}${cell('drip', a, z, 'dt')}${cell(IN, a, z, 'sum l')}${cell('pee', a, z, 'dt l')}${cell('oth', a, z, 'dt')}${cell(OUT, a, z, 'sum l')}<td class="l">${val == null ? '' : bar(val, top)}</td></tr>`;
+    const body = by === 'hour' ? run.map((v, h) => row(t(h), h, h + 1, h === NOW, v)).join('')
+      : SHIFTS.map(([nm, span, a, z]) => row(`${nm}<span class="quiet dt"> ${span}</span>`, a, z, a <= NOW && z > NOW, a > NOW ? null : sum(IN, a, z) - sum(OUT, a, z))).join('');
+    $('tb').innerHTML = `<caption class="ui-sr">Fluids in and out in millilitres, ${by === 'hour' ? 'by hour with the balance since midnight' : 'by shift with the balance of each shift'}</caption>
+      <thead><tr class="g"><th class="dt"></th><th class="dt l" colspan="3" scope="colgroup">In</th><th class="dt l" colspan="3" scope="colgroup">Out</th><th class="dt l"></th></tr>
+      <tr><th scope="col">ml</th><th class="dt l" scope="col">Drinks</th><th class="dt" scope="col">Drip</th><th class="l" scope="col">In</th><th class="dt l" scope="col">Urine</th><th class="dt" scope="col">Other</th><th class="l" scope="col">Out</th><th class="l" scope="col">${by === 'hour' ? 'Balance so far' : 'Balance'}</th></tr></thead>
+      <tbody>${body}<tr class="tot"><th scope="row">Today</th><td class="dt l">${n(sum(['drink'], 0, 24))}</td><td class="dt">${n(sum(['drip'], 0, 24))}</td><td class="l">${n(total)}</td><td class="dt l">${n(sum(['pee'], 0, 24))}</td><td class="dt">${n(sum(['oth'], 0, 24))}</td><td class="l">${n(out)}</td><td class="l">${sign(b)}</td></tr>${by === 'shift' ? '<tr class="next"><th scope="row">Yesterday</th><td class="dt l">1,210</td><td class="dt">430</td><td class="l">1,640</td><td class="dt l">1,380</td><td class="dt">0</td><td class="l">1,380</td><td class="l">+260</td></tr>' : ''}</tbody>`;
+    $('lim').className = `lim${left < 0 ? ' is-over' : ''}`;
+    $('lim').innerHTML = `<p class="n"><b>${n(left)} ml</b> <span>${left < 0 ? 'over the limit' : 'left today'}</span></p><progress class="ui-progress ui-progress--thick ${left < 0 ? 'ui-progress--bad' : left < 200 ? 'ui-progress--warn' : ''}" max="${LIMIT}" value="${Math.min(total, LIMIT)}" aria-label="In today, of ${n(LIMIT)} ml"></progress><p class="quiet">${n(total)} of ${n(LIMIT)} ml in. Limit set by Dr Anand</p>`;
+    const pee = Math.round(sum(['pee'], NOW - 5, NOW + 1) / 6), low = list.length && pee < LOW, over = left < 0;
+    $('al').hidden = !(low || over) || told; $('al-t').textContent = over ? `${n(left)} ml over the limit of ${n(LIMIT)} ml` : `Little urine: ${pee} ml an hour`; $('al-p').textContent = over ? 'Give no more to drink before the doctor has been asked.' : `Average of the last 6 hours. Report it below ${LOW} ml an hour.`;
+    for (const x of $('by').children) x.setAttribute('aria-pressed', x.dataset.value === by);
+  }
+  function form() {
+    for (const x of $('dir').children) x.setAttribute('aria-pressed', x.dataset.value === dir);
+    $('sizes').innerHTML = dir === 'in' ? SIZES.in.map(([w, ml]) => `<button type="button" data-w="${w}" data-ml="${ml}">${w}<small>${ml} ml</small></button>`).join('') : `<span class="ui-segment" style="grid-column:1/-1" role="group" aria-label="What came out" id="kind">${SIZES.out.map(([w]) => `<button type="button" data-value="${w}" aria-pressed="${w === kind}">${w}</button>`).join('')}</span>`;
+    $('ml-l').textContent = dir === 'in' ? 'Other amount' : 'Measured amount'; err('');
+  }
+  const err = (m) => { $('err').hidden = !m; $('err').textContent = m; $('ml').setAttribute('aria-invalid', !!m); };
+  function add(what, ml) {
+    const h = +$('at').value, e = put(h, dir === 'in' ? 'drink' : SIZES.out.find((x) => x[0] === what)[1], what, ml, h === NOW ? '2:40 pm' : t(h)); told = false; draw();
+    ui.toast(`${what}, ${n(ml)} ml ${dir === 'in' ? 'in' : 'out'} at ${e.at}`, { action: 'Undo', onAction() { list = list.filter((x) => x !== e); draw(); } });
+  }
+  $('dir').addEventListener('ui:change', (e) => { if (e.detail.value === 'in' || e.detail.value === 'out') { dir = e.detail.value; form(); } });
+  $('sizes').addEventListener('ui:change', (e) => { kind = e.detail.value; });
+  $('sizes').addEventListener('click', (e) => { const b = e.target.closest('[data-ml]'); if (b) add(b.dataset.w, +b.dataset.ml); });
+  $('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+  $('told').onclick = () => { told = true; draw(); $('h').focus(); ui.toast('Written down: doctor told at 2:40 pm', { action: 'Undo', onAction() { told = false; draw(); } }); };
+  $('f').addEventListener('submit', (e) => {
+    e.preventDefault(); const raw = $('ml').value.trim(), v = Number(raw.replace(/ml$/i, '').replace(',', '')); const bad = (m) => { err(m); $('ml').focus(); };
+    if (!raw) return bad(dir === 'in' ? 'Press a size, or type an amount' : 'Type the amount from the jug'); if (!(v > 0) || v % 1) return bad('A whole number, such as 180'); if (v > 2000) return bad(`${n(v)} ml at once cannot be right`);
+    err(''); $('ml').value = ''; add(dir === 'in' ? 'Drink' : kind, v); $('ml').focus();
+  });
+  $('ml').addEventListener('input', () => err(''));
+  $('tb').addEventListener('click', (e) => { const b = e.target.closest('button[data-col]'); if (b) entries(b); });
+  function entries(b) {
+    const { a, b: z, col } = b.dataset, cols = col.split(',');
+    const body = () => { $('pop').innerHTML = `<div class="ent"><h2>${+z - a === 1 ? t(+a) : `${t(+a)} to ${t(+z)}`}</h2><ul>${list.filter((e) => cols.includes(e.col) && e.h >= a && e.h < z).map((e) => `<li class="${e.off ? 'is-out' : ''}"><span>${e.what}<small>${e.at}, ${e.col === 'drip' ? 'from the pump' : e.by}</small></span><b class="ui-num">${n(e.ml)} ml</b><button class="ui-btn ui-btn--ghost ui-btn--sm" data-x="${e.id}">${e.off ? 'Bring back' : 'Cross out'}</button></li>`).join('')}</ul></div>`; };
+    body(); ui.show($('pop'), b);
+    $('pop').onclick = (ev) => { const x = ev.target.closest('[data-x]'); if (!x) return; const en = list.find((q) => q.id === +x.dataset.x); en.off = !en.off; draw(); body(); $('pop').querySelector(`[data-x="${en.id}"]`).focus(); };
+  }
+  $('at').innerHTML = `<option value="${NOW}">Now, 2:40 pm</option>${Array.from({ length: 8 }, (_, i) => `<option value="${NOW - 1 - i}">${t(NOW - 1 - i)}</option>`).join('')}`;
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; list = []; told = false; by = s === 'by-shift' ? 'shift' : 'hour'; dir = s === 'write-down-out' ? 'out' : 'in'; kind = 'Urine';
+    if (s !== 'nothing-yet') {
+      for (let h = 0; h <= NOW; h++) put(h, 'drip', 'Drip', 30);
+      [[7, 'Cup', 150], [8, 'Yoghurt', 100], [10, 'Cup', 150], [12, 'Soup', 200], [13, 'Cup', 150]].forEach(([h, w, m]) => put(h, 'drink', w, m));
+      if (s === 'over-the-limit') { put(9, 'drink', 'Glass', 200); put(14, 'drink', 'Mug', 250, '2:10 pm'); }
+      (s === 'little-urine' ? [[2, 130], [6, 110], [9, 60], [13, 40]] : [[2, 180], [6, 240], [9, 160], [11, 140], [13, 120]]).forEach(([h, m]) => put(h, 'pee', 'Urine', m));
+      put(10, 'oth', 'Vomit', 60);
+    }
+    form(); draw();
+  });
+})();
+</script>
+</body>
+</html>

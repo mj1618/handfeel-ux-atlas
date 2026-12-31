@@ -3,7 +3,7 @@
 
 A line shows what it cost over a year, with the lowest price marked and an alert below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Electronics, tools, travel and other things whose price moves often, for people who like to judge for themselves
@@ -85,4 +85,5 @@ Range buttons fill the width, the chart is 240 px high with a label every third 
 - [Low, typical or high scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/low-typical-high-scale.md): A three-part scale says whether today's price is low, typical or high for this thing.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - [Price and stock watch list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/price-and-stock-watch-list.md) in Saved items and wish list pages: Shows what each thing cost when saved and costs now, and tells you at your price.
+- Alternative to [Scan a barcode, compare shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/scan-and-compare-shops.md): Hold the phone over the barcode and see what the same thing costs elsewhere, delivery included.
 - Alternative to [Buy now or wait advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice/buy-now-or-wait.md): Says "Buy now" or "Wait", with the reason and how often waiting paid off.

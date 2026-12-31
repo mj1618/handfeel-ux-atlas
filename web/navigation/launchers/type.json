@@ -3,7 +3,7 @@
   "name": "Launchers and command menus",
   "section": "navigation",
   "job": "Let someone open any page or record, or start an action, without going through menus.",
-  "summary": "Command palette, global search, go to box, menu search, slash menu, instant answers, quick actions and app grid.",
+  "summary": "Command palette, global search, go to box, slash menu, next keys, instant answers, quick actions, app grid and folders.",
   "usefulness": 84,
   "aka": [
     "command palette",
@@ -45,7 +45,15 @@
     "find a command",
     "tell me",
     "find action",
-    "help menu search"
+    "help menu search",
+    "which-key",
+    "leader key menu",
+    "key chords",
+    "key sequences",
+    "keyboard shortcut hints",
+    "app folder",
+    "home screen folder",
+    "group apps"
   ],
   "tags": [
     "search",
@@ -54,7 +62,9 @@
     "commands",
     "quick actions",
     "natural language",
-    "apps"
+    "apps",
+    "folders",
+    "drag and drop"
   ],
   "decide": [
     {
@@ -111,6 +121,16 @@
       "if": "Your product has a menu bar with many commands, and people should learn it",
       "use": "shows-where-it-is-in-the-menu",
       "because": "The menu opens with an arrow at the command, so next time they find it alone."
+    },
+    {
+      "if": "People have 15 apps or more and want to sort them themselves",
+      "use": "apps-in-folders",
+      "because": "Dozens of apps fit on one screen, for one press more."
+    },
+    {
+      "if": "People work by keyboard all day and there are too many keys to remember",
+      "use": "shows-the-next-key",
+      "because": "The list appears only when somebody hesitates after the first key."
     }
   ],
   "compare": {
@@ -210,6 +230,22 @@
         "High: a field beside the menus",
         "Good, opens the right fold",
         "Medium: menus as data"
+      ],
+      "apps-in-folders": [
+        "Nine-dot button, then a folder",
+        "Keep dozens of apps in order",
+        "Slow: three presses, or typing",
+        "High, but contents are hidden",
+        "Good, hold to move",
+        "Medium: dragging and its menu"
+      ],
+      "shows-the-next-key": [
+        "One key and a short wait",
+        "Run commands by letters",
+        "Fastest: two keys, no list",
+        "Medium: first key must be known",
+        "Not made for it",
+        "Low: one table of keys"
       ]
     }
   },
@@ -238,7 +274,9 @@
     "Taking a browser or screen reader shortcut, or acting on single letters while somebody types in a field.",
     "Deleting or sending on the first Enter with no undo, or proposing to send something when people only asked to see it.",
     "A launcher with no visible button, which touch users and newcomers never find.",
-    "Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place."
+    "Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place.",
+    "A shortcut that waits for a second key without showing that it waits.",
+    "Apps that can only be sorted by dragging. Offer the same in a menu."
   ],
   "usedIn": [
     "app-shells",
@@ -261,7 +299,8 @@
     "switchers",
     "number-fields",
     "calendars",
-    "file-viewers"
+    "file-viewers",
+    "favourites"
   ],
   "sources": [
     {
@@ -471,6 +510,22 @@
       "url": "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar.md",
       "publisher": "Apple",
       "howUsed": "Every command belongs in the menu bar, because that is where people look for it, and the Help menu has a search field on top. Basis for shows-where-it-is-in-the-menu.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "which-key.nvim",
+      "url": "https://github.com/folke/which-key.nvim",
+      "publisher": "Folke Lemaitre",
+      "howUsed": "Opens a moment after the first key (200 ms by default), marks groups, goes back with Backspace and closes with Escape. Basis for shows-the-next-key.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Move apps and create folders on your iPhone, iPad, or iPod touch",
+      "url": "https://support.apple.com/en-ke/108307",
+      "publisher": "Apple",
+      "howUsed": "Hold until the icons move, drag one app onto another to make a folder, rename it. Basis for apps-in-folders.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1800,6 +1855,227 @@
         "any",
         "content",
         "projects"
+      ]
+    },
+    {
+      "id": "apps-in-folders",
+      "name": "App folder that opens in place",
+      "usefulness": 48,
+      "idea": "Several apps share one tile. Press it and the folder opens over the grid; drag apps in and out.",
+      "bestFor": "Products with 15 or more apps, where each person sorts their own",
+      "avoidWhen": "Up to a dozen apps: a plain grid shows all at once. One fixed order for everybody: groups with headings",
+      "tradeoffs": {
+        "gains": [
+          "Dozens of apps fit without scrolling",
+          "Everybody sorts by their own work"
+        ],
+        "costs": [
+          "One more press for what is in a folder",
+          "What is inside is only hinted at",
+          "Dragging has to be found, and needs another way beside it"
+        ]
+      },
+      "seenIn": [
+        "iPhone and iPad (Home Screen folders)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Nine-dot button",
+          "“Find an app” and “Arrange”",
+          "A grid of four columns: apps, and folders as a tile with the first four small icons and the name below",
+          "A folder shows the sum of what is new inside",
+          "Open folder: a panel right below its tile, the grid shaded behind it, name on top, apps below, a cross"
+        ],
+        "flow": [
+          "Press a folder: it grows out of its tile. Press an app: it opens and everything closes",
+          "Press beside it or Escape: back to the grid, the focus on the folder",
+          "Drag one app onto another: the lower one grows, let go, and a folder opens with a suggested name ready to type over",
+          "Drag an app onto a folder to put it in, out over the edge of an open folder to take it out",
+          "Or “Arrange”, press a tile: Into Money, New folder with ..., Move left, Move right",
+          "Typing in the field finds apps in folders too, and says where they are: “in Money”"
+        ],
+        "behaviour": [
+          "The middle of a tile means into, the sides mean before or after. A line or a ring shows which",
+          "A mouse lifts after 6 px. A finger holds for 0.4 s; moving earlier scrolls",
+          "A suggested name comes from what both apps have in common, otherwise “New folder”",
+          "A folder with one app left dissolves; the app takes its place",
+          "No folder in a folder",
+          "Every change can be undone in the toast and is kept for this person",
+          "The folder opens below its tile, above it when there is no room",
+          "An empty name goes back to the old one"
+        ],
+        "states": [
+          "default: the folder Money is open",
+          "grid: all folders closed",
+          "new-folder: just made, the name is marked",
+          "arranging: each tile opens a menu",
+          "searching: an app inside a folder",
+          "closed"
+        ],
+        "keyboard": [
+          "Arrows, Home, End: from tile to tile",
+          "Enter: open the folder or the app",
+          "M or right-click: the move menu",
+          "Escape: closes the folder, then the grid",
+          "Enter in the name: keeps it"
+        ],
+        "phone": "The grid comes up as a sheet, still four columns. Hold an app to lift it, or use Arrange.",
+        "a11y": [
+          "A folder is a button: “Money, folder with 5 apps”",
+          "Everything dragging does is in the move menu",
+          "The grid behind an open folder cannot be reached",
+          "Each change is read out"
+        ],
+        "copy": [
+          "One word for a folder: Money, People",
+          "“Invoices is in Money”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Folders on the home screen of the phone"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, with more columns"
+        },
+        {
+          "formFactor": "car",
+          "ref": "car/car-app-launcher",
+          "how": "No folders while driving: one level, large tiles"
+        }
+      ],
+      "alternatives": [
+        "app-launcher",
+        "favourites/favourite-folders",
+        "trees-reordering/folders-that-open"
+      ],
+      "states": [
+        "default",
+        "grid",
+        "new-folder",
+        "arranging",
+        "searching",
+        "closed"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "shows-the-next-key",
+      "name": "Next keys shown after the first (which-key)",
+      "usefulness": 38,
+      "idea": "Press one key, wait a moment, and see every key that can follow and what it does.",
+      "bestFor": "Tools used all day by people who like keys: editors, inboxes, front desks",
+      "avoidWhen": "People who come once a week, or work by touch: menus and buttons are enough",
+      "tradeoffs": {
+        "gains": [
+          "Keys are learned while working, not from a list",
+          "Nobody who knows the keys ever sees it",
+          "Two short keys give room for hundreds of commands"
+        ],
+        "costs": [
+          "Useless without a keyboard",
+          "Single letters get in the way of typing and of screen readers, so they must be switchable"
+        ]
+      },
+      "seenIn": [
+        "which-key.nvim (Neovim)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page, with a short line: “Press G to go somewhere, N for something new, A for the marked row”",
+          "A panel at the bottom, never over the marked row: the pressed key as a cap, its name, Back and a cross",
+          "The keys that can follow in columns: cap, words, an arrow when more keys come after it",
+          "Keys that do nothing just now, dashed, with the reason",
+          "A line below: Backspace goes back, Escape closes",
+          "A button “All keys” with ? for everybody else"
+        ],
+        "flow": [
+          "Press G and wait 0.4 s: the panel opens",
+          "Press I: Invoices opens and the panel is gone",
+          "Press G and I quickly: it opens without the panel ever showing",
+          "A key with an arrow leads one level deeper, Backspace goes back up",
+          "Arrow keys mark a row, A shows what can be done with it",
+          "Or press the rows of the panel with the mouse"
+        ],
+        "behaviour": [
+          "Wait 0.4 s after the first key. Once it is open, deeper levels show at once",
+          "At most three keys in a row, eight to ten per level, letters from the word itself: C for Calendar",
+          "A key that leads nowhere runs nothing, keeps the panel and says so",
+          "A key that cannot be used now says why: “Already finished”",
+          "No keys while somebody types in a field, a dialog is open, or Ctrl, Cmd or Alt is held",
+          "Deleting and cancelling can be undone",
+          "The panel is drawn from the same table that runs the keys, so it is never out of date"
+        ],
+        "states": [
+          "default: after G",
+          "all-keys: after ?",
+          "second-key: after G and B",
+          "marked-row: some keys do nothing now",
+          "wrong-key: said in red",
+          "closed"
+        ],
+        "keyboard": [
+          "G, N, A: first keys",
+          "?: all first keys",
+          "Backspace: one key back",
+          "Escape: close",
+          "Up and Down: mark a row"
+        ],
+        "phone": "There are no keys. The same table opens from the button on top as a sheet with groups to press; most products leave it out.",
+        "a11y": [
+          "The panel does not take the focus when it opens by key; its keys are read out",
+          "Rows are buttons",
+          "Single letters can be switched off in the settings"
+        ],
+        "copy": [
+          "Two words at most: “Move appointment”",
+          "“K does nothing here. Nothing happened.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "phone-quick-actions",
+          "how": "A sheet with the likely actions"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The place it comes from: a panel in the last lines of the editor"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Hold Cmd on a keyboard: the system lists the keys"
+        }
+      ],
+      "alternatives": [
+        "command-palette",
+        "popovers-tooltips/shortcut-sheet",
+        "action-panel"
+      ],
+      "states": [
+        "default",
+        "all-keys",
+        "second-key",
+        "marked-row",
+        "wrong-key",
+        "closed"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

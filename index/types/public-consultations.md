@@ -4,7 +4,7 @@
 Hear about a plan near you, say what you think before it is decided, and see what came of it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: public consultation, consultation page, have your say, participation, public participation process page, call for evidence, public comment, public comment form, respond to a consultation, citizen proposals, collaborative draft, collaborative text amendments, participatory budget voting, participatory budgeting, budget simulator, consultation outcome, what we heard, you said, we did, planning application alerts, public notice alerts, development alerts, planning alerts, planning application page.
+9 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: public consultation, consultation page, have your say, participation, public participation process page, call for evidence, public comment, public comment form, respond to a consultation, citizen proposals, collaborative draft, collaborative text amendments, participatory budget voting, participatory budgeting, budget simulator, consultation outcome, what we heard, you said, we did, planning application alerts, public notice alerts, development alerts, planning alerts, planning application page, balance the budget, budget balancing tool, trade-off simulator, spending priorities, council budget survey.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is a fixed sum and more wishes than money: **Share out a budget** (`share-out-a-budget`). People meet the same limit as the council and must choose.
 - If somebody cares about one building application only: **Follow a planning application** (`follow-a-planning-application`). One press, then an email at each step until the decision.
 - If the exact wording is open: rules, a charter, a strategy: **Comment on each paragraph** (`comment-on-each-paragraph`). Remarks and better wordings stand at the sentence they are about.
+- If money is short, and services or taxes must change: **Balance the public budget** (`balance-the-budget`). People must find the money themselves and read what each step does. For new projects with their own money take the share-out.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Share out a budget | Five minutes | A ranking that fits the money | Easy, a little like shopping | Medium: honest prices | Good, total stays in view |
 | Follow a planning application | Ten seconds | An address to write to | Very easy | Low: tied to the steps | Very good |
 | Comment on each paragraph | A minute for each remark | Remarks and wordings, in place | Fair: legal text | High: answer and merge | Good, opens under the text |
+| Balance the public budget | Five minutes | What people would cut or protect | Fair: nine choices | High: a sentence for each step | Good, the gap stays in view |
 
 ## Options
 
@@ -73,6 +75,11 @@ See where one application stands, and get an email at each step until it is deci
 A draft you can read as one text, with comments and better wordings at every paragraph. Best for: Rules, strategies, charters and terms whose wording is still open. Avoid when: Most people only want to say yes or no to a plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/comment-on-each-paragraph.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/previews/comment-on-each-paragraph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/previews/comment-on-each-paragraph-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/comment-on-each-paragraph.html)
 
+### 9. Balance the public budget (`balance-the-budget`)
+
+Every service has a slider. Cut one or raise a tax, read what follows, until the money is enough. Best for: A council, a university or an association that must save, and wants people to feel the choice. Avoid when: The money is for new projects only, or the decision is already made.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/balance-the-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/previews/balance-the-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/previews/balance-the-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/public-consultations/balance-the-budget.html)
+
 ## Pitfalls
 
 - The last day is hidden in the text. It belongs beside the button, with weekday and hour.
@@ -86,6 +93,7 @@ A draft you can read as one text, with comments and better wordings at every par
 - A map as the only way in. Give a list and a choice of places too.
 - Pins that cover each other. From about 30 on, draw near ones as one pin with a number.
 - Alerts that cannot be stopped from inside the email.
+- A budget game in which a cut is only a number. Say which door closes, and on which day.
 
 ## Often used with it
 

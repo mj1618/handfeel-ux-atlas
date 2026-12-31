@@ -3,7 +3,7 @@
 
 One question per step with sizes and photos, then the whole text to check before it goes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painters, movers, builders, printers of one-off jobs: clients who have never described one
@@ -86,4 +86,5 @@ The form this was made for: one question fills the screen, the photo button open
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Quote request form on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/quote-request-form.md): All details on one page, and beside it what you get back for them: questions, a range or a price.
+- Alternative to [Photos in, a price back](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/price-from-photos.md): Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
 - Alternative to [Job request with photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-request-with-photos.md) in Posting a job: Say what needs doing, add photos, a place and a time, and ask for offers.

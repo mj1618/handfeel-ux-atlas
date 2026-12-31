@@ -3,7 +3,7 @@
 
 A list of everyday questions; each shows the one person to ask today and how.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else

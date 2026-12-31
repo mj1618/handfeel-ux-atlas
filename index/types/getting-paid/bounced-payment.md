@@ -3,7 +3,7 @@
 
 Open the bank line that came back: the invoice opens again, with the fee and a day for the next try.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that take cheques or direct debits.
@@ -86,3 +86,4 @@ The bank text and the sum are on the first line, the customer below. The form is
 - [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md): A list of all payments with their status. Open one to see its history, the reason and what to do.
 - [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/record-payment-on-invoice.md): A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- Alternative to [Post-dated cheques by date (cheque register)](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/cheques-held-until-their-date.md): Cheques you hold or gave out stand by their date, with what the account has after each one.

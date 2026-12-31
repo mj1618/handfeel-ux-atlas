@@ -3,7 +3,7 @@
   "name": "Light and dark mode switch",
   "section": "settings",
   "job": "Let someone read the product in light or dark, whichever suits them.",
-  "summary": "A sun and moon button, light/dark/system, an item in the account menu, a schedule, and a light page in a dark app.",
+  "summary": "A sun and moon button, light/dark/system, an account menu item, schedules for dark or warmer colours, a light page.",
   "usefulness": 72,
   "aka": [
     "dark mode toggle",
@@ -16,13 +16,21 @@
     "light/dark toggle",
     "sun moon button",
     "prefers-color-scheme",
-    "auto dark mode"
+    "auto dark mode",
+    "night light",
+    "blue light filter",
+    "night shift",
+    "warmer screen in the evening",
+    "colour temperature schedule",
+    "night vision mode",
+    "red screen"
   ],
   "tags": [
     "theme",
     "dark mode",
     "appearance",
-    "preferences"
+    "preferences",
+    "schedule"
   ],
   "decide": [
     {
@@ -49,6 +57,11 @@
       "if": "People write something that others get on white: invoices, letters, emails",
       "use": "dark-app-light-page",
       "because": "They work in the dark and still see what is sent."
+    },
+    {
+      "if": "People work late on something bright, and the theme itself should stay",
+      "use": "warmer-in-the-evening",
+      "because": "All colours get warmer by a strength they choose, and it goes back by itself in the morning."
     }
   ],
   "compare": {
@@ -100,6 +113,14 @@
         "Button and two choices",
         "Medium: two switches",
         "High: two themes at once"
+      ],
+      "warmer-in-the-evening": [
+        "Off, sunset, set hours",
+        "No, follows time",
+        "None after setup",
+        "A settings page",
+        "High: the page shows it",
+        "Low: one layer on top"
       ]
     }
   },
@@ -122,7 +143,8 @@
     "Fading every colour over half a second: text and background pass through the same grey and cannot be read. Change at once.",
     "Browser parts left behind: set color-scheme so scroll bars, date pickers and fields change too.",
     "A second tab that stays in the old theme. Listen for the change of the stored value.",
-    "Printing or sending the dark version."
+    "Printing or sending the dark version.",
+    "Warm colours left on while somebody judges photos, prints or brand colours. Keep “Normal colours tonight” one press away."
   ],
   "usedIn": [
     "settings-pages",
@@ -138,7 +160,8 @@
     "segmented-controls",
     "profile-security",
     "display-density",
-    "checkboxes-switches"
+    "checkboxes-switches",
+    "reading-settings"
   ],
   "sources": [
     {
@@ -195,6 +218,14 @@
       "publisher": "Nielsen Norman Group",
       "howUsed": "A third use dark, a third light, a third both. People set it on the device and expect apps to follow. Source of several pitfalls.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Use Night Shift on your Mac",
+      "url": "https://support.apple.com/en-us/102191",
+      "publisher": "Apple",
+      "howUsed": "A schedule of your own or sunset to sunrise, a control for how warm the colours are, and switching off by hand that lasts until the next planned change. Basis for warmer-in-the-evening.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -704,6 +735,124 @@
         "accounting",
         "content",
         "crm"
+      ]
+    },
+    {
+      "id": "warmer-in-the-evening",
+      "name": "Night light schedule (warmer colours)",
+      "usefulness": 24,
+      "idea": "All colours turn warmer at sunset, as strong as you like, and back to normal in the morning.",
+      "bestFor": "Screens people read late: reading apps, night shifts, kiosk and control-room systems, and sky or field apps that need red in the dark.",
+      "avoidWhen": "The device has a night light of its own, or people judge colours: photos, print, paint.",
+      "tradeoffs": {
+        "gains": [
+          "The theme and layout stay as they are",
+          "You see the strength while you drag",
+          "One press gives normal colours tonight"
+        ],
+        "costs": [
+          "Colours are wrong while it is on",
+          "Most phones and computers have it already",
+          "It tints only your product, not the rest of the screen"
+        ]
+      },
+      "seenIn": [
+        "macOS Night Shift",
+        "KDE Plasma Night Light"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "\"When\": Off, Sunset to sunrise, Set hours. Set hours shows two time fields, From and Until",
+          "\"Colour\": Warm, or Red for dark places",
+          "\"How warm\": a slider from \"A little\" to \"Like candlelight\". It is not there for red",
+          "A picture of the night, midday to midday: a hill that rises, stays and falls, as high as the strength, with a line for now",
+          "One sentence that says what is so and what comes next",
+          "Two buttons while it is on: \"Normal colours tonight\" and \"Hold to see normal colours\""
+        ],
+        "flow": [
+          "Choose Sunset to sunrise. The hill and the sentence appear",
+          "Drag \"How warm\": the whole page shows that strength at once, also in the daytime, and goes back when you let go",
+          "At sunset the colours get warmer over 30 minutes, so nobody sees the change",
+          "Press \"Normal colours tonight\": normal at once. The sentence says \"Normal colours tonight. Warm again tomorrow at 8:44 pm\". The button becomes \"Warm now\"",
+          "In the morning it fades out over the last 30 minutes"
+        ],
+        "behaviour": [
+          "One layer over the whole page that multiplies: white turns amber, black stays black. It takes no clicks",
+          "At full strength white becomes about rgb(255, 150, 70), at half strength rgb(255, 203, 163)",
+          "Red turns the page dark first, then multiplies with rgb(255, 90, 60), so that text is red on black",
+          "In red, quiet grey text takes the normal text colour, or it would be too dark to read",
+          "\"Tonight\" ends at the next planned change to normal",
+          "Set hours may go over midnight. Twice the same time is refused with \"Choose two different times\"",
+          "Sunset comes from the city or time zone, without asking for the location",
+          "Off keeps the hours and the strength for next time"
+        ],
+        "states": [
+          "default: 9:30 pm, warm at half strength",
+          "day: 4:40 pm, normal, with the time it starts",
+          "coming-in: 8:54 pm, on the way up",
+          "red: 11 pm, red on black",
+          "set-hours: 8 pm to 6:30 am with two fields",
+          "off-tonight: 9:30 pm with normal colours",
+          "off: the switch only"
+        ],
+        "keyboard": [
+          "Tab: when, times, colour, strength, buttons",
+          "Arrow keys: strength in steps of 5",
+          "Space or Enter held on \"Hold to see normal colours\": normal while it is down"
+        ],
+        "phone": "One column: settings first, the product below. The two buttons stand under each other and \"hold\" works with a finger.",
+        "a11y": [
+          "The slider says its percentage",
+          "The picture has a text: \"Warm from 8:44 pm to 5:59 am. It is 9:30 pm\"",
+          "The sentence is a status",
+          "Check 4.5 to 1 with the layer on, also for badges"
+        ],
+        "copy": [
+          "Say \"warm\", not kelvin",
+          "Promise nothing about sleep or health",
+          "\"Normal colours tonight\", not \"Disable\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The device has it in its display settings and in the quick panel: follow it"
+        },
+        {
+          "formFactor": "car",
+          "ref": "night-panel-cluster",
+          "how": "Follows the headlights; one press darkens all but the speed"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Set by staff, with the opening hours"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Red for dark places matters most here: sky maps, boats, field work"
+        }
+      ],
+      "alternatives": [
+        "light-dark-switches/by-the-clock",
+        "reading-settings/reading-menu"
+      ],
+      "states": [
+        "default",
+        "day",
+        "coming-in",
+        "red",
+        "set-hours",
+        "off-tonight",
+        "off"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     }
   ],

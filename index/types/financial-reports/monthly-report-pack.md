@@ -3,7 +3,7 @@
 
 Statements, charts and written notes in a fixed order, approved, then sent to the same people.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers and finance teams who send an owner, a bank or a board the same set every month.
