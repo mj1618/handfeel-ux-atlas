@@ -162,19 +162,19 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Columns, states and fields settings `board-settings` | screen | 38 | built | `project-settings` | 3 of 3 | Decide which states work goes through and which fields a task has |
 | Public calendar on a page `calendar-embed` | section | 38 | mapped |  | 0 of 3 | A calendar shown read-only inside a website, with a way to follow it |
 | Calendar colour key `calendar-legend` | component | 38 | mapped |  | 0 of 3 | Says what the colours in a calendar mean, and lets people change them |
-| Who is in the office this week `in-office-week` | screen | 38 | mapped |  | 0 of 3 | Say which days you come in and see who else does |
+| Who is in the office this week `in-office-week` | screen | 38 | built | `team-check-ins` | 3 of 3 | Say which days you come in and see who else does |
 | Multi-month calendar `multi-month-calendar` | component | 38 | mapped |  | 1 of 2 | Two or more months side by side, for stays and long plans |
 | Next event banner `next-event-banner` | section | 38 | mapped |  | 0 of 3 | The next date, how soon it is and how to join |
 | Offer times to book `open-slots` | flow | 38 | reviewed | `working-hours` | 1 of 3 | Staff or teachers open certain times that others can take |
-| Portfolio of projects `portfolio` | page | 38 | mapped |  | 1 of 3 | Many projects by health, date, cost and owner for those who steer |
+| Portfolio of projects `portfolio` | page | 38 | built | `project-portfolios` | 5 of 5 | Many projects by health, date, cost and owner for those who steer |
 | Project brief `project-brief` | page | 38 | reviewed | `project-home-pages` | 1 of 3 | What will be made and why, agreed before the work starts |
 | Team booking page `team-booking-page` | page | 38 | mapped |  | 0 of 3 | One link that finds the right or next free person of a team |
-| Daily or weekly check-in `team-check-in` | flow | 38 | mapped |  | 0 of 3 | Everybody writes done, next and stuck without a meeting |
+| Daily or weekly check-in `team-check-in` | flow | 38 | built | `team-check-ins` | 3 of 3 | Everybody writes done, next and stuck without a meeting |
 | Trigger and action picker `trigger-picker` | component | 38 | mapped |  | 1 of 5 | Choose what starts an automation and what it does next |
 | Send my free times `booking-link-share` | flow | 37 | mapped |  | 0 of 3 | Share a link or a few chosen times in a message |
 | Decision log `decision-log` | page | 37 | built | `meeting-notes` | 1 of 2 | What was decided, when, by whom and why |
 | Idea board with votes `idea-board` | screen | 37 | reviewed | `changelog-pages` `feedback-forms` | 4 of 7 | Collect ideas, vote, and say what happens to them |
-| Clients with their projects `project-clients` | page | 37 | mapped |  | 0 of 1 | Who the work is for and what runs for them |
+| Clients with their projects `project-clients` | page | 37 | built | `project-portfolios` | 1 of 1 | Who the work is for and what runs for them |
 | Online meeting switch in an event `video-link-on-event` | component | 37 | mapped |  | 0 of 2 | Adds a video link to an event and shows how to join |
 | AI meeting time finder `ai-meeting-time-finder` | component | 36 | mapped |  | 0 of 0 | Suggested times with both calendars shown |
 | Burndown and burn-up chart `burndown-chart` | component | 36 | mapped |  | 0 of 5 | Work left or done by day against the end date |

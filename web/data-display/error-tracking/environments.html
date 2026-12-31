@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions by environment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 20px; } h1 { font-size: var(--fs-20); line-height: 28px; }
+  .grid { display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .grid > * { padding: 14px 16px; border-top: 1px solid var(--line); min-width: 0; } .hd { border-top: 0 !important; padding: 10px 16px !important; background: var(--surface-2); font-size: var(--fs-13); font-weight: var(--fw-medium); } .nm { font-weight: var(--fw-strong); display: flex; align-items: center; }
+  .c { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-left: 1px solid var(--line); } .v { display: grid; gap: 0; padding: 4px 8px; margin: -4px -8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .v:hover { background: var(--wash-1); } .v b { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .v small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .c.ahead { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .c .bad { color: var(--bad); }
+  .lab { display: none; } .ui-dialog__body { display: grid; gap: 16px; } .ch { margin: 0; padding: 0; list-style: none; } .ch li { padding: 10px 0; border-bottom: 1px solid var(--line); } .ch small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .ck { display: grid; gap: 8px; } .ck p { display: flex; gap: 8px; align-items: center; } .ck .g { color: var(--good); } .ck .b { color: var(--bad); }
+  @media (max-width: 760px) { .grid { display: block; border: 0; border-radius: 0; } .hd { display: none; } .grid > * { padding: 10px 0; } .nm { padding: 20px 0 6px !important; border: 0 !important; font-size: var(--fs-16); } .c { border-left: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; } .c.ahead { padding: 10px 12px; margin: 0 -12px; } .lab { display: block; font-size: var(--fs-13); color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header><h1>What is where</h1><p class="ui-muted" id="sum" aria-live="polite"></p></header>
+  <div id="note" hidden><div class="ui-alert ui-alert--warn"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Live is closed for changes until Monday 4 January</p><p>Set by Imogen Kerr for the holidays. Urgent fixes need her yes.</p></div><button class="ui-btn ui-btn--sm" id="askb">Ask for an exception</button></div></div>
+  <div class="grid" id="grid"></div>
+</main>
+<dialog class="ui-dialog" id="move"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="m-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="m-go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="info"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="i-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="i-b"></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), E = ['Test', 'Staging', 'Live'];
+  const base = () => [
+    { n: 'Shop website', vs: ['4.19', '4.19', '4.18'], ch: { '4.19': [['Pick-up orders cost nothing to deliver', 'Malik Osei'], ['Bigger buttons in the checkout', 'Priya Raghunathan']], '4.18': [['Show delivery cost before the address is complete', 'Malik Osei']] }, at: ['10:02 am', '10:14 am', '9:08 am'], by: 'Malik' },
+    { n: 'Payments', vs: ['2.7', '2.6', '2.6'], ch: { '2.7': [['Refund part of an order', 'Imogen Kerr']], '2.6': [['Gift cards can be used in parts', 'Imogen Kerr']] }, at: ['9:40 am', '23 Dec', '23 Dec'], by: 'Imogen', fail: '2 of 88 tests fail' },
+    { n: 'Stock service', vs: ['1.12', '1.12', '1.12'], ch: { '1.12': [['Count stock per shop', 'Tom Whitfield']] }, at: ['17 Dec', '18 Dec', '21 Dec'], by: 'Tom' },
+    { n: 'Emails and receipts', vs: ['3.4', '3.4', '3.2'], ch: { '3.4': [['Receipt shows the pick-up shop', 'Tom Whitfield']], '3.3': [['New look for the order email', 'Priya Raghunathan'], ['Unsubscribe link in every newsletter', 'Priya Raghunathan']], '3.2': [['Invoice as an attachment', 'Tom Whitfield']] }, at: ['22 Dec', '23 Dec', '9 Dec'], by: 'Priya' }];
+  let D, busy = '', shut = false, sel;
+  const num = (v) => v.split('.').reduce((a, b) => a * 1000 + +b, 0), waiting = (r, i) => i && num(r.vs[i - 1]) > num(r.vs[i]) ? Object.keys(r.ch).filter((v) => num(v) > num(r.vs[i]) && num(v) <= num(r.vs[i - 1])).flatMap((v) => r.ch[v]) : [];
+  function draw() {
+    const w = D.filter((r) => waiting(r, 2).length).length; $('note').hidden = !shut; $('sum').textContent = w ? `${w} of ${D.length} parts have something ready to go live` : 'Live is up to date with staging';
+    $('grid').innerHTML = `<div class="hd">Part</div>${E.map((e) => `<div class="hd">${e}</div>`).join('')}` + D.map((r, ri) => `<div class="nm">${r.n}</div>${E.map((e, i) => { const n = waiting(r, i).length, b = busy === ri + '-' + i, stop = i === 1 && r.fail && r.vs[0] !== r.vs[1]; return `<div class="c${n && i === 2 ? ' ahead' : ''}"><span class="lab">${e}</span><button class="v" data-i="${ri}-${i}" aria-label="${r.n}, ${e}: ${r.vs[i]}, ${r.at[i]}"><b>${r.vs[i]}</b><small>${r.by}, ${r.at[i]}</small>${i === 0 && r.fail ? `<small class="bad">${r.fail}</small>` : ''}</button>${n ? `<button class="ui-btn ui-btn--sm" data-go="${ri}-${i}"${b ? ' aria-busy="true"' : ''}${shut && i === 2 || stop ? ` aria-disabled="true" data-ui-tip="${stop ? 'Tests have to pass first' : 'Closed until 4 January'}"` : ''} aria-label="Move ${r.n} ${r.vs[i - 1]} to ${e}">Move ${r.vs[i - 1]} here</button>` : ''}</div>`; }).join('')}`).join('');
+  }
+  const li = (a) => a.map(([m, b]) => `<li>${m}<small>${b}</small></li>`).join('');
+  $('grid').onclick = (e) => {
+    const g = e.target.closest('[data-go]'), v = e.target.closest('.v');
+    if (g) { const [ri, i] = g.dataset.go.split('-').map(Number), r = D[ri]; if (g.getAttribute('aria-disabled') === 'true') { ui.toast(i === 2 && shut ? 'Live is closed until Monday 4 January' : `${r.fail}. They have to pass first`, { kind: 'warn' }); return; } sel = [ri, i]; const c = waiting(r, i);
+      $('m-t').textContent = `Move ${r.n} ${r.vs[i - 1]} to ${E[i].toLowerCase()}?`; $('m-go').textContent = i === 2 ? `Put ${r.vs[1]} live` : 'Move to staging'; $('m-b').innerHTML = `<div><p class="ui-strong">${c.length === 1 ? '1 change' : c.length + ' changes'} since ${r.vs[i]}</p><ul class="ch">${li(c)}</ul></div><div class="ck"><p>${ui.icon('check-circle').replace('ui-icon', 'ui-icon g')}All tests pass on ${E[i - 1].toLowerCase()}</p><p>${ui.icon('check-circle').replace('ui-icon', 'ui-icon g')}The same package is used, nothing is built again</p></div>`; ui.open('move'); return; }
+    if (v) { const [ri, i] = v.dataset.i.split('-').map(Number), r = D[ri], c = waiting(r, i); $('i-t').textContent = `${r.n} on ${E[i].toLowerCase()}`; $('i-b').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Version</dt><dd class="ui-num">${r.vs[i]}</dd><dt>Since</dt><dd>${r.at[i]}</dd><dt>Moved by</dt><dd>${r.by}</dd></dl>${c.length ? `<div><p class="ui-strong">Waiting to come here</p><ul class="ch">${li(c)}</ul></div>` : ''}<div><p class="ui-strong">In this version</p><ul class="ch">${li(r.ch[r.vs[i]] || [])}</ul></div>`; ui.open('info'); }
+  };
+  $('move').addEventListener('close', () => { if ($('move').returnValue !== 'go') return; const [ri, i] = sel, r = D[ri], was = [r.vs[i], r.at[i]]; busy = ri + '-' + i; draw(); setTimeout(() => { busy = ''; r.vs[i] = r.vs[i - 1]; r.at[i] = '10:20 am'; draw(); $('grid').querySelector(`.v[data-i="${ri}-${i}"]`).focus(); ui.toast(`${r.n} ${r.vs[i]} is on ${E[i].toLowerCase()}`, { kind: 'good', ms: 10000, action: `Go back to ${was[0]}`, onAction() { [r.vs[i], r.at[i]] = was; draw(); } }); }, 1400); });
+  $('askb').onclick = () => { $('askb').className = 'ui-btn ui-btn--sm ui-btn--done'; $('askb').innerHTML = ui.icon('check', 'sm') + 'Asked'; $('askb').setAttribute('aria-disabled', 'true'); ui.toast('Imogen Kerr was asked'); };
+  document.addEventListener('ui:state', () => { D = base(); shut = ui.state === 'live-is-closed'; busy = ''; if (ui.state === 'all-the-same') D.forEach((r) => { delete r.fail; r.vs = r.vs.map(() => r.vs[2]); }); draw(); });
+</script>
+</body>
+</html>

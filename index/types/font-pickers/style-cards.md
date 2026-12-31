@@ -71,3 +71,4 @@ Cards two in a row at the top, the document below them. Letters at 40 px.
 - [Font pairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-pairs.md): Each card is a heading font and a text font that go together. One press sets both.
 - [Font menu with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers/font-menu.md): A menu where each name is written in its own font. Point at one to try it on your text.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Brand kit panel in an editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-panel.md) in Brand kits: Approved logos, colours and fonts beside the design; press one to use it.

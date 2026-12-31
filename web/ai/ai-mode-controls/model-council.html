@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model council: where the models disagree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box and the answers: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: flex; flex-direction: column; gap: 24px; max-width: 768px; margin: 0 auto; padding: 40px 24px 24px; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__in { display: block; box-sizing: border-box; width: 100%; min-height: 56px; max-height: 212px; margin: 0; padding: 2px 6px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+  .pb__start { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; } .pb__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .note { margin: 8px 0 0; padding-inline: 6px; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-bad { color: var(--bad); } .note:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply .ui-list { margin: 0; border-block: 1px solid var(--line); }
+  .reply .from, .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .reply ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .reply ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .doing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .ui-icon { color: var(--text-muted); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .room { padding: 20px 16px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  .room { max-width: 880px; gap: 24px; } .ask { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; } .verdict { margin: 4px 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); } .view { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 16px 20px; } .view:first-child { padding-left: 0; } .view + .view { border-left: 1px solid var(--line); } .view b { font-size: var(--fs-20); line-height: 28px; } .view p { margin: 0; } .view .words { margin-top: auto; padding-top: 6px; }
+  .agree { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .settle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); } .settle p { margin: 0; } .settle > div { flex: 1 1 300px; min-width: 0; }
+  @media (max-width: 640px) { .views { grid-template-columns: minmax(0, 1fr); } .view, .view:first-child { padding: 12px 0; } .view + .view { border-left: 0; border-top: 1px solid var(--line); } .verdict { font-size: var(--fs-20); line-height: 28px; } .settle { padding: 16px; } .settle .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><header><p class="ask" id="ask"></p><h1 class="verdict" id="verdict" aria-live="polite"></h1></header>
+  <section class="views" id="views" aria-label="What each model says"></section>
+  <div class="settle" id="settle"></div>
+  <section id="same"><h2>All three agree</h2><ul class="agree" id="agree"></ul></section></main>
+<dialog class="ui-dialog" id="full" aria-labelledby="full-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="full-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body reply" id="full-b"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers and invoices in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const LATE = [[HOTEL, 'INV-2042', 6415, 7], ['Marchetti Catering', 'INV-2031', 4290, 28], ['Okafor and Daughters', 'INV-2037', 1860.5, 19], ['Delacroix Interiors', 'INV-2033', 1145, 24], ['Bellbird Primary School', 'INV-2040', 932, 10], ['Banksia Dental Group', 'INV-2038', 640, 17]];
+const OWED = LATE.reduce((n, l) => n + l[2], 0), LONG = LATE.filter((l) => l[3] > 21).sort((a, b) => b[3] - a[3]);
+const rows = (list) => ({ rows: list.map(([who, no, sum, days]) => [who, `${no}, ${days} days late`, money(sum)]) });
+const NOTHING = ['I could not find that in your invoices or customers, so I would only be guessing. Ask about late invoices, or name a customer.'];
+const about = (q) => /late|overdue|chase|remind|owe|unpaid|invoice|paid|pay/i.test(q);
+
+/* An answer is a list of blocks: text with **strong** words, { rows }, { steps }, { links }, { from }, { act: [label, run, main] }. */
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.from ? `<p class="from">${esc(b.from)}</p>`
+  : b.steps ? `<ol>${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+  : b.links ? `<ul class="links">${b.links.map(([t, h]) => `<li><a class="ui-link" href="#source">${esc(t)}</a> <span class="ui-small ui-muted">${esc(h)}</span></li>`).join('')}</ul>`
+  : b.act ? `<div><button class="ui-btn${b.act[2] ? ' ui-btn--primary' : ''}" type="button" data-act>${esc(b.act[0])}</button></div>`
+  : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+function fill(el, blocks) {
+  el.insertAdjacentHTML('beforeend', blocks.map(block).join(''));
+  const acts = blocks.filter((b) => b.act); $$('[data-act]', el).slice(-acts.length || Infinity).forEach((b, i) => { b.onclick = () => acts[i].act[1](el, b); });
+}
+const toEnd = () => scrollTo({ top: document.documentElement.scrollHeight });
+/* The question, a waiting line, then the answer. stop() ends the waiting and says so. */
+function reply({ q, doing = 'Looking through your invoices', wait = 1100, blocks, now, done, also = '' }) {
+  const talk = $('#talk'); if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  const end = () => { el.innerHTML = ''; fill(el, blocks); done?.(el); };
+  if (now) { end(); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${esc(doing)}</span>${also}</p>`; ui.say(doing); toEnd();
+  const t = setTimeout(() => { end(); ui.say('The answer is ready'); toEnd(); }, wait);
+  return { el, stop() { clearTimeout(t); el.innerHTML = '<p class="from">You stopped it. Nothing was changed.</p>'; ui.say('Stopped'); done?.(null); } };
+}
+/* The box: grows with the text, Enter sends, Shift+Enter makes a line, Send turns into Stop while it works. */
+function promptBox({ label = 'Your message', placeholder = 'Ask about your invoices or customers', start = '', end = '', send, stop, typed }) {
+  const host = $('#dock'); host.innerHTML = `<form class="pb" novalidate><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><div class="pb__foot"><div class="pb__start">${start}</div><div class="pb__end">${end}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><p class="note" role="status"></p>`;
+  const form = $('.pb', host), input = $('.pb__in', host), btn = $('.pb__send', host), note = $('.note', host), touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = { form, input, busy: false, blocked: false,
+    draw() { input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${Math.min(212, input.scrollHeight)}px`; if (box.busy) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', !input.value.trim() || box.blocked); },
+    set(t) { input.value = t; box.draw(); }, focus() { setTimeout(() => input.focus({ preventScroll: true })); },
+    note(html, bad) { note.classList.toggle('is-bad', !!bad); if (note.innerHTML !== html) note.innerHTML = html; },
+    work(on) { box.busy = on; since = Date.now(); btn.classList.toggle('is-stop', on); btn.classList.toggle('ui-btn--primary', !on); btn.classList.toggle('ui-btn--icon', !on); btn.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); btn.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    go() { const q = input.value.trim(); if (box.busy) { if (Date.now() - since > 600) stop?.(); return; } if (!q || box.blocked) { input.focus(); return; } send(q); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat && !box.busy) box.go(); } else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+
+/* ---- this option ---- */
+/* Three invented models: seconds and price for a question of this size. */
+const MODELS = { finch: ['Finch', 'Small and quick', 1.4, .001], heron: ['Heron', 'For everyday work', 4.8, .006], osprey: ['Osprey', 'Slow and careful', 11.6, .041] };
+const Q = 'Which invoice should I chase first?';
+const SAYS = {
+  finch: ['**The Royal Hotel, $6,415.00.** It owes the most of all your late customers.', 'Call them today and ask for a payment date.'],
+  heron: ['**The Royal Hotel, then Marchetti Catering.** Together they owe $10,705.00, most of what is late.', rows(LATE.slice(0, 2)), 'Call the hotel first. Marchetti is 28 days late, so ask it for a date in writing.'],
+  osprey: ['**Marchetti Catering, although the Royal Hotel owes more.** The hotel is only 7 days late and has always paid within two weeks.', rows([LATE[1], LATE[0]]), 'Marchetti is 28 days late, has not answered two emails and ordered again last week. Hold that order until a date is agreed.'],
+};
+const MORE = [[/remind|write|draft|email/i, { finch: ['Hello, your invoice INV-2033 for $1,145.00 is overdue. Please pay as soon as possible.'], heron: ['Hello, invoice INV-2033 for $1,145.00 was due on 4 December. Could you tell us when to expect the payment? If it is on its way, please ignore this.'], osprey: ['Hello Camille, invoice INV-2033 for $1,145.00 was due on 4 December. On the 18th you wrote that you would pay in January. Does 8 January still suit you? I have attached the invoice again.'] }], [/much|total|sum|owe/i, { finch: [`**${money(OWED)}** in ${LATE.length} invoices.`], heron: [`**${money(OWED)}** in ${LATE.length} invoices. ${money(10705)} of it is from two customers.`], osprey: [`**${money(OWED)}** in ${LATE.length} invoices. ${money(5435)} is more than three weeks late, and that part is at risk.`] }]];
+const says = (m, q) => (MORE.find(([r]) => r.test(q))?.[1] ?? (about(q) || /first/i.test(q) ? SAYS : null))?.[m] ?? NOTHING;
+const secs = (n) => `${n.toFixed(1)} s`, cents = (n) => `$${n.toFixed(3)}`;
+const HARD = 'Should we give the Royal Hotel 30 more days to pay?', EASY = 'Should we send Marchetti Catering another email?';
+const VIEWS = {
+  split: { q: HARD, verdict: 'They do not agree: two say yes, one says no', v: { finch: ['Yes', 'It is a large customer and only 7 days late.', ['**Yes.** The Royal Hotel is your largest customer, and 7 days is not much. Thirty more days keeps it happy.']], heron: ['Yes, if it pays half now', 'You lower the risk and keep the customer.', ['**Yes, if it pays half now.** That is $3,207.50 today and the rest by 27 January.', 'Put the new date in writing, so both sides mean the same.']], osprey: ['No', 'It has asked for more time twice this year.', ['**No.** It asked for more time in April and in August, and paid later than agreed both times.', 'A third time teaches it that your dates are not meant. Offer to split the payment over two weeks instead.']] },
+    same: ['It owes $6,415.00, due on 21 December', 'A new date has to be in writing', 'Its next order can go out as planned'], settle: ['What they disagree about: does the hotel keep its word?', 'Its past payments would show it. Two of the models did not look.', 'Check past payments'] },
+  settled: { q: HARD, verdict: 'Now all three say: only if it pays half now', v: { finch: ['Yes, if it pays half now', 'Was “Yes” before it saw the payments.', ['**Yes, if it pays half now.** With two broken dates this year, a plain yes is too generous.']], heron: ['Yes, if it pays half now', 'Has not changed its answer.', ['**Yes, if it pays half now.** That is $3,207.50 today and the rest by 27 January.']], osprey: ['Yes, if it pays half now', 'Was “No”. Half now covers the risk.', ['**Yes, if it pays half now.** The hotel did pay in the end both times, so half now is enough security.']] },
+    same: ['It asked for more time in April and August, and paid 11 and 16 days after the agreed day', 'It owes $6,415.00: half is $3,207.50', 'A new date has to be in writing'], settle: ['Ready to send?', 'A message to the hotel: half now, the rest by 27 January.', 'Write the message'] },
+  agree: { q: EASY, verdict: 'All three say no: call instead', v: { finch: ['No, call', 'Two emails had no answer.', ['**No, call.** Two emails had no answer, so a third will not help.']], heron: ['No, call', 'It is 28 days late.', ['**No, call.** After four weeks a call gets a date sooner than an email.']], osprey: ['No, call', 'It ordered again last week.', ['**No, call.** It ordered again last week, so somebody there is reading messages. Ask about both in one call.']] },
+    same: ['It owes $4,290.00, 28 days late', 'It has not answered the emails of 8 and 17 December'], settle: null },
+};
+let view = 'split', in_ = [], timer; const names = Object.keys(MODELS);
+function draw() {
+  const d = VIEWS[view], all = in_.length === 3, lost = ui.state === 'one-missing'; $('#ask').textContent = d.q;
+  $('#verdict').textContent = lost ? 'Two answers: both say yes, one with a condition' : all ? d.verdict : `Asking three models: ${in_.length} of 3 ready`;
+  $('#views').innerHTML = names.map((m) => { const v = d.v[m]; return `<div class="view"><span class="from">${MODELS[m][0]}</span>${lost && m === 'osprey' ? `<b>No answer</b><p>It took too long, so it does not count.</p><button class="words" type="button" data-retry>Ask it again</button>` : in_.includes(m) ? `<b>${esc(v[0])}</b><p>${esc(v[1])}</p><button class="words" type="button" data-full="${m}" aria-label="Whole answer from ${MODELS[m][0]}">Whole answer</button>` : '<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Thinking</p>'}</div>`; }).join('');
+  const done = all && !lost; $('#same').hidden = !done; $('#agree').innerHTML = d.same.map((t) => `<li>${esc(t)}</li>`).join(''); const s = $('#settle'); s.hidden = !done || !d.settle; if (d.settle) s.innerHTML = `<div><p><b>${d.settle[0]}</b></p><p class="ui-muted">${d.settle[1]}</p></div><button class="ui-btn ui-btn--primary" type="button">${d.settle[2]}</button>`;
+}
+function run(to, list = names) { clearInterval(timer); view = to; in_ = names.filter((m) => !list.includes(m)); let i = 0; draw(); timer = setInterval(() => { in_.push(list[i++]); draw(); if (i === list.length) { clearInterval(timer); ui.settle($('#settle')); ui.say(VIEWS[view].verdict); } }, 1100); }
+$('#views').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('retry' in b.dataset) { ui.setState('default'); run('split', ['osprey']); return; } const m = b.dataset.full; $('#full-t').textContent = MODELS[m][0]; $('#full-b').innerHTML = VIEWS[view].v[m][2].map(block).join('') + `<p class="from">${secs(MODELS[m][2])} · ${cents(MODELS[m][3])}</p>`; ui.open('full', b); };
+$('#settle').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (view === 'split') { run('settled'); return; } $('#full-t').textContent = 'Message to the Royal Hotel'; $('#full-b').innerHTML = '<p>Hello, we can give you until 27 January for invoice INV-2042, if half of it, $3,207.50, is paid this week. Is that all right for you? Then we will confirm it in writing.</p><p class="from">Not sent yet. Copy it, or change it in your mail.</p><div><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="Hello, we can give you until 27 January for invoice INV-2042, if half of it, $3,207.50, is paid this week. Is that all right for you? Then we will confirm it in writing.">Copy message</button></div>'; ui.open('full', b); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); view = { settled: 'settled', 'all-agree': 'agree' }[s] ?? 'split'; in_ = [...names]; if (s === 'working') run('split'); else draw(); if (s === 'answer-open') setTimeout(() => $('[data-full="osprey"]').click(), 60); });
+</script>
+</body>
+</html>

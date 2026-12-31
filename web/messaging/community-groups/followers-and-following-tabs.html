@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Followers and following, in two tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn people: always on a light ground, in the theme's own colours */
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); }
+  .fm { display: block; width: 100%; height: 100%; font-family: var(--font-ui); }
+  .fm .skin { fill: var(--skin); } .fm .shade { fill: color-mix(in oklab, var(--night) 14%, var(--skin)); } .fm .hair { fill: var(--hair); } .fm .shirt { fill: var(--shirt); } .fm .collar { fill: color-mix(in oklab, var(--night) 20%, var(--shirt)); } .fm .ink { fill: var(--night); }
+  .fm .brow, .fm .nose, .fm .smile, .fm .glasses { fill: none; stroke: color-mix(in oklab, var(--night) 78%, var(--skin)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .fm .nose { stroke: color-mix(in oklab, var(--night) 30%, var(--skin)); } .fm .glasses { stroke: var(--night); } .fm .mouth { fill: color-mix(in oklab, var(--bad) 45%, var(--night)); }
+  .fm .sk1 { --skin: oklch(from var(--day) 0.87 0.05 62); } .fm .sk2 { --skin: oklch(from var(--day) 0.8 0.075 60); } .fm .sk3 { --skin: oklch(from var(--day) 0.68 0.1 55); } .fm .sk4 { --skin: oklch(from var(--day) 0.47 0.075 50); }
+  .fm .ht1 { --hair: oklch(from var(--day) 0.24 0.012 50); } .fm .ht2 { --hair: oklch(from var(--day) 0.4 0.07 45); } .fm .ht3 { --hair: oklch(from var(--day) 0.74 0.09 80); } .fm .ht4 { --hair: oklch(from var(--day) 0.72 0.01 80); }
+  .fm .sh1 { --shirt: color-mix(in oklab, var(--c1) 78%, var(--night)); } .fm .sh2 { --shirt: var(--c2); } .fm .sh3 { --shirt: var(--c3); } .fm .sh4 { --shirt: var(--c4); } .fm .sh5 { --shirt: color-mix(in oklab, var(--c5) 82%, var(--night)); } .fm .sh6 { --shirt: color-mix(in oklab, var(--c6) 80%, var(--night)); }
+  .fm .ground { fill: color-mix(in oklab, var(--_c) 22%, var(--day)); } .fm .disc { fill: color-mix(in oklab, var(--_c) 38%, var(--day)); }
+  .fm--1 { --_c: var(--c1); } .fm--2 { --_c: var(--c2); } .fm--3 { --_c: var(--c3); } .fm--4 { --_c: var(--c4); } .fm--5 { --_c: var(--c5); } .fm--6 { --_c: var(--c6); }
+  .pp { display: inline-block; flex: none; width: var(--pp, 40px); height: var(--pp, 40px); border-radius: 50%; overflow: hidden; }
+  body { background: var(--surface); }
+  main { max-width: 680px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; } main p { margin: 0; }
+  .sec { display: flex; align-items: baseline; gap: 8px; margin: var(--sp-6) 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; font-weight: 600; } .sec span { color: var(--text-muted); font-weight: 400; }
+  .people { margin: 0; padding: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 14px; min-height: 68px; border-bottom: 1px solid var(--line); } .people .ui-two { flex: 1; } .people .ui-two > span { font-size: 15px; line-height: 22px; font-weight: 500; } .people .ui-btn { flex: none; }
+  @media (max-width: 639px) { main { padding: var(--sp-5) 16px var(--sp-12); } .people li { gap: 12px; } }
+  .me { display: flex; align-items: center; gap: 16px; margin-bottom: var(--sp-5); }
+  .find { margin-top: var(--sp-5); }
+  .people .ui-btn { min-width: 112px; } .people .ui-btn[aria-pressed="true"] { background: none; color: var(--text-muted); } .people .ui-btn[aria-pressed="true"]:hover { background: var(--wash-1); }
+</style>
+</head>
+<body>
+<main>
+  <header class="me"><span id="me"></span><div class="ui-two"><h1>Hannah Cole</h1><small style="font-size:14px">Cole Homewares, Brunswick</small></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="People" id="tabs"><button class="ui-tab" role="tab" aria-controls="panel" data-value="ers">Followers <span class="ui-tab__n" id="n-ers"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="ing">Following <span class="ui-tab__n" id="n-ing"></span></button></div>
+  <section id="panel">
+    <div class="ui-control find" id="find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search this list" placeholder="Name or shop" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div id="list"></div>
+  </section>
+</main>
+<script>
+/* People, drawn. Look: skin 1-4, hair, hair colour 1-4, shirt 1-6. */
+const PEOPLE = {
+  hannah: ['Hannah Cole', 'Cole Homewares, Brunswick', { skin: 1, hair: 'bob', tone: 2, shirt: 6 }], priya: ['Priya Raghunathan', 'Pell and Rowe', { skin: 3, hair: 'long', tone: 1, shirt: 5 }],
+  malik: ['Malik Osei', 'Okafor and Daughters', { skin: 4, hair: 'short', tone: 1, shirt: 1, beard: true }], rosa: ['Rosa Lindqvist', 'Lindqvist Studio', { skin: 1, hair: 'bun', tone: 3, shirt: 2 }],
+  daniel: ['Daniel Moreau', 'Moreau Bakery', { skin: 2, hair: 'short', tone: 2, shirt: 3, glasses: true }], imogen: ['Imogen Kerr', 'Harrow Street', { skin: 2, hair: 'curls', tone: 1, shirt: 4 }],
+  wei: ['Wei Tan', 'Tan Stationery', { skin: 2, hair: 'side', tone: 1, shirt: 6, glasses: true }], samira: ['Samira Haddad', 'Haddad Spice Shop', { skin: 3, hair: 'bob', tone: 1, shirt: 2 }],
+  tom: ['Tom Whitlock', 'Whitlock Cycles', { skin: 1, hair: 'side', tone: 3, shirt: 1 }], grace: ['Grace Nguyen', 'Nguyen Florist', { skin: 2, hair: 'long', tone: 1, shirt: 4 }],
+  luca: ['Luca Ferrari', 'Ferrari Shoe Repairs', { skin: 2, hair: 'short', tone: 1, shirt: 5, beard: true }], aroha: ['Aroha Ngata', 'Harbour Bookshop', { skin: 3, hair: 'curls', tone: 1, shirt: 3 }],
+  ailsa: ['Ailsa McKinnon', 'McKinnon Wool', { skin: 1, hair: 'long', tone: 2, shirt: 1 }], ben: ['Ben Adeyemi', 'Adeyemi Tailoring', { skin: 4, hair: 'short', tone: 1, shirt: 4, glasses: true }],
+  elena: ['Elena Petrova', 'Petrova Ceramics', { skin: 1, hair: 'bun', tone: 4, shirt: 3, glasses: true }], jun: ['Jun Park', 'Park Street Coffee', { skin: 2, hair: 'side', tone: 1, shirt: 2 }],
+  max: ['Maximiliana Konstantinopoulou-Whitfield', 'The Little Corner Shop for Prints and Frames', { skin: 2, hair: 'curls', tone: 2, shirt: 5 }], zola: ['Zola Mbeki', 'Mbeki Hair and Beauty', { skin: 4, hair: 'bun', tone: 1, shirt: 6 }]
+};
+const HAIR = {
+  long: ['M112 214C96 96 142 66 200 66S304 96 288 214C292 276 300 312 306 350H94C100 312 108 276 112 214Z', 'M122 196C120 120 150 90 204 90C254 92 282 124 278 196C262 176 238 150 214 128C194 156 156 178 122 196Z'],
+  short: ['', 'M122 194C112 112 146 78 200 78S288 112 278 194C274 170 268 150 256 138C222 150 178 150 144 138C132 150 126 170 122 194Z'],
+  bun: ['M200 24a36 32 0 1 1 0 64a36 32 0 1 1 0-64Z', 'M121 200C112 112 148 80 200 80S288 112 279 200C268 158 246 134 200 132C154 134 132 158 121 200Z'],
+  bob: ['M108 262C92 110 138 68 200 68S308 110 292 262C288 284 262 288 252 272H148C138 288 112 284 108 262Z', 'M121 206C116 126 150 92 210 92C256 94 284 126 279 206C268 176 252 160 236 142C204 160 150 160 134 166C126 178 122 190 121 206Z'],
+  curls: ['M200 48c26-14 54 0 60 22c28 2 44 28 34 52c18 18 16 46-2 58c4 26-16 44-36 40H144c-20 4-40-14-36-40c-18-12-20-40-2-58c-10-24 6-50 34-52c6-22 34-36 60-22Z', 'M122 196c-4-18 2-30 12-38c-2-20 14-34 32-30c10-16 36-18 48-4c20-8 40 4 42 24c14 8 22 26 22 48c-8-14-18-22-32-24c-34 6-68 6-92-2c-14 4-26 12-32 26Z'],
+  side: ['', 'M121 192C108 116 142 76 206 76C262 76 292 116 279 192C276 172 270 158 262 148C222 152 178 142 160 118C150 140 130 160 121 192Z']
+};
+function person(i, mouth = 0, shut = false) {
+  const l = PEOPLE[i][2], [back, front] = HAIR[l.hair];
+  return `<g class="sk${l.skin} ht${l.tone} sh${l.shirt}">${back ? `<path class="hair" d="${back}"/>` : ''}
+<path class="shirt" d="M16 520C16 408 78 372 152 354L200 376L248 354C322 372 384 408 384 520Z"/><path class="skin" d="M166 272H234V350C234 372 166 372 166 350Z"/><path class="shade" d="M166 300C184 316 216 316 234 300V318C216 334 184 334 166 318Z"/>
+<path class="collar" d="M150 352L166 342C172 372 228 372 234 342L250 352C240 398 160 398 150 352Z"/>
+<circle class="skin" cx="121" cy="212" r="15"/><circle class="skin" cx="279" cy="212" r="15"/><path class="skin" d="M122 190C122 116 152 92 200 92S278 116 278 190C278 262 244 302 200 302S122 262 122 190Z"/>
+${l.beard ? '<path class="hair" d="M122 204C130 226 146 236 166 234C184 228 216 228 234 234C254 236 270 226 278 204C280 268 246 312 200 312S120 268 122 204Z"/>' : ''}
+<path class="brow" d="M154 176q14-9 30-2M216 174q16-7 30 2"/>${shut ? '<path class="brow" d="M160 200q9 5 18 0M222 200q9 5 18 0"/>' : '<circle class="ink" cx="169" cy="199" r="6"/><circle class="ink" cx="231" cy="199" r="6"/>'}
+<path class="nose" d="M201 204c4 12 8 20 2 24h-8"/>${mouth ? `<ellipse class="mouth" cx="200" cy="256" rx="${mouth === 2 ? 13 : 18}" ry="${mouth === 2 ? 11 : 6}"/>` : '<path class="smile" d="M178 253q22 15 44 0"/>'}
+<path class="hair" d="${front}"/>${l.glasses ? '<path class="glasses" d="M144 188h48v16a24 20 0 0 1-48 0ZM208 188h48v16a24 20 0 0 1-48 0ZM192 194q8-5 16 0"/>' : ''}</g>`;
+}
+const tint = (k) => 1 + Object.keys(PEOPLE).indexOf(k) % 6;
+const face = (k, size = 40) => `<span class="pp" style="--pp:${size}px"><svg class="fm fm--${tint(k)}" viewBox="40 34 320 320" aria-hidden="true"><rect class="ground" width="400" height="400"/>${person(k)}</svg></span>`;
+/* A picture of the people in a group: heads and shoulders side by side */
+const crowd = (keys, c, w = 640, h = 240) => { const s = h / 440, step = Math.min(w / (keys.length + .35), 400 * s * .95), x0 = (w - step * (keys.length - 1)) / 2; return `<svg class="fm fm--${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect class="ground" x="-600" width="${w + 1200}" height="${h}"/><circle class="disc" cx="${w * .5}" cy="${h * 1.05}" r="${h * .92}"/>${keys.map((k, i) => `<g transform="translate(${(x0 + i * step - 200 * s).toFixed(1)} ${(h * .06 + (i % 2) * h * .05).toFixed(1)}) scale(${s.toFixed(3)})">${person(k)}</g>`).join('')}</svg>`; };
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = (t) => ui.escape(t), num = (n) => n.toLocaleString('en-AU');
+const nm = (k) => PEOPLE[k][0], first = (k) => nm(k).split(' ')[0];
+/* newest follower first; "ago" only where it is new since the last visit */
+let ers = ['max', 'zola', 'luca', 'priya', 'malik', 'tom', 'grace', 'jun', 'samira', 'ben', 'elena', 'aroha', 'daniel'], NEW = { max: 'Today', zola: 'Yesterday', luca: 'Saturday' };
+let ing = ['priya', 'malik', 'grace', 'rosa', 'imogen', 'ailsa', 'wei', 'daniel', 'samira'];
+const on = new Set(ing); let tab = 'ers';
+$('#me').innerHTML = face('hannah', 64); $('#me').style.display = 'flex';
+const btn = (k) => { const f = on.has(k), back = ers.includes(k); const w = f ? 'Following' : back ? 'Follow back' : 'Follow'; return `<button class="ui-btn ${f ? 'ui-btn--ghost' : ''}" data-f="${k}" aria-pressed="${f}" aria-label="${w} ${esc(nm(k))}">${f ? '<i data-ui-icon="check sm"></i>' : ''}${w}</button>`; };
+const row = (k) => `<li>${face(k, 44)}<span class="ui-two"><span>${ui.mark(nm(k), $('#q').value)}</span><small>${esc(PEOPLE[k][1])}${tab === 'ing' && ers.includes(k) ? ', follows you' : ''}</small></span>${btn(k)}</li>`;
+const block = (t, ks) => ks.length ? `${t ? `<h2 class="sec">${t}</h2>` : ''}<ul class="people">${ks.map(row).join('')}</ul>` : '';
+function counts() { $('#n-ers').textContent = ers.length; $('#n-ing').textContent = on.size; }
+function draw() {
+  const q = $('#q').value.trim(), all = tab === 'ers' ? ers : ing, hit = all.filter((k) => ui.matches(`${nm(k)} ${PEOPLE[k][1]}`, q)); $('#find').hidden = !all.length; counts();
+  if (!all.length) $('#list').innerHTML = tab === 'ers' ? `<div class="ui-empty">${ui.art('people')}<h3>Nobody follows you yet</h3><p>People find you through what you write in groups.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-msg="Your groups open here">Go to your groups</button></div></div>` : `<div class="ui-empty">${ui.art('people')}<h3>You follow nobody yet</h3><p>Follow somebody and their posts come first on your home page.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-msg="Suggestions open here">Find people</button></div></div>`;
+  else if (!hit.length) $('#list').innerHTML = `<p class="ui-muted" style="padding:24px 0">Nobody here matches “${esc(q)}”.</p>`;
+  else if (tab === 'ers' && !q) { const n = hit.filter((k) => NEW[k]), rest = hit.filter((k) => !NEW[k]); $('#list').innerHTML = block(n.length ? 'New this week' : '', n) + block(n.length ? 'Earlier' : '', rest); }
+  else $('#list').innerHTML = block('', hit);
+}
+function flip(k) { on.has(k) ? on.delete(k) : on.add(k); if (on.has(k) && !ing.includes(k)) ing.unshift(k); counts(); const b = $(`[data-f="${k}"]`); if (b) { const had = b === document.activeElement; b.outerHTML = btn(k); if (had) $(`[data-f="${k}"]`).focus(); } }
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f, m = e.target.closest('[data-msg]'); if (m) ui.toast(m.dataset.msg); if (!f) return; flip(f); if (!on.has(f)) ui.toast(`You no longer follow ${first(f)}`, { action: 'Undo', onAction: () => flip(f) }); else ui.say(`You follow ${nm(f)}`); });
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; if (tab === 'ing') ing = ing.filter((k) => on.has(k)); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); });
+$('#q').oninput = draw;
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'following') $('#tabs [data-value=ing]').click(); if (ui.state === 'empty') { ers = []; ing = []; on.clear(); draw(); } }));
+draw();
+</script>
+</body>
+</html>

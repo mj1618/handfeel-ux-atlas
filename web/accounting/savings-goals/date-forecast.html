@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings goal with date forecast</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1.ui-title { font-size: var(--fs-24); line-height: 32px; } .ui-help:empty { display: none; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 760px; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; } .lead { margin-top: 6px; } .late { color: var(--warn); }
+  .ch { position: relative; margin: 0 0 24px; } .ch svg { display: block; width: 100%; height: 230px; overflow: visible; } .ch path { fill: none; vector-effect: non-scaling-stroke; } .ln { stroke: var(--text); stroke-width: 2.5; } .ah { stroke: var(--primary); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; } .gl { stroke: var(--line-field); stroke-width: 1; } .bl { stroke: var(--line-press); } .wish { stroke: var(--line-field); stroke-dasharray: 4 4; }
+  .ch span, .ch i { position: absolute; font-size: var(--fs-13); white-space: nowrap; font-style: normal; } .ch .dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--surface); } .ch .dot.is-end { background: var(--primary); } .ch .x { top: 100%; margin-top: 6px; color: var(--text-muted); } .ch .t { top: -24px; left: 0; color: var(--text-muted); }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); } .set .ui-range { width: 100%; } .amt { display: grid; gap: var(--sp-3); } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); min-height: 44px; } #save[hidden] + * { margin: 0; }
+  @media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr); } .big { font-size: 26px; line-height: 34px; } .ch svg { height: 180px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header><p class="ui-muted" id="nm"></p><h1 class="big" id="ans" aria-live="polite"></h1><p class="lead" id="sub"></p></header>
+<div class="ch" id="ch" role="img" style="margin-top:28px"></div>
+<div class="set"><div class="amt"><div class="ui-field"><label class="ui-label" for="a">Put aside each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" aria-describedby="a-e"></div><p class="ui-help" id="a-e"></p></div><input class="ui-range" type="range" id="r" min="50" max="900" step="10" aria-label="Put aside each month"></div>
+<div class="ui-field"><label class="ui-label" for="by">Or: be there by</label><div class="ui-control" data-ui-date id="byb"><input class="ui-input" id="by" data-min="2027-01-15"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">Choose a date and the amount follows.</p></div></div>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="save" hidden></button><button class="ui-btn" id="undo" hidden>Back to how it was</button><p class="ui-small ui-muted" id="note"></p></div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n).replace(/\.00$/, ''), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, wd = d => D.DAYS[d.getDay()].slice(0, 3);
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; if (text) input.focus(); };
+document.addEventListener('ui:open', e => setTimeout(() => { const i = e.target.querySelector?.('input[autofocus]'); if (i && i === document.activeElement) i.select(); }));
+let g = { n: 'Family holiday', goal: 4500, has: 2700, wish: '2027-07-01' }, now = 300, amt = 300; const PAST = [900, 1200, 1500, 1800, 2100, 2400, 2700], P0 = D.fromIso('2027-01-15');
+const reach = a => a > 0 ? Math.ceil((g.goal - g.has) / a - 1e-9) : Infinity, end = a => D.addMonths(P0, reach(a) - 1), payN = d => { let n = 0; while (D.addMonths(P0, n) <= d) n++; return n; };
+function chart() { const go = amt > 0 ? amt : 0, n = Math.min(reach(go), 60), back = PAST.length - 1, w = back + Math.max(n, payN(D.fromIso(g.wish)), 6) + 1, x = i => i / w * 100, top = g.goal * 1.06, y = s => 100 - s / top * 100, scale = g.has / 2700; let d = `M${x(back)} ${y(g.has)}`; for (let i = 1; i <= n; i++) d += `L${x(back + i)} ${y(Math.min(g.goal, g.has + go * i))}`;
+  const e = D.addMonths(P0, n - 1), wx = x(back + payN(D.fromIso(g.wish)) + .5); $('#ch').setAttribute('aria-label', `${m(g.has)} today` + (go ? `, ${m(g.goal)} on ${long(e)}` : ''));
+  $('#ch').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bl" d="M0 100H100"/><path class="gl" d="M0 ${y(g.goal)}H100"/><path class="wish" d="M${wx} ${y(g.goal)}V100"/><path class="ln" d="${PAST.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v * scale)).join('')}"/><path class="ah" d="${d}"/></svg><span class="t">Goal ${m(g.goal)}</span><i class="dot" style="left:${x(back)}%;top:${y(g.has)}%"></i><span style="left:${x(back)}%;top:${y(g.has)}%;margin:8px 0 0 8px"><b>${m(g.has)}</b> today</span>${reach(amt) <= 60 ? `<i class="dot is-end" style="left:${x(back + n)}%;top:${y(g.goal)}%"></i>` : ''}<span class="x" style="left:0">Jun 2026</span><span class="x" style="left:${wx}%;transform:translateX(${wx > 70 ? '-100%' : '-50%'})">You want it ${short(D.fromIso(g.wish))}</span>`; }
+function live(from) { const ok = amt > 0, e = ok && end(amt), w = D.fromIso(g.wish), late = ok && e > w; $('#nm').textContent = g.n; 
+  $('#ans').textContent = g.has >= g.goal ? 'You are there' : ok ? `You get there on ${long(e)}` : 'Not getting there yet';
+  $('#sub').innerHTML = g.has >= g.goal ? `${m(g.has)} saved. Nothing more is taken from your account.` : !ok ? 'Nothing goes in each month.' : late ? `<span class="late">Too late for ${long(w)}. You would have ${m(g.has + amt * payN(w))} of ${m(g.goal)} by then.</span>` : `In time for ${long(w)}, with ${reach(amt)} more payment${reach(amt) > 1 ? 's' : ''} of ${m(amt)}.`;
+  if (from !== 'a') $('#a').value = ok ? amt.toLocaleString('en-AU') : ''; if (from !== 'r') { $('#r').value = Math.min(900, amt || 50); } $('#r').setAttribute('aria-valuetext', `${m(amt || 0)}, there on ${ok ? long(e) : 'no date'}`); if (from !== 'by' && ok) $('#byb').uiSet?.(D.iso(e)); chart();
+  const ch = ok && amt !== now; $('#save').hidden = $('#undo').hidden = !ch; if (ch) $('#save').textContent = `Save ${m(amt)} a month`; $('#note').textContent = ch ? `Now ${m(now)} a month` : now ? `${m(now)} goes in on the 15th of each month` : 'Auto-save is off'; }
+$('#r').oninput = e => { amt = +e.target.value; wrong($('#a')); live('r'); };
+$('#a').oninput = e => { amt = num(e.target.value); wrong(e.target); live('a'); }; $('#a').onchange = () => { if (amt > 2418.6) wrong($('#a'), 'More than the $2,418.60 you have now'); else if (amt > 0) ui.write($('#a'), amt.toLocaleString('en-AU')); };
+$('#byb').addEventListener('ui:change', e => { if (e.detail.bad || !e.detail.value) return; amt = Math.ceil((g.goal - g.has) / payN(D.fromIso(e.detail.value))); live('by'); });
+$('#save').onclick = () => { if (!(amt > 0)) return wrong($('#a'), 'Write an amount, such as 200'); if (amt > 2418.6) return wrong($('#a'), 'More than the $2,418.60 you have now'); const was = now; now = amt; live(); $('#a').focus(); ui.toast(`${m(now)} goes in from 15 January`, { action: 'Undo', onAction() { now = amt = was; live(); } }); };
+$('#undo').onclick = () => { amt = now; wrong($('#a')); live(); $('#a').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'too-late') now = amt = 200; if (s === 'changed') amt = 450; if (s === 'nothing-goes-in') { now = 0; amt = NaN; } if (s === 'reached') { g.has = 4500; now = amt = 300; $('.set').hidden = true; $('.set').style.display = 'none'; } queueMicrotask(() => { live(); if (s === 'reached') $('#note').textContent = 'Auto-save stopped by itself.'; }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1068 @@
+{
+ "id": "error-tracking",
+ "name": "Error pages and deployments",
+ "section": "data-display",
+ "job": "See one fault, find what caused it, and get a good version live again.",
+ "summary": "One error as code, as a story or as a cause, and the versions that went live before and after it.",
+ "usefulness": 39,
+ "aka": [
+  "error tracking",
+  "error detail page",
+  "exception page",
+  "issue details",
+  "crash report",
+  "stack trace",
+  "breadcrumbs",
+  "root cause",
+  "deployments list",
+  "deploy history",
+  "builds list",
+  "releases",
+  "workflow runs",
+  "CI/CD pipeline",
+  "environments",
+  "deploy preview",
+  "rollback"
+ ],
+ "tags": [
+  "errors",
+  "debugging",
+  "deployment",
+  "releases",
+  "developers"
+ ],
+ "decide": [
+  {
+   "if": "Developers open one error to mend it",
+   "use": "stack-trace",
+   "because": "The failing line, its values and the change it came from are on the first screen."
+  },
+  {
+   "if": "The code looks right and nobody can repeat the fault",
+   "use": "breadcrumb-timeline",
+   "because": "The steps before it, and which of them everybody took, are the way to repeat it."
+  },
+  {
+   "if": "You can read the code and the errors with AI, and test a fix on a copy",
+   "use": "ai-root-cause",
+   "because": "People check a finished answer with its proof instead of looking for one."
+  },
+  {
+   "if": "One site or app goes live often, and somebody asks \"what is live?\"",
+   "use": "deployment-list",
+   "because": "The live version is on top with the way back beside it."
+  },
+  {
+   "if": "People who do not read code have to say yes to a change",
+   "use": "preview-per-change",
+   "because": "They look at the real page with the change and compare it with today."
+  },
+  {
+   "if": "Many checks run before a version goes live, some at the same time",
+   "use": "pipeline-graph",
+   "because": "It shows which step stopped it and what is waiting for that step."
+  },
+  {
+   "if": "Several parts move through test and staging to live",
+   "use": "environments",
+   "because": "One table says which version is where and what is ready to move on."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Question it answers",
+   "First thing you see",
+   "Clear to non-developers",
+   "What you do there",
+   "On a phone",
+   "Work to build"
+  ],
+  "rows": {
+   "stack-trace": [
+    "Which line broke?",
+    "The failing line of code",
+    "Low, except the numbers",
+    "Resolve, assign, mute",
+    "Good, code scrolls sideways",
+    "Medium: source maps"
+   ],
+   "deployment-list": [
+    "What is live now?",
+    "The live version, large",
+    "Good",
+    "Roll back, deploy again",
+    "Very good",
+    "Low"
+   ],
+   "breadcrumb-timeline": [
+    "What did they do before?",
+    "The steps, ending in red",
+    "Good",
+    "Copy steps to repeat",
+    "Very good",
+    "Medium: record without private data"
+   ],
+   "preview-per-change": [
+    "How will it look?",
+    "The changed page itself",
+    "Very good",
+    "Approve or send back",
+    "Good, one change at once",
+    "High: a copy per change"
+   ],
+   "pipeline-graph": [
+    "Where did it stop?",
+    "The red step",
+    "Medium",
+    "Run one step again, approve",
+    "Good, as a list",
+    "Medium"
+   ],
+   "ai-root-cause": [
+    "Why did it break?",
+    "The cause in one sentence",
+    "Very good",
+    "Open a pull request",
+    "Very good",
+    "High: AI and a test copy"
+   ],
+   "environments": [
+    "Which version is where?",
+    "The cells that differ",
+    "Good",
+    "Move a version on",
+    "Good, long with many parts",
+    "Medium"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Newest call first or last in the stack trace",
+  "A small chart of errors per hour beside the counts",
+  "Commit ids, branch names or version numbers as the name of a deployment",
+  "Tags as bars, as a table or as chips",
+  "A thumbnail of the page in each deployment row",
+  "A percentage rollout of the new version: see experiments-rollouts/staged-rollout",
+  "Steps of a pipeline as a plain list when nothing runs side by side",
+  "More environments than three: add columns, not another page"
+ ],
+ "pitfalls": [
+  "All frames of the stack trace open. Show your own code and fold what belongs to libraries.",
+  "Counting errors only. 118 errors from one retrying script and 43 customers who cannot pay need different answers.",
+  "Resolving for good. When the error returns it has to open again by itself and say so.",
+  "A rollback dialog that does not say what leaves the site and what stays, above all the data.",
+  "A failed deployment shown so loudly that people think the site is down. Say that the old version is still live.",
+  "An AI cause without proof, or with a made-up percentage. Say how many of the errors it explains and what was not checked.",
+  "Recording what people type. Keep names of buttons and addresses of pages, never field contents.",
+  "A preview link that anybody can open, or that finds its way into search engines.",
+  "A grey \"Promote\" button without a reason. Say which test fails or until when live is closed.",
+  "Rebuilding for each environment: then the version tested is not the version that goes live."
+ ],
+ "usedIn": [
+  "status-pages",
+  "alert-watch",
+  "app-builders"
+ ],
+ "goesWith": [
+  "log-explorers",
+  "code-blocks",
+  "alert-watch",
+  "code-reviews",
+  "change-history",
+  "experiments-rollouts"
+ ],
+ "sources": [
+  {
+   "title": "Issue Details",
+   "url": "https://docs.sentry.io/product/issues/issue-details/",
+   "publisher": "Sentry",
+   "howUsed": "Stack trace as the most important part, suspect commits with their author as the suggested assignee, first and last seen, tags. Basis for stack-trace.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Using Breadcrumbs",
+   "url": "https://docs.sentry.io/product/issues/issue-details/breadcrumbs/",
+   "publisher": "Sentry",
+   "howUsed": "The trail of events before an error, shown on the issue page. Basis for breadcrumb-timeline.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Seer",
+   "url": "https://docs.sentry.io/product/ai-in-sentry/seer/",
+   "publisher": "Sentry",
+   "howUsed": "Root cause analysis first, then a suggested fix, then a pull request. Basis for ai-root-cause.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deployments",
+   "url": "https://vercel.com/docs/deployments",
+   "publisher": "Vercel",
+   "howUsed": "Every push makes a deployment; the production branch goes live and other branches get a preview. Used for deployment-list and preview-per-change.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Performing an Instant Rollback",
+   "url": "https://vercel.com/docs/instant-rollback",
+   "publisher": "Vercel",
+   "howUsed": "Rollback from the live tile, a dialog that shows what you go back to, old settings and jobs come back too. Basis for the rollback in deployment-list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deployment actions",
+   "url": "https://docs.railway.com/deployments/deployment-actions",
+   "publisher": "Railway",
+   "howUsed": "Roll back, redeploy and more from a menu on each past deployment; versions past their keeping time cannot be restored.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Environments",
+   "url": "https://docs.gitlab.com/ci/environments/",
+   "publisher": "GitLab",
+   "howUsed": "What is deployed where, going back to an earlier version per environment, and one environment per change. Basis for environments.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CI/CD pipelines",
+   "url": "https://docs.gitlab.com/ci/pipelines/",
+   "publisher": "GitLab",
+   "howUsed": "Graph of jobs, manual jobs that wait for a person, retry of failed jobs. Basis for pipeline-graph.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Using the visualization graph",
+   "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-the-visualization-graph",
+   "publisher": "GitHub",
+   "howUsed": "A live graph of a run: status mark on each job, lines for what depends on what, press a job for its log.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Deploy Previews",
+   "url": "https://docs.netlify.com/site-deploys/deploy-previews/",
+   "publisher": "Netlify",
+   "howUsed": "A preview built for each pull request so a team can look and give feedback before it is live. Basis for preview-per-change.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "stack-trace",
+   "name": "Error page with stack trace",
+   "usefulness": 39,
+   "idea": "The failing line of code with its values, who was hit, and the change it came from.",
+   "bestFor": "Developers who mend errors in their own code. The version everybody expects.",
+   "avoidWhen": "The reader does not work with code, or the fault depends on what the person did before.",
+   "tradeoffs": {
+    "gains": [
+     "The broken line and the value that broke it are on the first screen",
+     "Names the change and its author, so the error reaches the right person",
+     "Stepping through examples shows whether it is always the same"
+    ],
+    "costs": [
+     "Needs source maps, or the code is unreadable",
+     "Says where, not how to repeat it",
+     "Means little to support or managers"
+    ]
+   },
+   "seenIn": [
+    "Sentry"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: kind and message of the error, below it the place in words (\"Checkout, when a customer presses Pay\")",
+     "Right of it: Assign, then Resolve as the main button with a small arrow for the other ways",
+     "Strip of four figures: customers stopped, times, first seen with version, last seen",
+     "Main column: \"Stack trace\", the example shown (customer, time, browser), arrows for older and newer, Copy",
+     "Frames in one box: function name, file and line. The first is open: five lines of code with the failing one tinted, then the values at that moment with the broken one in red",
+     "A button \"Show 4 calls inside libraries\" as last row",
+     "Side column: the change it probably came from with author and time, then what the failures share as three bars"
+    ],
+    "flow": [
+     "Read title and figures: how bad is it?",
+     "Look at the tinted line and the red value",
+     "Step through older examples to see if the value is the same",
+     "Press \"See the change\" and compare the lines",
+     "Assign it, or resolve it"
+    ],
+    "behaviour": [
+     "Own code is listed, library code is folded behind one button that says how many calls",
+     "The newest example is shown first; arrows stop at both ends and keep the open frames open",
+     "The suspect change is the last one that touched a line in the trace and went live before the first error",
+     "Customers are counted once each, times count every error",
+     "Resolve: now, when the next version is live, or mute until 100 customers",
+     "A resolved error opens again by itself when it comes back",
+     "Assigning tells the person by email and offers Undo for 6 seconds",
+     "Copy gives plain text with file and line for each own frame"
+    ],
+    "states": [
+     "default: open and unassigned",
+     "resolved: green note with who and when, the button becomes \"Open again\"",
+     "came-back: red note that says who resolved it, when, and with which version it returned",
+     "no-source-map: raw lines, a note why, and \"Upload source map\", which also repairs the errors already collected"
+    ],
+    "keyboard": [
+     "Tab: buttons, frames, code",
+     "Enter or Space on a frame: open or close",
+     "Arrow keys in the code: scroll sideways"
+    ],
+    "phone": "One column: title, buttons, figures two by two, stack trace, then the change and the shared facts. Code scrolls sideways inside its box, the page does not.",
+    "a11y": [
+     "Frames are real disclosure elements",
+     "The example shown is announced when it changes",
+     "The code box is a named region that takes the focus, so it can be scrolled by key",
+     "The broken value is red and also the only bold one"
+    ],
+    "copy": [
+     "Figures: \"Customers stopped\", not \"Users affected (24h)\"",
+     "Change: \"Malik Osei, live with 4.18 at 9:08 am, 6 minutes before the first error\"",
+     "Returned: \"It is back, 3 days after it was resolved\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Message, figures and first frame; assign and mute, no code reading"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist: \"43 customers cannot pay\", Assign to me or Mute"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The same trace as text, own frames bright, library frames counted in one line"
+    }
+   ],
+   "alternatives": [
+    "breadcrumb-timeline",
+    "ai-root-cause",
+    "log-explorers/grouped-errors"
+   ],
+   "states": [
+    "default",
+    "resolved",
+    "came-back",
+    "no-source-map"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/error-tracking/stack-trace.html",
+   "preview": "web/data-display/error-tracking/previews/stack-trace.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/stack-trace-phone.jpg"
+  },
+  {
+   "id": "deployment-list",
+   "name": "Deployment list with the live version on top",
+   "usefulness": 38,
+   "idea": "What is live now stands large on top with Roll back; every earlier version is below.",
+   "bestFor": "One site or app with a new version every few days or hours.",
+   "avoidWhen": "Many parts with their own versions, or several environments that matter equally.",
+   "tradeoffs": {
+    "gains": [
+     "\"What is live?\" is answered before reading",
+     "The way back is one press and one question away",
+     "A failed build cannot be mistaken for a broken site"
+    ],
+    "costs": [
+     "One thing at a time: ten services need ten pages",
+     "Does not show which check stopped a build"
+    ]
+   },
+   "seenIn": [
+    "Vercel",
+    "Railway"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Box on top: \"Live now\" with a green dot, version number at 32 px, what changed in one line, who and since when",
+     "Under it, only if there is one, a red line: new errors since this version and how many customers",
+     "Right: Open site, and \"Roll back to 4.17\" with the number in the button",
+     "A strip for work in progress between box and list",
+     "List: version, what changed, by, when, took, state, menu",
+     "Above the list: Live site / Previews / Failed, and a search field"
+    ],
+    "flow": [
+     "Look at the top: version, person, trouble",
+     "Press \"Roll back to 4.17\"",
+     "Read which changes leave the site, confirm",
+     "A few seconds later the box shows 4.17 and says who rolled back"
+    ],
+    "behaviour": [
+     "Newest first; the live row is tinted and carries the only green badge",
+     "Roll back is the filled button only when the live version brought new errors, else a plain one",
+     "The dialog names every version between now and the target, not only the target",
+     "A rollback puts the finished old package back and does not build again",
+     "After a rollback new versions do not go live by themselves until somebody allows it",
+     "Rolled back versions stay in the list with \"Rolled back\" and can be put live again",
+     "Versions past the keeping time say \"Too old to roll back to\"",
+     "Search looks in version, change and person within the chosen tab; / puts the cursor there"
+    ],
+    "states": [
+     "default: live version with a new error",
+     "deploying: a bar with step and time left; the live box does not change until it is done",
+     "last-one-failed: \"4.19 did not go live. 4.18 is still live.\", list on Failed",
+     "rolled-back: the box says from which version, by whom and that new ones wait",
+     "Nothing found: names what was searched and where"
+    ],
+    "keyboard": [
+     "/: search",
+     "Tab to a row menu, Enter to open, arrows inside",
+     "Escape: close dialog, the focus returns to the button"
+    ],
+    "phone": "The box fills the width with both buttons side by side. Rows become cards: version and change, person, time, state, menu.",
+    "a11y": [
+     "The live box is a polite live region, so a finished rollback is read out",
+     "Row menus are named \"More for 4.17\"",
+     "State is always a word, never only a colour"
+    ],
+    "copy": [
+     "Dialog: \"Roll back to 4.17?\" and \"Nobody is signed out. Orders and other data stay as they are.\"",
+     "Failed: \"A test failed: checkout with a gift card\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Live version and Roll back, for whoever is on call"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Live version, trouble yes or no, and Roll back with a second press"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A message per version in the team channel with Roll back in it"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A list command and a rollback command that prints what leaves"
+    }
+   ],
+   "alternatives": [
+    "environments",
+    "pipeline-graph",
+    "change-history/restore-previous-version",
+    "experiments-rollouts/staged-rollout"
+   ],
+   "states": [
+    "default",
+    "deploying",
+    "last-one-failed",
+    "rolled-back"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/error-tracking/deployment-list.html",
+   "preview": "web/data-display/error-tracking/previews/deployment-list.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/deployment-list-phone.jpg"
+  },
+  {
+   "id": "breadcrumb-timeline",
+   "name": "Breadcrumb timeline",
+   "usefulness": 35,
+   "idea": "Every click, page and request before the error, and how many people did the same.",
+   "bestFor": "Faults that nobody can repeat, and teams where support looks at errors too.",
+   "avoidWhen": "Background jobs and imports, where nobody clicked anything.",
+   "tradeoffs": {
+    "gains": [
+     "Shows the way to the fault, ready to copy",
+     "Counting who did each step separates cause from chance",
+     "Readable without knowing the code"
+    ],
+    "costs": [
+     "Only as good as what was recorded",
+     "Needs strict rules for private data",
+     "The broken line itself is one click away"
+    ]
+   },
+   "seenIn": [
+    "Sentry"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title in words: what stopped for the customer. Below it the technical message and the number of people",
+     "Main button: \"Copy steps to repeat it\"",
+     "Left: the newest customers who hit it, with time and device",
+     "Right: \"What happened before\", a switch \"All steps / Only what all 43 did\"",
+     "Timeline: seconds before the error, a mark for click, page or request, the step in words, and \"all 43\" or \"6 of 43\"",
+     "Last line in red: the error with its time"
+    ],
+    "flow": [
+     "Read the last three steps above the red line",
+     "Switch to \"Only what all 43 did\": chance steps go away",
+     "Open a step to see the request or the state that changed",
+     "Pick another customer to check",
+     "Copy the steps into a ticket"
+    ],
+    "behaviour": [
+     "Oldest on top, the error at the bottom, so it reads as a story",
+     "Times count back from the error: seconds under 5 minutes, then minutes",
+     "\"all 43\" is bold, other counts are quiet",
+     "A step opens in place and shows method, address, answer and duration",
+     "Copied steps are numbered, hold only shared clicks and pages, and leave requests out",
+     "Switch and open steps stay when another customer is chosen",
+     "The last 100 steps or 30 minutes are kept, whichever is less",
+     "Field contents are never recorded, only the name of the button or field"
+    ],
+    "states": [
+     "default: all steps of the newest customer",
+     "shared-steps: only what everybody did",
+     "nothing-recorded: says why (this visitor said no) and offers the next customer who has steps"
+    ],
+    "keyboard": [
+     "Tab: customers, switch, steps",
+     "Enter or Space on a step: open or close"
+    ],
+    "phone": "The customer list becomes a select above the timeline. The count stands under each step.",
+    "a11y": [
+     "An ordered list; each time ends with a hidden \"before\"",
+     "Steps are buttons with aria-expanded",
+     "The new timeline is announced after choosing a customer"
+    ],
+    "copy": [
+     "Steps are written as what the person did: \"Chose Pick up in shop\", not \"ui.click button.pickup\"",
+     "Counts: \"6 of 43\", not \"14%\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same line of steps, one customer at a time"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Beside a replay of the visit, step and picture move together"
+    },
+    {
+     "formFactor": "help desk",
+     "ref": "",
+     "how": "The last steps of the customer attached to their ticket"
+    }
+   ],
+   "alternatives": [
+    "stack-trace",
+    "ai-root-cause",
+    "log-explorers/request-log"
+   ],
+   "states": [
+    "default",
+    "shared-steps",
+    "nothing-recorded"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/error-tracking/breadcrumb-timeline.html",
+   "preview": "web/data-display/error-tracking/previews/breadcrumb-timeline.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/breadcrumb-timeline-phone.jpg"
+  },
+  {
+   "id": "ai-root-cause",
+   "name": "AI root cause with suggested fix",
+   "usefulness": 34,
+   "idea": "The cause in one sentence, a fix to review, and the proof it was checked against.",
+   "bestFor": "Teams with many errors and good tests, where a fix can be tried on a copy first.",
+   "avoidWhen": "No access to the code, or nobody who can judge the fix.",
+   "tradeoffs": {
+    "gains": [
+     "Starts with an answer instead of a search",
+     "Each claim can be opened and checked",
+     "Says what it did not look at"
+    ],
+    "costs": [
+     "Sounds sure even when it is wrong",
+     "Needs code, errors and a test copy in reach of an AI",
+     "People may stop reading the code themselves"
+    ]
+   },
+   "seenIn": [
+    "Sentry Seer"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The error message, small and grey",
+     "\"Likely cause, found by AI\" with how many errors it explains",
+     "The cause as one large sentence without code",
+     "Suggested fix as changed lines",
+     "\"Open a pull request\" and \"Not the cause\", below them: nothing goes live, and who is asked to review",
+     "\"Why it thinks so\": three claims with a tick that open to their proof, and one line for what was not checked"
+    ],
+    "flow": [
+     "Read the sentence",
+     "Look at the changed lines",
+     "Open a claim that you doubt",
+     "Open the pull request, or say why it is wrong",
+     "A wrong cause: write what you know, it looks again"
+    ],
+    "behaviour": [
+     "Certainty is a count (\"Fits all 118 errors\"), never a percentage",
+     "It counts as a clear cause only if it explains every error and a test fails before the fix and passes after",
+     "Else it shows the two best guesses with their counts and what would settle it",
+     "It never merges or deploys; a person reviews the pull request",
+     "The error stays open until the fix is live and an hour has passed without a new case",
+     "While it works it lists its steps and can be stopped",
+     "A note given with \"Not the cause\" is used in the next try"
+    ],
+    "states": [
+     "default: clear cause with fix",
+     "working: four steps with ticks, usual duration, Stop",
+     "not-sure: two guesses with counts, and what to record to find out",
+     "pull-request-open: number, who reviews, and a way to close it"
+    ],
+    "keyboard": [
+     "Tab: copy, buttons, claims",
+     "Enter or Space on a claim: open its proof"
+    ],
+    "phone": "The same single column. Changed lines scroll sideways in their box.",
+    "a11y": [
+     "The headline takes the focus when a new result appears",
+     "Claims are disclosure elements",
+     "Added and removed lines differ in background and are in reading order"
+    ],
+    "copy": [
+     "Cause: \"Pick-up orders have no address, but 4.18 asks for the postcode anyway.\"",
+     "Not checked: \"Pick-up orders paid with a gift card. There was none since 4.18.\"",
+     "Unsure: \"Two causes are possible, and neither explains all 118 errors.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The sentence, the count and \"Open a pull request\""
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "Posted under the alert, with the proof behind a link"
+    },
+    {
+     "formFactor": "code editor",
+     "ref": "",
+     "how": "The fix as a suggestion at the failing line"
+    }
+   ],
+   "alternatives": [
+    "stack-trace",
+    "breadcrumb-timeline",
+    "code-reviews",
+    "ai-permissions"
+   ],
+   "states": [
+    "default",
+    "working",
+    "not-sure",
+    "pull-request-open"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/error-tracking/ai-root-cause.html",
+   "preview": "web/data-display/error-tracking/previews/ai-root-cause.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/ai-root-cause-phone.jpg"
+  },
+  {
+   "id": "preview-per-change",
+   "name": "Preview for each change",
+   "usefulness": 33,
+   "idea": "Each change has its own working copy of the site. Look, compare with live, approve.",
+   "bestFor": "Websites, shops and apps where designers, writers or clients say yes before it goes live.",
+   "avoidWhen": "Changes that cannot be seen, such as background jobs, or data that must not be copied.",
+   "tradeoffs": {
+    "gains": [
+     "Anybody can judge the result, no code needed",
+     "Preview and live are one press apart",
+     "A wrong change is found before customers see it"
+    ],
+    "costs": [
+     "Every change needs its own running copy and test data",
+     "People look at the one page and miss the others"
+    ]
+   },
+   "seenIn": [
+    "Vercel",
+    "Netlify",
+    "GitLab"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: the open changes with title, person, time and state",
+     "Above the page: \"With the change / Live now\", \"Computer / Phone\", and \"Copy preview link\"",
+     "The page itself in a frame with its address and \"Open in a tab\"",
+     "Below: Approve, and \"Ask for a change\""
+    ],
+    "flow": [
+     "Pick a change",
+     "Look at the page. What is new has a pale tint",
+     "Press \"Live now\" to see it as it is today, and back",
+     "Approve, or write what should change"
+    ],
+    "behaviour": [
+     "Opens on the first change that waits for you",
+     "The preview opens on the page the change touches, not on the home page",
+     "Preview and live keep the same page and width when you switch",
+     "A new push builds again; the address stays the same",
+     "A build that is running opens by itself when it is done",
+     "Approving can be taken back until the change is live",
+     "Links work only for people in the company, and search engines are told to stay out",
+     "Unused previews are switched off after 14 days and can be built again"
+    ],
+    "states": [
+     "default: a preview to look at",
+     "building: about how long it takes; \"Live now\" still works",
+     "did-not-build: the reason in words, who was told, \"Build again\"",
+     "switched-off: why, and \"Switch it on again\""
+    ],
+    "keyboard": [
+     "Tab: changes, switches, frame, answer",
+     "Enter: choose a change, the focus stays on it"
+    ],
+    "phone": "The list becomes a select. The width switch goes away, because the page is already as wide as a phone.",
+    "a11y": [
+     "The chosen change has aria-current",
+     "Switches are groups of pressed buttons with names",
+     "The note field is focused when the dialog opens"
+    ],
+    "copy": [
+     "Buttons: \"Approve\", \"Ask for a change\"",
+     "State: \"To look at\", \"Building\", \"Did not build\", \"Approved\", \"Sent back\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The link opens the preview in the browser, with Approve in a small bar"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Preview fills the screen, changes in a side drawer"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A link and a picture in the team channel, with Approve under it"
+    }
+   ],
+   "alternatives": [
+    "draft-previews",
+    "code-reviews",
+    "approvals",
+    "environments"
+   ],
+   "states": [
+    "default",
+    "building",
+    "did-not-build",
+    "switched-off"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/error-tracking/preview-per-change.html",
+   "preview": "web/data-display/error-tracking/previews/preview-per-change.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/preview-per-change-phone.jpg"
+  },
+  {
+   "id": "pipeline-graph",
+   "name": "Pipeline graph",
+   "usefulness": 32,
+   "idea": "Steps from build to live as boxes joined by lines. The one that failed is red and open.",
+   "bestFor": "Runs with checks side by side, approvals, or steps that wait for others.",
+   "avoidWhen": "Four steps in a row: a plain list of steps says the same.",
+   "tradeoffs": {
+    "gains": [
+     "Shows at once where it stopped and what waits for it",
+     "Only the failed step runs again, not all of them",
+     "The place where a person has to say yes is visible"
+    ],
+    "costs": [
+     "One run at a time, no history",
+     "Beyond about 25 steps it needs groups or zoom"
+    ]
+   },
+   "seenIn": [
+    "GitHub Actions",
+    "GitLab"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title is the result: \"4.19 stopped: Checkout tests failed\"",
+     "Main button for what comes next: run the failed step again, approve, or stop",
+     "Graph from left to right: one column per stage, a box per step with mark, name and duration, lines to what depends on it",
+     "Under the graph the chosen step with its output"
+    ],
+    "flow": [
+     "See the red box",
+     "Read its output below, with the failing line marked",
+     "Press \"Run the failed step again\"",
+     "When all checks pass, it goes to staging and waits at Approve",
+     "Approve, and it goes live"
+    ],
+    "behaviour": [
+     "The failed step is chosen when the page opens; else the running one, else the one that waits for a person",
+     "Steps in one column run at the same time",
+     "A step starts when every step with a line to it has finished",
+     "Steps that have not started are dashed, so are the lines to them",
+     "Running again keeps the results of the steps that passed",
+     "Output shows the end first: the last lines and the failing one",
+     "Stop leaves the live site as it was"
+    ],
+    "states": [
+     "default: one step failed",
+     "running: a spinner in the box, the button is Stop",
+     "waits-for-approval: the box is outlined, the button is \"Approve and put live\"",
+     "live: all done, no button"
+    ],
+    "keyboard": [
+     "Tab: every step in order",
+     "Left, Right: stage before or after",
+     "Up, Down: step in the same stage",
+     "Enter: show its output"
+    ],
+    "phone": "The graph becomes a list from top to bottom. Steps that run side by side stand close together, stages are joined by a short line.",
+    "a11y": [
+     "Each box is a button whose text holds name and result",
+     "Lines are hidden from screen readers; a waiting step says which steps it waits for",
+     "The chosen step has aria-pressed"
+    ],
+    "copy": [
+     "\"Starts when Checkout tests has finished.\"",
+     "\"4.19 waits for your yes\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Vertical list of steps, with Approve at the thumb"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"4.19 waits for your yes\": Approve or Later"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Wall display of all runs, red ones first"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One line per step with a spinner, then the failing output"
+    }
+   ],
+   "alternatives": [
+    "log-explorers/step-log",
+    "automation-runs",
+    "approvals",
+    "deployment-list"
+   ],
+   "states": [
+    "default",
+    "running",
+    "waits-for-approval",
+    "live"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "error-tracking/environments",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/data-display/error-tracking/pipeline-graph.html",
+   "preview": "web/data-display/error-tracking/previews/pipeline-graph.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/pipeline-graph-phone.jpg"
+  },
+  {
+   "id": "environments",
+   "name": "Versions by environment",
+   "usefulness": 30,
+   "idea": "A table of parts by test, staging and live. Tinted cells have something ready to move.",
+   "bestFor": "Several services or apps that go through the same stages.",
+   "avoidWhen": "One app that goes straight to live.",
+   "tradeoffs": {
+    "gains": [
+     "Shows what is behind, across all parts, in one look",
+     "Moving a version on starts in the place where it will land",
+     "Tells why something may not move"
+    ],
+    "costs": [
+     "No history: you see now, not last week",
+     "Gets wide with more than five environments"
+    ]
+   },
+   "seenIn": [
+    "GitLab"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one sentence: \"2 of 4 parts have something ready to go live\"",
+     "Table: a row per part, columns Test, Staging, Live from left to right",
+     "Cell: version, person and time. If the column before is ahead: \"Move 4.19 here\"",
+     "A live cell that is behind has a pale tint",
+     "Notice above the table while live is closed"
+    ],
+    "flow": [
+     "Look for tinted cells",
+     "Press \"Move 4.19 here\" in the live column",
+     "Read the changes that come with it and that the tests pass",
+     "Confirm; the cell shows the new version and a message offers the way back"
+    ],
+    "behaviour": [
+     "Parts keep their order, so people learn where theirs is",
+     "The button stands in the target cell, never in the source",
+     "Every change between the two versions is listed, also from versions that were skipped",
+     "The same package moves on, nothing is built again",
+     "A version with failing tests cannot leave Test; the button is grey and says why when pressed",
+     "\"Go back to 4.18\" stays for 10 seconds, later from the version panel",
+     "Press a version for its panel: since when, by whom, what is in it, what waits"
+    ],
+    "states": [
+     "default: two parts ready, one held by its tests",
+     "live-is-closed: a notice with until when and by whom, live buttons grey, \"Ask for an exception\"",
+     "all-the-same: no buttons, \"Live is up to date with staging\"",
+     "Moving: a spinner in the button, the old version stays until it is done"
+    ],
+    "keyboard": [
+     "Tab: versions and buttons row by row",
+     "Enter on a version: open its panel",
+     "Escape: close, the focus returns"
+    ],
+    "phone": "A block per part with three lines: Test, Staging, Live. The button stands in its line.",
+    "a11y": [
+     "Version buttons read part, environment, version and time",
+     "Move buttons read what moves where",
+     "A grey button stays in the tab order and gives its reason"
+    ],
+    "copy": [
+     "\"Move Shop website 4.19 to live?\" and the button \"Put 4.19 live\"",
+     "\"Live is closed for changes until Monday 4 January\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A block per part, only those with something ready first"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The table on a wall, without buttons"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "\"What is on live?\" answered as a short list"
+    }
+   ],
+   "alternatives": [
+    "deployment-list",
+    "pipeline-graph",
+    "approvals"
+   ],
+   "states": [
+    "default",
+    "live-is-closed",
+    "all-the-same"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "error-tracking/preview-per-change",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/data-display/error-tracking/environments.html",
+   "preview": "web/data-display/error-tracking/previews/environments.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/error-tracking/previews/environments-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/data-display/error-tracking",
+ "doc": "index/types/error-tracking.md",
+ "devices": [],
+ "review": null
+}

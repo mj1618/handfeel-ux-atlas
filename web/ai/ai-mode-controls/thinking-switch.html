@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think longer switch in the prompt box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box and the answers: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: flex; flex-direction: column; gap: 24px; max-width: 768px; margin: 0 auto; padding: 40px 24px 24px; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__in { display: block; box-sizing: border-box; width: 100%; min-height: 56px; max-height: 212px; margin: 0; padding: 2px 6px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+  .pb__start { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; } .pb__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .note { margin: 8px 0 0; padding-inline: 6px; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-bad { color: var(--bad); } .note:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply .ui-list { margin: 0; border-block: 1px solid var(--line); }
+  .reply .from, .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .reply ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .reply ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .doing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .ui-icon { color: var(--text-muted); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .room { padding: 20px 16px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  #longer { border-radius: 99px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><div class="talk" id="talk" role="region" aria-label="Conversation"></div><div id="dock"></div></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers and invoices in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const LATE = [[HOTEL, 'INV-2042', 6415, 7], ['Marchetti Catering', 'INV-2031', 4290, 28], ['Okafor and Daughters', 'INV-2037', 1860.5, 19], ['Delacroix Interiors', 'INV-2033', 1145, 24], ['Bellbird Primary School', 'INV-2040', 932, 10], ['Banksia Dental Group', 'INV-2038', 640, 17]];
+const OWED = LATE.reduce((n, l) => n + l[2], 0), LONG = LATE.filter((l) => l[3] > 21).sort((a, b) => b[3] - a[3]);
+const rows = (list) => ({ rows: list.map(([who, no, sum, days]) => [who, `${no}, ${days} days late`, money(sum)]) });
+const NOTHING = ['I could not find that in your invoices or customers, so I would only be guessing. Ask about late invoices, or name a customer.'];
+const about = (q) => /late|overdue|chase|remind|owe|unpaid|invoice|paid|pay/i.test(q);
+
+/* An answer is a list of blocks: text with **strong** words, { rows }, { steps }, { links }, { from }, { act: [label, run, main] }. */
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.from ? `<p class="from">${esc(b.from)}</p>`
+  : b.steps ? `<ol>${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+  : b.links ? `<ul class="links">${b.links.map(([t, h]) => `<li><a class="ui-link" href="#source">${esc(t)}</a> <span class="ui-small ui-muted">${esc(h)}</span></li>`).join('')}</ul>`
+  : b.act ? `<div><button class="ui-btn${b.act[2] ? ' ui-btn--primary' : ''}" type="button" data-act>${esc(b.act[0])}</button></div>`
+  : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+function fill(el, blocks) {
+  el.insertAdjacentHTML('beforeend', blocks.map(block).join(''));
+  const acts = blocks.filter((b) => b.act); $$('[data-act]', el).slice(-acts.length || Infinity).forEach((b, i) => { b.onclick = () => acts[i].act[1](el, b); });
+}
+const toEnd = () => scrollTo({ top: document.documentElement.scrollHeight });
+/* The question, a waiting line, then the answer. stop() ends the waiting and says so. */
+function reply({ q, doing = 'Looking through your invoices', wait = 1100, blocks, now, done, also = '' }) {
+  const talk = $('#talk'); if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  const end = () => { el.innerHTML = ''; fill(el, blocks); done?.(el); };
+  if (now) { end(); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${esc(doing)}</span>${also}</p>`; ui.say(doing); toEnd();
+  const t = setTimeout(() => { end(); ui.say('The answer is ready'); toEnd(); }, wait);
+  return { el, stop() { clearTimeout(t); el.innerHTML = '<p class="from">You stopped it. Nothing was changed.</p>'; ui.say('Stopped'); done?.(null); } };
+}
+/* The box: grows with the text, Enter sends, Shift+Enter makes a line, Send turns into Stop while it works. */
+function promptBox({ label = 'Your message', placeholder = 'Ask about your invoices or customers', start = '', end = '', send, stop, typed }) {
+  const host = $('#dock'); host.innerHTML = `<form class="pb" novalidate><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><div class="pb__foot"><div class="pb__start">${start}</div><div class="pb__end">${end}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><p class="note" role="status"></p>`;
+  const form = $('.pb', host), input = $('.pb__in', host), btn = $('.pb__send', host), note = $('.note', host), touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = { form, input, busy: false, blocked: false,
+    draw() { input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${Math.min(212, input.scrollHeight)}px`; if (box.busy) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', !input.value.trim() || box.blocked); },
+    set(t) { input.value = t; box.draw(); }, focus() { setTimeout(() => input.focus({ preventScroll: true })); },
+    note(html, bad) { note.classList.toggle('is-bad', !!bad); if (note.innerHTML !== html) note.innerHTML = html; },
+    work(on) { box.busy = on; since = Date.now(); btn.classList.toggle('is-stop', on); btn.classList.toggle('ui-btn--primary', !on); btn.classList.toggle('ui-btn--icon', !on); btn.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); btn.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    go() { const q = input.value.trim(); if (box.busy) { if (Date.now() - since > 600) stop?.(); return; } if (!q || box.blocked) { input.focus(); return; } send(q); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat && !box.busy) box.go(); } else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+
+/* ---- this option ---- */
+const Q = 'Which invoice should I chase first?';
+/* The same question with more and more care. */
+const DEPTH = [
+  ['**The Royal Hotel, $6,415.00.** It owes the most.'],
+  ['**The Royal Hotel, $6,415.00.** It owes the most. Marchetti Catering comes next: less money, but late the longest.', rows(LATE.slice(0, 2))],
+  [`**Marchetti Catering first, then the Royal Hotel.** The hotel owes more, but it is only 7 days late and has always paid within two weeks. Marchetti is 28 days late and has not answered two emails.`, rows([LATE[1], LATE[0]]), { from: 'From your invoices, past payments and emails' }],
+  [`**Call Marchetti Catering today. Email the Royal Hotel on Thursday.** Marchetti is 28 days late, has not answered two emails, and ordered again last week. The hotel owes more, but has always paid within two weeks.`, rows([LATE[1], LATE[0], LATE[3]]), 'Hold Marchetti’s new order until a date is agreed. Delacroix Interiors is 24 days late, but told you on 18 December that it pays in January. The usual reminder is enough for the rest.', { from: `From ${LATE.length} late invoices, past payments, emails and open orders` }],
+];
+const depth = (q, n) => (/chase|late|overdue|first|owe|invoice|pay/i.test(q) ? DEPTH[n] : NOTHING);
+let on = false, run, early = false;
+const box = promptBox({ start: `<button class="ui-btn ui-btn--sm ui-btn--toggle" id="longer" type="button" aria-pressed="false">${icon('bulb', 'sm')}Think longer</button>`, stop: () => run?.stop(), send: (q) => { const long = on; box.set(''); flip(false); ask(q, long, q); } });
+function flip(v) { on = v; $('#longer').setAttribute('aria-pressed', v); box.note(v ? 'Takes about a minute. For this question only.' : ''); }
+$('#longer').onclick = () => { flip(!on); box.focus(); };
+function ask(q, long, show) {
+  box.work(true); early = false; const t0 = Date.now(); // the demo waits 5 seconds for a minute
+  run = reply({ q: show, doing: long ? 'Thinking longer, about a minute' : undefined, wait: long ? 5000 : 900, also: long ? '<button class="words" type="button" data-now>Answer now</button>' : '', blocks: depth(q, long ? 2 : 0), done(el) { box.work(false); if (el) foot(el, q, long, !early && Math.round((Date.now() - t0) / 1000 * 10.8)); } });
+  const now = $('[data-now]', run.el); if (now) now.onclick = () => { early = true; run.stop(); $('.from', run.el)?.remove(); run.el.remove(); box.work(true); run = reply({ doing: 'Answering with what it has', wait: 500, blocks: depth(q, 1), done(el) { box.work(false); if (el) foot(el, q, true); } }); };
+}
+function foot(el, q, long, secs) { $$('.again').forEach((b) => b.remove()); const p = document.createElement('p'); p.className = 'from'; p.innerHTML = long ? (secs ? `Thought for ${secs} seconds` : 'Answered early') : '<button class="words again" type="button">Think longer about this</button>'; el.append(p); const b = $('.again', p); if (b) b.onclick = () => { if (!box.busy) { b.remove(); ask(q, true); } }; }
+document.addEventListener('ui:state', () => {
+  const s = ui.state; run?.stop(); $('#talk').innerHTML = ''; box.work(false); flip(s === 'default'); box.set(/default|off/.test(s) ? Q : '');
+  if (s === 'thinking') ask(Q, true, Q); if (s === 'answered' || s === 'quick-answer') foot(reply({ q: Q, blocks: DEPTH[s === 'answered' ? 2 : 0], now: true }).el, Q, s === 'answered', 54);
+});
+</script>
+</body>
+</html>

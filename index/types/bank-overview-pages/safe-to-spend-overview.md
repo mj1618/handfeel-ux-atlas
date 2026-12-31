@@ -91,6 +91,7 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 - [Single account feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
+- Alternative to [Upcoming payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/upcoming-payments-list.md) in Scheduled payments and direct debits: Payments by date, with the day your money runs short marked. Press one to skip, move or stop it.
 
 ## Tested by agents, not by people
 

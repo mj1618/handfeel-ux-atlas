@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status updates rolled up: what the leads wrote this week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.up { display: grid; gap: var(--sp-8); }
+.sec > h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+.it { display: grid; gap: var(--sp-2); padding: var(--sp-5) 0; border-top: 1px solid var(--line); }
+.sec .it:first-of-type { border-top-color: var(--line-press); }
+.it h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.it__top { display: flex; flex-wrap: wrap; gap: 2px var(--sp-3); justify-content: space-between; align-items: baseline; }
+.it .say { font-size: var(--fs-16); line-height: 24px; }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+.dec { display: grid; gap: var(--sp-2); margin-top: var(--sp-2); padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.dec b { font-weight: var(--fw-strong); }
+.dec div { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.rep { display: flex; gap: var(--sp-2); align-items: flex-end; } .rep > .ui-field { flex: 1; min-width: 0; }
+.mine { padding-left: var(--sp-4); border-left: 1px solid var(--line-press); color: var(--text-muted); }
+.ok { list-style: none; margin: 0; padding: 0; } .ok li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 12px 0; border-top: 1px solid var(--line); }
+.ok li:first-child { border-top-color: var(--line-press); } .ok b { font-weight: var(--fw-medium); } .ok span { color: var(--text-muted); }
+@media (max-width: 640px) { .ok li { grid-template-columns: minmax(0, 1fr); } .dec .ui-btn { width: 100%; } .head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow pg">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy as report</button></header>
+  <div class="up" id="up"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s);
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`, money = n => ui.money(n).replace(/\.00$/, '');
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const who = p => `<span class="ui-person">${face(p)}<span>${PEOPLE[p][0]}</span></span>`;
+const HEALTH = { off: ['Off track', 'ui-badge--bad', 0], risk: ['At risk', 'ui-badge--warn', 1], none: ['No update', 'ui-badge--outline', 2], ok: ['On track', 'ui-badge--plain', 3] };
+const health = k => `<span class="ui-badge ${HEALTH[k][1]}">${HEALTH[k][0]}</span>`;
+const P = [
+  { id: 'booking', n: 'Booking site', c: 'Northside Dental Group', w: 'pr', s: 'off', start: '2026-10-05', due: '2027-02-26', was: '2027-01-29', done: 70, budget: 18600, spent: 15900, say: 'We waited four weeks for access to the clinic’s calendar. Booking works now, paying online does not.', ask: 'What do we launch first?', yes: ['Booking only, on 29 January', 'Everything, on 26 February'] },
+  { id: 'shop', n: 'Online shop', c: 'Okafor and Daughters', w: 'ik', s: 'off', start: '2026-09-14', due: '2027-02-12', was: '2027-01-22', done: 78, budget: 24000, spent: 22800, say: 'Importing 340 products took twice as long as planned. We will go over by about $5,200.', ask: 'Who pays the extra $5,200?', yes: ['We do', 'Ask the client for it'] },
+  { id: 'stock', n: 'Stock and delivery system for five shops', c: 'Harbour Bakery', w: 'mo', s: 'risk', start: '2026-11-02', due: '2027-03-31', done: 30, budget: 42000, spent: 14700, say: 'The scanners arrive on 18 January. If they are late again, the finish moves too.' },
+  { id: 'redesign', n: 'Website redesign', c: 'Bellbird Primary School', w: 'ik', s: 'risk', start: '2026-10-19', due: '2027-01-29', done: 70, budget: 16500, spent: 11200, say: 'The school still owes us photos of the new building. We need them by 11 January.' },
+  { id: 'brand', n: 'New brand and signs', c: 'Pell and Rowe Architects', w: 'rl', s: 'none', start: '2026-11-09', due: '2027-01-22', done: 50, budget: 12500, spent: 7900, last: '7 December', say: 'Two logo drafts are with the client.' },
+  { id: 'photos', n: 'Product photos', c: 'Okafor and Daughters', w: 'jw', s: 'ok', start: '2026-11-02', due: '2027-01-08', done: 90, budget: 4800, spent: 4200, say: 'Only the retouching of 12 photos is left.' },
+  { id: 'forms', n: 'Enrolment forms', c: 'Bellbird Primary School', w: 'jw', s: 'ok', start: '2026-11-23', due: '2027-01-15', done: 85, budget: 5200, spent: 4300, say: 'Parents have tested the form. Small fixes this week.' },
+  { id: 'letters', n: 'Patient letters', c: 'Northside Dental Group', w: 'am', s: 'ok', start: '2026-11-16', due: '2027-02-05', done: 60, budget: 7400, spent: 4100, say: 'Six of ten letters are approved.' },
+  { id: 'report', n: 'Annual report website', c: 'Western Suburbs Community Legal Centre', w: 'am', s: 'ok', start: '2026-11-30', due: '2027-02-26', done: 40, budget: 9800, spent: 3700, say: 'The design is approved. Writing starts on 4 January.' },
+  { id: 'app', n: 'Ordering app for cafes', c: 'Harbour Bakery', w: 'rl', s: 'ok', start: '2026-11-09', due: '2027-03-19', done: 35, budget: 28000, spent: 9200, say: 'The first cafe places real orders from 12 January.' },
+  { id: 'portal', n: 'Member portal', c: 'Western Suburbs Community Legal Centre', w: 'pr', s: 'ok', start: '2026-12-07', due: '2027-04-30', done: 15, budget: 36000, spent: 5100, say: 'Interviews are done. The first screens come on 20 January.' },
+  { id: 'care', n: 'Website care for a year', c: 'Pell and Rowe Architects', w: 'mo', s: 'ok', start: '2026-07-01', due: '2027-06-30', done: 50, budget: 6000, spent: 2900, say: 'All updates are in. Nothing open.' }];
+const proj = id => P.find(p => p.id === id);
+
+let L = P.map(p => ({ ...p }));
+if (state === 'all-on-track') L = L.map(p => ({ ...p, s: 'ok', ask: null, say: p.s === 'ok' ? p.say : 'Back on plan. Nothing needed from you.' }));
+if (state === 'updates-missing') L = L.map(p => ['photos', 'forms', 'report', 'app', 'stock'].includes(p.id) ? { ...p, s: 'none', last: '21 December', ask: null } : p);
+if (state === 'all-decided') { L[0].got = L[0].yes[0]; L[1].got = L[1].yes[1]; }
+let replying = null;
+const by = (p, x = '') => `<p class="by">${face(p.w)}<span>${PEOPLE[p.w][0]}, ${h(p.c)}${x}</span></p>`;
+const reply = p => p.reply ? `<p class="mine">You: ${h(p.reply)}</p>` : replying === p.id ? `<form class="rep" data-rep="${p.id}"><div class="ui-field"><label class="ui-label" for="r">Reply to ${first(p.w)}</label><input class="ui-input" id="r" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Send</button></form>` : '';
+const rb = p => p.reply || replying === p.id ? '' : `<button class="ui-btn ui-btn--sm" data-reply="${p.id}" data-k="r${p.id}">Reply</button>`;
+function item(p) {
+  return `<article class="it" data-p="${p.id}"><div class="it__top"><h3>${h(p.n)}</h3>${health(p.s)}</div><p class="say">${h(p.say)}</p>${by(p)}${p.ask ? `<div class="dec">${p.got ? `<div><span>${icon('check', 'sm')}</span><span><b>You decided:</b> ${h(p.got)}. ${first(p.w)} has been told.</span><button class="ui-btn ui-btn--sm" data-undo data-k="u${p.id}">Change</button></div>` : `<b>${h(p.ask)}</b><div>${p.yes.map((y, i) => `<button class="ui-btn" data-yes="${i}" data-k="y${p.id}${i}">${h(y)}</button>`).join('')}</div>`}</div>` : ''}${reply(p)}${rb(p) ? `<div>${rb(p)}</div>` : ''}</article>`;
+}
+function draw() {
+  const ask = L.filter(p => p.ask), risk = L.filter(p => !p.ask && (p.s === 'risk' || p.s === 'off')), none = L.filter(p => p.s === 'none'), ok = L.filter(p => p.s === 'ok'), open = ask.filter(p => !p.got).length;
+  $('#t').textContent = open ? `${open === 1 ? 'One project needs' : `${open} projects need`} a decision from you` : ask.length || risk.length ? 'Nothing is waiting for you' : none.length ? 'No bad news so far' : 'All projects are on track';
+  $('#sub').textContent = `Updates for the week to 28 December. ${none.length ? `${L.length - none.length} of ${L.length} are in.` : `All ${L.length} updates are in.`}`;
+  $('#up').innerHTML = [ask.length && `<section class="sec" aria-label="Decisions">${ask.map(item).join('')}</section>`,
+    risk.length && `<section class="sec"><h2>At risk</h2>${risk.map(item).join('')}</section>`,
+    none.length && `<section class="sec"><h2>No update this week</h2>${none.map(p => `<article class="it"><div class="it__top"><h3>${h(p.n)}</h3><button class="ui-btn ui-btn--sm ${p.asked ? 'ui-btn--done' : ''}" data-ask="${p.id}" data-k="a${p.id}" ${p.asked ? 'aria-disabled="true"' : ''}>${p.asked ? `${first(p.w)} has been asked` : `Ask ${first(p.w)}`}</button></div><p class="ui-muted">Last heard on ${p.last}: “${h(p.say)}”</p></article>`).join('')}</section>`,
+    ok.length && `<section class="sec"><h2>On track</h2><ul class="ok">${ok.map(p => `<li><b>${h(p.n)}</b><span>${h(p.say)}</span><span>${first(p.w)}</span></li>`).join('')}</ul></section>`].filter(Boolean).join('');
+}
+const find = e => L.find(p => p.id === e.target.closest('[data-p]').dataset.p);
+$('#up').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.yes) { const p = find(e); p.got = p.yes[+b.dataset.yes]; draw(); ui.settle($(`[data-p="${p.id}"]`)); $(`[data-k="u${p.id}"]`).focus({ preventScroll: true }); ui.say(`Decided: ${p.got}`); }
+  else if ('undo' in b.dataset) { const p = find(e); p.got = null; draw(); $(`[data-k="y${p.id}0"]`).focus({ preventScroll: true }); }
+  else if (b.dataset.ask && b.getAttribute('aria-disabled') !== 'true') { L.find(p => p.id === b.dataset.ask).asked = true; keep(draw); ui.say('Asked for an update'); }
+  else if (b.dataset.reply) { replying = b.dataset.reply; draw(); $('#r').focus(); }
+});
+$('#up').addEventListener('submit', e => { e.preventDefault(); const t = $('#r').value.trim(); if (!t) return $('#r').focus(); const p = L.find(p => p.id === e.target.dataset.rep); p.reply = t; replying = null; draw(); ui.toast(`Sent to ${PEOPLE[p.w][0]}`, { action: 'Undo', onAction() { p.reply = null; replying = p.id; draw(); $('#r').value = t; $('#r').focus(); } }); });
+$('#up').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.id === 'r') { const id = replying; replying = null; draw(); $(`[data-reply="${id}"]`).focus(); } });
+$('#copy').onclick = () => { const txt = L.slice().sort((a, b) => HEALTH[a.s][2] - HEALTH[b.s][2]).map(p => `${p.n} (${p.c}): ${HEALTH[p.s][0]}. ${p.s === 'none' ? '' : p.say}${p.got ? ` Decided: ${p.got}.` : ''}`.trim()).join('\n'); navigator.clipboard?.writeText(txt).then(() => ui.toast('Report copied, 12 projects'), () => ui.toast('Your browser did not allow copying', { kind: 'bad' })); };
+draw();
+</script>
+</body>
+</html>

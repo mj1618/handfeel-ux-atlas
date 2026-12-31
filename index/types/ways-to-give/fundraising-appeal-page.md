@@ -81,3 +81,5 @@ Title, picture, total and amounts, then the story. A bar with the total and "Giv
 - [Donation form with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
 - [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- Alternative to [Crowdfunding page with rewards](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/crowdfunding-page-with-rewards.md) in Fundraising pages: The story on the left, the total and the reward levels to choose from on the right.
+- Alternative to [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md) in Fundraising pages: One column: a big total with its bar, a Donate button, then the story and who gave.

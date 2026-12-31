@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients with their projects: who the work is for and what runs for them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .bar .ui-control { flex: 1 1 220px; max-width: 320px; }
+.cl { border-top: 1px solid var(--line-press); } .cl:last-child { border-bottom: 1px solid var(--line-press); }
+.cl__h { display: grid; grid-template-columns: 36px minmax(0, 1.5fr) minmax(0, 1.2fr) 120px 20px; gap: 0 var(--sp-4); align-items: center; width: 100%; min-height: 68px; padding: 10px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cl__h:hover { background: var(--wash-1); }
+.cl__h b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .cl small { font-size: var(--fs-13); color: var(--text-muted); }
+.cl__h > span { min-width: 0; } .cl__h .st small { display: block; } .cl__h .amt { text-align: right; } .cl__h .amt small { display: block; }
+.cl__h > .ui-icon { transition: transform var(--dur-1); } .is-open .cl__h > .ui-icon { transform: rotate(180deg); }
+.in { padding: 0 8px var(--sp-5) 60px; display: grid; gap: var(--sp-4); }
+.in ul { list-style: none; margin: 0; padding: 0; } .in li { border-top: 1px solid var(--line); }
+.in li a { display: grid; grid-template-columns: minmax(0, 1.5fr) 110px 110px minmax(0, 1fr); gap: 2px var(--sp-4); align-items: center; min-height: 44px; padding: 8px 0; color: inherit; text-decoration: none; } .in li a:hover b { text-decoration: underline; text-underline-offset: 3px; } .in li b { font-weight: var(--fw-medium); }
+.ft { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; }
+@media (max-width: 720px) { .cl__h { grid-template-columns: 36px minmax(0, 1fr) 20px; gap: 2px var(--sp-3); } .cl__h .st { grid-column: 2; } .cl__h .amt { display: none; } .cl__h > .ui-icon { grid-column: 3; grid-row: 1; } .in { padding-left: 8px; } .in li a { grid-template-columns: minmax(0, 1fr) auto; } .in li a > :last-child { display: none; } .in li a > :nth-child(3) { grid-row: 2; grid-column: 1; color: var(--text-muted); } .bar .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg" style="max-width: 1040px">
+  <header class="head"><div><h1>Clients</h1></div></header>
+  <div class="bar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a client or project" placeholder="Client or project" data-ui-key="/"></div><span class="ui-segment" role="group" aria-label="Which clients" id="seg"><button aria-pressed="true" data-value="open">With open projects</button><button aria-pressed="false" data-value="all">All clients</button></span></div>
+  <div id="cls"></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="newt"><button class="ui-sheet__grip" type="button"></button><form id="nf" class="ui-dialog__form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="newt"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="pn">Project name</label><input class="ui-input" id="pn" autocomplete="off" autofocus aria-describedby="pe"><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>Give the project a name</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="pw">Lead</label><span class="ui-select"><select id="pw"></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="pd">Finish</label><div class="ui-control" data-ui-date id="pdb"><input class="ui-input" id="pd" data-value="2027-03-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add project</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s);
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`, money = n => ui.money(n).replace(/\.00$/, '');
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const who = p => `<span class="ui-person">${face(p)}<span>${PEOPLE[p][0]}</span></span>`;
+const HEALTH = { off: ['Off track', 'ui-badge--bad', 0], risk: ['At risk', 'ui-badge--warn', 1], none: ['No update', 'ui-badge--outline', 2], ok: ['On track', 'ui-badge--plain', 3] };
+const health = k => `<span class="ui-badge ${HEALTH[k][1]}">${HEALTH[k][0]}</span>`;
+const P = [
+  { id: 'booking', n: 'Booking site', c: 'Northside Dental Group', w: 'pr', s: 'off', start: '2026-10-05', due: '2027-02-26', was: '2027-01-29', done: 70, budget: 18600, spent: 15900, say: 'We waited four weeks for access to the clinic’s calendar. Booking works now, paying online does not.', ask: 'What do we launch first?', yes: ['Booking only, on 29 January', 'Everything, on 26 February'] },
+  { id: 'shop', n: 'Online shop', c: 'Okafor and Daughters', w: 'ik', s: 'off', start: '2026-09-14', due: '2027-02-12', was: '2027-01-22', done: 78, budget: 24000, spent: 22800, say: 'Importing 340 products took twice as long as planned. We will go over by about $5,200.', ask: 'Who pays the extra $5,200?', yes: ['We do', 'Ask the client for it'] },
+  { id: 'stock', n: 'Stock and delivery system for five shops', c: 'Harbour Bakery', w: 'mo', s: 'risk', start: '2026-11-02', due: '2027-03-31', done: 30, budget: 42000, spent: 14700, say: 'The scanners arrive on 18 January. If they are late again, the finish moves too.' },
+  { id: 'redesign', n: 'Website redesign', c: 'Bellbird Primary School', w: 'ik', s: 'risk', start: '2026-10-19', due: '2027-01-29', done: 70, budget: 16500, spent: 11200, say: 'The school still owes us photos of the new building. We need them by 11 January.' },
+  { id: 'brand', n: 'New brand and signs', c: 'Pell and Rowe Architects', w: 'rl', s: 'none', start: '2026-11-09', due: '2027-01-22', done: 50, budget: 12500, spent: 7900, last: '7 December', say: 'Two logo drafts are with the client.' },
+  { id: 'photos', n: 'Product photos', c: 'Okafor and Daughters', w: 'jw', s: 'ok', start: '2026-11-02', due: '2027-01-08', done: 90, budget: 4800, spent: 4200, say: 'Only the retouching of 12 photos is left.' },
+  { id: 'forms', n: 'Enrolment forms', c: 'Bellbird Primary School', w: 'jw', s: 'ok', start: '2026-11-23', due: '2027-01-15', done: 85, budget: 5200, spent: 4300, say: 'Parents have tested the form. Small fixes this week.' },
+  { id: 'letters', n: 'Patient letters', c: 'Northside Dental Group', w: 'am', s: 'ok', start: '2026-11-16', due: '2027-02-05', done: 60, budget: 7400, spent: 4100, say: 'Six of ten letters are approved.' },
+  { id: 'report', n: 'Annual report website', c: 'Western Suburbs Community Legal Centre', w: 'am', s: 'ok', start: '2026-11-30', due: '2027-02-26', done: 40, budget: 9800, spent: 3700, say: 'The design is approved. Writing starts on 4 January.' },
+  { id: 'app', n: 'Ordering app for cafes', c: 'Harbour Bakery', w: 'rl', s: 'ok', start: '2026-11-09', due: '2027-03-19', done: 35, budget: 28000, spent: 9200, say: 'The first cafe places real orders from 12 January.' },
+  { id: 'portal', n: 'Member portal', c: 'Western Suburbs Community Legal Centre', w: 'pr', s: 'ok', start: '2026-12-07', due: '2027-04-30', done: 15, budget: 36000, spent: 5100, say: 'Interviews are done. The first screens come on 20 January.' },
+  { id: 'care', n: 'Website care for a year', c: 'Pell and Rowe Architects', w: 'mo', s: 'ok', start: '2026-07-01', due: '2027-06-30', done: 50, budget: 6000, spent: 2900, say: 'All updates are in. Nothing open.' }];
+const proj = id => P.find(p => p.id === id);
+
+const C = [['north', 'Northside Dental Group', 'Helen Tran', 'helen@northside.example'], ['okaf', 'Okafor and Daughters', 'Ngozi Okafor', 'ngozi@okafor.example'], ['harb', 'Harbour Bakery', 'Tom Brandis', 'tom@harbourbakery.example'], ['bell', 'Bellbird Primary School', 'Ruth Ellery', 'office@bellbird.example'], ['pell', 'Pell and Rowe Architects', 'Daniel Rowe', 'daniel@pellrowe.example'], ['west', 'Western Suburbs Community Legal Centre', 'Amira Haddad', 'amira@wsclc.example'], ['lind', 'Linden Park Physio', 'Sam Whitlock', 'sam@lindenpark.example', 'Website, finished in August 2026'], ['read', 'Reading Room Books', 'Edith Marsh', 'edith@readingroom.example', 'Online shop, finished in March 2026']].map(([id, n, who, mail, old]) => ({ id, n, who, mail, old }));
+let list = P.slice(), clients = state === 'empty' ? [] : C, open = new Set(['north']), all = state === 'nothing-open', q = state === 'nothing-found' ? 'harvest' : '', target = null;
+if (state === 'nothing-open') { open = new Set(['lind']); $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'all')); }
+$('#find').value = q; $('#pw').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<option value="${k}">${p[0]}</option>`).join('');
+const of = c => list.filter(p => p.c === c.n).sort((a, b) => HEALTH[a.s][2] - HEALTH[b.s][2] || (a.due < b.due ? -1 : 1));
+function draw() {
+  const l = clients.map(c => ({ c, p: of(c) })).filter(x => (all || q || x.p.length) && ui.matches(`${x.c.n} ${x.c.who} ${x.p.map(p => p.n).join(' ')}`, q)).sort((a, b) => !a.p.length - !b.p.length || (a.p.length ? HEALTH[a.p[0].s][2] - HEALTH[b.p[0].s][2] : 0) || a.c.n.localeCompare(b.c.n));
+  $('#cls').innerHTML = l.map(({ c, p }) => { const o = open.has(c.id), left = p.reduce((s, x) => s + Math.max(0, x.budget - x.spent), 0), bad = p.filter(x => x.s === 'off').length, risk = p.filter(x => x.s === 'risk').length, next = p.map(x => x.due).sort()[0];
+    const word = bad ? `<span class="is-bad">${bad} off track</span>` : risk ? `<span class="is-warn">${risk} at risk</span>` : '';
+    return `<section class="cl ${o ? 'is-open' : ''}" data-c="${c.id}"><button class="cl__h" data-o data-k="o${c.id}" aria-expanded="${o}"><span class="ui-avatar ui-avatar--square" aria-hidden="true">${c.n.split(' ').filter(w => w !== 'and').slice(0, 2).map(w => w[0]).join('')}</span><span><b>${ui.mark(c.n, q)}</b></span><span class="st">${p.length ? `${p.length} open ${p.length === 1 ? 'project' : 'projects'}${word ? ', ' + word : ''}<small>Next finish ${day(next)}</small>` : `<span class="ui-muted">Nothing open</span>`}</span><span class="amt num">${p.length ? `${money(left)}<small>work left</small>` : ''}</span>${icon('chevron-down', 'sm')}</button>
+    ${o ? `<div class="in">${p.length ? `<ul>${p.map(x => `<li><a href="#${x.id}"><b>${ui.mark(x.n, q)}</b>${health(x.s)}<span class="num">${day(x.due)}</span>${who(x.w)}</a></li>`).join('')}</ul>` : `<p class="ui-muted">Last project: ${h(c.old || 'none yet')}.</p>`}<div class="ft"><button class="ui-btn ui-btn--sm" data-new data-k="n${c.id}">New project</button><span class="ui-small ui-muted">${h(c.who)}, <a class="ui-link" href="mailto:${c.mail}">${c.mail}</a></span></div></div>` : ''}</section>`; }).join('');
+  $('#none').hidden = !!l.length; $('#bar').hidden = !clients.length;
+  if (!l.length) $('#none').innerHTML = clients.length ? `<h3>No client or project matches “${h(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear the search</button></div>` : `${ui.art('people')}<h3>No clients yet</h3><p>Add a client first. Their projects then stand under their name.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Add a client</button></div>`;
+}
+$('#cls').addEventListener('click', e => { const s = e.target.closest('[data-c]'); if (!s) return; const id = s.dataset.c;
+  if (e.target.closest('[data-o]')) { open.has(id) ? open.delete(id) : open.add(id); keep(draw); }
+  else if (e.target.closest('[data-new]')) { target = clients.find(c => c.id === id); $('#newt').textContent = `New project for ${target.n}`; $('#pn').value = ''; bad(false); ui.open('new'); }
+  else if (e.target.closest('li a')) { e.preventDefault(); ui.toast(`${e.target.closest('li a').querySelector('b').textContent} would open here`); } });
+$('#none').addEventListener('click', e => { if (e.target.closest('[data-clear]')) { q = $('#find').value = ''; draw(); $('#find').focus(); } else if (e.target.closest('[data-add]')) ui.toast('The form for a new client would open here'); });
+const bad = b => { $('#pe').hidden = !b; b ? $('#pn').setAttribute('aria-invalid', 'true') : $('#pn').removeAttribute('aria-invalid'); };
+$('#pn').addEventListener('input', () => bad(false));
+$('#nf').addEventListener('submit', e => { e.preventDefault(); const n = $('#pn').value.trim(); if (!n) { bad(true); return $('#pn').focus(); } const due = $('#pdb').uiValue; if (!due) return $('#pd').focus();
+  const p = { id: 'n' + Date.now(), n, c: target.n, w: $('#pw').value, s: 'ok', due, done: 0, budget: 0, spent: 0 }; list = [...list, p]; ui.close('new'); draw(); ui.toast(`${n} added for ${target.n}`, { action: 'Undo', onAction() { list = list.filter(x => x !== p); draw(); } }); });
+$('#seg').addEventListener('ui:change', e => { all = e.detail.value === 'all'; draw(); });
+$('#find').addEventListener('input', e => { q = e.target.value.trim(); draw(); });
+draw();
+</script>
+</body>
+</html>

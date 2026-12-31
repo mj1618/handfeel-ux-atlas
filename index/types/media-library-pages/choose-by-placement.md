@@ -112,6 +112,7 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 - [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
 - Alternative to [Product editor with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
+- Alternative to [Logo download](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/logo-download.md) in Brand kits: Say where the logo goes and what is behind it, and get the one right file.
 
 ## Tested by agents, not by people
 

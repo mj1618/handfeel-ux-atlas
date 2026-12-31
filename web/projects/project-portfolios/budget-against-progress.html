@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget against progress: which projects will cost more than planned</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.head h1 { max-width: 24ch; } .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 20px; height: 10px; border-radius: 2px; background: var(--line-field); } .sw--over { background: var(--bad); } .sw--tick { width: 3px; height: 18px; background: var(--text); }
+.grp > h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+.row { border-top: 1px solid var(--line); } .row:last-child { border-bottom: 1px solid var(--line); }
+.row__h { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 176px 20px; gap: 6px var(--sp-5); align-items: center; width: 100%; min-height: 64px; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row__h:hover { background: var(--wash-1); }
+.row__h b { font-weight: var(--fw-strong); } .row__h small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .row__h > .ui-icon { transition: transform var(--dur-1); } .is-open .row__h > .ui-icon { transform: rotate(180deg); } .end { text-align: right; }
+.track { position: relative; display: block; height: 12px; border-radius: 3px; background: var(--surface-2); } .track i { position: absolute; top: 0; bottom: 0; } .track .m { left: 0; background: var(--line-field); border-radius: 3px 0 0 3px; } .track .x { background: var(--bad); border-radius: 0 3px 3px 0; } .track .w { top: -5px; bottom: -5px; width: 3px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+.set { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)) auto; gap: var(--sp-4) var(--sp-6); align-items: end; padding: var(--sp-2) 4px var(--sp-6); } .set p { grid-column: 1 / -1; } .set .ui-btn { justify-self: start; }
+@media (max-width: 720px) { .row__h { grid-template-columns: minmax(0, 1fr) auto; } .track { grid-column: 1 / -1; grid-row: 2; margin: 6px 0; } .row__h > .ui-icon { display: none; } .set { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg" style="max-width: 1080px">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+  <ul class="key" aria-label="How to read the bars"><li><span class="sw"></span>Budget spent</li><li><span class="sw sw--tick"></span>Work done</li><li><span class="sw sw--over"></span>Spending ahead of the work</li></ul>
+  <div class="ui-stack ui-stack--lg" id="g"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s);
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`, money = n => ui.money(n).replace(/\.00$/, '');
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const who = p => `<span class="ui-person">${face(p)}<span>${PEOPLE[p][0]}</span></span>`;
+const HEALTH = { off: ['Off track', 'ui-badge--bad', 0], risk: ['At risk', 'ui-badge--warn', 1], none: ['No update', 'ui-badge--outline', 2], ok: ['On track', 'ui-badge--plain', 3] };
+const health = k => `<span class="ui-badge ${HEALTH[k][1]}">${HEALTH[k][0]}</span>`;
+const P = [
+  { id: 'booking', n: 'Booking site', c: 'Northside Dental Group', w: 'pr', s: 'off', start: '2026-10-05', due: '2027-02-26', was: '2027-01-29', done: 70, budget: 18600, spent: 15900, say: 'We waited four weeks for access to the clinic’s calendar. Booking works now, paying online does not.', ask: 'What do we launch first?', yes: ['Booking only, on 29 January', 'Everything, on 26 February'] },
+  { id: 'shop', n: 'Online shop', c: 'Okafor and Daughters', w: 'ik', s: 'off', start: '2026-09-14', due: '2027-02-12', was: '2027-01-22', done: 78, budget: 24000, spent: 22800, say: 'Importing 340 products took twice as long as planned. We will go over by about $5,200.', ask: 'Who pays the extra $5,200?', yes: ['We do', 'Ask the client for it'] },
+  { id: 'stock', n: 'Stock and delivery system for five shops', c: 'Harbour Bakery', w: 'mo', s: 'risk', start: '2026-11-02', due: '2027-03-31', done: 30, budget: 42000, spent: 14700, say: 'The scanners arrive on 18 January. If they are late again, the finish moves too.' },
+  { id: 'redesign', n: 'Website redesign', c: 'Bellbird Primary School', w: 'ik', s: 'risk', start: '2026-10-19', due: '2027-01-29', done: 70, budget: 16500, spent: 11200, say: 'The school still owes us photos of the new building. We need them by 11 January.' },
+  { id: 'brand', n: 'New brand and signs', c: 'Pell and Rowe Architects', w: 'rl', s: 'none', start: '2026-11-09', due: '2027-01-22', done: 50, budget: 12500, spent: 7900, last: '7 December', say: 'Two logo drafts are with the client.' },
+  { id: 'photos', n: 'Product photos', c: 'Okafor and Daughters', w: 'jw', s: 'ok', start: '2026-11-02', due: '2027-01-08', done: 90, budget: 4800, spent: 4200, say: 'Only the retouching of 12 photos is left.' },
+  { id: 'forms', n: 'Enrolment forms', c: 'Bellbird Primary School', w: 'jw', s: 'ok', start: '2026-11-23', due: '2027-01-15', done: 85, budget: 5200, spent: 4300, say: 'Parents have tested the form. Small fixes this week.' },
+  { id: 'letters', n: 'Patient letters', c: 'Northside Dental Group', w: 'am', s: 'ok', start: '2026-11-16', due: '2027-02-05', done: 60, budget: 7400, spent: 4100, say: 'Six of ten letters are approved.' },
+  { id: 'report', n: 'Annual report website', c: 'Western Suburbs Community Legal Centre', w: 'am', s: 'ok', start: '2026-11-30', due: '2027-02-26', done: 40, budget: 9800, spent: 3700, say: 'The design is approved. Writing starts on 4 January.' },
+  { id: 'app', n: 'Ordering app for cafes', c: 'Harbour Bakery', w: 'rl', s: 'ok', start: '2026-11-09', due: '2027-03-19', done: 35, budget: 28000, spent: 9200, say: 'The first cafe places real orders from 12 January.' },
+  { id: 'portal', n: 'Member portal', c: 'Western Suburbs Community Legal Centre', w: 'pr', s: 'ok', start: '2026-12-07', due: '2027-04-30', done: 15, budget: 36000, spent: 5100, say: 'Interviews are done. The first screens come on 20 January.' },
+  { id: 'care', n: 'Website care for a year', c: 'Pell and Rowe Architects', w: 'mo', s: 'ok', start: '2026-07-01', due: '2027-06-30', done: 50, budget: 6000, spent: 2900, say: 'All updates are in. Nothing open.' }];
+const proj = id => P.find(p => p.id === id);
+
+let L = P.map(p => ({ ...p })), open = state === 'project-open' ? 'booking' : null;
+if (state === 'all-within-budget') L.forEach(p => { p.spent = Math.round(Math.min(p.spent, p.budget * p.done / 100 * .97) / 100) * 100; });
+// what it will cost if the rest goes like the work so far; below 20% done nobody can say
+const end = p => p.done < 20 ? null : Math.round(p.spent / (p.done / 100) / 100) * 100, over = p => end(p) === null ? 0 : end(p) - p.budget;
+const says = p => { const o = over(p); return end(p) === null ? ['Too early to say', 'under 20% done', ''] : o > 0 ? [`${money(o)} over`, `about ${money(end(p))} in the end`, 'is-bad'] : [o ? `${money(-o)} under` : 'On budget', `about ${money(end(p))} in the end`, '']; };
+const bar = p => { const s = Math.min(100, p.spent / p.budget * 100), m = Math.min(s, p.done); return `<i class="m" style="width:${m}%"></i>${s > p.done ? `<i class="x" style="left:${m}%;width:${s - m}%"></i>` : ''}<i class="w" style="left:${p.done}%"></i>`; };
+const fill = (r, p) => { const t = says(p); $('.track', r).innerHTML = bar(p); $('.track', r).setAttribute('aria-label', `${Math.round(p.spent / p.budget * 100)}% of the budget spent, ${p.done}% of the work done`); $('.end', r).innerHTML = `<b class="num ${t[2]}">${t[0]}</b><small>${t[1]}</small>`; };
+function head() { const o = L.filter(p => over(p) > 0); $('#t').textContent = o.length ? `${o.length} ${o.length === 1 ? 'project is' : 'projects are'} heading over budget` : 'No project is heading over budget'; $('#sub').textContent = o.length ? `Together about ${money(o.reduce((s, p) => s + over(p), 0))} more than planned, if they go on like this.` : 'All projects have done at least as much work as they have spent.'; }
+function draw() {
+  head(); const o = L.filter(p => over(p) > 0).sort((a, b) => over(b) - over(a)), r = L.filter(p => over(p) <= 0).sort((a, b) => (end(a) === null) - (end(b) === null) || over(b) - over(a));
+  const row = p => `<section class="row ${open === p.id ? 'is-open' : ''}" data-p="${p.id}"><button class="row__h" data-k="${p.id}" aria-expanded="${open === p.id}"><span><b>${h(p.n)}</b><small>${h(p.c)}</small></span><span class="track" role="img"></span><span class="end"></span>${icon('chevron-down', 'sm')}</button>${open === p.id ? `<form class="set"><p>${first(p.w)} has spent <b class="num">${money(p.spent)}</b> of <b class="num" data-bud>${money(p.budget)}</b>. Correct the figures and see the forecast change.</p><div class="ui-field"><label class="ui-label" for="wd">Work done <output for="wd" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="wd" min="0" max="100" step="5" value="${p.done}"></div><div class="ui-field"><label class="ui-label" for="bu">Budget</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="bu" inputmode="numeric" value="${p.budget.toLocaleString('en-AU')}"></div></div><button class="ui-btn ui-btn--lg">Save</button></form>` : ''}</section>`;
+  $('#g').innerHTML = (o.length ? `<section class="grp" aria-label="Heading over budget">${o.map(row).join('')}</section>` : '') + `<section class="grp"><h2>Within budget</h2>${r.map(row).join('')}</section>`;
+  $$('.row').forEach(x => fill(x, L.find(p => p.id === x.dataset.p)));
+}
+const read = t => { const n = +t.replace(/[\s,$]/g, ''); return n > 0 ? n : null; };
+const draft = () => { const p = L.find(p => p.id === open); return { ...p, done: +$('#wd').value, budget: read($('#bu').value) || p.budget }; };
+$('#g').addEventListener('click', e => { const b = e.target.closest('.row__h'); if (b) { const id = b.closest('.row').dataset.p; open = open === id ? null : id; keep(draw); } });
+$('#g').addEventListener('input', () => { fill($('.row.is-open'), draft()); });
+$('#g').addEventListener('submit', e => { e.preventDefault(); if (!read($('#bu').value)) { $('#bu').setAttribute('aria-invalid', 'true'); return $('#bu').focus(); } const n = draft(), old = L, id = open; L = L.map(p => p.id === id ? n : p); open = null; draw(); $(`[data-k="${id}"]`).focus(); ui.toast(`${n.n}: ${says(n)[0].toLowerCase()}`, { action: 'Undo', onAction() { L = old; draw(); } }); });
+$('#g').addEventListener('keydown', e => { if (e.key === 'Escape' && open) { const id = open; open = null; draw(); $(`[data-k="${id}"]`).focus(); } });
+draw();
+</script>
+</body>
+</html>

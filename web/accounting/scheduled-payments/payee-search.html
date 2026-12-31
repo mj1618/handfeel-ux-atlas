@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payee search with A to Z list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1.ui-title { font-size: var(--fs-24); line-height: 32px; } .ui-help:empty { display: none; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; } .find { position: sticky; top: 0; z-index: 3; padding-block: var(--sp-3); background: var(--surface); } .find .ui-input { width: 100%; } .ui-listbox { position: static; max-height: none; padding: 0; border: 0; box-shadow: none; overflow: visible; background: none; } .ui-listbox__label { padding: 14px 8px 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text); } .ui-option { min-height: 60px; padding: 8px; gap: var(--sp-3); } .none { padding: var(--sp-5) 8px; }
+  .got { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .chosen { display: grid; gap: var(--sp-5); }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div id="pick"><h1 class="ui-title">Pay somebody</h1><div class="find"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find a payee" placeholder="Name, company or account number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div class="ui-listbox" id="list" role="listbox" aria-label="Payees"></div></div>
+<div id="done" hidden></div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n).replace(/\.00$/, ''), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, wd = d => D.DAYS[d.getDay()].slice(0, 3);
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; if (text) input.focus(); };
+document.addEventListener('ui:open', e => setTimeout(() => { const i = e.target.querySelector?.('input[autofocus]'); if (i && i === document.activeElement) i.select(); }));
+let R = [['Aisha Rahman-Cole', 3, '6630', '062-184 5511 6630', '11 Dec', 1], ['Beacon Insurance', 0, '4410', '033-002 7716 4410', '28 Dec'], ['Bellbird Primary School', 0, '1187', '083-170 2204 1187', '2 Dec', 0, 'excursion canteen'], ['Cedar Street Dental', 0, '5520', '062-901 3348 5520', '14 Oct'], ['Chris Papadopoulos', 4, '8126', '012-440 6172 8126', '3 Aug', 0, 'football'], ['Daniel Okafor', 2, '7342', '083-552 9060 7342', '28 Nov', 0, 'lawn garden'], ['Elena Vasquez-Montgomery', 1, '3377', '062-184 1290 3377', '19 Sep'], ['Fairview City Council', 0, '0046', '033-810 5000 0046', '30 Sep', 0, 'rates'], ['Fernside Swim School', 0, '2915', '083-170 4419 2915', '1 Oct'], ['Grace Lim', 5, '6084', '012-731 2256 6084', '7 Jul'], ['Harbour Gym', 0, '7003', '062-318 1101 7003', '30 Nov'], ['Marlow Property', 0, '9015', '033-245 8890 9015', '30 Nov', 1, 'rent'], ['Mum', 6, '3098', '083-004 6613 3098', '9 May', 1, 'Margaret Ellery'], ['Noah Lindqvist', 2, '1450', '012-440 3705 1450', '22 Jun'], ['Priya Raghunathan', 5, '2208', '062-733 1847 2208', '20 Dec', 1], ['Ridgeway Energy', 0, '5561', '033-119 7020 5561', '29 Nov', 0, 'power electricity'], ['Tom Whitlock', 1, '4471', '012-298 6034 4471', '18 Dec', 1, 'internet'], ['Tomasz Zielinski', 3, '9932', '083-552 1178 9932', '5 Mar']].map(([n, c, no, acc, last, fav, words]) => ({ n, c, no, acc, last, fav, words: words || '' }));
+const ini = n => n.split(/[\s]+/).map(w => w[0]).slice(0, 2).join('').toUpperCase(), av = p => `<span class="ui-avatar ${p.c ? 'ui-avatar--' + p.c : 'ui-avatar--square'}">${ini(p.n)}</span>`, dig = s => s.replace(/\D/g, ''), q = $('#q'), list = $('#list');
+const row = (p, t) => { const byNo = dig(t).length > 2 && dig(p.acc).includes(dig(t)), byWord = t && !ui.matches(p.n, t) && !byNo; return `<div class="ui-option" role="option" data-n="${esc(p.n)}">${av(p)}<span class="ui-two"><span>${byNo ? esc(p.n) : ui.mark(p.n, t)}</span><small>${byNo ? `<mark>${p.acc}</mark>` : `Ending ${p.no}`}${byWord ? ` · ${ui.mark(p.words, t)}` : ''}</small></span><span class="ui-option__end">${p.last ? `Paid ${p.last}` : 'New'}</span></div>`; };
+function draw() { const t = q.value.trim(), d = dig(t), isNo = d.length > 2 && !/[a-z]/i.test(t); let h = '';
+  if (!t) { const f = R.filter(p => p.fav); if (f.length) h += '<div class="ui-listbox__label">You pay most</div>' + f.map(p => row(p, '')).join(''); let L = ''; for (const p of R.filter(p => !p.fav)) { if (p.n[0] !== L) h += `<div class="ui-listbox__label">${L = p.n[0]}</div>`; h += row(p, ''); } if (!R.length) h = '<p class="none ui-muted">Nobody is saved yet. Type a name to add the first one.</p>'; }
+  else { const x = R.filter(p => isNo ? dig(p.acc).includes(d) : ui.matches(`${p.n} ${p.words}`, t)).sort((a, b) => !!ui.matches(b.n, t) - !!ui.matches(a.n, t)); h = (x.length ? '' : `<p class="none">No saved payee ${isNo ? 'with this account number' : `called “${esc(t)}”`}.</p>`) + x.map(p => row(p, t)).join('') + `<div class="ui-option" role="option" data-add><span class="ui-avatar">${ui.icon('plus')}</span><span class="ui-option__text">Add “${esc(t)}” as a new payee</span></div>`; }
+  list.innerHTML = h; nav.refresh(); }
+const nav = ui.listbox(q, list, { first: false, pick(o) { if ('add' in o.dataset) { const t = q.value.trim(), no = /[a-z]/i.test(t) ? '' : t; return chosen({ n: no ? 'New payee' : t, c: 4, no: dig(no).slice(-4), fresh: true }); } chosen(R.find(p => p.n === o.dataset.n)); } });
+q.addEventListener('input', () => { draw(); if (q.value.trim()) nav.set($('.ui-option', list)); });
+function chosen(p) { $('#pick').hidden = true; $('#done').hidden = false; $('#done').innerHTML = `<div class="chosen"><h1 class="ui-title" tabindex="-1" id="h">${p.fresh ? `Add ${esc(p.n)}` : `Pay ${esc(p.n)}`}</h1><div class="got">${av(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.n)}</span><small>${p.fresh ? (p.no ? `Account ending ${p.no}. ` : '') + 'Account details come next' : `${p.acc}. Last paid ${p.last}`}</small></span><button class="ui-btn" id="chg">Change</button></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="next">${p.fresh ? 'Enter account details' : 'Go on to the amount'}</button></div>`; $('#h').focus(); ui.settle($('#done')); $('#next').onclick = () => ui.toast(p.fresh ? 'Here the new payee form opens' : `Here the amount for ${p.n} opens`, { kind: 'info' }); $('#chg').onclick = () => { $('#done').hidden = true; $('#pick').hidden = false; q.focus(); q.select(); }; }
+document.addEventListener('ui:state', () => { const s = ui.state, t = { 'typed-a-name': 'tom', 'account-number': '062-184', 'found-by-note': 'rent', 'nobody-found': 'Jordan Mbeki' }[s]; if (s === 'nobody-saved') R = []; if (t) q.value = t; draw(); if (t) nav.set($('.ui-option', list)); if (s === 'chosen') chosen(R[16]); });
+</script>
+</body>
+</html>

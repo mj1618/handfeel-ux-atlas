@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** 440 web types with 3,139 options and 301 device components are built. Two waves were built that day: 34 types with 54 options from pieces rated 40 to 49, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map. None of it is reviewed.
+As of 2026-12-31. **Nothing is half finished.** 458 web types with 3,247 options and 301 device components are built. Three waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 18 types from pieces rated 37 to 39, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map. None of it is reviewed.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all web pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -60,6 +60,9 @@ Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 - **`ui-bulk`** has a fixed height, so wrapped buttons fall out of the bar on a phone. **`ui-table--reflow`** leaves `tfoot` rows wide.
 - **Multi combobox:** its list stays open after a pick and covers the button below it on a phone.
 - **Trees and tabs** redrawn in a demo's own key handler make the kit throw.
+- **`ui-segment`** with an empty `data-value` sends its words instead of an empty string: use `data-value="all"`.
+- **Tabs** take `hidden` off the panel they name, and hide the other panels even where the tab row is hidden by CSS.
+- **A resize event** can come before the first `ui:state` on a phone: guard the redraw.
 - **Missing:** tokens for a surface that stays dark, or always light (codes, slides), in every theme; `[hidden]` that wins over a local `display`.
 
 ## Faults in the test tools

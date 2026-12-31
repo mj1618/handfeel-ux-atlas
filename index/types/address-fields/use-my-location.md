@@ -90,7 +90,6 @@ The same order at full width, and the place where it is most useful. The button 
 - car: The car already knows. It offers near me as a list by driving time.
 - kiosk: Not needed: the kiosk knows where it stands and starts with You are here.
 - voice: To where you are now, 14 Mill Lane? Say yes, or say another address.
-- Equivalent to [Short map code](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/short-map-code.md): No street address? Type a short code and a town, and the map shows the exact square.
 
 ## Also consider
 
@@ -99,5 +98,6 @@ The same order at full width, and the place where it is most useful. The button 
 - [Delivery area check](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Set the pick-up on the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/pin-on-map-first.md) in Ride booking: Move the map under the pin until it stands at the right door. Then say where to.
 - Alternative to [Location question](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/say-where-it-happened.md): Where did it happen? Answer with an address or postcode, a point on a map, or your own words.
 - Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

@@ -90,3 +90,4 @@ Only name and cost are open; when, how and the amount to keep are behind one but
 - [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
+- Alternative to [Savings goal with date forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md) in Savings goals: A date in large type. Slide the monthly amount and see the day you get there move.

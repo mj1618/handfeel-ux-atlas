@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings goals with progress rings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1.ui-title { font-size: var(--fs-24); line-height: 32px; } .ui-help:empty { display: none; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr)); gap: var(--sp-5); margin: 0; padding: 0; list-style: none; }
+  .goal { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: var(--sp-6) var(--sp-4) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; min-width: 0; } .goal h2 { max-width: 100%; margin-top: var(--sp-3); overflow-wrap: anywhere; } .goal .more { position: absolute; top: 6px; right: 6px; }
+  .ring { position: relative; width: 128px; height: 128px; } .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 10; stroke: var(--surface-2); } .ring .v { stroke: var(--primary); stroke-linecap: round; transition: stroke-dashoffset 500ms var(--ease-out); } .is-full .ring .v { stroke: var(--good); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .is-full .ring b { color: var(--good); } .ring b .ui-icon { width: 36px; height: 36px; }
+  .goal p { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .goal .when { min-height: 40px; } .late { color: var(--warn); } .goal > [data-add] { margin-top: var(--sp-3); width: 100%; } .quick { display: flex; gap: var(--sp-2); } .quick .ui-btn { flex: 1; } form { display: contents; } .ui-dialog__body > * + * { margin-top: var(--sp-5); }
+  @media (max-width: 640px) { .goals { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .goal { grid-template-columns: 84px minmax(0, 1fr); justify-items: start; text-align: left; gap: 2px var(--sp-4); padding: var(--sp-4); align-content: center; } .goal .ring { width: 84px; height: 84px; grid-row: 1 / span 3; align-self: center; } .ring b { font-size: var(--fs-20); } .goal h2 { margin: 0; padding-right: 40px; } .goal .when { min-height: 0; } .goal > [data-add] { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Savings goals</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New goal</button></div><p class="ui-pagehead__lead" id="sum"></p></header>
+<ul class="goals" id="goals"></ul>
+<div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h2>What are you saving for?</h2><p>Give it a name and an amount. The ring fills as you put money aside.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">New goal</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n).replace(/\.00$/, ''), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, wd = d => D.DAYS[d.getDay()].slice(0, 3);
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; if (text) input.focus(); };
+document.addEventListener('ui:open', e => setTimeout(() => { const i = e.target.querySelector?.('input[autofocus]'); if (i && i === document.activeElement) i.select(); }));
+const START = [
+  { id: 1, n: 'Family holiday', goal: 4500, has: 2700, auto: 300, day: 15, by: '2027-07-01' }, { id: 2, n: 'New laptop', goal: 2400, has: 1980, auto: 140, day: 1 },
+  { id: 3, n: 'Emergency fund', goal: 10000, has: 3150, auto: 250, day: 15 }, { id: 4, n: 'Car registration', goal: 860, has: 200, auto: 100, day: 1, by: '2027-03-01' }];
+let G = START.map(g => ({ ...g })), bal = 2418.6, cur, mode;
+const R = 54, LEN = 2 * Math.PI * R, pct = g => Math.min(100, Math.floor(g.has / g.goal * 100)), next = g => { const t = D.today(), a = new Date(t.getFullYear(), t.getMonth(), g.day); return a > t ? a : D.addMonths(a, 1); };
+const times = g => { let n = 0, d = next(g), by = D.fromIso(g.by); while (d <= by) { n++; d = D.addMonths(d, 1); } return n; };
+function when(g) { const left = Math.round((g.goal - g.has) * 100) / 100; if (left <= 0) return 'Reached. The money is ready.'; if (g.off || !g.auto) return g.off ? 'Auto-save is paused' : 'No auto-save'; const end = D.addMonths(next(g), Math.ceil(left / g.auto) - 1);
+  if (g.by && end > D.fromIso(g.by)) { const n = times(g) || 1; return `<span class="late">${m(Math.ceil(left / n))} a month needed for ${long(D.fromIso(g.by))}. Now ${m(g.auto)}</span>`; } return `${m(g.auto)} a month, there by ${long(end)}`; }
+const card = g => { const p = pct(g), full = p >= 100; return `<li class="goal ${full ? 'is-full' : ''}" data-id="${g.id}"><button class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="menu" data-ui-align="end" aria-label="More for ${esc(g.n)}">${ui.icon('more')}</button><div class="ring" role="img" aria-label="${p}% saved"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}"/>${p ? `<circle class="v" cx="60" cy="60" r="${R}" stroke-dasharray="${LEN}" stroke-dashoffset="${LEN * (1 - p / 100)}"/>` : ''}</svg><b>${full ? ui.icon('check') : p + '%'}</b></div><h2>${esc(g.n)}</h2><p><b>${m(g.has)}</b> of ${m(g.goal)}</p><p class="ui-small ui-muted when">${when(g)}</p><button class="ui-btn" data-add>${full ? 'Use the money' : 'Add money'}</button></li>`; };
+function draw(id, sel = '[data-add]') { $('#goals').innerHTML = G.map(card).join(''); $('#none').hidden = G.length > 0; $('#new').hidden = !G.length; $('#sum').textContent = G.length ? `${m(G.reduce((a, g) => a + g.has, 0))} put aside for ${G.length} goal${G.length > 1 ? 's' : ''}` : ''; if (id) $(`[data-id="${id}"] ${sel}`)?.focus(); }
+function grow(g, from) { draw(g.id); const c = $(`[data-id="${g.id}"] .v`); if (!c) return; const to = c.getAttribute('stroke-dashoffset'); c.style.transition = 'none'; c.style.strokeDashoffset = LEN * (1 - from / 100); c.getBoundingClientRect(); c.style.transition = ''; c.style.strokeDashoffset = to; }
+const head = t => `<div class="ui-dialog__head"><h2 class="ui-dialog__title">${t}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>`, foot = t => `<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">${t}</button></div>`;
+const money = (id, label, help, v = '', auto) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" inputmode="decimal" autocomplete="off" value="${v}" aria-describedby="${id}-e" ${auto ? 'autofocus' : ''}></div><p class="ui-help" id="${id}-e" data-help="${help}">${help}</p></div>`;
+function ask(kind, g) { mode = kind; cur = g; const left = g ? g.goal - g.has : 0;
+  $('#f').innerHTML = kind === 'new' || kind === 'edit' ? head(g ? 'Change goal' : 'New goal') + `<div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="n">Name</label><input class="ui-input" id="n" maxlength="60" value="${g ? esc(g.n) : ''}" aria-describedby="n-e" autofocus><p class="ui-help" id="n-e"></p></div>${money('t', 'How much do you need?', '', g ? g.goal.toLocaleString('en-AU') : '')}${money('au', 'Save by itself each month', 'Leave it empty to add money yourself', g?.auto || '')}</div>` + foot(g ? 'Save changes' : 'Create goal')
+    : head(kind === 'add' ? `Add to ${esc(g.n)}` : kind === 'use' ? `${esc(g.n)} is paid for` : `Take money out`) + `<div class="ui-dialog__body">${money('a', 'Amount', kind === 'add' ? `${m(bal)} available. ${m(left)} to go` : `${m(g.has)} saved. It goes to your Everyday account`, kind === 'use' ? g.has : '', true)}${kind === 'add' ? `<div class="quick">${[50, 100].filter(x => x < left).map(x => `<button class="ui-btn" type="button" data-q="${x}">$${x}</button>`).join('')}<button class="ui-btn" type="button" data-q="${left}">All ${m(left)}</button></div>` : ''}</div>` + foot(kind === 'add' ? 'Add money' : 'Move to Everyday');
+  ui.open('dlg'); }
+$('#f').onclick = e => { const q = e.target.closest('[data-q]'); if (q) { ui.write($('#a'), q.dataset.q); wrong($('#a')); $('#f .ui-btn--primary').focus(); } };
+$('#f').addEventListener('input', e => e.target.id && wrong(e.target));
+$('#f').onsubmit = e => { e.preventDefault(); const g = cur;
+  if (mode === 'new' || mode === 'edit') { const n = $('#n').value.trim(), t = num($('#t').value), a = $('#au').value.trim() ? num($('#au').value) : 0; if (!n) return wrong($('#n'), 'Give it a name, such as Birthday'); if (!(t > 0)) return wrong($('#t'), 'Write an amount, such as 1,500'); if (isNaN(a)) return wrong($('#au'), 'Write an amount, or leave it empty');
+    const x = g || { id: Date.now(), has: 0, day: 15 }; Object.assign(x, { n, goal: t, auto: a }); if (!g) G.push(x); ui.close('dlg'); draw(x.id); return ui.toast(g ? 'Goal changed' : `${n} created`); }
+  const a = num($('#a').value), top = mode === 'add' ? bal : g.has; if (!(a > 0)) return wrong($('#a'), 'Write an amount, such as 50'); if (a > top) return wrong($('#a'), mode === 'add' ? `Too much. ${m(bal)} is available` : `Too much. ${m(g.has)} is saved`);
+  const s = mode === 'add' ? 1 : -1, was = pct(g), move = k => { g.has = Math.round((g.has + a * k) * 100) / 100; bal = Math.round((bal - a * k) * 100) / 100; }; move(s); ui.close('dlg'); grow(g, was); ui.toast(s > 0 ? `${m(a)} added to ${g.n}` : `${m(a)} moved to Everyday`, { action: 'Undo', onAction() { move(-s); draw(g.id); } }); };
+$('#goals').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = G.find(g => g.id == b.closest('li').dataset.id); if ('add' in b.dataset) ask(pct(cur) >= 100 ? 'use' : 'add', cur); else $('#menu').innerHTML = `<button class="ui-menu__item" data-do="out">${ui.icon('arrow-up')}<span>Take money out</span></button>${cur.auto ? `<button class="ui-menu__item" data-do="pause">${ui.icon(cur.off ? 'play' : 'pause')}<span>${cur.off ? 'Start auto-save again' : 'Pause auto-save'}</span></button>` : ''}<button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>Change goal</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Close goal</span></button>`; };
+$('#menu').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do, g = cur; if (!k) return; ui.hide($('#menu')); if (k === 'out') ask('out', g); if (k === 'edit') ask('edit', g); if (k === 'pause') { g.off = !g.off; draw(g.id, '.more'); ui.toast(g.off ? `Auto-save paused for ${g.n}` : `Auto-save is on for ${g.n}`); }
+  if (k === 'del') { const i = G.indexOf(g); G.splice(i, 1); bal += g.has; draw(); $('#h').focus(); ui.toast(`${g.n} closed. ${m(g.has)} is back in Everyday`, { ms: 10000, action: 'Undo', onAction() { G.splice(i, 0, g); bal -= g.has; draw(g.id); } }); } };
+$('#new').onclick = $('#first').onclick = () => ask('new');
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') G = []; if (s === 'reached') { G[1].has = 2400; } if (s === 'paused') G[0].off = true; if (s === 'one-goal') G = [G[0]]; if (s === 'long-names') { G[0].n = 'Grandparents’ fiftieth wedding anniversary in Tasmania'; G[0].goal = 125000; G[0].has = 98760.55; G[0].by = null; G[0].auto = 1250; } draw(); if (s === 'add-money') setTimeout(() => ask('add', G[0])); });
+</script>
+</body>
+</html>

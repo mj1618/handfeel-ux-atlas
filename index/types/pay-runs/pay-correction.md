@@ -90,3 +90,4 @@ Each line takes two rows: name and field, then “Paid 2 h” and the difference
 - [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Final pay calculation](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/final-pay-calculation.md) in Offboarding: Set the last day, leave and notice, and see the last payment add up line by line.

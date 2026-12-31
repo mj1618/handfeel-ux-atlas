@@ -89,8 +89,8 @@ One column: name, address, entrance and the two buttons fill the first screen. T
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- Alternative to [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
-- Alternative to [Getting here, by train, car or bike](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md) in Plan your visit pages: Pick how you come and get the last steps to the right door, with the walk drawn on a map.
+- Alternative to [Map with route alternatives](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-with-route-sheet.md) in Journey and trip planners: All ways drawn on the map with their minutes. Press a grey one to choose it.
+- Alternative to [Set the pick-up on the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/pin-on-map-first.md) in Ride booking: Move the map under the pin until it stands at the right door. Then say where to.
 
 ## Tested by agents, not by people
 

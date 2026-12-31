@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office days with limits: places left, full days and a waiting list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); margin-inline: auto; overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.wks { display: grid; gap: var(--sp-6); } .wks h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .wh { display: flex; flex-wrap: wrap; gap: 2px var(--sp-3); align-items: baseline; justify-content: space-between; margin-bottom: var(--sp-3); }
+.w { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .d { display: grid; gap: var(--sp-3); align-content: space-between; min-height: 176px; padding: var(--sp-4); border-left: 1px solid var(--line); min-width: 0; } .d:first-child { border-left: 0; } .d.is-on { background: var(--wash-accent); } .d.is-shut { background: var(--surface-2); color: var(--text-muted); } .d > div { display: grid; gap: 4px; min-width: 0; } .d h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .d b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .d .ui-btn { padding-inline: 6px; width: 100%; } .d .ui-progress { width: 100%; }
+.pop { display: grid; gap: var(--sp-4); width: 280px; }
+@media (max-width: 860px) { .w { grid-template-columns: minmax(0, 1fr); } .d { grid-template-columns: minmax(0, 1fr) 140px; align-items: center; min-height: 72px; padding: 12px; border-left: 0; border-top: 1px solid var(--line); } .d:first-child { border-top: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg" style="max-width: 1120px">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><button class="ui-btn" data-ui-popover="lim"><i data-ui-icon="settings"></i>Limits</button></header>
+  <div class="wks" id="wks"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="lim" popover aria-label="Limits"><div class="pop"><div class="ui-field"><label class="ui-label" for="pl">Places a day</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="pl" type="number" min="1" max="60" value="18"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-help">Nobody loses a place when you lower it.</p></div><div class="ui-field"><label class="ui-label" for="mi">Office days a week</label><span class="ui-select"><select id="mi"><option value="0">As people like</option><option value="1">At least 1</option><option value="2" selected>At least 2</option><option value="3">At least 3</option></select></span></div><button class="ui-btn" data-ui-close>Done</button></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+// the team; you are Imogen
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6], tm: ['Theo Marchetti', 'TM', 2], hs: ['Hana Sato', 'HS', 5] };
+const name = p => PEOPLE[p][0], first = p => name(p).split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+const DL = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], days = [['28 Dec', 9, 1], ['29 Dec', 14], ['30 Dec', 18, 0, 3], ['31 Dec', 6], ['1 Jan', 0, 0, 0, 'New Year’s Day'], ['4 Jan', 12], ['5 Jan', 16], ['6 Jan', 18, 0, 1], ['7 Jan', 17], ['8 Jan', 5]].map(([n, o, me, q, shut], i) => ({ i, n, o, me: !!me, q: q || 0, shut, wait: false })); // o: places others have, q: others waiting
+let cap = 18, min = 2; if (state === 'on-the-waiting-list') days[2].wait = true; if (state === 'got-a-place') { days[2].o = 17; days[2].q = 2; days[2].me = true; } if (state === 'enough-days') { days[1].me = days[5].me = days[8].me = true; }
+const left = d => Math.max(0, cap - d.o - d.me), wk = k => days.slice(k * 5, k * 5 + 5), cnt = k => wk(k).filter(d => d.me).length, long = d => `${LONG[d.i % 5]} ${d.n}`;
+function draw() {
+  const n = cnt(0), miss = min - n; $('#t').textContent = state === 'got-a-place' && days[2].me ? 'You got a place on Wednesday 30 Dec' : miss > 0 ? `Choose ${miss} more office ${miss === 1 ? 'day' : 'days'} this week` : 'Your office days this week are set'; $('#sub').textContent = min ? `Everybody comes in at least ${min} ${min === 1 ? 'day' : 'days'} a week.` : 'Come in as often as you like.';
+  $('#wks').innerHTML = ['This week', 'Next week'].map((t, k) => `<section><div class="wh"><h2>${t}</h2><span class="ui-small ui-muted">${min ? `You have ${cnt(k)} of ${min} days` : `You have ${cnt(k)} ${cnt(k) === 1 ? 'day' : 'days'}`}</span></div><div class="w">${wk(k).map(d => { if (d.shut) return `<div class="d is-shut"><div><h3>${DL[d.i % 5]} ${d.n}</h3><b>Closed</b><span class="ui-small">${d.shut}</span></div></div>`; const l = left(d), full = !l && !d.me;
+    return `<div class="d ${d.me ? 'is-on' : ''}"><div><h3>${DL[d.i % 5]} ${d.n}${d.i === 0 ? ', today' : ''}</h3><b>${d.me ? 'You are in' : full ? 'Full' : `${l} ${l === 1 ? 'place' : 'places'} left`}</b>${d.wait ? `<span class="ui-small">You are number ${d.q + 1} in line</span>` : full && d.q ? `<span class="ui-small ui-muted">${d.q} waiting</span>` : `<progress class="ui-progress" max="${cap}" value="${Math.min(cap, d.o + d.me)}" aria-label="${d.o + d.me} of ${cap} places taken"></progress>`}</div><button class="ui-btn ${d.me || d.wait ? 'ui-btn--ghost' : ''}" data-i="${d.i}" data-k="d${d.i}" aria-label="${d.me ? 'Give up your place on' : d.wait ? 'Leave the line for' : full ? 'Wait for a place on' : 'Book a place on'} ${long(d)}">${d.me ? 'Give up' : d.wait ? 'Leave the line' : full ? 'Wait for a place' : 'Book'}</button></div>`; }).join('')}</div></section>`).join('');
+}
+$('#wks').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const d = days[+b.dataset.i], old = { ...d }, back = () => { Object.assign(d, old); draw(); }; let say;
+  if (d.me) { d.me = false; if (d.q) { d.q--; d.o++; } say = old.q ? `You gave up ${long(d)}. The next in line has your place` : `You gave up ${long(d)}`; }
+  else if (d.wait) { d.wait = false; say = `You left the line for ${long(d)}`; } else if (left(d)) { d.me = true; say = `You have a place on ${long(d)}`; } else { d.wait = true; say = `We tell you when a place is free on ${long(d)}`; }
+  keep(draw); ui.toast(say, { action: 'Undo', onAction: back }); });
+$('#pl').addEventListener('input', e => { const v = +e.target.value; if (v >= 1) { const up = v > cap; cap = v; if (up) days.forEach(d => { while (d.q + d.wait && cap - d.o - d.me > 0) { if (d.q) { d.q--; d.o++; } else { d.wait = false; d.me = true; } } }); draw(); } });
+$('#mi').onchange = e => { min = +e.target.value; draw(); };
+draw();
+</script>
+</body>
+</html>

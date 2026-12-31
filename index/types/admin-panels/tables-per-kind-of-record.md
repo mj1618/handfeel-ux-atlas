@@ -97,3 +97,4 @@ The menu becomes a row of buttons over the title that scrolls sideways, and also
 - [Search by any ID, email or number](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/search-any-id.md): Paste an email, payment ID or card digits and land on it, with all that belongs to it.
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
 - Alternative to [Account page with admin actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/account-with-actions.md): Everything about one firm, with Give credit, Change plan and Suspend at the side.
+- Alternative to [Table editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/table-editor.md) in Database browsers: Tables on the left, rows on the right. Press a row to change it in a form.

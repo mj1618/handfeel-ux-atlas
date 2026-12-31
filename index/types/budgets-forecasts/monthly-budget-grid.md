@@ -83,6 +83,7 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 - phone: One line at a time: a sheet with a field per month.
 - tablet: The grid with the names fixed at the left and a number pad.
 - desktop: The same cells for any other table of figures. See [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Equivalent to [Savings buckets with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/savings-buckets.md) in Savings goals: One savings account split into named bars. Share out what has no goal yet, all at once.
 
 ## Also consider
 

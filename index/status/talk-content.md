@@ -250,13 +250,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Win-back and cancellation email `win-back-email` | page | 40 | built | `marketing-emails` `transactional-emails` | 2 of 2 | Say goodbye well or ask someone to return |
 | Author page `author-page` | page | 39 | mapped |  | 0 of 0 | Everything by one writer |
 | Bulk message sender `bulk-message-sender` | flow | 39 | built | `campaigns` | 0 of 0 | One message to many by text or app |
-| Groups directory and group page `community-groups` | page | 39 | mapped |  | 0 of 3 | Find a group, join it and see its life |
+| Groups directory and group page `community-groups` | page | 39 | built | `community-groups` | 3 of 3 | Find a group, join it and see its life |
 | Content types and fields `content-model-editor` | screen | 39 | built | `form-builders` | 1 of 1 | Decide which fields a kind of content has |
 | Downloads list `downloads-list` | component | 39 | mapped |  | 0 of 5 | Find, open or stop what was downloaded |
 | Sent mail log `email-delivery-log` | screen | 39 | built | `subscriber-lists` | 2 of 3 | See if a mail left, arrived, bounced or was opened |
 | Email layout parts `email-layout` | component | 39 | mapped |  | 0 of 4 | Header, columns, buttons and footer that hold in any mailbox |
 | Following and For you switch `feed-switcher` | component | 39 | mapped |  | 0 of 3 | Choose between people you follow and suggested posts |
-| Followers and following `followers-list` | screen | 39 | mapped |  | 0 of 3 | See who follows whom, and follow back |
+| Followers and following `followers-list` | screen | 39 | built | `community-groups` | 3 of 3 | See who follows whom, and follow back |
 | Floating video `picture-in-picture` | component | 39 | built | `videos-in-pages` | 1 of 2 | A small video stays in view while you do other things |
 | Quiz results `quiz-results` | page | 39 | built | `quizzes` | 1 of 1 | Score, weak topics and what to practise |
 | Read-later list `read-later` | screen | 39 | mapped |  | 0 of 3 | Keep articles for a quiet moment |
@@ -267,7 +267,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Mail merge `text-snippets-merge` | flow | 39 | mapped |  | 0 of 3 | Fill one document with data for many people |
 | Summary of a long thread `thread-summary` | component | 39 | reviewed | `mail-inbox` `discussion-pages` `ai-summaries` | 3 of 3 | Know what a long mail or chat is about before reading |
 | Verified mark `verified-mark` | element | 39 | mapped |  | 0 of 5 | Shows an identity or source was checked |
-| Video gallery `video-gallery` | section | 39 | mapped |  | 0 of 3 | Choose from many clips |
+| Video gallery `video-gallery` | section | 39 | built | `video-galleries` | 3 of 3 | Choose from many clips |
 | Bot commands in chat `bot-commands` | component | 38 | mapped |  | 0 of 4 | Call a bot by typing a short command |
 | Recording notice `call-recording-consent` | component | 38 | mapped |  | 0 of 8 | Everyone knows it is recorded and can object |
 | Contact group `contact-group` | component | 38 | built | `subscriber-lists` | 3 of 4 | One name that stands for many recipients |
@@ -292,7 +292,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Meeting waiting room `meeting-waiting-room` | screen | 37 | mapped |  | 0 of 3 | Hold guests until the host lets them in |
 | Merge duplicate contacts `merge-contacts` | flow | 37 | reviewed | `customer-profiles` | 1 of 2 | Join two entries for the same person |
 | Playback speed `playback-speed` | component | 37 | mapped |  | 0 of 4 | Slower or faster, remembered |
-| Playlist `playlist` | page | 37 | mapped |  | 0 of 3 | A list of songs or videos in an order |
+| Playlist `playlist` | page | 37 | built | `video-galleries` | 3 of 3 | A list of songs or videos in an order |
 | Podcast page `podcast-show` | page | 37 | reviewed | `video-pages` | 1 of 1 | Read about a show and play its episodes |
 | Publication or report landing page `publication-page` | page | 37 | mapped |  | 0 of 3 | Say what a document is, then give it to read or download |
 | Right or wrong feedback `quiz-feedback` | component | 37 | built | `quizzes` | 1 of 4 | Say at once whether it was right, and why |

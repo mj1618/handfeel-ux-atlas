@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  .chart { position: relative; --name: 300px; } .axis, .lane { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); }
+  .axis .track { height: 32px; } .axis span { position: absolute; bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; padding-left: 6px; }
+  .track { position: relative; min-width: 0; } .grid { position: absolute; inset: 0; pointer-events: none; } .grid i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); } .grid .today { border-left: 2px solid var(--accent); }
+  .lane { width: 100%; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lane:hover { background: var(--wash-1); } .lane:focus-visible { outline-offset: -2px; }
+  .lane .ui-two { padding: var(--sp-2) var(--sp-4) var(--sp-2) 0; min-width: 0; } .lane .track { min-height: 52px; }
+  .bar { position: absolute; top: 16px; height: 20px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); border-radius: 4px 0 0 4px; } .bar.stops { border-radius: 4px; border-right: 4px solid var(--text); }
+  .on { position: absolute; top: 16px; height: 20px; border: 1px dashed var(--line-field); border-left: 0; } .stopat { position: absolute; top: 12px; height: 28px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text); } .stopat.warn { background: var(--warn); } .stopat.bad { background: var(--bad); }
+  .stopat b { position: absolute; right: 8px; top: 4px; white-space: nowrap; font-size: var(--fs-13); line-height: 20px; color: var(--text); font-weight: var(--fw-strong); }
+  .kind { padding: var(--sp-5) 0 var(--sp-2); margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: var(--sp-2); } .key i { position: static; display: inline-block; margin: 0; width: 24px; height: 12px; } .key .stopat { width: 4px; height: 16px; }
+  @media (max-width: 1080px) { .chart .far { display: none; } }
+  @media (max-width: 760px) { .chart { --name: 0px; } .axis, .lane { grid-template-columns: minmax(0, 1fr); } .axis > :first-child { display: none; } .lane { padding-bottom: var(--sp-2); } .lane .ui-two { padding: var(--sp-3) 0 0; } .lane .track { min-height: 40px; } .bar, .on { top: 10px; } .stopat { top: 6px; } .chart .far { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t"></h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="How far ahead" id="span"><button aria-pressed="true" data-value="12">1 year</button><button aria-pressed="false" data-value="24">2 years</button></span></div><p class="ui-pagehead__lead" id="p"></p></header>
+  <ul class="key" aria-label="What the marks mean"><li><i class="stopat"></i>Last day to give notice</li><li><i class="on" style="border-left:1px dashed var(--line-field)"></i>Renews by itself</li><li><i class="bar stops"></i>Stops</li></ul>
+  <div class="chart" id="chart"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec" aria-labelledby="rec-t"><div class="ui-dialog__head"><div id="rec-h" class="ui-two"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="rec-b" tabindex="-1" autofocus></div></dialog>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* the short record in the side drawer */
+const facts = c => `${open90(c) ? `<div class="ask"><div><b>${E(next(c).a)}</b><p class="ui-muted">${c.renews ? `After that it renews until ${day(again(c))} for ${cash(c.year)}.` : `It stops unless you agree on a new one.`}</p></div><div class="ui-row"><button class="ui-btn" data-plan="renew">${c.renews ? 'Let it renew' : 'Renew it'}</button><button class="ui-btn" data-plan="end">${c.renews ? 'End it' : 'Let it end'}</button></div></div>` : ''}
+  <dl class="ui-dl ui-dl--rows">${open90(c) ? '' : `<div><dt>Next</dt><dd>${E(next(c).a)}</dd></div>`}<div><dt>${c.side === 'c' ? 'They pay' : 'We pay'}</dt><dd class="ui-num">${cash(c.year)} a year</dd></div><div><dt>Started</dt><dd>${day(c.start)}</dd></div><div><dt>Ends</dt><dd>${day(c.end)}</dd></div><div><dt>Renews by itself</dt><dd>${c.renews ? 'Yes, for a year' : 'No'}</dd></div><div><dt>Notice</dt><dd>${c.notice} days</dd></div><div><dt>Looked after by</dt><dd>${E(c.owner)}</dd></div></dl>`;
+const drawerHead = c => `<span class="ui-two ui-two--wrap"><span class="ui-dialog__title" id="rec-t" role="heading" aria-level="2">${E(c.who)}</span><small>${E(c.what)}, ${c.id}</small></span>`;
+/* this option */
+let months = 12, cur;
+const FROM = '2026-12-01', monthAt = i => D.iso(D.addMonths(D.fromIso(FROM), i));
+function draw() {
+  const end = monthAt(months), all = gap(FROM, end), x = s => Math.max(0, Math.min(100, gap(FROM, s) / all * 100)), l = CONTRACTS.filter(c => c.state === 'on').sort((a, b) => actBy(a) < actBy(b) ? -1 : 1);
+  const soon = l.filter(c => c.side === 'c' && !c.plan && gap(TODAY, c.end) <= 93), stepM = months === 12 ? 1 : 3;
+  $('#t').textContent = soon.length ? `${cash(soon.reduce((n, c) => n + c.year, 0))} a year is up for renewal by March` : 'No customer contract ends by March';
+  $('#p').textContent = soon.length ? soon.map(c => c.who).join(' and ') : 'The marks below show what comes later.';
+  const lines = Array.from({ length: months / stepM }, (_, i) => i * stepM), label = i => { const d = D.fromIso(monthAt(i)); return D.MONTHS[d.getMonth()].slice(0, 3) + (d.getMonth() < stepM || !i ? ' ' + d.getFullYear() : ''); };
+  const grid = `<div class="grid">${lines.map(i => `<i style="left:${x(monthAt(i))}%"></i>`).join('')}<i class="today" style="left:${x(TODAY)}%"></i></div>`;
+  const lane = c => { const n = next(c), stops = !c.renews || c.plan === 'end', a = actBy(c), seen = a < end && !c.plan && c.renews; return `<button class="lane" data-id="${c.id}" aria-label="${E(`${c.who}. ${n.a}. ${n.b}`)}"><span class="ui-two"><span>${E(c.who)}</span><small>${E(c.what)}, ${cash(c.year)}</small></span><span class="track">${grid}<span class="bar ${stops && c.end < end ? 'stops' : ''}" style="left:0;width:${x(c.end)}%"></span>${!stops && c.end < end ? `<span class="on" style="left:${x(c.end)}%;right:0"></span>` : ''}${seen ? `<span class="stopat ${n.tone}" style="left:${x(a)}%">${x(a) > 14 ? `<b>${day(a, false)}</b>` : `<b style="right:auto;left:10px">${day(a, false)}</b>`}</span>` : stops && c.end < end ? `<span class="stopat" style="left:${x(c.end)}%;background:none"><b>${x(c.end) > 14 ? day(c.end, false) : ''}</b></span>` : ''}</span></button>`; };
+  $('#chart').innerHTML = `<div class="axis" aria-hidden="true"><div></div><div class="track">${lines.map((i, k) => `<span class="${k % (months === 12 ? 3 : 2) ? 'far' : ''}" style="left:${x(monthAt(i))}%">${label(i)}</span>`).join('')}</div></div>${[['c', 'Customers'], ['s', 'Suppliers']].map(([s, t]) => `<h2 class="kind">${t}</h2><div data-lanes>${l.filter(c => c.side === s).map(lane).join('')}</div>`).join('')}`;
+}
+function show(id, by) { cur = byId(id); $('#rec-h').innerHTML = drawerHead(cur); $('#rec-b').innerHTML = facts(cur); ui.open('rec', by); }
+$('#chart').addEventListener('click', e => { const b = e.target.closest('.lane'); if (b) show(b.dataset.id, b); });
+$('#chart').addEventListener('keydown', e => { const all = $$('.lane'), i = all.indexOf(document.activeElement); if (i < 0 || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return; e.preventDefault(); all[e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); });
+$('#rec').addEventListener('click', e => { const p = e.target.closest('[data-plan]'); if (p) { ui.close('rec'); plan(cur, p.dataset.plan, draw); } });
+$('#span').addEventListener('ui:change', e => { months = +e.detail.value; draw(); });
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state; if (s === 'two-years') $('[data-value="24"]').click(); if (s === 'contract-open') show('CT-131'); if (s === 'all-decided') { CONTRACTS.filter(open90).forEach((c, i) => { c.plan = i === 1 ? 'end' : 'renew'; if (c.plan === 'renew') c.end = again(c); c.plan = c.plan === 'renew' ? '' : 'end'; }); draw(); } }, 0)); draw();
+</script>
+</body>
+</html>

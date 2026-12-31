@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio timeline: when each project finishes and which dates have moved</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; } .bar .ui-row { min-width: 0; }
+.tl { --n: 240px; position: relative; } .ax, .r { display: grid; grid-template-columns: var(--n) minmax(0, 1fr); }
+.ax { border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); } .ax > div { position: relative; height: 32px; } .ax span { position: absolute; top: 6px; padding-left: 6px; white-space: nowrap; }
+.r { border-bottom: 1px solid var(--line); min-height: 52px; align-items: center; } .r:hover { background: var(--wash-1); } .r > .ui-two { padding: 6px 12px 6px 0; }
+.lane { position: relative; height: 52px; background-image: none; } .lane .g { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.b { position: absolute; top: 14px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: color-mix(in oklab, var(--line-field) 38%, var(--surface)); cursor: pointer; } .b.is-cut { border-radius: 0 4px 4px 0; } .b.is-on { border-radius: 4px 0 0 4px; } .b:hover { filter: brightness(.94); }
+.b::before { content: ""; position: absolute; inset: -10px -4px; }
+.slip { position: absolute; top: 14px; height: 24px; border: 1px solid var(--bad); border-left: 0; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 26%, var(--surface)) 0 4px, var(--surface) 4px 8px); pointer-events: none; }
+.lab { position: absolute; top: 16px; line-height: 20px; padding-left: 8px; white-space: nowrap; font-size: var(--fs-13); font-variant-numeric: tabular-nums; pointer-events: none; } .lab.is-in { padding: 0 8px 0 0; }
+.now { position: absolute; top: 0; bottom: 0; left: var(--n); right: 0; pointer-events: none; } .now i { position: absolute; top: 28px; bottom: 0; width: 2px; background: var(--accent); } .now b { position: absolute; top: 4px; transform: translateX(-50%); padding: 0 6px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-12); line-height: 22px; font-weight: var(--fw-medium); white-space: nowrap; }
+.gh { padding: var(--sp-4) 0 6px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line); background: var(--surface); }
+.pop { display: grid; gap: var(--sp-3); width: 300px; } .pop h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .pop p { margin: 0; }
+@media (max-width: 720px) { .tl { --n: 0px; } .ax { grid-template-columns: minmax(0, 1fr); } .ax > :first-child { display: none; } .r { grid-template-columns: minmax(0, 1fr); } .r > .ui-two { padding: 8px 0 0; position: relative; z-index: 1; background: var(--surface); } .gh { position: relative; z-index: 1; } .lane { height: 40px; } .b, .slip { top: 8px; height: 20px; } .lab { top: 8px; } .now b { font-size: var(--fs-12); } .bar > * { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="How much to show" id="zoom"><button aria-pressed="false" data-value="3">3 months</button><button aria-pressed="true" data-value="6">6 months</button></span><div class="ui-row"><label class="ui-small ui-muted" for="grp">Group by</label><span class="ui-select ui-select--sm"><select id="grp"><option value="">Finish date</option><option value="w">Lead</option><option value="c">Client</option></select></span></div></div>
+  <div class="tl" id="tl"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><form class="pop" id="pf"><h2 id="pt"></h2><p id="ps"></p><div class="ui-field"><label class="ui-label" for="pd">Finish</label><div class="ui-control" data-ui-date id="pdb"><input class="ui-input" id="pd" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="ph"></p></div><button class="ui-btn ui-btn--primary">Move finish</button></form></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s);
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`, money = n => ui.money(n).replace(/\.00$/, '');
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const who = p => `<span class="ui-person">${face(p)}<span>${PEOPLE[p][0]}</span></span>`;
+const HEALTH = { off: ['Off track', 'ui-badge--bad', 0], risk: ['At risk', 'ui-badge--warn', 1], none: ['No update', 'ui-badge--outline', 2], ok: ['On track', 'ui-badge--plain', 3] };
+const health = k => `<span class="ui-badge ${HEALTH[k][1]}">${HEALTH[k][0]}</span>`;
+const P = [
+  { id: 'booking', n: 'Booking site', c: 'Northside Dental Group', w: 'pr', s: 'off', start: '2026-10-05', due: '2027-02-26', was: '2027-01-29', done: 70, budget: 18600, spent: 15900, say: 'We waited four weeks for access to the clinic’s calendar. Booking works now, paying online does not.', ask: 'What do we launch first?', yes: ['Booking only, on 29 January', 'Everything, on 26 February'] },
+  { id: 'shop', n: 'Online shop', c: 'Okafor and Daughters', w: 'ik', s: 'off', start: '2026-09-14', due: '2027-02-12', was: '2027-01-22', done: 78, budget: 24000, spent: 22800, say: 'Importing 340 products took twice as long as planned. We will go over by about $5,200.', ask: 'Who pays the extra $5,200?', yes: ['We do', 'Ask the client for it'] },
+  { id: 'stock', n: 'Stock and delivery system for five shops', c: 'Harbour Bakery', w: 'mo', s: 'risk', start: '2026-11-02', due: '2027-03-31', done: 30, budget: 42000, spent: 14700, say: 'The scanners arrive on 18 January. If they are late again, the finish moves too.' },
+  { id: 'redesign', n: 'Website redesign', c: 'Bellbird Primary School', w: 'ik', s: 'risk', start: '2026-10-19', due: '2027-01-29', done: 70, budget: 16500, spent: 11200, say: 'The school still owes us photos of the new building. We need them by 11 January.' },
+  { id: 'brand', n: 'New brand and signs', c: 'Pell and Rowe Architects', w: 'rl', s: 'none', start: '2026-11-09', due: '2027-01-22', done: 50, budget: 12500, spent: 7900, last: '7 December', say: 'Two logo drafts are with the client.' },
+  { id: 'photos', n: 'Product photos', c: 'Okafor and Daughters', w: 'jw', s: 'ok', start: '2026-11-02', due: '2027-01-08', done: 90, budget: 4800, spent: 4200, say: 'Only the retouching of 12 photos is left.' },
+  { id: 'forms', n: 'Enrolment forms', c: 'Bellbird Primary School', w: 'jw', s: 'ok', start: '2026-11-23', due: '2027-01-15', done: 85, budget: 5200, spent: 4300, say: 'Parents have tested the form. Small fixes this week.' },
+  { id: 'letters', n: 'Patient letters', c: 'Northside Dental Group', w: 'am', s: 'ok', start: '2026-11-16', due: '2027-02-05', done: 60, budget: 7400, spent: 4100, say: 'Six of ten letters are approved.' },
+  { id: 'report', n: 'Annual report website', c: 'Western Suburbs Community Legal Centre', w: 'am', s: 'ok', start: '2026-11-30', due: '2027-02-26', done: 40, budget: 9800, spent: 3700, say: 'The design is approved. Writing starts on 4 January.' },
+  { id: 'app', n: 'Ordering app for cafes', c: 'Harbour Bakery', w: 'rl', s: 'ok', start: '2026-11-09', due: '2027-03-19', done: 35, budget: 28000, spent: 9200, say: 'The first cafe places real orders from 12 January.' },
+  { id: 'portal', n: 'Member portal', c: 'Western Suburbs Community Legal Centre', w: 'pr', s: 'ok', start: '2026-12-07', due: '2027-04-30', done: 15, budget: 36000, spent: 5100, say: 'Interviews are done. The first screens come on 20 January.' },
+  { id: 'care', n: 'Website care for a year', c: 'Pell and Rowe Architects', w: 'mo', s: 'ok', start: '2026-07-01', due: '2027-06-30', done: 50, budget: 6000, spent: 2900, say: 'All updates are in. Nothing open.' }];
+const proj = id => P.find(p => p.id === id);
+
+let L = P.map(p => ({ ...p })), months = 6, by = state === 'by-lead' ? 'w' : '', cur = null; $('#grp').value = by;
+if (state === 'without-dates') ['portal', 'app'].forEach(id => { L.find(p => p.id === id).due = null; });
+if (state === 'nothing-moved') L.forEach(p => { if (p.was) { p.due = p.was; delete p.was; } });
+const T0 = D('2026-12-01'), days = (a, b) => Math.round((b - a) / 864e5);
+const late = p => p.was && p.due > p.was, weeks = p => Math.round(days(D(p.was), D(p.due)) / 7);
+function draw() {
+  const T1 = ui.date.addMonths(T0, months), all = days(T0, T1), x = d => days(T0, typeof d === 'string' ? D(d) : d) / all * 100, narrow = innerWidth < 720;
+  const moved = L.filter(p => p.due && late(p)), next = L.filter(p => p.due).sort((a, b) => a.due < b.due ? -1 : 1)[0];
+  $('#t').textContent = moved.length ? `${moved.length === 1 ? 'One project has' : `${moved.length} projects have`} moved past the promised date` : 'All projects finish when promised'; $('#sub').textContent = `Next to finish: ${next.n}, ${day(next.due)}.`;
+  const ms = [...Array(months)].map((_, i) => ui.date.addMonths(T0, i)), grid = ms.slice(1).map(m => `<i class="g" style="left:${x(m)}%"></i>`).join('');
+  const row = p => { const a = Math.max(0, x(p.start)), prom = p.was && late(p) ? p.was : p.due, e = Math.min(100, x(prom)), f = Math.min(100, x(p.due)), out = x(p.due) > 100, inside = f > (narrow ? 68 : 80);
+    return `<div class="r"><span class="ui-two"><span>${h(p.n)}</span><small>${by === 'c' ? PEOPLE[p.w][0] : h(p.c)}</small></span><div class="lane">${grid}<button class="b ${a === 0 ? 'is-cut' : ''} ${late(p) || out ? 'is-on' : ''}" data-p="${p.id}" data-k="${p.id}" data-ui-popover="pop" style="left:${a}%;width:${e - a}%" aria-label="${h(p.n)}, finishes ${day(p.due)}${late(p) ? `, promised ${day(p.was)}` : ''}"></button>${late(p) ? `<span class="slip" style="left:${e}%;width:${f - e}%"></span>` : ''}<span class="lab ${inside && !late(p) ? 'is-in' : ''}" style="${inside && !late(p) ? `right:${100 - f}%` : inside ? `right:${100 - f}%;top:-2px` : `left:${f}%`}">${out ? 'until ' : ''}${day(p.due)}${late(p) ? ` <span class="is-bad">${weeks(p)} ${weeks(p) === 1 ? 'week' : 'weeks'} later</span>` : ''}</span></div></div>`; };
+  const l = L.filter(p => p.due).sort((a, b) => a.due < b.due ? -1 : 1), gs = by ? [...new Set(l.map(p => p[by]))] : [null], no = L.filter(p => !p.due);
+  $('#tl').innerHTML = `<div class="ax"><div></div><div>${ms.map((m, i) => `<span style="left:${x(m)}%">${i && x(m) - x(ui.date.today()) < 8 && x(m) > x(ui.date.today()) ? '' : ui.date.MONTHS[m.getMonth()].slice(0, 3)}</span>`).join('')}</div></div>${gs.map(g => `${g ? `<div class="gh">${by === 'w' ? who(g) : h(g)}</div>` : ''}${l.filter(p => !g || p[by] === g).map(row).join('')}`).join('')}<div class="now" aria-hidden="true"><i style="left:${x(ui.date.today())}%"></i><b style="left:${x(ui.date.today())}%">Today</b></div>` + (no.length ? `<div class="gh">No finish date yet</div>${no.map(p => `<div class="r"><span class="ui-two"><span>${h(p.n)}</span><small>${h(p.c)}</small></span><div><button class="ui-btn ui-btn--sm" data-p="${p.id}" data-k="${p.id}" data-ui-popover="pop">Set a finish date</button></div></div>`).join('')}` : '');
+}
+$('#tl').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) fill(b.dataset.p); }, true);
+function fill(id) { cur = L.find(p => p.id === id); $('#pt').textContent = cur.n; $('#ps').textContent = cur.say; $('#pdb').uiSet(cur.due || ''); $('#ph').textContent = cur.was ? `Promised to ${cur.c}: ${day(cur.was)}` : cur.due ? `${cur.done}% of the work is done` : 'Nothing has been promised yet'; }
+$('#pf').addEventListener('submit', e => { e.preventDefault(); const v = $('#pdb').uiValue; if (!v) return $('#pd').focus(); const old = L, id = cur.id; if (v !== cur.due) { L = L.map(p => p.id === id ? { ...p, due: v, was: p.was || p.due || undefined } : p); draw(); const n = L.find(p => p.id === id); ui.toast(`${n.n} now finishes ${day(v)}`, { action: 'Undo', onAction() { L = old; draw(); } }); } ui.hide($('#pop')); $(`[data-k="${id}"]`)?.focus({ preventScroll: true }); });
+$('#zoom').addEventListener('ui:change', e => { months = +e.detail.value; draw(); }); $('#grp').addEventListener('change', e => { by = e.target.value; draw(); });
+let w = innerWidth < 720; addEventListener('resize', () => { if (w !== innerWidth < 720) { w = !w; draw(); } });
+draw(); if (state === 'project-open') addEventListener('load', () => setTimeout(() => $('[data-p=booking]').click(), 50));
+</script>
+</body>
+</html>

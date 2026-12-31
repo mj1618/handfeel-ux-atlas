@@ -102,7 +102,7 @@ Each task is two lines: name and date, then the person, with the action below. A
 - [Onboarding tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/onboarding-tracker.md) in HR screens: A column per new starter, a row per task. The head of each column says if the person can start.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/send-to-helper.md) in Connecting and verifying domains, banks and email: Send a link that shows only these steps. You both see which ones are done.
+- Alternative to [Offboarding checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/offboarding-checklist.md) in Offboarding: One list for one leaver: handover, return kit, access off and final pay, each with name and day.
 
 ## Tested by agents, not by people
 

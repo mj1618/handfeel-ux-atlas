@@ -88,6 +88,8 @@ The invoice becomes a low strip that sticks to the top: header, amount, button a
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
 - Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
+- Alternative to [Brand kit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-settings.md) in Brand kits: Put in your logos, colours and fonts once, and see them on a real email.
+- Alternative to [Brand check](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-check.md) in Brand kits: Marks what does not fit the brand in a design, and fixes each with one press.
 
 ## Tested by agents, not by people
 

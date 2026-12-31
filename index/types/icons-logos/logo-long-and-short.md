@@ -80,3 +80,4 @@ Full logo if it fits beside two buttons, otherwise the mark. On the sign-in page
 - [Browser tab icon (favicon)](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/browser-tab-icon.md): The small icon in the browser tab, with a dot or sign when something is new.
 - [Company logo with fallback](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/partner-logo-with-fallback.md): Logos of other firms in equal boxes, with two letters when there is none.
 - [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- Alternative to [Brand guidelines page](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-page.md) in Brand kits: Logos, colours, fonts and rules on one page, each with its own download or copy.

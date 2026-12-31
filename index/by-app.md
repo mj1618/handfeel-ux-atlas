@@ -20,7 +20,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: notification-preferences, help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages
+- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
 - Parts: kanban, text-editors, triage-queues, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
 
 ## Projects: tasks, boards, plans
@@ -36,7 +36,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: help-blocks, bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, selling-forms, send-money
+- Parts: bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, send-money, savings-goals, scheduled-payments
 
 ## HR: staff, leave, rosters, pay
 
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: social-feeds, media-library-pages, content-screen, page-builders, video-pages, site-settings, draft-previews, event-discovery-pages
-- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, campaigns, gantt
+- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, video-galleries
 
 ## Health: patients, records, appointments
 
@@ -61,7 +61,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, share-dialogs, working-hours, content-moderation, campaigns, hiring, quizzes, course-builders
+- Parts: text-editors, working-hours, content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders
 
 ## Property: listings, tenants, viewings
 

@@ -88,6 +88,7 @@ Three screens: rooms with their last line, the room, the thread. Each has a way 
 - [Conversation inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
+- Alternative to [Groups directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/groups-directory.md) in Groups and followers: Cards with the faces of members, size and activity. Press Join on the card.
 
 ## Tested by agents, not by people
 

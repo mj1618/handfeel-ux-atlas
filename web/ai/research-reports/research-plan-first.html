@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research plan, then report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the report and the chat: the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .sec { scroll-margin-top: 72px; min-width: 0; } .sec h2 { margin: 0 0 8px; font-size: var(--fs-20); line-height: 28px; } .sec p { max-width: 68ch; font-size: var(--fs-16); line-height: 1.6; overflow-wrap: anywhere; } .sec p + p { margin-top: 10px; }
+  .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin: 0 1px 0 3px; padding: 0 5px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-12); font-variant-numeric: tabular-nums; vertical-align: 2px; cursor: pointer; position: relative; } .cite::after { content: ""; position: absolute; inset: -4px -2px; } .cite:hover, .cite[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+  .cmp { width: 100%; max-width: 680px; margin: 14px 0; border-collapse: collapse; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .cmp th, .cmp td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .cmp thead th { color: var(--text-muted); font-size: var(--fs-13); } .cmp :is(th, td):not(:first-child) { text-align: right; padding-right: 0; padding-left: 12px; } .cmp .is-best :is(th, td) { font-weight: var(--fw-strong); }
+  .quiet { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .src { box-sizing: border-box; width: min(360px, calc(100vw - 16px)); } .src:popover-open { display: grid; gap: 8px; } .src q { font-style: normal; } .src a { justify-self: start; }
+  @media (max-width: 640px) { .src { width: 100%; } .cmp th, .cmp td { font-size: var(--fs-13); } .cite { min-width: 26px; height: 26px; border-radius: 13px; } .sec p { line-height: 1.75; } }
+  /* ---- this option ---- */
+  .room { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; } .room[hidden] { display: none; }
+  .plan { display: grid; gap: 16px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .plan h1 { font-size: var(--fs-20); line-height: 28px; } .plan h1 + p { margin-top: 2px; }
+  .steps { list-style: none; display: grid; gap: 2px; margin: 0; padding: 0; } .steps li { display: flex; align-items: flex-start; gap: 12px; min-height: 36px; padding: 7px 0; box-sizing: border-box; } .steps li > span:first-child { flex: 0 0 20px; display: grid; place-items: center; height: 22px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps .is-done > span:first-child { color: var(--good); } .steps .is-now b { font-weight: var(--fw-strong); } .steps b { font-weight: var(--fw-regular); } .steps small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .steps li.is-edit { align-items: center; gap: 4px; padding: 3px 0; } .steps .is-edit > span:first-child { margin-right: 8px; } .steps .ui-textarea { flex: 1; min-width: 0; min-height: var(--h-lg); padding-block: 6px; field-sizing: content; resize: none; }
+  .look { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .foot .quiet { flex: 1 1 200px; order: -1; }
+  .back { justify-self: start; margin-left: -10px; } #paper { gap: 32px; } #paper h1 { font-size: 28px; line-height: 36px; }
+  @media (max-width: 640px) { .room { padding: 16px 16px 32px; } .plan { padding: 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .quiet { flex-basis: 100%; } .steps li.is-edit { gap: 0; } #paper h1 { font-size: 24px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><div class="room" id="room"><div class="ui-chat"><div class="ui-bubble ui-bubble--me">Which carrier should deliver our regional orders?</div></div><section class="plan" id="plan" aria-labelledby="pt"></section></div>
+  <div class="room" id="paper" hidden></div></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, looks for a carrier. The same question, report and sources in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const TITLE = 'Which carrier should deliver our regional orders?';
+const SOURCES = [null,
+  ['Regional delivery survey, October 2026', 'freightwatch.example', 'Of 100 regional parcels, Harbourne Freight delivered 96 on the promised day, Parcelway 94 and Southline Freight 91.'],
+  ['Harbourne Freight: business rates 2026', 'harbournefreight.example', 'Regional Victoria, up to 5 kg: $12.60, fuel surcharge included.'],
+  ['Your carrier bills, July to December', 'Northside Supplies, 26 bills', '3,640 parcels to regional Victoria, $14.20 each on average.'],
+  ['Southline Freight: price list', 'southlinefreight.example', 'Zone 3, up to 5 kg: $11.90 with surcharge.'],
+  ['Christmas delays by carrier', 'freightwatch.example', 'In the three weeks before Christmas, Southline Freight was on time for 84 of 100 parcels.'],
+  ['Harbourne Freight: pick-up times', 'harbournefreight.example', 'Melbourne west: pick-up on working days until 5 pm.'],
+  ['Harbourne Freight: terms for business accounts', 'harbournefreight.example', 'The first contract runs for 12 months. After that, 60 days’ notice.'],
+  ['Parcel complaints 2025 to 2026', 'consumeroffice.example', 'Harbourne Freight: 11 damage complaints for every 1,000 parcels.']];
+/* A sentence stands only while every source it names is in use. */
+const REPORT = [
+  { id: 'answer', title: 'Short answer', parts: [{ t: '**Move regional parcels to Harbourne Freight.** It is on time most often: 96 of 100 parcels.', c: [1] }, { t: 'With 140 parcels a week you save about $11,648 a year.', c: [2, 3] }, { t: 'Southline Freight costs less, but is late more often.', c: [1, 4] }, { table: true }] },
+  { id: 'cost', title: 'What it costs', parts: [{ t: 'You pay Parcelway $14.20 a parcel today, or $103,376 a year.', c: [3] }, { t: 'Harbourne Freight asks $12.60, which comes to $91,728.', c: [2] }, { t: 'Southline Freight asks $11.90, which comes to $86,632.', c: [4] }, { t: 'All prices are for up to 5 kg and include the fuel surcharge.' }] },
+  { id: 'time', title: 'How reliable they are', parts: [{ t: 'In a survey of 1,140 businesses, Harbourne Freight kept its promise for 96 of 100 parcels, Parcelway for 94 and Southline Freight for 91.', c: [1] }, { t: 'Before Christmas, when you send the most, Southline Freight fell to 84.', c: [5] }] },
+  { id: 'terms', title: 'Pick-up and contract', parts: [{ t: 'Harbourne Freight picks up until 5 pm, an hour later than Parcelway does today.', c: [6] }, { t: 'The first contract runs for 12 months, then you can leave with 60 days’ notice.', c: [7] }] },
+  { id: 'doubt', title: 'Where sources disagree', parts: [{ t: 'The survey counts 4 damaged parcels in 1,000 for Harbourne Freight. The consumer office counts 11 complaints.', c: [1, 8] }, { t: 'Ask for a trial of four weeks before you sign.' }] },
+  { id: 'missing', title: 'What I could not find', parts: [{ t: 'Prices above 22 kg. Harbourne Freight gives them only on request.' }, { t: 'Figures for Gippsland alone. The survey counts all of regional Victoria together.' }] }];
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const cite = (n) => `<button class="cite" type="button" data-n="${n}" aria-haspopup="dialog" aria-label="Source ${n}: ${esc(SOURCES[n][0])}">${n}</button>`;
+/* The numbers stay on the line of the last word. */
+const cited = (t, c = []) => strong(t).replace(/(\S+)$/, (w) => (c.length ? `<span class="ui-nowrap" style="white-space:nowrap">${w}${c.map(cite).join('')}</span>` : w));
+function table(off = new Set()) {
+  const cell = (n, v) => (off.has(n) ? 'Not known' : v), row = (name, price, time, best) => `<tr${best ? ' class="is-best"' : ''}><th scope="row">${name}</th><td>${price}</td><td>${time}</td></tr>`;
+  return `<table class="cmp"><thead><tr><th scope="col">Carrier</th><th scope="col">Price a parcel</th><th scope="col">On time</th></tr></thead><tbody>${row('Harbourne Freight', cell(2, '$12.60'), cell(1, '96%'), !off.size)}${row('Southline Freight', cell(4, '$11.90'), cell(1, '91%'))}${row('Parcelway, today', cell(3, '$14.20'), cell(1, '94%'))}</tbody></table>`;
+}
+function body(s, off = new Set()) {
+  const keep = s.parts.filter((p) => !(p.c ?? []).some((n) => off.has(n))), text = keep.filter((p) => p.t);
+  const p = s.id === 'missing' ? text.map((x) => `<p>${strong(x.t)}</p>`).join('') : text.length ? `<p>${text.map((x) => cited(x.t, x.c)).join(' ')}</p>` : '<p class="ui-muted">Not enough sources are left for this part.</p>';
+  return p + (keep.some((x) => x.table) ? table(off) : '');
+}
+const section = (s, off) => `<section class="sec" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${esc(s.title)}</h2>${body(s, off)}</section>`;
+/* One popover for all numbers: which page, and the exact words. */
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet src" id="src" popover aria-label="Source"></div>');
+const src = document.getElementById('src');
+document.addEventListener('click', (e) => { const b = e.target.closest('.cite'); if (!b) return; const n = +b.dataset.n, s = SOURCES[n]; src.innerHTML = `<b>${esc(s[0])}</b><span class="quiet">${esc(s[1])}</span><q>${esc(s[2])}</q><a class="ui-link" href="#source-${n}">${n === 3 ? 'Open the bills' : 'Open the page'}</a>`; ui.show(src, b); });
+
+/* ---- this option ---- */
+const STEPS = [['What we pay now, from our carrier bills', 'cost', 'Read 26 bills'], ['Prices of three carriers for regional Victoria', 'cost', 'Reading price lists'], ['Who is on time, from surveys', 'time', 'Reading 9 surveys'], ['Pick-up times and contracts', 'terms', 'Reading terms'], ['Compare, and recommend one', 'answer', 'Writing the report']];
+let steps, web, bills, phase, at, timer, draft = null, seconds = 0;
+const plan = $('#plan'), left = () => Math.max(1, (steps.length - at) * 3), can = () => web || bills;
+function draw() {
+  const edit = !!draft, run = phase === 'running', done = phase === 'done', stopped = phase === 'stopped', list = edit ? draft : steps;
+  const head = edit ? ['Change the plan', 'Say what to look for, one line each.'] : done ? ['Your report is ready', `${steps.length * 3 + 3} minutes, 8 sources used of 31 read`] : run ? ['Researching', `About ${left()} minutes left. You can close this page. We email you when it is ready.`] : stopped ? ['Research stopped', `${at} of ${steps.length} steps are done. What was found is kept.`] : ['Research plan', `About ${left()} minutes. Nothing starts until you say so.`];
+  plan.innerHTML = `<header><h1 id="pt">${head[0]}</h1><p class="ui-muted">${head[1]}</p></header>${done ? `<p style="font-size:var(--fs-16);line-height:1.6">${has('time') || has('cost') ? '<b>Move regional parcels to Harbourne Freight.</b> It is on time most often and saves about $11,648 a year.' : 'The plan held no prices and no delivery figures, so the report recommends nobody.'}</p>` : `<ol class="steps">${list.map((s, i) => { const past = i < at, now = run && i === at; return edit && i >= at + (run ? 1 : 0) ? `<li class="is-edit"><span>${i + 1}</span><textarea class="ui-textarea" rows="1" aria-label="Step ${i + 1}" data-i="${i}" maxlength="120">${esc(s[0])}</textarea><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-up="${i}" aria-label="Move step ${i + 1} up"${i <= at + (run ? 1 : 0) ? ' disabled' : ''}>${icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Remove step ${i + 1}"${list.length < 2 ? ' disabled' : ''}>${icon('x', 'sm')}</button></li>` : `<li class="${past ? 'is-done' : now ? 'is-now' : ''}"><span>${past ? icon('check', 'sm') : now && !edit ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Now"></span>' : i + 1}</span><span><b>${esc(s[0])}</b>${now && !edit ? `<small>${s[2]}</small>` : ''}</span></li>`; }).join('')}</ol>`}
+    ${edit ? `<div><button class="ui-btn ui-btn--sm" type="button" data-add>${icon('plus', 'sm')}Add a step</button></div>` : ''}${edit || phase === 'plan' ? `<div class="look" role="group" aria-label="Where to look"><label class="ui-choice"><input class="ui-check" type="checkbox" id="web"${web ? ' checked' : ''}><span>Search the web</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="bills"${bills ? ' checked' : ''}><span>Read our carrier bills</span></label></div>` : ''}
+    <div class="foot">${edit ? '<button class="ui-btn ui-btn--primary" type="button" data-save>Use this plan</button><button class="ui-btn" type="button" data-cancel>Cancel</button>' : done ? '<button class="ui-btn ui-btn--primary" type="button" data-open>Open the report</button>' : run ? '<button class="ui-btn" type="button" data-edit>Change what is left</button><button class="ui-btn" type="button" data-stop>Stop</button>' : stopped ? '<button class="ui-btn ui-btn--primary" type="button" data-start>Carry on</button><button class="ui-btn" type="button" data-edit>Change what is left</button>' : `<button class="ui-btn ui-btn--primary" type="button" data-start${can() ? '' : ' disabled'}>Start research</button><button class="ui-btn" type="button" data-edit>Change plan</button>`}</div>${!can() ? '<p class="ui-error"><span>Tick at least one place to look.</span></p>' : ''}`;
+}
+const has = (k) => steps.some((s) => s[1] === k);
+const tick = () => { clearInterval(timer); timer = setInterval(() => { if (draft) return; at++; if (at >= steps.length) { clearInterval(timer); phase = 'done'; draw(); ui.settle(plan); ui.say('Your report is ready'); } else { draw(); ui.say(`Now: ${steps[at][0]}`); } }, 2600); };
+const pull = () => $$('.steps textarea', plan).forEach((i) => { const s = draft[+i.dataset.i]; if (s[0] !== i.value) draft[+i.dataset.i] = [i.value, STEPS.find((x) => x[0] === i.value)?.[1] ?? (s[1] === 'own' ? 'own' : s[1]), s[2]]; });
+plan.onclick = (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, focus = (s) => $(s, plan)?.focus();
+  if ('start' in d) { phase = 'running'; draw(); tick(); ui.settle(plan); focus('[data-stop]'); } else if ('stop' in d) { clearInterval(timer); phase = 'stopped'; draw(); ui.settle(plan); focus('[data-start]'); ui.say('Research stopped'); }
+  else if ('edit' in d) { draft = steps.map((s) => [...s]); draw(); focus('.steps textarea'); } else if ('cancel' in d) { draft = null; draw(); focus('[data-edit]'); }
+  else if ('save' in d) { pull(); draft = draft.filter((s) => s[0].trim()); if (!draft.length) draft = steps; steps = draft; draft = null; if (at >= steps.length) { phase = 'done'; clearInterval(timer); } draw(); focus('.foot .ui-btn--primary, .foot .ui-btn'); }
+  else if ('add' in d) { pull(); draft.push(['', 'own', 'Searching']); draw(); $$('.steps textarea', plan).at(-1).focus(); } else if (d.del) { pull(); const i = +d.del; draft.splice(i, 1); draw(); ($(`[data-del="${Math.min(i, draft.length - 1)}"]`, plan) ?? $('[data-add]', plan)).focus(); }
+  else if (d.up) { pull(); const i = +d.up; [draft[i - 1], draft[i]] = [draft[i], draft[i - 1]]; draw(); const n = $(`[data-up="${i - 1}"]`, plan); (n?.disabled ? $(`[data-i="${i - 1}"]`, plan) : n)?.focus(); } else if ('open' in d) open();
+};
+plan.onchange = (e) => { if (e.target.id === 'web') web = e.target.checked; else if (e.target.id === 'bills') bills = e.target.checked; else return; if (draft) pull(); const id = e.target.id; draw(); document.getElementById(id).focus(); };
+plan.onkeydown = (e) => { if (e.target.matches('.steps textarea') && e.key === 'Enter') { e.preventDefault(); $('[data-add]', plan).click(); } };
+/* Each step of the plan is a part of the report. A step you removed is not in it. */
+function open() {
+  const off = new Set([...(bills ? [] : [3]), ...(web ? [] : [1, 2, 4, 5, 6, 7, 8])]), own = steps.filter((s) => s[1] === 'own'), parts = REPORT.filter((p) => ['answer', 'missing'].includes(p.id) || has(p.id) || (p.id === 'doubt' && has('time')));
+  $('#paper').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button">${icon('arrow-left')}Back to the chat</button><header><h1>${TITLE}</h1><p class="quiet" style="margin-top:8px">28 December 2026</p></header>${parts.filter((p) => p.id !== 'missing').map((p) => section(p, off)).join('')}${own.map((s, i) => `<section class="sec"><h2>${esc(s[0])}</h2><p>I found no page that answers this well enough to rely on.</p></section>`).join('')}${section(REPORT[5])}`;
+  $('#room').hidden = true; $('#paper').hidden = false; scrollTo(0, 0); $('.back').focus({ preventScroll: true }); $('.back').onclick = () => { $('#paper').hidden = true; $('#room').hidden = false; $('[data-open]')?.focus(); };
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearInterval(timer); steps = STEPS.map((x) => [...x]); web = bills = true; draft = null; at = { running: 2, stopped: 2, finished: 5, report: 5 }[s] ?? 0; phase = { running: 'running', stopped: 'stopped', finished: 'done', report: 'done' }[s] ?? 'plan'; $('#paper').hidden = true; $('#room').hidden = false; if (s === 'changing') draft = steps.map((x) => [...x]); draw(); if (s === 'running') tick(); if (s === 'report') open();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo download</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.lg { display: block; max-width: 100%; }
+.sw { background: var(--c); }
+.tile { display: grid; place-items: center; border-radius: var(--r-lg); box-sizing: border-box; border: 1px solid var(--line); }
+
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6) var(--sp-8); align-items: start; }
+h1 { grid-column: 1 / -1; font-size: var(--fs-24); line-height: var(--lh-24); margin: 0; }
+.pre { height: 440px; position: relative; overflow: hidden; padding: 32px; }
+.pre.is-photo { background: none; } .pre > svg.photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pre > .lg { position: relative; } .pre .round { border-radius: 50%; }
+.uses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .uses .ui-choice { min-height: 44px; }
+.is-start { width: 100%; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { font-weight: var(--fw-medium); font-size: var(--fs-14); margin-bottom: 8px; padding: 0; }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; }
+.get { display: grid; gap: 8px; } .get p { margin: 0; text-align: center; }
+details > summary { cursor: pointer; font-weight: var(--fw-medium); padding: 8px 0; min-height: 24px; } details .ui-fields { padding-top: 8px; }
+@media (max-width: 859px) { .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-4); } .pre { height: 220px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Download the Fernway logo</h1>
+  <div class="tile sw pre" id="pre" role="img"></div>
+  <form class="ui-stack ui-stack--lg" id="form">
+    <fieldset><legend>Where will you use it?</legend><div class="uses" id="uses"></div></fieldset>
+    <fieldset id="behind"><legend>What is behind it?</legend><span class="ui-segment" role="group" aria-label="What is behind it" id="back"><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button><button type="button" data-value="photo">Photo</button></span></fieldset>
+    <div id="warn"></div>
+    <div class="get"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="get"></button><p class="ui-small ui-muted" id="what" role="status"></p></div>
+    <details id="own"><summary>Choose it yourself</summary><div class="ui-fields">
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="v">Logo</label><span class="ui-select"><select id="v"></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="t">Colour</label><span class="ui-select"><select id="t"></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="f">File</label><span class="ui-select"><select id="f"><option>PNG</option><option>SVG</option><option>JPG</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="numeric"><span class="ui-control__affix">px</span></div><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>From 16 to 6000</span></p></div></div></details>
+  </form>
+</main>
+<script>
+(() => {
+/* ---- the brand kit of an invented business. Colour codes are data here, not the look of this page ---- */
+const COLOURS = [
+  { id: 'pine', name: 'Pine', hex: '17453B', cmyk: '78 38 66 45', use: 'Main colour, logo, headings' },
+  { id: 'leaf', name: 'Leaf', hex: '2F7D53', cmyk: '80 27 78 13', use: 'Buttons and shapes' },
+  { id: 'apricot', name: 'Apricot', hex: 'F2A65A', cmyk: '2 41 71 0', use: 'Offers, a little at a time' },
+  { id: 'sand', name: 'Sand', hex: 'F5EFE4', cmyk: '3 5 11 0', use: 'Backgrounds' },
+  { id: 'ink', name: 'Ink', hex: '1C2521', cmyk: '76 62 68 72', use: 'Text' }];
+const H = (x) => '#' + x, WHITE = 'FFFFFF', colour = (id) => (id === 'white' ? WHITE : COLOURS.find((c) => c.id === id)?.hex || id);
+const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const light = (hex) => { const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const codeOf = (c, kind) => (kind === 'RGB' ? rgb(c.hex).join(', ') : kind === 'CMYK' ? c.cmyk : H(c.hex));
+const MARK = (a, b) => `<rect x="5" y="4" width="8" height="32" rx="2" fill="${a}"/><path d="M16 4H35C35 12 29.500 17 22 17H16Z" fill="${b}"/><path d="M16 20H29C29 26.500 25 30.500 19 30.500H16Z" fill="${b}"/>`;
+const WORD = (a) => `<path d="M3 34V8H17M3 20.500H14.500M21.500 24.800H37.200A7.900 8.300 0 1 0 34.600 31M43.500 34V16M43.500 23C43.500 18.500 46.500 16.200 51 16.700M56.500 34V16M56.500 23.500A6.200 6.600 0 0 1 69 23.500V34M75 16L80.500 32.500 86.500 17.500 92.500 32.500 98 16M118.500 16V34M118.500 25A7.900 8.300 0 1 0 118.500 25.010M124.500 16L132 32.500M139.500 16L130.500 37C129.300 39.800 127.500 40.800 124.500 40.500" fill="none" stroke="${a}" stroke-width="4" stroke-linejoin="round"/>`;
+const VERSIONS = { full: ['Full logo', 200, 42], stacked: ['Stacked logo', 144, 96], symbol: ['Symbol', 40, 40], word: ['Name only', 144, 44] };
+const TONES = { colour: 'Colour', white: 'White', black: 'Black' };
+/* version, tone; pad and back make a picture with room and a background */
+function logoSvg(version, tone = 'colour', { cls = 'lg', w = '', h = '', pad = 0, back = '', square = false, title = 'Fernway logo' } = {}) {
+  const [, W, T] = VERSIONS[version], a = H(tone === 'white' ? WHITE : tone === 'black' ? '000000' : colour('pine')), b = tone === 'colour' ? H(colour('leaf')) : a;
+  const art = version === 'full' ? MARK(a, b) + `<g transform="translate(56 0)">${WORD(a)}</g>` : version === 'stacked' ? `<g transform="translate(48 0) scale(1.200)">${MARK(a, b)}</g><g transform="translate(0 54)">${WORD(a)}</g>` : version === 'symbol' ? MARK(a, b) : WORD(a);
+  const side = square ? Math.max(W, T) + pad * 2 : 0, fw = side || W + pad * 2, fh = side || T + pad * 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 ${fw} ${fh}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} role="img" aria-label="${title}">${back ? `<rect width="${fw}" height="${fh}" fill="${H(back)}"/>` : ''}<g transform="translate(${(fw - W) / 2} ${(fh - T) / 2})">${art}</g></svg>`;
+}
+function giveFile(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+/* a real SVG, PNG or JPG, made on the spot */
+async function saveLogo({ version = 'full', tone = 'colour', format = 'PNG', width = 1200, pad = 0, back = '', square = false }) {
+  const [, W, T] = VERSIONS[version], fw = square ? Math.max(W, T) + pad * 2 : W + pad * 2, fh = square ? fw : T + pad * 2, hgt = Math.round(width * fh / fw), fill = back || (format === 'JPG' ? (tone === 'white' ? colour('pine') : WHITE) : '');
+  const svg = logoSvg(version, tone, { cls: '', pad, square, back: fill, w: width, h: hgt }), name = `fernway-${VERSIONS[version][0].toLowerCase().replace(/ /g, '-')}-${tone}.${format.toLowerCase()}`;
+  if (format === 'SVG') { giveFile(name, new Blob([svg], { type: 'image/svg+xml' })); return name; }
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = width; c.height = hgt; c.getContext('2d').drawImage(img, 0, 0, width, hgt);
+  giveFile(name, await new Promise((r) => c.toBlob(r, format === 'JPG' ? 'image/jpeg' : 'image/png', 0.92))); return name;
+}
+const FONTS = { Georgia: 'Georgia, "Times New Roman", serif', Arial: 'Arial, Helvetica, sans-serif', 'Courier New': '"Courier New", Courier, monospace', Verdana: 'Verdana, Geneva, sans-serif', 'Times New Roman': '"Times New Roman", Times, serif', 'Trebuchet MS': '"Trebuchet MS", Arial, sans-serif' };
+const copyText = (t, say) => { navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(say, { kind: 'good', replace: true }); };
+
+const $ = (id) => document.getElementById(id);
+const USES = { web: ['Website', { version: 'full', format: 'SVG', width: 400 }], doc: ['Document', { version: 'full', format: 'PNG', width: 1600 }], social: ['Profile picture', { version: 'symbol', format: 'PNG', width: 800, square: true, pad: 12 }], print: ['Print', { version: 'full', format: 'SVG', width: 2400 }] };
+const BACK = { light: 'FFFFFF', dark: '2B3A34', photo: '4A5D55' };
+let s;
+const PHOTO = () => `<svg class="photo" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="440" fill="${H('5A7168')}"/><rect y="286" width="600" height="154" fill="${H('6E5543')}"/><rect x="40" y="40" width="150" height="180" fill="${H('7F988E')}"/><path d="M115 40V220M40 130H190" stroke="${H('5A7168')}" stroke-width="6"/><rect x="380" y="214" width="150" height="72" rx="4" fill="${H('33443D')}"/><rect x="250" y="236" width="86" height="50" fill="${H('9A7B4F')}"/><path d="M446 286v18h-40v8h100v-8h-40v-18z" fill="${H('2A3833')}"/><rect width="600" height="440" fill="${H('17201C')}" opacity=".35"/></svg>`;
+$('uses').innerHTML = Object.entries(USES).map(([k, [n]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="use" value="${k}"><span>${n}</span></label>`).join('');
+$('v').innerHTML = Object.entries(VERSIONS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); $('t').innerHTML = Object.entries(TONES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+const plate = () => (s.tone === 'white' ? colour('pine') : WHITE);
+const see = () => contrast(s.square || s.format === 'JPG' ? plate() : BACK[s.back], s.tone === 'white' ? WHITE : s.tone === 'black' ? '000000' : colour('pine'));
+function draw() {
+  const p = $('pre'), solid = s.square || s.format === 'JPG', w = s.square ? 220 : { full: 380, stacked: 220, symbol: 150, word: 300 }[s.version]; p.classList.toggle('is-photo', s.back === 'photo'); p.style.setProperty('--c', s.square ? 'var(--surface-2)' : H(BACK[s.back]));
+  p.innerHTML = (s.back === 'photo' ? PHOTO() : '') + logoSvg(s.version, s.tone, { cls: s.square ? 'lg round' : 'lg', w, pad: s.pad || (solid ? 10 : 0), square: s.square, back: solid ? plate() : '' }); p.setAttribute('aria-label', `${VERSIONS[s.version][0]}, ${TONES[s.tone].toLowerCase()}, on ${s.back === 'photo' ? 'a photo' : 'a ' + s.back + ' background'}`);
+  document.querySelectorAll('[name=use]').forEach((r) => { r.checked = r.value === s.use; }); $('behind').hidden = s.use === 'social';
+  $('back').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === s.back)));
+  $('v').value = s.version; $('t').value = s.tone; $('f').value = s.format; if (document.activeElement !== $('w')) $('w').value = s.width; $('w').disabled = s.format === 'SVG';
+  $('get').textContent = 'Download ' + s.format; const [, W, T] = VERSIONS[s.version], k = s.square ? 1 : (T + (s.pad || 0) * 2) / (W + (s.pad || 0) * 2);
+  $('what').textContent = `${VERSIONS[s.version][0]}, ${TONES[s.tone].toLowerCase()}, ${s.format === 'SVG' ? 'sharp at any size' : `${s.width} × ${Math.round(s.width * k)} px`}`;
+  const bad = see() < 3, better = s.tone === 'white' ? 'colour' : 'white'; $('warn').hidden = !bad; $('warn').innerHTML = bad ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>The ${TONES[s.tone].toLowerCase()} logo is hard to see on this.</p></div><button class="ui-btn ui-btn--sm" type="button" id="swap">Use ${better}</button></div>` : ''; $('swap')?.addEventListener('click', () => { s.tone = better; draw(); $('get').focus(); });
+}
+const suits = () => { s.tone = s.back === 'light' || s.use === 'social' ? 'colour' : 'white'; };
+function use(k) { s = { back: s?.back || 'light', use: k, ...USES[k][1] }; suits(); draw(); }
+$('uses').onchange = (e) => use(e.target.value);
+$('back').addEventListener('ui:change', (e) => { s.back = e.detail.value; suits(); draw(); });
+$('v').onchange = (e) => { s.version = e.target.value; s.square = false; s.pad = 0; if (s.use === 'social') s.use = ''; draw(); }; $('t').onchange = (e) => { s.tone = e.target.value; draw(); }; $('f').onchange = (e) => { s.format = e.target.value; draw(); };
+$('w').onchange = (e) => { const n = Math.round(+e.target.value), ok = n >= 16 && n <= 6000; $('we').hidden = ok; e.target.setAttribute('aria-invalid', String(!ok)); if (ok) { s.width = n; draw(); } };
+$('form').onsubmit = async (e) => { e.preventDefault(); if (!$('we').hidden && s.format !== 'SVG') { $('own').open = true; $('w').focus(); return; } const b = $('get'); b.setAttribute('aria-busy', 'true'); const n = await saveLogo({ ...s, back: s.square ? plate() : '' }); b.removeAttribute('aria-busy'); ui.toast('Downloaded ' + n, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const k = ui.state; s = null; $('own').open = false; use(k === 'profile-picture' ? 'social' : 'web'); if (k === 'on-a-photo') { s.back = 'photo'; s.use = 'doc'; Object.assign(s, USES.doc[1]); suits(); draw(); } if (k === 'hard-to-see') { s.back = 'dark'; s.tone = 'colour'; $('own').open = true; draw(); } });
+})();
+</script>
+</body>
+</html>

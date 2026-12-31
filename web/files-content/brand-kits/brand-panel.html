@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand kit panel in an editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.lg { display: block; max-width: 100%; }
+.sw { background: var(--c); }
+.tile { display: grid; place-items: center; border-radius: var(--r-lg); box-sizing: border-box; border: 1px solid var(--line); }
+
+.post { display: block; width: 100%; height: auto; box-shadow: var(--shadow); border-radius: 2px; touch-action: manipulation; }
+.part { cursor: pointer; outline: none; }
+.ring { fill: none; stroke: none; }
+.part:hover .ring { stroke: var(--accent); stroke-width: 1.5; }
+.part.is-on .ring { stroke: var(--accent); stroke-width: 3; }
+.part:focus-visible .ring { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 7 4; }
+.post g > text { pointer-events: bounding-box; }
+
+html, body { height: 100%; }
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--bg); }
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { font-size: var(--fs-16); margin: 0; flex: 1; min-width: 0; }
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px 1fr; }
+.panel { background: var(--surface); border-right: 1px solid var(--line); overflow: auto; padding: var(--sp-4); }
+.panel h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-4); display: flex; align-items: center; gap: 8px; } .panel h3 { font-size: var(--fs-14); margin: 0 0 var(--sp-2); }
+.sec { margin-bottom: var(--sp-6); }
+.lgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lgs button, .cols button, .fts button { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 0; cursor: pointer; color: var(--text); font: 13px/18px var(--font-ui); background: var(--surface); min-width: 0; }
+.lgs button { height: 76px; display: grid; place-items: center; background: var(--c); touch-action: none; }
+.lgs button:hover, .cols button:hover, .fts button:hover { border-color: var(--text); } .panel button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .cols button { border: 0; background: none; padding-bottom: 4px; } .cols .sw { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-md); border: 1px solid var(--line-press); margin-bottom: 4px; box-sizing: border-box; } .cols button:hover .sw { border-color: var(--text); } .cols [aria-pressed=true] .sw { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.fts { display: grid; gap: 8px; } .fts button { text-align: left; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; } .fts [aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.fts button:disabled, .cols button:disabled { cursor: default; }
+.fts button:disabled { color: var(--text-muted); }
+.say { min-height: 20px; margin: 8px 0 0; font-size: var(--fs-13); color: var(--text-muted); } .say.is-warn { color: var(--warn); }
+.stage { display: grid; place-items: center; padding: var(--sp-6); min-height: 0; min-width: 0; overflow: auto; } .stage > div { width: min(100%, 560px, calc(100vh - 116px)); }
+.stage.is-over > div { outline: 3px solid var(--accent); outline-offset: 4px; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; width: 130px; }
+.tabs { display: none; }
+@media (max-width: 859px) { .work { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; } .panel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); padding: 0 var(--sp-4) var(--sp-4); height: 264px; box-sizing: border-box; } .panel > h2, .sec > h3 { display: none; } .tabs { display: flex; margin-bottom: var(--sp-3); } .sec { margin: 0; } .sec.is-off { display: none; } .lgs { grid-template-columns: repeat(4, 1fr); } .lgs button { touch-action: manipulation; } .stage { padding: var(--sp-4); } .stage > div { width: min(100%, calc(100vh - 360px)); } }
+@media (max-width: 639px) { .lgs { grid-template-columns: 1fr 1fr; } .lgs button { height: 64px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate">January sale post</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button></header>
+  <div class="work">
+    <aside class="panel" id="panel" aria-label="Brand kit"></aside>
+    <div class="stage" id="stage"><div id="art"></div></div>
+  </div>
+</main>
+<script>
+(() => {
+/* ---- the brand kit of an invented business. Colour codes are data here, not the look of this page ---- */
+const COLOURS = [
+  { id: 'pine', name: 'Pine', hex: '17453B', cmyk: '78 38 66 45', use: 'Main colour, logo, headings' },
+  { id: 'leaf', name: 'Leaf', hex: '2F7D53', cmyk: '80 27 78 13', use: 'Buttons and shapes' },
+  { id: 'apricot', name: 'Apricot', hex: 'F2A65A', cmyk: '2 41 71 0', use: 'Offers, a little at a time' },
+  { id: 'sand', name: 'Sand', hex: 'F5EFE4', cmyk: '3 5 11 0', use: 'Backgrounds' },
+  { id: 'ink', name: 'Ink', hex: '1C2521', cmyk: '76 62 68 72', use: 'Text' }];
+const H = (x) => '#' + x, WHITE = 'FFFFFF', colour = (id) => (id === 'white' ? WHITE : COLOURS.find((c) => c.id === id)?.hex || id);
+const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const light = (hex) => { const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const codeOf = (c, kind) => (kind === 'RGB' ? rgb(c.hex).join(', ') : kind === 'CMYK' ? c.cmyk : H(c.hex));
+const MARK = (a, b) => `<rect x="5" y="4" width="8" height="32" rx="2" fill="${a}"/><path d="M16 4H35C35 12 29.500 17 22 17H16Z" fill="${b}"/><path d="M16 20H29C29 26.500 25 30.500 19 30.500H16Z" fill="${b}"/>`;
+const WORD = (a) => `<path d="M3 34V8H17M3 20.500H14.500M21.500 24.800H37.200A7.900 8.300 0 1 0 34.600 31M43.500 34V16M43.500 23C43.500 18.500 46.500 16.200 51 16.700M56.500 34V16M56.500 23.500A6.200 6.600 0 0 1 69 23.500V34M75 16L80.500 32.500 86.500 17.500 92.500 32.500 98 16M118.500 16V34M118.500 25A7.900 8.300 0 1 0 118.500 25.010M124.500 16L132 32.500M139.500 16L130.500 37C129.300 39.800 127.500 40.800 124.500 40.500" fill="none" stroke="${a}" stroke-width="4" stroke-linejoin="round"/>`;
+const VERSIONS = { full: ['Full logo', 200, 42], stacked: ['Stacked logo', 144, 96], symbol: ['Symbol', 40, 40], word: ['Name only', 144, 44] };
+const TONES = { colour: 'Colour', white: 'White', black: 'Black' };
+/* version, tone; pad and back make a picture with room and a background */
+function logoSvg(version, tone = 'colour', { cls = 'lg', w = '', h = '', pad = 0, back = '', square = false, title = 'Fernway logo' } = {}) {
+  const [, W, T] = VERSIONS[version], a = H(tone === 'white' ? WHITE : tone === 'black' ? '000000' : colour('pine')), b = tone === 'colour' ? H(colour('leaf')) : a;
+  const art = version === 'full' ? MARK(a, b) + `<g transform="translate(56 0)">${WORD(a)}</g>` : version === 'stacked' ? `<g transform="translate(48 0) scale(1.200)">${MARK(a, b)}</g><g transform="translate(0 54)">${WORD(a)}</g>` : version === 'symbol' ? MARK(a, b) : WORD(a);
+  const side = square ? Math.max(W, T) + pad * 2 : 0, fw = side || W + pad * 2, fh = side || T + pad * 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 ${fw} ${fh}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} role="img" aria-label="${title}">${back ? `<rect width="${fw}" height="${fh}" fill="${H(back)}"/>` : ''}<g transform="translate(${(fw - W) / 2} ${(fh - T) / 2})">${art}</g></svg>`;
+}
+function giveFile(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+/* a real SVG, PNG or JPG, made on the spot */
+async function saveLogo({ version = 'full', tone = 'colour', format = 'PNG', width = 1200, pad = 0, back = '', square = false }) {
+  const [, W, T] = VERSIONS[version], fw = square ? Math.max(W, T) + pad * 2 : W + pad * 2, fh = square ? fw : T + pad * 2, hgt = Math.round(width * fh / fw), fill = back || (format === 'JPG' ? (tone === 'white' ? colour('pine') : WHITE) : '');
+  const svg = logoSvg(version, tone, { cls: '', pad, square, back: fill, w: width, h: hgt }), name = `fernway-${VERSIONS[version][0].toLowerCase().replace(/ /g, '-')}-${tone}.${format.toLowerCase()}`;
+  if (format === 'SVG') { giveFile(name, new Blob([svg], { type: 'image/svg+xml' })); return name; }
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = width; c.height = hgt; c.getContext('2d').drawImage(img, 0, 0, width, hgt);
+  giveFile(name, await new Promise((r) => c.toBlob(r, format === 'JPG' ? 'image/jpeg' : 'image/png', 0.92))); return name;
+}
+const FONTS = { Georgia: 'Georgia, "Times New Roman", serif', Arial: 'Arial, Helvetica, sans-serif', 'Courier New': '"Courier New", Courier, monospace', Verdana: 'Verdana, Geneva, sans-serif', 'Times New Roman': '"Times New Roman", Times, serif', 'Trebuchet MS': '"Trebuchet MS", Arial, sans-serif' };
+const copyText = (t, say) => { navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(say, { kind: 'good', replace: true }); };
+
+/* the design on the canvas: a post for the January sale. d = what each part looks like now */
+const PARTS = { back: 'Background', shape: 'Shape', head: 'Heading', body: 'Text', badge: 'Offer', logo: 'Logo' };
+const POST = { back: { c: 'sand' }, shape: { c: 'leaf' }, head: { c: 'pine', f: 'Georgia' }, body: { c: 'ink', f: 'Arial' }, badge: { c: 'apricot' }, logo: { v: 'full', t: 'colour', x: 40, y: 418, w: 150, sx: 1 } };
+const onDark = (hex) => light(hex) < 0.3;
+function postSvg(d, { on = null, only = null } = {}) {
+  const c = (k) => H(colour(d[k].c)), pick = (id, art, box) => (only && !only.includes(id) ? `<g>${art}</g>` : `<g class="part${on === id ? ' is-on' : ''}" data-part="${id}" tabindex="0" role="button" aria-pressed="${on === id}" aria-label="${PARTS[id]}">${art}${box ? `<rect class="ring" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="3"/>` : ''}</g>`);
+  const badge = colour(d.badge.c), ink = H(contrast(badge, WHITE) > contrast(badge, colour('ink')) ? WHITE : colour('ink')), l = d.logo, [, W, T] = l ? VERSIONS[l.v] : [], k = l ? l.w / W : 1;
+  return `<svg class="post" viewBox="0 0 480 480" role="group" aria-label="Post for the January sale">` +
+    pick('back', `<rect width="480" height="480" fill="${c('back')}"/>`, [3, 3, 474, 474]) +
+    pick('shape', `<circle cx="376" cy="318" r="124" fill="${c('shape')}"/>`, [250, 192, 252, 252]) +
+    `<g aria-hidden="true" transform="translate(306 226)"><path d="M0 40L96 14 144 60 48 92Z" fill="${H('FFFFFF')}"/><path d="M0 40L48 92V146L0 94Z" fill="${H('D9E2DC')}"/><path d="M48 92L144 60V114L48 146Z" fill="${H('EEF2EF')}"/><path d="M48 106L144 74M48 120L144 88M48 133L144 101" stroke="${H('C4D0C8')}" stroke-width="2"/></g>` +
+    pick('head', `<text x="40" y="92" font-family='${FONTS[d.head.f]}' font-weight="700" font-size="46" fill="${c('head')}"><tspan x="40">Stock up for</tspan><tspan x="40" dy="52">January</tspan></text>`, [32, 46, 336, 116]) +
+    pick('body', `<text x="40" y="200" font-family='${FONTS[d.body.f]}' font-size="20" fill="${c('body')}"><tspan x="40">Paper, pens and folders,</tspan><tspan x="40" dy="28">until 16 January</tspan></text>`, [32, 178, 250, 62]) +
+    pick('badge', `<rect x="40" y="272" width="150" height="58" rx="29" fill="${c('badge')}"/><text x="115" y="309" text-anchor="middle" font-family='${FONTS.Arial}' font-weight="700" font-size="24" fill="${ink}">20% off</text>`, [34, 266, 162, 70]) +
+    (l ? pick('logo', `<g transform="translate(${l.x} ${l.y}) scale(${k * l.sx} ${k})">${logoSvg(l.v, l.t, { cls: '', w: W, h: T })}</g><rect x="${l.x}" y="${l.y}" width="${l.w * l.sx}" height="${T * k}" fill="none" pointer-events="all"/>`, [l.x - 7, l.y - 7, l.w * l.sx + 14, T * k + 14]) : '') + '</svg>';
+}
+
+const $ = (id) => document.getElementById(id), LOGOS = [['full', 'colour', 'white'], ['full', 'white', 'pine'], ['symbol', 'colour', 'sand'], ['stacked', 'colour', 'white']], STY = [['Heading', 'Georgia', 700, 20], ['Text', 'Arial', 400, 16]];
+let d, on = null, past = [], next = [], note = null, drag = false;
+const copy = (x) => JSON.parse(JSON.stringify(x)), keep = () => { past.push(copy(d)); next = []; };
+const text = (id) => id === 'head' || id === 'body', behind = () => colour(d.back.c);
+function panel() {
+  if (ui.state === 'no-kit') { $('panel').innerHTML = '<div class="ui-empty"><h3>No brand kit yet</h3><p>Helena Brandt can add your logos, colours and fonts.</p><div class="ui-empty__actions"><button class="ui-btn" id="askher">Ask Helena</button></div></div>'; $('askher').onclick = (e) => { e.target.textContent = 'Asked'; e.target.setAttribute('aria-disabled', 'true'); ui.toast('Helena has been asked to add it', { kind: 'good', replace: true }); }; return; }
+  $('panel').innerHTML = `<h2>${logoSvg('symbol', 'colour', { w: 20, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}Fernway brand kit</h2><div class="ui-tabs tabs" role="tablist" aria-label="Brand kit"><button class="ui-tab" role="tab" data-value="s1">Logos</button><button class="ui-tab" role="tab" data-value="s2" aria-selected="true">Colours</button><button class="ui-tab" role="tab" data-value="s3">Fonts</button></div>
+    <section class="sec is-off" id="s1"><h3>Logos</h3><div class="lgs">${LOGOS.map(([v, t, b], i) => `<button type="button" data-l="${i}" style="--c:${H(colour(b))}" aria-label="Put in: ${VERSIONS[v][0]}, ${TONES[t].toLowerCase()}">${logoSvg(v, t, { w: v === 'full' ? 104 : v === 'symbol' ? 36 : 66, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</button>`).join('')}</div></section>
+    <section class="sec" id="s2"><h3 id="ct">Colours</h3><div class="cols">${[...COLOURS, { id: 'white', name: 'White', hex: WHITE }].map((c) => `<button type="button" data-c="${c.id}" aria-label="${c.name}"><span class="sw" style="--c:${H(c.hex)}"></span>${c.name}</button>`).join('')}</div><p class="say" id="say" role="status"></p></section>
+    <section class="sec is-off" id="s3"><h3>Fonts</h3><div class="fts">${STY.map(([n, f, w, s]) => `<button type="button" data-f="${f}"><span style="font:${w} ${s}px/28px ${FONTS[f].replaceAll('"', "'")}">${n}</span><span class="ui-muted">${f}</span></button>`).join('')}</div><p class="say" id="fsay"></p></section>`;
+  $('panel').querySelector('.tabs').addEventListener('ui:change', (e) => ['s1', 's2', 's3'].forEach((s) => { $(s).classList.toggle('is-off', s !== e.detail.value); }));
+}
+function draw() {
+  const f = document.activeElement?.dataset?.part; $('art').innerHTML = postSvg(d, { on }); if (f) $('art').querySelector(`[data-part=${f}]`)?.focus({ preventScroll: true });
+  $('undo').disabled = !past.length; $('redo').disabled = !next.length; if (!$('ct')) return;
+  const can = on && d[on] && d[on].c; $('ct').textContent = can ? `Colour of the ${PARTS[on].toLowerCase()}` : 'Colours';
+  document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(!!can && d[on].c === b.dataset.c)));
+  document.querySelectorAll('[data-f]').forEach((b) => { b.disabled = !text(on); b.setAttribute('aria-pressed', String(text(on) && d[on].f === b.dataset.f)); }); $('fsay').textContent = text(on) ? '' : 'Choose a text on the design first';
+  const low = text(on) && contrast(colour(d[on].c), behind()) < (on === 'head' ? 3 : 4.5), fix = onDark(behind()) ? 'white' : on === 'head' ? 'pine' : 'ink', s = $('say'), lost = on === 'back' ? [['head', 3], ['body', 4.5]].filter(([k, n]) => contrast(colour(d[k].c), behind()) < n).map(([k]) => k) : []; s.classList.toggle('is-warn', low || lost.length > 0); s.innerHTML = lost.length ? `The ${lost.map((k) => PARTS[k].toLowerCase()).join(' and ')} cannot be read now. <button class="ui-link" id="fixall">Make it readable</button>` : low ? `Hard to read here. <button class="ui-link" id="fix">Use ${fix === 'white' ? 'White' : COLOURS.find((c) => c.id === fix).name}</button>` : note ? ui.escape(note) : on === 'logo' ? 'The logo keeps its own colours. Choose another version under Logos.' : on ? '' : 'Choose something on the design first'; $('fix')?.addEventListener('click', () => paint(fix)); $('fixall')?.addEventListener('click', () => { keep(); lost.forEach((k) => { d[k].c = onDark(behind()) ? 'white' : k === 'head' ? 'pine' : 'ink'; }); draw(); });
+}
+function paint(c) { if (!on || !d[on].c) { note = null; ui.toast(on ? 'The logo keeps its own colours' : 'Choose something on the design first', { replace: true }); return; } if (d[on].c === c) return; keep(); d[on].c = c; note = null; if (on === 'back' && d.logo) { const t = onDark(behind()) ? 'white' : 'colour'; if (d.logo.t !== t) { d.logo.t = t; note = `The logo is ${t === 'white' ? 'white' : 'in colour'} now, so it can be read`; } } draw(); }
+/* the logo goes where one was, in the version that can be read there */
+function put(i, at) { const [v, t] = LOGOS[i]; keep(); const w = { full: 150, symbol: 52, stacked: 110 }[v], h = w * VERSIONS[v][2] / VERSIONS[v][1], old = d.logo; let x = old ? old.x : 40, y = old ? old.y + VERSIONS[old.v][2] * old.w / VERSIONS[old.v][1] - h : 440 - h; if (at) { x = Math.max(16, Math.min(464 - w, at[0] - w / 2)); y = Math.max(16, Math.min(464 - h, at[1] - h / 2)); } const right = onDark(behind()) ? 'white' : 'colour'; d.logo = { v, t: right, x, y, w, sx: 1 }; on = 'logo'; note = right === t ? null : `Put in ${right === 'white' ? 'white' : 'colour'}, because the background is ${right === 'white' ? 'dark' : 'light'}`; draw(); if (note) ui.toast(note, { replace: true }); }
+$('panel').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) paint(b.dataset.c); else if (b.dataset.f && d[on].f !== b.dataset.f) { keep(); d[on].f = b.dataset.f; draw(); } else if (b.dataset.l && !drag) put(+b.dataset.l); });
+const pt = (e) => { const r = $('art').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 480, (e.clientY - r.top) / r.height * 480]; }, track = (e, mv, up) => { const id = e.pointerId, m = (x) => x.pointerId === id && mv(x), u = (x) => { if (x.pointerId !== id) return; removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); up(x, x.type === 'pointercancel'); }; addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); };
+$('panel').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-l]'); if (!b || e.button || innerWidth < 860) return; const x0 = e.clientX, y0 = e.clientY; let g; drag = false; track(e, (ev) => { if (!g && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) { drag = true; g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = logoSvg(LOGOS[+b.dataset.l][0], 'colour'); document.body.append(g); } if (g) { g.style.translate = `${ev.clientX - 65}px ${ev.clientY - 14}px`; const [x, y] = pt(ev); $('stage').classList.toggle('is-over', x > 0 && x < 480 && y > 0 && y < 480); } }, (ev, off) => { setTimeout(() => { drag = false; }); if (!g) return; g.remove(); $('stage').classList.remove('is-over'); const p = pt(ev); if (!off && p[0] > 0 && p[0] < 480 && p[1] > 0 && p[1] < 480) put(+b.dataset.l, p); }); });
+const pick = (id) => { on = id; note = null; draw(); };
+$('art').addEventListener('pointerdown', (e) => { const g = e.target.closest('[data-part]'); if (!g || e.button) return; const id = g.dataset.part; if (id !== 'logo') return; const p = pt(e), o = { ...d.logo }; let far = false; track(e, (ev) => { const q = pt(ev); if (!far && Math.hypot(q[0] - p[0], q[1] - p[1]) < 5) return; if (!far) { far = true; keep(); on = 'logo'; } d.logo.x = Math.max(16, Math.min(464 - o.w, o.x + q[0] - p[0])); d.logo.y = Math.max(16, Math.min(420, o.y + q[1] - p[1])); draw(); }, () => {}); if (e.pointerType === 'touch' && on === 'logo') e.preventDefault(); });
+$('art').addEventListener('click', (e) => { const g = e.target.closest('[data-part]'); if (g) pick(g.dataset.part); });
+$('art').addEventListener('keydown', (e) => { const g = e.target.closest('[data-part]'); if (!g) return; const id = g.dataset.part; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); } else if (id === 'logo' && on === 'logo' && /^Arrow/.test(e.key)) { e.preventDefault(); keep(); const [x, y] = { ArrowUp: [0, -8], ArrowDown: [0, 8], ArrowLeft: [-8, 0], ArrowRight: [8, 0] }[e.key]; d.logo.x = Math.max(16, Math.min(464 - d.logo.w, d.logo.x + x)); d.logo.y = Math.max(16, Math.min(420, d.logo.y + y)); draw(); } else if (id === 'logo' && (e.key === 'Delete' || e.key === 'Backspace')) { keep(); delete d.logo; on = null; draw(); } else if (e.key === 'Escape') pick(null); });
+$('stage').addEventListener('click', (e) => { if (e.target === $('stage')) pick(null); });
+$('undo').onclick = () => { if (!past.length) return; next.push(copy(d)); d = past.pop(); note = null; if (on && !d[on]) on = null; draw(); }; $('redo').onclick = () => { if (!next.length) return; past.push(copy(d)); d = next.pop(); note = null; if (on && !d[on]) on = null; draw(); };
+document.addEventListener('ui:state', () => { d = copy(POST); past = []; next = []; note = null; on = { default: 'head', 'dark-background': 'back' }[ui.state] || null; if (ui.state === 'dark-background') { d.back.c = 'pine'; d.head.c = 'white'; d.body.c = 'sand'; d.logo.t = 'white'; } if (ui.state === 'hard-to-read') { on = 'body'; d.body.c = 'apricot'; } if (ui.state === 'nothing-chosen') delete d.logo; panel(); draw(); });
+})();
+</script>
+</body>
+</html>

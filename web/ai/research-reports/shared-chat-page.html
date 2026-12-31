@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared AI chat page, to read</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the report and the chat: the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .sec { scroll-margin-top: 72px; min-width: 0; } .sec h2 { margin: 0 0 8px; font-size: var(--fs-20); line-height: 28px; } .sec p { max-width: 68ch; font-size: var(--fs-16); line-height: 1.6; overflow-wrap: anywhere; } .sec p + p { margin-top: 10px; }
+  .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin: 0 1px 0 3px; padding: 0 5px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-12); font-variant-numeric: tabular-nums; vertical-align: 2px; cursor: pointer; position: relative; } .cite::after { content: ""; position: absolute; inset: -4px -2px; } .cite:hover, .cite[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+  .cmp { width: 100%; max-width: 680px; margin: 14px 0; border-collapse: collapse; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .cmp th, .cmp td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .cmp thead th { color: var(--text-muted); font-size: var(--fs-13); } .cmp :is(th, td):not(:first-child) { text-align: right; padding-right: 0; padding-left: 12px; } .cmp .is-best :is(th, td) { font-weight: var(--fw-strong); }
+  .quiet { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .src { box-sizing: border-box; width: min(360px, calc(100vw - 16px)); } .src:popover-open { display: grid; gap: 8px; } .src q { font-style: normal; } .src a { justify-self: start; }
+  @media (max-width: 640px) { .src { width: 100%; } .cmp th, .cmp td { font-size: var(--fs-13); } .cite { min-width: 26px; height: 26px; border-radius: 13px; } .sec p { line-height: 1.75; } }
+  /* ---- this option ---- */
+  .turn { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 80px; } .turn .ui-bubble { max-width: 85%; } .say { display: grid; gap: 10px; min-width: 0; font-size: var(--fs-16); line-height: 1.6; } .say p { max-width: 68ch; overflow-wrap: anywhere; } .say blockquote { margin: 0; padding: 14px 18px; border-radius: var(--r-lg); background: var(--surface-2); } .say .cmp { margin: 4px 0 0; }
+  .turns { display: grid; gap: 32px; min-width: 0; }
+  .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 24px; background: var(--surface-2); border-bottom: 1px solid var(--line); } .mine[hidden] { display: none; } .mine p { flex: 1 1 280px; } .mine div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .page { display: grid; grid-template-columns: minmax(0, 720px) 220px; justify-content: center; gap: 64px; padding: 40px 32px 48px; } .page[hidden] { display: none; } .head h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } .by { display: flex; align-items: center; gap: 10px; margin-top: 14px; } .main { display: grid; gap: 32px; min-width: 0; }
+  .side { position: sticky; top: 40px; align-self: start; } .side h2 { font-size: var(--fs-14); margin-bottom: 4px; } .side ul { list-style: none; margin: 0; padding: 0; } .side a { display: block; padding: 6px 0; color: var(--text-muted); text-decoration: none; } .side a:hover { color: var(--text); text-decoration: underline; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 20px; border-top: 1px solid var(--line); } .end p { flex: 1 1 300px; } .gone { padding-top: 80px; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 32px; } .side { display: none; } .head h1 { font-size: 24px; line-height: 32px; } .mine { padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="mine" id="mine" role="region" aria-label="Your shared page" hidden></div>
+<main><div class="page" id="page"><div class="main"><header class="head"><h1>Carriers for our regional orders</h1><div class="by"><span class="ui-avatar ui-avatar--5" aria-hidden="true">PR</span><span class="ui-two ui-two--wrap"><span>Priya Raghunathan shared this chat with an AI</span><small id="when"></small></span></div></header>
+    <div class="turns" id="turns"></div>
+    <footer class="end"><p class="quiet">AI can be wrong. Press a number to see the source. <button class="ui-link" type="button" data-ui-menu="why">Report this page</button></p><button class="ui-btn" type="button" data-ui-copy="https://chat.northside.example/s/k4m-22p"><i data-ui-icon="link"></i>Copy link</button></footer></div>
+  <nav class="side" aria-label="Questions in this chat"><h2>Questions</h2><ul id="jump"></ul></nav></div>
+  <div class="ui-empty gone" id="gone" hidden></div></main>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="What is wrong?"><button class="ui-menu__item"><span>It shows private details</span></button><button class="ui-menu__item"><span>It is wrong or harmful</span></button><button class="ui-menu__item"><span>It is spam</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, looks for a carrier. The same question, report and sources in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const TITLE = 'Which carrier should deliver our regional orders?';
+const SOURCES = [null,
+  ['Regional delivery survey, October 2026', 'freightwatch.example', 'Of 100 regional parcels, Harbourne Freight delivered 96 on the promised day, Parcelway 94 and Southline Freight 91.'],
+  ['Harbourne Freight: business rates 2026', 'harbournefreight.example', 'Regional Victoria, up to 5 kg: $12.60, fuel surcharge included.'],
+  ['Your carrier bills, July to December', 'Northside Supplies, 26 bills', '3,640 parcels to regional Victoria, $14.20 each on average.'],
+  ['Southline Freight: price list', 'southlinefreight.example', 'Zone 3, up to 5 kg: $11.90 with surcharge.'],
+  ['Christmas delays by carrier', 'freightwatch.example', 'In the three weeks before Christmas, Southline Freight was on time for 84 of 100 parcels.'],
+  ['Harbourne Freight: pick-up times', 'harbournefreight.example', 'Melbourne west: pick-up on working days until 5 pm.'],
+  ['Harbourne Freight: terms for business accounts', 'harbournefreight.example', 'The first contract runs for 12 months. After that, 60 days’ notice.'],
+  ['Parcel complaints 2025 to 2026', 'consumeroffice.example', 'Harbourne Freight: 11 damage complaints for every 1,000 parcels.']];
+/* A sentence stands only while every source it names is in use. */
+const REPORT = [
+  { id: 'answer', title: 'Short answer', parts: [{ t: '**Move regional parcels to Harbourne Freight.** It is on time most often: 96 of 100 parcels.', c: [1] }, { t: 'With 140 parcels a week you save about $11,648 a year.', c: [2, 3] }, { t: 'Southline Freight costs less, but is late more often.', c: [1, 4] }, { table: true }] },
+  { id: 'cost', title: 'What it costs', parts: [{ t: 'You pay Parcelway $14.20 a parcel today, or $103,376 a year.', c: [3] }, { t: 'Harbourne Freight asks $12.60, which comes to $91,728.', c: [2] }, { t: 'Southline Freight asks $11.90, which comes to $86,632.', c: [4] }, { t: 'All prices are for up to 5 kg and include the fuel surcharge.' }] },
+  { id: 'time', title: 'How reliable they are', parts: [{ t: 'In a survey of 1,140 businesses, Harbourne Freight kept its promise for 96 of 100 parcels, Parcelway for 94 and Southline Freight for 91.', c: [1] }, { t: 'Before Christmas, when you send the most, Southline Freight fell to 84.', c: [5] }] },
+  { id: 'terms', title: 'Pick-up and contract', parts: [{ t: 'Harbourne Freight picks up until 5 pm, an hour later than Parcelway does today.', c: [6] }, { t: 'The first contract runs for 12 months, then you can leave with 60 days’ notice.', c: [7] }] },
+  { id: 'doubt', title: 'Where sources disagree', parts: [{ t: 'The survey counts 4 damaged parcels in 1,000 for Harbourne Freight. The consumer office counts 11 complaints.', c: [1, 8] }, { t: 'Ask for a trial of four weeks before you sign.' }] },
+  { id: 'missing', title: 'What I could not find', parts: [{ t: 'Prices above 22 kg. Harbourne Freight gives them only on request.' }, { t: 'Figures for Gippsland alone. The survey counts all of regional Victoria together.' }] }];
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const cite = (n) => `<button class="cite" type="button" data-n="${n}" aria-haspopup="dialog" aria-label="Source ${n}: ${esc(SOURCES[n][0])}">${n}</button>`;
+/* The numbers stay on the line of the last word. */
+const cited = (t, c = []) => strong(t).replace(/(\S+)$/, (w) => (c.length ? `<span class="ui-nowrap" style="white-space:nowrap">${w}${c.map(cite).join('')}</span>` : w));
+function table(off = new Set()) {
+  const cell = (n, v) => (off.has(n) ? 'Not known' : v), row = (name, price, time, best) => `<tr${best ? ' class="is-best"' : ''}><th scope="row">${name}</th><td>${price}</td><td>${time}</td></tr>`;
+  return `<table class="cmp"><thead><tr><th scope="col">Carrier</th><th scope="col">Price a parcel</th><th scope="col">On time</th></tr></thead><tbody>${row('Harbourne Freight', cell(2, '$12.60'), cell(1, '96%'), !off.size)}${row('Southline Freight', cell(4, '$11.90'), cell(1, '91%'))}${row('Parcelway, today', cell(3, '$14.20'), cell(1, '94%'))}</tbody></table>`;
+}
+function body(s, off = new Set()) {
+  const keep = s.parts.filter((p) => !(p.c ?? []).some((n) => off.has(n))), text = keep.filter((p) => p.t);
+  const p = s.id === 'missing' ? text.map((x) => `<p>${strong(x.t)}</p>`).join('') : text.length ? `<p>${text.map((x) => cited(x.t, x.c)).join(' ')}</p>` : '<p class="ui-muted">Not enough sources are left for this part.</p>';
+  return p + (keep.some((x) => x.table) ? table(off) : '');
+}
+const section = (s, off) => `<section class="sec" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${esc(s.title)}</h2>${body(s, off)}</section>`;
+/* One popover for all numbers: which page, and the exact words. */
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet src" id="src" popover aria-label="Source"></div>');
+const src = document.getElementById('src');
+document.addEventListener('click', (e) => { const b = e.target.closest('.cite'); if (!b) return; const n = +b.dataset.n, s = SOURCES[n]; src.innerHTML = `<b>${esc(s[0])}</b><span class="quiet">${esc(s[1])}</span><q>${esc(s[2])}</q><a class="ui-link" href="#source-${n}">${n === 3 ? 'Open the bills' : 'Open the page'}</a>`; ui.show(src, b); });
+
+/* ---- this option ---- */
+const TALK = [
+  { q: TITLE, a: () => `<p>${REPORT[0].parts.slice(0, 2).map((x) => cited(x.t, x.c)).join(' ')}</p>${table()}` },
+  { q: 'Is there a catch in the contract?', a: () => `<p>${cited('Yes, the first year.', [])} ${REPORT[3].parts.slice(1).map((x) => cited(x.t, x.c)).join(' ')} Ask for a trial of four weeks before you sign.</p>` },
+  { q: 'Write a message to Harbourne Freight', a: () => `<blockquote id="letter">Hello, we send about 140 parcels a week to regional Victoria, most of them under 5 kg. We would like to try your service for four weeks from 1 February. Is that possible at your business rate of $12.60, and could you pick up at 4.30 pm in Footscray?</blockquote><div><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="#letter">Copy message</button></div>` }];
+const NEWER = { q: 'What would Southline Freight cost for the same parcels?', a: () => `<p>${REPORT[1].parts.slice(2, 3).map((x) => cited(x.t, x.c)).join(' ')} That is $5,096 a year less than Harbourne Freight, with 5 more late parcels in every 100.</p>` };
+const turn = (t, i) => `<section class="turn" id="q${i}" aria-label="Question ${i + 1}"><div class="ui-bubble ui-bubble--me">${esc(t.q)}</div><div class="say">${typeof t.a === 'function' ? t.a() : t.a}</div></section>`;
+let turns, live, newer; const mine = $('#mine'), own = () => /owner|updated/.test(ui.state);
+function draw() {
+  $('#page').hidden = !live; $('#gone').hidden = live; mine.hidden = !own(); $('#when').textContent = `28 December 2026, ${turns.length} questions`;
+  $('#turns').innerHTML = turns.map(turn).join(''); $('#jump').innerHTML = turns.map((t, i) => `<li><a href="#q${i}">${esc(t.q)}</a></li>`).join('');
+  if (own()) mine.innerHTML = live ? `<p><b>${newer ? '1 newer question is not on this page' : 'This page shows your whole chat'}</b><br><span class="ui-muted">Anyone with the link can read it. They do not see your files.</span></p><div>${newer ? '<button class="ui-btn" type="button" data-update>Add it</button>' : ''}<button class="ui-btn" type="button" data-stop>Stop sharing</button></div>` : '<p><b>Sharing is off</b><br><span class="ui-muted">The link shows nothing. Your chat is still yours.</span></p><div><button class="ui-btn" type="button" data-share>Share again</button></div>';
+  if (!live) $('#gone').innerHTML = `<h3>This chat is no longer shared</h3><p>${own() ? 'This is what people with the link see now.' : 'Priya Raghunathan turned the link off. Ask her for a new one.'}</p>`;
+}
+mine.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const was = [turns, live, newer], undo = { action: 'Undo', onAction() { [turns, live, newer] = was; draw(); } };
+  if ('update' in b.dataset) { turns = [...turns, NEWER]; newer = false; draw(); ui.toast('The page now has 4 questions', undo); } else if ('stop' in b.dataset) { live = false; draw(); ui.toast('The link is off', undo); } else { live = true; draw(); ui.toast('The same link works again', { kind: 'good' }); }
+  ui.settle(mine); $('button', mine)?.focus({ preventScroll: true }); };
+document.getElementById('why').onclick = (e) => { if (e.target.closest('button')) ui.toast('Thank you. Somebody looks at it within a day.'); };
+$('#jump').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.getAttribute('href')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; live = s !== 'link-off'; newer = s !== 'updated'; turns = s === 'updated' ? [...TALK, NEWER] : [...TALK]; draw(); if (s === 'source-open') setTimeout(() => $('.cite').click(), 80); });
+</script>
+</body>
+</html>

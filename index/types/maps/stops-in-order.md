@@ -91,9 +91,9 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
+- Alternative to [Day plan beside a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/day-plan-beside-map.md) in Journey and trip planners: The day as a list of times, its route on the map. Drag a place and all times follow.
 - Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
-- Alternative to [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md) in Plan your visit pages: Say how much time you have and get a numbered route on the floor plan.
 
 ## Tested by agents, not by people
 

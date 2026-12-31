@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error page with stack trace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 20px; } h1 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: start; } .top p { margin-top: 4px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ev { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; } .ev > div { display: flex; align-items: center; gap: 4px; }
+  .frames { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .frames > * + * { border-top: 1px solid var(--line); }
+  .fr summary { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; min-height: 44px; padding: 8px 16px; cursor: pointer; list-style: none; } .fr summary::-webkit-details-marker { display: none; } .fr summary:hover { background: var(--wash-1); } .fr summary:focus-visible { outline-offset: -2px; }
+  .fr summary .ui-icon { transition: transform var(--dur-1); } .fr[open] summary .ui-icon { transform: rotate(90deg); } .fr b { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .fr summary span { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; min-width: 0; }
+  .src { margin: 0; padding: 8px 0; overflow-x: auto; background: var(--surface-2); font: var(--fs-13)/24px var(--font-mono); counter-reset: none; } .src div { display: grid; grid-template-columns: 52px max-content; min-width: max-content; padding-right: 16px; } .src i { font-style: normal; text-align: right; padding-right: 16px; color: var(--text-muted); user-select: none; } .src code { padding: 0; background: none; font: inherit; white-space: pre; } .src .hit { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); font-weight: var(--fw-strong); } .src .hit i { color: var(--text); }
+  .vals { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; margin: 0; padding: 12px 16px 14px; font: var(--fs-13)/20px var(--font-mono); } .vals dt { color: var(--text-muted); } .vals dd { margin: 0; overflow-wrap: anywhere; } .vals .bad { color: var(--bad); font-weight: var(--fw-strong); }
+  .lib { display: block; width: 100%; padding: 10px 16px; min-height: 40px; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .lib:hover { background: var(--wash-1); }
+  .side { display: grid; gap: 28px; align-content: start; } .side section { display: grid; gap: 10px; } .share { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .share li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .share small { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text-muted) var(--v), var(--surface-2) var(--v)); } .share span:nth-child(2) { font-variant-numeric: tabular-nums; }
+  .raw { padding: 14px 16px; font: var(--fs-13)/22px var(--font-mono); overflow-wrap: anywhere; }
+  @media (max-width: 720px) { .top { grid-template-columns: minmax(0, 1fr); } .fr summary { padding: 8px 12px; } .vals { padding: 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top">
+    <div><h1>TypeError: Cannot read properties of null (reading 'postcode')</h1><p class="ui-muted">Checkout, when a customer presses Pay</p></div>
+    <div class="acts"><button class="ui-btn" id="who" data-ui-menu="people"><span class="ui-avatar ui-avatar--xs ui-avatar--none"><i data-ui-icon="user sm"></i></span><span id="who-t">Assign</span></button>
+      <span class="ui-btn-group" id="fix"><button class="ui-btn ui-btn--primary" id="res">Resolve</button><button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="fix" aria-label="Other ways to resolve"><i data-ui-icon="chevron-down sm"></i></button></span>
+      <button class="ui-btn" id="reopen" hidden>Open again</button></div>
+  </header>
+  <div id="note" hidden></div>
+  <dl class="ui-stats"><div class="ui-stat"><dt>Customers stopped</dt><dd id="s-who">43</dd></div><div class="ui-stat"><dt>Times</dt><dd id="s-n">118</dd></div><div class="ui-stat"><dt>First seen</dt><dd id="s-first">9:14 am <span class="ui-delta">today, in 4.18</span></dd></div><div class="ui-stat"><dt>Last seen</dt><dd id="s-last">2 min ago</dd></div></dl>
+  <div class="ui-with-aside">
+    <section class="ui-stack ui-stack--sm">
+      <div class="ev"><h2>Stack trace</h2><div><span class="ui-small ui-muted" id="ev-t" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="older" data-ui-tip="Older example"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="newer" data-ui-tip="Newer example"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--sm" id="copy">Copy</button></div></div>
+      <div class="frames" id="frames"></div>
+    </section>
+    <aside class="ui-aside side">
+      <section><h2>Likely from this change</h2><div><p class="ui-strong">Show delivery cost before the address is complete</p><p class="ui-small ui-muted">Malik Osei, live with 4.18 at 9:08 am, 6 minutes before the first error</p></div><div><button class="ui-btn ui-btn--sm" data-ui-dialog="diff">See the change</button></div></section>
+      <section><h2>What the failures share</h2><ul class="share"><li><span>Pick up in shop</span><span>100%</span><small style="--v:100%"></small></li><li><span>Version 4.18</span><span>100%</span><small style="--v:100%"></small></li><li><span>On a phone</span><span>64%</span><small style="--v:64%"></small></li></ul></section>
+    </aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ways" popover><button class="ui-menu__item" data-way="now"><span>Resolve now</span></button><button class="ui-menu__item" data-way="next"><span>Resolve when 4.19 is live</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-way="mute"><span>Mute until it hits 100 customers</span></button></div>
+<div class="ui-menu" id="people" popover aria-label="Assign to"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a person" aria-label="Find a person"></label><div role="menu" aria-label="People"><button class="ui-menu__item" data-p="Malik Osei"><span>Malik Osei</span><span class="ui-menu__end">Made the change</span></button><button class="ui-menu__item" data-p="Imogen Kerr"><span>Imogen Kerr</span></button><button class="ui-menu__item" data-p="Priya Raghunathan"><span>Priya Raghunathan</span></button><button class="ui-menu__item" data-p="Tom Whitfield"><span>Tom Whitfield</span></button></div><p class="ui-menu__none" hidden>Nobody by that name</p></div>
+<dialog class="ui-dialog ui-dialog--lg" id="diff"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Show delivery cost before the address is complete</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><div class="ui-code__head">checkout/deliveryCost.ts</div><pre tabindex="0"><code>export function deliveryCost(order) {
+<span class="is-del">  if (!order.address) return 0;</span><span class="is-del">  const zone = zoneFor(order.address.postcode);</span><span class="is-add">  const { postcode } = order.address;</span><span class="is-add">  const zone = zoneFor(postcode);</span>  return zone.price;</code></pre></div></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const EV = [
+    { t: '10:18 am', who: 'Hannah Ofori', order: '4207', total: '86.40', b: 'Safari on iPhone' }, { t: '10:11 am', who: 'Jun Watanabe', order: '4205', total: '212.00', b: 'Chrome on Android' }, { t: '9:58 am', who: 'Alexandria Featherstonehaugh-Montgomery', order: '4198', total: '1,049.95', b: 'Edge on Windows' }, { t: '9:41 am', who: 'Tom Whitfield', order: '4193', total: '38.00', b: 'Safari on iPhone' }, { t: '9:14 am', who: 'Aroha Ngata', order: '4186', total: '154.20', b: 'Chrome on Mac' }];
+  const FR = [
+    { fn: 'deliveryCost', file: 'checkout/deliveryCost.ts', line: 42, code: [[40, 'export function deliveryCost(order) {'], [41, '  // address may still be half typed'], [42, '  const { postcode } = order.address;', 1], [43, '  const zone = zoneFor(postcode);'], [44, '  return zone.price;']], vals: (e) => [['order.id', e.order], ['order.delivery', '"pickup"'], ['order.address', 'null', 1]] },
+    { fn: 'orderTotal', file: 'checkout/orderTotal.ts', line: 18, code: [[16, 'export function orderTotal(order) {'], [17, '  const goods = sum(order.lines);'], [18, '  return goods + deliveryCost(order);', 1], [19, '}']], vals: (e) => [['goods', e.total], ['order.lines.length', '3']] },
+    { fn: 'pay', file: 'checkout/PayButton.tsx', line: 67, code: [[65, 'async function pay() {'], [66, '  setBusy(true);'], [67, '  const total = orderTotal(order);', 1], [68, '  await takePayment(order.id, total);']], vals: (e) => [['order.id', e.order], ['busy', 'true']] }];
+  const LIB = [['runEvent', 'ui-library/events.js', 3120], ['batch', 'ui-library/scheduler.js', 884], ['dispatch', 'ui-library/events.js', 3344], ['listener', 'ui-library/root.js', 71]];
+  let at = 0, open = new Set([0]), lib = false, state = 'default', owner = '';
+  const code = (f) => `<div class="src" tabindex="0" role="region" aria-label="${f.file}, lines around ${f.line}">${f.code.map(([n, s, h]) => `<div${h ? ' class="hit"' : ''}><i>${n}</i><code>${ui.escape(s)}</code></div>`).join('')}</div>`;
+  const vals = (f) => `<dl class="vals">${f.vals(EV[at]).map(([k, v, b]) => `<dt>${k}</dt><dd${b ? ' class="bad"' : ''}>${v}</dd>`).join('')}</dl>`;
+  function frames() {
+    if (state === 'no-source-map') { $('frames').innerHTML = `<div class="ui-alert ui-alert--warn" style="border:0;border-radius:0"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The code is squeezed, so file and line are unknown</p><p>No source map was uploaded with 4.18. Add one and the errors already here are read again.</p></div><button class="ui-btn ui-btn--sm" id="map">Upload source map</button></div><div class="raw">at t (main.8f31c.js:1:48211)<br>at Zn (main.8f31c.js:1:48390)<br>at onClick (main.8f31c.js:1:51207)</div>`; $('map').onclick = () => { state = 'default'; frames(); $('frames').querySelector('summary').focus(); ui.toast('Source map added. 118 errors now show file and line', { kind: 'good' }); }; return; }
+    $('frames').innerHTML = FR.map((f, i) => `<details class="fr" data-i="${i}"${open.has(i) ? ' open' : ''}><summary><i data-ui-icon="chevron-right sm"></i><b>${f.fn}</b><span>${f.file}, line ${f.line}</span></summary>${code(f)}<div data-v>${vals(f)}</div></details>`).join('') + `<button class="lib" aria-expanded="${lib}" id="lib">${lib ? 'Hide 4 calls inside libraries' : 'Show 4 calls inside libraries'}</button>` + (lib ? LIB.map(([a, b, c]) => `<div class="lib" style="cursor:default"><b class="ui-mono">${a}</b> ${b}, line ${c}</div>`).join('') : '');
+    $('lib').onclick = () => { lib = !lib; frames(); $('lib').focus(); };
+    $('frames').querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => d.open ? open.add(+d.dataset.i) : open.delete(+d.dataset.i)));
+  }
+  function example() { const e = EV[at]; $('ev-t').textContent = `${e.who}, ${e.t}, ${e.b}`; for (const [id, end] of [['older', EV.length - 1], ['newer', 0]]) $(id).setAttribute('aria-disabled', at === end); document.querySelectorAll('[data-v]').forEach((n, i) => { n.innerHTML = vals(FR[i]); }); }
+  const step = (d) => { const n = at + d; if (n < 0 || n >= EV.length) return; at = n; example(); };
+  $('older').onclick = () => step(1); $('newer').onclick = () => step(-1);
+  $('copy').onclick = async () => { const text = `TypeError: Cannot read properties of null (reading 'postcode')\n` + FR.map((f) => `  at ${f.fn} (${f.file}:${f.line})`).join('\n'); try { await navigator.clipboard.writeText(text); } catch {} ui.toast('Stack trace copied as text'); };
+  const NOTE = {
+    now: ['good', 'check-circle', 'Resolved by you, just now', 'It opens again by itself if the error comes back.'], next: ['info', 'clock', 'Resolved when 4.19 is live', 'Until then new cases are counted, and nobody is told.'], mute: ['info', 'bell-off', 'Muted until it hits 100 customers', '43 so far. You are told when it gets there.'],
+    returned: ['bad', 'alert', 'It is back, 3 days after it was resolved', 'Imogen Kerr resolved it in 4.17 on 25 December. It came back today with 4.18.'] };
+  function set(way, quiet) {
+    const n = NOTE[way]; $('note').hidden = !n; $('fix').hidden = !!n && way !== 'returned'; $('reopen').hidden = !n || way === 'returned';
+    $('note').innerHTML = n ? `<div class="ui-alert ui-alert--${n[0]}"><i data-ui-icon="${n[1]}"></i><div class="ui-alert__body"><p class="ui-alert__title">${n[2]}</p><p>${n[3]}</p></div></div>` : '';
+    if (n && !quiet) { ui.say(n[2]); $('reopen').focus(); }
+  }
+  $('res').onclick = () => set('now'); $('ways').onclick = (e) => { const b = e.target.closest('[data-way]'); if (b) { ui.hide($('ways')); set(b.dataset.way); } }; $('reopen').onclick = () => { set(''); $('res').focus(); };
+  $('people').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const before = owner; owner = b.dataset.p; const show = () => { $('who-t').textContent = owner || 'Assign'; $('who').querySelector('.ui-avatar').innerHTML = owner ? owner.split(' ').map((w) => w[0]).join('') : ui.icon('user', 'sm'); }; show(); ui.hide($('people')); ui.toast(`${owner} has it now, and gets an email`, { action: 'Undo', onAction() { owner = before; show(); } }); });
+  document.addEventListener('ui:state', () => { state = ui.state; at = 0; open = new Set([0]); frames(); example(); set(state === 'resolved' ? 'now' : state === 'came-back' ? 'returned' : '', true); });
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind model comparison</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box and the answers: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: flex; flex-direction: column; gap: 24px; max-width: 768px; margin: 0 auto; padding: 40px 24px 24px; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__in { display: block; box-sizing: border-box; width: 100%; min-height: 56px; max-height: 212px; margin: 0; padding: 2px 6px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+  .pb__start { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; } .pb__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .note { margin: 8px 0 0; padding-inline: 6px; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-bad { color: var(--bad); } .note:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply .ui-list { margin: 0; border-block: 1px solid var(--line); }
+  .reply .from, .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .reply ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .reply ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .doing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .ui-icon { color: var(--text-muted); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .room { padding: 20px 16px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  .room { max-width: 1040px; gap: 20px; } .q { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+  .cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); } .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px 20px 20px; } .col + .col { border-left: 1px solid var(--line); }
+  .col__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 32px; } .col__head b { font-size: var(--fs-16); } .figs { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .col__foot { margin-top: auto; }
+  .flip { display: none; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols:not(.is-chosen) .col:not(.is-shown) { display: none; } .col, .col + .col { border-left: 0; padding: 14px 16px 16px; } .flip { display: flex; } .flip button { flex: 1; } }
+  .col__head b { font-size: var(--fs-16); } .vote { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; } .vote[hidden] { display: none; } .vote .ui-btn { min-width: 128px; }
+  .after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .after[hidden] { display: none; } .after p { margin: 0; } .after__text { flex: 1 1 260px; min-width: 0; }
+  .tally { display: grid; grid-template-columns: max-content minmax(80px, 200px) max-content; justify-content: start; gap: 4px 12px; align-items: center; margin-top: 8px; font-size: var(--fs-13); } .tally i { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .tally i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--text-muted); } .tally .is-first i::before { background: var(--accent); } .tally > div { display: contents; }
+  @media (max-width: 760px) { .vote { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; margin-inline: -16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .vote .ui-btn { min-width: 0; } .after .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><h1 class="q" id="q"></h1>
+  <div class="ui-segment flip" id="flip" role="group" aria-label="Answer to show"><button type="button" data-value="0" aria-pressed="true">Answer A</button><button type="button" data-value="1" aria-pressed="false">Answer B</button></div>
+  <div class="cols" id="cols"></div>
+  <div class="vote" id="vote" role="group" aria-label="Which answer is better?" data-ui-foot></div>
+  <div class="after" id="after" hidden></div></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers and invoices in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const LATE = [[HOTEL, 'INV-2042', 6415, 7], ['Marchetti Catering', 'INV-2031', 4290, 28], ['Okafor and Daughters', 'INV-2037', 1860.5, 19], ['Delacroix Interiors', 'INV-2033', 1145, 24], ['Bellbird Primary School', 'INV-2040', 932, 10], ['Banksia Dental Group', 'INV-2038', 640, 17]];
+const OWED = LATE.reduce((n, l) => n + l[2], 0), LONG = LATE.filter((l) => l[3] > 21).sort((a, b) => b[3] - a[3]);
+const rows = (list) => ({ rows: list.map(([who, no, sum, days]) => [who, `${no}, ${days} days late`, money(sum)]) });
+const NOTHING = ['I could not find that in your invoices or customers, so I would only be guessing. Ask about late invoices, or name a customer.'];
+const about = (q) => /late|overdue|chase|remind|owe|unpaid|invoice|paid|pay/i.test(q);
+
+/* An answer is a list of blocks: text with **strong** words, { rows }, { steps }, { links }, { from }, { act: [label, run, main] }. */
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.from ? `<p class="from">${esc(b.from)}</p>`
+  : b.steps ? `<ol>${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+  : b.links ? `<ul class="links">${b.links.map(([t, h]) => `<li><a class="ui-link" href="#source">${esc(t)}</a> <span class="ui-small ui-muted">${esc(h)}</span></li>`).join('')}</ul>`
+  : b.act ? `<div><button class="ui-btn${b.act[2] ? ' ui-btn--primary' : ''}" type="button" data-act>${esc(b.act[0])}</button></div>`
+  : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+function fill(el, blocks) {
+  el.insertAdjacentHTML('beforeend', blocks.map(block).join(''));
+  const acts = blocks.filter((b) => b.act); $$('[data-act]', el).slice(-acts.length || Infinity).forEach((b, i) => { b.onclick = () => acts[i].act[1](el, b); });
+}
+const toEnd = () => scrollTo({ top: document.documentElement.scrollHeight });
+/* The question, a waiting line, then the answer. stop() ends the waiting and says so. */
+function reply({ q, doing = 'Looking through your invoices', wait = 1100, blocks, now, done, also = '' }) {
+  const talk = $('#talk'); if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  const end = () => { el.innerHTML = ''; fill(el, blocks); done?.(el); };
+  if (now) { end(); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${esc(doing)}</span>${also}</p>`; ui.say(doing); toEnd();
+  const t = setTimeout(() => { end(); ui.say('The answer is ready'); toEnd(); }, wait);
+  return { el, stop() { clearTimeout(t); el.innerHTML = '<p class="from">You stopped it. Nothing was changed.</p>'; ui.say('Stopped'); done?.(null); } };
+}
+/* The box: grows with the text, Enter sends, Shift+Enter makes a line, Send turns into Stop while it works. */
+function promptBox({ label = 'Your message', placeholder = 'Ask about your invoices or customers', start = '', end = '', send, stop, typed }) {
+  const host = $('#dock'); host.innerHTML = `<form class="pb" novalidate><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><div class="pb__foot"><div class="pb__start">${start}</div><div class="pb__end">${end}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><p class="note" role="status"></p>`;
+  const form = $('.pb', host), input = $('.pb__in', host), btn = $('.pb__send', host), note = $('.note', host), touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = { form, input, busy: false, blocked: false,
+    draw() { input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${Math.min(212, input.scrollHeight)}px`; if (box.busy) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', !input.value.trim() || box.blocked); },
+    set(t) { input.value = t; box.draw(); }, focus() { setTimeout(() => input.focus({ preventScroll: true })); },
+    note(html, bad) { note.classList.toggle('is-bad', !!bad); if (note.innerHTML !== html) note.innerHTML = html; },
+    work(on) { box.busy = on; since = Date.now(); btn.classList.toggle('is-stop', on); btn.classList.toggle('ui-btn--primary', !on); btn.classList.toggle('ui-btn--icon', !on); btn.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); btn.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    go() { const q = input.value.trim(); if (box.busy) { if (Date.now() - since > 600) stop?.(); return; } if (!q || box.blocked) { input.focus(); return; } send(q); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat && !box.busy) box.go(); } else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+
+/* ---- this option ---- */
+/* Three invented models: seconds and price for a question of this size. */
+const MODELS = { finch: ['Finch', 'Small and quick', 1.4, .001], heron: ['Heron', 'For everyday work', 4.8, .006], osprey: ['Osprey', 'Slow and careful', 11.6, .041] };
+const Q = 'Which invoice should I chase first?';
+const SAYS = {
+  finch: ['**The Royal Hotel, $6,415.00.** It owes the most of all your late customers.', 'Call them today and ask for a payment date.'],
+  heron: ['**The Royal Hotel, then Marchetti Catering.** Together they owe $10,705.00, most of what is late.', rows(LATE.slice(0, 2)), 'Call the hotel first. Marchetti is 28 days late, so ask it for a date in writing.'],
+  osprey: ['**Marchetti Catering, although the Royal Hotel owes more.** The hotel is only 7 days late and has always paid within two weeks.', rows([LATE[1], LATE[0]]), 'Marchetti is 28 days late, has not answered two emails and ordered again last week. Hold that order until a date is agreed.'],
+};
+const MORE = [[/remind|write|draft|email/i, { finch: ['Hello, your invoice INV-2033 for $1,145.00 is overdue. Please pay as soon as possible.'], heron: ['Hello, invoice INV-2033 for $1,145.00 was due on 4 December. Could you tell us when to expect the payment? If it is on its way, please ignore this.'], osprey: ['Hello Camille, invoice INV-2033 for $1,145.00 was due on 4 December. On the 18th you wrote that you would pay in January. Does 8 January still suit you? I have attached the invoice again.'] }], [/much|total|sum|owe/i, { finch: [`**${money(OWED)}** in ${LATE.length} invoices.`], heron: [`**${money(OWED)}** in ${LATE.length} invoices. ${money(10705)} of it is from two customers.`], osprey: [`**${money(OWED)}** in ${LATE.length} invoices. ${money(5435)} is more than three weeks late, and that part is at risk.`] }]];
+const says = (m, q) => (MORE.find(([r]) => r.test(q))?.[1] ?? (about(q) || /first/i.test(q) ? SAYS : null))?.[m] ?? NOTHING;
+const secs = (n) => `${n.toFixed(1)} s`, cents = (n) => `$${n.toFixed(3)}`;
+/* Three of your own questions. Two models answer each; which stands left is drawn by lot and stays hidden until you have chosen. */
+const LIST = [Q, 'Write a reminder to Delacroix Interiors', 'How much are we owed in all?'], PAIRS = [['heron', 'osprey'], ['osprey', 'finch'], ['finch', 'heron']];
+const VOTES = [['a', 'A is better'], ['b', 'B is better'], ['both', 'Both are good'], ['none', 'Both are bad']], GOAL = 12;
+let at = 0, pair = PAIRS[0], ready = true, vote = '', wins = {}, shown = 0, timer, seen = false; const one = matchMedia('(max-width: 760px)'); // on a phone one answer shows at a time
+const total = () => wins.finch + wins.heron + wins.osprey + wins.same;
+function draw() {
+  $('#q').textContent = LIST[at % 3]; const names = !!vote;
+  $('#cols').innerHTML = pair.map((m, i) => `<section class="col${i === shown ? ' is-shown' : ''}" aria-labelledby="h${i}"><div class="col__head"><b id="h${i}">${names ? MODELS[m][0] : `Answer ${'AB'[i]}`}</b>${names ? `<span class="figs">${vote === 'ab'[i] ? '<span class="ui-badge ui-badge--accent">Your choice</span> ' : ''}${secs(MODELS[m][2])} · ${cents(MODELS[m][3])}</span>` : ''}</div><div class="reply">${ready ? says(m, LIST[at % 3]).map(block).join('') : '<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p>'}</div></section>`).join('');
+  $$('#flip button').forEach((b, i) => { b.textContent = names ? MODELS[pair[i]][0] : `Answer ${'AB'[i]}`; b.setAttribute('aria-pressed', i === shown); });
+  $('#vote').hidden = names; $('#vote').innerHTML = VOTES.map(([k, t]) => `<button class="ui-btn" type="button" data-v="${k}"${ready ? '' : ' aria-disabled="true"'}>${t}</button>`).join('');
+  const after = $('#after'); after.hidden = !names; if (!names) return;
+  const n = total(), enough = n >= GOAL, order = ['finch', 'heron', 'osprey'].sort((x, y) => wins[y] - wins[x]), top = order[0], i = 'ab'.indexOf(vote);
+  after.innerHTML = `<div class="after__text"><p><b>${enough ? `${MODELS[top][0]} is your best fit` : i >= 0 ? `You chose ${MODELS[pair[i]][0]}` : vote === 'both' ? 'Both were good' : 'Both were bad'}</b></p><p class="from">${enough ? `Chosen ${wins[top]} times in ${n} questions.` : `${n} of ${GOAL} questions. After ${GOAL} you see which one suits you.`}</p>${enough ? `<div class="tally">${order.map((m, k) => `<div class="${k ? '' : 'is-first'}"><span>${MODELS[m][0]}</span><i style="--w:${wins[m] / wins[top] * 100}%"></i><span class="ui-num">${wins[m]}</span></div>`).join('')}</div>` : ''}</div><div class="ui-row ui-row--wrap">${enough ? `<button class="ui-btn" type="button" data-next>Keep comparing</button><button class="ui-btn ui-btn--primary" type="button" data-pick="${top}">Use ${MODELS[top][0]} from now on</button>` : '<button class="ui-btn ui-btn--primary" type="button" data-next>Next question</button>'}</div>`;
+}
+function next() { at++; const p = PAIRS[at % 3]; pair = Math.random() < .5 ? p : [p[1], p[0]]; vote = ''; shown = 0; seen = false; ready = false; draw(); ui.say('Two models are writing'); scrollTo(0, 0); clearTimeout(timer); timer = setTimeout(() => { ready = true; draw(); ui.say('Both answers are ready'); $('#vote button').focus({ preventScroll: true }); }, 1500); }
+$('#vote').onclick = (e) => { const b = e.target.closest('button'); if (!b || !ready) return; if (one.matches && !seen) { seen = true; shown = 1; draw(); ui.toast('Read Answer B too, then choose', { at: 'top' }); return; } vote = b.dataset.v; const i = 'ab'.indexOf(vote); if (i >= 0) shown = i; wins[i >= 0 ? pair[i] : 'same']++; draw(); ui.settle($('#after')); $('#after .ui-btn:last-child').focus({ preventScroll: true }); ui.say(`A was ${MODELS[pair[0]][0]}, B was ${MODELS[pair[1]][0]}`); };
+$('#after').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.pick) { ui.toast(`${MODELS[b.dataset.pick][0]} answers your questions from now on`, { kind: 'good' }); b.classList.remove('ui-btn--primary'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}In use`; } else next(); };
+$('#flip').addEventListener('ui:change', (e) => { shown = +e.detail.value; if (shown) seen = true; $$('.col').forEach((c, i) => c.classList.toggle('is-shown', i === shown)); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearTimeout(timer); at = 0; pair = PAIRS[0]; shown = 0; seen = false; ready = s !== 'writing'; vote = s === 'chosen' || s === 'result' ? 'b' : ''; if (vote) shown = 1; wins = s === 'result' ? { finch: 1, heron: 3, osprey: 7, same: 1 } : { finch: 0, heron: 2, osprey: s === 'chosen' ? 3 : 2, same: 0 }; draw();
+  if (s === 'writing') timer = setTimeout(() => { ready = true; draw(); }, 6000);
+});
+</script>
+</body>
+</html>

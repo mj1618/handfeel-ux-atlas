@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  .ui-table td { vertical-align: top; } .name { margin: -2px 0; line-height: 20px; font-weight: var(--fw-medium); }
+  .ui-toolbar .ui-control { flex: 1 1 240px; max-width: 360px; }
+  .due { margin: 0; padding: var(--sp-3); background: var(--surface-2); border-radius: var(--r-md); }
+  @media (max-width: 640px) { .ui-toolbar .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Contracts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add contract</button></div></header>
+  <div id="all" class="ui-stack">
+    <div class="ui-tabs" role="tablist" aria-label="Contracts by state"><button class="ui-tab" role="tab" aria-controls="panel" data-value="on">Active <span class="ui-tab__n" id="n-on"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="sign">To be signed <span class="ui-tab__n" id="n-sign"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="ended">Ended <span class="ui-tab__n" id="n-ended"></span></button></div>
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a contract" placeholder="Find a name or number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="Whose contracts" id="side"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="c">Customers</button><button aria-pressed="false" data-value="s">Suppliers</button></span></div>
+    <div id="panel"></div>
+  </div>
+  <div id="other" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec" aria-labelledby="rec-t"><div class="ui-dialog__head"><div id="rec-h" class="ui-two"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="rec-b" tabindex="-1" autofocus></div></dialog>
+<dialog class="ui-dialog" id="add" aria-labelledby="add-t" data-ui-strict><form id="add-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add contract</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="f-who">With</label><input class="ui-input" id="f-who" autocomplete="off" autofocus aria-describedby="f-who-e"><p class="ui-error" id="f-who-e" hidden><i data-ui-icon="alert sm"></i><span>Write who the contract is with</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-what">What for</label><input class="ui-input" id="f-what" autocomplete="off" placeholder="Office cleaning"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="f-end">Ends</label><div class="ui-control" data-ui-date id="f-end-box"><input class="ui-input" id="f-end" data-value="2027-12-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field is-half"><label class="ui-label" for="f-year">Worth a year</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-year" inputmode="decimal"></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="f-renews" checked><span>Renews by itself for a year</span></label>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="f-notice">Days of notice</label><input class="ui-input ui-input--num" id="f-notice" inputmode="numeric" value="60"></div>
+    <p class="due" id="f-due" aria-live="polite"></p>
+  </div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add contract</button></div></form></dialog>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* the short record in the side drawer */
+const facts = c => `${open90(c) ? `<div class="ask"><div><b>${E(next(c).a)}</b><p class="ui-muted">${c.renews ? `After that it renews until ${day(again(c))} for ${cash(c.year)}.` : `It stops unless you agree on a new one.`}</p></div><div class="ui-row"><button class="ui-btn" data-plan="renew">${c.renews ? 'Let it renew' : 'Renew it'}</button><button class="ui-btn" data-plan="end">${c.renews ? 'End it' : 'Let it end'}</button></div></div>` : ''}
+  <dl class="ui-dl ui-dl--rows">${open90(c) ? '' : `<div><dt>Next</dt><dd>${E(next(c).a)}</dd></div>`}<div><dt>${c.side === 'c' ? 'They pay' : 'We pay'}</dt><dd class="ui-num">${cash(c.year)} a year</dd></div><div><dt>Started</dt><dd>${day(c.start)}</dd></div><div><dt>Ends</dt><dd>${day(c.end)}</dd></div><div><dt>Renews by itself</dt><dd>${c.renews ? 'Yes, for a year' : 'No'}</dd></div><div><dt>Notice</dt><dd>${c.notice} days</dd></div><div><dt>Looked after by</dt><dd>${E(c.owner)}</dd></div></dl>`;
+const drawerHead = c => `<span class="ui-two ui-two--wrap"><span class="ui-dialog__title" id="rec-t" role="heading" aria-level="2">${E(c.who)}</span><small>${E(c.what)}, ${c.id}</small></span>`;
+/* this option */
+let tab = 'on', side = '', cur = null, list = CONTRACTS, sort = 'next', up = true;
+const KEYS = { who: c => c.who.toLowerCase(), next: c => c.state === 'on' ? (c.plan ? '3' : '') + actBy(c) : c.sent || c.end, end: c => c.end, year: c => c.year };
+const th = (k, label, cls = '') => `<th class="${cls}" aria-sort="${sort === k ? (up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${label}${ui.icon('arrow-down')}</button></th>`;
+function draw() {
+  const q = $('#q').value.trim(), hit = c => (!side || c.side === side) && ui.matches(`${c.who} ${c.what} ${c.id} ${c.owner}`, q);
+  for (const t of ['on', 'sign', 'ended']) $('#n-' + t).textContent = list.filter(c => c.state === t && hit(c)).length;
+  const f = KEYS[sort], rows = list.filter(c => c.state === tab && hit(c)).sort((a, b) => (f(a) > f(b) ? 1 : f(a) < f(b) ? -1 : 0) * (up ? 1 : -1));
+  $('#panel').innerHTML = rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${th('who', 'Contract')}${th('next', 'What comes next')}${th('end', 'Ends')}${th('year', 'A year', 'is-num')}</tr></thead><tbody>${rows.map(c => { const x = next(c); return `<tr data-id="${c.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="open name" data-id="${c.id}">${ui.mark(c.who, q)}</button><small>${ui.mark(c.what, q)}</small></span></td><td data-m="status"><span class="ui-two ui-two--wrap"><span class="${x.tone} ${x.tone ? 'ui-strong' : ''}">${E(x.a)}</span>${x.b ? `<small>${E(x.b)}</small>` : ''}</span></td><td class="ui-num">${day(c.end)}</td><td class="is-num" data-m="end">${cash(c.year)}</td></tr>`; }).join('')}</tbody></table></div>`
+    : `<div class="ui-empty"><h3>${q ? `Nothing here matches “${E(q)}”` : 'No contracts here'}</h3>${q || side ? `<div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all contracts</button></div>` : ''}</div>`;
+}
+function show(id, by) { cur = byId(id) || list.find(c => c.id === id); $('#rec-h').innerHTML = drawerHead(cur); $('#rec-b').innerHTML = facts(cur); if (!$('#rec').open) ui.open('rec', by); }
+$('#panel').addEventListener('click', e => {
+  const s = e.target.closest('[data-sort]'), r = e.target.closest('[data-id]');
+  if (s) { up = sort === s.dataset.sort ? !up : true; sort = s.dataset.sort; draw(); return $(`[data-sort="${sort}"]`).focus(); }
+  if (e.target.closest('#clear')) { $('#q').value = ''; $('#side button').click(); draw(); return $('#q').focus(); }
+  if (r) show(r.dataset.id, $(`.open[data-id="${r.dataset.id}"]`));
+});
+$('#rec').addEventListener('click', e => { const p = e.target.closest('[data-plan]'); if (p) { ui.close('rec'); plan(cur, p.dataset.plan, draw); } });
+$('#q').addEventListener('input', draw);
+$('#side').addEventListener('ui:change', e => { side = e.detail.value === 'all' ? '' : e.detail.value; draw(); });
+$('.ui-tabs').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+function due() { const end = $('#f-end-box').uiValue, n = parseInt($('#f-notice').value) || 0; $('#f-due').innerHTML = !end ? 'Choose when it ends' : $('#f-renews').checked ? `You have until <b>${day(add(end, -n))}</b> to give notice.` : `It stops on <b>${day(end)}</b>.`; }
+$('#add-f').addEventListener('input', due); $('#add-f').addEventListener('change', due); $('#add-f').addEventListener('ui:change', due); $('#add').addEventListener('ui:open', due);
+$('#f-who').addEventListener('input', () => { $('#f-who-e').hidden = true; $('#f-who').removeAttribute('aria-invalid'); });
+$('#add-f').addEventListener('submit', e => { e.preventDefault(); const who = $('#f-who').value.trim(), end = $('#f-end-box').uiValue;
+  if (!who) { $('#f-who-e').hidden = false; $('#f-who').setAttribute('aria-invalid', 'true'); return $('#f-who').focus(); } if (!end) return $('#f-end').focus();
+  const c = { id: 'CT-' + (152 + CONTRACTS.length - 13), who, what: $('#f-what').value.trim() || 'No description', side: side || 'c', year: parseFloat($('#f-year').value.replace(/[^\d.]/g, '')) || 0, start: TODAY, end, renews: $('#f-renews').checked, notice: parseInt($('#f-notice').value) || 0, owner: 'Priya Raghunathan', state: 'on', signer: '', sent: '', plan: '' };
+  CONTRACTS.push(c); if (list !== CONTRACTS) list.push(c); ui.close('add'); e.target.reset(); $('#all').hidden = false; $('#other').hidden = true; $('[data-value="on"]').click(); draw(); ui.toast(`${who} added`, { kind: 'good' }); });
+function other(html) { $('#all').hidden = true; $('#other').hidden = false; $('#other').innerHTML = html; }
+function start() { const s = ui.state;
+  if (s === 'to-be-signed') $('[data-value="sign"]').click(); if (s === 'contract-open') show('CT-118'); if (s === 'add-contract') ui.open('add'); if (s === 'nothing-found') { $('#q').value = 'swimming pool'; draw(); }
+  if (s === 'two-hundred') { list = Array.from({ length: 200 }, (_, i) => { const c = CONTRACTS[i % 10]; return i < 10 ? c : { ...c, id: 'CT-' + (200 + i), who: `${c.who}, site ${Math.ceil(i / 10)}`, end: add('2027-04-30', i * 4), year: c.year / 4 }; }); draw(); }
+  if (s === 'none-yet') other(`<div class="ui-empty"><i data-ui-art="files"></i><h3>No contracts yet</h3><p>Add one, and you are told in time when it has to be renewed or ended.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="add">Add your first contract</button></div></div>`);
+  if (s === 'did-not-load') { other(`<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The contracts could not be loaded</p><p>They are safe. Check your connection and try again.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`); $('#again').onclick = () => { $('#all').hidden = false; $('#other').hidden = true; $('#q').focus(); }; }
+}
+document.addEventListener('ui:state', () => setTimeout(start, 0)); draw();
+</script>
+</body>
+</html>

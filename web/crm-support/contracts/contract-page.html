@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  .when { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-block: var(--sp-5); border-block: 1px solid var(--line); }
+  .when > div:first-child { flex: 1 1 320px; } .when h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .when p { margin: 0; color: var(--text-muted); }
+  .doc { display: grid; grid-template-columns: 184px minmax(0, 1fr) 272px; gap: var(--sp-10); align-items: start; }
+  .toc { position: sticky; top: var(--sp-6); display: grid; } .toc a { padding: 6px var(--sp-2); border-radius: var(--r-sm); color: var(--text-muted); text-decoration: none; } .toc a:hover { background: var(--wash-1); } .toc a[aria-current] { color: var(--text); font-weight: var(--fw-strong); }
+  .side { display: grid; gap: var(--sp-8); } .side h2, .text h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+  .text { max-width: 68ch; } .text section { scroll-margin-top: 80px; margin-bottom: var(--sp-8); } .text p { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 26px; }
+  .find { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding-block: var(--sp-3); margin-bottom: var(--sp-3); background: var(--bg); } .find .ui-control { flex: 1; min-width: 0; } .find output { min-width: 52px; text-align: right; }
+  .ui-stat dd { white-space: normal; }
+  mark.now { outline: 2px solid var(--accent); }
+  .sig { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); } .sig li { display: grid; gap: 2px; } .sig .hand { font: italic 22px/30px Georgia, "Times New Roman", serif; border-bottom: 1px solid var(--line-press); } .sig .none { height: 31px; border-bottom: 1px dashed var(--line-field); }
+  @media (max-width: 1080px) { .doc { grid-template-columns: minmax(0, 1fr) 256px; gap: var(--sp-8); } .toc { display: none; } }
+  @media (max-width: 860px) { .doc { grid-template-columns: minmax(0, 1fr); } .side { grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Contracts</a></li><li aria-current="page">CT-118</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Harbour View Medical Centre</h1><span id="badge"></span></div><div class="ui-pagehead__actions"><button class="ui-btn" onclick="print()"><i data-ui-icon="printer"></i>Print</button></div><p class="ui-pagehead__lead">Office cleaning, 3 floors</p></header>
+  <section class="when" aria-label="What comes next"><div><h2 id="when-t" tabindex="-1"></h2><p id="when-p"></p></div><div class="ui-row ui-row--wrap" id="when-b"></div></section>
+  <dl class="ui-stats"><div class="ui-stat"><dt>They pay</dt><dd>$86,400 <span class="ui-delta">a year</span></dd></div><div class="ui-stat"><dt>Runs</dt><dd id="runs"></dd></div><div class="ui-stat"><dt>Notice</dt><dd>60 days <span class="ui-delta">in writing</span></dd></div></dl>
+  <div class="doc">
+    <nav class="toc" aria-label="Clauses" id="toc"></nav>
+    <article class="text"><div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find in this contract" placeholder="Find in this contract"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><output class="ui-small ui-muted ui-num" id="count" for="q"></output><button class="ui-btn ui-btn--icon" id="prev" hidden aria-label="Match before"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--icon" id="nextm" hidden aria-label="Next match"><i data-ui-icon="chevron-down"></i></button></div><div id="text"></div></article>
+    <aside class="side"><section><h2>Signatures</h2><ul class="sig" id="sig"></ul></section>
+      <section><h2>Parties</h2><dl class="ui-dl ui-dl--rows"><div><dt>Customer</dt><dd>Harbour View Medical Centre<br><span class="ui-small ui-muted">Dr Mei Tanaka, director</span></dd></div><div><dt>Supplier</dt><dd>Brightwater Cleaning<br><span class="ui-small ui-muted">Priya Raghunathan, accounts</span></dd></div></dl></section></aside>
+  </div>
+</main>
+<dialog class="ui-dialog" id="stop" aria-labelledby="stop-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stop-t">Give notice to Harbour View?</h2></div><div class="ui-dialog__body"><p style="margin:0">The contract ends on 28 February 2027. Dr Mei Tanaka gets the notice by email today, which is before the last day, 30 December.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the contract</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Send notice</button></div></dialog>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* the short record in the side drawer */
+const facts = c => `${open90(c) ? `<div class="ask"><div><b>${E(next(c).a)}</b><p class="ui-muted">${c.renews ? `After that it renews until ${day(again(c))} for ${cash(c.year)}.` : `It stops unless you agree on a new one.`}</p></div><div class="ui-row"><button class="ui-btn" data-plan="renew">${c.renews ? 'Let it renew' : 'Renew it'}</button><button class="ui-btn" data-plan="end">${c.renews ? 'End it' : 'Let it end'}</button></div></div>` : ''}
+  <dl class="ui-dl ui-dl--rows">${open90(c) ? '' : `<div><dt>Next</dt><dd>${E(next(c).a)}</dd></div>`}<div><dt>${c.side === 'c' ? 'They pay' : 'We pay'}</dt><dd class="ui-num">${cash(c.year)} a year</dd></div><div><dt>Started</dt><dd>${day(c.start)}</dd></div><div><dt>Ends</dt><dd>${day(c.end)}</dd></div><div><dt>Renews by itself</dt><dd>${c.renews ? 'Yes, for a year' : 'No'}</dd></div><div><dt>Notice</dt><dd>${c.notice} days</dd></div><div><dt>Looked after by</dt><dd>${E(c.owner)}</dd></div></dl>`;
+const drawerHead = c => `<span class="ui-two ui-two--wrap"><span class="ui-dialog__title" id="rec-t" role="heading" aria-level="2">${E(c.who)}</span><small>${E(c.what)}, ${c.id}</small></span>`;
+/* this option */
+const c = byId('CT-118'), CLAUSES = [
+  ['Services', 'Brightwater cleans the three floors at 14 Harbour Road, Monday to Friday after 6 pm. Treatment rooms are cleaned first and disinfected every day.', 'Windows inside are cleaned once a month. Windows outside are not part of this contract.'],
+  ['Term and renewal', 'The contract runs from 1 March 2024 to 28 February 2027.', 'It then renews for 12 months at a time, unless one party gives notice at least 60 days before the end.'],
+  ['Price', 'The customer pays $7,200 a month, plus GST.', 'The price may rise once a year on 1 March, by no more than 3 percent. Brightwater writes to the customer 90 days before.'],
+  ['Payment', 'Invoices are sent on the first of the month and are due in 14 days.', 'If a payment is more than 30 days late, Brightwater may pause the services after one written reminder.'],
+  ['Quality and complaints', 'A complaint made before noon is put right the same day.', 'After three justified complaints in a month the customer pays 10 percent less for that month.'],
+  ['Liability', 'Brightwater is insured for public liability up to $20 million and shows the certificate on request.'],
+  ['Privacy', 'Staff do not open cupboards, files or screens. Whoever sees patient information by accident keeps it confidential.'],
+  ['Ending early', 'Either party may end the contract at once if the other breaks it seriously and does not put it right within 14 days of written notice.']];
+let hold = 0, mode = 'on', hits = [], at = 0;
+$('#toc').innerHTML = CLAUSES.map(([t], i) => `<a href="#c${i + 1}">${i + 1}. ${t}</a>`).join('');
+function text() { const q = $('#q').value.trim(), m = s => q.length > 1 ? ui.mark(s, q) : E(s); $('#text').innerHTML = CLAUSES.map(([t, ...p], i) => `<section id="c${i + 1}"><h2>${i + 1}. ${m(t)}</h2>${p.map(x => `<p>${m(x)}</p>`).join('')}</section>`).join('');
+  hits = $$('#text mark'); at = 0; $('#prev').hidden = $('#nextm').hidden = !hits.length; $('#count').textContent = q.length > 1 ? (hits.length ? '' : 'Not found') : ''; if (hits.length) go(0); }
+function go(n) { hits[at]?.classList.remove('now'); at = (n + hits.length) % hits.length; hits[at].classList.add('now'); $('#count').textContent = `${at + 1} of ${hits.length}`; hits[at].scrollIntoView({ block: 'center' }); }
+$('#q').addEventListener('input', text); $('#nextm').onclick = () => go(at + 1); $('#prev').onclick = () => go(at - 1);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && hits.length) { e.preventDefault(); go(at + (e.shiftKey ? -1 : 1)); } });
+$('#toc').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.getAttribute('href')).scrollIntoView(); spy(a.getAttribute('href').slice(1)); hold = Date.now() + 400; });
+$('.ui-crumbs').addEventListener('click', e => e.preventDefault());
+const spy = id => $$('#toc a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+addEventListener('scroll', () => { if (Date.now() < hold) return; const s = $$('#text section').filter(x => x.getBoundingClientRect().top < 160).pop(); spy(s ? s.id : 'c1'); }, { passive: true });
+function head() {
+  const set = (b, t, p, h) => { $('#badge').innerHTML = b; $('#when-t').textContent = t; $('#when-p').textContent = p; $('#when-b').innerHTML = h; };
+  if (mode === 'sign') set('<span class="ui-badge">Not signed yet</span>', 'Waiting for Dr Mei Tanaka to sign', 'Sent 12 February 2024. Opened, not signed.', '<button class="ui-btn ui-btn--primary" data-k="remind">Remind Mei</button>');
+  else if (mode === 'ended') set('<span class="ui-badge">Ended</span>', 'Ended on 28 February 2027', 'Notice was given on 28 December 2026. The text stays here to read.', '');
+  else if (c.plan === 'renew') set('<span class="ui-badge">Active</span>', 'Renews on 1 March 2027', 'For 12 months, until 29 February 2028.', '<button class="ui-btn" data-k="undo">Change this</button>');
+  else if (c.plan === 'end') set('<span class="ui-badge">Active</span>', 'Ends on 28 February 2027', 'Notice sent to Dr Mei Tanaka today.', '');
+  else set('<span class="ui-badge">Active</span>', 'Give notice by 30 December, or it renews', 'In 2 days. It would run until 29 February 2028 for $86,400.', '<button class="ui-btn" data-k="renew">Let it renew</button><button class="ui-btn" data-k="end">Give notice</button>');
+  $('#runs').innerHTML = `Mar 2024 to Feb ${c.plan === 'renew' ? 2028 : 2027}`;
+  $('#sig').innerHTML = `<li><span class="hand" aria-hidden="true">Priya Raghunathan</span><span>Priya Raghunathan</span><span class="ui-small ui-muted">Brightwater, signed 12 Feb 2024</span></li><li>${mode === 'sign' ? '<span class="none" aria-hidden="true"></span><span>Dr Mei Tanaka</span><span class="ui-small ui-muted">Harbour View, not signed yet</span>' : '<span class="hand" aria-hidden="true">Mei Tanaka</span><span>Dr Mei Tanaka</span><span class="ui-small ui-muted">Harbour View, signed 14 Feb 2024</span>'}</li>`;
+}
+$('#when-b').addEventListener('click', e => { const b = e.target.closest('[data-k]'), k = b?.dataset.k; if (!k) return;
+  if (k === 'end') return ui.open('stop', b); if (k === 'remind') { $('#when-p').textContent = 'Reminder sent today.'; b.remove(); return $('#when-t').focus(); }
+  c.plan = k === 'renew' ? 'renew' : ''; head(); $('#when-t').focus(); ui.settle($('#when-b')); });
+$('#stop').addEventListener('close', () => { if ($('#stop').returnValue === 'yes') { c.plan = 'end'; head(); setTimeout(() => $('#when-t').focus()); } });
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state; if (s === 'waiting-for-signature') mode = 'sign'; if (s === 'ended') mode = 'ended'; if (s === 'renewal-decided') c.plan = 'renew'; head(); if (s === 'give-notice') ui.open('stop'); if (s === 'find-a-word') { $('#q').value = 'notice'; text(); } }, 0));
+head(); text(); spy('c1');
+</script>
+</body>
+</html>

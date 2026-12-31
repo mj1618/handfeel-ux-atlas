@@ -92,6 +92,7 @@ The same page in one column, because clients open it from an email. The buttons 
 - [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- Alternative to [Status updates rolled up](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/status-updates-rollup.md) in Project portfolios: The leads’ own words on one page: what needs your decision first, what is fine in one line.
 - Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 - Alternative to [Hill chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 

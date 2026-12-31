@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-up on the board: one person after the other, with a clock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); margin-inline: auto; overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { padding-bottom: 96px; } .ppl { display: flex; gap: 4px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; } .ppl .ui-btn { gap: 6px; } .ppl [aria-current] { background: var(--wash-accent); border-color: var(--accent); } .ppl .is-done { color: var(--text-muted); }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3) var(--sp-5); } .now h1 { margin: 0; display: flex; align-items: center; gap: var(--sp-3); font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; } .clk { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); font-variant-numeric: tabular-nums; }
+.bd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); } .bd.is-one { grid-template-columns: minmax(0, 1fr); } .bd.is-one .cs { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); } .bd h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; } .cs { display: grid; gap: var(--sp-2); align-content: start; }
+.cd { display: grid; gap: var(--sp-2); padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .cd small { color: var(--text-muted); font-size: var(--fs-13); } .cd .ui-btn { justify-self: start; } .cd__f { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.later { display: grid; gap: var(--sp-2); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .later h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .later ul { list-style: none; margin: 0; padding: 0; } .later li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); } .later form { display: flex; gap: 8px; max-width: 480px; }
+.ft { position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); display: flex; justify-content: center; gap: 8px; } html { --bar-bottom: 68px; } #et { outline: none; }
+@media (max-width: 720px) { .bd { grid-template-columns: minmax(0, 1fr); } .now h1, .clk { font-size: var(--fs-24); line-height: 32px; } .ppl { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; } .ppl .ui-btn span:not(.ui-avatar) { display: none; } .ppl [aria-current] span:not(.ui-avatar) { display: inline; } .ft .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg" id="m">
+  <div class="ui-spread"><ol class="ppl" id="ppl" aria-label="Order"></ol><span class="ui-segment" role="group" aria-label="How to go through the board" id="seg"><button aria-pressed="true" data-value="p">By person</button><button aria-pressed="false" data-value="c">By column</button></span></div>
+  <div class="now"><h1 id="who"></h1><div class="clk" id="clk" role="timer"></div></div>
+  <div class="bd" id="bd"></div>
+  <section class="later"><h2>Talk about it afterwards</h2><ul id="lt"></ul><form id="lf"><input class="ui-input" id="li" aria-label="Topic for afterwards" placeholder="Topic, then Enter" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form></section>
+</main>
+<div class="ft" data-ui-foot id="ft"><button class="ui-btn ui-btn--lg" id="back" data-ui-tip-key="left">Back</button><button class="ui-btn ui-btn--lg" id="play"></button><button class="ui-btn ui-btn--lg ui-btn--primary" id="go"></button></div>
+<section class="ui-page ui-page--narrow pg" id="end" hidden></section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+// the team; you are Imogen
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6], tm: ['Theo Marchetti', 'TM', 2], hs: ['Hana Sato', 'HS', 5] };
+const name = p => PEOPLE[p][0], first = p => name(p).split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+const COL = ['Done since Thursday', 'Doing', 'To do'], T = [['ik', 0, 'Enrolment form: errors from testing', 'Enrolment forms'], ['ik', 0, 'Product pages', 'Online shop'], ['ik', 1, 'Delivery prices by postcode', 'Online shop'], ['ik', 2, 'Templates for news and events', 'Website redesign'], ['jw', 0, 'Photos of the last 12 products', 'Product photos'], ['jw', 1, 'Front page', 'Website redesign', 'Photos of the new building are missing'], ['jw', 1, 'Retouching', 'Product photos'], ['am', 0, 'Patient letters 1 to 6', 'Patient letters'], ['am', 1, 'Text for the first pages', 'Annual report website'], ['am', 2, 'Patient letters 7 to 10', 'Patient letters'], ['mo', 1, 'Scanner test in the Fitzroy shop', 'Stock and delivery system'], ['mo', 2, 'Order lists for five shops', 'Stock and delivery system'], ['rl', 0, 'Basket', 'Ordering app for cafes'], ['rl', 1, 'Sign-in for the first cafe', 'Ordering app for cafes'], ['pr', 0, 'Booking with the clinic’s calendar', 'Booking site'], ['pr', 1, 'Paying online', 'Booking site', 'Needs somebody to test a card payment'], ['pr', 2, 'First screens', 'Member portal']].map((t, i) => ({ i, p: t[0], c: t[1], t: t[2], j: t[3], s: t[4] }));
+const LIM = 120; let mode = 'p', at = 0, left = LIM, run = false, used = 0, later = ['Who is in the office on 4 January?'], tm;
+const PP = ['ik', 'jw', 'am', 'mo', 'rl', 'pr'], steps = () => mode === 'p' ? PP : [0, 1, 2], clock = s => `${s < 0 ? '+' : ''}${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+if (state === 'third-person') { at = 2; left = 74; used = 171; } if (state === 'time-is-up') { at = 1; left = -12; used = 80; }
+const card = t => `<article class="cd"><b>${h(t.t)}</b><small>${mode === 'c' ? `${name(t.p)}, ` : ''}${h(t.j)}</small>${t.s ? `<span class="is-bad">Stuck: ${h(t.s)}</span>` : ''}${t.c ? `<button class="ui-btn ui-btn--sm" data-c="${t.i}" data-k="c${t.i}">${t.c === 1 ? 'Mark as done' : 'Start'}</button>` : ''}</article>`;
+const col = (c, l) => `<section><h2>${COL[c]}</h2><div class="cs">${l.map(card).join('') || '<p class="ui-muted">Nothing</p>'}</div></section>`;
+function tick() { const e = $('#clk'); e.textContent = clock(left); e.classList.toggle('is-warn', left <= 0); }
+function draw() {
+  const S = steps(), s = S[at];
+  $('#ppl').innerHTML = S.map((x, i) => `<li><button class="ui-btn ${i < at ? 'is-done' : ''}" data-s="${i}" data-k="s${i}" ${i === at ? 'aria-current="step"' : ''} aria-label="${mode === 'p' ? name(x) : COL[x]}${i < at ? ', done' : ''}">${mode === 'p' ? `${i < at ? icon('check', 'sm') : face(x)}<span>${first(x)}</span>` : COL[x]}</button></li>`).join('');
+  $('#who').innerHTML = mode === 'p' ? `${face(s, 'lg')}<span>${name(s)}</span>` : COL[s]; tick();
+  $('#bd').className = 'bd' + (mode === 'c' ? ' is-one' : ''); $('#bd').innerHTML = mode === 'p' ? [0, 1, 2].map(c => col(c, T.filter(t => t.p === s && t.c === c))).join('') : `<section aria-label="${COL[s]}"><div class="cs">${T.filter(t => t.c === s).sort((a, b) => !a.s - !b.s).map(card).join('') || '<p class="ui-muted">Nothing</p>'}</div></section>`;
+  $('#play').textContent = run ? 'Pause' : used || left !== LIM ? 'Go on' : 'Start the clock'; $('#back').disabled = !at; const n = S[at + 1]; $('#go').textContent = n === undefined ? 'Finish' : `Next: ${mode === 'p' ? first(n) : COL[n]}`; lat();
+}
+const lat = () => { $('#lt').innerHTML = later.map((t, i) => `<li><span>${h(t)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${i}" aria-label="Remove ${h(t)}">${icon('x', 'sm')}</button></li>`).join(''); };
+function go(i) { used += LIM - left; at = i; left = LIM; draw(); ui.settle($('#bd')); ui.say($('#who').textContent.trim()); $('#ppl [aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' }); }
+function setRun(v) { run = v; clearInterval(tm); if (v) tm = setInterval(() => { if (hf?.paused) return; left--; tick(); if (left === 0) ui.say('Time is up'); }, 1000); draw(); }
+function finish() { used += LIM - left; left = LIM; setRun(false); $('#m').hidden = $('#ft').hidden = true; const s = T.filter(t => t.s && t.c); $('#end').hidden = false; $('#end').innerHTML = `<header class="head"><div><h1 tabindex="-1" id="et">Stand-up finished in ${clock(used)}</h1><p>The team gets this list.</p></div></header>${s.length ? `<div class="ui-stack ui-stack--sm"><h2 class="ui-heading">Stuck</h2>${s.map(t => `<div class="ui-row">${face(t.p)}<span>${h(t.t)}: ${h(t.s)}</span></div>`).join('')}</div>` : ''}${later.length ? `<div class="ui-stack ui-stack--sm"><h2 class="ui-heading">To talk about now</h2>${later.map(t => `<p>${h(t)}</p>`).join('')}</div>` : ''}<div><button class="ui-btn" id="again">Back to the board</button></div>`; $('#et').focus({ preventScroll: true }); ui.settle($('#end')); scrollTo(0, 0); }
+$('#go').onclick = () => { at === steps().length - 1 ? finish() : go(at + 1); }; $('#back').onclick = () => go(at - 1); $('#play').onclick = () => setRun(!run);
+$('#ppl').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b && +b.dataset.s !== at) keep(() => go(+b.dataset.s)); });
+$('#seg').addEventListener('ui:change', e => { mode = e.detail.value; go(0); });
+$('#bd').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const t = T[+b.dataset.c], c = t.c; t.c--; draw(); ui.toast(t.c ? `Started: ${t.t}` : `Done: ${t.t}`, { action: 'Undo', onAction() { t.c = c; draw(); } }); });
+$('#lt').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { later.splice(+b.dataset.x, 1); lat(); $('#li').focus(); } });
+$('#lf').addEventListener('submit', e => { e.preventDefault(); const t = $('#li').value.trim(); if (t) { later.push(t); lat(); } $('#li').value = ''; $('#li').focus(); });
+$('#end').addEventListener('click', e => { if (e.target.closest('#again')) { $('#end').hidden = true; $('#m').hidden = $('#ft').hidden = false; at = 0; used = 0; left = LIM; draw(); $('#go').focus(); } });
+addEventListener('keydown', e => { if ($('#m').hidden || e.target.closest('input') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight' && at < steps().length - 1) go(at + 1); else if (e.key === 'ArrowLeft' && at) go(at - 1); });
+draw(); if (state === 'finished') { used = 522; finish(); }
+</script>
+</body>
+</html>

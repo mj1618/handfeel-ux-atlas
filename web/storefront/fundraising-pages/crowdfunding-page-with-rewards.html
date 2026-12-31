@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdfunding page with rewards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h1, h2, h3, ul, ol, dl, dd, figure, fieldset { margin: 0; } p { text-wrap: pretty; } ul.r, ol.r { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--sp-8); } .muted { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 19px; } .st { font-weight: var(--fw-strong); } .n { font-variant-numeric: tabular-nums; }
+  h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .g { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .g > * { min-width: 0; } .g1 { gap: var(--sp-1); } .g2 { gap: var(--sp-2); } .g3 { gap: var(--sp-3); } .g5 { gap: var(--sp-5); } .g6 { gap: var(--sp-6); } .g8 { gap: var(--sp-8); } .g10 { gap: var(--sp-10); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .art { display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--k) 9%, var(--surface-2)); } .art .m { fill: color-mix(in oklab, var(--k) 68%, var(--surface)); } .art .d { fill: color-mix(in oklab, var(--k) 58%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .art .w { fill: var(--surface); } .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 58%, var(--text)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--k) 68%, var(--surface)); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .big { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  :is(.big, .huge) + .muted { margin-left: 2px; }
+  .pick { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); min-width: 0; } .pick > input { appearance: none; position: absolute; inset: -1px; margin: 0; border-radius: inherit; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick > input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .amts { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-2); } .amts .pick { place-items: center; align-content: center; text-align: center; padding: 10px 4px; }
+  .rows > li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .rows > li:first-child { border-top: 0; }
+  .ok { display: grid; gap: var(--sp-1); padding: var(--sp-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 10%, var(--surface)); }
+  @media (max-width: 859px) { .wrap { padding-inline: var(--sp-4); } h1 { font-size: 26px; line-height: 33px; } }
+  .top { border-bottom: 1px solid var(--line); } .top a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-6) var(--sp-12); padding-block: var(--sp-8) var(--sp-16); align-items: start; } .head { grid-column: 1 / -1; } .pic { aspect-ratio: 2/1; border-radius: var(--r-lg); overflow: hidden; } .story { font-size: var(--fs-16); line-height: 26px; }
+  .rw { display: grid; gap: var(--sp-2); } .rw > li { border: 1px solid var(--line-press); border-radius: var(--r-md); } .rw > li:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .rw label.c { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 14px var(--sp-4); cursor: pointer; border-radius: inherit; } .rw label.c > .t { grid-column: 2 / -1; } .rw li:not(:has(input:checked)):not(.gone):hover { background: var(--wash-1); } .rw .more { padding: 0 var(--sp-4) var(--sp-4); } .rw .gone { background: var(--surface-2); border-color: transparent; } .rw .gone label { cursor: default; }
+  .bar { display: none; }
+  @media (max-width: 859px) { .two { display: flex; flex-direction: column; align-items: stretch; padding-top: 0; } .main, .side { display: contents; } .two > * > *, .two > * { order: 5; } .two .o1 { order: 1; } .two .o2 { order: 2; } .two .o3 { order: 3; } .two .o4 { order: 4; } .pic { margin-inline: calc(-1 * var(--sp-4)); border-radius: 0; } .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } html { --bar-bottom: 76px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--strong)"/><path d="M6 17.500 10.500 12l3.500 3 6-7" fill="none" stroke="var(--on-strong)" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Port Ellery Projects</span></a></div></header>
+<main class="wrap two">
+  <div class="head g g1 o2"><h1>A second oven for the community bakery</h1><p class="muted">By Harbour Community Bakery, which trains young people to bake</p></div>
+  <div class="main g g8">
+    <figure class="pic o1"><svg class="art" style="--k:var(--c2)" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing: a brick oven, with loaves on shelves and on a table"><rect class="l" x="0" y="256" width="640" height="64"/><path class="m" d="M330 256V120a100 100 0 0 1 200 0v136Z"/><path class="d" d="M366 220v-84a64 64 0 0 1 128 0v84Z"/><path class="l" d="M384 208q46-34 92 0Z"/><rect class="d" x="350" y="220" width="160" height="12" rx="6"/><rect class="m" x="412" y="0" width="36" height="30"/><rect class="w" x="60" y="66" width="220" height="10" rx="5"/><rect class="w" x="60" y="140" width="220" height="10" rx="5"/><path class="m" d="M76 66q4-32 34-32t34 32ZM156 66q4-26 30-26t30 26Z"/><path class="m" d="M96 140q4-30 32-30t32 30ZM184 140q4-32 36-32t36 32Z"/><rect class="d" x="40" y="216" width="262" height="14" rx="7"/><path class="d" d="M64 230h14v46H64zM262 230h14v46h-14z"/><path class="m" d="M74 216q6-38 48-38t48 38ZM184 216q5-32 42-32t42 32Z"/><path class="s" style="stroke-width:4" d="M106 188l8 14M126 184l8 16M212 194l7 12M230 192l7 12"/><path class="t" style="stroke-width:9" d="M592 250 566 92"/><path class="d" d="M548 34h34l6 62h-34z"/></svg></figure>
+    <div class="story g o4"><p>Our oven is 31 years old and stops about twice a month. On those days the trainees go home and the shelves stay empty.</p><p>A second one bakes 240 loaves a day instead of 90, and makes room for six more trainees each year.</p></div>
+    <section class="g g2"><h2 class="h2">What the $40,000 pays for</h2><dl class="ui-dl ui-dl--rows"><div><dt>Oven</dt><dd class="ui-num">$28,500</dd></div><div><dt>Delivery and wiring</dt><dd class="ui-num">$7,200</dd></div><div><dt>Making the rewards</dt><dd class="ui-num">$2,700</dd></div><div><dt>Card fees</dt><dd class="ui-num">$1,600</dd></div></dl></section>
+    <section class="g g2"><h2 class="h2">What could go wrong</h2><p>The oven is built to order and may come four weeks late. Rewards would then move by the same time, and we would write to you.</p></section>
+  </div>
+  <div class="side g g6">
+    <section class="g g3 o3" aria-label="Progress"><p class="big" id="sum"></p><progress class="ui-progress ui-progress--thick" id="pr" max="40000" aria-label="Pledged so far"></progress><p class="muted n" id="facts"></p><div id="note" tabindex="-1" hidden></div></section>
+    <section class="g g3" id="rewards"><h2 class="h2" tabindex="-1" id="rh">Choose a reward</h2><ul class="r rw" id="list" role="radiogroup" aria-labelledby="rh"></ul></section>
+  </div>
+</main>
+<div class="bar" id="bar"><span class="ui-two"><span class="st n" id="bsum"></span><small id="bleft"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Choose a reward</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Check your pledge</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body g"><dl class="ui-dl ui-dl--rows" id="chk"></dl><p><b>You pay nothing today.</b> <span id="when"></span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<script>
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], esc = ui.escape;
+  const m = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  const num = (t) => { const v = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
+  const err = (id, text) => { const i = document.getElementById(id), e = document.getElementById(id + '-e'); i.setAttribute('aria-invalid', text ? 'true' : 'false'); e.hidden = !text; e.lastElementChild.textContent = text || ''; return !text; };
+  document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true' && document.getElementById(e.target.id + '-e')) err(e.target.id, ''); });
+  const okName = (id, text) => err(id, document.getElementById(id).value.trim() ? '' : text);
+  const okMail = (id) => err(id, /^\S+@\S+\.\S+$/.test(document.getElementById(id).value.trim()) ? '' : 'Write the whole address, such as ana@home.example');
+  const R = [
+    { id: 'card', p: 10, t: 'Thank-you postcard', d: 'Signed by the trainees', w: 'February 2027' },
+    { id: 'bread', p: 45, t: 'Bread for a month', d: 'A sourdough loaf each week, four times', w: 'March 2027', ship: 12, top: 'Most chosen' },
+    { id: 'class', p: 95, t: 'Baking class for one', d: 'Three hours on a Saturday, bread included', w: 'April 2027', left: 6 },
+    { id: 'none', p: 20, t: 'No reward', d: 'Just help. Any amount from $5', any: true },
+    { id: 'wall', p: 250, t: 'Your name on the oven', d: 'And a class for two', w: 'April 2027', left: 0, of: 20 }];
+  let raised, backers, mine = null, mode;
+  const li = (r) => `<li class="${r.left === 0 ? 'gone' : ''}"><label class="c"><input class="ui-radio" type="radio" name="rw" value="${r.id}" ${r.left === 0 ? 'disabled' : ''}><span class="st">${r.t}</span><span class="st n">${r.any ? '' : m(r.p)}</span><span class="t sm muted">${r.d}</span>${r.w ? `<span class="t sm muted">${r.left === 0 ? `All ${r.of} are gone` : `Arrives ${r.w}${r.left ? ` · <b style="color:var(--text)">${r.left} left</b>` : ''}${r.top ? ` · ${r.top}` : ''}`}</span>` : ''}</label>
+    ${r.left === 0 ? '' : `<div class="more g g3" hidden>${r.ship ? `<span class="ui-select"><select aria-label="How you get it" id="ship"><option value="0">Pick up at the bakery, free</option><option value="${r.ship}">Delivered in Port Ellery, + ${m(r.ship)}</option></select></span>` : ''}${r.any ? `<div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="20" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-pledge></button></div>`}</li>`;
+  $('#list').innerHTML = R.map(li).join('');
+  const cur = () => R.find((r) => r.id === $('[name=rw]:checked')?.value);
+  const cost = (r) => (r.any ? num($('#amt').value) : r.p + (r.ship ? +$('#ship').value : 0));
+  function pick() { $$('.rw .more').forEach((e) => { e.hidden = !e.parentElement.querySelector('input').checked; }); label(); }
+  function label() { const r = cur(); if (!r) return; const c = cost(r); $('.rw .more:not([hidden]) [data-pledge]').textContent = (mine ? 'Change pledge to ' : 'Pledge ') + (c >= 5 ? m(c) : ''); }
+  function choose(id) { $(`[name=rw][value=${id}]`).checked = true; pick(); }
+  $('#list').addEventListener('change', (e) => (e.target.name === 'rw' ? pick() : label())); $('#list').addEventListener('input', (e) => { if (e.target.id === 'amt') { err('amt', ''); label(); } });
+  $('#list').addEventListener('click', (e) => { if (!e.target.closest('[data-pledge]')) return; const r = cur(), c = cost(r); if (r.any && !(c >= 5 && c <= 10000)) { err('amt', c > 10000 ? 'Write to us for more than $10,000' : 'Give $5 or more'); $('#amt').focus(); return; }
+    const s = r.ship && +$('#ship').value; $('#chk').innerHTML = `<div><dt>${r.t}</dt><dd class="ui-num">${m(c - (s || 0))}</dd></div>${s ? `<div><dt>Delivery</dt><dd class="ui-num">${m(s)}</dd></div>` : ''}${r.w ? `<div><dt>Arrives</dt><dd>${r.w}</dd></div>` : ''}<div><dt>Card</dt><dd>Ending 4471</dd></div>`;
+    $('#when').textContent = mode === 'goal-reached' ? `The goal is reached, so ${m(c)} is taken when the project ends on 13 January.` : `${m(c)} is taken on 13 January, and only if the project reaches $40,000 by then.`; $('#yes').textContent = `Pledge ${m(c)}`; ui.open('pay', e.target); });
+  $('#yes').addEventListener('click', () => { const r = cur(), c = cost(r); if (mine) raised -= mine.c; else backers++; raised += c; mine = { r, c }; ui.close('pay'); draw(); requestAnimationFrame(() => { $('#note').focus(); $('#note').scrollIntoView({ block: 'center' }); }); ui.say(`Pledged ${m(c)}`); });
+  $('#note').addEventListener('click', (e) => { if (!e.target.closest('[data-cancel]')) return; const old = mine; raised -= old.c; backers--; mine = null; draw(); $('#rh').focus(); ui.toast('Pledge cancelled', { action: 'Undo', onAction() { mine = old; raised += old.c; backers++; draw(); } }); });
+  function draw() {
+    const over = raised >= 40000, end = mode === 'not-reached';
+    $('#sum').textContent = m(raised); $('#pr').value = Math.min(raised, 40000); $('#facts').innerHTML = `pledged of $40,000 by ${backers} people${end ? '' : '<br><b style="color:var(--text)">16 days left</b>, until 13 January'}`;
+    $('#bsum').textContent = `${m(raised)} of $40,000`; $('#bleft').textContent = '16 days left'; $('#bar').hidden = end; $('#rewards').hidden = end;
+    const n = $('#note'); n.hidden = !(mine || over || end); n.className = end ? 'g g1' : 'ok';
+    n.innerHTML = end ? '<p class="st">Ended 13 January, $8,100 short</p><p>Nobody was charged. The bakery is asking for a smaller oven in March.</p>' : mine ? `<p class="st">You pledged ${m(mine.c)}</p><p class="sm">${mine.r.t}. Change or cancel it until 13 January.</p><div><button class="ui-btn ui-btn--sm" data-cancel>Cancel pledge</button></div>` : '<p class="st">Goal reached</p><p class="sm">The oven is safe. Every dollar more pays for trainee places.</p>';
+    $('#rh').textContent = mine ? 'Change your reward' : 'Choose a reward'; label();
+  }
+  document.addEventListener('ui:state', () => { mode = ui.state; mine = null; raised = { 'goal-reached': 43180, 'not-reached': 31900 }[mode] || 27450; backers = { 'goal-reached': 438, 'not-reached': 451 }[mode] || 412; choose('bread'); if (mode === 'pledged') { mine = { r: R[1], c: 45 }; raised += 45; backers++; } draw(); });
+  $('#go').addEventListener('click', () => { $('#rewards').scrollIntoView({ block: 'start' }); $('[name=rw]:checked').focus({ preventScroll: true }); });
+  new IntersectionObserver(([x]) => { $('#bar').style.display = x.isIntersecting ? 'none' : ''; }).observe($('#rewards'));
+</script>
+</body>
+</html>

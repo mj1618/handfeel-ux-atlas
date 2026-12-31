@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowchart maker with plus buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+body { margin: 0; }
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; flex: none; }
+.bar h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; min-width: 0; }
+.bar .sp { flex: 1; }
+.flow { position: relative; overflow: auto; background: var(--bg); min-width: 0; min-height: 0; flex: 1; }
+.flow__size { position: relative; margin: 0 auto; }
+.flow__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.flow__lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fline { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+.fhead { fill: var(--text-muted); }
+.fline.is-on { stroke: var(--accent); stroke-width: 2; }
+.flabel { position: absolute; translate: -50% -50%; background: var(--bg); padding: 0 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text); white-space: nowrap; font-weight: var(--fw-medium); }
+.fbox { position: absolute; left: 0; top: 0; display: grid; place-items: center; align-content: center; text-align: center; border: 0; background: none; padding: 0; margin: 0; color: var(--text); font: var(--fw-medium) 13px/18px var(--font-ui); cursor: pointer; transition: translate var(--dur-2) var(--ease-out); outline: none; }
+.fbox > svg { position: absolute; inset: 0; overflow: visible; }
+.fbox > span { position: relative; display: block; overflow-wrap: anywhere; }
+.fshape { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.25; }
+.fbox[data-kind=decision] .fshape { fill: var(--surface-2); }
+.fbox[data-kind=end] .fshape { stroke-width: 2.5; }
+.fbox:hover .fshape { stroke: var(--text); }
+.fbox[aria-pressed=true] .fshape, .fbox.is-on .fshape { stroke: var(--accent); stroke-width: 2.5; }
+.fbox:focus-visible .fshape { stroke: var(--accent); stroke-width: 3.5; }
+@media (prefers-reduced-motion: reduce) { .fbox { transition: none; } }
+@media (max-width: 639px) { .bar { padding-inline: var(--sp-3); } }
+
+.work { flex: 1; min-height: 0; display: flex; position: relative; }
+.side { width: 288px; flex: none; border-left: 1px solid var(--line); padding: var(--sp-4); overflow: auto; background: var(--surface); }
+.side__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
+.side__head h2 { font-size: var(--fs-14); margin: 0; }
+.plus { position: absolute; width: 24px; height: 24px; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--line-field); background: var(--surface); color: var(--text-muted); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.plus .ui-icon { width: 14px; height: 14px; }
+.plus:hover, .plus:focus-visible { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
+.plus::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.plus--big { width: 32px; height: 32px; color: var(--on-primary); background: var(--primary); border-color: var(--primary); z-index: 3; }
+.plus--big .ui-icon { width: 18px; height: 18px; }
+.lab { min-width: 24px; position: absolute; translate: -50% -50%; background: var(--bg); border: 0; padding: 0 4px; font: var(--fw-medium) 12px/24px var(--font-ui); color: var(--text); white-space: nowrap; border-radius: var(--r-sm); }
+.type { position: absolute; z-index: 4; resize: none; border: 0; outline: 2.5px solid var(--accent); border-radius: 6px; background: var(--surface); color: var(--text); font: var(--fw-medium) 13px/18px var(--font-ui); text-align: center; padding: 13px 10px; overflow: hidden; box-sizing: border-box; }
+.hint { position: absolute; left: 0; right: 0; bottom: var(--sp-5); text-align: center; pointer-events: none; font-size: var(--fs-13); color: var(--text-muted); }
+.hint span { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 12px; display: inline-block; }
+@media (max-width: 859px) { .work { flex-direction: column; } .side { width: auto; border-left: 0; border-top: 1px solid var(--line); max-height: 46%; box-shadow: var(--shadow); } .type { font-size: 16px; } }
+@media (max-width: 639px) { .bar .word { display: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate" id="title">Refund requests</h1><span class="sp"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-key="mod+shift+z" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button>
+    <span class="ui-segment" role="group" aria-label="Direction" id="dir"><button aria-pressed="true" data-value="down" aria-label="Top to bottom"><i data-ui-icon="arrow-down sm"></i><span class="word">Down</span></button><button aria-pressed="false" data-value="right" aria-label="Left to right"><i data-ui-icon="arrow-right sm"></i><span class="word">Across</span></button></span>
+    <button class="ui-btn" id="save" aria-label="Download as a picture"><i data-ui-icon="download"></i><span class="word">Download</span></button></header>
+  <div class="work">
+    <div class="flow" id="flow" role="group" aria-label="Flow chart"></div>
+    <aside class="side" id="side" aria-label="Chosen step" hidden></aside>
+    <p class="hint" id="hint" hidden><span>Press the plus and type. Tab gives you the next step</span></p>
+  </div>
+</main>
+<script>
+(() => {
+/* ---- a flow chart that places itself: every step knows only what comes next ---- */
+const FLOW = {
+  nodes: [
+    { id: 'a', kind: 'start', text: 'Refund request arrives', who: 'Customer' },
+    { id: 'b', kind: 'decision', text: 'Bought in the last 30 days?', who: 'Support' },
+    { id: 'c', kind: 'decision', text: 'Is it damaged?', who: 'Support' },
+    { id: 'd', kind: 'step', text: 'Send a return label', who: 'Support' },
+    { id: 'e', kind: 'step', text: 'Check the returned item', who: 'Warehouse' },
+    { id: 'f', kind: 'step', text: 'Pay the refund', who: 'Finance' },
+    { id: 'g', kind: 'end', text: 'Email the customer', who: 'Support' },
+    { id: 'h', kind: 'step', text: 'Ask for a photo', who: 'Support' },
+    { id: 'i', kind: 'step', text: 'Offer store credit', who: 'Support' }],
+  edges: [['a', 'b'], ['b', 'c', 'Yes'], ['b', 'i', 'No'], ['c', 'd', 'No'], ['c', 'h', 'Yes'], ['d', 'e'], ['e', 'f'], ['h', 'f'], ['f', 'g'], ['i', 'g']].map(([from, to, label]) => ({ from, to, label: label || '' })) };
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const pen = document.createElement('canvas').getContext('2d');
+function wrapText(text, width) {
+  pen.font = `500 13px ${getComputedStyle(document.documentElement).getPropertyValue('--font-ui') || 'sans-serif'}`;
+  const lines = ['']; 
+  for (const word of String(text).split(/\s+/)) {
+    const now = lines[lines.length - 1], next = now ? now + ' ' + word : word;
+    if (now && pen.measureText(next).width > width) lines.push(word); else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+function boxSize(n, w) {
+  const inner = n.kind === 'decision' ? w * 0.64 : w - 24, lines = wrapText(n.text || ' ', inner).length + (n.sub ? 1 : 0);
+  return n.kind === 'decision' ? { w, h: Math.max(84, lines * 18 + 50), inner } : { w, h: Math.max(46, lines * 18 + 22), inner };
+}
+function shapePath(kind, w, h) {
+  if (kind === 'decision') return `M${w / 2} 0L${w} ${h / 2}L${w / 2} ${h}L0 ${h / 2}Z`;
+  const r = kind === 'start' || kind === 'end' ? Math.min(h / 2, 26) : 6;
+  return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+}
+function linePath(p, r = 8) { /* corners rounded */
+  let d = `M${p[0][0]} ${p[0][1]}`;
+  for (let i = 1; i < p.length; i++) {
+    const [x, y] = p[i], b = p[i - 1], c = p[i + 1];
+    if (!c) { d += `L${x} ${y}`; continue; }
+    const l1 = Math.hypot(x - b[0], y - b[1]), l2 = Math.hypot(c[0] - x, c[1] - y), k = Math.min(r, l1 / 2, l2 / 2);
+    if (k < 0.5) { d += `L${x} ${y}`; continue; }
+    d += `L${x - (x - b[0]) / l1 * k} ${y - (y - b[1]) / l1 * k}Q${x} ${y} ${x + (c[0] - x) / l2 * k} ${y + (c[1] - y) / l2 * k}`;
+  }
+  return d;
+}
+const along = (p, s) => { for (let i = 1; i < p.length; i++) { const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (s <= l || i === p.length - 1) { const t = l ? Math.min(1, s / l) : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t]; } s -= l; } };
+const headPath = (p) => { const [x, y] = p[p.length - 1], q = p[p.length - 2], a = Math.atan2(y - q[1], x - q[0]), f = (o) => `${x - 9 * Math.cos(a + o)} ${y - 9 * Math.sin(a + o)}`; return `M${x} ${y}L${f(0.45)}L${f(-0.45)}Z`; };
+function ranksOf(g) {
+  const out = {}; g.nodes.forEach((n) => { out[n.id] = []; });
+  g.edges.forEach((e) => { if (out[e.from] && out[e.to]) out[e.from].push(e); });
+  const has = new Set(g.edges.filter((e) => out[e.from]).map((e) => e.to)), mark = {}, back = new Set(), order = [];
+  const visit = (id) => { mark[id] = 1; out[id].forEach((e) => { if (mark[e.to] === 1) back.add(e); else if (!mark[e.to]) visit(e.to); }); mark[id] = 2; order.unshift(id); };
+  const roots = g.nodes.filter((n) => !has.has(n.id)).map((n) => n.id);
+  roots.forEach((id) => { if (!mark[id]) visit(id); });
+  g.nodes.forEach((n) => { if (!mark[n.id]) { roots.push(n.id); visit(n.id); } });
+  const rank = {}; order.forEach((id) => { rank[id] = rank[id] || 0; out[id].forEach((e) => { if (!back.has(e)) rank[e.to] = Math.max(rank[e.to] || 0, rank[id] + 1); }); });
+  return { out, back, rank, roots };
+}
+function layoutFlow(g, { dir = 'down', w = 176, gap = 52, side = 44, pad = 28 } = {}) {
+  const { out, back, rank, roots } = ranksOf(g), down = dir === 'down', cell = {}, col = {}, size = {};
+  g.nodes.forEach((n) => { size[n.id] = boxSize(n, w); });
+  const way = {}, taken = (r, c) => cell[r + ':' + c] || way[r + ':' + c];
+  const place = (id, c, from) => { /* a branch needs its own box and a free way there */
+    if (id in col) return; const r = rank[id], rp = from ? rank[from] : r, cp = from ? col[from] : c;
+    const passes = (c2) => { const l = []; if (from) { for (let x = cp + 1; x <= c2; x++) l.push([rp, x]); for (let y = rp + 1; y < r; y++) l.push([y, c2]); } return l; };
+    while (c < 40 && (taken(r, c) || (c !== cp && passes(c).some(([y, x]) => cell[y + ':' + x])))) c++;
+    col[id] = c; cell[r + ':' + c] = id; if (c !== cp) passes(c).forEach(([y, x]) => { way[y + ':' + x] = 1; });
+    let k = 0; out[id].forEach((e) => { if (!back.has(e)) place(e.to, c + (k ? 1 : 0), id); k++; });
+  };
+  roots.forEach((id) => place(id, 0));
+  const nr = Math.max(0, ...Object.values(rank)) + 1, nc = Math.max(0, ...Object.values(col)) + 1, RS = Array(nr).fill(0), CS = Array(nc).fill(0);
+  const ms = (id) => down ? size[id].h : size[id].w, cs = (id) => down ? size[id].w : size[id].h;
+  g.nodes.forEach(({ id }) => { RS[rank[id]] = Math.max(RS[rank[id]], ms(id)); CS[col[id]] = Math.max(CS[col[id]], cs(id)); });
+  const loops = back.size ? 26 : 0, M = [], C = []; let at = pad; RS.forEach((s, i) => { M[i] = at; at += s + gap; }); const mEnd = at - gap + pad;
+  at = pad + loops; CS.forEach((s, i) => { C[i] = at; at += s + side; }); const cEnd = at - side / 2 + Math.max(0, pad - side / 2);
+  const box = {}; g.nodes.forEach(({ id }) => { const m = M[rank[id]] + (RS[rank[id]] - ms(id)) / 2, c = C[col[id]] + (CS[col[id]] - cs(id)) / 2; box[id] = { m0: m, m1: m + ms(id), mc: m + ms(id) / 2, c0: c, c1: c + cs(id), cc: c + cs(id) / 2 }; });
+  const free = (r0, r1, c) => { for (let r = r0; r <= r1; r++) if (cell[r + ':' + c]) return false; return true; };
+  let k = 0, outer = 0;
+  const paths = g.edges.filter((e) => box[e.from] && box[e.to]).map((e) => {
+    const a = box[e.from], b = box[e.to], ra = rank[e.from], rb = rank[e.to], ca = col[e.from], cb = col[e.to]; let p;
+    if (back.has(e)) { k++; if (!cb) { const o = C[0] - 12 - 8 * (k - 1); p = ca ? [[a.m1, a.cc], [a.m1 + gap / 2, a.cc], [a.m1 + gap / 2, o], [b.mc, o], [b.mc, b.c0]] : [[a.mc, a.c0], [a.mc, o], [b.mc, o], [b.mc, b.c0]]; } else { const o = cEnd + 8 * k; outer = 8 * k + 12; p = [[a.mc, a.c1], [a.mc, o], [b.mc, o], [b.mc, b.c1]]; } }
+    else if (ca === cb && free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [b.m0, b.cc]];
+    else {
+      const enter = M[rb] - gap / 2, lo = Math.min(ca, cb), hi = Math.max(ca, cb); let clear = ca !== cb && free(ra, rb - 1, cb); for (let c = lo + 1; c < hi; c++) if (cell[ra + ':' + c]) clear = false;
+      if (clear && out[e.from].length > 1) p = [[a.mc, cb > ca ? a.c1 : a.c0], [a.mc, b.cc], [b.m0, b.cc]];
+      else if (free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [enter, a.cc], [enter, b.cc], [b.m0, b.cc]];
+      else { const o = C[ca] + CS[ca] + side / 2; p = [[a.mc, a.c1], [a.mc, o], [enter, o], [enter, b.cc], [b.m0, b.cc]]; }
+    }
+    if (down) p = p.map(([m, c]) => [c, m]);
+    return { e, p, d: linePath(p), head: headPath(p) };
+  });
+  const pos = {}; g.nodes.forEach(({ id }) => { const b = box[id]; pos[id] = down ? { x: b.c0, y: b.m0, ...size[id] } : { x: b.m0, y: b.c0, ...size[id] }; });
+  return { pos, paths, W: down ? cEnd + outer : mEnd, H: down ? mEnd : cEnd + outer, rank, col, cell };
+}
+/* Draws into host. Boxes are kept, so the focus stays and they glide to their new place. */
+function drawFlow(host, g, L, { on = null, press, min = 0.7, max = 1, mark = {}, labels = true } = {}) {
+  let size = host.querySelector('.flow__size');
+  if (!size) { host.insertAdjacentHTML('afterbegin', '<div class="flow__size"><div class="flow__in"><svg class="flow__lines" aria-hidden="true"></svg><div class="flow__marks"></div></div></div>'); size = host.querySelector('.flow__size'); size.kept = new Map(); }
+  const inner = size.firstElementChild, svg = inner.querySelector('svg'), marks = inner.querySelector('.flow__marks'), kept = size.kept;
+  svg.setAttribute('width', L.W); svg.setAttribute('height', L.H);
+  svg.innerHTML = L.paths.map(({ e, d, head }) => `<path class="fline${on && (e.from === on || e.to === on) ? ' is-on' : ''}" d="${d}"/><path class="fhead" d="${head}"/>`).join('');
+  marks.innerHTML = labels ? L.paths.filter(({ e }) => e.label).map(({ e, p }) => { const [x, y] = along(p, 20); return `<span class="flabel" style="left:${x}px;top:${y}px">${ui.escape(e.label)}</span>`; }).join('') : '';
+  const ids = new Set(g.nodes.map((n) => n.id)); for (const [id, el] of kept) if (!ids.has(id)) { el.remove(); kept.delete(id); }
+  g.nodes.forEach((n) => {
+    const b = L.pos[n.id]; let el = kept.get(n.id);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'fbox'; el.dataset.id = n.id; el.onclick = (ev) => press?.(n.id, ev); kept.set(n.id, el); }
+    el.dataset.kind = n.kind; el.style.cssText = `width:${b.w}px;height:${b.h}px;translate:${b.x}px ${b.y}px`;
+    const html = `<svg width="${b.w}" height="${b.h}" aria-hidden="true"><path class="fshape" d="${shapePath(n.kind, b.w, b.h)}"/></svg><span style="width:${b.inner}px">${ui.escape(n.text) || '&nbsp;'}</span>${n.sub ? `<span class="ui-muted" style="font-weight:400;font-size:12px">${ui.escape(n.sub)}</span>` : ''}`;
+    if (el.last !== html) { el.innerHTML = html; el.last = html; }
+    el.setAttribute('aria-pressed', String(on === n.id)); el.classList.toggle('is-mark', !!mark[n.id]);
+    const next = g.edges.filter((e) => e.from === n.id).map((e) => (e.label ? e.label + ': ' : '') + (g.nodes.find((x) => x.id === e.to)?.text || '')).join('. ');
+    el.setAttribute('aria-label', `${n.kind === 'decision' ? 'Question' : n.kind === 'end' ? 'End' : n.kind === 'start' ? 'Start' : 'Step'}: ${n.text || 'empty'}${next ? '. Then ' + next : ''}`);
+  });
+  g.nodes.forEach((n, i) => { const el = kept.get(n.id); if (marks.parentNode.children[i + 1] !== el) marks.parentNode.insertBefore(el, marks.parentNode.children[i + 1] || null); });
+  if (marks.parentNode.lastElementChild !== marks) marks.parentNode.append(marks);
+  const z = Math.max(min, Math.min(max, (host.clientWidth - 2) / L.W, host.fitHeight ? (host.clientHeight - 2) / L.H : 9)); host.z = z;
+  inner.style.transform = `scale(${z})`; size.style.width = L.W * z + 'px'; size.style.height = L.H * z + 'px';
+  return kept;
+}
+function flowSvg(g, L) {
+  const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim(), esc = ui.escape;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.W} ${L.H}" width="${L.W}" height="${L.H}" font-family="Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="${v('--surface')}"/>` +
+    L.paths.map((x) => `<path d="${x.d}" fill="none" stroke="${v('--text-muted')}" stroke-width="1.5"/><path d="${x.head}" fill="${v('--text-muted')}"/>`).join('') +
+    g.nodes.map((n) => { const b = L.pos[n.id], t = wrapText(n.text, b.inner); return `<g transform="translate(${b.x} ${b.y})"><path d="${shapePath(n.kind, b.w, b.h)}" fill="${v('--surface')}" stroke="${v('--text')}"/>${t.map((s, i) => `<text x="${b.w / 2}" y="${b.h / 2 + 4.5 + (i - (t.length - 1) / 2) * 18}" text-anchor="middle" fill="${v('--text')}">${esc(s)}</text>`).join('')}</g>`; }).join('') +
+    L.paths.filter((x) => x.e.label).map((x) => { const [a, b] = along(x.p, 20); return `<text x="${a}" y="${b + 4}" text-anchor="middle" fill="${v('--text')}" stroke="${v('--surface')}" stroke-width="5" paint-order="stroke">${esc(x.e.label)}</text>`; }).join('') + '</svg>';
+}
+function saveFile(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const phone = () => innerWidth < 640;
+/* Undo for the whole chart: keep(what) before a change */
+function keeper(get, set) { const past = [], next = []; const u = { keep(tag) { if (tag && u.tag === tag) return; u.tag = tag || null; past.push(get()); next.length = 0; if (past.length > 100) past.shift(); }, undo() { if (!past.length) return false; next.push(get()); set(past.pop()); u.tag = null; return true; }, redo() { if (!next.length) return false; past.push(get()); set(next.pop()); u.tag = null; return true; }, get can() { return [past.length > 0, next.length > 0]; } }; return u; }
+
+const $ = (id) => document.getElementById(id), flow = $('flow'), side = $('side');
+let g, on = null, dir = 'down', typing = null, seq = 0;
+const undo = keeper(() => clone({ g, on, dir }), (s) => { ({ g, on, dir } = s); typing = null; });
+const node = (id) => g.nodes.find((n) => n.id === id), outs = (id) => g.edges.filter((e) => e.from === id), ins = (id) => g.edges.filter((e) => e.to === id);
+const make = (kind, text) => { const n = { id: 'n' + ++seq + '-' + g.nodes.length, kind, text }; g.nodes.push(n); return n; };
+let L;
+function draw({ keepSide = false } = {}) {
+  const small = phone();
+  L = layoutFlow(g, { dir, w: small ? 128 : 176, gap: dir === 'down' ? 72 : 92, side: small ? 22 : 48, pad: small ? 20 : 36 });
+  drawFlow(flow, g, L, { on, labels: false, min: small ? 0.8 : 0.75, press: (id) => { if (on === id) edit(id); else { stop(); on = id; draw(); } } });
+  const inner = flow.querySelector('.flow__in'); inner.querySelectorAll('.plus,.lab').forEach((x) => x.remove());
+  let html = '';
+  L.paths.forEach(({ e, p }) => {
+    const i = g.edges.indexOf(e), [lx, ly] = along(p, dir === 'down' ? 18 : 22), [x, y] = along(p, e.label ? (dir === 'down' ? 44 : 58) : (dir === 'down' ? 32 : 42));
+    if (e.label) html += `<button class="lab" type="button" data-lab="${i}" style="left:${lx}px;top:${ly}px" aria-label="Answer ${ui.escape(e.label)}">${ui.escape(e.label)}</button>`;
+    html += `<button class="plus" type="button" data-plus="${i}" style="left:${x}px;top:${y}px" aria-label="Add a step between ${ui.escape(node(e.from).text)} and ${ui.escape(node(e.to).text)}">${ui.icon('plus')}</button>`;
+  });
+  g.nodes.forEach((n) => { if (outs(n.id).length || n.kind === 'end') return; const b = L.pos[n.id]; html += `<button class="plus plus--big" type="button" data-next="${n.id}" style="left:${dir === 'down' ? b.x + b.w / 2 : b.x + b.w + 26}px;top:${dir === 'down' ? b.y + b.h + 26 : b.y + b.h / 2}px" aria-label="Add a step after ${ui.escape(n.text)}">${ui.icon('plus')}</button>`; });
+  inner.insertAdjacentHTML('beforeend', html);
+  if (typing) seat();
+  [$('undo').disabled, $('redo').disabled] = undo.can.map((x) => !x);
+  $('dir').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === dir)));
+  $('hint').hidden = g.nodes.length > 1 || !!on && !typing;
+  if (!keepSide) panel();
+}
+/* typing right in the box */
+function seat() { const b = L.pos[typing.id], t = typing.el; t.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${Math.max(b.h, 46)}px;padding-top:${Math.max(6, (b.h - wrapText(t.value || ' ', b.w - 22).length * 18) / 2)}px`; }
+function edit(id, fresh) {
+  stop(); on = id; const n = node(id), el = document.createElement('textarea'); el.className = 'type'; el.rows = 1; el.value = n.text; el.placeholder = 'What happens?'; el.setAttribute('aria-label', 'Text of the step');
+  typing = { id, el, was: n.text, fresh }; if (!fresh) undo.keep(); draw(); flow.querySelector('.flow__in').append(el); seat(); el.focus({ preventScroll: true }); el.select(); show(id);
+  el.oninput = () => { n.text = el.value.replace(/\n/g, ' '); draw({ keepSide: true }); };
+  el.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter') { e.preventDefault(); stop(); focusBox(id); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (fresh && !n.text) { stop(); } else { n.text = typing.was; stop(); focusBox(id); } } else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); if (!n.text.trim()) return; stop(); const q = node(id); if (q.kind === 'decision') { edit(outs(id)[0].to); } else if (q.kind !== 'end') after(id); else focusBox(id); } };
+  el.onblur = () => setTimeout(() => { if (typing?.el === el) stop(); });
+}
+function stop() {
+  if (!typing) return; const { id, el, fresh } = typing, n = node(id); typing = null; el.remove(); if (!n) return; n.text = n.text.trim();
+  if (!n.text && fresh) { undo.undo(); draw(); return; }
+  if (!n.text) n.text = 'New step';
+  if (/\?$/.test(n.text) && n.kind === 'step') question(n);
+  draw();
+}
+function question(n) { n.kind = 'decision'; const o = outs(n.id); if (o[0]) o[0].label = 'Yes'; else g.edges.push({ from: n.id, to: make('step', 'What if yes').id, label: 'Yes' }); if (o.length < 2) { const t = make('step', 'What if not'); g.edges.push({ from: n.id, to: t.id, label: 'No' }); } ui.say('Now a question, with the answers Yes and No'); }
+function after(id) { undo.keep(); const o = outs(id)[0], n = make('step', ''); if (o) { g.edges.push({ from: n.id, to: o.to, label: '' }); o.to = n.id; } else g.edges.push({ from: id, to: n.id, label: '' }); edit(n.id, true); }
+function between(e) { undo.keep(); const n = make('step', ''); const to = e.to; e.to = n.id; g.edges.push({ from: n.id, to, label: '' }); edit(n.id, true); }
+function remove(id) {
+  undo.keep(); const o = outs(id), next = o[0]?.to, before = g.nodes.length; ins(id).forEach((e) => { if (next && next !== e.from) e.to = next; });
+  g.edges = g.edges.filter((e) => e.from !== id && e.to !== id); const wasRoot = g.nodes[0].id === id; g.nodes = g.nodes.filter((n) => n.id !== id);
+  const seen = new Set(), go = (x) => { if (!x || seen.has(x)) return; seen.add(x); outs(x).forEach((e) => go(e.to)); }; go(wasRoot ? next : g.nodes[0]?.id);
+  g.nodes = g.nodes.filter((n) => seen.has(n.id)); g.edges = g.edges.filter((e) => seen.has(e.from) && seen.has(e.to));
+  if (!g.nodes.length) g.nodes.push({ id: 'z' + ++seq, kind: 'start', text: 'Start' });
+  const gone = before - g.nodes.length; on = null; draw(); flow.querySelector('.fbox')?.focus({ preventScroll: true });
+  ui.toast(gone > 1 ? `${gone} steps removed` : 'Step removed', { action: 'Undo', onAction: () => { undo.undo(); draw(); } });
+}
+const focusBox = (id) => flow.querySelector(`.fbox[data-id="${id}"]`)?.focus({ preventScroll: true });
+function show(id) { const b = L.pos[id], z = flow.z; const x = b.x * z, y = b.y * z; if (y < flow.scrollTop || y + b.h * z + 60 > flow.scrollTop + flow.clientHeight) flow.scrollTop = y - flow.clientHeight / 2 + b.h / 2; if (x < flow.scrollLeft || x + b.w * z + 30 > flow.scrollLeft + flow.clientWidth) flow.scrollLeft = x - flow.clientWidth / 2 + b.w / 2; }
+/* the chosen step */
+function panel() {
+  const n = on && node(on), was = side.hidden; side.hidden = !n; if (was !== side.hidden) { const z = drawAgain(); if (z) return; } if (!n) return;
+  const choice = (e, i) => `<div class="ui-field"><label class="ui-label" for="to${i}">${n.kind === 'decision' ? 'goes to' : 'Then go to'}</label><span class="ui-select"><select id="to${i}" data-to="${i}">${g.nodes.filter((x) => x.id !== n.id && x.kind !== 'start').map((x) => `<option value="${x.id}"${x.id === e?.to ? ' selected' : ''}>${ui.escape(x.text)}</option>`).join('')}${e ? '' : '<option value="" selected>Nothing yet</option>'}</select></span></div>`;
+  const o = outs(n.id);
+  side.innerHTML = `<div class="side__head"><h2>${{ start: 'Start', decision: 'Question', end: 'End', step: 'Step' }[n.kind]}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-stack">
+    ${n.kind === 'start' ? '' : `<span class="ui-segment" role="group" aria-label="Kind" id="kind">${[['step', 'Step'], ['decision', 'Question'], ['end', 'End']].map(([k, t]) => `<button data-value="${k}" aria-pressed="${n.kind === k}">${t}</button>`).join('')}</span>`}
+    ${n.kind === 'end' ? '' : n.kind === 'decision' ? o.map((e, i) => `<div class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="an${i}">Answer ${i + 1}</label><input class="ui-input" id="an${i}" data-an="${i}" value="${ui.escape(e.label)}"></div>${choice(e, i)}</div>`).join('') + (o.length < 4 ? '<button class="ui-btn" id="more"><i data-ui-icon="plus"></i>Another answer</button>' : '') : choice(o[0], 0)}
+    <div class="ui-row"><button class="ui-btn" id="words"><i data-ui-icon="edit"></i>Edit text</button>${n.kind === 'start' ? '' : '<button class="ui-btn ui-btn--danger-quiet" id="del">Remove</button>'}</div></div>`;
+  $('shut').onclick = () => { const id = on; on = null; draw(); focusBox(id); }; $('words').onclick = () => edit(n.id); $('del')?.addEventListener('click', () => remove(n.id));
+  $('kind')?.addEventListener('ui:change', (e) => { const k = e.detail.value; undo.keep(); if (k === 'decision') question(n); else { n.kind = k; const [first, ...rest] = outs(n.id); if (first) first.label = ''; g.edges = g.edges.filter((x) => k === 'end' ? x.from !== n.id : !rest.includes(x)); clean(); } draw(); side.querySelector('[aria-pressed=true]')?.focus(); });
+  side.querySelectorAll('[data-an]').forEach((x) => { x.onfocus = () => { undo.tag = null; }; x.oninput = () => { undo.keep('an' + n.id + x.dataset.an); outs(n.id)[+x.dataset.an].label = x.value; draw({ keepSide: true }); }; });
+  side.querySelectorAll('[data-to]').forEach((x) => { x.onchange = () => { undo.keep(); const e = outs(n.id)[+x.dataset.to]; if (e) e.to = x.value; else g.edges.push({ from: n.id, to: x.value, label: '' }); clean(); draw(); $(x.id)?.focus(); }; });
+  $('more')?.addEventListener('click', () => { undo.keep(); const t = make('step', 'New step'); g.edges.push({ from: n.id, to: t.id, label: 'Other' }); draw(); const a = side.querySelectorAll('[data-an]'); a[a.length - 1].focus(); a[a.length - 1].select(); });
+}
+/* steps that nothing leads to any more go away, Undo brings them back */
+function clean() { const seen = new Set(), go = (x) => { if (seen.has(x)) return; seen.add(x); outs(x).forEach((e) => go(e.to)); }; go(g.nodes[0].id); const gone = g.nodes.length - seen.size; if (!gone) return; g.nodes = g.nodes.filter((n) => seen.has(n.id)); g.edges = g.edges.filter((e) => seen.has(e.from)); if (!seen.has(on)) on = null; ui.toast(`${gone} step${gone > 1 ? 's' : ''} that nothing leads to removed`, { action: 'Undo', onAction: () => { undo.undo(); draw(); } }); }
+function drawAgain() { draw(); return true; }
+flow.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-plus],[data-next],[data-lab]');
+  if (!b) { if (!e.target.closest('.fbox,.type') && on) { stop(); on = null; draw(); } return; }
+  stop(); if (b.dataset.plus) between(g.edges[+b.dataset.plus]); else if (b.dataset.next) after(b.dataset.next); else { const x = g.edges[+b.dataset.lab]; on = x.from; draw(); const i = outs(x.from).indexOf(x), f = $('an' + i); f?.focus(); f?.select(); }
+});
+flow.addEventListener('keydown', (e) => {
+  const b = e.target.closest('.fbox'); if (!b) return; const id = b.dataset.id;
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (node(id).kind !== 'start') remove(id); }
+  else if (e.key === '+') { e.preventDefault(); if (node(id).kind === 'step' || node(id).kind === 'start') after(id); }
+  else if (e.key === 'F2') { e.preventDefault(); edit(id); }
+  else if (e.key === 'Escape') { on = null; draw(); }
+  else if (/^Arrow/.test(e.key)) { e.preventDefault(); const a = L.pos[id], [dx, dy] = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; let best = null, d = 1e9; g.nodes.forEach((n) => { if (n.id === id) return; const p = L.pos[n.id], x = p.x + p.w / 2 - a.x - a.w / 2, y = p.y + p.h / 2 - a.y - a.h / 2, f = x * dx + y * dy, o = Math.abs(x * dy) + Math.abs(y * dx); if (f > 8 && f + o * 2 < d) { d = f + o * 2; best = n.id; } }); if (best) { focusBox(best); show(best); } }
+});
+$('undo').onclick = () => { stop(); undo.undo(); draw(); }; $('redo').onclick = () => { stop(); undo.redo(); draw(); };
+$('dir').addEventListener('ui:change', (e) => { undo.keep(); dir = e.detail.value; draw(); });
+$('save').onclick = () => { saveFile('refund-requests.svg', flowSvg(g, L), 'image/svg+xml'); ui.toast('Downloaded refund-requests.svg', { kind: 'good' }); };
+addEventListener('resize', () => g && draw({ keepSide: true }));
+document.addEventListener('ui:state', () => {
+  typing = null; on = null; dir = ui.state === 'across' ? 'right' : 'down';
+  if (ui.state === 'empty') { g = { nodes: [{ id: 'a', kind: 'start', text: 'Start' }], edges: [] }; }
+  else if (ui.state === 'many') { const nodes = [{ id: 's', kind: 'start', text: 'New supplier applies' }], edges = []; const w = ['Collect the company details', 'Is the tax number valid?', 'Check the bank account', 'Ask for insurance papers', 'Are the papers complete?', 'Order a first sample', 'Is the quality good enough?', 'Agree on prices and delivery', 'Legal reads the contract', 'Both sides sign']; let last = 's'; w.forEach((t, i) => { const id = 'm' + i, q = t.endsWith('?'); nodes.push({ id, kind: q ? 'decision' : 'step', text: t }); edges.push({ from: last, to: id, label: node2(nodes, last) ? 'Yes' : '' }); if (q) { nodes.push({ id: 'x' + i, kind: 'step', text: ['', 'Ask the supplier to correct it', '', '', 'Send a reminder after five working days', '', 'Write to say why not'][i] }); edges.push({ from: id, to: 'x' + i, label: 'No', later: 1 }); } last = id; }); nodes.push({ id: 'end', kind: 'end', text: 'Supplier can be ordered from' }); edges.push({ from: last, to: 'end', label: '' }); edges.push({ from: 'x1', to: 'm1', label: '' }, { from: 'x4', to: 'm4', label: '' }); edges.sort((a, b) => (a.later || 0) - (b.later || 0)); g = { nodes, edges }; }
+  else { g = clone(FLOW); if (!phone() && ui.state === 'default') on = 'd'; }
+  $('title').textContent = ui.state === 'many' ? 'New suppliers' : ui.state === 'empty' ? 'New flow chart' : 'Refund requests'; draw();
+});
+function node2(list, id) { return list.find((n) => n.id === id)?.kind === 'decision'; }
+})();
+</script>
+</body>
+</html>

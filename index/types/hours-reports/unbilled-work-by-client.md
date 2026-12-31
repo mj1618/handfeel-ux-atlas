@@ -78,3 +78,4 @@ The invoice comes below the list. A bar at the bottom shows the total and "See t
 - [Write hours down or up before billing](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/adjust-before-billing.md): Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
 - [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Clients with their projects](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/clients-with-projects.md) in Project portfolios: One line per client with what is open; open it to see the projects that run for them.

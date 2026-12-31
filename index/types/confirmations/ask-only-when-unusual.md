@@ -105,6 +105,7 @@ The table becomes a two-line list with a 40 px bin. The question is a sheet from
 - [Interruption page](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/interruption-page.md): A full page in another colour says one thing. One button goes on, a link goes back.
 - Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
 - Alternative to [Approve a payment: notification](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-notification.md) in Company cards: A notification with amount and shop, answered right there: Approve or Not me.
+- Alternative to [Locked savings pot until a date](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/locked-until-date.md) in Savings goals: A lock and a date. Money goes in any time and comes out only on that day.
 
 ## Tested by agents, not by people
 

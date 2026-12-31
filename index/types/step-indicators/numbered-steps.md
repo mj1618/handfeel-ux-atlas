@@ -85,3 +85,4 @@ Circles of 28 px with short lines, and one line of text below: current name, and
 - [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
 - [Clickable stepper with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators/steps-you-can-revisit.md): Each step is a button that says done, email missing, or locked. Press it to go there.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Process arrows (chevrons)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/process-steps.md) in Diagram editors: Three to seven arrows in a row, one word each; press one to read what happens.

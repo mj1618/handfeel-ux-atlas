@@ -89,6 +89,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 - [Searchable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - Alternative to [Team picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/team-picker.md) in Search and pick fields: Choose a whole team: yours first, with its size, and teams inside teams.
+- Alternative to [Payee search with A to Z list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payee-search.md) in Scheduled payments and direct debits: Type a name, an account number or what it was for. The list narrows, or offers to add them.
 
 ## Tested by agents, not by people
 

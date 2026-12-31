@@ -87,3 +87,4 @@ The same field on top. Examples stand in one column. The result shows the found 
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Admin panel with a table per record type](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/tables-per-kind-of-record.md): Pick Accounts, Users or Payments in the menu; each has a table, a form and a history.
+- Alternative to [Linked rows side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/linked-rows.md) in Database browsers: Open a row and press a link: the linked row opens beside it, column after column.

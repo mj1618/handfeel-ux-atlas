@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research report with a contents list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the report and the chat: the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .sec { scroll-margin-top: 72px; min-width: 0; } .sec h2 { margin: 0 0 8px; font-size: var(--fs-20); line-height: 28px; } .sec p { max-width: 68ch; font-size: var(--fs-16); line-height: 1.6; overflow-wrap: anywhere; } .sec p + p { margin-top: 10px; }
+  .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin: 0 1px 0 3px; padding: 0 5px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-12); font-variant-numeric: tabular-nums; vertical-align: 2px; cursor: pointer; position: relative; } .cite::after { content: ""; position: absolute; inset: -4px -2px; } .cite:hover, .cite[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+  .cmp { width: 100%; max-width: 680px; margin: 14px 0; border-collapse: collapse; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .cmp th, .cmp td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .cmp thead th { color: var(--text-muted); font-size: var(--fs-13); } .cmp :is(th, td):not(:first-child) { text-align: right; padding-right: 0; padding-left: 12px; } .cmp .is-best :is(th, td) { font-weight: var(--fw-strong); }
+  .quiet { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .src { box-sizing: border-box; width: min(360px, calc(100vw - 16px)); } .src:popover-open { display: grid; gap: 8px; } .src q { font-style: normal; } .src a { justify-self: start; }
+  @media (max-width: 640px) { .src { width: 100%; } .cmp th, .cmp td { font-size: var(--fs-13); } .cite { min-width: 26px; height: 26px; border-radius: 13px; } .sec p { line-height: 1.75; } }
+  /* ---- this option ---- */
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar__end { display: flex; gap: 8px; margin-left: auto; }
+  .page { display: grid; grid-template-columns: 200px minmax(0, 720px); justify-content: center; gap: 64px; padding: 36px 32px 80px; }
+  .toc { position: sticky; top: 92px; align-self: start; } .toc ul { list-style: none; margin: 0; padding: 0; } .toc a { display: block; padding: 6px 0; color: var(--text-muted); text-decoration: none; } .toc a:hover { color: var(--text); } .toc a[aria-current] { color: var(--text); font-weight: var(--fw-strong); }
+  article { display: grid; gap: 36px; min-width: 0; } .head h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } .head .quiet { margin-top: 8px; }
+  .list { list-style: none; margin: 0; padding: 0; } .list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 120px; } .list li > span:first-child { flex: 0 0 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .list .ui-link { overflow-wrap: anywhere; }
+  #where { display: none; }
+  @media (max-width: 860px) { .toc { display: none; } .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 64px; } .bar { padding: 0 8px 0 12px; } #where { display: inline-flex; min-width: 0; flex: 0 1 auto; } #where span { overflow: hidden; text-overflow: ellipsis; } .back { display: none; } .head h1 { font-size: 24px; line-height: 32px; } article { gap: 28px; } }
+  @media print { .bar, .toc { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><a class="ui-btn ui-btn--ghost back" href="#x"><i data-ui-icon="arrow-left"></i>All reports</a><button class="ui-btn ui-btn--ghost" id="where" type="button" data-ui-menu="jump"></button>
+  <div class="bar__end"><button class="ui-btn" type="button" data-ui-menu="export" data-ui-align="end"><i data-ui-icon="download"></i>Export</button></div></header>
+<div class="page"><nav class="toc" aria-label="Contents"><ul id="toc"></ul></nav>
+  <article id="report"></article></div>
+<div class="ui-menu ui-menu--sheet" id="jump" popover aria-label="Contents"></div>
+<div class="ui-menu ui-menu--sheet" id="export" popover aria-label="Export"><button class="ui-menu__item" data-f="pdf"><i data-ui-icon="file"></i><span>PDF</span></button><button class="ui-menu__item" data-f="docx"><i data-ui-icon="file"></i><span>Word</span></button><button class="ui-menu__item" data-f="md"><i data-ui-icon="code"></i><span>Markdown</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-f="copy"><i data-ui-icon="copy"></i><span>Copy text with sources</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, looks for a carrier. The same question, report and sources in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const TITLE = 'Which carrier should deliver our regional orders?';
+const SOURCES = [null,
+  ['Regional delivery survey, October 2026', 'freightwatch.example', 'Of 100 regional parcels, Harbourne Freight delivered 96 on the promised day, Parcelway 94 and Southline Freight 91.'],
+  ['Harbourne Freight: business rates 2026', 'harbournefreight.example', 'Regional Victoria, up to 5 kg: $12.60, fuel surcharge included.'],
+  ['Your carrier bills, July to December', 'Northside Supplies, 26 bills', '3,640 parcels to regional Victoria, $14.20 each on average.'],
+  ['Southline Freight: price list', 'southlinefreight.example', 'Zone 3, up to 5 kg: $11.90 with surcharge.'],
+  ['Christmas delays by carrier', 'freightwatch.example', 'In the three weeks before Christmas, Southline Freight was on time for 84 of 100 parcels.'],
+  ['Harbourne Freight: pick-up times', 'harbournefreight.example', 'Melbourne west: pick-up on working days until 5 pm.'],
+  ['Harbourne Freight: terms for business accounts', 'harbournefreight.example', 'The first contract runs for 12 months. After that, 60 days’ notice.'],
+  ['Parcel complaints 2025 to 2026', 'consumeroffice.example', 'Harbourne Freight: 11 damage complaints for every 1,000 parcels.']];
+/* A sentence stands only while every source it names is in use. */
+const REPORT = [
+  { id: 'answer', title: 'Short answer', parts: [{ t: '**Move regional parcels to Harbourne Freight.** It is on time most often: 96 of 100 parcels.', c: [1] }, { t: 'With 140 parcels a week you save about $11,648 a year.', c: [2, 3] }, { t: 'Southline Freight costs less, but is late more often.', c: [1, 4] }, { table: true }] },
+  { id: 'cost', title: 'What it costs', parts: [{ t: 'You pay Parcelway $14.20 a parcel today, or $103,376 a year.', c: [3] }, { t: 'Harbourne Freight asks $12.60, which comes to $91,728.', c: [2] }, { t: 'Southline Freight asks $11.90, which comes to $86,632.', c: [4] }, { t: 'All prices are for up to 5 kg and include the fuel surcharge.' }] },
+  { id: 'time', title: 'How reliable they are', parts: [{ t: 'In a survey of 1,140 businesses, Harbourne Freight kept its promise for 96 of 100 parcels, Parcelway for 94 and Southline Freight for 91.', c: [1] }, { t: 'Before Christmas, when you send the most, Southline Freight fell to 84.', c: [5] }] },
+  { id: 'terms', title: 'Pick-up and contract', parts: [{ t: 'Harbourne Freight picks up until 5 pm, an hour later than Parcelway does today.', c: [6] }, { t: 'The first contract runs for 12 months, then you can leave with 60 days’ notice.', c: [7] }] },
+  { id: 'doubt', title: 'Where sources disagree', parts: [{ t: 'The survey counts 4 damaged parcels in 1,000 for Harbourne Freight. The consumer office counts 11 complaints.', c: [1, 8] }, { t: 'Ask for a trial of four weeks before you sign.' }] },
+  { id: 'missing', title: 'What I could not find', parts: [{ t: 'Prices above 22 kg. Harbourne Freight gives them only on request.' }, { t: 'Figures for Gippsland alone. The survey counts all of regional Victoria together.' }] }];
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const cite = (n) => `<button class="cite" type="button" data-n="${n}" aria-haspopup="dialog" aria-label="Source ${n}: ${esc(SOURCES[n][0])}">${n}</button>`;
+/* The numbers stay on the line of the last word. */
+const cited = (t, c = []) => strong(t).replace(/(\S+)$/, (w) => (c.length ? `<span class="ui-nowrap" style="white-space:nowrap">${w}${c.map(cite).join('')}</span>` : w));
+function table(off = new Set()) {
+  const cell = (n, v) => (off.has(n) ? 'Not known' : v), row = (name, price, time, best) => `<tr${best ? ' class="is-best"' : ''}><th scope="row">${name}</th><td>${price}</td><td>${time}</td></tr>`;
+  return `<table class="cmp"><thead><tr><th scope="col">Carrier</th><th scope="col">Price a parcel</th><th scope="col">On time</th></tr></thead><tbody>${row('Harbourne Freight', cell(2, '$12.60'), cell(1, '96%'), !off.size)}${row('Southline Freight', cell(4, '$11.90'), cell(1, '91%'))}${row('Parcelway, today', cell(3, '$14.20'), cell(1, '94%'))}</tbody></table>`;
+}
+function body(s, off = new Set()) {
+  const keep = s.parts.filter((p) => !(p.c ?? []).some((n) => off.has(n))), text = keep.filter((p) => p.t);
+  const p = s.id === 'missing' ? text.map((x) => `<p>${strong(x.t)}</p>`).join('') : text.length ? `<p>${text.map((x) => cited(x.t, x.c)).join(' ')}</p>` : '<p class="ui-muted">Not enough sources are left for this part.</p>';
+  return p + (keep.some((x) => x.table) ? table(off) : '');
+}
+const section = (s, off) => `<section class="sec" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${esc(s.title)}</h2>${body(s, off)}</section>`;
+/* One popover for all numbers: which page, and the exact words. */
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet src" id="src" popover aria-label="Source"></div>');
+const src = document.getElementById('src');
+document.addEventListener('click', (e) => { const b = e.target.closest('.cite'); if (!b) return; const n = +b.dataset.n, s = SOURCES[n]; src.innerHTML = `<b>${esc(s[0])}</b><span class="quiet">${esc(s[1])}</span><q>${esc(s[2])}</q><a class="ui-link" href="#source-${n}">${n === 3 ? 'Open the bills' : 'Open the page'}</a>`; ui.show(src, b); });
+
+/* ---- this option ---- */
+let here = 'answer', parts = [], quiet = 0;
+const used = () => SOURCES.map((s, n) => (s && parts.some((p) => p.parts.some((x) => x.c?.includes(n))) ? n : 0)).filter(Boolean);
+function draw() {
+  const s = ui.state, old = s === 'out-of-date', cut = s === 'stopped-early'; parts = cut ? REPORT.slice(0, 3) : REPORT; const list = used();
+  $('#report').innerHTML = `<header class="head"><h1>${TITLE}</h1><p class="quiet">${old ? '14 September 2026' : '28 December 2026'} · ${cut ? 'stopped after 7 minutes' : '18 minutes'} · ${list.length} sources used, 31 read</p></header>${old || cut ? `<div class="ui-alert ui-alert--${old ? 'warn' : 'info'}">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${old ? 'This report is 3 months old' : 'This report is not complete'}</p><p>${old ? 'Two of the price lists it uses have changed since.' : 'You stopped it. Three parts are missing: contract, disagreements and gaps.'}</p></div><button class="ui-btn ui-btn--sm" type="button" id="more">${old ? 'Search again' : 'Finish it'}</button></div>` : ''}${parts.map((p) => section(p)).join('')}<section class="sec" id="sources" aria-labelledby="t-sources"><h2 id="t-sources">Sources</h2><ol class="list">${list.map((n) => `<li id="source-${n}"><span>${n}</span><span class="ui-two ui-two--wrap"><a class="ui-link" href="#source-${n}">${esc(SOURCES[n][0])}</a><small>${esc(SOURCES[n][1])}</small></span></li>`).join('')}</ol></section>`;
+  const items = [...parts.map((p) => [p.id, p.title]), ['sources', `Sources (${list.length})`]];
+  $('#toc').innerHTML = items.map(([id, t]) => `<li><a href="#${id}" data-go="${id}">${t}</a></li>`).join(''); document.getElementById('jump').innerHTML = items.map(([id, t]) => `<button class="ui-menu__item" role="menuitemradio" data-go="${id}">${icon('check')}<span>${t}</span></button>`).join(''); mark('answer');
+  const more = $('#more'); if (more) more.onclick = () => { more.setAttribute('aria-busy', 'true'); setTimeout(() => { ui.setState('default'); ui.toast(old ? 'The report is up to date' : 'The report is complete', { kind: 'good' }); }, 1400); };
+}
+function mark(id) { here = id; $$('#toc a').forEach((a) => (a.dataset.go === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $$('#jump button').forEach((b) => b.setAttribute('aria-checked', b.dataset.go === id)); $('#where').innerHTML = `${icon('list')}<span>${$(`#toc [data-go="${id}"]`)?.textContent}</span>${icon('chevron-down', 'sm')}`; $('#where').setAttribute('aria-label', `Contents. You are at: ${$(`#toc [data-go="${id}"]`)?.textContent}`); }
+function go(id) { const el = document.getElementById(id); quiet = Date.now() + 700; el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); mark(id); const h = $('h2', el); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); if (b.closest('.ui-menu')) ui.hide(document.getElementById('jump')); setTimeout(() => go(b.dataset.go)); } });
+/* The part whose heading was passed last is where you are; at the very end it is the last one. */
+addEventListener('scroll', () => { if (Date.now() < quiet) return; const all = $$('.sec'), end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4, now = end ? all.at(-1) : all.filter((s) => s.getBoundingClientRect().top < 140).at(-1) ?? all[0]; if (now.id !== here) mark(now.id); }, { passive: true });
+document.getElementById('export').onclick = async (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; if (f === 'copy') { const text = `${TITLE}\n\n${$$('.sec').map((s) => s.innerText).join('\n\n')}`; try { await navigator.clipboard.writeText(text); ui.toast('Report copied, with its sources', { kind: 'good' }); } catch { ui.toast('Your browser did not allow copying', { kind: 'bad' }); } } else ui.toast(`regional-carriers.${f} saved`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { draw(); scrollTo(0, 0); if (ui.state === 'source-open') setTimeout(() => $('.cite').click(), 80); if (ui.state === 'sources') setTimeout(() => { document.getElementById('sources').scrollIntoView(); mark('sources'); }, 60); });
+</script>
+</body>
+</html>

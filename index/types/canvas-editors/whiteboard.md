@@ -81,3 +81,4 @@ The tools fill the bottom edge. One finger moves the view, two zoom. The first t
 - [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/infinite-canvas.md): A very large surface with a small map, a list of frames and titles that stay readable.
 - [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 - Alternative to [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md): A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
+- Alternative to [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md) in Diagram editors: Drag shapes from a list onto a surface and draw lines between them.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office week by person: who is in on which day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); margin-inline: auto; overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.gr { width: 100%; border-collapse: collapse; table-layout: fixed; } .gr th { font-weight: var(--fw-regular); text-align: left; vertical-align: bottom; } .gr thead th { padding: 8px; border-bottom: 1px solid var(--line-press); } .gr thead b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .gr thead small { color: var(--text-muted); font-size: var(--fs-13); } .gr thead th.is-today b { color: var(--accent); }
+.gr th:first-child { width: 220px; padding-left: 0; } .gr tbody th, .gr td { height: 48px; padding: 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.c { display: flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--r-md); color: var(--text-muted); font-size: var(--fs-14); } .c--office { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); color: var(--text); font-weight: var(--fw-medium); } 
+.me th, .me td { height: 64px; border-bottom-color: var(--line-press); } .me .ui-btn { width: 100%; padding-inline: 8px; } .me .ui-btn.is-office { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.shut { color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; } .wk { display: flex; gap: 8px; align-items: center; }
+.ph { display: none; } .ph .ui-tabs { margin-bottom: var(--sp-4); } .ph h2 { margin: var(--sp-5) 0 4px; font-size: var(--fs-14); line-height: 20px; } .ph ul { list-style: none; margin: 0; padding: 0; } .ph li { padding: 10px 0; border-bottom: 1px solid var(--line); } .mine { display: grid; gap: 8px; }
+.dt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--sp-5); } .dt button { display: grid; justify-items: center; gap: 0; min-height: 60px; padding: 8px 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .dt button[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); } .dt small { color: var(--text-muted); font-size: var(--fs-12); } .dt b { font-weight: var(--fw-strong); }
+@media (max-width: 760px) { .gr { display: none; } .ph { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg" style="max-width: 1080px">
+  <header class="head"><div><h1>Who is in the office</h1><p id="sub"></p></div></header>
+  <div class="bar"><div class="wk"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="nxt" aria-label="Week after"><i data-ui-icon="chevron-right"></i></button><b class="num" id="wn"></b></div><button class="ui-btn" id="copy">Same as last week</button></div>
+  <table class="gr" id="gr"></table>
+  <div class="ph" id="ph"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mn" popover aria-label="Where are you?"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+// the team; you are Imogen
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6], tm: ['Theo Marchetti', 'TM', 2], hs: ['Hana Sato', 'HS', 5] };
+const name = p => PEOPLE[p][0], first = p => name(p).split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+const W = { office: 'Office', home: 'Home', client: 'At a client', off: 'Day off' }, ICON = { office: 'building', home: 'home', client: 'briefcase', off: 'x' }, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], DL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], X = { o: 'office', h: 'home', c: 'client', f: 'off', '-': null };
+const WEEKS = [{ n: '28 December to 1 January', d: [28, 29, 30, 31, 1], today: 0, shut: { 4: 'New Year’s Day' }, r: { ik: 'ohoh-', jw: 'ohooh', am: 'oooh-', mo: 'hcoo-', rl: 'hoo--', pr: 'ohoc-', tm: 'offf-', hs: 'hho--' } }, { n: '4 to 8 January', d: [4, 5, 6, 7, 8], today: -1, shut: {}, r: { ik: '-----', jw: 'ohooh', am: 'ooohh', mo: 'hho--', rl: '-----', pr: 'ohooh', tm: 'hoo--', hs: 'fffff' } }].map(w => ({ ...w, r: Object.fromEntries(Object.entries(w.r).map(([p, s]) => [p, [...s].map(c => X[c])])) }));
+let w = state === 'next-week-empty' ? 1 : 0, cell = null, pd = 0; if (state === 'nothing-planned') { w = 1; Object.keys(WEEKS[1].r).forEach(p => { WEEKS[1].r[p] = [null, null, null, null, null]; }); }
+const inn = i => Object.values(WEEKS[w].r).filter(r => r[i] === 'office').length;
+function draw() {
+  const K = WEEKS[w], shut = i => K.shut[i], best = [0, 1, 2, 3, 4].filter(i => !shut(i)).sort((a, b) => inn(b) - inn(a))[0], others = Object.keys(PEOPLE).filter(p => p !== 'ik');
+  $('#wn').textContent = K.n; $('#prev').disabled = !w; $('#nxt').disabled = !!w; $('#copy').hidden = !w || K.r.ik.some(Boolean); $('#sub').textContent = inn(best) ? `Most people come on ${DL[best]}: ${inn(best)} of 8.` : 'Nobody has said yet when they come.';
+  const mine = (i, ph) => { const v = K.r.ik[i]; return `<button class="ui-btn ${v === 'office' ? 'is-office' : ''}" data-i="${i}" data-k="m${i}${ph ? 'p' : ''}" data-ui-menu="mn" aria-label="You on ${DL[i]}: ${v ? W[v] : 'not said yet'}">${v ? W[v] : 'Choose'}${icon('chevron-down', 'sm')}</button>`; };
+  $('#gr').innerHTML = `<caption class="ui-sr">Where everybody works, ${K.n}</caption><thead><tr><th></th>${DN.map((d, i) => `<th scope="col" class="${i === K.today ? 'is-today' : ''}"><small>${i === K.today ? 'Today' : ''} </small><b>${d} ${K.d[i]}</b><small>${shut(i) ? 'Closed' : `${inn(i)} in the office`}</small></th>`).join('')}</tr></thead><tbody><tr class="me"><th scope="row"><span class="ui-person">${face('ik')}<b>You</b></span></th>${DN.map((d, i) => shut(i) ? `<td class="shut">${shut(i)}</td>` : `<td>${mine(i)}</td>`).join('')}</tr>${others.map(p => `<tr><th scope="row"><span class="ui-person">${face(p)}<span>${name(p)}</span></span></th>${K.r[p].map((v, i) => shut(i) ? '<td></td>' : `<td><span class="c ${v ? 'c--' + v : ''}">${v ? W[v] : '<span class="ui-sr">Not said yet</span>'}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
+  const g = [['In the office', 'office'], ['At home', 'home'], ['At a client', 'client'], ['Day off', 'off'], ['Not said yet', null]].map(([t, k]) => [t, others.filter(p => K.r[p][pd] === k)]).filter(x => x[1].length);
+  $('#ph').innerHTML = `<div class="dt" role="group" aria-label="Day">${DN.map((d, i) => `<button data-d="${i}" data-k="d${i}" aria-pressed="${i === pd}"><small>${d}</small><b>${K.d[i]}</b><small>${shut(i) ? 'closed' : `${inn(i)} in`}</small></button>`).join('')}</div>${shut(pd) ? `<p>The office is closed: ${shut(pd)}.</p>` : `<div class="mine"><b>You on ${DL[pd]}</b><div class="me">${mine(pd, 1)}</div></div>${g.map(([t, l]) => `<h2>${t}, ${l.length}</h2><ul>${l.map(p => `<li><span class="ui-person">${face(p)}<span>${name(p)}</span></span></li>`).join('')}</ul>`).join('')}`}`;
+}
+const pick = e => { const b = e.target.closest('[data-i]'); if (!b) return; cell = { i: +b.dataset.i, k: b.dataset.k }; const v = WEEKS[w].r.ik[cell.i]; $('#mn').innerHTML = `<div class="ui-menu__label">You on ${DL[cell.i]}</div>` + Object.keys(W).map(k => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === v}" data-v="${k}">${icon(ICON[k])}<span>${W[k]}</span></button>`).join(''); };
+$('#gr').addEventListener('click', pick, true); $('#ph').addEventListener('click', pick, true);
+$('#ph').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { pd = +b.dataset.d; keep(draw); } });
+$('#mn').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const r = WEEKS[w].r.ik, k = cell.k, i = cell.i; ui.hide($('#mn')); r[i] = b.dataset.v; draw(); $(`[data-k="${k}"]`).focus({ preventScroll: true }); ui.say(`${DL[i]}: ${W[r[i]]}. ${inn(i)} in the office.`); });
+$('#prev').onclick = () => { w = 0; pd = 0; draw(); $('#nxt').focus(); }; $('#nxt').onclick = () => { w = 1; pd = 0; draw(); $('#prev').focus(); };
+$('#copy').onclick = () => { const K = WEEKS[1], old = K.r.ik; K.r.ik = WEEKS[0].r.ik.map(v => v); draw(); $('#prev').focus(); ui.toast('Copied from last week', { action: 'Undo', onAction() { K.r.ik = old; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

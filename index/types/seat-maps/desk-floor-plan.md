@@ -83,3 +83,4 @@ The plan scrolls both ways and opens at your team’s area. The suggestion with 
 - [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 - [Free room list](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
+- Alternative to [Office days with limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/office-days-with-limits.md) in Team check-ins: Each day shows the places left; a full day has a waiting list, and the rule for days is counted.

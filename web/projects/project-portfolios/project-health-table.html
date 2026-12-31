@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project health table: every project, the ones in trouble first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.ui-table td { vertical-align: middle; }
+.ui-table tbody tr { cursor: pointer; }
+.was { display: block; font-size: var(--fs-13); }
+.find { max-width: 300px; }
+.upd { display: grid; gap: var(--sp-2); }
+.upd h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+.ui-dialog .ui-dl { margin: 0; }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+@media (max-width: 640px) { .find { max-width: none; } .was { display: inline; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Projects</h1></div><div class="ui-control find" id="findbox"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a project, client or lead" placeholder="Project, client or lead" data-ui-key="/"></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Projects by health" id="figs"></div>
+  <div id="list"><div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow">
+    <thead><tr><th aria-sort="none"><button class="ui-sort" data-s="n">Project<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" data-s="s">Health<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" data-s="due">Finish<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort" data-s="spent">Spent<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" data-s="w">Lead<i data-ui-icon="arrow-down"></i></button></th></tr></thead>
+    <tbody id="rows"></tbody></table></div></div>
+  <div class="ui-empty" id="none" hidden><h3 id="nt"></h3><p id="np"></p><div class="ui-empty__actions"><button class="ui-btn" id="nb"></button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div><div class="ui-dialog__foot"><button class="ui-btn" id="ask"></button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s);
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`, money = n => ui.money(n).replace(/\.00$/, '');
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const who = p => `<span class="ui-person">${face(p)}<span>${PEOPLE[p][0]}</span></span>`;
+const HEALTH = { off: ['Off track', 'ui-badge--bad', 0], risk: ['At risk', 'ui-badge--warn', 1], none: ['No update', 'ui-badge--outline', 2], ok: ['On track', 'ui-badge--plain', 3] };
+const health = k => `<span class="ui-badge ${HEALTH[k][1]}">${HEALTH[k][0]}</span>`;
+const P = [
+  { id: 'booking', n: 'Booking site', c: 'Northside Dental Group', w: 'pr', s: 'off', start: '2026-10-05', due: '2027-02-26', was: '2027-01-29', done: 70, budget: 18600, spent: 15900, say: 'We waited four weeks for access to the clinic’s calendar. Booking works now, paying online does not.', ask: 'What do we launch first?', yes: ['Booking only, on 29 January', 'Everything, on 26 February'] },
+  { id: 'shop', n: 'Online shop', c: 'Okafor and Daughters', w: 'ik', s: 'off', start: '2026-09-14', due: '2027-02-12', was: '2027-01-22', done: 78, budget: 24000, spent: 22800, say: 'Importing 340 products took twice as long as planned. We will go over by about $5,200.', ask: 'Who pays the extra $5,200?', yes: ['We do', 'Ask the client for it'] },
+  { id: 'stock', n: 'Stock and delivery system for five shops', c: 'Harbour Bakery', w: 'mo', s: 'risk', start: '2026-11-02', due: '2027-03-31', done: 30, budget: 42000, spent: 14700, say: 'The scanners arrive on 18 January. If they are late again, the finish moves too.' },
+  { id: 'redesign', n: 'Website redesign', c: 'Bellbird Primary School', w: 'ik', s: 'risk', start: '2026-10-19', due: '2027-01-29', done: 70, budget: 16500, spent: 11200, say: 'The school still owes us photos of the new building. We need them by 11 January.' },
+  { id: 'brand', n: 'New brand and signs', c: 'Pell and Rowe Architects', w: 'rl', s: 'none', start: '2026-11-09', due: '2027-01-22', done: 50, budget: 12500, spent: 7900, last: '7 December', say: 'Two logo drafts are with the client.' },
+  { id: 'photos', n: 'Product photos', c: 'Okafor and Daughters', w: 'jw', s: 'ok', start: '2026-11-02', due: '2027-01-08', done: 90, budget: 4800, spent: 4200, say: 'Only the retouching of 12 photos is left.' },
+  { id: 'forms', n: 'Enrolment forms', c: 'Bellbird Primary School', w: 'jw', s: 'ok', start: '2026-11-23', due: '2027-01-15', done: 85, budget: 5200, spent: 4300, say: 'Parents have tested the form. Small fixes this week.' },
+  { id: 'letters', n: 'Patient letters', c: 'Northside Dental Group', w: 'am', s: 'ok', start: '2026-11-16', due: '2027-02-05', done: 60, budget: 7400, spent: 4100, say: 'Six of ten letters are approved.' },
+  { id: 'report', n: 'Annual report website', c: 'Western Suburbs Community Legal Centre', w: 'am', s: 'ok', start: '2026-11-30', due: '2027-02-26', done: 40, budget: 9800, spent: 3700, say: 'The design is approved. Writing starts on 4 January.' },
+  { id: 'app', n: 'Ordering app for cafes', c: 'Harbour Bakery', w: 'rl', s: 'ok', start: '2026-11-09', due: '2027-03-19', done: 35, budget: 28000, spent: 9200, say: 'The first cafe places real orders from 12 January.' },
+  { id: 'portal', n: 'Member portal', c: 'Western Suburbs Community Legal Centre', w: 'pr', s: 'ok', start: '2026-12-07', due: '2027-04-30', done: 15, budget: 36000, spent: 5100, say: 'Interviews are done. The first screens come on 20 January.' },
+  { id: 'care', n: 'Website care for a year', c: 'Pell and Rowe Architects', w: 'mo', s: 'ok', start: '2026-07-01', due: '2027-06-30', done: 50, budget: 6000, spent: 2900, say: 'All updates are in. Nothing open.' }];
+const proj = id => P.find(p => p.id === id);
+
+let list = state === 'empty' ? [] : P, pick = state === 'off-track' ? 'off' : 'all', q = state === 'nothing-found' ? 'dentist' : '', open = null;
+const asked = new Set(); let by = null, dir = 1;
+const val = { n: p => p.n, s: p => HEALTH[p.s][2], due: p => p.due, spent: p => p.spent / p.budget, w: p => PEOPLE[p.w][0] }, cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+$('#find').value = q;
+$('#figs').innerHTML = [['all', 'All projects'], ['off', 'Off track'], ['risk', 'At risk'], ['none', 'No update'], ['ok', 'On track']].map(([k, t]) => `<button class="ui-fig ${k === 'off' ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="list" aria-selected="${k === pick}"><b>${k === 'all' ? list.length : list.filter(p => p.s === k).length}</b><span>${t}</span></button>`).join('');
+$('#figs').hidden = $('#findbox').hidden = !list.length;
+function draw() {
+  const l = list.filter(p => (pick === 'all' || p.s === pick) && ui.matches(`${p.n} ${p.c} ${PEOPLE[p.w][0]}`, q)).sort((a, b) => (by ? cmp(val[by](a), val[by](b)) * dir : 0) || HEALTH[a.s][2] - HEALTH[b.s][2] || cmp(a.due, b.due));
+  $$('.ui-sort').forEach(b => b.closest('th').setAttribute('aria-sort', b.dataset.s !== by ? 'none' : dir > 0 ? 'ascending' : 'descending'));
+  $('#rows').innerHTML = l.map(p => { const over = p.spent / p.budget > .9; return `<tr data-p="${p.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-k="${p.id}">${ui.mark(p.n, q)}</button><small>${ui.mark(p.c, q)}</small></span></td><td data-m="status">${health(p.s)}</td><td class="num" data-m="meta">${day(p.due)}${p.was ? ` <span class="was is-warn">was ${day(p.was)}</span>` : ''}</td><td class="is-num" data-m="end"><span class="${over ? 'is-bad' : ''}">${Math.round(p.spent / p.budget * 100)}%</span> <span class="ui-muted">of ${money(p.budget)}</span></td><td data-m="meta-end">${who(p.w)}</td></tr>`; }).join('');
+  $('#list > div').hidden = !l.length; $('#none').hidden = !!l.length;
+  if (!l.length) { $('#nt').textContent = list.length ? `No project matches${q ? ` “${q}”` : ''}` : 'No projects yet'; $('#np').textContent = list.length ? 'You can search for a project, a client or a lead.' : 'Projects show up here as soon as somebody starts one.'; $('#nb').textContent = list.length ? 'Show all projects' : 'Start a project'; }
+}
+function show(id) {
+  const p = open = proj(id); $('#ot').textContent = p.n;
+  $('#ob').innerHTML = `<div>${health(p.s)}</div><div class="upd"><h3>${p.s === 'none' ? `Last update, ${p.last}` : `${first(p.w)}’s update, 28 December`}</h3><p>${h(p.say)}</p></div><dl class="ui-dl ui-dl--start"><dt>Client</dt><dd>${h(p.c)}</dd><dt>Finish</dt><dd>${day(p.due)}${p.was ? `, was ${day(p.was)}` : ''}</dd><dt>Spent</dt><dd>${money(p.spent)} of ${money(p.budget)}</dd><dt>Work done</dt><dd>${p.done}%</dd><dt>Lead</dt><dd>${PEOPLE[p.w][0]}</dd></dl>`;
+  askText(); ui.open('one');
+}
+const askText = () => { const b = $('#ask'), d = asked.has(open.id); b.textContent = d ? `${first(open.w)} has been asked` : `Ask ${first(open.w)} for an update`; b.setAttribute('aria-disabled', d); b.classList.toggle('ui-btn--done', d); };
+$('#ask').onclick = () => { if (asked.has(open.id)) return; asked.add(open.id); askText(); ui.say(`${first(open.w)} has been asked for an update`); };
+$('#figs').addEventListener('ui:change', e => { pick = e.detail.value; draw(); });
+$('#find').addEventListener('input', e => { q = e.target.value.trim(); draw(); });
+$('#rows').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { $('.name', r).focus({ preventScroll: true }); show(r.dataset.p); } });
+// first press sorts, second turns it round, third goes back to trouble first
+$('#list thead').addEventListener('click', e => { const k = e.target.closest('[data-s]')?.dataset.s; if (!k) return; if (by !== k) { by = k; dir = 1; } else if (dir > 0) dir = -1; else by = null; draw(); });
+$('#nb').onclick = () => { if (!list.length) return ui.toast('A new project would open here'); q = $('#find').value = ''; pick = 'all'; $('#figs [data-value=all]').click(); draw(); $('#find').focus(); };
+draw(); if (state === 'project-open') addEventListener('load', () => show('booking'));
+</script>
+</body>
+</html>

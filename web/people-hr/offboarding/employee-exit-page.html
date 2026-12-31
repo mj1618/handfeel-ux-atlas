@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit page for the employee</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .bad { color: var(--bad); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; } [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .tasks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .tasks li { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-1) 0; border-bottom: 1px solid var(--line); }
+  .tasks label { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; min-height: 44px; cursor: pointer; } .tasks .is-done .ui-two > :first-child { color: var(--text-muted); text-decoration: line-through; } .tasks .when { flex: none; text-align: right; }
+  /* this option */
+  .ui-page { max-width: 640px; margin-inline: auto; } .ui-pagehead h1 { font-size: var(--fs-24); line-height: 32px; }
+  .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .steps > li { border-bottom: 1px solid var(--line); } .step { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .step .ui-two { flex: 1; min-width: 0; } .step .ring { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; } .is-done .ring { border-color: var(--good); color: var(--good); } .step b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .is-done .step b { font-weight: var(--fw-regular); } .step > .ui-icon { color: var(--text-muted); } .step[aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+  .body { padding: var(--sp-1) 0 var(--sp-5) 36px; display: grid; gap: var(--sp-4); justify-items: start; } .body > * { width: 100%; } .body > .ui-btn { width: auto; } .body p { margin: 0; } section > h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .body { padding-left: 0; } .body > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section id="todo" aria-labelledby="todo-t"><h2 id="todo-t" tabindex="-1"></h2><ol class="steps" id="steps"></ol></section>
+  <section aria-labelledby="get-t"><h2 id="get-t">What you get</h2><dl class="ui-dl ui-dl--rows"><div><dt>Final pay</dt><dd><b>$6,443.07</b> before tax, on Friday 8 January<br><span class="ui-small ui-muted">Salary, 4.4 days of unused leave and commission</span></dd></div><div><dt>Reference letter</dt><dd>By email on 7 January</dd></div><div><dt>Payslips</dt><dd id="slips"></dd></div></dl></section>
+  <p class="ui-small ui-muted" style="margin:0">Something not right? Dana Okoye, HR, <a class="ui-link" href="#x">dana@harlowreed.example</a></p></main>
+<script>
+/* one business, the same in every option of this type: Harlow and Reed, 48 people. You are Dana, HR. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], weekday = s => WEEK[D.fromIso(s).getDay()], day = (s, long) => { const [, m, d] = s.split('-').map(Number), n = D.MONTHS[m - 1]; return `${d} ${long ? n : n.slice(0, 3)}`; };
+const inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n < 0 ? `${-n} days ago` : `in ${n} days`;
+const TEAM = { dana: ['Dana Okoye', 'HR', 2], omar: ['Omar Siddiqui', 'IT', 4], priya: ['Priya Raghunathan', 'Accounts', 5], sam: ['Sam Whitford', 'Office', 3], leo: ['Leo Marchetti', 'Sales lead', 6] }, ME = 'dana';
+const AREAS = { hand: 'Handover', kit: 'Return kit', access: 'Access off', pay: 'Final pay' };
+/* area, task, who, days from the last day */
+const PLAN = [
+  ['pay', 'Confirm the last day in writing', 'dana', -21], ['hand', 'Choose who takes over the customers', 'leo', -10], ['pay', 'Count unused leave', 'priya', -5], ['hand', 'Tell customers who takes over', 'leo', -3], ['hand', 'Hold the exit interview', 'dana', -2],
+  ['kit', 'Laptop, 14 inch', 'sam', 0], ['kit', 'Phone', 'sam', 0], ['kit', 'Office key and access card', 'sam', 0], ['access', 'Forward email', 'omar', 0], ['access', 'Turn off sign-in to all apps', 'omar', 0], ['access', 'Cancel the company card', 'priya', 0],
+  ['access', 'Change shared passwords', 'omar', 1], ['pay', 'Approve final pay', 'priya', 5], ['pay', 'Send the reference letter', 'dana', 7]];
+const LEAVERS = [['jk', 'Jonah Kerr', 'Customer support', '2026-12-18', 3, ['Laptop, 14 inch']], ['hw', 'Hana Whitlock', 'Sales', '2026-12-31', 1, ['Count unused leave', 'Tell customers who takes over']], ['tb', 'Tom Beckett', 'Driver', '2027-01-15', 4, []], ['id', 'Ines Duarte', 'Marketing', '2027-01-29', 2, []], ['av', 'Anneliese van der Westhuizen-Carmichael', 'Customer support', '2027-02-26', 5, []]]
+  .map(([id, name, team, last, tint, late]) => ({ id, name, first: name.split(' ')[0], team, last, tint, tasks: make(last, late) }));
+function make(last, late = []) { return PLAN.map(([area, title, who, off], i) => ({ id: 't' + i, area, title, who, off, done: add(last, off) < TODAY && !late.includes(title) })); }
+const due = (p, t) => add(p.last, t.off), isLate = (p, t) => !t.done && due(p, t) < TODAY, initials = n => n.split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('');
+const dueText = (p, t) => { const n = gap(TODAY, due(p, t)); return t.done ? 'Done' : n < 0 ? `Was due ${day(due(p, t))}` : n < 2 ? inDays(n).replace(/^./, c => c.toUpperCase()) : n < 7 ? weekday(due(p, t)) : day(due(p, t)); };
+const taskRow = (p, t, extra = '') => `<li class="${t.done ? 'is-done' : ''}"><label><input class="ui-check" type="checkbox" data-t="${t.id}" ${t.done ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${E(t.title)}</span><small>${t.who === ME ? 'You' : `${TEAM[t.who][0]}, ${TEAM[t.who][1]}`}</small></span></label>${extra}<span class="when ${isLate(p, t) ? 'bad ui-strong' : 'ui-muted'}">${dueText(p, t)}</span></li>`;
+/* this option */
+const STEPS = [['kit', 'Give back 3 things', 'Laptop, phone, office key', 'By Thursday'], ['mail', 'Give us your private email', 'For your payslip and reference letter', 'By Thursday'], ['notes', 'Write handover notes', 'For Leo, who takes over your customers', 'By Wednesday'], ['talk', 'Pick a time for the exit interview', '30 minutes with Dana', 'By Wednesday']].map(([id, title, sub, by]) => ({ id, title, sub, by, done: '' }));
+let open = 'kit', gone = false, val = { how: 'desk', mail: '', notes: '', slot: 'Tuesday, 10:00 am' }, bad = false;
+const BODY = {
+  kit: () => `<fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">How do you give them back?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="desk" ${val.how === 'desk' ? 'checked' : ''}><span class="ui-choice__text"><span>Bring them to the office</span><span class="ui-small ui-muted">Sam Whitford, front desk, until 5:00 pm</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="post" ${val.how === 'post' ? 'checked' : ''}><span class="ui-choice__text"><span>Send them by courier</span><span class="ui-small ui-muted">We email you a paid label and the courier brings a box</span></span></label></fieldset><button class="ui-btn ui-btn--primary" data-ok>Confirm</button>`,
+  mail: () => `<div class="ui-field"><label class="ui-label" for="mail">Private email</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="${E(val.mail)}" aria-describedby="mail-e" ${bad ? 'aria-invalid="true"' : ''}><p class="ui-error" id="mail-e" ${bad ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Write a private address, such as hana@post.example</span></p></div><button class="ui-btn ui-btn--primary" data-ok>Save email</button>`,
+  notes: () => `<div class="ui-field"><label class="ui-label" for="notes">What does Leo have to know?</label><textarea class="ui-textarea" id="notes" rows="5" placeholder="Open quotes, promises, people to call first">${E(val.notes)}</textarea></div><button class="ui-btn ui-btn--primary" data-ok>Send to Leo</button>`,
+  talk: () => `<fieldset class="ui-choices"><legend class="ui-sr">Time</legend>${['Tuesday, 10:00 am', 'Tuesday, 3:30 pm', 'Wednesday, 11:00 am'].map(s => `<label class="ui-choice"><input class="ui-radio" type="radio" name="slot" value="${s}" ${val.slot === s ? 'checked' : ''}><span>${s}</span></label>`).join('')}</fieldset><button class="ui-btn ui-btn--primary" data-ok>Book this time</button><button class="ui-btn" data-skip>I would rather not</button>` };
+const SAID = { kit: () => val.how === 'desk' ? 'You bring them to Sam by Thursday, 5:00 pm' : 'The label is on its way to your email', mail: () => val.mail, notes: () => 'Sent to Leo', talk: () => val.slot };
+function draw() { const left = STEPS.filter(s => !s.done).length;
+  $('#t').textContent = gone ? 'Thank you for 3 years, Hana' : 'Your last day is Thursday'; $('#lead').textContent = gone ? 'You left on 31 December. This page stays open until 31 March.' : '31 December. Your email and apps work until 5:00 pm.';
+  $('#todo').hidden = gone; $('#todo-t').textContent = left ? `${left} ${left === 1 ? 'thing' : 'things'} to do` : 'You have done everything'; $('#slips').textContent = val.mail ? `They stay here, and go to ${val.mail}` : 'They stay here until 31 March';
+  $('#steps').innerHTML = STEPS.map(s => { const on = open === s.id; return `<li class="${s.done ? 'is-done' : ''}"><button class="step" data-s="${s.id}" aria-expanded="${on}"><span class="ring">${s.done ? ui.icon('check', 'sm') : ''}</span><span class="ui-two ui-two--wrap"><b>${s.title}</b><small>${s.done ? E(s.done) : s.sub}</small></span>${s.done ? '<span class="ui-small ui-muted">Change</span>' : `<span class="ui-small ui-muted">${s.by}</span>`}${ui.icon('chevron-down', 'sm')}</button>${on ? `<div class="body" data-body="${s.id}">${BODY[s.id]()}</div>` : ''}</li>`; }).join(''); }
+$('#steps').addEventListener('input', e => { const k = { how: 'how', slot: 'slot' }[e.target.name] || e.target.id; val[k] = e.target.value; if (k === 'mail' && bad) { bad = false; $('#mail-e').hidden = true; $('#mail').removeAttribute('aria-invalid'); } });
+$('#steps').addEventListener('click', e => { const s = e.target.closest('[data-s]'); if (s) { open = open === s.dataset.s ? '' : s.dataset.s; bad = false; draw(); return $(`[data-s="${s.dataset.s}"]`).focus(); }
+  const ok = e.target.closest('[data-ok]'), no = e.target.closest('[data-skip]'); if (!ok && !no) return; const x = STEPS.find(x => x.id === open);
+  if (open === 'mail' && (!/^\S+@\S+\.\S+$/.test(val.mail) || /@harlowreed\./.test(val.mail))) { bad = true; $('#mail-e').hidden = false; $('#mail').setAttribute('aria-invalid', 'true'); return $('#mail').focus(); } if (open === 'notes' && !val.notes.trim()) return $('#notes').focus();
+  x.done = no ? 'No interview' : SAID[open](); open = STEPS.find(s => !s.done)?.id || ''; draw(); (open ? $(`[data-s="${open}"]`) : $('#todo-t')).focus(); ui.settle($('#steps')); ui.say(x.title + ': done'); });
+$('#steps').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'mail') { e.preventDefault(); $('[data-body] [data-ok]').click(); } });
+$('main').addEventListener('click', e => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state, fin = (...a) => a.forEach(k => { STEPS.find(x => x.id === k).done = SAID[k](); }); if (s === 'part-way') { val.mail = 'hana@post.example'; fin('kit', 'mail'); open = 'notes'; } if (s === 'all-done' || s === 'after-leaving') { val.mail = 'hana@post.example'; fin('kit', 'mail', 'notes', 'talk'); open = ''; } if (s === 'after-leaving') gone = true; if (s === 'email-not-right') { open = 'mail'; val.mail = 'hana@harlowreed.example'; bad = true; } draw(); }, 0)); draw();
+</script>
+</body>
+</html>

@@ -82,6 +82,7 @@ One column: fields, then the sum with warnings, then Planned. The button stays i
 - phone: From and to as two cards with a swap button between them, then the amount. Everything else behind "More".
 - tablet: Fields and sum side by side in landscape, the sum in a bar in portrait. See [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - watch: Leave it out: only a notice that a planned payment goes tomorrow, with Skip.
+- Equivalent to [Payee search with A to Z list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payee-search.md) in Scheduled payments and direct debits: Type a name, an account number or what it was for. The list narrows, or offers to add them.
 
 ## Also consider
 

@@ -67,3 +67,4 @@ The same under a finger. The card can be dragged at once, and the lines are long
 - [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md): A page with real edges on a larger surface: place, size, and export what is on it.
 - [Drag-and-drop page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md) in Page builders and publishing: Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 - [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+- Alternative to [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md) in Diagram editors: Drag shapes from a list onto a surface and draw lines between them.

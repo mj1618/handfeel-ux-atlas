@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New payee form with name check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1.ui-title { font-size: var(--fs-24); line-height: 32px; } .ui-help:empty { display: none; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 520px; } form { display: grid; gap: var(--sp-5); } form > * { min-width: 0; } .no { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--sp-4); } .res { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); border: 1px solid var(--line-press); } .res h2 { overflow-wrap: anywhere; } .res .ui-row { margin-top: var(--sp-3); } .res .ui-icon { width: 24px; height: 24px; } .is-good > .ui-icon { color: var(--good); } .is-warn { border-color: var(--warn); } .is-warn > .ui-icon { color: var(--warn); } .is-bad { border-color: var(--bad); } .is-bad > .ui-icon, .is-bad h2 { color: var(--bad); } .foot { display: grid; gap: var(--sp-2); } .ok { display: grid; justify-items: center; gap: var(--sp-3); padding: var(--sp-10) 0; text-align: center; } .ok > .ui-icon { width: 44px; height: 44px; color: var(--good); } .ok .ui-row { justify-content: center; }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div id="app"></div>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n).replace(/\.00$/, ''), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, wd = d => D.DAYS[d.getDay()].slice(0, 3);
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; if (text) input.focus(); };
+document.addEventListener('ui:open', e => setTimeout(() => { const i = e.target.querySelector?.('input[autofocus]'); if (i && i === document.activeElement) i.select(); }));
+const KNOWN = { '06218455116630': 'Aisha Rahman-Cole', '01229860344471': 'Thomas J Whitlock', '08355290607342': 'Okafor Garden Care Pty Ltd' }, OFF = '999'; let v = { n: '', b: '', a: '', r: '' }, res = null, saved = false; const dig = s => s.replace(/\D/g, ''), bsb = s => { const d = dig(s).slice(0, 6); return d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; }, plain = s => s.toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+const f = (id, l, val, x = '', help = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" autocomplete="off" value="${esc(val)}" aria-describedby="${id}-e" ${x}><p class="ui-help" id="${id}-e" data-help="${help}">${help}</p></div>`;
+function draw() { if (saved) { $('#app').innerHTML = `<div class="ok">${ui.icon('check-circle')}<h1 class="ui-title" tabindex="-1" id="ok">${esc(v.n)} is saved</h1><p class="ui-muted">${bsb(v.b)} ${v.a}${res?.k === 'good' ? '. The name matches' : '. The name was not confirmed'}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="pay">Pay now</button><button class="ui-btn" id="more">Add another</button></div></div>`; $('#more').onclick = () => { v = { n: '', b: '', a: '', r: '' }; res = null; saved = false; draw(); $('#n').focus(); }; $('#pay').onclick = () => ui.toast(`Here the amount for ${v.n} opens`, { kind: 'info' }); return; }
+  $('#app').innerHTML = `<h1 class="ui-title" style="margin-bottom:24px">New payee</h1><form id="fo" novalidate>${f('n', 'Name on the account', v.n, 'maxlength="80"')}<div class="no">${f('b', 'BSB', bsb(v.b), 'inputmode="numeric" placeholder="062-000"')}${f('a', 'Account number', v.a, 'inputmode="numeric"')}</div>${f('r', 'What they see on their statement <span class="ui-label__hint">Optional</span>', v.r, 'maxlength="18"')}<div id="res" role="status"></div><div class="foot" id="foot"></div></form>`; result(); }
+function result() { const r = res, box = (k, i, t, p, b = '') => `<div class="res is-${k}">${ui.icon(i)}<div><h2 tabindex="-1">${t}</h2><p>${p}</p>${b}</div></div>`;
+  $('#res').innerHTML = !r ? '' : r.k === 'good' ? box('good', 'check-circle', 'The name matches', `This account belongs to ${esc(r.name)}.`) : r.k === 'close' ? box('warn', 'alert', `Did you mean ${esc(r.name)}?`, `You wrote ${esc(v.n)}. The bank has a slightly different name.`, `<div class="ui-row"><button class="ui-btn ui-btn--wrap" type="button" data-do="use">Use ${esc(r.name)}</button></div>`) : r.k === 'no' ? box('bad', 'x-circle', 'The name does not match', `This account belongs to somebody else. Call ${esc(v.n)} on a number you already know, and ask for the details again.`) : box('warn', 'help', 'This bank cannot check names', 'Compare every digit with what you were given. Money sent to a wrong account often does not come back.');
+  $('#foot').innerHTML = !r ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Check name</button>' : r.k === 'good' ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Save payee</button>' : r.k === 'no' ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-do="fix">Correct the details</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" data-do="save">Save anyway</button>' : '<button class="ui-btn ui-btn--xl ui-btn--block" type="button" data-do="save">Save as written</button>'; }
+function check() { const own = KNOWN[dig(v.b) + dig(v.a)]; if (dig(v.b).startsWith(OFF)) return { k: 'off' }; if (!own) return { k: 'no' }; const a = plain(v.n), b = plain(own); if (a.join(' ') === b.join(' ')) return { k: 'good', name: own }; return a.some(w => w.length > 2 && b.includes(w)) ? { k: 'close', name: own } : { k: 'no' }; }
+const app = $('#app'); app.addEventListener('input', e => { const t = e.target; if (t.id in v) { v[t.id] = t.value.trim(); wrong(t); } if (res && t.id !== 'r') { res = null; result(); } });
+app.addEventListener('change', e => { if (e.target.id === 'b' && dig(e.target.value).length === 6) ui.write(e.target, bsb(e.target.value)); });
+app.addEventListener('paste', e => { const t = e.clipboardData?.getData('text') || '', d = dig(t); if (!/^(b|a)$/.test(e.target.id) || d.length < 11 || d.length > 15) return; e.preventDefault(); ui.write($('#b'), bsb(d)); ui.write($('#a'), d.slice(6)); v.b = bsb(d); v.a = d.slice(6); wrong($('#b')); wrong($('#a')); $('#a').focus(); ui.say('BSB and account number filled in'); });
+const save = () => { saved = true; draw(); $('#ok').focus(); ui.settle($('.ok')); };
+app.addEventListener('submit', e => { e.preventDefault(); if (!v.n) return wrong($('#n'), 'Write the name on the account'); if (dig(v.b).length !== 6) return wrong($('#b'), 'A BSB has 6 digits'); if (dig(v.a).length < 5 || dig(v.a).length > 9) return wrong($('#a'), 'Write 5 to 9 digits'); if (res?.k === 'good') return save(); if (res) return; const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const key = JSON.stringify(v); setTimeout(() => { if (key !== JSON.stringify(v) || !$('#res')) return b.removeAttribute('aria-busy'); res = check(); result(); $('#res h2').focus(); ui.settle($('#foot')); }, 700); });
+app.addEventListener('click', e => { const k = e.target.closest('[data-do]')?.dataset.do; if (k === 'use') { v.n = res.name; ui.write($('#n'), v.n); res = { k: 'good', name: v.n }; result(); $('#res h2').focus(); } if (k === 'fix') { $('#a').focus(); $('#a').select(); } if (k === 'save') save(); });
+document.addEventListener('ui:state', () => { const s = ui.state, set = (n, b, a) => { v = { n, b, a, r: '' }; }; if (s !== 'empty') set('Aisha Rahman-Cole', '062184', '55116630'); if (s === 'close-match') set('Tom Whitlock', '012298', '60344471'); if (s === 'no-match') set('Ridgeway Energy', '083552', '90607342'); if (s === 'cannot-check') set('Grace Lim', '999731', '22566084'); if (/match|check/.test(s)) res = check(); if (s === 'saved') { res = check(); saved = true; } if (s === 'missing-digits') v.b = '0621'; draw(); if (s === 'missing-digits') $('#fo').requestSubmit(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text beside the diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+body { margin: 0; }
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; flex: none; }
+.bar h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; min-width: 0; }
+.bar .sp { flex: 1; }
+.flow { position: relative; overflow: auto; background: var(--bg); min-width: 0; min-height: 0; flex: 1; }
+.flow__size { position: relative; margin: 0 auto; }
+.flow__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.flow__lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fline { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+.fhead { fill: var(--text-muted); }
+.fline.is-on { stroke: var(--accent); stroke-width: 2; }
+.flabel { position: absolute; translate: -50% -50%; background: var(--bg); padding: 0 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text); white-space: nowrap; font-weight: var(--fw-medium); }
+.fbox { position: absolute; left: 0; top: 0; display: grid; place-items: center; align-content: center; text-align: center; border: 0; background: none; padding: 0; margin: 0; color: var(--text); font: var(--fw-medium) 13px/18px var(--font-ui); cursor: pointer; transition: translate var(--dur-2) var(--ease-out); outline: none; }
+.fbox > svg { position: absolute; inset: 0; overflow: visible; }
+.fbox > span { position: relative; display: block; overflow-wrap: anywhere; }
+.fshape { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.25; }
+.fbox[data-kind=decision] .fshape { fill: var(--surface-2); }
+.fbox[data-kind=end] .fshape { stroke-width: 2.5; }
+.fbox:hover .fshape { stroke: var(--text); }
+.fbox[aria-pressed=true] .fshape, .fbox.is-on .fshape { stroke: var(--accent); stroke-width: 2.5; }
+.fbox:focus-visible .fshape { stroke: var(--accent); stroke-width: 3.5; }
+@media (prefers-reduced-motion: reduce) { .fbox { transition: none; } }
+@media (max-width: 639px) { .bar { padding-inline: var(--sp-3); } }
+
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 42%) 1fr; }
+.left { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 1px solid var(--line); background: var(--surface); }
+.flow { padding: 0; }
+.fbox.is-mark .fshape { stroke: var(--accent); stroke-width: 2.5; }
+.only { display: none; }
+@media (max-width: 859px) { .work { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); } .only { display: flex; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line); flex: none; } .work > * { grid-area: 1 / 1; border-right: 0; } .app[data-view=left] .flow, .app[data-view=flow] .left { visibility: hidden; } }
+@media (max-width: 639px) { .bar .word { display: none; } }
+.flow > .ui-empty { align-content: center; justify-content: center; }
+
+.ed { flex: 1; min-height: 0; position: relative; display: flex; overflow: hidden; }
+.nums { width: 40px; flex: none; text-align: right; padding: 16px 8px 16px 0; font: 14px/26px var(--font-mono); color: var(--text-muted); overflow: hidden; box-sizing: border-box; user-select: none; }
+.nums div.is-bad { color: var(--on-accent); background: var(--bad); border-radius: var(--r-sm); margin-left: 8px; padding-right: 4px; margin-right: -4px; }
+.nums div.is-on { color: var(--text); font-weight: 600; }
+#src { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: 14px/26px var(--font-mono); padding: 16px 16px 16px 8px; white-space: pre; overflow: auto; }
+.ed:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.msg { border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); min-height: 44px; box-sizing: border-box; display: flex; gap: var(--sp-2) var(--sp-3); align-items: center; font-size: var(--fs-13); flex-wrap: wrap; }
+.msg .ui-icon { flex: none; } .msg.is-bad .ui-icon { color: var(--bad); } .msg span { flex: 1 1 180px; min-width: 0; }
+code { font-family: var(--font-mono); }
+@media (max-width: 859px) { #src, .nums { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="app" id="app" data-view="left">
+  <header class="bar"><h1 class="ui-truncate">Refund requests</h1><span class="sp"></span>
+    <span class="ui-segment" role="group" aria-label="Direction" id="dir"><button aria-pressed="true" data-value="down" aria-label="Top to bottom"><i data-ui-icon="arrow-down sm"></i><span class="word">Down</span></button><button aria-pressed="false" data-value="right" aria-label="Left to right"><i data-ui-icon="arrow-right sm"></i><span class="word">Across</span></button></span>
+    <button class="ui-btn" data-ui-menu="out" data-ui-align="end">Export<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="only"><div class="ui-tabs" role="tablist" aria-label="View" id="tabs"><button class="ui-tab" role="tab" data-value="left">Text</button><button class="ui-tab" role="tab" data-value="flow">Diagram</button></div></div>
+  <div class="work">
+    <div class="left"><div class="ed"><div class="nums" id="nums" aria-hidden="true"></div><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Diagram as text" aria-describedby="msg"></textarea></div><div class="msg" id="msg" role="status"></div></div>
+    <div class="flow" id="flow" role="group" aria-label="Diagram"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="out" popover><button class="ui-menu__item" id="c1"><i data-ui-icon="copy"></i><span>Copy the text</span></button><button class="ui-menu__item" id="c2"><i data-ui-icon="code"></i><span>Copy as Mermaid</span></button><button class="ui-menu__item" id="c3"><i data-ui-icon="download"></i><span>Download the picture</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="ren" popover><form class="ui-stack"><div class="ui-field"><label class="ui-label" for="rn">New name on every line</label><input class="ui-input" id="rn"></div><button class="ui-btn ui-btn--primary">Rename</button></form></div>
+<script>
+(() => {
+/* ---- a flow chart that places itself: every step knows only what comes next ---- */
+const FLOW = {
+  nodes: [
+    { id: 'a', kind: 'start', text: 'Refund request arrives', who: 'Customer' },
+    { id: 'b', kind: 'decision', text: 'Bought in the last 30 days?', who: 'Support' },
+    { id: 'c', kind: 'decision', text: 'Is it damaged?', who: 'Support' },
+    { id: 'd', kind: 'step', text: 'Send a return label', who: 'Support' },
+    { id: 'e', kind: 'step', text: 'Check the returned item', who: 'Warehouse' },
+    { id: 'f', kind: 'step', text: 'Pay the refund', who: 'Finance' },
+    { id: 'g', kind: 'end', text: 'Email the customer', who: 'Support' },
+    { id: 'h', kind: 'step', text: 'Ask for a photo', who: 'Support' },
+    { id: 'i', kind: 'step', text: 'Offer store credit', who: 'Support' }],
+  edges: [['a', 'b'], ['b', 'c', 'Yes'], ['b', 'i', 'No'], ['c', 'd', 'No'], ['c', 'h', 'Yes'], ['d', 'e'], ['e', 'f'], ['h', 'f'], ['f', 'g'], ['i', 'g']].map(([from, to, label]) => ({ from, to, label: label || '' })) };
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const pen = document.createElement('canvas').getContext('2d');
+function wrapText(text, width) {
+  pen.font = `500 13px ${getComputedStyle(document.documentElement).getPropertyValue('--font-ui') || 'sans-serif'}`;
+  const lines = ['']; 
+  for (const word of String(text).split(/\s+/)) {
+    const now = lines[lines.length - 1], next = now ? now + ' ' + word : word;
+    if (now && pen.measureText(next).width > width) lines.push(word); else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+function boxSize(n, w) {
+  const inner = n.kind === 'decision' ? w * 0.64 : w - 24, lines = wrapText(n.text || ' ', inner).length + (n.sub ? 1 : 0);
+  return n.kind === 'decision' ? { w, h: Math.max(84, lines * 18 + 50), inner } : { w, h: Math.max(46, lines * 18 + 22), inner };
+}
+function shapePath(kind, w, h) {
+  if (kind === 'decision') return `M${w / 2} 0L${w} ${h / 2}L${w / 2} ${h}L0 ${h / 2}Z`;
+  const r = kind === 'start' || kind === 'end' ? Math.min(h / 2, 26) : 6;
+  return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+}
+function linePath(p, r = 8) { /* corners rounded */
+  let d = `M${p[0][0]} ${p[0][1]}`;
+  for (let i = 1; i < p.length; i++) {
+    const [x, y] = p[i], b = p[i - 1], c = p[i + 1];
+    if (!c) { d += `L${x} ${y}`; continue; }
+    const l1 = Math.hypot(x - b[0], y - b[1]), l2 = Math.hypot(c[0] - x, c[1] - y), k = Math.min(r, l1 / 2, l2 / 2);
+    if (k < 0.5) { d += `L${x} ${y}`; continue; }
+    d += `L${x - (x - b[0]) / l1 * k} ${y - (y - b[1]) / l1 * k}Q${x} ${y} ${x + (c[0] - x) / l2 * k} ${y + (c[1] - y) / l2 * k}`;
+  }
+  return d;
+}
+const along = (p, s) => { for (let i = 1; i < p.length; i++) { const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (s <= l || i === p.length - 1) { const t = l ? Math.min(1, s / l) : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t]; } s -= l; } };
+const headPath = (p) => { const [x, y] = p[p.length - 1], q = p[p.length - 2], a = Math.atan2(y - q[1], x - q[0]), f = (o) => `${x - 9 * Math.cos(a + o)} ${y - 9 * Math.sin(a + o)}`; return `M${x} ${y}L${f(0.45)}L${f(-0.45)}Z`; };
+function ranksOf(g) {
+  const out = {}; g.nodes.forEach((n) => { out[n.id] = []; });
+  g.edges.forEach((e) => { if (out[e.from] && out[e.to]) out[e.from].push(e); });
+  const has = new Set(g.edges.filter((e) => out[e.from]).map((e) => e.to)), mark = {}, back = new Set(), order = [];
+  const visit = (id) => { mark[id] = 1; out[id].forEach((e) => { if (mark[e.to] === 1) back.add(e); else if (!mark[e.to]) visit(e.to); }); mark[id] = 2; order.unshift(id); };
+  const roots = g.nodes.filter((n) => !has.has(n.id)).map((n) => n.id);
+  roots.forEach((id) => { if (!mark[id]) visit(id); });
+  g.nodes.forEach((n) => { if (!mark[n.id]) { roots.push(n.id); visit(n.id); } });
+  const rank = {}; order.forEach((id) => { rank[id] = rank[id] || 0; out[id].forEach((e) => { if (!back.has(e)) rank[e.to] = Math.max(rank[e.to] || 0, rank[id] + 1); }); });
+  return { out, back, rank, roots };
+}
+function layoutFlow(g, { dir = 'down', w = 176, gap = 52, side = 44, pad = 28 } = {}) {
+  const { out, back, rank, roots } = ranksOf(g), down = dir === 'down', cell = {}, col = {}, size = {};
+  g.nodes.forEach((n) => { size[n.id] = boxSize(n, w); });
+  const way = {}, taken = (r, c) => cell[r + ':' + c] || way[r + ':' + c];
+  const place = (id, c, from) => { /* a branch needs its own box and a free way there */
+    if (id in col) return; const r = rank[id], rp = from ? rank[from] : r, cp = from ? col[from] : c;
+    const passes = (c2) => { const l = []; if (from) { for (let x = cp + 1; x <= c2; x++) l.push([rp, x]); for (let y = rp + 1; y < r; y++) l.push([y, c2]); } return l; };
+    while (c < 40 && (taken(r, c) || (c !== cp && passes(c).some(([y, x]) => cell[y + ':' + x])))) c++;
+    col[id] = c; cell[r + ':' + c] = id; if (c !== cp) passes(c).forEach(([y, x]) => { way[y + ':' + x] = 1; });
+    let k = 0; out[id].forEach((e) => { if (!back.has(e)) place(e.to, c + (k ? 1 : 0), id); k++; });
+  };
+  roots.forEach((id) => place(id, 0));
+  const nr = Math.max(0, ...Object.values(rank)) + 1, nc = Math.max(0, ...Object.values(col)) + 1, RS = Array(nr).fill(0), CS = Array(nc).fill(0);
+  const ms = (id) => down ? size[id].h : size[id].w, cs = (id) => down ? size[id].w : size[id].h;
+  g.nodes.forEach(({ id }) => { RS[rank[id]] = Math.max(RS[rank[id]], ms(id)); CS[col[id]] = Math.max(CS[col[id]], cs(id)); });
+  const loops = back.size ? 26 : 0, M = [], C = []; let at = pad; RS.forEach((s, i) => { M[i] = at; at += s + gap; }); const mEnd = at - gap + pad;
+  at = pad + loops; CS.forEach((s, i) => { C[i] = at; at += s + side; }); const cEnd = at - side / 2 + Math.max(0, pad - side / 2);
+  const box = {}; g.nodes.forEach(({ id }) => { const m = M[rank[id]] + (RS[rank[id]] - ms(id)) / 2, c = C[col[id]] + (CS[col[id]] - cs(id)) / 2; box[id] = { m0: m, m1: m + ms(id), mc: m + ms(id) / 2, c0: c, c1: c + cs(id), cc: c + cs(id) / 2 }; });
+  const free = (r0, r1, c) => { for (let r = r0; r <= r1; r++) if (cell[r + ':' + c]) return false; return true; };
+  let k = 0, outer = 0;
+  const paths = g.edges.filter((e) => box[e.from] && box[e.to]).map((e) => {
+    const a = box[e.from], b = box[e.to], ra = rank[e.from], rb = rank[e.to], ca = col[e.from], cb = col[e.to]; let p;
+    if (back.has(e)) { k++; if (!cb) { const o = C[0] - 12 - 8 * (k - 1); p = ca ? [[a.m1, a.cc], [a.m1 + gap / 2, a.cc], [a.m1 + gap / 2, o], [b.mc, o], [b.mc, b.c0]] : [[a.mc, a.c0], [a.mc, o], [b.mc, o], [b.mc, b.c0]]; } else { const o = cEnd + 8 * k; outer = 8 * k + 12; p = [[a.mc, a.c1], [a.mc, o], [b.mc, o], [b.mc, b.c1]]; } }
+    else if (ca === cb && free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [b.m0, b.cc]];
+    else {
+      const enter = M[rb] - gap / 2, lo = Math.min(ca, cb), hi = Math.max(ca, cb); let clear = ca !== cb && free(ra, rb - 1, cb); for (let c = lo + 1; c < hi; c++) if (cell[ra + ':' + c]) clear = false;
+      if (clear && out[e.from].length > 1) p = [[a.mc, cb > ca ? a.c1 : a.c0], [a.mc, b.cc], [b.m0, b.cc]];
+      else if (free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [enter, a.cc], [enter, b.cc], [b.m0, b.cc]];
+      else { const o = C[ca] + CS[ca] + side / 2; p = [[a.mc, a.c1], [a.mc, o], [enter, o], [enter, b.cc], [b.m0, b.cc]]; }
+    }
+    if (down) p = p.map(([m, c]) => [c, m]);
+    return { e, p, d: linePath(p), head: headPath(p) };
+  });
+  const pos = {}; g.nodes.forEach(({ id }) => { const b = box[id]; pos[id] = down ? { x: b.c0, y: b.m0, ...size[id] } : { x: b.m0, y: b.c0, ...size[id] }; });
+  return { pos, paths, W: down ? cEnd + outer : mEnd, H: down ? mEnd : cEnd + outer, rank, col, cell };
+}
+/* Draws into host. Boxes are kept, so the focus stays and they glide to their new place. */
+function drawFlow(host, g, L, { on = null, press, min = 0.7, max = 1, mark = {}, labels = true } = {}) {
+  let size = host.querySelector('.flow__size');
+  if (!size) { host.insertAdjacentHTML('afterbegin', '<div class="flow__size"><div class="flow__in"><svg class="flow__lines" aria-hidden="true"></svg><div class="flow__marks"></div></div></div>'); size = host.querySelector('.flow__size'); size.kept = new Map(); }
+  const inner = size.firstElementChild, svg = inner.querySelector('svg'), marks = inner.querySelector('.flow__marks'), kept = size.kept;
+  svg.setAttribute('width', L.W); svg.setAttribute('height', L.H);
+  svg.innerHTML = L.paths.map(({ e, d, head }) => `<path class="fline${on && (e.from === on || e.to === on) ? ' is-on' : ''}" d="${d}"/><path class="fhead" d="${head}"/>`).join('');
+  marks.innerHTML = labels ? L.paths.filter(({ e }) => e.label).map(({ e, p }) => { const [x, y] = along(p, 20); return `<span class="flabel" style="left:${x}px;top:${y}px">${ui.escape(e.label)}</span>`; }).join('') : '';
+  const ids = new Set(g.nodes.map((n) => n.id)); for (const [id, el] of kept) if (!ids.has(id)) { el.remove(); kept.delete(id); }
+  g.nodes.forEach((n) => {
+    const b = L.pos[n.id]; let el = kept.get(n.id);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'fbox'; el.dataset.id = n.id; el.onclick = (ev) => press?.(n.id, ev); kept.set(n.id, el); }
+    el.dataset.kind = n.kind; el.style.cssText = `width:${b.w}px;height:${b.h}px;translate:${b.x}px ${b.y}px`;
+    const html = `<svg width="${b.w}" height="${b.h}" aria-hidden="true"><path class="fshape" d="${shapePath(n.kind, b.w, b.h)}"/></svg><span style="width:${b.inner}px">${ui.escape(n.text) || '&nbsp;'}</span>${n.sub ? `<span class="ui-muted" style="font-weight:400;font-size:12px">${ui.escape(n.sub)}</span>` : ''}`;
+    if (el.last !== html) { el.innerHTML = html; el.last = html; }
+    el.setAttribute('aria-pressed', String(on === n.id)); el.classList.toggle('is-mark', !!mark[n.id]);
+    const next = g.edges.filter((e) => e.from === n.id).map((e) => (e.label ? e.label + ': ' : '') + (g.nodes.find((x) => x.id === e.to)?.text || '')).join('. ');
+    el.setAttribute('aria-label', `${n.kind === 'decision' ? 'Question' : n.kind === 'end' ? 'End' : n.kind === 'start' ? 'Start' : 'Step'}: ${n.text || 'empty'}${next ? '. Then ' + next : ''}`);
+  });
+  g.nodes.forEach((n, i) => { const el = kept.get(n.id); if (marks.parentNode.children[i + 1] !== el) marks.parentNode.insertBefore(el, marks.parentNode.children[i + 1] || null); });
+  if (marks.parentNode.lastElementChild !== marks) marks.parentNode.append(marks);
+  const z = Math.max(min, Math.min(max, (host.clientWidth - 2) / L.W, host.fitHeight ? (host.clientHeight - 2) / L.H : 9)); host.z = z;
+  inner.style.transform = `scale(${z})`; size.style.width = L.W * z + 'px'; size.style.height = L.H * z + 'px';
+  return kept;
+}
+function flowSvg(g, L) {
+  const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim(), esc = ui.escape;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.W} ${L.H}" width="${L.W}" height="${L.H}" font-family="Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="${v('--surface')}"/>` +
+    L.paths.map((x) => `<path d="${x.d}" fill="none" stroke="${v('--text-muted')}" stroke-width="1.5"/><path d="${x.head}" fill="${v('--text-muted')}"/>`).join('') +
+    g.nodes.map((n) => { const b = L.pos[n.id], t = wrapText(n.text, b.inner); return `<g transform="translate(${b.x} ${b.y})"><path d="${shapePath(n.kind, b.w, b.h)}" fill="${v('--surface')}" stroke="${v('--text')}"/>${t.map((s, i) => `<text x="${b.w / 2}" y="${b.h / 2 + 4.5 + (i - (t.length - 1) / 2) * 18}" text-anchor="middle" fill="${v('--text')}">${esc(s)}</text>`).join('')}</g>`; }).join('') +
+    L.paths.filter((x) => x.e.label).map((x) => { const [a, b] = along(x.p, 20); return `<text x="${a}" y="${b + 4}" text-anchor="middle" fill="${v('--text')}" stroke="${v('--surface')}" stroke-width="5" paint-order="stroke">${esc(x.e.label)}</text>`; }).join('') + '</svg>';
+}
+function saveFile(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const phone = () => innerWidth < 640;
+/* Undo for the whole chart: keep(what) before a change */
+function keeper(get, set) { const past = [], next = []; const u = { keep(tag) { if (tag && u.tag === tag) return; u.tag = tag || null; past.push(get()); next.length = 0; if (past.length > 100) past.shift(); }, undo() { if (!past.length) return false; next.push(get()); set(past.pop()); u.tag = null; return true; }, redo() { if (!next.length) return false; past.push(get()); set(next.pop()); u.tag = null; return true; }, get can() { return [past.length > 0, next.length > 0]; } }; return u; }
+
+const $ = (id) => document.getElementById(id), flow = $('flow'), src = $('src'), nums = $('nums');
+const TEXT = `Refund request arrives -> Bought in the last 30 days?
+Bought in the last 30 days? -> Yes: Is it damaged?
+Bought in the last 30 days? -> No: Offer store credit
+
+Is it damaged? -> No: Send a return label
+Is it damaged? -> Yes: Ask for a photo
+Send a return label -> Check the returned item
+Check the returned item -> Pay the refund
+Ask for a photo -> Pay the refund
+
+Pay the refund -> Email the customer
+Offer store credit -> Email the customer`;
+let good = { nodes: [], edges: [] }, L, dir = 'down', on = null, bad = null, guess = null, timer;
+const key = (t) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+function near(a, b) { if (Math.abs(a.length - b.length) > 2 || a === b) return false; const r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = r[0]; r[0] = i; for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(r[j] + 1, r[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return r[b.length] <= 2; }
+/* one line: step -> step, or step -> answer: step. A line can go on: a -> b -> c */
+function read(text) {
+  const map = new Map(), edges = [], errors = [], add = (t, line) => { const k = key(t); if (!map.has(k)) map.set(k, { id: k, text: t.trim(), lines: [], at: map.size }); const n = map.get(k); if (!n.lines.includes(line)) n.lines.push(line); return n; };
+  text.split('\n').forEach((raw, i) => {
+    const s = raw.trim(); if (!s || s[0] === '#') return; const parts = s.split(/\s*(?:-+>|→)\s*/);
+    if (parts.length === 1) { if (/[-=>]/.test(s)) { errors.push({ line: i, text: 'write an arrow as ->' }); return; } add(s, i); return; }
+    const gap = parts.findIndex((p) => !p); if (gap >= 0) { errors.push({ line: i, text: gap ? 'write what comes after the arrow' : 'write what comes before the arrow' }); return; }
+    let from = add(parts[0], i); parts.slice(1).forEach((p) => { const m = p.match(/^([^:]{1,24}):\s*(.*)$/); if (m && !m[2]) { errors.push({ line: i, text: `write a step after “${m[1]}:”` }); return; } const to = add(m ? m[2] : p, i); if (to !== from) edges.push({ from: from.id, to: to.id, label: m ? m[1].trim() : '', line: i }); from = to; });
+  });
+  const nodes = [...map.values()]; nodes.forEach((n) => { const o = edges.some((e) => e.from === n.id), a = edges.some((e) => e.to === n.id); n.kind = /\?$/.test(n.text) ? 'decision' : !a ? 'start' : !o ? 'end' : 'step'; });
+  let guess = null; nodes.forEach((n) => { if (guess || n.lines.length > 1) return; const m = nodes.find((x) => x !== n && x.lines.length > 0 && near(n.id, x.id) && (x.lines.length > n.lines.length || x.at < n.at)); if (m) guess = { line: n.lines[0], is: n.text, was: m.text }; });
+  return { nodes, edges, errors, guess };
+}
+const line = () => src.value.slice(0, src.selectionStart).split('\n').length - 1;
+function gutter() { const lines = src.value.split('\n'), now = line(); nums.innerHTML = lines.map((_, i) => `<div class="${bad && bad.line === i ? 'is-bad' : i === now ? 'is-on' : ''}">${i + 1}</div>`).join(''); nums.scrollTop = src.scrollTop; }
+function draw() { if (!good.nodes.length) { flow.innerHTML = '<div class="ui-empty" style="height:100%;box-sizing:border-box"><h3>The diagram appears here</h3><p>Write two steps with an arrow between them, like <code>Order -> Pack</code></p></div>'; return; } if (flow.querySelector('.ui-empty')) flow.innerHTML = ''; const s = phone(); L = layoutFlow(good, { dir, w: s ? 128 : 156, gap: dir === 'down' ? 46 : 60, side: s ? 20 : 34, pad: 24 }); drawFlow(flow, good, L, { on, min: s ? 0.8 : 0.7, press: (id) => go(id) }); }
+function message() {
+  const m = $('msg'), n = on && good.nodes.find((x) => x.id === on); m.classList.toggle('is-bad', !!bad);
+  m.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>Line ${bad.line + 1}: ${ui.escape(bad.text)}${good.nodes.length ? '. The diagram stays as it was.' : ''}</span>` : guess ? `<span>Line ${guess.line + 1}: did you mean “${ui.escape(guess.was)}”? “${ui.escape(guess.is)}” is a box of its own now.</span><button class="ui-btn ui-btn--sm" id="fix">Change it</button>` : n ? `<span class="ui-truncate"><b>${ui.escape(n.text)}</b> on ${n.lines.length} line${n.lines.length > 1 ? 's' : ''}</span><button class="ui-btn ui-btn--sm" id="rename" data-ui-popover="ren">Rename</button>` : `<span class="ui-muted">A name that ends with ? becomes a decision. A word before a colon is the answer.</span>`;
+  $('fix')?.addEventListener('click', () => replaceName(guess.is, guess.was));
+}
+function replaceName(a, b) { const esc = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp(`(^|->\\s*|→\\s*|:\\s*)${esc}(?=\\s*(?:->|→|$))`, 'gim'); ui.write(src, src.value.replace(re, (m, p) => p + b)); on = key(b); update(); }
+function update(quiet) { const r = read(src.value); bad = r.errors[0] || null; guess = bad ? null : r.guess; if (!bad) good = r; if (quiet) { const l = line(); on = good.nodes.find((n) => key(src.value.split('\n')[l] || '').startsWith(n.id))?.id || null; } gutter(); draw(); message(); }
+function go(id) { on = id; const n = good.nodes.find((x) => x.id === id), lines = src.value.split('\n'), i = Math.min(n.lines[0], lines.length - 1), a = lines.slice(0, i).join('\n').length + (i ? 1 : 0); src.setSelectionRange(a, a + lines[i].length); if (innerWidth >= 860) src.focus({ preventScroll: true }); src.scrollTop = Math.max(0, i * 26 - src.clientHeight / 2); on = id; gutter(); draw(); message(); }
+src.addEventListener('input', () => { clearTimeout(timer); gutter(); timer = setTimeout(() => update(true), 250); });
+src.addEventListener('scroll', () => { nums.scrollTop = src.scrollTop; });
+const cursor = () => { gutter(); const l = src.value.split('\n')[line()] || '', n = good.nodes.filter((x) => key(l).startsWith(x.id)).sort((a, b) => b.id.length - a.id.length)[0], id = n?.id || null; if (id !== on) { on = id; draw(); message(); } };
+src.addEventListener('keyup', (e) => { if (/Arrow|Home|End|Page/.test(e.key)) cursor(); }); src.addEventListener('click', cursor);
+$('ren').addEventListener('ui:open', () => { $('rn').value = good.nodes.find((x) => x.id === on)?.text || ''; }); $('ren').addEventListener('toggle', (e) => { if (e.newState === 'open') { $('rn').value = good.nodes.find((x) => x.id === on)?.text || ''; $('rn').select(); } });
+$('ren').firstElementChild.onsubmit = (e) => { e.preventDefault(); const v = $('rn').value.trim(), n = good.nodes.find((x) => x.id === on); ui.hide($('ren')); if (v && n && v !== n.text) replaceName(n.text, v); };
+$('dir').addEventListener('ui:change', (e) => { dir = e.detail.value; draw(); });
+$('tabs').addEventListener('ui:change', (e) => { $('app').dataset.view = e.detail.value; draw(); });
+const put = (t, say) => { navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(say, { kind: 'good' }); };
+$('c1').onclick = () => put(src.value, 'Text copied');
+$('c2').onclick = () => { const q = (n) => { const t = n.text.replace(/"/g, "'"), i = 'n' + n.at; return i + (n.kind === 'decision' ? `{"${t}"}` : n.kind === 'step' ? `["${t}"]` : `(["${t}"])`); }, by = (id) => good.nodes.find((n) => n.id === id); put(`flowchart ${dir === 'down' ? 'TD' : 'LR'}\n` + good.edges.map((e) => `  ${q(by(e.from))} -->${e.label ? `|${e.label}|` : ''} ${q(by(e.to))}`).join('\n'), 'Copied as Mermaid'); };
+$('c3').onclick = () => { if (!good.nodes.length) return; saveFile('refund-requests.svg', flowSvg(good, layoutFlow(good, { dir })), 'image/svg+xml'); ui.toast('Downloaded refund-requests.svg', { kind: 'good' }); };
+addEventListener('resize', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; good = { nodes: [], edges: [] }; on = null; $('app').dataset.view = s === 'default' && phone() ? 'flow' : 'left'; src.value = TEXT; if (s !== 'empty') good = read(TEXT); if (s === 'empty') src.value = ''; if (s === 'error') src.value = TEXT.replace('Ask for a photo -> Pay the refund', 'Ask for a photo -> '); if (s === 'misspelt') src.value = TEXT.replace('Ask for a photo -> Pay the refund', 'Ask for a photo -> Pay the refnud'); src.setSelectionRange(0, 0); update(); queueMicrotask(() => setTimeout(() => { const t = $('tabs').querySelector(`[data-value=${$('app').dataset.view}]`); if (t.getAttribute('aria-selected') !== 'true') t.click(); })); });
+})();
+</script>
+</body>
+</html>

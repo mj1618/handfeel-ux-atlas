@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment list with the live version on top</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 28px; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding: 20px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .live h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; } .live h1 small { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); } .live .k { display: flex; gap: 8px; align-items: center; font-weight: var(--fw-medium); } .live .k::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--good); } .live .m { margin-top: 2px; color: var(--text-muted); } .live .b { display: flex; gap: 8px; flex-wrap: wrap; } .live .w { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--bad); font-weight: var(--fw-medium); }
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; } .job progress { grid-column: 1 / -1; width: 100%; }
+  td .ui-btn--icon { margin: -6px 0; } .chg { margin: 0; padding: 0 0 0 20px; display: grid; gap: 4px; } .ui-dialog__body { display: grid; gap: 14px; } tr.now td { background: var(--wash-1); }
+  #find { width: 270px; max-width: 100%; } .pv { display: none; }
+  @media (max-width: 640px) { td[data-m=end] { text-align: right; } }
+  @media (max-width: 720px) { .pv { display: inline; } #find { width: 100%; } tr.now td { background: none; } .live { grid-template-columns: minmax(0, 1fr); padding: 16px; } .live .b .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <section class="live" id="live" aria-live="polite"></section>
+  <div id="job"></div>
+  <section class="ui-stack">
+    <div class="ui-spread"><h2>Deployments</h2><div class="ui-row ui-row--wrap"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="live">Live site</button><button aria-pressed="false" data-value="preview">Previews</button><button aria-pressed="false" data-value="failed">Failed</button></span><div class="ui-control" id="find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a deployment" placeholder="Version, change or name" data-ui-key="/"></div></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Version</th><th>What changed</th><th>By</th><th>When</th><th class="is-num">Took</th><th>State</th><th><span class="ui-sr">More</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none" hidden></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="back"><i data-ui-icon="undo"></i><span id="m-back">Roll back to this</span></button><button class="ui-menu__item" data-m="again"><i data-ui-icon="refresh"></i><span>Deploy again</span></button><button class="ui-menu__item" data-m="log"><i data-ui-icon="file"></i><span>Open build log</span></button></div>
+<dialog class="ui-dialog" id="roll"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="r-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="r-go">Roll back</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="log"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="l-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><pre tabindex="0"><code id="l-b"></code></pre></div></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const base = () => [
+    { v: '4.18', m: 'Show delivery cost before the address is complete', by: 'Malik Osei', w: 'Today, 9:08 am', s: '1 h 12 min', d: '1 min 52 s', k: 'live', bad: 43 },
+    { v: '4.17', m: 'Gift cards can be used in parts', by: 'Imogen Kerr', w: '23 Dec, 3:42 pm', d: '1 min 47 s', k: 'live' },
+    { v: '4.16', m: 'Faster product pictures on phones', by: 'Priya Raghunathan', w: '22 Dec, 11:05 am', d: '2 min 03 s', k: 'live' },
+    { v: '4.15', m: 'Christmas opening hours in the footer and on the contact page of every shop', by: 'Tom Whitfield', w: '18 Dec, 9:31 am', d: '1 min 50 s', k: 'live' },
+    { v: '4.14', m: 'Sort reviews by newest', by: 'Imogen Kerr', w: '16 Dec, 2:20 pm', d: '1 min 49 s', k: 'live' },
+    { v: '4.13', m: 'New sizes for linen', by: 'Malik Osei', w: '11 Dec, 10:12 am', d: '1 min 44 s', k: 'live', old: 1 },
+    { v: 'a41f9c', m: 'Try a shorter checkout', by: 'Priya Raghunathan', w: 'Today, 9:55 am', d: '1 min 38 s', k: 'preview' }, { v: '7be203', m: 'Pick a delivery day', by: 'Tom Whitfield', w: 'Today, 8:20 am', d: '1 min 41 s', k: 'preview' },
+    { v: 'c90d17', m: 'Show stock per shop', by: 'Imogen Kerr', w: '23 Dec, 5:02 pm', d: '41 s', k: 'failed', why: 'A test failed: stock is never below 0' }, { v: '55e8ab', m: 'Update payment library', by: 'Malik Osei', w: '21 Dec, 4:48 pm', d: '2 min 10 s', k: 'failed', why: 'The build ran out of memory' }];
+  let D, live, why, tab = 'live', cur, timer = 0;
+  const get = (v) => D.find((x) => x.v === v), pre = () => { const L = D.filter((x) => x.k === 'live'); return L[L.findIndex((x) => x.v === live) + 1]; };
+  function head() {
+    const x = get(live), p = pre();
+    $('live').innerHTML = `<div><p class="k">Live now</p><h1>${x.v} <small>${ui.escape(x.m)}</small></h1><p class="m">${why || `${x.by}, live since ${x.w.toLowerCase()}`}</p>${x.bad ? `<p class="w">${ui.icon('alert')}<span>1 new error since then. ${x.bad} customers could not pay</span></p>` : ''}</div><div class="b"><button class="ui-btn" id="open">Open site${ui.icon('external', 'sm')}</button><button class="ui-btn${x.bad ? ' ui-btn--primary' : ''}" id="back">Roll back to ${p.v}</button></div>`;
+    $('open').onclick = () => ui.toast('Opens the live site in a new tab'); $('back').onclick = () => ask(p.v);
+  }
+  function rows() {
+    const q = $('q').value, L = D.filter((x) => x.k === tab && ui.matches(`${x.v} ${x.m} ${x.by}`, q));
+    document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tab));
+    $('rows').innerHTML = L.map((x) => `<tr${x.v === live ? ' class="now"' : ''}><td><b class="ui-num">${ui.mark(x.v, q)}</b></td><td data-m="title"><span class="ui-two ui-two--wrap"><span><b class="pv">${x.v}</b> ${ui.mark(x.m, q)}</span>${x.why ? `<small>${x.why}</small>` : ''}</span></td><td data-m="meta">${ui.mark(x.by, q)}</td><td data-m="meta-end" class="ui-num">${x.w}</td><td class="is-num">${x.d}</td><td data-m="status">${x.v === live ? '<span class="ui-badge ui-badge--good">Live now</span>' : x.k === 'failed' ? '<span class="ui-badge ui-badge--bad">Failed</span>' : x.k === 'preview' ? 'Ready' : x.undone ? 'Rolled back' : '<span class="ui-muted">Was live</span>'}</td><td data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-v="${x.v}" data-ui-menu="more" data-ui-align="end" aria-label="More for ${x.v}">${ui.icon('more')}</button></td></tr>`).join('');
+    document.querySelector('table').hidden = !L.length; $('none').hidden = !!L.length; $('none').innerHTML = L.length ? '' : `<div class="ui-empty"><h3>Nothing for “${ui.escape(q)}”</h3><p>Looked in ${tab === 'live' ? 'versions of the live site' : tab === 'preview' ? 'previews' : 'failed deployments'}.</p><div class="ui-empty__actions"><button class="ui-btn" onclick="document.getElementById('q').value='';rows();document.getElementById('q').focus()">Clear search</button></div></div>`;
+  }
+  function job(text, done, n = 0) {
+    clearTimeout(timer); if (!text) { $('job').innerHTML = ''; return; }
+    if (!n) $('job').innerHTML = `<div class="job"><span class="ui-strong">${text}</span><span class="ui-small ui-muted ui-num" id="j-t"></span><progress class="ui-progress" max="100" aria-label="${text}"></progress></div>`;
+    $('job').querySelector('progress').value = n; $('j-t').textContent = n < 55 ? 'Building' : n < 85 ? 'Testing' : 'Going live'; if (n >= 100) { $('job').innerHTML = ''; done(); return; } timer = setTimeout(() => job(text, done, n + 4), 90);
+  }
+  function ask(v) {
+    cur = v; const L = D.filter((x) => x.k === 'live'), a = L.findIndex((x) => x.v === live), b = L.findIndex((x) => x.v === v), off = L.slice(Math.min(a, b), Math.max(a, b)), fwd = b < a;
+    $('r-t').textContent = fwd ? `Put ${v} live again?` : `Roll back to ${v}?`; $('r-go').textContent = fwd ? `Put ${v} live` : 'Roll back';
+    $('r-b').innerHTML = `<div><p class="ui-strong" style="margin-bottom:6px">${off.length === 1 ? 'This change' : `These ${off.length} changes`} ${fwd ? (off.length === 1 ? 'comes' : 'come') + ' back' : (off.length === 1 ? 'leaves' : 'leave') + ' the live site'}</p><ul class="chg">${off.map((x) => `<li>${x.v}: ${ui.escape(x.m)}</li>`).join('')}</ul></div><p>Takes about 10 seconds. Nobody is signed out. Orders and other data stay as they are.</p>${fwd ? '' : '<p class="ui-muted">New versions do not go live by themselves until you allow it again.</p>'}`; ui.open('roll');
+  }
+  $('roll').addEventListener('close', () => { if ($('roll').returnValue !== 'go') return; const was = live, fwd = $('r-go').textContent !== 'Roll back';
+    clearTimeout(timer); $('job').innerHTML = `<div class="job"><span class="ui-strong">${fwd ? 'Putting' : 'Rolling back to'} ${cur}${fwd ? ' live' : ''}</span><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span></div>`;
+    timer = setTimeout(() => { $('job').innerHTML = ''; live = cur; D.forEach((x) => { x.undone = !fwd && x.v === was; }); why = fwd ? 'Put live by you, just now' : `Rolled back from ${was} by you, just now`; head(); rows(); ui.toast(`${cur} is live`, { kind: 'good' }); }, 1500); });
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const x = get(b.dataset.v); cur = x.v; const m = $('more').querySelector('[data-m=back]'); m.hidden = x.k !== 'live' || x.v === live; m.toggleAttribute('disabled', !!x.old); $('m-back').textContent = x.old ? 'Too old to roll back to' : D.indexOf(x) < D.indexOf(get(live)) ? 'Put live again' : 'Roll back to this'; $('more').querySelector('[data-m=again]').hidden = x.v === live; }, true);
+  $('more').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) return; ui.hide($('more')); const x = get(cur); if (b.dataset.m === 'back') ask(x.v);
+    if (b.dataset.m === 'log') { $('l-t').textContent = `Build log of ${x.v}`; $('l-b').textContent = `Fetched the code            4 s\nInstalled 212 packages     31 s\nBuilt 148 pages            48 s\n${x.why ? 'Stopped: ' + x.why : 'Ran 640 tests, all passed  22 s\nPut on 3 servers            7 s'}`; ui.open('log'); }
+    if (b.dataset.m === 'again') job(`Deploying ${x.v} again`, () => { if (x.k === 'failed') { x.k = 'preview'; x.w = 'Today, 10:20 am'; delete x.why; rows(); ui.toast(`${x.v} worked this time. It is under Previews`, { kind: 'good' }); } else if (x.k === 'live') { live = x.v; why = 'Deployed again by you, just now'; head(); rows(); ui.toast(`${x.v} is live`, { kind: 'good' }); } else ui.toast(`${x.v} is ready`, { kind: 'good' }); }); };
+  $('seg').addEventListener('ui:change', (e) => { tab = e.detail.value; rows(); }); $('q').oninput = rows;
+  document.addEventListener('ui:state', () => { D = base(); live = '4.18'; why = ''; tab = 'live'; $('q').value = ''; job('');
+    if (ui.state === 'rolled-back') { live = '4.17'; get('4.18').undone = 1; why = 'Rolled back from 4.18 by you, 2 min ago. New versions wait until you allow them'; }
+    if (ui.state === 'deploying') { D[0].bad = 0; $('job').innerHTML = `<div class="job"><span class="ui-strong">4.19 is on its way: Pick-up orders cost nothing to deliver</span><span class="ui-small ui-muted ui-num">Testing, about 40 s left</span><progress class="ui-progress" max="100" value="62" aria-label="Deploying 4.19"></progress></div>`; }
+    if (ui.state === 'last-one-failed') { D[0].bad = 0; tab = 'failed'; D.splice(8, 0, { v: '4.19', m: 'Pick-up orders cost nothing to deliver', by: 'Malik Osei', w: 'Today, 10:16 am', d: '58 s', k: 'failed', why: 'A test failed: checkout with a gift card' }); $('job').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">4.19 did not go live: a test failed</p><p>4.18 is still live. Customers saw nothing of it.</p></div></div>`; }
+    head(); rows(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.lg { display: block; max-width: 100%; }
+.sw { background: var(--c); }
+.tile { display: grid; place-items: center; border-radius: var(--r-lg); box-sizing: border-box; border: 1px solid var(--line); }
+
+.post { display: block; width: 100%; height: auto; box-shadow: var(--shadow); border-radius: 2px; touch-action: manipulation; }
+.part { cursor: pointer; outline: none; }
+.ring { fill: none; stroke: none; }
+.part:hover .ring { stroke: var(--accent); stroke-width: 1.5; }
+.part.is-on .ring { stroke: var(--accent); stroke-width: 3; }
+.part:focus-visible .ring { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 7 4; }
+.post g > text { pointer-events: bounding-box; }
+
+html, body { height: 100%; }
+.app { height: 100%; min-height: 560px; display: grid; grid-template-columns: 1fr 400px; }
+.stage { display: grid; place-items: center; padding: var(--sp-6); background: var(--bg); min-width: 0; min-height: 0; } .stage > div { width: min(100%, 580px, calc(100vh - 56px)); position: relative; }
+.side { background: var(--surface); border-left: 1px solid var(--line); overflow: auto; padding: var(--sp-6) var(--sp-5); }
+.side h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0 0 var(--sp-4); }
+.iss { list-style: none; margin: var(--sp-5) 0 0; padding: 0; } .iss > li { border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: 28px 1fr; gap: 0 var(--sp-3); } .iss h2 { font-size: var(--fs-14); margin: 0; line-height: 24px; } .iss p { margin: 2px 0 var(--sp-3); font-size: var(--fs-14); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: var(--fw-strong) 13px/1 var(--font-ui); border: 0; padding: 0; background: var(--strong); color: var(--on-strong); }
+.iss .is-on .n, .pin.is-on { background: var(--primary); color: var(--on-primary); }
+.pin { position: absolute; translate: -50% -50%; cursor: pointer; box-shadow: 0 0 0 2px var(--surface); } .pin::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; } .pin:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chip { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line-press); display: inline-block; flex: none; }
+.rest { margin-top: var(--sp-2); border-top: 1px solid var(--line); padding-top: var(--sp-3); } .rest li { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-14); } .rest ul { list-style: none; margin: 0; padding: 0; } .rest span { display: flex; gap: 8px; align-items: center; } .rest .ui-icon { color: var(--text-muted); }
+.ok { display: flex; gap: 10px; align-items: center; } .ok .ui-icon { color: var(--good); }
+.part { cursor: default; }
+@media (max-width: 859px) { .app { display: block; height: auto; } .stage { padding: var(--sp-4); position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); } .stage > div { width: min(100%, 38vh); } .side { border: 0; padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="app"><div class="stage"><div><div id="art"></div><div id="pins"></div></div></div><section class="side" id="side" aria-label="Brand check"></section></main>
+<script>
+(() => {
+/* ---- the brand kit of an invented business. Colour codes are data here, not the look of this page ---- */
+const COLOURS = [
+  { id: 'pine', name: 'Pine', hex: '17453B', cmyk: '78 38 66 45', use: 'Main colour, logo, headings' },
+  { id: 'leaf', name: 'Leaf', hex: '2F7D53', cmyk: '80 27 78 13', use: 'Buttons and shapes' },
+  { id: 'apricot', name: 'Apricot', hex: 'F2A65A', cmyk: '2 41 71 0', use: 'Offers, a little at a time' },
+  { id: 'sand', name: 'Sand', hex: 'F5EFE4', cmyk: '3 5 11 0', use: 'Backgrounds' },
+  { id: 'ink', name: 'Ink', hex: '1C2521', cmyk: '76 62 68 72', use: 'Text' }];
+const H = (x) => '#' + x, WHITE = 'FFFFFF', colour = (id) => (id === 'white' ? WHITE : COLOURS.find((c) => c.id === id)?.hex || id);
+const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const light = (hex) => { const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const codeOf = (c, kind) => (kind === 'RGB' ? rgb(c.hex).join(', ') : kind === 'CMYK' ? c.cmyk : H(c.hex));
+const MARK = (a, b) => `<rect x="5" y="4" width="8" height="32" rx="2" fill="${a}"/><path d="M16 4H35C35 12 29.500 17 22 17H16Z" fill="${b}"/><path d="M16 20H29C29 26.500 25 30.500 19 30.500H16Z" fill="${b}"/>`;
+const WORD = (a) => `<path d="M3 34V8H17M3 20.500H14.500M21.500 24.800H37.200A7.900 8.300 0 1 0 34.600 31M43.500 34V16M43.500 23C43.500 18.500 46.500 16.200 51 16.700M56.500 34V16M56.500 23.500A6.200 6.600 0 0 1 69 23.500V34M75 16L80.500 32.500 86.500 17.500 92.500 32.500 98 16M118.500 16V34M118.500 25A7.900 8.300 0 1 0 118.500 25.010M124.500 16L132 32.500M139.500 16L130.500 37C129.300 39.800 127.500 40.800 124.500 40.500" fill="none" stroke="${a}" stroke-width="4" stroke-linejoin="round"/>`;
+const VERSIONS = { full: ['Full logo', 200, 42], stacked: ['Stacked logo', 144, 96], symbol: ['Symbol', 40, 40], word: ['Name only', 144, 44] };
+const TONES = { colour: 'Colour', white: 'White', black: 'Black' };
+/* version, tone; pad and back make a picture with room and a background */
+function logoSvg(version, tone = 'colour', { cls = 'lg', w = '', h = '', pad = 0, back = '', square = false, title = 'Fernway logo' } = {}) {
+  const [, W, T] = VERSIONS[version], a = H(tone === 'white' ? WHITE : tone === 'black' ? '000000' : colour('pine')), b = tone === 'colour' ? H(colour('leaf')) : a;
+  const art = version === 'full' ? MARK(a, b) + `<g transform="translate(56 0)">${WORD(a)}</g>` : version === 'stacked' ? `<g transform="translate(48 0) scale(1.200)">${MARK(a, b)}</g><g transform="translate(0 54)">${WORD(a)}</g>` : version === 'symbol' ? MARK(a, b) : WORD(a);
+  const side = square ? Math.max(W, T) + pad * 2 : 0, fw = side || W + pad * 2, fh = side || T + pad * 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 ${fw} ${fh}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} role="img" aria-label="${title}">${back ? `<rect width="${fw}" height="${fh}" fill="${H(back)}"/>` : ''}<g transform="translate(${(fw - W) / 2} ${(fh - T) / 2})">${art}</g></svg>`;
+}
+function giveFile(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+/* a real SVG, PNG or JPG, made on the spot */
+async function saveLogo({ version = 'full', tone = 'colour', format = 'PNG', width = 1200, pad = 0, back = '', square = false }) {
+  const [, W, T] = VERSIONS[version], fw = square ? Math.max(W, T) + pad * 2 : W + pad * 2, fh = square ? fw : T + pad * 2, hgt = Math.round(width * fh / fw), fill = back || (format === 'JPG' ? (tone === 'white' ? colour('pine') : WHITE) : '');
+  const svg = logoSvg(version, tone, { cls: '', pad, square, back: fill, w: width, h: hgt }), name = `fernway-${VERSIONS[version][0].toLowerCase().replace(/ /g, '-')}-${tone}.${format.toLowerCase()}`;
+  if (format === 'SVG') { giveFile(name, new Blob([svg], { type: 'image/svg+xml' })); return name; }
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = width; c.height = hgt; c.getContext('2d').drawImage(img, 0, 0, width, hgt);
+  giveFile(name, await new Promise((r) => c.toBlob(r, format === 'JPG' ? 'image/jpeg' : 'image/png', 0.92))); return name;
+}
+const FONTS = { Georgia: 'Georgia, "Times New Roman", serif', Arial: 'Arial, Helvetica, sans-serif', 'Courier New': '"Courier New", Courier, monospace', Verdana: 'Verdana, Geneva, sans-serif', 'Times New Roman': '"Times New Roman", Times, serif', 'Trebuchet MS': '"Trebuchet MS", Arial, sans-serif' };
+const copyText = (t, say) => { navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(say, { kind: 'good', replace: true }); };
+
+/* the design on the canvas: a post for the January sale. d = what each part looks like now */
+const PARTS = { back: 'Background', shape: 'Shape', head: 'Heading', body: 'Text', badge: 'Offer', logo: 'Logo' };
+const POST = { back: { c: 'sand' }, shape: { c: 'leaf' }, head: { c: 'pine', f: 'Georgia' }, body: { c: 'ink', f: 'Arial' }, badge: { c: 'apricot' }, logo: { v: 'full', t: 'colour', x: 40, y: 418, w: 150, sx: 1 } };
+const onDark = (hex) => light(hex) < 0.3;
+function postSvg(d, { on = null, only = null } = {}) {
+  const c = (k) => H(colour(d[k].c)), pick = (id, art, box) => (only && !only.includes(id) ? `<g>${art}</g>` : `<g class="part${on === id ? ' is-on' : ''}" data-part="${id}" tabindex="0" role="button" aria-pressed="${on === id}" aria-label="${PARTS[id]}">${art}${box ? `<rect class="ring" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="3"/>` : ''}</g>`);
+  const badge = colour(d.badge.c), ink = H(contrast(badge, WHITE) > contrast(badge, colour('ink')) ? WHITE : colour('ink')), l = d.logo, [, W, T] = l ? VERSIONS[l.v] : [], k = l ? l.w / W : 1;
+  return `<svg class="post" viewBox="0 0 480 480" role="group" aria-label="Post for the January sale">` +
+    pick('back', `<rect width="480" height="480" fill="${c('back')}"/>`, [3, 3, 474, 474]) +
+    pick('shape', `<circle cx="376" cy="318" r="124" fill="${c('shape')}"/>`, [250, 192, 252, 252]) +
+    `<g aria-hidden="true" transform="translate(306 226)"><path d="M0 40L96 14 144 60 48 92Z" fill="${H('FFFFFF')}"/><path d="M0 40L48 92V146L0 94Z" fill="${H('D9E2DC')}"/><path d="M48 92L144 60V114L48 146Z" fill="${H('EEF2EF')}"/><path d="M48 106L144 74M48 120L144 88M48 133L144 101" stroke="${H('C4D0C8')}" stroke-width="2"/></g>` +
+    pick('head', `<text x="40" y="92" font-family='${FONTS[d.head.f]}' font-weight="700" font-size="46" fill="${c('head')}"><tspan x="40">Stock up for</tspan><tspan x="40" dy="52">January</tspan></text>`, [32, 46, 336, 116]) +
+    pick('body', `<text x="40" y="200" font-family='${FONTS[d.body.f]}' font-size="20" fill="${c('body')}"><tspan x="40">Paper, pens and folders,</tspan><tspan x="40" dy="28">until 16 January</tspan></text>`, [32, 178, 250, 62]) +
+    pick('badge', `<rect x="40" y="272" width="150" height="58" rx="29" fill="${c('badge')}"/><text x="115" y="309" text-anchor="middle" font-family='${FONTS.Arial}' font-weight="700" font-size="24" fill="${ink}">20% off</text>`, [34, 266, 162, 70]) +
+    (l ? pick('logo', `<g transform="translate(${l.x} ${l.y}) scale(${k * l.sx} ${k})">${logoSvg(l.v, l.t, { cls: '', w: W, h: T })}</g><rect x="${l.x}" y="${l.y}" width="${l.w * l.sx}" height="${T * k}" fill="none" pointer-events="all"/>`, [l.x - 7, l.y - 7, l.w * l.sx + 14, T * k + 14]) : '') + '</svg>';
+}
+
+const $ = (id) => document.getElementById(id), BLUE = '2F6FDE', PALE = 'B9B39F';
+const chip = (h) => `<i class="chip sw" style="--c:${H(h)}"></i>`;
+const ISSUES = {
+  head: { name: 'Heading font', at: [385, 60], say: 'Courier New is not in your brand kit', fix: 'Use Georgia', bad: { f: 'Courier New' }, good: { f: 'Georgia' } },
+  body: { name: 'Text is too pale', at: [300, 196], say: 'Hard to read on the background', fix: 'Use Ink', show: 'ink', bad: { c: PALE }, good: { c: 'ink' } },
+  badge: { name: 'Colour of the offer', at: [204, 280], say: `${chip(BLUE)} ${H(BLUE)} is not in your brand kit`, fix: 'Use Apricot', show: 'apricot', bad: { c: BLUE }, good: { c: 'apricot' } },
+  logo: { name: 'Logo is stretched', at: [264, 420], say: '45% wider than it should be', fix: 'Put it right', bad: { sx: 1.45 }, good: { sx: 1 } } };
+let d, state, on = null;
+const open = () => Object.keys(ISSUES).filter((k) => state[k] === 'open'), num = (k) => Object.keys(ISSUES).indexOf(k) + 1;
+const set = (k, s) => { state[k] = s; Object.assign(d[k], s === 'fixed' ? ISSUES[k].good : ISSUES[k].bad); };
+function draw() {
+  const o = open(); $('art').innerHTML = postSvg(d, { on, only: [] }).replace('role="group"', 'role="img"');
+  $('pins').innerHTML = o.map((k) => { const [x, y] = ISSUES[k].at; return `<button class="n pin${on === k ? ' is-on' : ''}" type="button" data-pin="${k}" style="left:${x / 4.8}%;top:${y / 4.8}%" aria-label="${num(k)}: ${ISSUES[k].name}">${num(k)}</button>`; }).join('');
+  const done = Object.keys(ISSUES).filter((k) => state[k] !== 'open'), kept = done.filter((k) => state[k] === 'kept').length;
+  $('side').innerHTML = (o.length ? `<h1 tabindex="-1" id="t">${o.length} thing${o.length > 1 ? 's do' : ' does'} not fit your brand</h1>${o.length > 1 ? `<button class="ui-btn ui-btn--primary" id="all">Fix all ${o.length}</button>` : ''}` : `<h1 class="ok" tabindex="-1" id="t">${ui.icon('check-circle')}${kept ? `Checked, ${kept} kept as it is` : 'Everything fits your brand'}</h1><p class="ui-muted" style="margin:0 0 20px">Logo, colours, fonts and how well the text can be read.</p>`) +
+    `<ul class="iss">${o.map((k) => { const i = ISSUES[k]; return `<li data-k="${k}" class="${on === k ? 'is-on' : ''}"><span class="n" aria-hidden="true">${num(k)}</span><div><h2>${i.name}</h2><p>${i.say}</p><div class="ui-row"><button class="ui-btn" data-fix="${k}">${i.show ? chip(colour(i.show)) : ''}${i.fix}</button><button class="ui-btn ui-btn--ghost" data-keep="${k}">Keep it</button></div></div></li>`; }).join('')}</ul>` +
+    (done.length ? `<div class="rest"><ul>${done.map((k) => `<li><span>${ui.icon(state[k] === 'fixed' ? 'check' : 'minus', 'sm')}${ISSUES[k].name}, ${state[k]}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back="${k}" aria-label="Undo ${ISSUES[k].name}">Undo</button></li>`).join('')}</ul></div>` : '');
+}
+const after = (k) => { draw(); const n = open(); const f = $('side').querySelector(n.length ? `[data-fix=${n.find((x) => num(x) > num(k)) || n[0]}]` : '#t'); f?.focus({ preventScroll: true }); ui.settle($('side').querySelector('.iss')); ui.say(n.length ? `${n.length} left` : 'Everything has been checked'); };
+$('side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'all') { const was = open(); was.forEach((k) => set(k, 'fixed')); on = null; draw(); $('t').focus(); ui.toast(`${was.length} fixed`, { action: 'Undo', onAction: () => { was.forEach((k) => set(k, 'open')); draw(); } }); return; } const { fix, keep, back } = b.dataset; on = null; if (fix) { set(fix, 'fixed'); after(fix); } else if (keep) { set(keep, 'kept'); after(keep); } else if (back) { set(back, 'open'); on = back; draw(); $('side').querySelector(`[data-fix=${back}]`).focus(); } });
+const mark = (k) => { on = k; document.querySelectorAll('.iss > li').forEach((l) => l.classList.toggle('is-on', l.dataset.k === k)); document.querySelectorAll('.pin').forEach((p) => p.classList.toggle('is-on', p.dataset.pin === k)); $('art').querySelector('svg').outerHTML = postSvg(d, { only: [] }).replace('role="group"', 'role="img"'); };
+$('side').addEventListener('pointerover', (e) => { const l = e.target.closest('.iss > li'); if (l && l.dataset.k !== on) mark(l.dataset.k); }); $('side').addEventListener('focusin', (e) => { const l = e.target.closest('.iss > li'); if (l && l.dataset.k !== on) mark(l.dataset.k); });
+$('pins').addEventListener('click', (e) => { const p = e.target.closest('[data-pin]'); if (!p) return; mark(p.dataset.pin); const b = $('side').querySelector(`[data-fix=${p.dataset.pin}]`); b.closest('li').scrollIntoView({ block: innerWidth < 860 ? 'end' : 'nearest', behavior: 'smooth' }); b.focus({ preventScroll: true }); });
+document.addEventListener('ui:state', () => { d = JSON.parse(JSON.stringify(POST)); state = {}; on = null; Object.keys(ISSUES).forEach((k) => set(k, ui.state === 'all-good' ? 'fixed' : 'open')); if (ui.state === 'one-kept') { set('head', 'kept'); set('logo', 'fixed'); set('body', 'fixed'); set('badge', 'fixed'); } if (ui.state === 'all-good') draw(); draw(); });
+})();
+</script>
+</body>
+</html>

@@ -88,6 +88,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - call-set-up (join meeting; green room): device-permission-prompts, event-editors
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
+- community-groups (group page; connections list): post-composers, avatars, content-moderation
 
 ## Projects
 
@@ -98,6 +99,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - automation-runs (run history; execution log): automation-builders, integrations, table-filters, change-history, bulk-actions, long-jobs
 - goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
+- project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
 
 ## Files and content
 
@@ -120,6 +122,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
+- brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
 
 ## Forms
 
@@ -149,6 +152,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
+- fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
 
 ## CRM and support
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline graph</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 20px; } h1 { font-size: var(--fs-20); line-height: 28px; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .g { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 44px; align-items: center; padding: 28px 24px; border-radius: var(--r-lg); background: var(--surface-2); } .g svg.w { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .w path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .w path.no { stroke-dasharray: 4 4; }
+  .col { position: relative; display: grid; gap: 16px; } .n { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; align-items: center; width: 100%; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .n:hover { border-color: var(--line-field); } .n[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px; } .n b { font-weight: var(--fw-medium); line-height: 18px; overflow-wrap: anywhere; } .n small { grid-column: 2; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .n.bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 8%, var(--surface)); } .bad > .ui-icon { color: var(--bad); } .n.off { background: transparent; border-style: dashed; } .n.off b { color: var(--text-muted); font-weight: var(--fw-regular); } .n.ask { border-color: var(--accent); }
+  .ph { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; margin-bottom: 12px; } .log { margin: 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); font: var(--fs-13)/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .log mark { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: inherit; }
+  @media (max-width: 760px) { .g { display: block; padding: 12px; } .g svg.w { display: none; } .col { gap: 8px; } .col + .col { margin-top: 20px; } .col + .col::before { content: ""; position: absolute; left: 21px; top: -17px; height: 14px; border-left: 1px solid var(--line-field); } .n { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-spread"><div><h1 id="t"></h1><p class="ui-muted">Pick-up orders cost nothing to deliver. Malik Osei, started 10:16 am</p></div><div id="act"></div></header>
+  <div class="g" id="g" role="group" aria-label="Steps, from build to live"></div>
+  <section id="p" aria-live="polite"></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const S = { build: ['Build', 0, [], '48 s'], unit: ['Unit tests', 1, ['build'], '22 s'], check: ['Checkout tests', 1, ['build'], '58 s'], sec: ['Security check', 1, ['build'], '31 s'], stage: ['Put on staging', 2, ['unit', 'check', 'sec'], '12 s'], yes: ['Approve', 3, ['stage'], ''], live: ['Put live', 4, ['yes'], '14 s'] };
+  const LOG = { build: 'Installed 212 packages\nBuilt 148 pages\nPackage is 4.2 MB', unit: '640 tests, all passed', sec: '0 known problems in 212 packages', stage: 'Copied to staging\n3 of 3 servers answer', live: 'Copied to 3 live servers\n3 of 3 servers answer', fail: 'ok    pays by card\nok    pays by bank transfer\n<mark>fail  pays with a gift card</mark>\n      expected 0.00 to pay, got 12.95\n      checkout/giftCard.test.ts, line 31\n88 tests, 1 failed', pass: 'ok    pays by card\nok    pays by bank transfer\nok    pays with a gift card\n88 tests, all passed' };
+  const W = { ok: ['check', ''], bad: ['x-circle', 'Failed'], run: ['', 'Running'], off: ['circle', 'Waits'], ask: ['user', 'Needs a yes'] };
+  let st, sel, timers = [];
+  function draw(focus) {
+    const all = Object.values(st), bad = all.includes('bad'), run = all.includes('run');
+    $('t').textContent = `4.19 ${bad ? 'stopped: Checkout tests failed' : run ? 'is on its way' : st.live === 'ok' ? 'is live' : 'waits for your yes'}`;
+    $('act').innerHTML = bad ? '<button class="ui-btn ui-btn--primary" id="again">Run the failed step again</button>' : run ? '<button class="ui-btn" id="stop">Stop</button>' : st.yes === 'ask' ? '<button class="ui-btn ui-btn--primary" id="ok">Approve and put live</button>' : '';
+    const el = $('g'); if (!el.children.length) { el.innerHTML = '<svg class="w" aria-hidden="true"></svg>' + [0, 1, 2, 3, 4].map((c) => `<div class="col">${Object.keys(S).filter((k) => S[k][1] === c).map((k) => `<button class="n" data-k="${k}"></button>`).join('')}</div>`).join(''); }
+    el.querySelectorAll('.n').forEach((b) => { const k = b.dataset.k, s = st[k]; b.className = 'n ' + s; b.setAttribute('aria-pressed', k === sel); b.innerHTML = (s === 'run' ? '<span class="ui-spinner ui-spinner--sm"></span>' : ui.icon(W[s][0])) + `<b>${S[k][0]}</b><small>${s === 'ok' ? S[k][3] || 'By you' : W[s][1]}${s === 'bad' ? ' after 58 s' : ''}</small>`; });
+    wires(); panel(); if (focus) $('g').querySelector(`[data-k="${focus}"]`).focus();
+  }
+  function wires() { const g = $('g').getBoundingClientRect(), at = (k) => $('g').querySelector(`[data-k="${k}"]`).getBoundingClientRect(); $('g').querySelector('svg').innerHTML = Object.keys(S).flatMap((k) => S[k][2].map((f) => { const a = at(f), b = at(k), x1 = a.right - g.left, y1 = a.top + a.height / 2 - g.top, x2 = b.left - g.left, y2 = b.top + b.height / 2 - g.top, m = (x1 + x2) / 2; return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"${st[k] === 'off' ? ' class="no"' : ''}/>`; })).join(''); }
+  function panel() {
+    const s = st[sel], need = S[sel][2].filter((k) => st[k] !== 'ok').map((k) => S[k][0]);
+    $('p').innerHTML = `<div class="ph"><h2>${S[sel][0]}</h2>${s === 'ok' && sel !== 'yes' ? `<span class="ui-small ui-muted">Took ${S[sel][3]}</span>` : ''}</div>` + (s === 'off' ? `<p>Starts when ${need.join(' and ')} ${need.length > 1 ? 'have' : 'has'} finished.</p>` : s === 'ask' ? '<p>Try 4.19 on staging first. When you approve it, it goes live at once.</p>' : s === 'run' ? '<pre class="log">Running</pre>' : sel === 'yes' ? '<p>Approved by you at 10:21 am.</p>' : `<pre class="log" tabindex="0">${s === 'bad' ? LOG.fail : sel === 'check' ? LOG.pass : LOG[sel]}</pre>`);
+  }
+  const wait = (ms, f) => timers.push(setTimeout(f, ms));
+  function go(k) { st[k] = 'run'; sel = k; draw(); wait(1500, () => { st[k] = 'ok'; if (k === 'check') go('stage'); else if (k === 'stage') { st.yes = 'ask'; sel = 'yes'; draw(); ui.say('4.19 waits for your yes'); } else { draw(); ui.toast('4.19 is live', { kind: 'good' }); } }); }
+  $('act').onclick = (e) => { const id = e.target.closest('button')?.id; if (id === 'again') go('check'); if (id === 'ok') { st.yes = 'ok'; go('live'); } if (id === 'stop') { timers.forEach(clearTimeout); const k = Object.keys(st).find((x) => st[x] === 'run'); init(k === 'live' ? 'waits-for-approval' : ''); ui.toast('Stopped. Nothing went live', {}); } const n = $('act').querySelector('button'); if (n) n.focus(); else { $('g').querySelector(`[data-k="${sel}"]`).focus(); } };
+  $('g').onclick = (e) => { const b = e.target.closest('.n'); if (b) { sel = b.dataset.k; draw(); } };
+  $('g').onkeydown = (e) => { const b = e.target.closest('.n'), d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 'd', ArrowUp: 'u' }[e.key]; if (!b || !d) return; e.preventDefault(); const c = [...b.parentElement.querySelectorAll('.n')], i = c.indexOf(b), cols = [...$('g').querySelectorAll('.col')], ci = cols.indexOf(b.parentElement); const t = typeof d === 'number' ? cols[ci + d]?.querySelectorAll('.n') : c; if (!t) return; (typeof d === 'number' ? t[Math.min(i, t.length - 1)] : t[i + (d === 'd' ? 1 : -1)])?.focus(); };
+  function init(s) { timers.forEach(clearTimeout); timers = []; st = { build: 'ok', unit: 'ok', check: 'bad', sec: 'ok', stage: 'off', yes: 'off', live: 'off' }; sel = 'check'; if (s === 'running') { st.check = 'run'; } if (s === 'waits-for-approval') { Object.assign(st, { check: 'ok', stage: 'ok', yes: 'ask' }); sel = 'yes'; } if (s === 'live') { for (const k in st) st[k] = 'ok'; sel = 'live'; } draw(); }
+  document.addEventListener('ui:state', () => init(ui.state)); new ResizeObserver(() => st && wires()).observe($('g'));
+</script>
+</body>
+</html>

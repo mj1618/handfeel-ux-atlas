@@ -86,3 +86,4 @@ Made for it: the button stands at the bottom above the keyboard, fields are 52 p
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [New savings goal form with auto-save](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/new-goal-form.md) in Savings goals: Name, picture, amount and auto-save on one page; a card beside it says when you get there.

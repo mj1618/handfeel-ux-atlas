@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings buckets with progress bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1.ui-title { font-size: var(--fs-24); line-height: 32px; } .ui-help:empty { display: none; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 860px; } .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top p b { display: block; font-size: 32px; line-height: 40px; letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+  .free { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); min-height: 60px; } .free p { flex: 1 1 200px; font-variant-numeric: tabular-nums; } .free .is-over { color: var(--bad); }
+  .bk { margin: 0; padding: 0; list-style: none; } .bk li { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 4px var(--sp-6); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .bk li:first-child { border-top: 0; } .bk h2 { overflow-wrap: anywhere; } .hd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); font-variant-numeric: tabular-nums; } .bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin: 6px 0; } .bar i { position: absolute; inset: 0 auto 0 0; background: var(--primary); transition: width 300ms var(--ease-out); } .bar i.plus { background: var(--good); } .end { justify-self: end; width: 100%; } .end .ui-btn { width: 100%; } .late { color: var(--warn); }
+  .ui-dialog__body > * + * { margin-top: var(--sp-5); }
+  @media (max-width: 560px) { .free p { flex-basis: 100%; } .free .ui-btn { flex: 1; } .bk li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div class="top"><p><span class="ui-muted">Savings account</span><b id="tot"></b></p></div>
+<div class="free" id="free"></div>
+<ul class="bk" id="bk"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="mv"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"></select></span></div><div class="ui-field"><label class="ui-label" for="a">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" autofocus aria-describedby="a-e"></div><p class="ui-help" id="a-e"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move money</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const m = n => ui.money(n).replace(/\.00$/, ''), num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? Math.round(t * 100) / 100 : NaN; };
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}` + (d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, wd = d => D.DAYS[d.getDay()].slice(0, 3);
+const wrong = (input, text) => { const p = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || p.dataset.help || ''; if (text) input.focus(); };
+document.addEventListener('ui:open', e => setTimeout(() => { const i = e.target.querySelector?.('input[autofocus]'); if (i && i === document.activeElement) i.select(); }));
+let B = [{ id: 1, n: 'Car registration', goal: 860, has: 200, by: '1 March' }, { id: 2, n: 'Family holiday', goal: 4500, has: 2700, by: '1 July', ok: 1 }, { id: 3, n: 'New laptop', goal: 2400, has: 1980 }, { id: 4, n: 'Emergency fund', goal: 10000, has: 3150 }], free = 500, share = false, plus = {}, cur;
+const r2 = n => Math.round(n * 100) / 100, used = () => r2(Object.values(plus).reduce((a, x) => a + (x > 0 ? x : 0), 0)), rest = () => r2(free - used()), w = (a, b) => Math.min(100, a / b * 100);
+function strip() { $('#tot').textContent = m(r2(B.reduce((a, b) => a + b.has, free))); const r = rest();
+  $('#free').innerHTML = share ? `<p id="left" ${r < 0 ? 'class="is-over"' : ''}></p><button class="ui-btn" data-do="no">Cancel</button><button class="ui-btn ui-btn--primary" data-do="ok">Share out</button>` : free > 0 ? `<p><b>${m(free)}</b> is not in a goal yet</p><button class="ui-btn ui-btn--primary" data-do="share">Share it out</button>` : `<p class="ui-muted">Every dollar has a goal.</p>`; left(); }
+function left() { const p = $('#left'); if (!p) return; const r = rest(); p.className = r < 0 ? 'is-over' : ''; p.innerHTML = r < 0 ? `<b>${m(-r)} too much</b>` : r ? `<b>${m(r)}</b> left to share` : '<b>All shared out</b>'; $('[data-do=ok]').setAttribute('aria-disabled', !used() || r < 0); }
+const note = b => b.has >= b.goal ? 'Reached' : b.by && !b.ok ? `<span class="late">Due ${b.by}, ${m(r2(b.goal - b.has))} to go</span>` : `${m(r2(b.goal - b.has))} to go${b.by ? `, on track for ${b.by}` : ''}`, bar = b => `<i style="width:${w(b.has + (share && plus[b.id] > 0 ? plus[b.id] : 0), b.goal)}%" class="${share ? 'plus' : ''}"></i><i style="width:${w(b.has, b.goal)}%"></i>`;
+function list() { $('#bk').innerHTML = B.map(b => `<li data-id="${b.id}"><div><div class="hd"><h2>${esc(b.n)}</h2><span><b>${m(b.has)}</b> of ${m(b.goal)}</span></div><div class="bar" role="img" aria-label="${Math.floor(w(b.has, b.goal))}% of the goal">${bar(b)}</div><p class="ui-small ui-muted">${note(b)}</p></div><div class="end">${share ? `<div class="ui-control"><span class="ui-control__affix">+ $</span><input class="ui-input ui-input--num" inputmode="decimal" autocomplete="off" aria-label="Add to ${esc(b.n)}" value="${plus[b.id] || ''}" placeholder="0"></div>` : `<button class="ui-btn" data-mv ${b.has ? '' : 'aria-disabled="true"'} aria-label="Move money out of ${esc(b.n)}">Move money</button>`}</div></li>`).join(''); }
+const draw = () => { strip(); list(); };
+$('#bk').addEventListener('input', e => { const li = e.target.closest('li'), b = B.find(x => x.id == li.dataset.id), v = num(e.target.value); if (e.target.value.trim() && isNaN(v)) e.target.setAttribute('aria-invalid', 'true'); else e.target.removeAttribute('aria-invalid'); plus[b.id] = v > 0 ? v : 0; $('.bar', li).innerHTML = bar(b); left(); });
+$('#bk').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) ok(); if (e.key === 'Escape' && share) stop(); });
+const stop = () => { share = false; plus = {}; draw(); $('[data-do=share]')?.focus(); };
+function ok() { if (rest() < 0) { ui.say('Too much'); return; } if (!used() || $('#bk [aria-invalid]')) return $('#bk [aria-invalid], #bk input').focus(); const was = B.map(b => b.has), f = free, u = used(); B.forEach(b => { b.has = r2(b.has + (plus[b.id] || 0)); }); free = r2(free - u); stop(); $('#bk button')?.focus(); ui.settle($('#bk')); ui.toast(`${m(u)} shared out`, { action: 'Undo', onAction() { B.forEach((b, i) => { b.has = was[i]; }); free = f; draw(); } }); }
+$('#free').onclick = e => { const k = e.target.closest('[data-do]')?.dataset.do; if (k === 'share') { share = true; draw(); $('#bk input').focus(); ui.settle($('#free')); } if (k === 'no') stop(); if (k === 'ok') ok(); };
+$('#bk').onclick = e => { const b = e.target.closest('[data-mv]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; cur = B.find(x => x.id == b.closest('li').dataset.id); $('#mt').textContent = `Move from ${cur.n}`; $('#to').innerHTML = B.filter(x => x !== cur).map(x => `<option value="${x.id}">${esc(x.n)}, ${m(x.has)}</option>`).join('') + '<option value="0">No goal, just savings</option>'; $('#a').value = ''; $('#a-e').dataset.help = `${m(cur.has)} is in it`; wrong($('#a')); ui.open('mv'); };
+$('#a').oninput = e => wrong(e.target);
+$('#f').onsubmit = e => { e.preventDefault(); const a = num($('#a').value), t = B.find(x => x.id == $('#to').value), c = cur; if (!(a > 0)) return wrong($('#a'), 'Write an amount, such as 100'); if (a > c.has) return wrong($('#a'), `Too much. ${m(c.has)} is in it`); const go = s => { c.has = r2(c.has - s * a); if (t) t.has = r2(t.has + s * a); else free = r2(free + s * a); draw(); }; ui.close('mv'); go(1); $(`[data-id="${c.id}"] button`)?.focus(); ui.toast(`${m(a)} moved to ${t ? t.n : 'savings without a goal'}`, { action: 'Undo', onAction: () => go(-1) }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'all-shared-out') { free = 0; B[0].has = 700; } if (s === 'sharing-out' || s === 'too-much') { share = true; plus = s === 'too-much' ? { 1: 400, 2: 300 } : { 1: 300 }; } if (s === 'one-reached') B[2].has = 2400; if (s === 'many') for (const [i, n] of ['Birthday presents', 'Dentist', 'New tyres', 'School camp', 'Winter power bill', 'Concert tickets', 'Vet and pet insurance for both dogs'].entries()) B.push({ id: 10 + i, n, goal: 300 + i * 150, has: 60 + i * 75 }); draw(); });
+</script>
+</body>
+</html>

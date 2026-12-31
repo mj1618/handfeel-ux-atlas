@@ -34,12 +34,12 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Live cursors `live-cursors` | component | 40 | reviewed | `sync-presence` `live-cursor-chat` | 1 of 3 | See the named pointers of others on the same surface |
 | Map marker clustering `map-marker-clustering` | component | 40 | built | `map-parts` | 1 of 1 | Near pins join into a number |
 | Selection action bar `selection-action-bar` | component | 40 | reviewed | `toolbars` | 1 of 2 | Small bar beside what is chosen, with what can be done now |
-| Brand kit page `brand-kit-page` | page | 39 | mapped |  | 0 of 6 | Logos, colours and rules to look up and download |
-| Diagram editor `diagram-editor` | screen | 39 | mapped |  | 0 of 7 | Shapes, lines and words to explain how things connect |
+| Brand kit page `brand-kit-page` | page | 39 | built | `brand-kits` | 2 of 7 | Logos, colours and rules to look up and download |
+| Diagram editor `diagram-editor` | screen | 39 | built | `diagram-editors` | 5 of 8 | Shapes, lines and words to explain how things connect |
 | Voice recorder `voice-recorder` | component | 39 | reviewed | `hold-slide-lock-voice-note` | 0 of 5 | Record, stop, listen and name it |
 | 3D model viewer `3d-model-viewer` | component | 38 | mapped |  | 0 of 4 | Turn, enlarge and open up a model on a page |
 | Asset library panel `asset-library-panel` | component | 38 | mapped |  | 0 of 3 | Search and drag in ready or own material |
-| Brand kit panel `brand-kit-panel` | component | 38 | mapped |  | 0 of 0 | Approved logos, colours and fonts within reach of the canvas |
+| Brand kit panel `brand-kit-panel` | component | 38 | built | `brand-kits` | 3 of 3 | Approved logos, colours and fonts within reach of the canvas |
 | Choropleth map `choropleth-map` | component | 38 | reviewed | `maps` | 1 of 5 | Areas shaded by a value |
 | Filter gallery `filter-gallery` | component | 38 | built | `image-editors` | 1 of 3 | Try looks on small copies of your own picture |
 | Focal point picker `focal-point-picker` | component | 38 | built | `image-editors` | 1 of 3 | Mark what must stay in view at every crop |
@@ -48,7 +48,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Align and distribute `align-and-distribute` | component | 37 | mapped |  | 0 of 4 | Line things up or space them evenly |
 | Clickable picture map `clickable-picture-map` | component | 37 | reviewed | `muscle-recovery-map` | 0 of 3 | A picture whose parts can be pressed |
 | Drawing toolbar with pens `drawing-toolbar-with-pens` | component | 37 | reviewed | `two-finger-hold-pen-eraser` | 0 of 3 | A few pens, a marker and an eraser |
-| Flow chart `flow-chart` | component | 37 | mapped |  | 0 of 4 | Steps and decisions, joined by arrows |
+| Flow chart `flow-chart` | component | 37 | built | `diagram-editors` | 3 of 5 | Steps and decisions, joined by arrows |
 | New document dialog `new-document-dialog` | component | 37 | mapped |  | 0 of 4 | Choose size, unit and background before starting |
 | On-canvas text editing `on-canvas-text-editing` | component | 37 | mapped |  | 0 of 3 | Click and type in the picture itself |
 | Review shot `review-shot` | component | 37 | built | `picture-fields` | 0 of 0 | Look at the photo and keep it or take it again |

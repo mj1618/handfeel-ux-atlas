@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melbourne shop owners: a group page with tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn people: always on a light ground, in the theme's own colours */
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); }
+  .fm { display: block; width: 100%; height: 100%; font-family: var(--font-ui); }
+  .fm .skin { fill: var(--skin); } .fm .shade { fill: color-mix(in oklab, var(--night) 14%, var(--skin)); } .fm .hair { fill: var(--hair); } .fm .shirt { fill: var(--shirt); } .fm .collar { fill: color-mix(in oklab, var(--night) 20%, var(--shirt)); } .fm .ink { fill: var(--night); }
+  .fm .brow, .fm .nose, .fm .smile, .fm .glasses { fill: none; stroke: color-mix(in oklab, var(--night) 78%, var(--skin)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .fm .nose { stroke: color-mix(in oklab, var(--night) 30%, var(--skin)); } .fm .glasses { stroke: var(--night); } .fm .mouth { fill: color-mix(in oklab, var(--bad) 45%, var(--night)); }
+  .fm .sk1 { --skin: oklch(from var(--day) 0.87 0.05 62); } .fm .sk2 { --skin: oklch(from var(--day) 0.8 0.075 60); } .fm .sk3 { --skin: oklch(from var(--day) 0.68 0.1 55); } .fm .sk4 { --skin: oklch(from var(--day) 0.47 0.075 50); }
+  .fm .ht1 { --hair: oklch(from var(--day) 0.24 0.012 50); } .fm .ht2 { --hair: oklch(from var(--day) 0.4 0.07 45); } .fm .ht3 { --hair: oklch(from var(--day) 0.74 0.09 80); } .fm .ht4 { --hair: oklch(from var(--day) 0.72 0.01 80); }
+  .fm .sh1 { --shirt: color-mix(in oklab, var(--c1) 78%, var(--night)); } .fm .sh2 { --shirt: var(--c2); } .fm .sh3 { --shirt: var(--c3); } .fm .sh4 { --shirt: var(--c4); } .fm .sh5 { --shirt: color-mix(in oklab, var(--c5) 82%, var(--night)); } .fm .sh6 { --shirt: color-mix(in oklab, var(--c6) 80%, var(--night)); }
+  .fm .ground { fill: color-mix(in oklab, var(--_c) 22%, var(--day)); } .fm .disc { fill: color-mix(in oklab, var(--_c) 38%, var(--day)); }
+  .fm--1 { --_c: var(--c1); } .fm--2 { --_c: var(--c2); } .fm--3 { --_c: var(--c3); } .fm--4 { --_c: var(--c4); } .fm--5 { --_c: var(--c5); } .fm--6 { --_c: var(--c6); }
+  .pp { display: inline-block; flex: none; width: var(--pp, 40px); height: var(--pp, 40px); border-radius: 50%; overflow: hidden; }
+  body { background: var(--surface); }
+  .cover { height: 200px; overflow: hidden; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--sp-6) var(--sp-16); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) 0 var(--sp-4); } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; } .head p { margin: 4px 0 0; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); padding-top: var(--sp-6); } .two aside h2, .sub { margin: 0 0 var(--sp-2); font-size: var(--fs-14); font-weight: 600; } .two aside > * + h2 { margin-top: var(--sp-6); } .two p { margin: 0; }
+  .people { margin: 0; padding: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--line); } .people .ui-two { flex: 1; } aside .people li { border: 0; min-height: 44px; }
+  .write { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-6); } .write .ui-row { justify-content: flex-end; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-5) 0; border-top: 1px solid var(--line); } .post:first-child { border-top: 0; padding-top: 0; } .post header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 40px; } .post > div { min-width: 0; } .post .txt { margin: 2px 0 var(--sp-2); font-size: 15px; line-height: 23px; } .post .acts { display: flex; gap: 4px; margin-left: -10px; } .post .acts [aria-pressed="true"] { color: var(--accent); }
+  .rep { display: grid; gap: 10px; margin: 0 0 var(--sp-2); padding: 0; list-style: none; } .rep li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; } .rep b { font-weight: 600; } .rep:empty { display: none; }
+  .ans { display: flex; gap: 8px; align-items: center; } .ans[hidden] { display: none; } .ans .ui-input { flex: 1; min-width: 0; }
+  .ev { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .ev time { text-align: center; line-height: 1.2; } .ev time b { display: block; font-size: 24px; } .ev h3 { margin: 0; font-size: var(--fs-16); }
+  .narrow { max-width: 680px; padding-top: var(--sp-6); } .rules { margin: 0; padding-left: 20px; } .rules li { padding: 4px 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two aside { display: none; } }
+  @media (max-width: 639px) { .cover { height: 132px; } .wrap { padding-inline: 16px; } .head { padding-top: var(--sp-4); } .head .ui-btn { flex: 1; } .ev { grid-template-columns: 44px minmax(0, 1fr); } .ev .ui-btn { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<div class="cover" id="cover"></div>
+<main class="wrap">
+  <div class="head"><div><h1>Melbourne shop owners</h1><p class="ui-muted">Public group, <span id="count">1,248 members</span></p></div><span id="join"></span></div>
+  <div class="ui-tabs" role="tablist" aria-label="Group" id="tabs"><button class="ui-tab" role="tab" aria-controls="t-talk" data-value="talk">Posts</button><button class="ui-tab" role="tab" aria-controls="t-ev" data-value="ev">Events</button><button class="ui-tab" role="tab" aria-controls="t-mem" data-value="mem">Members</button><button class="ui-tab" role="tab" aria-controls="t-about" data-value="about">About</button></div>
+  <section id="t-talk"><div class="two"><div>
+    <form class="write" id="write" hidden><label class="ui-sr" for="new">Write to the group</label><textarea class="ui-textarea" id="new" rows="2" placeholder="Ask or tell the group something"></textarea><div class="ui-row" id="write-row" hidden><button class="ui-btn ui-btn--primary">Post to 1,249 members</button></div></form>
+    <div id="posts"></div><div class="ui-empty" id="quiet" hidden><i data-ui-art="chat"></i><h3>Nobody has written yet</h3><p>Say who you are and what you sell. The other members are told about the first post.</p></div></div>
+    <aside><h2>People you follow</h2><ul class="people" id="known"></ul><h2>Next event</h2><p>Coffee for shop owners</p><p class="ui-small ui-muted">Tuesday 5 January, 8:00 am</p><button class="ui-link" data-go="ev" style="padding:6px 0">See event</button></aside></div></section>
+  <section id="t-ev" class="narrow" hidden><div id="events"></div></section>
+  <section id="t-mem" class="narrow" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="who" aria-label="Search members" placeholder="Name or shop"></div><div id="members"></div></section>
+  <section id="t-about" class="narrow" hidden><p style="margin:0;font-size:15px;line-height:24px">Rents, suppliers and who to call. For anybody who runs a shop in greater Melbourne, with a door on the street or only online. We meet on the first Tuesday of the month.</p><h2 class="sub" style="margin-top:24px">Rules</h2><ol class="rules"><li>Say which shop you run.</li><li>Offers only on Fridays, in the offers post.</li><li>No names of customers or staff.</li></ol><h2 class="sub" style="margin-top:24px">Good to know</h2><dl class="ui-dl ui-dl--start"><dt>Who can read</dt><dd>Everybody</dd><dt>Who can write</dt><dd>Members</dd><dt>Started</dt><dd>March 2021</dd><dt>Organisers</dt><dd>Samira Haddad, Jun Park</dd></dl></section>
+</main>
+<div class="ui-menu" id="m" popover><div class="ui-menu__label">Tell me about</div><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Every post</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Answers to me and events</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Nothing</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" id="leave"><i data-ui-icon="logout"></i><span>Leave group</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="first" aria-labelledby="first-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="first-t">Join to answer</h2></div><div class="ui-dialog__body"><p>Everybody can read this group. Members can write in it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="join">Join and answer</button></div></dialog>
+<script>
+/* People, drawn. Look: skin 1-4, hair, hair colour 1-4, shirt 1-6. */
+const PEOPLE = {
+  hannah: ['Hannah Cole', 'Cole Homewares, Brunswick', { skin: 1, hair: 'bob', tone: 2, shirt: 6 }], priya: ['Priya Raghunathan', 'Pell and Rowe', { skin: 3, hair: 'long', tone: 1, shirt: 5 }],
+  malik: ['Malik Osei', 'Okafor and Daughters', { skin: 4, hair: 'short', tone: 1, shirt: 1, beard: true }], rosa: ['Rosa Lindqvist', 'Lindqvist Studio', { skin: 1, hair: 'bun', tone: 3, shirt: 2 }],
+  daniel: ['Daniel Moreau', 'Moreau Bakery', { skin: 2, hair: 'short', tone: 2, shirt: 3, glasses: true }], imogen: ['Imogen Kerr', 'Harrow Street', { skin: 2, hair: 'curls', tone: 1, shirt: 4 }],
+  wei: ['Wei Tan', 'Tan Stationery', { skin: 2, hair: 'side', tone: 1, shirt: 6, glasses: true }], samira: ['Samira Haddad', 'Haddad Spice Shop', { skin: 3, hair: 'bob', tone: 1, shirt: 2 }],
+  tom: ['Tom Whitlock', 'Whitlock Cycles', { skin: 1, hair: 'side', tone: 3, shirt: 1 }], grace: ['Grace Nguyen', 'Nguyen Florist', { skin: 2, hair: 'long', tone: 1, shirt: 4 }],
+  luca: ['Luca Ferrari', 'Ferrari Shoe Repairs', { skin: 2, hair: 'short', tone: 1, shirt: 5, beard: true }], aroha: ['Aroha Ngata', 'Harbour Bookshop', { skin: 3, hair: 'curls', tone: 1, shirt: 3 }],
+  ailsa: ['Ailsa McKinnon', 'McKinnon Wool', { skin: 1, hair: 'long', tone: 2, shirt: 1 }], ben: ['Ben Adeyemi', 'Adeyemi Tailoring', { skin: 4, hair: 'short', tone: 1, shirt: 4, glasses: true }],
+  elena: ['Elena Petrova', 'Petrova Ceramics', { skin: 1, hair: 'bun', tone: 4, shirt: 3, glasses: true }], jun: ['Jun Park', 'Park Street Coffee', { skin: 2, hair: 'side', tone: 1, shirt: 2 }],
+  max: ['Maximiliana Konstantinopoulou-Whitfield', 'The Little Corner Shop for Prints and Frames', { skin: 2, hair: 'curls', tone: 2, shirt: 5 }], zola: ['Zola Mbeki', 'Mbeki Hair and Beauty', { skin: 4, hair: 'bun', tone: 1, shirt: 6 }]
+};
+const HAIR = {
+  long: ['M112 214C96 96 142 66 200 66S304 96 288 214C292 276 300 312 306 350H94C100 312 108 276 112 214Z', 'M122 196C120 120 150 90 204 90C254 92 282 124 278 196C262 176 238 150 214 128C194 156 156 178 122 196Z'],
+  short: ['', 'M122 194C112 112 146 78 200 78S288 112 278 194C274 170 268 150 256 138C222 150 178 150 144 138C132 150 126 170 122 194Z'],
+  bun: ['M200 24a36 32 0 1 1 0 64a36 32 0 1 1 0-64Z', 'M121 200C112 112 148 80 200 80S288 112 279 200C268 158 246 134 200 132C154 134 132 158 121 200Z'],
+  bob: ['M108 262C92 110 138 68 200 68S308 110 292 262C288 284 262 288 252 272H148C138 288 112 284 108 262Z', 'M121 206C116 126 150 92 210 92C256 94 284 126 279 206C268 176 252 160 236 142C204 160 150 160 134 166C126 178 122 190 121 206Z'],
+  curls: ['M200 48c26-14 54 0 60 22c28 2 44 28 34 52c18 18 16 46-2 58c4 26-16 44-36 40H144c-20 4-40-14-36-40c-18-12-20-40-2-58c-10-24 6-50 34-52c6-22 34-36 60-22Z', 'M122 196c-4-18 2-30 12-38c-2-20 14-34 32-30c10-16 36-18 48-4c20-8 40 4 42 24c14 8 22 26 22 48c-8-14-18-22-32-24c-34 6-68 6-92-2c-14 4-26 12-32 26Z'],
+  side: ['', 'M121 192C108 116 142 76 206 76C262 76 292 116 279 192C276 172 270 158 262 148C222 152 178 142 160 118C150 140 130 160 121 192Z']
+};
+function person(i, mouth = 0, shut = false) {
+  const l = PEOPLE[i][2], [back, front] = HAIR[l.hair];
+  return `<g class="sk${l.skin} ht${l.tone} sh${l.shirt}">${back ? `<path class="hair" d="${back}"/>` : ''}
+<path class="shirt" d="M16 520C16 408 78 372 152 354L200 376L248 354C322 372 384 408 384 520Z"/><path class="skin" d="M166 272H234V350C234 372 166 372 166 350Z"/><path class="shade" d="M166 300C184 316 216 316 234 300V318C216 334 184 334 166 318Z"/>
+<path class="collar" d="M150 352L166 342C172 372 228 372 234 342L250 352C240 398 160 398 150 352Z"/>
+<circle class="skin" cx="121" cy="212" r="15"/><circle class="skin" cx="279" cy="212" r="15"/><path class="skin" d="M122 190C122 116 152 92 200 92S278 116 278 190C278 262 244 302 200 302S122 262 122 190Z"/>
+${l.beard ? '<path class="hair" d="M122 204C130 226 146 236 166 234C184 228 216 228 234 234C254 236 270 226 278 204C280 268 246 312 200 312S120 268 122 204Z"/>' : ''}
+<path class="brow" d="M154 176q14-9 30-2M216 174q16-7 30 2"/>${shut ? '<path class="brow" d="M160 200q9 5 18 0M222 200q9 5 18 0"/>' : '<circle class="ink" cx="169" cy="199" r="6"/><circle class="ink" cx="231" cy="199" r="6"/>'}
+<path class="nose" d="M201 204c4 12 8 20 2 24h-8"/>${mouth ? `<ellipse class="mouth" cx="200" cy="256" rx="${mouth === 2 ? 13 : 18}" ry="${mouth === 2 ? 11 : 6}"/>` : '<path class="smile" d="M178 253q22 15 44 0"/>'}
+<path class="hair" d="${front}"/>${l.glasses ? '<path class="glasses" d="M144 188h48v16a24 20 0 0 1-48 0ZM208 188h48v16a24 20 0 0 1-48 0ZM192 194q8-5 16 0"/>' : ''}</g>`;
+}
+const tint = (k) => 1 + Object.keys(PEOPLE).indexOf(k) % 6;
+const face = (k, size = 40) => `<span class="pp" style="--pp:${size}px"><svg class="fm fm--${tint(k)}" viewBox="40 34 320 320" aria-hidden="true"><rect class="ground" width="400" height="400"/>${person(k)}</svg></span>`;
+/* A picture of the people in a group: heads and shoulders side by side */
+const crowd = (keys, c, w = 640, h = 240) => { const s = h / 440, step = Math.min(w / (keys.length + .35), 400 * s * .95), x0 = (w - step * (keys.length - 1)) / 2; return `<svg class="fm fm--${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect class="ground" x="-600" width="${w + 1200}" height="${h}"/><circle class="disc" cx="${w * .5}" cy="${h * 1.05}" r="${h * .92}"/>${keys.map((k, i) => `<g transform="translate(${(x0 + i * step - 200 * s).toFixed(1)} ${(h * .06 + (i % 2) * h * .05).toFixed(1)}) scale(${s.toFixed(3)})">${person(k)}</g>`).join('')}</svg>`; };
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], esc = (t) => ui.escape(t), num = (n) => n.toLocaleString('en-AU');
+const nm = (k) => PEOPLE[k][0], first = (k) => nm(k).split(' ')[0];
+let member = false, fresh = false, newborn = false, after = null;
+const COUNT = 1248;
+const POSTS = [
+  { by: 'samira', when: 'Pinned, 21 December', role: 'Organiser', txt: 'We meet for coffee on Tuesday 5 January at 8 am, at Park Street Coffee. Bring one question about the new year.', likes: 42, rep: [['jun', 'We open at 7:30 for you.'], ['grace', 'I bring flowers for the table.']] },
+  { by: 'grace', when: '2 hours ago', txt: 'Who has a good shopfitter in the north? Ours has retired, and I need a counter by March.', likes: 6, rep: [['malik', 'Ask Whitlock Cycles who did theirs. Very tidy, and on time.'], ['tom', 'Happy to pass on the number, write to me.'], ['priya', 'We waited five weeks, so book now.']] },
+  { by: 'luca', when: 'Yesterday', txt: 'Parking on Sydney Road is 30 minutes from 11 January, not an hour. I have put a sign on the door for people who bring shoes.', likes: 31, rep: [['daniel', 'Thank you. The council letter was impossible to read.']] }
+];
+const MEM = [['Organisers', ['samira', 'jun']], ['People you follow', ['priya', 'malik', 'grace']], ['Newest', ['max', 'ben', 'ailsa', 'luca', 'tom', 'zola', 'aroha']]];
+const follows = new Set(['priya', 'malik', 'grace']);
+const EV = [['5', 'Jan', 'Coffee for shop owners', 'Tuesday, 8:00 am, Park Street Coffee', 23], ['19', 'Jan', 'Look round the Brunswick packing room', 'Tuesday, 6:00 pm, Okafor and Daughters', 11]].map((e) => ({ e, going: false }));
+const post = (p, i) => `<article class="post" data-i="${i}">${face(p.by, 40)}<div><header><b>${nm(p.by)}</b>${p.role ? `<span class="ui-badge">${p.role}</span>` : ''}<span class="ui-small ui-muted">${p.when}</span></header><p class="txt">${esc(p.txt)}</p>
+  <ul class="rep">${p.rep.slice(p.all ? 0 : -1).map(([k, t]) => `<li>${face(k, 28)}<span><b>${first(k)}</b> ${esc(t)}</span></li>`).join('')}</ul>
+  <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-like aria-pressed="${!!p.mine}"><i data-ui-icon="thumb-up sm"></i><span>${p.likes || 'Like'}</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-reply>Answer</button>${p.rep.length > 1 && !p.all ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-all>All ${p.rep.length} answers</button>` : ''}</div>
+  <form class="ans" hidden><input class="ui-input" aria-label="Answer ${first(p.by)}" placeholder="Answer ${first(p.by)}"><button class="ui-btn">Send</button></form></div></article>`;
+const redraw = (i) => { $(`[data-i="${i}"]`).outerHTML = post(POSTS[i], i); };
+const drawPosts = () => { $('#posts').innerHTML = fresh ? '' : POSTS.map(post).join(''); $('#quiet').hidden = !(fresh && !POSTS.some((p) => p.by === 'hannah')); };
+const fbtn = (k) => k === 'hannah' ? '<span class="ui-small ui-muted">You</span>' : `<button class="ui-btn ui-btn--sm" data-f="${k}" aria-pressed="${follows.has(k)}" aria-label="${follows.has(k) ? 'Following' : 'Follow'} ${esc(nm(k))}">${follows.has(k) ? 'Following' : 'Follow'}</button>`;
+const row = (k, btn = true) => `<li>${face(k, 36)}<span class="ui-two"><span>${ui.mark(nm(k), btn ? $('#who').value : '')}</span><small>${esc(PEOPLE[k][1])}</small></span>${btn ? fbtn(k) : ''}</li>`;
+function drawMem() { const q = $('#who').value, n = COUNT + member; let any = 0; const list = MEM.map(([t, ks]) => [t, (t === 'Newest' && member ? ['hannah', ...ks] : ks).filter((k) => ui.matches(nm(k) + ' ' + PEOPLE[k][1], q))]).filter((g) => g[1].length); any = list.length; $('#members').innerHTML = any ? list.map(([t, ks]) => `<h2 class="sub" style="margin:20px 0 0">${t}</h2><ul class="people">${ks.map((k) => row(k)).join('')}</ul>`).join('') + (q || newborn ? '' : `<p class="ui-small ui-muted" style="margin:16px 0">${num(n - 12 - member)} more members. Search to find somebody.</p>`) : `<p class="ui-muted" style="margin:24px 0">Nobody in this group matches “${esc(q)}”.</p>`; }
+const drawEv = () => { $('#events').innerHTML = EV.map(({ e, going }, i) => `<article class="ev"><time><b class="ui-num">${e[0]}</b>${e[1]}</time><div class="ui-two ui-two--wrap"><h3>${e[2]}</h3><small>${e[3]}</small><small>${e[4] + going} going</small></div><button class="ui-btn ui-btn--toggle" data-go-ev="${i}" aria-pressed="${going}">${going ? 'Going' : 'I am going'}</button></article>`).join(''); };
+function set(on) { const had = $('#join').contains(document.activeElement); member = on; $('#join').innerHTML = on ? '<button class="ui-btn ui-btn--lg" data-ui-menu="m" data-ui-align="end"><i data-ui-icon="check sm"></i>Joined<i data-ui-icon="chevron-down sm"></i></button>' : '<button class="ui-btn ui-btn--lg ui-btn--primary" id="do-join">Join group</button>'; $('#join').style.display = 'contents'; $('#count').textContent = `${num((newborn ? 1 : COUNT) + on)} members`; $('#write').hidden = !on; if (had) $('#join button').focus(); drawMem(); }
+function join() { set(true); ui.toast('You are in. Posts from this group now show on your home page.', { kind: 'good', action: 'Undo', onAction: () => set(false) }); }
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return; const art = t.closest('.post'), i = art && +art.dataset.i, p = art && POSTS[i];
+  if (t.id === 'do-join') join();
+  else if (t.id === 'leave') { ui.hide($('#m')); set(false); ui.toast('You left the group. Your posts stay.', { action: 'Undo', onAction: () => set(true) }); }
+  else if (t.role === 'menuitemradio' || t.getAttribute('role') === 'menuitemradio') { $$('#m [role=menuitemradio]').forEach((x) => x.setAttribute('aria-checked', x === t)); ui.hide($('#m')); ui.toast(`You are told about: ${t.textContent.trim().toLowerCase()}`); }
+  else if ('like' in t.dataset) { p.mine = !p.mine; p.likes += p.mine ? 1 : -1; t.setAttribute('aria-pressed', p.mine); $('span', t).textContent = p.likes || 'Like'; }
+  else if ('all' in t.dataset) { p.all = true; redraw(i); $(`[data-i="${i}"] [data-reply]`).focus(); }
+  else if ('reply' in t.dataset) { if (!member) { after = i; ui.open('first'); } else { const f = $('.ans', art); f.hidden = false; $('input', f).focus(); } }
+  else if (t.dataset.f) { const k = t.dataset.f; follows.has(k) ? follows.delete(k) : follows.add(k); t.outerHTML = fbtn(k); $(`[data-f="${k}"]`).focus(); }
+  else if (t.dataset.goEv) { const n = +t.dataset.goEv; EV[n].going = !EV[n].going; drawEv(); $(`[data-go-ev="${n}"]`).focus(); }
+  else if (t.dataset.go) { const tab = $(`#tabs [data-value="${t.dataset.go}"]`); tab.click(); tab.focus(); }
+});
+$('#first').addEventListener('close', () => { if ($('#first').returnValue === 'join') { join(); const f = $(`[data-i="${after}"] .ans`); f.hidden = false; setTimeout(() => $('input', f).focus()); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'write') { const t = $('#new').value.trim(); if (!t) return $('#new').focus(); const add = { by: 'hannah', when: 'Just now', txt: t, likes: 0, rep: [] }; if (fresh) POSTS.length = 0, fresh = false; POSTS.splice(POSTS[0]?.role ? 1 : 0, 0, add); $('#new').value = ''; $('#write-row').hidden = true; drawPosts(); ui.toast('Posted', { action: 'Undo', onAction: () => { POSTS.splice(POSTS.indexOf(add), 1); $('#new').value = t; $('#write-row').hidden = false; drawPosts(); } }); } else if (e.target.matches('.ans')) { const inp = $('input', e.target), t = inp.value.trim(), i = +e.target.closest('.post').dataset.i; if (!t) return inp.focus(); POSTS[i].rep.push(['hannah', t]); POSTS[i].all = true; redraw(i); $(`[data-i="${i}"] [data-reply]`).focus(); ui.say('Answer sent'); } });
+$('#new').oninput = () => { $('#write-row').hidden = !$('#new').value.trim(); };
+$('#who').oninput = drawMem;
+$('#cover').innerHTML = crowd(['daniel', 'priya', 'samira', 'malik', 'grace', 'jun', 'luca'], 1, 1280, 220);
+$('#known').innerHTML = ['priya', 'malik', 'grace'].map((k) => row(k, false)).join('');
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'member') set(true);
+  if (ui.state === 'members-tab') $('#tabs [data-value=mem]').click();
+  if (ui.state === 'new-group') { fresh = newborn = true; MEM.splice(0, 9, ['Organiser', ['samira']], ['Newest', []]); EV.length = 0; $('#events').innerHTML = '<p class="ui-muted" style="margin:0">No events yet. Organisers can plan one.</p>'; $('#cover').innerHTML = crowd(['samira'], 1, 1280, 220); set(true); drawPosts(); $('.two aside').hidden = true; $('#write button').textContent = 'Post to the group'; }
+}));
+set(false); drawPosts(); drawEv();
+</script>
+</body>
+</html>

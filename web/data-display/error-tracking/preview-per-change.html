@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview for each change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 20px; } h1 { font-size: var(--fs-20); line-height: 28px; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; } .ls .ui-list__row { width: 100%; } .ls .ui-two > span { white-space: normal; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; } .bar > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .br { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); } .ad { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .ad span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .vp { display: grid; min-height: 430px; padding: 20px; justify-items: center; align-items: start; }
+  .site { width: 100%; max-width: 620px; padding: 28px 32px; border-radius: var(--r-md); background: var(--surface); display: grid; gap: 18px; container-type: inline-size; } .site.ph { max-width: 300px; padding: 20px 16px; } .site h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .way { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } @container (max-width: 340px) { .way { grid-template-columns: 1fr; } } .way > div { padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .way .on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; font-variant-numeric: tabular-nums; } .sum b { padding-top: 8px; border-top: 1px solid var(--line); } .pay { padding: 12px; border-radius: var(--r-md); background: var(--text); color: var(--surface); text-align: center; font-weight: var(--fw-medium); } .new { border-radius: 3px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, var(--surface)); background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .pick { display: none; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ls { display: none; } .pick { display: block; } .vp { padding: 12px; min-height: 0; } .site { padding: 20px 16px; } .only-wide { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <h1>Changes to look at</h1>
+  <div class="wrap">
+    <nav class="ls" aria-label="Changes"><ul class="ui-list ui-card" id="ls"></ul></nav>
+    <section>
+      <div class="ui-field pick" style="margin-bottom:16px"><label class="ui-label" for="sel">Change</label><span class="ui-select"><select id="sel"></select></span></div>
+      <div class="bar"><div><span class="ui-segment" role="group" aria-label="Show" id="ab"><button aria-pressed="true" data-value="new">With the change</button><button aria-pressed="false" data-value="old">Live now</button></span><span class="ui-segment only-wide" role="group" aria-label="Width" id="wd"><button aria-pressed="true" data-value="wide">Computer</button><button aria-pressed="false" data-value="ph">Phone</button></span></div><button class="ui-btn" id="link"><i data-ui-icon="link"></i>Copy preview link</button></div>
+      <div id="out"></div>
+      <div class="act" id="act"></div>
+    </section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What should change?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="say">Note to <span id="to"></span></label><textarea class="ui-textarea" id="say" autofocus aria-describedby="say-h"></textarea><p class="ui-help" id="say-h">The preview you are looking at is linked to it.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Send note</button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const base = () => [
+    { id: 612, m: 'Pick-up orders cost nothing to deliver', by: 'Malik Osei', t: '10:16 am', s: 'ready', u: 'pick-up-free' }, { id: 609, m: 'Bigger pay button with the amount on it', by: 'Priya Raghunathan', t: '9:55 am', s: 'ready', u: 'pay-button' }, { id: 611, m: 'Choose a delivery day', by: 'Tom Whitfield', t: '10:18 am', s: 'building', u: 'delivery-day' }, { id: 604, m: 'Show stock for each shop', by: 'Imogen Kerr', t: '23 Dec', s: 'failed', u: 'shop-stock' }];
+  let D, at = 0, ab = 'new', wd = 'wide', timer = 0, sent;
+  const word = (x) => x.ok ? 'Approved' : x.note ? 'Sent back' : { ready: 'To look at', building: 'Building', failed: 'Did not build', gone: 'Preview switched off' }[x.s];
+  const site = (x) => { const n = ab === 'new', free = n && x.id === 612, big = n && x.id === 609, day = n && x.id === 611;
+    return `<div class="site${wd === 'ph' ? ' ph' : ''}"><h3>Checkout</h3><div class="way"><div>Delivery<small>2 to 4 days</small></div><div class="on">Pick up in shop<small>Fitzroy, from 2 pm</small></div></div>${day ? '<div class="new">Delivery day: Wed 30 Dec, 9 am to 1 pm</div>' : ''}<div class="sum"><span>3 items</span><span>$86.40</span><span${free ? ' class="new"' : ''}>${free ? 'Pick up' : 'Delivery'}</span><span${free ? ' class="new"' : ''}>${free ? 'Free' : 'Unknown'}</span><b>Total</b><b>${free ? '$86.40' : big ? '$86.40' : 'Unknown'}</b></div><div class="pay"${big ? ' style="padding:18px;font-size:var(--fs-16);outline:4px solid color-mix(in oklab, var(--accent) 35%, var(--surface));outline-offset:2px"' : ''}>${big ? 'Pay $86.40' : 'Pay'}</div></div>`; };
+  function draw() {
+    const x = D[at], old = ab === 'old', show = old || x.s === 'ready';
+    $('ls').innerHTML = D.map((c, i) => `<li><button class="ui-list__row" data-i="${i}"${i === at ? ' aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${c.m}</span><small>${c.by.split(' ')[0]}, ${c.t}. ${c.s === 'failed' ? '<b style="color:var(--bad)">' + word(c) + '</b>' : word(c)}</small></span></button></li>`).join('');
+    $('sel').innerHTML = D.map((c, i) => `<option value="${i}"${i === at ? ' selected' : ''}>${c.m} (${word(c).toLowerCase()})</option>`).join('');
+    for (const [id, v] of [['ab', ab], ['wd', wd]]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+    const none = { building: `<div class="ui-empty" style="align-self:center"><span class="ui-spinner" role="img" aria-label="Building"></span><h3>Building, about 1 minute left</h3><p>The page opens here by itself.</p></div>`, failed: `<div class="ui-empty" style="align-self:center"><h3>There is no preview: it did not build</h3><p>A test failed: stock is never below 0. Imogen Kerr was told.</p><div class="ui-empty__actions"><button class="ui-btn" data-do="build">Build again</button></div></div>`, gone: `<div class="ui-empty" style="align-self:center"><h3>This preview was switched off</h3><p>Nobody opened it for 14 days. The change itself is safe.</p><div class="ui-empty__actions"><button class="ui-btn" data-do="build">Switch it on again</button></div></div>` };
+    $('out').innerHTML = `<div class="br"><div class="ad"><span>${old ? 'harrowstreet.example/checkout' : x.u + '<wbr>.preview<wbr>.harrowstreet.example<wbr>/checkout'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="tab">Open in a tab</button></div><div class="vp">${show ? site(x) : none[x.s]}</div></div>`;
+    $('link').setAttribute('aria-disabled', x.s !== 'ready');
+    $('act').innerHTML = x.ok ? `<span class="ui-btn ui-btn--done">${ui.icon('check')}Approved by you</span><button class="ui-btn ui-btn--ghost" data-do="undo">Take it back</button>` : x.note ? `<p><b>Sent back to ${x.by}.</b> ${ui.escape(x.note)}</p>` : x.s === 'ready' ? '<button class="ui-btn ui-btn--primary" data-do="ok">Approve</button><button class="ui-btn" data-do="no">Ask for a change</button>' : '';
+  }
+  const pick = (i) => { at = +i; ab = 'new'; draw(); };
+  $('ls').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { pick(b.dataset.i); $('ls').querySelector(`[data-i="${at}"]`).focus(); } }; $('sel').onchange = () => pick($('sel').value);
+  $('ab').addEventListener('ui:change', (e) => { ab = e.detail.value; draw(); }); $('wd').addEventListener('ui:change', (e) => { wd = e.detail.value; draw(); });
+  $('link').onclick = async () => { if (D[at].s !== 'ready') return; try { await navigator.clipboard.writeText(`https://${D[at].u}.preview.harrowstreet.example/checkout`); } catch {} ui.toast('Link copied. It works for anybody in your company'); };
+  document.querySelector('.wrap').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do, x = D[at]; if (!d) return;
+    if (d === 'ok') { x.ok = 1; draw(); $('act').querySelector('button').focus(); ui.say('Approved'); } if (d === 'undo') { x.ok = 0; draw(); $('act').querySelector('button').focus(); } if (d === 'no') { $('to').textContent = x.by; $('say').value = ''; sent = x; ui.open('no'); } if (d === 'tab') ui.toast('Opens the page in a new tab');
+    if (d === 'build') { x.s = 'building'; draw(); clearTimeout(timer); timer = setTimeout(() => { x.s = 'ready'; draw(); ui.toast('The preview is ready', { kind: 'good' }); }, 2500); } });
+  $('no').addEventListener('close', () => { if ($('no').returnValue === 'go') { sent.note = $('say').value.trim() || 'Please have another look.'; draw(); ui.toast(`${sent.by} was told`); } });
+  document.addEventListener('ui:state', () => { D = base(); ab = 'new'; wd = 'wide'; at = { building: 2, 'did-not-build': 3 }[ui.state] || 0; if (ui.state === 'switched-off') D[0].s = 'gone'; draw(); });
+</script>
+</body>
+</html>

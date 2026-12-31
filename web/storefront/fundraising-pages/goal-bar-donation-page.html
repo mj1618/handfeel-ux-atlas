@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraiser page with a goal bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h1, h2, h3, ul, ol, dl, dd, figure, fieldset { margin: 0; } p { text-wrap: pretty; } ul.r, ol.r { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--sp-8); } .muted { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 19px; } .st { font-weight: var(--fw-strong); } .n { font-variant-numeric: tabular-nums; }
+  h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .g { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .g > * { min-width: 0; } .g1 { gap: var(--sp-1); } .g2 { gap: var(--sp-2); } .g3 { gap: var(--sp-3); } .g5 { gap: var(--sp-5); } .g6 { gap: var(--sp-6); } .g8 { gap: var(--sp-8); } .g10 { gap: var(--sp-10); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .art { display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--k) 9%, var(--surface-2)); } .art .m { fill: color-mix(in oklab, var(--k) 68%, var(--surface)); } .art .d { fill: color-mix(in oklab, var(--k) 58%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .art .w { fill: var(--surface); } .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 58%, var(--text)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--k) 68%, var(--surface)); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .big { font-size: var(--fs-32); line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  :is(.big, .huge) + .muted { margin-left: 2px; }
+  .pick { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); min-width: 0; } .pick > input { appearance: none; position: absolute; inset: -1px; margin: 0; border-radius: inherit; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick > input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .amts { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-2); } .amts .pick { place-items: center; align-content: center; text-align: center; padding: 10px 4px; }
+  .rows > li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .rows > li:first-child { border-top: 0; }
+  .ok { display: grid; gap: var(--sp-1); padding: var(--sp-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 10%, var(--surface)); }
+  @media (max-width: 859px) { .wrap { padding-inline: var(--sp-4); } h1 { font-size: 26px; line-height: 33px; } }
+  .top { border-bottom: 1px solid var(--line); } .top a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; }
+  .col { max-width: 744px; padding-block: var(--sp-10) var(--sp-16); } .pic { aspect-ratio: 2/1; border-radius: var(--r-lg); overflow: hidden; } .story { font-size: var(--fs-16); line-height: 26px; } .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); }
+  .huge { font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .act { display: flex; gap: var(--sp-2); } .act .ui-btn--primary { min-width: 220px; } #amt { font-size: var(--fs-24); font-weight: var(--fw-strong); }
+  .bar { display: none; }
+  @media (max-width: 859px) { .col { padding-top: var(--sp-6); } .act .ui-btn--primary { flex: 1; min-width: 0; } .bar { position: sticky; bottom: 0; z-index: 5; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .bar:not([hidden]) { display: block; } html { --bar-bottom: 76px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--strong)"/><path d="M6 17.500 10.500 12l3.500 3 6-7" fill="none" stroke="var(--on-strong)" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Port Ellery Projects</span></a></div></header>
+<main class="wrap col g g8">
+  <section class="g g5"><h1>A second oven for the community bakery</h1>
+    <div class="g g3"><p><span class="huge" id="sum"></span> <span class="muted n" id="of"></span></p><progress class="ui-progress ui-progress--thick" id="pr" max="40000" aria-label="Raised so far"></progress><p class="muted n" id="facts"></p></div>
+    <div id="note" class="ok" tabindex="-1" hidden></div>
+    <div class="act" id="act"><button class="ui-btn ui-btn--primary ui-btn--xl" id="give">Donate</button><button class="ui-btn ui-btn--xl" id="share" data-ui-copy="https://projects.example/bakery-oven"><i data-ui-icon="link"></i>Copy link</button></div>
+  </section>
+  <figure class="pic"><svg class="art" style="--k:var(--c2)" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing: a brick oven, with loaves on shelves and on a table"><rect class="l" x="0" y="256" width="640" height="64"/><path class="m" d="M330 256V120a100 100 0 0 1 200 0v136Z"/><path class="d" d="M366 220v-84a64 64 0 0 1 128 0v84Z"/><path class="l" d="M384 208q46-34 92 0Z"/><rect class="d" x="350" y="220" width="160" height="12" rx="6"/><rect class="m" x="412" y="0" width="36" height="30"/><rect class="w" x="60" y="66" width="220" height="10" rx="5"/><rect class="w" x="60" y="140" width="220" height="10" rx="5"/><path class="m" d="M76 66q4-32 34-32t34 32ZM156 66q4-26 30-26t30 26Z"/><path class="m" d="M96 140q4-30 32-30t32 30ZM184 140q4-32 36-32t36 32Z"/><rect class="d" x="40" y="216" width="262" height="14" rx="7"/><path class="d" d="M64 230h14v46H64zM262 230h14v46h-14z"/><path class="m" d="M74 216q6-38 48-38t48 38ZM184 216q5-32 42-32t42 32Z"/><path class="s" style="stroke-width:4" d="M106 188l8 14M126 184l8 16M212 194l7 12M230 192l7 12"/><path class="t" style="stroke-width:9" d="M592 250 566 92"/><path class="d" d="M548 34h34l6 62h-34z"/></svg></figure>
+  <div class="story g"><p>Our oven is 31 years old and stops about twice a month. On those days the trainees go home and the shelves stay empty.</p><p>A second one bakes 240 loaves a day instead of 90, and makes room for six more trainees each year.</p><p class="sm muted">Raised by Dana Whitlock for Harbour Community Bakery. The money goes straight to the bakery.</p></div>
+  <section class="g g2"><h2 class="h2">Latest donations</h2><ul class="r rows" id="list"></ul><div><button class="ui-btn" id="more">Show more</button></div></section>
+</main>
+<div class="bar" id="bar" hidden><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="give2">Donate</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your donation</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="form" novalidate style="display:contents"><div class="ui-dialog__body g g5">
+    <div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" autofocus aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="nm">Your name</label><input class="ui-input" id="nm" aria-describedby="nm-e" autocomplete="name" value="Imogen Kerr"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="anon"><span>Do not show my name</span></label>
+    <div class="ui-field"><label class="ui-label" for="msg">A few words <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="msg" aria-describedby="msg-e" maxlength="90"><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <p class="sm muted">Card ending 4471, taken today. The bakery keeps it even if the goal is not reached.</p></div>
+    <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="yes">Donate</button></div></form></dialog>
+<script>
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], esc = ui.escape;
+  const m = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  const num = (t) => { const v = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
+  const err = (id, text) => { const i = document.getElementById(id), e = document.getElementById(id + '-e'); i.setAttribute('aria-invalid', text ? 'true' : 'false'); e.hidden = !text; e.lastElementChild.textContent = text || ''; return !text; };
+  document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true' && document.getElementById(e.target.id + '-e')) err(e.target.id, ''); });
+  const okName = (id, text) => err(id, document.getElementById(id).value.trim() ? '' : text);
+  const okMail = (id) => err(id, /^\S+@\S+\.\S+$/.test(document.getElementById(id).value.trim()) ? '' : 'Write the whole address, such as ana@home.example');
+  const G = [['Tomasz Wierzbicki', 40, '20 minutes ago', 'Best rye in town.'], ['Somebody', 250, '1 hour ago', ''], ['Ailsa McKinnon', 25, '2 hours ago', 'For the morning team'], ['The Okafor-Lindqvist family', 100, 'Yesterday', ''], ['Bellbird Primary School', 180, 'Yesterday', 'From our bake sale'], ['Joel Pereira', 15, '26 December', ''], ['Mina Castellano', 60, '26 December', 'My son learned to bake with you.'], ['Somebody', 20, '25 December', '']];
+  let raised, people, gifts, shown, mode;
+  function draw() {
+    const end = mode === 'closed', over = raised >= 40000;
+    $('#sum').textContent = m(raised); $('#of').textContent = 'of $40,000'; $('#pr').value = Math.min(raised, 40000);
+    $('#facts').textContent = !people ? 'Started today' : `${people} donations${end ? '. Closed on 13 January.' : ''}`;
+    $('#give').hidden = end; $('#list').innerHTML = gifts.slice(0, shown).map(([n, a, t, w]) => `<li class="row"><span class="st">${esc(n)}</span><span class="st n">${m(a)}</span><span class="muted">${esc(w)}</span><span class="sm muted">${t}</span></li>`).join('') || '<li class="muted">No donations yet. Yours would be the first.</li>';
+    $('#more').hidden = gifts.length <= shown; const mine = gifts[0]?.[4], n = $('#note'); n.hidden = !(mine || over || end);
+    n.innerHTML = end ? '<p class="st">The oven is ordered</p><p>It arrives in March. Dana will write to everybody who gave.</p>' : mine ? `<p class="st">Thank you. You gave ${m(gifts[0][1])}.</p><p>Send the link to two people who would give too.</p>` : '<p class="st">Goal reached</p><p>You can still give. More money pays for trainee places.</p>';
+  }
+  const open = (e) => { err('amt', ''); err('nm', ''); ui.open('pay', e.currentTarget); $('#amt').focus(); };
+  $('#give').addEventListener('click', open); $('#give2').addEventListener('click', open);
+  $('#amt').addEventListener('input', () => { err('amt', ''); const a = num($('#amt').value); $('#yes').textContent = a >= 2 ? `Donate ${m(a)}` : 'Donate'; });
+  $('#anon').addEventListener('change', () => { $('#nm').disabled = $('#anon').checked; err('nm', ''); });
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); const a = num($('#amt').value), okA = err('amt', a >= 2 && a <= 10000 ? '' : a > 10000 ? 'Write to us for more than $10,000' : 'Write an amount, $2 or more'), okN = $('#anon').checked || okName('nm', 'Write your name, or tick the box below'); if (!okA) return $('#amt').focus(); if (!okN) return $('#nm').focus();
+    gifts.unshift([$('#anon').checked ? 'Somebody' : $('#nm').value.trim(), a, 'Just now', $('#msg').value.trim(), true]); raised += a; people++; ui.close('pay'); $('#form').reset(); $('#nm').disabled = false; $('#yes').textContent = 'Donate'; draw(); requestAnimationFrame(() => { $('#note').focus(); $('#note').scrollIntoView({ block: 'center' }); }); });
+  $('#more').addEventListener('click', () => { const at = shown; shown += 20; draw(); const n = $('#list').children[at]; n.tabIndex = -1; n.focus(); });
+  document.addEventListener('ui:state', () => { mode = ui.state; shown = 5; const first = mode === 'first-day'; gifts = first ? [] : G.slice(); raised = first ? 0 : { 'goal-reached': 41260, closed: 43180 }[mode] || 27450; people = first ? 0 : { 'goal-reached': 431, closed: 438 }[mode] || 412; if (mode === 'donated') { gifts.unshift(['Imogen Kerr', 50, 'Just now', 'See you on Saturday', true]); raised += 50; people++; } draw(); });
+  new IntersectionObserver(([x]) => { $('#bar').hidden = x.isIntersecting || mode === 'closed'; }).observe($('#act'));
+</script>
+</body>
+</html>

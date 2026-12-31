@@ -86,6 +86,7 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
 - Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
+- Alternative to [Brand check](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-check.md) in Brand kits: Marks what does not fit the brand in a design, and fixes each with one press.
 
 ## Tested by agents, not by people
 

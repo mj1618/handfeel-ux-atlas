@@ -84,6 +84,7 @@ The menu is a sheet from the bottom, below the text, so the selected words stay 
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+- Alternative to [Brand kit panel in an editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-panel.md) in Brand kits: Approved logos, colours and fonts beside the design; press one to use it.
 
 ## Tested by agents, not by people
 

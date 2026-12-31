@@ -89,6 +89,7 @@ Two lines per request: address and time taken, then result and time. The detail 
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
 - [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- Alternative to [Breadcrumb timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/breadcrumb-timeline.md) in Error pages and deployments: Every click, page and request before the error, and how many people did the same.
 - Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
 
 ## Tested by agents, not by people

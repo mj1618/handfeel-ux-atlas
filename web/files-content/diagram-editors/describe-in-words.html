@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow chart from a description</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+body { margin: 0; }
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; flex: none; }
+.bar h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; min-width: 0; }
+.bar .sp { flex: 1; }
+.flow { position: relative; overflow: auto; background: var(--bg); min-width: 0; min-height: 0; flex: 1; }
+.flow__size { position: relative; margin: 0 auto; }
+.flow__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.flow__lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fline { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+.fhead { fill: var(--text-muted); }
+.fline.is-on { stroke: var(--accent); stroke-width: 2; }
+.flabel { position: absolute; translate: -50% -50%; background: var(--bg); padding: 0 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text); white-space: nowrap; font-weight: var(--fw-medium); }
+.fbox { position: absolute; left: 0; top: 0; display: grid; place-items: center; align-content: center; text-align: center; border: 0; background: none; padding: 0; margin: 0; color: var(--text); font: var(--fw-medium) 13px/18px var(--font-ui); cursor: pointer; transition: translate var(--dur-2) var(--ease-out); outline: none; }
+.fbox > svg { position: absolute; inset: 0; overflow: visible; }
+.fbox > span { position: relative; display: block; overflow-wrap: anywhere; }
+.fshape { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.25; }
+.fbox[data-kind=decision] .fshape { fill: var(--surface-2); }
+.fbox[data-kind=end] .fshape { stroke-width: 2.5; }
+.fbox:hover .fshape { stroke: var(--text); }
+.fbox[aria-pressed=true] .fshape, .fbox.is-on .fshape { stroke: var(--accent); stroke-width: 2.5; }
+.fbox:focus-visible .fshape { stroke: var(--accent); stroke-width: 3.5; }
+@media (prefers-reduced-motion: reduce) { .fbox { transition: none; } }
+@media (max-width: 639px) { .bar { padding-inline: var(--sp-3); } }
+
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 42%) 1fr; }
+.left { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 1px solid var(--line); background: var(--surface); }
+.flow { padding: 0; }
+.fbox.is-mark .fshape { stroke: var(--accent); stroke-width: 2.5; }
+.only { display: none; }
+@media (max-width: 859px) { .work { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); } .only { display: flex; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line); flex: none; } .work > * { grid-area: 1 / 1; border-right: 0; } .app[data-view=left] .flow, .app[data-view=flow] .left { visibility: hidden; } }
+@media (max-width: 639px) { .bar .word { display: none; } }
+.flow > .ui-empty { align-content: center; justify-content: center; }
+
+@media (min-width: 860px) { .work { grid-template-columns: minmax(340px, 38%) 1fr; } }
+.left { padding: var(--sp-5); gap: var(--sp-4); overflow: auto; box-sizing: border-box; }
+.left .ui-textarea { flex: 1 1 240px; min-height: 200px; resize: none; font-size: var(--fs-16); line-height: 26px; }
+.left .ui-field { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.fbox[data-kind=gap] .fshape { stroke-dasharray: 5 4; stroke: var(--warn); fill: var(--surface); stroke-width: 2; }
+.gap h2 { font-size: var(--fs-14); margin: 0 0 var(--sp-2); }
+.gap { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.gap form { display: flex; gap: var(--sp-2); } .gap .ui-input { flex: 1; min-width: 0; }
+.fnew { position: absolute; font: var(--fw-strong) 12px/16px var(--font-ui); color: var(--good); translate: 0 -100%; }
+.wait .fbox, .wait .flow__lines { visibility: hidden; }
+.busy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: var(--bg); z-index: 3; }
+@media (max-width: 859px) { .left { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="app" id="app" data-view="flow">
+  <header class="bar"><h1 class="ui-truncate" id="title">Refund requests</h1><span class="sp"></span><button class="ui-btn" id="save" aria-label="Download as a picture"><i data-ui-icon="download"></i><span class="word">Download</span></button></header>
+  <div class="only"><div class="ui-tabs" role="tablist" aria-label="View" id="tabs"><button class="ui-tab" role="tab" data-value="left">Description</button><button class="ui-tab" role="tab" data-value="flow">Flow chart</button></div></div>
+  <div class="work">
+    <div class="left"><div class="ui-field"><label class="ui-label" for="src">Describe how it works</label><textarea class="ui-textarea" id="src" placeholder="First … Then … If …, …, otherwise …"></textarea></div><div class="ui-row"><button class="ui-btn ui-btn--primary" id="go" data-ui-key="mod+enter">Draw flow chart</button><span class="ui-small ui-muted" id="note" role="status"></span></div><section class="gap" id="gap" hidden></section></div>
+    <div class="flow" id="flow" role="group" aria-label="Flow chart"></div>
+  </div>
+</main>
+<script>
+(() => {
+/* ---- a flow chart that places itself: every step knows only what comes next ---- */
+const FLOW = {
+  nodes: [
+    { id: 'a', kind: 'start', text: 'Refund request arrives', who: 'Customer' },
+    { id: 'b', kind: 'decision', text: 'Bought in the last 30 days?', who: 'Support' },
+    { id: 'c', kind: 'decision', text: 'Is it damaged?', who: 'Support' },
+    { id: 'd', kind: 'step', text: 'Send a return label', who: 'Support' },
+    { id: 'e', kind: 'step', text: 'Check the returned item', who: 'Warehouse' },
+    { id: 'f', kind: 'step', text: 'Pay the refund', who: 'Finance' },
+    { id: 'g', kind: 'end', text: 'Email the customer', who: 'Support' },
+    { id: 'h', kind: 'step', text: 'Ask for a photo', who: 'Support' },
+    { id: 'i', kind: 'step', text: 'Offer store credit', who: 'Support' }],
+  edges: [['a', 'b'], ['b', 'c', 'Yes'], ['b', 'i', 'No'], ['c', 'd', 'No'], ['c', 'h', 'Yes'], ['d', 'e'], ['e', 'f'], ['h', 'f'], ['f', 'g'], ['i', 'g']].map(([from, to, label]) => ({ from, to, label: label || '' })) };
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const pen = document.createElement('canvas').getContext('2d');
+function wrapText(text, width) {
+  pen.font = `500 13px ${getComputedStyle(document.documentElement).getPropertyValue('--font-ui') || 'sans-serif'}`;
+  const lines = ['']; 
+  for (const word of String(text).split(/\s+/)) {
+    const now = lines[lines.length - 1], next = now ? now + ' ' + word : word;
+    if (now && pen.measureText(next).width > width) lines.push(word); else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+function boxSize(n, w) {
+  const inner = n.kind === 'decision' ? w * 0.64 : w - 24, lines = wrapText(n.text || ' ', inner).length + (n.sub ? 1 : 0);
+  return n.kind === 'decision' ? { w, h: Math.max(84, lines * 18 + 50), inner } : { w, h: Math.max(46, lines * 18 + 22), inner };
+}
+function shapePath(kind, w, h) {
+  if (kind === 'decision') return `M${w / 2} 0L${w} ${h / 2}L${w / 2} ${h}L0 ${h / 2}Z`;
+  const r = kind === 'start' || kind === 'end' ? Math.min(h / 2, 26) : 6;
+  return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+}
+function linePath(p, r = 8) { /* corners rounded */
+  let d = `M${p[0][0]} ${p[0][1]}`;
+  for (let i = 1; i < p.length; i++) {
+    const [x, y] = p[i], b = p[i - 1], c = p[i + 1];
+    if (!c) { d += `L${x} ${y}`; continue; }
+    const l1 = Math.hypot(x - b[0], y - b[1]), l2 = Math.hypot(c[0] - x, c[1] - y), k = Math.min(r, l1 / 2, l2 / 2);
+    if (k < 0.5) { d += `L${x} ${y}`; continue; }
+    d += `L${x - (x - b[0]) / l1 * k} ${y - (y - b[1]) / l1 * k}Q${x} ${y} ${x + (c[0] - x) / l2 * k} ${y + (c[1] - y) / l2 * k}`;
+  }
+  return d;
+}
+const along = (p, s) => { for (let i = 1; i < p.length; i++) { const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (s <= l || i === p.length - 1) { const t = l ? Math.min(1, s / l) : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t]; } s -= l; } };
+const headPath = (p) => { const [x, y] = p[p.length - 1], q = p[p.length - 2], a = Math.atan2(y - q[1], x - q[0]), f = (o) => `${x - 9 * Math.cos(a + o)} ${y - 9 * Math.sin(a + o)}`; return `M${x} ${y}L${f(0.45)}L${f(-0.45)}Z`; };
+function ranksOf(g) {
+  const out = {}; g.nodes.forEach((n) => { out[n.id] = []; });
+  g.edges.forEach((e) => { if (out[e.from] && out[e.to]) out[e.from].push(e); });
+  const has = new Set(g.edges.filter((e) => out[e.from]).map((e) => e.to)), mark = {}, back = new Set(), order = [];
+  const visit = (id) => { mark[id] = 1; out[id].forEach((e) => { if (mark[e.to] === 1) back.add(e); else if (!mark[e.to]) visit(e.to); }); mark[id] = 2; order.unshift(id); };
+  const roots = g.nodes.filter((n) => !has.has(n.id)).map((n) => n.id);
+  roots.forEach((id) => { if (!mark[id]) visit(id); });
+  g.nodes.forEach((n) => { if (!mark[n.id]) { roots.push(n.id); visit(n.id); } });
+  const rank = {}; order.forEach((id) => { rank[id] = rank[id] || 0; out[id].forEach((e) => { if (!back.has(e)) rank[e.to] = Math.max(rank[e.to] || 0, rank[id] + 1); }); });
+  return { out, back, rank, roots };
+}
+function layoutFlow(g, { dir = 'down', w = 176, gap = 52, side = 44, pad = 28 } = {}) {
+  const { out, back, rank, roots } = ranksOf(g), down = dir === 'down', cell = {}, col = {}, size = {};
+  g.nodes.forEach((n) => { size[n.id] = boxSize(n, w); });
+  const way = {}, taken = (r, c) => cell[r + ':' + c] || way[r + ':' + c];
+  const place = (id, c, from) => { /* a branch needs its own box and a free way there */
+    if (id in col) return; const r = rank[id], rp = from ? rank[from] : r, cp = from ? col[from] : c;
+    const passes = (c2) => { const l = []; if (from) { for (let x = cp + 1; x <= c2; x++) l.push([rp, x]); for (let y = rp + 1; y < r; y++) l.push([y, c2]); } return l; };
+    while (c < 40 && (taken(r, c) || (c !== cp && passes(c).some(([y, x]) => cell[y + ':' + x])))) c++;
+    col[id] = c; cell[r + ':' + c] = id; if (c !== cp) passes(c).forEach(([y, x]) => { way[y + ':' + x] = 1; });
+    let k = 0; out[id].forEach((e) => { if (!back.has(e)) place(e.to, c + (k ? 1 : 0), id); k++; });
+  };
+  roots.forEach((id) => place(id, 0));
+  const nr = Math.max(0, ...Object.values(rank)) + 1, nc = Math.max(0, ...Object.values(col)) + 1, RS = Array(nr).fill(0), CS = Array(nc).fill(0);
+  const ms = (id) => down ? size[id].h : size[id].w, cs = (id) => down ? size[id].w : size[id].h;
+  g.nodes.forEach(({ id }) => { RS[rank[id]] = Math.max(RS[rank[id]], ms(id)); CS[col[id]] = Math.max(CS[col[id]], cs(id)); });
+  const loops = back.size ? 26 : 0, M = [], C = []; let at = pad; RS.forEach((s, i) => { M[i] = at; at += s + gap; }); const mEnd = at - gap + pad;
+  at = pad + loops; CS.forEach((s, i) => { C[i] = at; at += s + side; }); const cEnd = at - side / 2 + Math.max(0, pad - side / 2);
+  const box = {}; g.nodes.forEach(({ id }) => { const m = M[rank[id]] + (RS[rank[id]] - ms(id)) / 2, c = C[col[id]] + (CS[col[id]] - cs(id)) / 2; box[id] = { m0: m, m1: m + ms(id), mc: m + ms(id) / 2, c0: c, c1: c + cs(id), cc: c + cs(id) / 2 }; });
+  const free = (r0, r1, c) => { for (let r = r0; r <= r1; r++) if (cell[r + ':' + c]) return false; return true; };
+  let k = 0, outer = 0;
+  const paths = g.edges.filter((e) => box[e.from] && box[e.to]).map((e) => {
+    const a = box[e.from], b = box[e.to], ra = rank[e.from], rb = rank[e.to], ca = col[e.from], cb = col[e.to]; let p;
+    if (back.has(e)) { k++; if (!cb) { const o = C[0] - 12 - 8 * (k - 1); p = ca ? [[a.m1, a.cc], [a.m1 + gap / 2, a.cc], [a.m1 + gap / 2, o], [b.mc, o], [b.mc, b.c0]] : [[a.mc, a.c0], [a.mc, o], [b.mc, o], [b.mc, b.c0]]; } else { const o = cEnd + 8 * k; outer = 8 * k + 12; p = [[a.mc, a.c1], [a.mc, o], [b.mc, o], [b.mc, b.c1]]; } }
+    else if (ca === cb && free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [b.m0, b.cc]];
+    else {
+      const enter = M[rb] - gap / 2, lo = Math.min(ca, cb), hi = Math.max(ca, cb); let clear = ca !== cb && free(ra, rb - 1, cb); for (let c = lo + 1; c < hi; c++) if (cell[ra + ':' + c]) clear = false;
+      if (clear && out[e.from].length > 1) p = [[a.mc, cb > ca ? a.c1 : a.c0], [a.mc, b.cc], [b.m0, b.cc]];
+      else if (free(ra + 1, rb - 1, ca)) p = [[a.m1, a.cc], [enter, a.cc], [enter, b.cc], [b.m0, b.cc]];
+      else { const o = C[ca] + CS[ca] + side / 2; p = [[a.mc, a.c1], [a.mc, o], [enter, o], [enter, b.cc], [b.m0, b.cc]]; }
+    }
+    if (down) p = p.map(([m, c]) => [c, m]);
+    return { e, p, d: linePath(p), head: headPath(p) };
+  });
+  const pos = {}; g.nodes.forEach(({ id }) => { const b = box[id]; pos[id] = down ? { x: b.c0, y: b.m0, ...size[id] } : { x: b.m0, y: b.c0, ...size[id] }; });
+  return { pos, paths, W: down ? cEnd + outer : mEnd, H: down ? mEnd : cEnd + outer, rank, col, cell };
+}
+/* Draws into host. Boxes are kept, so the focus stays and they glide to their new place. */
+function drawFlow(host, g, L, { on = null, press, min = 0.7, max = 1, mark = {}, labels = true } = {}) {
+  let size = host.querySelector('.flow__size');
+  if (!size) { host.insertAdjacentHTML('afterbegin', '<div class="flow__size"><div class="flow__in"><svg class="flow__lines" aria-hidden="true"></svg><div class="flow__marks"></div></div></div>'); size = host.querySelector('.flow__size'); size.kept = new Map(); }
+  const inner = size.firstElementChild, svg = inner.querySelector('svg'), marks = inner.querySelector('.flow__marks'), kept = size.kept;
+  svg.setAttribute('width', L.W); svg.setAttribute('height', L.H);
+  svg.innerHTML = L.paths.map(({ e, d, head }) => `<path class="fline${on && (e.from === on || e.to === on) ? ' is-on' : ''}" d="${d}"/><path class="fhead" d="${head}"/>`).join('');
+  marks.innerHTML = labels ? L.paths.filter(({ e }) => e.label).map(({ e, p }) => { const [x, y] = along(p, 20); return `<span class="flabel" style="left:${x}px;top:${y}px">${ui.escape(e.label)}</span>`; }).join('') : '';
+  const ids = new Set(g.nodes.map((n) => n.id)); for (const [id, el] of kept) if (!ids.has(id)) { el.remove(); kept.delete(id); }
+  g.nodes.forEach((n) => {
+    const b = L.pos[n.id]; let el = kept.get(n.id);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'fbox'; el.dataset.id = n.id; el.onclick = (ev) => press?.(n.id, ev); kept.set(n.id, el); }
+    el.dataset.kind = n.kind; el.style.cssText = `width:${b.w}px;height:${b.h}px;translate:${b.x}px ${b.y}px`;
+    const html = `<svg width="${b.w}" height="${b.h}" aria-hidden="true"><path class="fshape" d="${shapePath(n.kind, b.w, b.h)}"/></svg><span style="width:${b.inner}px">${ui.escape(n.text) || '&nbsp;'}</span>${n.sub ? `<span class="ui-muted" style="font-weight:400;font-size:12px">${ui.escape(n.sub)}</span>` : ''}`;
+    if (el.last !== html) { el.innerHTML = html; el.last = html; }
+    el.setAttribute('aria-pressed', String(on === n.id)); el.classList.toggle('is-mark', !!mark[n.id]);
+    const next = g.edges.filter((e) => e.from === n.id).map((e) => (e.label ? e.label + ': ' : '') + (g.nodes.find((x) => x.id === e.to)?.text || '')).join('. ');
+    el.setAttribute('aria-label', `${n.kind === 'decision' ? 'Question' : n.kind === 'end' ? 'End' : n.kind === 'start' ? 'Start' : 'Step'}: ${n.text || 'empty'}${next ? '. Then ' + next : ''}`);
+  });
+  g.nodes.forEach((n, i) => { const el = kept.get(n.id); if (marks.parentNode.children[i + 1] !== el) marks.parentNode.insertBefore(el, marks.parentNode.children[i + 1] || null); });
+  if (marks.parentNode.lastElementChild !== marks) marks.parentNode.append(marks);
+  const z = Math.max(min, Math.min(max, (host.clientWidth - 2) / L.W, host.fitHeight ? (host.clientHeight - 2) / L.H : 9)); host.z = z;
+  inner.style.transform = `scale(${z})`; size.style.width = L.W * z + 'px'; size.style.height = L.H * z + 'px';
+  return kept;
+}
+function flowSvg(g, L) {
+  const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim(), esc = ui.escape;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.W} ${L.H}" width="${L.W}" height="${L.H}" font-family="Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="${v('--surface')}"/>` +
+    L.paths.map((x) => `<path d="${x.d}" fill="none" stroke="${v('--text-muted')}" stroke-width="1.5"/><path d="${x.head}" fill="${v('--text-muted')}"/>`).join('') +
+    g.nodes.map((n) => { const b = L.pos[n.id], t = wrapText(n.text, b.inner); return `<g transform="translate(${b.x} ${b.y})"><path d="${shapePath(n.kind, b.w, b.h)}" fill="${v('--surface')}" stroke="${v('--text')}"/>${t.map((s, i) => `<text x="${b.w / 2}" y="${b.h / 2 + 4.5 + (i - (t.length - 1) / 2) * 18}" text-anchor="middle" fill="${v('--text')}">${esc(s)}</text>`).join('')}</g>`; }).join('') +
+    L.paths.filter((x) => x.e.label).map((x) => { const [a, b] = along(x.p, 20); return `<text x="${a}" y="${b + 4}" text-anchor="middle" fill="${v('--text')}" stroke="${v('--surface')}" stroke-width="5" paint-order="stroke">${esc(x.e.label)}</text>`; }).join('') + '</svg>';
+}
+function saveFile(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const phone = () => innerWidth < 640;
+/* Undo for the whole chart: keep(what) before a change */
+function keeper(get, set) { const past = [], next = []; const u = { keep(tag) { if (tag && u.tag === tag) return; u.tag = tag || null; past.push(get()); next.length = 0; if (past.length > 100) past.shift(); }, undo() { if (!past.length) return false; next.push(get()); set(past.pop()); u.tag = null; return true; }, redo() { if (!next.length) return false; past.push(get()); set(next.pop()); u.tag = null; return true; }, get can() { return [past.length > 0, next.length > 0]; } }; return u; }
+
+const $ = (id) => document.getElementById(id), flow = $('flow'), src = $('src');
+const TEXT = `A customer asks for a refund. If they bought it in the last 30 days, look at the photo, otherwise offer store credit and stop. If the item is damaged, pay the refund. Email the customer.`;
+let g = { nodes: [], edges: [] }, L, on = null, known = null, fresh = new Set(), drawnFrom = null;
+const cap = (t) => { t = t.trim().replace(/^(?:then|and|next|first|after that|finally|we|please)[, ]+/i, '').replace(/[.,;]+$/, '').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const ask = (t) => { t = t.trim(); const m = t.match(/^(.+?) (is|are|was|were|has|have|can|does)( not)? (.+)$/i); if (m && m[1].split(' ').length < 6) { const v = m[2].toLowerCase(); return cap(`${v === 'has' ? 'does ' + m[1] + ' have' : v === 'have' ? 'do ' + m[1] + ' have' : v + ' ' + m[1]}${m[3] || ''} ${m[4]}`) + '?'; } return cap(t.replace(/^(they|she|he|it) /i, '')) + '?'; };
+/* sentences in order; "if a, b, otherwise c" makes a question; a missing "otherwise" is asked for, not guessed */
+function read(text) {
+  const nodes = [], edges = [], gaps = []; let ends = []; const re = /[^.\n;!]+[.\n;!]*/g; let m;
+  const add = (kind, t, a, b) => { const n = { id: kind[0] + ':' + t.toLowerCase(), kind, text: t, a, b }; while (nodes.some((x) => x.id === n.id)) n.id += '+'; nodes.push(n); return n; };
+  const join = (list, n) => list.forEach((e) => edges.push({ from: e.id, to: n.id, label: e.label || '' }));
+  const chain = (t, from, a, b) => { let now = from, stop = false; t.split(/,?\s+(?:and then|then|and)\s+(?=(?:stop\b|[a-z]+ (?:the|a|an|it|them|him|her|to|for|out|back|with)\b))/i).forEach((s) => { if (/^(?:stop|that is all|end)\W*$/i.test(s.trim())) { stop = true; return; } const n = add('step', cap(s), a, b); join(now, n); now = [{ id: n.id }]; }); return stop ? [] : now; };
+  while ((m = re.exec(text))) {
+    const s = m[0].trim().replace(/[.;!]+$/, ''), a = m.index + (m[0].length - m[0].trimStart().length), b = m.index + m[0].trimEnd().length; if (!s) continue;
+    const alone = s.match(/^(?:otherwise|if not|else),?\s+(.+)$/i), open = gaps[gaps.length - 1];
+    if (alone && open && open.last) { nodes.splice(nodes.indexOf(open.node), 1); edges.splice(edges.findIndex((e) => e.to === open.node.id), 1); gaps.pop(); const more = chain(alone[1], [{ id: open.q.id, label: 'No' }], a, b); ends = [...ends.filter((e) => e.id !== open.node.id), ...more]; continue; }
+    gaps.forEach((x) => { x.last = false; });
+    const c = s.match(/^(?:then |and )?(?:if|when) (.+?),\s*(?:then )?(.+?)(?:[,]?\s+(?:otherwise|if not|or else|else),?\s+(.+))?$/i);
+    if (c) { const q = add('decision', ask(c[1]), a, b); join(ends, q); const yes = chain(c[2], [{ id: q.id, label: 'Yes' }], a, b); let no; if (c[3]) no = chain(c[3], [{ id: q.id, label: 'No' }], a, b); else { const n = add('gap', 'What if not?', a, b); edges.push({ from: q.id, to: n.id, label: 'No' }); gaps.push({ node: n, q, at: b, last: true }); no = [{ id: n.id }]; } ends = [...yes, ...no]; }
+    else ends = chain(s, ends, a, b);
+  }
+  if (nodes[0] && nodes[0].kind === 'step') nodes[0].kind = 'start'; nodes.forEach((n) => { if (n.kind === 'step' && !edges.some((e) => e.from === n.id)) n.kind = 'end'; });
+  return { nodes, edges, gaps };
+}
+function draw() {
+  if (!g.nodes.length) { flow.innerHTML = '<div class="ui-empty" style="height:100%;box-sizing:border-box"><h3>Your flow chart appears here</h3><p>Write it the way you would tell a new colleague.</p><div class="ui-empty__actions"><button class="ui-btn" id="ex">Use an example</button></div></div>'; $('ex').onclick = () => { ui.write(src, TEXT); build(); }; $('save').disabled = true; return; }
+  if (flow.querySelector('.ui-empty')) flow.innerHTML = ''; $('save').disabled = false; const s = phone(); L = layoutFlow(g, { w: s ? 128 : 172, gap: 48, side: s ? 20 : 40, pad: s ? 20 : 32 }); drawFlow(flow, g, L, { on, min: 0.75, press: choose });
+  const inner = flow.querySelector('.flow__in'); inner.querySelectorAll('.fnew').forEach((x) => x.remove()); fresh.forEach((id) => { const b = L.pos[id]; if (b) inner.insertAdjacentHTML('beforeend', `<span class="fnew" style="left:${b.x + (b.w > 100 ? 4 : 0)}px;top:${b.y - 2}px">New</span>`); });
+}
+/* a box shows the sentence it was read from */
+function choose(id) { on = on === id ? null : id; const n = g.nodes.find((x) => x.id === id); draw(); if (on && src.value === drawnFrom) { if (innerWidth >= 860) src.focus({ preventScroll: true }); src.setSelectionRange(n.a, n.b); if (n.kind === 'gap') { if (innerWidth < 860) view('left'); $('ans')?.focus(); } } }
+const view = (v) => { const t = $('tabs').querySelector(`[data-value=${v}]`); $('app').dataset.view = v; if (t.getAttribute('aria-selected') !== 'true') t.click(); };
+function questions() {
+  const x = g.gaps?.[0], box = $('gap'); box.hidden = !x; if (!x) return;
+  box.innerHTML = `<h2 id="gh">${ui.escape(x.q.text)} What if not?</h2><form><input class="ui-input" id="ans" aria-labelledby="gh" placeholder="Send it back to the customer" autocomplete="off"><button class="ui-btn">Add</button></form>${g.gaps.length > 1 ? `<p class="ui-help">${g.gaps.length - 1} more question${g.gaps.length > 2 ? 's' : ''} after this</p>` : ''}`;
+  box.querySelector('form').onsubmit = (e) => { e.preventDefault(); const v = $('ans').value.trim().replace(/[.]+$/, ''); if (!v) { $('ans').focus(); return; } const t = src.value, at = x.at, head = t.slice(0, at).replace(/[.;!]+$/, ''); ui.write(src, `${head}, otherwise ${v.charAt(0).toLowerCase() + v.slice(1)}.${t.slice(at)}`); build(); ui.toast('Added to your description', { kind: 'good' }); };
+}
+function build(quick) {
+  const text = src.value.trim(); if (!text) { $('note').textContent = 'Write a sentence first'; src.focus(); return; }
+  const run = () => { const next = read(src.value), had = new Set(g.nodes.map((n) => n.id)); fresh = new Set(had.size ? next.nodes.filter((n) => !had.has(n.id) && n.kind !== 'gap').map((n) => n.id) : []); g = next; on = null; drawnFrom = src.value; draw(); questions(); const k = fresh.size; $('note').textContent = ''; if (!quick) ui.say(`${g.nodes.length} boxes drawn${k ? ', ' + k + ' new' : ''}`); $('go').removeAttribute('aria-busy'); $('go').textContent = 'Draw again'; $('go').disabled = true; };
+  if (quick) return run(); $('go').setAttribute('aria-busy', 'true'); if (innerWidth < 860) view('flow'); setTimeout(run, 500);
+}
+src.addEventListener('input', () => { const same = src.value === drawnFrom; $('go').disabled = same; $('note').textContent = !same && drawnFrom !== null ? 'The flow chart is from before your change' : ''; });
+$('go').onclick = () => build();
+$('tabs').addEventListener('ui:change', (e) => { $('app').dataset.view = e.detail.value; draw(); });
+$('save').onclick = () => { const left = g.gaps?.length; saveFile('refund-requests.svg', flowSvg(g, L), 'image/svg+xml'); ui.toast(left ? 'Downloaded. One question in it is still open' : 'Downloaded refund-requests.svg', { kind: left ? 'warn' : 'good' }); };
+addEventListener('resize', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; g = { nodes: [], edges: [] }; fresh = new Set(); on = null; drawnFrom = null; $('go').disabled = false; $('go').textContent = 'Draw flow chart'; $('gap').hidden = true; src.value = s === 'empty' ? '' : s === 'complete' ? TEXT.replace('pay the refund.', 'pay the refund, otherwise send it back to the customer.') : TEXT; $('title').textContent = s === 'empty' ? 'New flow chart' : 'Refund requests'; if (s === 'empty') draw(); else build(true); if (s === 'changed') { src.value = TEXT.replace('Email the customer.', 'Email the customer. Close the request.'); src.dispatchEvent(new Event('input')); } setTimeout(() => view(s === 'empty' || s === 'changed' ? 'left' : 'flow')); });
+})();
+</script>
+</body>
+</html>

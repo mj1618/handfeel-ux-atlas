@@ -95,23 +95,23 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | SQL editor `query-editors` | screen | 40 | built | `code-editors` | 3 of 12 | Write a question to a database and see rows |
 | Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 3 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
-| AI mode switch `assistant-mode-switch` | component | 39 | mapped |  | 0 of 3 | Choose the kind of work: chat, search, plan, build |
+| AI mode switch `assistant-mode-switch` | component | 39 | built | `ai-mode-controls` | 3 of 3 | Choose the kind of work: chat, search, plan, build |
 | Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 5 | Ask about what is showing now without leaving it |
-| Database browser `database-browser` | screen | 39 | mapped |  | 0 of 3 | Look into tables and change a row with care |
-| Error detail page `error-detail-page` | page | 39 | mapped |  | 0 of 3 | One fault: where, for whom, since when and what came before |
-| AI research report `research-report` | screen | 39 | mapped |  | 0 of 3 | Follow a long search and read a long report with sources |
-| Shared AI chat page `shared-chat-page` | page | 39 | mapped |  | 0 of 2 | Show someone a talk with an AI, and let them carry on |
+| Database browser `database-browser` | screen | 39 | built | `database-browsers` | 4 of 4 | Look into tables and change a row with care |
+| Error detail page `error-detail-page` | page | 39 | built | `error-tracking` | 3 of 3 | One fault: where, for whom, since when and what came before |
+| AI research report `research-report` | screen | 39 | built | `research-reports` | 3 of 3 | Follow a long search and read a long report with sources |
+| Shared AI chat page `shared-chat-page` | page | 39 | built | `research-reports` | 2 of 2 | Show someone a talk with an AI, and let them carry on |
 | Webhook delivery log `webhook-log` | screen | 39 | reviewed | `integrations` | 1 of 2 | What was sent, what came back, send it again |
 | AI assumptions list `assumptions-list` | component | 38 | reviewed | `agent-work` `prompt-boxes` | 2 of 2 | What the AI took as true, to correct in one place |
-| Context window meter `context-meter` | element | 38 | mapped |  | 1 of 3 | How much more the AI can hold |
-| Deployments list `deployments` | screen | 38 | mapped |  | 0 of 7 | What is live, what came before and who did it |
+| Context window meter `context-meter` | element | 38 | built | `ai-mode-controls` | 2 of 3 | How much more the AI can hold |
+| Deployments list `deployments` | screen | 38 | built | `error-tracking` | 4 of 7 | What is live, what came before and who did it |
 | JSON viewer `json-viewer` | component | 38 | built | `code-blocks` | 1 of 4 | Open nested data, search it and copy a value or its path |
 | AI work with running log `live-process-log` | component | 38 | mapped |  | 0 of 0 | Long work with a running log, time and summary |
-| Compare AI models `model-comparison` | screen | 38 | mapped |  | 0 of 4 | Give several models the same question and choose |
+| Compare AI models `model-comparison` | screen | 38 | built | `ai-mode-controls` | 3 of 4 | Give several models the same question and choose |
 | Search with a picture or camera `visual-search` | flow | 38 | mapped |  | 0 of 10 | Point at a thing or circle it to learn what it is |
 | Try-it panel for an API `api-explorers` | component | 37 | mapped |  | 0 of 7 | Send a real call from the page that explains it |
 | AI trace viewer `llm-trace-viewer` | screen | 37 | mapped |  | 0 of 3 | See each model and tool call of a run with time, text and cost |
-| Thinking effort control `reasoning-effort` | element | 37 | mapped |  | 0 of 3 | Trade speed for care in one step |
+| Thinking effort control `reasoning-effort` | element | 37 | built | `ai-mode-controls` | 2 of 3 | Trade speed for care in one step |
 | Questions the AI could not answer `unanswered-questions` | screen | 37 | built | `assistant-setup` | 1 of 2 | Find gaps in the sources from what people asked |
 | Explanation of an automatic decision `automated-decision-explainer` | component | 36 | mapped |  | 0 of 3 | Tell someone how a machine decided and how to object |
 | DNS records editor `dns-records` | screen | 36 | mapped |  | 0 of 0 | List, check and edit DNS lines |

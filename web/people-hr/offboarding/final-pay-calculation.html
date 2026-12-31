@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final pay calculation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .bad { color: var(--bad); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; } [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .tasks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .tasks li { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-1) 0; border-bottom: 1px solid var(--line); }
+  .tasks label { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; min-height: 44px; cursor: pointer; } .tasks .is-done .ui-two > :first-child { color: var(--text-muted); text-decoration: line-through; } .tasks .when { flex: none; text-align: right; }
+  /* this option */
+  .cols { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+  .sum { display: grid; gap: var(--sp-1); } .sum p { margin: 0; } .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .lines { list-style: none; margin: var(--sp-5) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .lines li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .lines .total { font-weight: var(--fw-strong); border-bottom: 3px double var(--line-field); }
+  .right { display: grid; gap: var(--sp-6); } .right .ui-alert { flex-wrap: wrap; } .right .ui-alert .ui-row { flex-wrap: wrap; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .right { order: -1; } }
+  @media (max-width: 640px) { .right .ui-alert__body { flex: 1 1 calc(100% - 40px); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Final pay for Hana Whitlock</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="cols">
+    <form class="ui-fields" id="f" aria-label="What goes into the final pay" onsubmit="return false">
+      <div class="ui-field"><label class="ui-label" for="last">Last day</label><div class="ui-control" data-ui-date id="last-box"><input class="ui-input" id="last" data-value="2026-12-31" data-min="2026-12-16"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="leave">Unused leave</label><div class="ui-control"><input class="ui-input ui-input--num" id="leave" inputmode="decimal" value="6.4"><span class="ui-control__affix">days</span></div></div>
+      <fieldset class="ui-choices"><legend>Notice, 4 weeks</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="worked" checked><span>Worked</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="paid"><span>Paid out instead</span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="extra">Commission still owed</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="extra" inputmode="decimal" value="640.00"></div></div>
+    </form>
+    <section class="right" aria-label="Final pay"><div><div class="sum"><p class="ui-muted" id="sum-l">To pay, before tax</p><p class="big" id="big" aria-live="polite" tabindex="-1"></p></div><ul class="lines" id="lines"></ul></div>
+      <div class="ui-alert ui-alert--warn" id="ask"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Was Hana on leave on 21 and 22 December?</p><p>She asked for it, and nobody answered.</p></div><div class="ui-row"><button class="ui-btn ui-btn--sm" data-a="yes">Yes, take off 2 days</button><button class="ui-btn ui-btn--sm" data-a="no">No, she worked</button></div></div>
+      <div class="ui-row ui-row--wrap" id="foot"></div></section>
+  </div></main>
+<script>
+/* one business, the same in every option of this type: Harlow and Reed, 48 people. You are Dana, HR. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], weekday = s => WEEK[D.fromIso(s).getDay()], day = (s, long) => { const [, m, d] = s.split('-').map(Number), n = D.MONTHS[m - 1]; return `${d} ${long ? n : n.slice(0, 3)}`; };
+const inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n < 0 ? `${-n} days ago` : `in ${n} days`;
+const TEAM = { dana: ['Dana Okoye', 'HR', 2], omar: ['Omar Siddiqui', 'IT', 4], priya: ['Priya Raghunathan', 'Accounts', 5], sam: ['Sam Whitford', 'Office', 3], leo: ['Leo Marchetti', 'Sales lead', 6] }, ME = 'dana';
+const AREAS = { hand: 'Handover', kit: 'Return kit', access: 'Access off', pay: 'Final pay' };
+/* area, task, who, days from the last day */
+const PLAN = [
+  ['pay', 'Confirm the last day in writing', 'dana', -21], ['hand', 'Choose who takes over the customers', 'leo', -10], ['pay', 'Count unused leave', 'priya', -5], ['hand', 'Tell customers who takes over', 'leo', -3], ['hand', 'Hold the exit interview', 'dana', -2],
+  ['kit', 'Laptop, 14 inch', 'sam', 0], ['kit', 'Phone', 'sam', 0], ['kit', 'Office key and access card', 'sam', 0], ['access', 'Forward email', 'omar', 0], ['access', 'Turn off sign-in to all apps', 'omar', 0], ['access', 'Cancel the company card', 'priya', 0],
+  ['access', 'Change shared passwords', 'omar', 1], ['pay', 'Approve final pay', 'priya', 5], ['pay', 'Send the reference letter', 'dana', 7]];
+const LEAVERS = [['jk', 'Jonah Kerr', 'Customer support', '2026-12-18', 3, ['Laptop, 14 inch']], ['hw', 'Hana Whitlock', 'Sales', '2026-12-31', 1, ['Count unused leave', 'Tell customers who takes over']], ['tb', 'Tom Beckett', 'Driver', '2027-01-15', 4, []], ['id', 'Ines Duarte', 'Marketing', '2027-01-29', 2, []], ['av', 'Anneliese van der Westhuizen-Carmichael', 'Customer support', '2027-02-26', 5, []]]
+  .map(([id, name, team, last, tint, late]) => ({ id, name, first: name.split(' ')[0], team, last, tint, tasks: make(last, late) }));
+function make(last, late = []) { return PLAN.map(([area, title, who, off], i) => ({ id: 't' + i, area, title, who, off, done: add(last, off) < TODAY && !late.includes(title) })); }
+const due = (p, t) => add(p.last, t.off), isLate = (p, t) => !t.done && due(p, t) < TODAY, initials = n => n.split(' ').map(w => w[0]).filter((c, i, l) => !i || i === l.length - 1).join('');
+const dueText = (p, t) => { const n = gap(TODAY, due(p, t)); return t.done ? 'Done' : n < 0 ? `Was due ${day(due(p, t))}` : n < 2 ? inDays(n).replace(/^./, c => c.toUpperCase()) : n < 7 ? weekday(due(p, t)) : day(due(p, t)); };
+const taskRow = (p, t, extra = '') => `<li class="${t.done ? 'is-done' : ''}"><label><input class="ui-check" type="checkbox" data-t="${t.id}" ${t.done ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${E(t.title)}</span><small>${t.who === ME ? 'You' : `${TEAM[t.who][0]}, ${TEAM[t.who][1]}`}</small></span></label>${extra}<span class="when ${isLate(p, t) ? 'bad ui-strong' : 'ui-muted'}">${dueText(p, t)}</span></li>`;
+/* this option */
+const RATE = 92000 / 260, FROM = '2026-12-16', PAYDAY = '2027-01-08'; let answered = false, approved = false;
+const workdays = (a, b) => { let n = 0; for (let d = a; d <= b; d = add(d, 1)) if (D.fromIso(d).getDay() % 6) n++; return n; }, num = id => parseFloat($(id).value.replace(/[^\d.\-]/g, '')) || 0, days = n => `${+n.toFixed(2)} ${n === 1 ? 'day' : 'days'}`;
+function calc() { const last = $('#last-box').uiValue || '', w = last ? workdays(FROM, last) : 0, l = num('#leave'), paid = $('[name=n]:checked').value === 'paid';
+  const x = [['Salary since the last pay', `16 Dec to ${last ? day(last) : '?'}, ${days(w)} at ${ui.money(RATE)}`, w * RATE], [l < 0 ? 'Leave taken in advance' : 'Unused leave', `${days(Math.abs(l))} at ${ui.money(RATE)}`, l * RATE]]; if (paid) x.push(['Notice paid out', `20 days at ${ui.money(RATE)}`, 20 * RATE]); const c = num('#extra'); if (c) x.push(['Commission', 'Sales closed in December', c]);
+  return { last, x: x.map(r => [r[0], r[1], Math.round(r[2] * 100) / 100]) }; }
+function draw() { const { last, x } = calc(), sum = x.reduce((n, r) => n + r[2], 0);
+  $('#big').textContent = last ? ui.money(sum) : 'Choose the last day'; $('#lines').innerHTML = x.map(r => `<li><span class="ui-two ui-two--wrap"><span>${r[0]}</span><small>${r[1]}</small></span><span class="ui-num">${ui.money(r[2])}</span></li>`).join('') + `<li class="total"><span>Before tax</span><span class="ui-num">${ui.money(sum)}</span></li>`;
+  $('#lead').textContent = approved ? `Approved. It is paid on ${weekday(PAYDAY)} ${day(PAYDAY, true)}.` : `$92,000 a year. Paid with the pay run on ${weekday(PAYDAY)} ${day(PAYDAY, true)}.`; $('#sum-l').textContent = approved ? 'Approved, before tax' : 'To pay, before tax';
+  $('#ask').hidden = answered || approved; $('#f').querySelectorAll('input, button').forEach(i => i.disabled = approved);
+  $('#foot').innerHTML = approved ? '<button class="ui-btn" id="undo">Take back approval</button>' : `<button class="ui-btn ui-btn--primary" id="ok" ${answered && last ? '' : 'aria-disabled="true" aria-describedby="why"'}>Approve ${last ? ui.money(sum) : ''}</button>${answered ? '' : '<span class="ui-small ui-muted" id="why">Answer the question about leave first</span>'}`; }
+$('#f').addEventListener('input', draw); $('#f').addEventListener('change', e => { if (e.target.id === 'extra') ui.write(e.target, num('#extra').toFixed(2)); draw(); }); $('#last-box').addEventListener('ui:change', draw);
+$('#ask').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const old = $('#leave').value; answered = true; if (a === 'yes') $('#leave').value = +(num('#leave') - 2).toFixed(2); draw(); $('#ok').focus(); ui.settle($('#foot')); ui.toast(a === 'yes' ? '2 days taken off the unused leave' : 'Unused leave stays as it is', { action: 'Undo', onAction() { answered = false; $('#leave').value = old; draw(); } }); });
+$('#foot').addEventListener('click', e => { if (e.target.closest('#undo')) { approved = false; draw(); return $('#ok').focus(); } const b = e.target.closest('#ok'); if (!b) return; if (b.getAttribute('aria-disabled')) return $(answered ? '#last' : '#ask button').focus(); ui.toast.clear(); approved = true; draw(); $('#big').focus(); ui.settle($('#foot')); });
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state; if (s !== 'default') answered = true; if (s === 'ready' || s === 'approved') $('#leave').value = 4.4; if (s === 'approved') approved = true; if (s === 'notice-paid-out') $('[value=paid]').checked = true; if (s === 'too-much-leave-taken') $('#leave').value = -3; draw(); }, 0)); draw();
+</script>
+</body>
+</html>

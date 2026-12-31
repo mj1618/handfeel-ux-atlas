@@ -88,3 +88,4 @@ No table. One row per week with in, out and the balance at the end, and the lowe
 - [Cash flow planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - [Comparative statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Payments calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payments-calendar.md) in Scheduled payments and direct debits: A month with each payment on its day. Red days are short; drag a payment to a later one.

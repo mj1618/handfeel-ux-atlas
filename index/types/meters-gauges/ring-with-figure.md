@@ -78,3 +78,4 @@ The large ring stands above its words, 160 to 180 px. Small rings in rows stay a
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Ring or bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- Alternative to [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.

@@ -105,7 +105,7 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 - [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
+- Alternative to [AI research report with contents list](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-reports/research-report.md) in AI research reports: A long report you can jump around in: short answer first, numbered sources, contents at the side.
 
 ## Tested by agents, not by people
 

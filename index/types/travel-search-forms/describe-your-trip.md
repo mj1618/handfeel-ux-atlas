@@ -83,3 +83,4 @@ The box and its button go over the full width and the parts stand under each oth
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Suggested itinerary to adjust](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/suggested-itinerary.md) in Journey and trip planners: You get three planned days at once. Keep what you like and swap the rest.

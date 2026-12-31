@@ -89,6 +89,7 @@ The list is the default: each level a little further in, with a line at the left
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - [Relationship map](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/relationship-map.md) in Customer profiles and duplicates: A small chart of the customer’s people: who approves, who orders and who pays.
+- Alternative to [Drag-and-drop diagram editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/shape-editor.md) in Diagram editors: Drag shapes from a list onto a surface and draw lines between them.
 - Alternative to [Goal map with lines between goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/goal-map.md) in Goals and project progress: Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
 
 ## Tested by agents, not by people

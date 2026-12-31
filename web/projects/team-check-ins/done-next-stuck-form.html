@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in form: done, next and stuck, by ten o’clock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); margin-inline: auto; overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { max-width: 640px; }
+.q { display: grid; gap: var(--sp-1); margin: 0; padding: var(--sp-5) 0 0; border: 0; border-top: 1px solid var(--line-press); min-width: 0; } .q legend { float: left; width: 100%; padding: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .q legend + * { clear: both; }
+.ln { display: flex; gap: var(--sp-3); align-items: flex-start; padding: 8px 0; cursor: pointer; } .ln .ui-check { margin-top: 1px; flex: none; } .ln:not(:has(:checked)) span { color: var(--text-muted); }
+.stuck { display: grid; gap: var(--sp-4); }
+.send { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; } .days .ui-btn { min-width: 44px; padding-inline: 8px; }
+.pop { display: grid; gap: var(--sp-4); width: 300px; }
+.sent { display: grid; gap: var(--sp-5); } .sent dl { margin: 0; display: grid; gap: var(--sp-4); } .sent dt { font-weight: var(--fw-strong); } .sent dd { margin: 2px 0 0; }
+.ppl { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); align-items: center; }
+@media (max-width: 640px) { .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow pg">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><button class="ui-btn ui-btn--ghost" data-ui-popover="when"><i data-ui-icon="clock"></i><span id="wl"></span></button></header>
+  <form id="f" class="ui-stack ui-stack--lg">
+    <fieldset class="q"><legend>What did you finish?</legend><div id="done"></div><input class="ui-input" id="a-done" data-add="done" aria-label="Add something you finished" placeholder="Something else, then Enter" autocomplete="off"></fieldset>
+    <fieldset class="q"><legend>What is next?</legend><div id="next"></div><input class="ui-input" id="a-next" data-add="next" aria-label="Add something you do next" placeholder="Something else, then Enter" autocomplete="off"></fieldset>
+    <fieldset class="q"><legend>Are you stuck?</legend><div class="stuck"><span class="ui-segment" role="group" aria-label="Are you stuck?" id="seg" style="justify-self:start"><button type="button" aria-pressed="true" data-value="no">No</button><button type="button" aria-pressed="false" data-value="yes">Yes, I need something</button></span>
+      <div class="stuck" id="st" hidden><div class="ui-field"><label class="ui-label" for="what">What do you need?</label><textarea class="ui-textarea" id="what" rows="2" aria-describedby="we"></textarea><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Write what you need, or choose No</span></p></div><div class="ui-field"><label class="ui-label" for="help">Who can help?</label><span class="ui-select"><select id="help"></select></span></div></div></div></fieldset>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg">Share with the team</button><span class="ui-small ui-muted" id="sn"></span></div>
+  </form>
+  <section class="sent" id="sent" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="when" popover aria-label="When to ask"><div class="pop"><div class="ui-field"><span class="ui-label" id="dl">Ask on</span><div class="days" role="group" aria-labelledby="dl" id="days"></div></div><div class="ui-field"><label class="ui-label" for="at">Answers due by</label><span class="ui-select"><select id="at"><option>9:00 am</option><option>9:30 am</option><option selected>10:00 am</option><option>11:00 am</option><option>4:00 pm</option></select></span><p class="ui-help">In each person’s own time zone.</p></div><button class="ui-btn" data-ui-close>Done</button></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+// the team; you are Imogen
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6], tm: ['Theo Marchetti', 'TM', 2], hs: ['Hana Sato', 'HS', 5] };
+const name = p => PEOPLE[p][0], first = p => name(p).split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+const A = { done: [['Enrolment form: fixed the errors from testing', 1], ['Product pages for the online shop', 1], ['Call with Bellbird Primary School', 1]], next: [['Delivery prices by postcode', 1], ['Send the redesign to the school for approval', 1], ['Templates for news and events', 0]] };
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], on = new Set(DAYS); let shared = state === 'shared', late = state === 'late', stuck = state === 'stuck';
+const list = k => { $('#' + k).innerHTML = A[k].map(([t, c], i) => `<label class="ln"><input class="ui-check" type="checkbox" data-l="${k}" data-i="${i}" data-k="${k}${i}" ${c ? 'checked' : ''}><span>${h(t)}</span></label>`).join(''); };
+function when() { const t = $('#at').value.replace(':00', ''), n = on.size; $('#wl').textContent = `${n === 5 ? 'Every weekday' : n === 1 ? `Every ${{ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' }[[...on][0]]}` : DAYS.filter(d => on.has(d)).join(', ')}, ${t}`; $('#sub').textContent = shared ? 'You can change it until 10 am.' : late ? 'It was due by 10 am. You can still add yours.' : `Due by ${t}. We ticked what you closed since Thursday.`; $('#sn').textContent = late ? 'Your team gets a note that yours came in.' : `Your team reads it at ${t}.`; }
+function seg(v) { stuck = v; $$('#seg button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.value === 'yes') === v)); $('#st').hidden = !v; }
+function view() {
+  $('#t').textContent = shared ? 'Your check-in is shared' : 'Your check-in for Monday'; $('#f').hidden = shared; $('#sent').hidden = !shared; when(); if (!shared) return;
+  const l = k => A[k].filter(x => x[1]).map(x => `<dd>${h(x[0])}</dd>`).join('') || '<dd class="ui-muted">Nothing</dd>';
+  $('#sent').innerHTML = `<dl><div><dt>Done</dt>${l('done')}</div><div><dt>Next</dt>${l('next')}</div><div><dt>Stuck</dt>${stuck ? `<dd>${h($('#what').value.trim())}</dd><dd class="ui-muted">${name($('#help').value)} has been told.</dd>` : '<dd class="ui-muted">No</dd>'}</div></dl><div class="send"><button class="ui-btn" id="chg">Change</button></div><div class="ppl"><span class="ui-avatars">${['ik', 'jw', 'am', 'rl', 'pr', 'tm'].map(p => face(p)).join('')}</span><span>6 of 8 have answered. Malik and Hana have not yet.</span></div>`;
+}
+$('#help').innerHTML = Object.keys(PEOPLE).filter(p => p !== 'ik').map(p => `<option value="${p}">${name(p)}</option>`).join('');
+$('#days').innerHTML = DAYS.map(d => `<button type="button" class="ui-btn ui-btn--toggle" data-d="${d}" aria-pressed="true">${d}</button>`).join('');
+$('#days').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset.d; if (on.has(d) && on.size === 1) return ui.toast('Keep at least one day'); on.has(d) ? on.delete(d) : on.add(d); b.setAttribute('aria-pressed', on.has(d)); when(); };
+$('#at').onchange = when;
+$('#f').addEventListener('change', e => { const d = e.target.dataset; if (d.l) A[d.l][+d.i][1] = +e.target.checked; });
+const add = b => { const t = b.value.trim(); if (!t) return false; A[b.dataset.add].push([t, 1]); list(b.dataset.add); b.value = ''; ui.say(`${t} added`); return true; };
+$('#f').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.add) { e.preventDefault(); add(e.target); } });
+$('#seg').addEventListener('ui:change', e => { seg(e.detail.value === 'yes'); if (stuck) $('#what').focus(); });
+$('#what').addEventListener('input', () => { $('#we').hidden = true; $('#what').removeAttribute('aria-invalid'); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); if (stuck && !$('#what').value.trim()) { $('#we').hidden = false; $('#what').setAttribute('aria-invalid', 'true'); return $('#what').focus(); } $$('[data-add]').forEach(add); shared = true; view(); ui.settle($('#sent')); $('#chg').focus({ preventScroll: true }); scrollTo(0, 0); ui.say('Your check-in is shared'); });
+$('#sent').addEventListener('click', e => { if (e.target.closest('#chg')) { shared = false; view(); $('#done input').focus({ preventScroll: true }); } });
+list('done'); list('next'); if (stuck) { $('#what').value = 'I need the postcode list from the courier to finish the delivery prices.'; $('#help').value = 'mo'; } seg(stuck); view();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team check-in summary: who is stuck first, then everybody’s day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); margin-inline: auto; overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+/* this option */
+.pg { max-width: 960px; } .sec h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; }
+.stk { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .stk:first-of-type { border-top-color: var(--line-press); } .stk p { font-size: var(--fs-16); line-height: 24px; } .stk small { color: var(--text-muted); font-size: var(--fs-13); }
+.tb { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-6); } .tb__h { padding-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line-press); } .tb__r { padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; } .tb ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .tb__r > .ui-person { align-items: center; min-height: 24px; font-weight: var(--fw-medium); } .lb { display: none; }
+.miss { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+@media (max-width: 640px) { .stk { grid-template-columns: 36px minmax(0, 1fr); align-items: start; } .stk .ui-btn { grid-column: 2; justify-self: start; margin-top: 8px; } .tb { grid-template-columns: minmax(0, 1fr); gap: 10px; } .tb__h { display: none; } .tb__r:first-of-type { border-top: 1px solid var(--line-press); } .lb { display: block; font-size: var(--fs-13); color: var(--text-muted); } .days { width: 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="ui-row days"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><span class="num" id="dn"></span><button class="ui-btn ui-btn--icon" id="nxt" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="ui-stack ui-stack--lg" id="b"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+// the team; you are Imogen
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6], tm: ['Theo Marchetti', 'TM', 2], hs: ['Hana Sato', 'HS', 5] };
+const name = p => PEOPLE[p][0], first = p => name(p).split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+const DAY = [
+  { n: 'Thursday 24 December', miss: [], a: [['jw', ['Photos of 12 products'], ['Retouching'], null], ['ik', ['Import of 340 products'], ['Product pages'], null], ['am', ['Six patient letters approved'], ['Annual report: first pages'], null], ['mo', ['Test shop set up'], ['Call the scanner supplier'], null], ['rl', ['Logo drafts sent to the client'], ['Ordering app: basket'], null], ['pr', ['Interviews with 9 members'], ['Clinic calendar'], 'The clinic has not opened its calendar to us yet.', 'ik'], ['tm', ['Fixed the backup'], ['Move two sites to the new server'], null], ['hs', ['Two invoices sent'], ['Year-end list for the accountant'], null]] },
+  { n: 'Monday 28 December', miss: ['mo', 'hs'], a: [['jw', ['Photos of the last 12 products'], ['Retouching', 'Parents test the enrolment form'], 'The school has not sent photos of the new building. I cannot finish the front page.', 'since Thursday'], ['pr', ['Booking works with the clinic’s calendar'], ['Paying online'], 'I need somebody to test a card payment with me for ten minutes.', 'since today'], ['ik', ['Enrolment form: fixed the errors from testing', 'Product pages for the online shop'], ['Delivery prices by postcode'], null], ['am', ['Six of ten patient letters are approved'], ['Annual report: text for the first pages'], null], ['rl', ['Ordering app: basket'], ['Ordering app: first cafe can sign in'], null], ['tm', ['Two sites moved to the new server'], ['Day off tomorrow'], null]] }];
+DAY[0].a.find(x => x[0] === 'pr')[4] = 'since 21 December'; DAY[0].a.find(x => x[0] === 'pr')[5] = 'ik';
+let d = state === 'day-before' ? 0 : 1, asked = false; const helps = {};
+if (state === 'nobody-stuck') DAY[1].a.forEach(x => { x[3] = null; }); if (state === 'no-answers-yet') { DAY[1].a = []; DAY[1].miss = Object.keys(PEOPLE).filter(p => p !== 'ik'); }
+const names = l => l.length > 4 ? `${l.slice(0, 3).map(first).join(', ')} and ${l.length - 3} others` : l.map(first).join(' and ');
+function draw() {
+  const D = DAY[d], s = D.a.filter(x => x[3]), tot = 8, n = D.a.length;
+  $('#dn').textContent = D.n; $('#prev').disabled = d === 0; $('#nxt').disabled = d === 1;
+  $('#t').textContent = !n ? 'Nobody has answered yet' : s.length ? `${s.length === 1 ? 'One person is' : `${s.length} people are`} stuck` : 'Nobody is stuck'; $('#sub').textContent = n ? `${n} of ${tot} have checked in.` : 'The answers are due by 10 am.';
+  const ul = l => `<ul>${l.map(t => `<li>${h(t)}</li>`).join('')}</ul>`;
+  $('#b').innerHTML = (s.length ? `<section class="sec" aria-label="Stuck">${s.map(x => { const k = d + x[0], who = helps[k] || (d === 0 ? x[5] : null); return `<article class="stk">${face(x[0], 'lg')}<div><p>${h(x[3])}</p><small>${name(x[0])}, stuck ${x[4]}${who === 'ik' ? '. <b>You are helping.</b>' : ''}</small></div>${d === 0 ? '' : who ? `<button class="ui-btn ui-btn--sm" data-h="${x[0]}" data-k="h${x[0]}">Stop helping</button>` : `<button class="ui-btn" data-h="${x[0]}" data-k="h${x[0]}">I can help</button>`}</article>`; }).join('')}</section>` : '')
+    + (D.miss.length ? `<div class="miss"><span>${n ? `${names(D.miss)} ${D.miss.length > 1 ? 'have' : 'has'} not checked in.` : `${names(D.miss)} still have time.`}</span><button class="ui-btn ui-btn--sm ${asked ? 'ui-btn--done' : ''}" id="rem" data-k="rem" ${asked ? 'aria-disabled="true"' : ''}>${asked ? 'Reminder sent' : 'Send a reminder'}</button></div>` : '')
+    + (n ? `<section class="sec" aria-label="Everybody"><div class="tb tb__h"><span>Who</span><span>Done</span><span>Next</span></div>${D.a.map(x => `<div class="tb tb__r"><span class="ui-person">${face(x[0])}<span>${name(x[0])}</span></span><div><span class="lb">Done</span>${ul(x[1])}</div><div><span class="lb">Next</span>${ul(x[2])}</div></div>`).join('')}</section>` : '');
+}
+$('#prev').onclick = () => { d = 0; draw(); $('#nxt').focus(); }; $('#nxt').onclick = () => { d = 1; draw(); $('#prev').focus(); };
+$('#b').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; if (b.id === 'rem') { asked = true; keep(draw); ui.say('Reminder sent'); return; } const k = d + b.dataset.h; if (helps[k]) delete helps[k]; else { helps[k] = 'ik'; ui.toast(`${first(b.dataset.h)} knows that you are helping`); } keep(draw); });
+draw();
+</script>
+</body>
+</html>

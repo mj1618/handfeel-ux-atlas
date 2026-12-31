@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI root cause and suggested fix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 24px; } .err { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); overflow-wrap: anywhere; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .cause { display: grid; gap: 10px; } .cause h2 { font-size: var(--fs-24); line-height: 32px; text-wrap: pretty; max-width: 32em; } .kick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .why { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .why li { border-bottom: 1px solid var(--line); } .why summary { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 10px 0; cursor: pointer; list-style: none; } .why summary::-webkit-details-marker { display: none; } .why summary:hover { background: var(--wash-1); } .why summary > span { flex: 1; min-width: 0; } .why summary > .ui-icon:last-child { transition: transform var(--dur-1); } .why details[open] summary > .ui-icon:last-child { transform: rotate(90deg); } .why .in { padding: 0 0 16px 32px; } .why pre, .in pre { margin: 0; padding: 12px 14px; overflow-x: auto; border-radius: var(--r-md); background: var(--surface-2); font: var(--fs-13)/22px var(--font-mono); }
+  .ok { color: var(--good); } .un { color: var(--warn); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } section { display: grid; gap: 12px; }
+  .run { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; } .run li { display: flex; gap: 12px; align-items: center; min-height: 20px; } .run li[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <h1 class="err">TypeError: Cannot read properties of null (reading 'postcode'), 43 customers since 9:14 am</h1>
+  <div id="out" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is wrong with it?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="say">What do you know that it does not? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" placeholder="It also happens to customers with an address" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Look again</button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id); let view = 'default', timer = 0;
+  const DIFF = `<div class="ui-code"><div class="ui-code__head">checkout/deliveryCost.ts<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0"><code>export function deliveryCost(order) {
+<span class="is-add">  if (order.delivery === 'pickup') return 0;</span>  const { postcode } = order.address;
+  const zone = zoneFor(postcode);</code></pre></div>`;
+  const why = (ok, t, d) => `<li><details><summary>${ui.icon(ok ? 'check-circle' : 'help')}<span>${t}</span>${ui.icon('chevron-right', 'sm')}</summary><div class="in">${d}</div></details></li>`;
+  const proof = `<section><h2>Why it thinks so</h2><ul class="why">
+    ${why(1, 'All 118 errors are orders with <b>Pick up in shop</b>', '<p>Since 9:08 am, 402 orders were sent off with Pay. 118 were pick-ups and all of them failed. 284 were deliveries and none failed.</p>')}
+    ${why(1, 'The check for a missing address was removed in <b>4.18</b>', '<pre tabindex="0"><code>- if (!order.address) return 0;\n+ const { postcode } = order.address;</code></pre><p class="ui-small ui-muted" style="margin-top:8px">Malik Osei, 28 December, live at 9:08 am. First error at 9:14 am.</p>')}
+    ${why(1, 'A test with a pick-up order fails, and passes with the fix', '<p>Run on a copy of the shop, not on the live one. 212 other checkout tests still pass.</p>')}
+    ${why(0, 'Not checked: pick-up orders paid with a gift card', '<p>There was none since 4.18, so there is nothing to look at.</p>')}</ul></section>`;
+  const V = {
+    default: () => `<div class="cause"><p class="kick">${ui.icon('sparkle', 'sm')}Likely cause, found by AI<span class="ui-badge">Fits all 118 errors</span></p><h2>Pick-up orders have no address, but 4.18 asks for the postcode anyway.</h2></div><section><h2>Suggested fix</h2>${DIFF}<div class="acts"><button class="ui-btn ui-btn--primary" data-do="pr">Open a pull request</button><button class="ui-btn" data-ui-dialog="no">Not the cause</button></div><p class="ui-small ui-muted">Nothing goes live. Malik Osei is asked to review it.</p></section>${proof}`,
+    'pull-request-open': () => `<div class="cause"><p class="kick ok">${ui.icon('check-circle', 'sm')}Pull request 612 is open</p><h2>Malik Osei was asked to review the fix.</h2><p class="ui-muted">The error stays open until the fix is live and no new case came in for an hour.</p></div><section>${DIFF}<div class="acts"><button class="ui-btn" data-do="back">Close pull request</button></div></section>${proof}`,
+    working: () => `<div class="cause"><p class="kick"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Looking for the cause, usually 1 to 2 minutes</p></div><ol class="run"><li>${ui.icon('check')}Read the stack trace and 118 errors</li><li>${ui.icon('check')}Compared them with 284 orders that worked</li><li><span class="ui-spinner ui-spinner--sm" style="margin:2px"></span>Reading the 3 changes in 4.18</li><li class="ui-muted">${ui.icon('circle')}Try to repeat it on a copy</li></ol><div class="acts"><button class="ui-btn" data-do="stop">Stop</button></div>`,
+    'not-sure': () => `<div class="cause"><p class="kick un">${ui.icon('help', 'sm')}No clear cause</p><h2>Two causes are possible, and neither explains all 118 errors.</h2></div><section><ul class="why">${why(0, 'The postcode service answers with nothing: fits <b>71 of 118</b>', '<p>It was slow between 9:10 and 9:40 am. But 47 errors came later, when it worked again.</p>')}${why(0, 'An old basket is opened again: fits <b>52 of 118</b>', '<p>Baskets from before Christmas have no address field. 66 errors came from new baskets.</p>')}</ul></section><section><h2>What would settle it</h2><p>The content of <code class="ui-mono">order</code> when it fails. It is not recorded today.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="rec">Record it from now on</button><button class="ui-btn" data-ui-dialog="no">Say what you know</button></div></section>`,
+    stopped: () => `<div class="cause"><h2>Stopped. No cause was found yet.</h2></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="work">Look for the cause</button></div>` };
+  function show(v, quiet) { clearTimeout(timer); view = v; $('out').innerHTML = V[v](); if (!quiet) { const h = $('out').querySelector('h2, .kick'); h.tabIndex = -1; h.style.outline = 'none'; h.focus(); ui.settle($('out')); } if (v === 'working' && !quiet) timer = setTimeout(() => show(after), 2600); }
+  let after = 'default';
+  $('out').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do;
+    if (d === 'pr') { b.setAttribute('aria-busy', 'true'); setTimeout(() => show('pull-request-open'), 900); } if (d === 'back') { show('default'); ui.toast('Pull request 612 closed'); } if (d === 'stop') show('stopped'); if (d === 'work') { after = 'default'; show('working'); }
+    if (d === 'rec') { b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = ui.icon('check') + 'Recording'; delete b.dataset.do; ui.toast('You get an answer after the next 5 errors'); } };
+  $('no').addEventListener('close', () => { if ($('no').returnValue === 'go') { after = view === 'not-sure' ? 'default' : 'not-sure'; show('working'); } $('say').value = ''; });
+  document.addEventListener('ui:state', () => show(V[ui.state] ? ui.state : 'default', true));
+</script>
+</body>
+</html>

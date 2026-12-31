@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report written beside its growing sources</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the report and the chat: the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .sec { scroll-margin-top: 72px; min-width: 0; } .sec h2 { margin: 0 0 8px; font-size: var(--fs-20); line-height: 28px; } .sec p { max-width: 68ch; font-size: var(--fs-16); line-height: 1.6; overflow-wrap: anywhere; } .sec p + p { margin-top: 10px; }
+  .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin: 0 1px 0 3px; padding: 0 5px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-12); font-variant-numeric: tabular-nums; vertical-align: 2px; cursor: pointer; position: relative; } .cite::after { content: ""; position: absolute; inset: -4px -2px; } .cite:hover, .cite[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+  .cmp { width: 100%; max-width: 680px; margin: 14px 0; border-collapse: collapse; font-size: var(--fs-14); font-variant-numeric: tabular-nums; } .cmp th, .cmp td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .cmp thead th { color: var(--text-muted); font-size: var(--fs-13); } .cmp :is(th, td):not(:first-child) { text-align: right; padding-right: 0; padding-left: 12px; } .cmp .is-best :is(th, td) { font-weight: var(--fw-strong); }
+  .quiet { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .src { box-sizing: border-box; width: min(360px, calc(100vw - 16px)); } .src:popover-open { display: grid; gap: 8px; } .src q { font-style: normal; } .src a { justify-self: start; }
+  @media (max-width: 640px) { .src { width: 100%; } .cmp th, .cmp td { font-size: var(--fs-13); } .cite { min-width: 26px; height: 26px; border-radius: 13px; } .sec p { line-height: 1.75; } }
+  /* ---- this option ---- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px 32px; border-bottom: 1px solid var(--line); } .top > div:first-child { flex: 1 1 340px; min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; } .top__do { display: flex; gap: 8px; } .top .ui-progress { width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); height: calc(100dvh - var(--top, 100px)); min-height: 420px; } .two > * { min-width: 0; overflow-y: auto; padding: 24px 32px 40px; scrollbar-width: thin; } .two > aside { border-left: 1px solid var(--line); padding: 20px 24px 40px; }
+  #report { display: grid; align-content: start; gap: 28px; } .sec p { font-size: var(--fs-14); line-height: 1.6; } .sec h2 { font-size: var(--fs-16); line-height: 24px; } .sec.is-wait h2 { color: var(--text-muted); font-weight: var(--fw-regular); margin: 0; } .sec .ui-skel { display: block; height: 12px; margin: 8px 0; }
+  .shead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; } .shead h2 { font-size: var(--fs-16); } .slist { list-style: none; margin: 0; padding: 0; } .slist li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); } .slist li > span:first-child { flex: 0 0 20px; height: 20px; display: grid; place-items: center; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .slist .ui-two { flex: 1; } .slist .ui-link { align-self: start; margin-block: -3px; padding-block: 3px; } .slist li.is-new { animation: come .3s var(--ease-out); } @keyframes come { from { opacity: 0; transform: translateY(-6px); } } @media (prefers-reduced-motion: reduce) { .slist li.is-new { animation: none; } }
+  #tabs { display: none; }
+  @media (max-width: 860px) { .top { padding: 14px 16px; } .top__do { width: 100%; } .top__do .ui-btn { flex: 1; } #tabs { display: flex; margin: 12px 16px 0; } #tabs button { flex: 1; } .two { display: block; height: auto; } .two > *, .two > aside { padding: 16px; border: 0; overflow: visible; } .two[data-show="report"] > aside, .two[data-show="sources"] > #report { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><div><h1>Which carrier should deliver our regional orders?</h1><p class="ui-muted" id="line" role="status"></p></div><div class="top__do" id="do"></div><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Research"></progress></header>
+<div class="ui-segment" id="tabs" role="group" aria-label="Show"><button type="button" data-value="report" aria-pressed="true">Report</button><button type="button" data-value="sources" aria-pressed="false">Sources</button></div>
+<main class="two" id="two" data-show="report"><div id="report" tabindex="0" role="region" aria-label="Report"></div>
+  <aside aria-labelledby="sh" tabindex="0"><div class="shead"><h2 id="sh">Sources</h2><span class="ui-segment" id="kind" role="group" aria-label="Which sources"></span></div><ul class="slist" id="list"></ul></aside></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, looks for a carrier. The same question, report and sources in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const TITLE = 'Which carrier should deliver our regional orders?';
+const SOURCES = [null,
+  ['Regional delivery survey, October 2026', 'freightwatch.example', 'Of 100 regional parcels, Harbourne Freight delivered 96 on the promised day, Parcelway 94 and Southline Freight 91.'],
+  ['Harbourne Freight: business rates 2026', 'harbournefreight.example', 'Regional Victoria, up to 5 kg: $12.60, fuel surcharge included.'],
+  ['Your carrier bills, July to December', 'Northside Supplies, 26 bills', '3,640 parcels to regional Victoria, $14.20 each on average.'],
+  ['Southline Freight: price list', 'southlinefreight.example', 'Zone 3, up to 5 kg: $11.90 with surcharge.'],
+  ['Christmas delays by carrier', 'freightwatch.example', 'In the three weeks before Christmas, Southline Freight was on time for 84 of 100 parcels.'],
+  ['Harbourne Freight: pick-up times', 'harbournefreight.example', 'Melbourne west: pick-up on working days until 5 pm.'],
+  ['Harbourne Freight: terms for business accounts', 'harbournefreight.example', 'The first contract runs for 12 months. After that, 60 days’ notice.'],
+  ['Parcel complaints 2025 to 2026', 'consumeroffice.example', 'Harbourne Freight: 11 damage complaints for every 1,000 parcels.']];
+/* A sentence stands only while every source it names is in use. */
+const REPORT = [
+  { id: 'answer', title: 'Short answer', parts: [{ t: '**Move regional parcels to Harbourne Freight.** It is on time most often: 96 of 100 parcels.', c: [1] }, { t: 'With 140 parcels a week you save about $11,648 a year.', c: [2, 3] }, { t: 'Southline Freight costs less, but is late more often.', c: [1, 4] }, { table: true }] },
+  { id: 'cost', title: 'What it costs', parts: [{ t: 'You pay Parcelway $14.20 a parcel today, or $103,376 a year.', c: [3] }, { t: 'Harbourne Freight asks $12.60, which comes to $91,728.', c: [2] }, { t: 'Southline Freight asks $11.90, which comes to $86,632.', c: [4] }, { t: 'All prices are for up to 5 kg and include the fuel surcharge.' }] },
+  { id: 'time', title: 'How reliable they are', parts: [{ t: 'In a survey of 1,140 businesses, Harbourne Freight kept its promise for 96 of 100 parcels, Parcelway for 94 and Southline Freight for 91.', c: [1] }, { t: 'Before Christmas, when you send the most, Southline Freight fell to 84.', c: [5] }] },
+  { id: 'terms', title: 'Pick-up and contract', parts: [{ t: 'Harbourne Freight picks up until 5 pm, an hour later than Parcelway does today.', c: [6] }, { t: 'The first contract runs for 12 months, then you can leave with 60 days’ notice.', c: [7] }] },
+  { id: 'doubt', title: 'Where sources disagree', parts: [{ t: 'The survey counts 4 damaged parcels in 1,000 for Harbourne Freight. The consumer office counts 11 complaints.', c: [1, 8] }, { t: 'Ask for a trial of four weeks before you sign.' }] },
+  { id: 'missing', title: 'What I could not find', parts: [{ t: 'Prices above 22 kg. Harbourne Freight gives them only on request.' }, { t: 'Figures for Gippsland alone. The survey counts all of regional Victoria together.' }] }];
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const cite = (n) => `<button class="cite" type="button" data-n="${n}" aria-haspopup="dialog" aria-label="Source ${n}: ${esc(SOURCES[n][0])}">${n}</button>`;
+/* The numbers stay on the line of the last word. */
+const cited = (t, c = []) => strong(t).replace(/(\S+)$/, (w) => (c.length ? `<span class="ui-nowrap" style="white-space:nowrap">${w}${c.map(cite).join('')}</span>` : w));
+function table(off = new Set()) {
+  const cell = (n, v) => (off.has(n) ? 'Not known' : v), row = (name, price, time, best) => `<tr${best ? ' class="is-best"' : ''}><th scope="row">${name}</th><td>${price}</td><td>${time}</td></tr>`;
+  return `<table class="cmp"><thead><tr><th scope="col">Carrier</th><th scope="col">Price a parcel</th><th scope="col">On time</th></tr></thead><tbody>${row('Harbourne Freight', cell(2, '$12.60'), cell(1, '96%'), !off.size)}${row('Southline Freight', cell(4, '$11.90'), cell(1, '91%'))}${row('Parcelway, today', cell(3, '$14.20'), cell(1, '94%'))}</tbody></table>`;
+}
+function body(s, off = new Set()) {
+  const keep = s.parts.filter((p) => !(p.c ?? []).some((n) => off.has(n))), text = keep.filter((p) => p.t);
+  const p = s.id === 'missing' ? text.map((x) => `<p>${strong(x.t)}</p>`).join('') : text.length ? `<p>${text.map((x) => cited(x.t, x.c)).join(' ')}</p>` : '<p class="ui-muted">Not enough sources are left for this part.</p>';
+  return p + (keep.some((x) => x.table) ? table(off) : '');
+}
+const section = (s, off) => `<section class="sec" id="${s.id}" aria-labelledby="t-${s.id}"><h2 id="t-${s.id}">${esc(s.title)}</h2>${body(s, off)}</section>`;
+/* One popover for all numbers: which page, and the exact words. */
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet src" id="src" popover aria-label="Source"></div>');
+const src = document.getElementById('src');
+document.addEventListener('click', (e) => { const b = e.target.closest('.cite'); if (!b) return; const n = +b.dataset.n, s = SOURCES[n]; src.innerHTML = `<b>${esc(s[0])}</b><span class="quiet">${esc(s[1])}</span><q>${esc(s[2])}</q><a class="ui-link" href="#source-${n}">${n === 3 ? 'Open the bills' : 'Open the page'}</a>`; ui.show(src, b); });
+
+/* ---- this option ---- */
+/* What happens, in order: a page is found (number, or a page that is left out), or a part of the report is written. The short answer comes last. */
+const OUT = { a: ['Ten cheapest couriers', 'couriertips.example', 'An advert, with no prices'], b: ['Harbourne Freight opens a depot', 'regionalnews.example', 'Too old: March 2023'], c: ['Which courier do you use?', 'shopforum.example', 'Opinions, no figures'] };
+const RUN = [3, 'a', 4, 2, 'cost', 1, 'b', 5, 'time', 6, 7, 'c', 'terms', 8, 'doubt', 'missing', 'answer'], WHERE = (n) => REPORT.filter((s) => s.id !== 'answer' && s.parts.some((p) => p.c?.includes(n))).map((s) => s.title)[0];
+let at, off, again, phase, kind = 'used', timer, fresh = null;
+const seen = () => RUN.slice(0, at), done = (id) => phase !== 'running' || seen().includes(id), read = () => Math.round(3 + at / RUN.length * 28);
+function draw() {
+  const next = RUN.slice(at).find((x) => typeof x === 'string' && x.length > 1), run = phase === 'running';
+  const cut = REPORT.filter((s) => !seen().includes(s.id) && s.id !== 'answer');
+  $('#line').textContent = run ? `${read()} pages read, about ${Math.max(1, Math.round((RUN.length - at) * .7))} minutes left` : phase === 'early' ? `Finished early: ${read()} pages read, ${cut.length} ${cut.length === 1 ? 'part' : 'parts'} not written` : `Finished: ${read()} pages read`;
+  $('#bar').value = at / RUN.length * 100; $('#bar').hidden = !run; $('#do').innerHTML = run ? '<button class="ui-btn" type="button" id="now">Finish with what you have</button>' : phase === 'early' ? '<button class="ui-btn" type="button" id="on">Carry on reading</button>' : `<button class="ui-btn ui-btn--primary" type="button" id="save">${icon('download')}Save as PDF</button>`;
+  $('#report').innerHTML = REPORT.map((s) => { const ready = seen().includes(s.id) || (phase === 'early' && s.id === 'answer'), skel = '<span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:78%"></span>';
+    if (again.has(s.id)) return `<section class="sec"><h2>${s.title}</h2><p class="quiet">Writing it again without that source</p>${skel}</section>`; if (ready) return section(s, new Set([...off, ...(phase === 'early' ? [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !seen().includes(n)) : [])])); if (!run) return `<section class="sec is-wait"><h2>${s.title}: not written</h2></section>`;
+    return s.id === next && s.id !== 'answer' ? `<section class="sec"><h2>${s.title}</h2>${skel}</section>` : `<section class="sec is-wait"><h2>${s.title}${s.id === 'answer' ? ': comes last, from all the parts below' : ''}</h2></section>`; }).join('');
+  const use = seen().filter((x) => typeof x === 'number' && !off.has(x)).reverse(), left = [...[...off].filter((n) => seen().includes(n)), ...seen().filter((x) => OUT[x]).reverse()];
+  $('#kind').innerHTML = [['used', `Used ${use.length}`], ['left', `Left out ${left.length}`]].map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${k === kind}">${t}</button>`).join(''); $('#tabs [data-value="sources"]').textContent = `Sources ${use.length}`;
+  $('#list').innerHTML = (kind === 'used' ? use : left).map((n) => { const s = OUT[n] ?? SOURCES[n]; return `<li${n === fresh ? ' class="is-new"' : ''}><span>${OUT[n] ? icon('minus', 'sm') : n}</span><span class="ui-two ui-two--wrap"><a class="ui-link ui-link--quiet" href="#source-${n}">${esc(s[0])}</a><small>${esc(s[1])}</small><small>${OUT[n] ? s[2] : off.has(n) ? 'You left it out' : `For: ${WHERE(n)}`}</small></span>${OUT[n] ? '' : off.has(n) ? `<button class="ui-btn ui-btn--sm" type="button" data-back="${n}" aria-label="Use ${esc(s[0])} again">Use again</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${n}" data-ui-tip="Do not use this" data-ui-tip-side="left" aria-label="Do not use ${esc(s[0])}">${icon('x', 'sm')}</button>`}</li>`; }).join('') || `<li class="ui-muted">${kind === 'used' ? 'No page is used yet.' : 'Nothing was left out.'}</li>`;
+}
+/* Taking a source away writes every finished part that named it again, without the sentences that rested on it. */
+function use(n, yes) { const old = new Set(off); yes ? off.delete(n) : off.add(n); const hit = REPORT.filter((s) => (done(s.id) || seen().includes(s.id)) && s.parts.some((p) => p.c?.includes(n))).map((s) => s.id); again = new Set([...again, ...hit]); draw(); setTimeout(() => { hit.forEach((h) => again.delete(h)); draw(); }, 1500);
+  if (!yes) ui.toast(`Left out: ${SOURCES[n][0]}`, { action: 'Undo', onAction() { off = old; draw(); } }); }
+const go = () => { clearInterval(timer); phase = 'running'; timer = setInterval(() => { fresh = RUN[at]; at++; if (at >= RUN.length) { clearInterval(timer); phase = 'done'; ui.say('The report is finished'); } draw(); fresh = null; }, 2400); };
+$('#do').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'now') { clearInterval(timer); phase = 'early'; draw(); ui.settle($('#do')); $('#on').focus(); ui.say('Finished with what was read so far'); } else if (b.id === 'on') { go(); draw(); $('#now').focus(); } else ui.toast('regional-carriers.pdf saved', { kind: 'good' }); };
+$('#list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = $$('#list li').indexOf(b.closest('li')); use(+(b.dataset.off ?? b.dataset.back), !!b.dataset.back); ($$('#list li')[Math.min(i, $$('#list li').length - 1)]?.querySelector('button') ?? $('#kind button')).focus(); };
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); $(`#kind [data-value="${kind}"]`).focus(); });
+$('#tabs').addEventListener('ui:change', (e) => { $('#two').dataset.show = e.detail.value; });
+new ResizeObserver(([r]) => document.documentElement.style.setProperty('--top', `${Math.ceil(r.target.offsetHeight)}px`)).observe($('.top'));
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); off = new Set(s === 'source-removed' ? [4] : []); again = new Set(); kind = s === 'left-out' ? 'left' : 'used'; at = { finished: 17, 'source-removed': 17, 'finished-early': 9, 'just-started': 1 }[s] ?? 9; phase = { finished: 'done', 'source-removed': 'done', 'finished-early': 'early' }[s] ?? 'running'; if (s === 'left-out') { at = 17; phase = 'done'; } if (phase === 'running') go(); draw(); });
+</script>
+</body>
+</html>

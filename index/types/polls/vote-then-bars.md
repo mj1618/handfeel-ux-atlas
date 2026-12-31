@@ -88,4 +88,4 @@ The same card at full width. Rows are at least 44 px high, and long answers wrap
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
 - Alternative to [Poll where voters add answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md): Bars as usual, and a voter can add the answer that is missing while the poll runs.
-- Alternative to [Live audience poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/live-on-a-big-screen.md): People enter a code on their phone and vote. The bars grow on the big screen.
+- Alternative to [Group vote on places](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/group-vote-on-places.md) in Journey and trip planners: Everybody says yes or no to each place. What most people want goes in.

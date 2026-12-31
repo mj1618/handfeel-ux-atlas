@@ -81,3 +81,5 @@ People first. Choosing one opens their page with "All people" at the top to go b
 - [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md): A list of everything you own with who has it and where. Press one to hand it over.
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Offboarding checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/offboarding-checklist.md) in Offboarding: One list for one leaver: handover, return kit, access off and final pay, each with name and day.
+- Alternative to [Exit page for the employee](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/employee-exit-page.md) in Offboarding: The leaver sees the last day, four things to do and what they get, on their own page.

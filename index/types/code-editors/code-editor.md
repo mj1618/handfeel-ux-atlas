@@ -81,3 +81,4 @@ Code first, the test result under it. A row above the keyboard has the signs tha
 - [Form and code side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
 - [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 - [Runnable code example](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/runnable-code.md) in Code blocks and snippets: Change the code on the page, press Run, and see the result beside it.
+- Alternative to [Text beside the diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/text-to-diagram.md) in Diagram editors: Type lines such as “Order -> Pack” and the diagram draws itself beside them.

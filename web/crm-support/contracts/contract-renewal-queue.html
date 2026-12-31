@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract renewal queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  html, body { height: 100%; } .desk { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100dvh; }
+  .line { border-right: 1px solid var(--line); overflow-y: auto; min-width: 0; } .line header { padding: var(--sp-5) var(--sp-4) var(--sp-2); } .line h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .line header p { margin: 0; color: var(--text-muted); }
+  .line .ui-list__row { width: 100%; border-inline: 0; border-top: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .main { overflow-y: auto; padding: var(--sp-10) var(--sp-8); min-width: 0; } .main > div { max-width: 640px; display: grid; gap: var(--sp-6); }
+  .main h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .main p { margin: 0; } .lead { display: grid; gap: var(--sp-1); }
+  .ways { display: grid; gap: var(--sp-2); } .way { display: flex; align-items: center; gap: var(--sp-4); width: 100%; min-height: 64px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .way:hover { background: var(--wash-1); } .way .ui-two { flex: 1; min-width: 0; } .way b { font-weight: var(--fw-strong); }
+  .letter { min-height: 260px; } .back { display: none; justify-self: start; margin-left: -8px; }
+  @media (max-width: 860px) { .desk { grid-template-columns: minmax(0, 1fr); height: auto; } .line { border: 0; padding-bottom: var(--sp-6); } .is-one .line, .desk:not(.is-one) .main { display: none; } .main { padding: var(--sp-4); } .back { display: inline-flex; } }
+</style>
+</head>
+<body>
+<div class="desk" id="desk"><section class="line" aria-label="Contracts to decide"><header><h1 id="n" tabindex="-1"></h1><p>Soonest last day first</p></header><div id="line"></div></section><main class="main"><div id="main"></div></main></div>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* the short record in the side drawer */
+const facts = c => `${open90(c) ? `<div class="ask"><div><b>${E(next(c).a)}</b><p class="ui-muted">${c.renews ? `After that it renews until ${day(again(c))} for ${cash(c.year)}.` : `It stops unless you agree on a new one.`}</p></div><div class="ui-row"><button class="ui-btn" data-plan="renew">${c.renews ? 'Let it renew' : 'Renew it'}</button><button class="ui-btn" data-plan="end">${c.renews ? 'End it' : 'Let it end'}</button></div></div>` : ''}
+  <dl class="ui-dl ui-dl--rows">${open90(c) ? '' : `<div><dt>Next</dt><dd>${E(next(c).a)}</dd></div>`}<div><dt>${c.side === 'c' ? 'They pay' : 'We pay'}</dt><dd class="ui-num">${cash(c.year)} a year</dd></div><div><dt>Started</dt><dd>${day(c.start)}</dd></div><div><dt>Ends</dt><dd>${day(c.end)}</dd></div><div><dt>Renews by itself</dt><dd>${c.renews ? 'Yes, for a year' : 'No'}</dd></div><div><dt>Notice</dt><dd>${c.notice} days</dd></div><div><dt>Looked after by</dt><dd>${E(c.owner)}</dd></div></dl>`;
+const drawerHead = c => `<span class="ui-two ui-two--wrap"><span class="ui-dialog__title" id="rec-t" role="heading" aria-level="2">${E(c.who)}</span><small>${E(c.what)}, ${c.id}</small></span>`;
+/* this option */
+let cur = 'CT-118', step = 'choose', missed = false;
+const inLine = () => CONTRACTS.filter(c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 200).sort((a, b) => actBy(a) < actBy(b) ? -1 : 1), done = () => CONTRACTS.filter(c => c.plan);
+const group = c => { const n = gap(TODAY, actBy(c)); return n < 0 ? 'Too late to give notice' : n <= 7 ? 'This week' : n <= 45 ? 'By the end of January' : 'Later'; };
+const USE = { 'CT-118': ['Paid on time every month', '2 complaints this year, both put right'], 'CT-096': ['Vans used on 4 days of 5', '1 van in repair twice this year'], 'CT-128': ['38 of 45 people used it in December'], 'CT-131': ['1 invoice paid 12 days late', 'No complaints this year'], 'CT-109': ['Price went up twice since 2024'], 'CT-140': ['Paid on time every month'] };
+const row = c => `<li><button class="ui-list__row" data-id="${c.id}" ${c.id === cur ? 'aria-current="true"' : ''}><span class="ui-two"><span>${E(c.who)}</span><small>${c.plan ? (c.plan === 'end' ? 'Will end' : c.plan === 'talk' ? 'Asked for new terms' : 'Will renew') : E(c.what)}</small></span><span class="ui-list__end ui-num ${c.plan ? 'ui-muted' : gap(TODAY, actBy(c)) <= 7 ? 'bad ui-strong' : ''}">${c.plan ? ui.icon('check', 'sm') : day(actBy(c), false)}</span></button></li>`;
+function draw() {
+  const l = inLine(), g = [...new Set(l.map(group))]; $('#n').textContent = l.length ? `${l.length} ${l.length === 1 ? 'contract' : 'contracts'} to decide` : 'All decided';
+  $('#line').innerHTML = g.map(t => `<h2 class="ui-list__group"><b>${t}</b></h2><ul class="ui-list">${l.filter(c => group(c) === t).map(row).join('')}</ul>`).join('') + (done().length ? `<h2 class="ui-list__group"><b>Decided</b></h2><ul class="ui-list">${done().map(row).join('')}</ul>` : '');
+  const c = byId(cur), back = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('chevron-left')}All contracts</button>`;
+  if (!c) return $('#main').innerHTML = `${back}<div class="ui-empty"><i data-ui-art="done"></i><h3 tabindex="-1" id="h">Nothing left to decide</h3><p>The next last day is 1 August 2027.</p></div>`;
+  const n = gap(TODAY, actBy(c)), stop = day(c.end), on = day(again(c)), head = (t, p) => `${back}<div class="lead"><p class="ui-muted">${E(c.who)}, ${E(c.what.toLowerCase())}</p><h2 tabindex="-1" id="h">${t}</h2><p class="${n <= 7 && !c.plan ? 'bad' : 'ui-muted'}">${p}</p></div>`;
+  if (c.plan) $('#main').innerHTML = head(c.plan === 'end' ? `Ends on ${stop}` : c.plan === 'talk' ? 'Waiting for their answer' : `Renews on ${day(add(c.end, 1))}`, c.plan === 'end' ? (c.renews ? 'Notice sent today.' : 'It is not renewed.') : c.plan === 'talk' ? `Asked today. Without an answer it still ${c.renews ? 'renews' : 'ends'}, so this comes back ${n > 3 ? 'in 3 days' : 'tomorrow'}.` : `Until ${on}, for ${cash(c.year)}.`) + (c.plan === 'end' && c.renews ? '' : '<div><button class="ui-btn" data-k="again">Decide again</button></div>');
+  else if (step === 'letter') $('#main').innerHTML = head('Check the notice', `Send it by ${day(actBy(c))} so it counts.`) + `<div class="ui-field"><label class="ui-label" for="letter">Email to ${E(c.who)}</label><textarea class="ui-textarea letter" id="letter">Hello,\n\nPlease take this as our notice for contract ${c.id} (${E(c.what.toLowerCase())}). It ends on ${stop} and we do not want it to renew.\n\nPlease confirm that you have received this.\n\nKind regards\n${E(c.owner)}\nBrightwater Cleaning</textarea></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-k="send">Send notice</button><button class="ui-btn" data-k="cancel">Back to the choice</button></div>`;
+  else $('#main').innerHTML = (n < 0 ? head(`It renews on ${day(add(c.end, 1))}`, `The last day to give notice was ${day(actBy(c))}. You can still ask for new terms.`) : head(c.renews ? `Decide by ${day(actBy(c), n > 200)}` : `Ends ${stop}. Renew it?`, `${inDays(n).replace(/^./, x => x.toUpperCase())}. If you do nothing, it ${c.renews ? `renews until ${on}` : 'stops'}.`))
+    + `<div class="ways"><button class="way" data-k="renew"><span class="ui-two ui-two--wrap"><b>${c.renews ? 'Let it renew' : 'Renew for a year'}</b><small>Same terms until ${on}</small></span><span class="ui-num">${cash(c.year)}</span></button><button class="way" data-k="talk"><span class="ui-two ui-two--wrap"><b>Ask for new terms</b><small>They get an email from ${E(c.owner)}</small></span></button>${n < 0 ? '' : `<button class="way" data-k="end"><span class="ui-two ui-two--wrap"><b>End it</b><small>${c.renews ? 'You see the notice before it is sent' : `It stops on ${stop}`}</small></span><span class="ui-num">${stop}</span></button>`}</div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>${c.side === 'c' ? 'They pay' : 'We pay'}</dt><dd>${cash(c.year)} a year</dd></div>${USE[c.id] ? `<div><dt>This year</dt><dd>${USE[c.id].join('<br>')}</dd></div>` : ''}</dl>`;
+}
+function settle(how) { const c = byId(cur), was = cur; c.plan = how; step = 'choose'; const l = inLine(); cur = l.length ? (l.find(x => actBy(x) >= actBy(c)) || l[0]).id : ''; draw(); $('#h').focus(); ui.settle($('#main')); $('.main').scrollTop = 0; if (innerWidth <= 860) scrollTo(0, 0);
+  const t = how === 'end' && c.renews ? 'Notice sent to ' + c.who : how === 'talk' ? 'Asked ' + c.who : how === 'end' ? c.who + ' will end' : c.who + ' will renew';
+  how === 'end' && c.renews ? ui.toast(t, { kind: 'good' }) : ui.toast(t, { ms: 10000, action: 'Undo', onAction() { c.plan = ''; cur = was; draw(); } }); }
+$('#line').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; cur = b.dataset.id; step = 'choose'; $('#desk').classList.add('is-one'); draw(); innerWidth <= 860 ? $('#h').focus() : $(`[data-id="${cur}"]`).focus(); });
+$('#main').addEventListener('click', e => { if (e.target.closest('#back')) { $('#desk').classList.remove('is-one'); draw(); return ($(`[data-id="${cur}"]`) || $('#n')).focus(); }
+  const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (k === 'again') { byId(cur).plan = ''; draw(); return $('#h').focus(); } if (k === 'cancel') { step = 'choose'; draw(); return $('[data-k="end"]').focus(); }
+  if (k === 'end' && byId(cur).renews) { step = 'letter'; draw(); $('#h').focus(); return ui.settle($('#main')); } settle(k === 'send' ? 'end' : k); });
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state; if (s !== 'default') $('#desk').classList.add('is-one'); if (s === 'check-the-notice') step = 'letter'; if (s === 'last-day-missed') byId('CT-118').notice = 75; if (s === 'does-not-renew') cur = 'CT-131'; if (s === 'all-decided') { inLine().forEach((c, i) => c.plan = i % 3 === 1 ? 'end' : 'renew'); cur = ''; } draw(); }, 0)); draw();
+</script>
+</body>
+</html>

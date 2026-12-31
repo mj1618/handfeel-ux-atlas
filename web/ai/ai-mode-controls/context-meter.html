@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context window meter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box and the answers: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: flex; flex-direction: column; gap: 24px; max-width: 768px; margin: 0 auto; padding: 40px 24px 24px; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__in { display: block; box-sizing: border-box; width: 100%; min-height: 56px; max-height: 212px; margin: 0; padding: 2px 6px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+  .pb__start { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; } .pb__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .note { margin: 8px 0 0; padding-inline: 6px; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-bad { color: var(--bad); } .note:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply .ui-list { margin: 0; border-block: 1px solid var(--line); }
+  .reply .from, .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .reply ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .reply ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .doing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .ui-icon { color: var(--text-muted); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .room { padding: 20px 16px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  #ring { gap: 6px; font-variant-numeric: tabular-nums; } #ring svg { width: 20px; height: 20px; transform: rotate(-90deg); } #ring circle { fill: none; stroke-width: 3; stroke: var(--line-press); } #ring .on { stroke: var(--text-muted); stroke-linecap: round; } #ring.is-warn .on { stroke: var(--warn); } #ring.is-full .on { stroke: var(--bad); }
+  .room-pop { box-sizing: border-box; width: min(400px, calc(100vw - 16px)); gap: 14px; } .room-pop:popover-open { display: grid; } .room-pop > .ui-btn { justify-self: start; } .room-pop p { margin: 0; } .room-pop__top b { display: block; font-size: var(--fs-20); line-height: 28px; }
+  .fill { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); } .fill i { flex: none; width: var(--w); background: var(--c); }
+  .parts { list-style: none; margin: 0; padding: 0; } .parts li { display: flex; align-items: center; gap: 10px; min-height: 36px; } .parts li > i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); } .parts li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .parts .ui-num { color: var(--text-muted); } .parts .gap { width: 28px; flex: none; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray:empty { display: none; } .tray .ui-token { height: 28px; max-width: 100%; font-weight: var(--fw-regular); }
+  .room-pop .fill { margin-top: -4px; }
+  @media (max-width: 640px) { .room-pop { width: 100%; } .parts li { min-height: 44px; } .parts .gap { width: 40px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><div class="talk" id="talk" role="region" aria-label="Conversation"></div><div id="dock"></div></main>
+<div class="ui-popover ui-popover--sheet room-pop" id="pop" popover aria-label="How full this chat is" tabindex="-1"></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers and invoices in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const LATE = [[HOTEL, 'INV-2042', 6415, 7], ['Marchetti Catering', 'INV-2031', 4290, 28], ['Okafor and Daughters', 'INV-2037', 1860.5, 19], ['Delacroix Interiors', 'INV-2033', 1145, 24], ['Bellbird Primary School', 'INV-2040', 932, 10], ['Banksia Dental Group', 'INV-2038', 640, 17]];
+const OWED = LATE.reduce((n, l) => n + l[2], 0), LONG = LATE.filter((l) => l[3] > 21).sort((a, b) => b[3] - a[3]);
+const rows = (list) => ({ rows: list.map(([who, no, sum, days]) => [who, `${no}, ${days} days late`, money(sum)]) });
+const NOTHING = ['I could not find that in your invoices or customers, so I would only be guessing. Ask about late invoices, or name a customer.'];
+const about = (q) => /late|overdue|chase|remind|owe|unpaid|invoice|paid|pay/i.test(q);
+
+/* An answer is a list of blocks: text with **strong** words, { rows }, { steps }, { links }, { from }, { act: [label, run, main] }. */
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.from ? `<p class="from">${esc(b.from)}</p>`
+  : b.steps ? `<ol>${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+  : b.links ? `<ul class="links">${b.links.map(([t, h]) => `<li><a class="ui-link" href="#source">${esc(t)}</a> <span class="ui-small ui-muted">${esc(h)}</span></li>`).join('')}</ul>`
+  : b.act ? `<div><button class="ui-btn${b.act[2] ? ' ui-btn--primary' : ''}" type="button" data-act>${esc(b.act[0])}</button></div>`
+  : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+function fill(el, blocks) {
+  el.insertAdjacentHTML('beforeend', blocks.map(block).join(''));
+  const acts = blocks.filter((b) => b.act); $$('[data-act]', el).slice(-acts.length || Infinity).forEach((b, i) => { b.onclick = () => acts[i].act[1](el, b); });
+}
+const toEnd = () => scrollTo({ top: document.documentElement.scrollHeight });
+/* The question, a waiting line, then the answer. stop() ends the waiting and says so. */
+function reply({ q, doing = 'Looking through your invoices', wait = 1100, blocks, now, done, also = '' }) {
+  const talk = $('#talk'); if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  const end = () => { el.innerHTML = ''; fill(el, blocks); done?.(el); };
+  if (now) { end(); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${esc(doing)}</span>${also}</p>`; ui.say(doing); toEnd();
+  const t = setTimeout(() => { end(); ui.say('The answer is ready'); toEnd(); }, wait);
+  return { el, stop() { clearTimeout(t); el.innerHTML = '<p class="from">You stopped it. Nothing was changed.</p>'; ui.say('Stopped'); done?.(null); } };
+}
+/* The box: grows with the text, Enter sends, Shift+Enter makes a line, Send turns into Stop while it works. */
+function promptBox({ label = 'Your message', placeholder = 'Ask about your invoices or customers', start = '', end = '', send, stop, typed }) {
+  const host = $('#dock'); host.innerHTML = `<form class="pb" novalidate><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><div class="pb__foot"><div class="pb__start">${start}</div><div class="pb__end">${end}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><p class="note" role="status"></p>`;
+  const form = $('.pb', host), input = $('.pb__in', host), btn = $('.pb__send', host), note = $('.note', host), touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = { form, input, busy: false, blocked: false,
+    draw() { input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${Math.min(212, input.scrollHeight)}px`; if (box.busy) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', !input.value.trim() || box.blocked); },
+    set(t) { input.value = t; box.draw(); }, focus() { setTimeout(() => input.focus({ preventScroll: true })); },
+    note(html, bad) { note.classList.toggle('is-bad', !!bad); if (note.innerHTML !== html) note.innerHTML = html; },
+    work(on) { box.busy = on; since = Date.now(); btn.classList.toggle('is-stop', on); btn.classList.toggle('ui-btn--primary', !on); btn.classList.toggle('ui-btn--icon', !on); btn.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); btn.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    go() { const q = input.value.trim(); if (box.busy) { if (Date.now() - since > 600) stop?.(); return; } if (!q || box.blocked) { input.focus(); return; } send(q); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat && !box.busy) box.go(); } else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+
+/* ---- this option ---- */
+const PARTS = [{ id: 'talk', name: 'This conversation', n: 28, c: 1 }, { id: 'price', name: 'price-list-2026.pdf', n: 19, c: 2, file: true }, { id: 'orders', name: 'december-orders.csv', n: 9, c: 3, file: true }, { id: 'rules', name: 'Your instructions', n: 4, c: 4 }];
+let parts = [], run, short = false; const pop = document.getElementById('pop'), used = () => parts.reduce((n, p) => n + p.n, 0), msgs = () => Math.max(0, Math.floor((100 - used()) / 1.5));
+const box = promptBox({ start: '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="plus" aria-label="Add a file"></button>', end: '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="ring" type="button" data-ui-popover="pop" data-ui-align="end"></button>', stop: () => run?.stop(),
+  send(q) { box.set(''); box.work(true); part('talk').n += 1.5; draw(); run = reply({ q, blocks: about(q) ? [`**${LATE.length} invoices are overdue, ${money(OWED)} in all.**`, rows(LATE.slice(0, 2))] : NOTHING, done() { box.work(false); draw(); } }); } });
+$('#plus').innerHTML = icon('plus'); const part = (id) => parts.find((p) => p.id === id), pct = (n) => (n < 1 ? 'under 1%' : `${Math.round(n)}%`);
+$('.pb').insertAdjacentHTML('afterbegin', '<div class="tray" id="tray"></div>');
+function draw() {
+  const n = Math.min(100, used()), full = n >= 99, near = n >= 80, r = $('#ring'), c = 2 * Math.PI * 8; r.className = `ui-btn ui-btn--ghost ui-btn--sm${full ? ' is-full' : near ? ' is-warn' : ''}`;
+  r.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle class="on" cx="10" cy="10" r="8" stroke-dasharray="${n / 100 * c} ${c}"/></svg><span>${full ? 'Full' : `${Math.round(n)}%`}</span>`; r.setAttribute('aria-label', `This chat is ${Math.round(n)}% full. What takes the room`);
+  box.blocked = full; box.draw(); if (!box.busy) box.note(full ? 'This chat is full. Shorten the conversation or remove a file, then send.' : near ? `Nearly full: room for about ${msgs()} more messages. Older messages will be shortened first.` : '', full);
+  $('#tray').innerHTML = parts.filter((p) => p.file).map((p) => `<span class="ui-token"><span class="ui-truncate">${p.name}</span><button type="button" data-off="${p.id}" aria-label="Remove ${p.name}">${icon('x', 'sm')}</button></span>`).join('');
+  const talk = part('talk').n; pop.innerHTML = `<div class="room-pop__top"><b>${full ? 'This chat is full' : `Room for about ${msgs()} more messages`}</b><p class="from">${Math.round(n)}% used</p></div><div class="fill" aria-hidden="true">${parts.map((p) => `<i style="--w:${p.n}%;--c:var(--c${p.c})"></i>`).join('')}</div><ul class="parts">${parts.map((p) => `<li style="--c:var(--c${p.c})"><i aria-hidden="true"></i><span>${p.name}${p.id === 'talk' && short ? ', shortened' : ''}</span><span class="ui-num">${pct(p.n)}</span>${p.file ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${p.id}" aria-label="Remove ${p.name}">${icon('x', 'sm')}</button>` : '<span class="gap"></span>'}</li>`).join('')}</ul>${talk > 10 ? '<button class="ui-btn" type="button" data-short>Shorten the conversation</button><p class="from">Older messages become a summary the assistant reads. You still see all of them.</p>' : ''}`;
+}
+function change(fn, said) { const old = parts.map((p) => ({ ...p })), was = short; fn(); draw(); ui.toast(said, { action: 'Undo', onAction() { parts = old; short = was; draw(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-off], [data-short]'); if (!b) return; const inPop = pop.contains(b);
+  if (b.dataset.off) { const p = part(b.dataset.off); change(() => { parts = parts.filter((x) => x !== p); }, `${p.name} removed`); } else { const before = Math.round(used()); change(() => { part('talk').n = 6; short = true; }, `Shortened: ${before}% is now ${Math.round(used() - part('talk').n + 6)}%`); }
+  if (inPop) pop.focus(); else box.focus(); });
+$('#plus').onclick = () => { const next = [['notes', 'customer-notes.docx', 7, 5], ['terms', 'carrier-terms.pdf', 12, 6], ['price', 'price-list-2026.pdf', 19, 2], ['orders', 'december-orders.csv', 9, 3]].find(([id]) => !part(id)); if (!next) { box.note('All your files are added.'); return; } const [id, name, n, c] = next; if (used() + n > 100) { box.note(`${name} does not fit: it needs ${n}%, and ${Math.max(0, Math.floor(100 - used()))}% is left.`, true); return; } parts.splice(-1, 0, { id, name, n, c, file: true }); draw(); ui.say(`${name} added. ${Math.round(used())}% used`); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; run?.stop(); $('#talk').innerHTML = ''; box.work(false); short = s === 'shortened'; parts = PARTS.map((p) => ({ ...p })); part('talk').n = { 'nearly-full': 55, full: 68, shortened: 6 }[s] ?? 28; if (s === 'new') parts = [{ ...PARTS[0], n: 0 }, { ...PARTS[3] }]; box.set(s === 'full' ? 'Which invoices are overdue?' : ''); draw();
+  if (/default|shortened/.test(s)) setTimeout(() => ui.show(pop, $('#ring'), { align: 'end' }), 60);
+});
+</script>
+</body>
+</html>

@@ -92,3 +92,4 @@ One column, amounts still two by two. What the money does moves below the form. 
 - [Fundraising appeal page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/fundraising-appeal-page.md): The story on the left. Goal, total so far and the Give button stay beside it.
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - Alternative to [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md): Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- Alternative to [Fundraiser page with a goal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/fundraising-pages/goal-bar-donation-page.md) in Fundraising pages: One column: a big total with its bar, a Donate button, then the story and who gave.

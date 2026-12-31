@@ -171,15 +171,15 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Video doctor visit `video-doctor-visit` | flow | 40 | built | `patient-forms` | 2 of 3 | Wait room, device check, call, notes beside |
 | Workout session screen `workout-session-screen` | screen | 40 | mapped |  | 0 of 6 | Big live numbers during exercise, paged by swipe |
 | Candidate profile `candidate-profile` | page | 39 | mapped |  | 0 of 0 | CV, scores and notes |
-| Contract page `contract-page` | page | 39 | mapped |  | 0 of 0 | Clauses, parties and signatures |
-| Contracts list `contracts-list` | page | 39 | mapped |  | 0 of 0 | Contracts with dates and state |
+| Contract page `contract-page` | page | 39 | built | `contracts` | 2 of 2 | Clauses, parties and signatures |
+| Contracts list `contracts-list` | page | 39 | built | `contracts` | 3 of 3 | Contracts with dates and state |
 | Mileage log `mileage-log` | component | 39 | mapped |  | 0 of 5 | Distance claim by map, odometer or auto tracking |
-| Offboarding checklist `offboarding-checklist` | flow | 39 | mapped |  | 0 of 0 | Return kit, access off, final pay |
+| Offboarding checklist `offboarding-checklist` | flow | 39 | built | `offboarding` | 5 of 5 | Return kit, access off, final pay |
 | Personal budget planner `personal-budget-planner` | screen | 39 | built | `budgets-forecasts` | 1 of 5 | Limits per spending group and how much is left |
 | Post a job `post-a-job` | flow | 39 | mapped |  | 0 of 0 | Writes and publishes a job |
 | Prescription writer `prescription-writer` | flow | 39 | mapped |  | 0 of 3 | Choose drug, strength, dose, quantity and pharmacy, then sign |
 | Push message composer `push-message-composer` | screen | 39 | mapped |  | 0 of 0 | Title, picture, phone preview |
-| Savings goal `savings-goal` | component | 39 | mapped |  | 0 of 8 | Name, picture, target, auto save |
+| Savings goal `savings-goal` | component | 39 | built | `savings-goals` | 7 of 9 | Name, picture, target, auto save |
 | Vaccination record and schedule `vaccination-record-and-schedule` | component | 39 | mapped |  | 0 of 6 | Vaccines by age with given, due and overdue |
 | Allergy list `allergy-list` | component | 38 | mapped |  | 0 of 0 | Substances, reactions and severity; says so when none are known |
 | Bank rules editor `bank-rules-editor` | screen | 38 | mapped |  | 0 of 0 | Conditions that match or post bank lines on their own |
@@ -208,13 +208,13 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Kitchen display `kitchen-display` | screen | 37 | reviewed | `order-handling` | 1 of 9 | Tells the kitchen what to make and what is late |
 | Loan calculator `loan-calculator` | component | 37 | reviewed | `checkers-calculators` | 1 of 4 | Sum, term, rate give monthly |
 | Merchant payout view `merchant-payout-view` | screen | 37 | built | `payouts` | 3 of 3 | Sales, fees, on the way, paid |
-| Payee picker `payee-picker` | component | 37 | mapped |  | 0 of 3 | Faces, saved, new |
+| Payee picker `payee-picker` | component | 37 | built | `scheduled-payments` | 3 of 3 | Faces, saved, new |
 | Reference range bar `reference-range-bar` | component | 37 | mapped |  | 1 of 2 | Where a value falls in low, normal, high |
 | Rent payment page `rent-payment-page` | flow | 37 | reviewed | `property-screen` | 1 of 1 | Balance, method, autopay and split with roommates |
 | Results inbox `results-inbox` | screen | 37 | built | `health-screen` | 1 of 4 | New results to look at, sign and act on, abnormal first |
 | Route planner with many stops `route-planner-with-many-stops` | screen | 37 | reviewed | `maps` `logistics-screen` | 2 of 5 | Stops ordered for least drive, drag to change |
 | Sales targets `sales-targets` | page | 37 | mapped |  | 0 of 2 | Goals per person and period |
-| Scheduled payments and direct debits `scheduled-payments-and-direct-debits` | screen | 37 | mapped |  | 0 of 3 | Next dates, change, stop |
+| Scheduled payments and direct debits `scheduled-payments-and-direct-debits` | screen | 37 | built | `scheduled-payments` | 3 of 3 | Next dates, change, stop |
 | Shift swap `shift-swap` | screen | 37 | built | `rosters` | 2 of 2 | Offer, take and approve a shift |
 | Shipment progress steps `shipment-progress-steps` | component | 37 | reviewed | `status-trackers` | 2 of 2 | Picked up, at port, customs, delivered |
 | Supplier payments `supplier-payments` | page | 37 | mapped |  | 0 of 0 | Money out to suppliers |

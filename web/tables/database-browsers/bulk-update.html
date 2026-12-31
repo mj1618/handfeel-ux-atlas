@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk update with preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { gap: 20px; } h1 { font-size: var(--fs-20); line-height: 28px; }
+  .say { display: grid; gap: 10px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--surface-2); } .say > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .say .w { width: 56px; font-weight: var(--fw-strong); } .say .ui-select { min-width: 130px; } .say .ui-input { width: 190px; background: var(--surface); } .say select { background-color: var(--surface); }
+  .res { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .res h2 { font-size: var(--fs-24); line-height: 32px; } .res p { color: var(--text-muted); } .res .warn { color: var(--bad); font-weight: var(--fw-medium); }
+  del { color: var(--text-muted); } .nul { color: var(--text-muted); font-style: italic; } .ba { display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: center; } .ba b { padding: 0 6px; border-radius: 4px; background: color-mix(in oklab, var(--warn) 17%, var(--surface)); } tr.out .ba b { background: none; font-weight: 400; } tr.out td { color: var(--text-muted); } .ui-dialog__body { display: grid; gap: 14px; }
+  @media (max-width: 640px) { .say { padding: 14px; } .say .w { width: 100%; } .say .ui-select, .say .ui-input { flex: 1 1 120px; width: auto; min-width: 0; } .res .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <h1>Change many rows in customers</h1>
+  <form class="say" id="f"><div><span class="w">Where</span><span class="ui-select"><select id="c" aria-label="Column to look at"></select></span><span class="ui-select"><select id="o" aria-label="Rule"><option value="is">is</option><option value="not">is not</option><option value="has">contains</option><option value="null">is NULL</option></select></span><input class="ui-input" id="v" aria-label="Value to look for"></div>
+    <div><span class="w">Set</span><span class="ui-select"><select id="sc" aria-label="Column to change"></select></span><span>to</span><input class="ui-input" id="sv" aria-label="New value"></div></form>
+  <div class="res"><div aria-live="polite"><h2 id="n"></h2><p id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="run"></button></div>
+  <div id="tab"></div>
+</main>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-t"></h2></div><div class="ui-dialog__body"><p id="s-b"></p><div class="ui-field"><label class="ui-label" for="s-i" id="s-l"></label><input class="ui-input" id="s-i" inputmode="numeric" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" id="s-go">Change them</button></div></dialog>
+<script>
+  /* The database of an invoicing app. All made up, always the same. */
+  const DB = (() => {
+    let s = 7411; const r = () => (s = (s * 48271) % 2147483647) / 2147483647, n = (a) => a[Math.floor(r() * a.length)];
+    const who = ['Bellbird Primary School', 'Okafor and Daughters', 'Pellrowe Dental', 'Harbour Bakery', 'Northcote Cycles', 'Lindqvist Joinery', 'Sunday Print Co', 'Alexandria Featherstonehaugh-Montgomery Architects', 'Greenway Plumbing', 'Mwangi Legal', 'Corner Flowers', 'Desai Accounting', 'Riverside Vet Clinic', 'Tran Family Dental', 'Solberg Interiors', 'Kestrel Coffee', 'Whitfield Electrical', 'Maple Street Childcare', 'Petrov Motors', 'Ngata Landscapes'], more = ['Yoga', 'Books', 'Catering', 'Cleaning', 'Fencing', 'Tutoring', 'Pharmacy', 'Garage', 'Tiles', 'Travel', 'Roofing'], place = ['Carlton', 'Fitzroy', 'Preston', 'Kew'];
+    const names = [...who, ...place.flatMap((p) => more.map((m) => `${p} ${m}`))];
+    const customers = names.map((name, i) => ({ id: 1001 + i, name, email: i === 5 || i === 13 ? null : `accounts@${name.toLowerCase().replace(/ (and|co|family)\b/g, '').split(' ').slice(0, 2).join('').replace(/[^a-z]/g, '')}.example`, plan: ['Starter', 'Team', 'Starter', 'Studio'][Math.floor(r() * 4)], terms_days: n([14, 30, 30, 30, 7]), country: n(['AU', 'AU', 'AU', 'NZ']), created_at: `20${22 + Math.floor(i / 16)}-${String(1 + Math.floor(r() * 12)).padStart(2, '0')}-${String(1 + Math.floor(r() * 28)).padStart(2, '0')}` }));
+    const invoices = Array.from({ length: 180 }, (_, i) => { const c = i < 6 ? customers[[0, 3, 0, 1, 7, 2][i]] : n(customers.slice(0, 50).filter((x) => x.id !== 1009)), st = i < 12 ? n(['sent', 'draft', 'sent', 'overdue']) : n(['paid', 'paid', 'paid', 'sent']), m = 12 - Math.floor(i / 18), d = String(27 - (i % 18)).padStart(2, '0'); return { id: 5180 - i, number: `INV-${2046 - i}`, customer_id: c.id, status: st, total: Math.round(r() * 48000 + 1200) / 10, issued_on: `2026-${String(m).padStart(2, '0')}-${d}` }; });
+    const payments = invoices.filter((v) => v.status === 'paid').map((v, i) => ({ id: 902 + 140 - i, invoice_id: v.id, amount: v.total, method: n(['card', 'bank', 'bank']), paid_on: v.issued_on.replace(/\d\d$/, '28') }));
+    return { customers, invoices, payments };
+  })();
+  const $ = (id) => document.getElementById(id), R = DB.customers, C = ['name', 'email', 'plan', 'terms_days', 'country'], KNOWN = { plan: ['Starter', 'Team', 'Studio'], country: ['AU', 'NZ'] };
+  $('c').innerHTML = $('sc').innerHTML = C.map((c) => `<option>${c}</option>`).join('');
+  let out = new Set(), all = false, last = null, again = 0;
+  const show = (v) => v === null || v === '' ? '<span class="nul">NULL</span>' : ui.escape(String(v));
+  const cast = (c, v) => v === '' ? null : c === 'terms_days' && !isNaN(+v) ? +v : v;
+  function plan() {
+    const c = $('c').value, o = $('o').value, v = $('v').value.trim().toLowerCase(), open = !v && o !== 'null', hit = R.filter((r) => { const x = String(r[c] ?? '').toLowerCase(); return open || (o === 'null' ? r[c] === null : o === 'is' ? x === v : o === 'not' ? x !== v : x.includes(v)); });
+    const sc = $('sc').value, raw = $('sv').value.trim(), nv = cast(sc, raw); let bad = '';
+    if (sc === 'terms_days' && (raw === '' || !/^\d+$/.test(raw))) bad = 'terms_days takes a whole number, such as 14'; if (KNOWN[sc] && !KNOWN[sc].includes(raw)) bad = `${sc} can be ${KNOWN[sc].join(' or ')}`; if (sc === 'name' && !raw) bad = 'name cannot be NULL';
+    const need = hit.filter((r) => r[sc] !== nv); return { open, hit, sc, nv, bad, need, go: need.filter((r) => !out.has(r.id)), same: hit.length - need.length };
+  }
+  function draw() {
+    const p = plan(), n = p.go.length; $('v').hidden = $('o').value === 'null';
+    if (last) { $('n').textContent = `${last.rows.length} ${last.rows.length === 1 ? 'row was' : 'rows were'} changed`; $('sub').className = ''; $('sub').textContent = `By you, just now. You can put them back until tomorrow, 10:20 am.`; $('run').className = 'ui-btn ui-btn--lg'; $('run').textContent = 'Put them back'; $('run').removeAttribute('aria-disabled'); table(last.rows.map((x) => x.r), last.sc, (r) => last.rows.find((x) => x.r === r).old, last.nv, false); return; }
+    $('run').className = 'ui-btn ui-btn--primary ui-btn--lg'; $('run').textContent = n ? `Change ${n} ${n === 1 ? 'row' : 'rows'}` : 'Change rows'; $('run').setAttribute('aria-disabled', !n || !!p.bad);
+    $('n').textContent = p.bad ? 'The new value does not fit' : `${n} of ${R.length} rows will change`; $('sub').className = p.open && !p.bad && n ? 'warn' : '';
+    $('sub').textContent = p.bad ? p.bad : p.open && n ? 'No condition: this touches the whole table' : [p.same ? `${p.same} already ${p.same === 1 ? 'has' : 'have'} this value` : '', p.need.length - n ? `${p.need.length - n} left out by you` : '', !p.hit.length ? `No row where ${$('c').value} ${$('o').selectedOptions[0].text} ${$('v').value}` : 'Nothing is written until you press the button'].filter(Boolean).join('. ');
+    table(p.bad ? [] : p.need, p.sc, (r) => r[p.sc], p.nv, true);
+  }
+  function table(L, sc, old, nv, box) {
+    const extra = [$('c').value, 'plan', 'country'].filter((c, i, a) => c !== sc && c !== 'name' && a.indexOf(c) === i)[0], part = all ? L : L.slice(0, 12);
+    $('tab').innerHTML = L.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr>${box ? '<th class="is-check"><span class="ui-sr">Include</span></th>' : ''}<th class="is-num">id</th><th>name</th><th>${extra}</th><th>${sc}, now and after</th></tr></thead><tbody>${part.map((r) => `<tr${out.has(r.id) && box ? ' class="out"' : ''}>${box ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-id="${r.id}"${out.has(r.id) ? '' : ' checked'} aria-label="Change ${ui.escape(r.name)}"></td>` : ''}<td class="is-num">${r.id}</td><td data-m="title">${ui.escape(sc === 'name' ? old(r) : r.name)}</td><td data-m="meta">${show(r[extra])}</td><td data-m="end">${out.has(r.id) && box ? `<span class="ba">${show(old(r))} <b>stays</b></span>` : `<span class="ba"><del>${show(old(r))}</del> <b>${show(nv)}</b></span>`}</td></tr>`).join('')}</tbody></table></div>${part.length < L.length ? `<div style="margin-top:12px"><button class="ui-btn" id="more">Show all ${L.length}</button></div>` : ''}` : '';
+    if ($('more')) $('more').onclick = () => { all = true; draw(); const b = $('tab').querySelectorAll('.ui-check')[12]; b?.focus(); };
+  }
+  $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = () => { out.clear(); all = false; last = null; draw(); };
+  $('tab').onchange = (e) => { const id = +e.target.dataset.id; if (!id) return; e.target.checked ? out.delete(id) : out.add(id); draw(); $('tab').querySelector(`[data-id="${id}"]`).focus(); };
+  function write() { const p = plan(); last = { sc: p.sc, nv: p.nv, rows: p.go.map((r) => ({ r, old: r[p.sc] })) }; p.go.forEach((r) => { r[p.sc] = p.nv; }); all = false; draw(); ui.settle($('run')); $('run').focus(); }
+  $('run').onclick = () => { if ($('run').getAttribute('aria-disabled') === 'true') return; if (last) { const n = last.rows.length; last.rows.forEach((x) => { x.r[last.sc] = x.old; }); last = null; draw(); ui.settle($('run')); ui.toast(`${n} ${n === 1 ? 'row has its' : 'rows have their'} old value again`); return; }
+    const p = plan(), n = p.go.length; if (p.open || n > R.length / 2) { $('s-t').textContent = `Change ${n} of ${R.length} rows?`; $('s-b').textContent = p.open ? 'There is no condition, so the whole table is changed.' : 'That is more than half of the table.'; $('s-l').textContent = `Type ${n} to go on`; $('s-i').value = ''; $('s-i').removeAttribute('aria-invalid'); ui.open('sure'); } else write(); };
+  const sure = () => { if ($('s-i').value.trim() !== String(plan().go.length)) { $('s-i').setAttribute('aria-invalid', 'true'); $('s-i').focus(); $('s-i').select(); ui.say('The number does not match'); return; } ui.close('sure'); write(); };
+  $('s-go').onclick = sure; $('s-i').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); sure(); } };
+  const start = R.map((r) => ({ ...r }));
+  document.addEventListener('ui:state', () => { const s = ui.state; R.forEach((r, i) => Object.assign(r, start[i])); out.clear(); all = false; last = null; $('c').value = 'plan'; $('o').value = 'is'; $('v').value = 'Starter'; $('sc').value = 'terms_days'; $('sv').value = '14'; if (s === 'no-condition') $('v').value = ''; if (s === 'nothing-fits') $('v').value = 'Gold'; if (s === 'value-does-not-fit') $('sv').value = 'two weeks'; if (s === 'done') { const p = plan(); last = { sc: p.sc, nv: p.nv, rows: p.go.map((r) => ({ r, old: r[p.sc] })) }; p.go.forEach((r) => { r[p.sc] = p.nv; }); } draw(); });
+</script>
+</body>
+</html>

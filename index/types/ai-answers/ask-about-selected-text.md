@@ -106,6 +106,7 @@ A sheet over the lower half, at most 56% of the height. The page behind it is no
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
 - Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- Alternative to [Continue a shared chat as your own copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-reports/continue-shared-chat.md) in AI research reports: Read the shared chat and ask on. Your first question makes a private copy that starts there.
 
 ## Tested by agents, not by people
 
