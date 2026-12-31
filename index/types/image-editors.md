@@ -4,7 +4,7 @@
 Make a photo fit for its place without leaving the app.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor.
+8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: image editor, photo editor, image cropper, crop image, crop and rotate, resize image, focal point picker, hotspot, image filters, photo adjustments, image annotation, screenshot markup, redact image, blur image, background remover, remove bg, AI image editing, magic edit, generative edit, bulk image editor, media editor, magic resize, resize to formats, ad size generator, banner resizer, banner generator, social media sizes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If products must stand on white, or on one brand colour: **Background remover** (`background-remover`). The cut is automatic. A brush repairs the few places where it went wrong.
 - If the photo itself must change: something in the way, another colour, other light: **Edit with a prompt** (`ai-edit-prompt`). People can say what is wrong with a photo far more easily than they can retouch it.
 - If ten or more photos need the same treatment: **Batch edit photos** (`batch-edit`). Settings are chosen once, and only the photos where they failed are looked at.
+- If one design with text is needed as post, story, banner and ad: **One design in many sizes** (`one-design-many-sizes`). Text, photo and button are arranged anew for each shape. Only the doubtful ones need a hand.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Background remover | Everything behind the product | None, a steady hand for repairs | 1 press, some brushing | Mostly, check the edges | High, needs a cut-out service |
 | Edit with a prompt | Anything you can describe | Finding the words | 1 sentence, 10 seconds | No, so choose from three | Medium, needs an image model |
 | Batch edit photos | Shape, background, light of a set | None | Seconds for each | Mostly, doubtful ones are shown | High |
+| One design in many sizes | Place and size of every part | None | All sizes at once, 1 to 2 checked | Mostly, doubtful ones are named | High: a layout for each shape |
 
 ## Options
 
@@ -66,6 +68,11 @@ Write what should change. Three new versions appear beside the original. Best fo
 Set shape, background and light once for all photos, and check only the doubtful ones. Best for: Shops and agencies with new collections, imports from suppliers. Avoid when: Fewer than about five photos, or every photo needs its own care.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/batch-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/batch-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/batch-edit.html)
 
+### 8. One design in many sizes (`one-design-many-sizes`)
+
+Tick the sizes you need; text, photo and button are arranged anew in each one. Best for: A sale, an event or a job advert that goes out as post, story, email header, banner and poster. Avoid when: It is only a photo without text. A focal point is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/one-design-many-sizes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/one-design-many-sizes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/previews/one-design-many-sizes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/image-editors/one-design-many-sizes.html)
+
 ## Pitfalls
 
 - Overwriting the original. Keep it, save the edit as settings, and offer the way back months later
@@ -82,6 +89,6 @@ Set shape, background and light once for all photos, and check only the doubtful
 
 ## Often used with it
 
-[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md)
+[Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=image-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.json

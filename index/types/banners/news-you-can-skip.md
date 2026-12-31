@@ -3,7 +3,7 @@
 
 A slim dark strip with one piece of news and a link. Close it once and it never returns.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: A new feature, an offer with an end date, an event.

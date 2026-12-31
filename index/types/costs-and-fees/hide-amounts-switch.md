@@ -74,5 +74,5 @@ The same button. The words stay, because an eye alone could also mean “preview
 ## Also consider
 
 - [Hide amounts automatically](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/hide-amounts-automatically.md): Amounts hide when you leave the page, turn the phone face down or do nothing for a while.
-- [Show and hide toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/show-and-hide-toggle.md) in Archive, print, swap, play and other single-job buttons: An eye on the row keeps the thing but takes it out of view.
+- [Show and hide toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/show-and-hide-toggle.md) in Archive, print, swap, lock and other single-job buttons: An eye on the row keeps the thing but takes it out of view.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.

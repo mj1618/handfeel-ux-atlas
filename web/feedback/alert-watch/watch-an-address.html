@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime check set-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 760px; margin-inline: auto; gap: var(--sp-6); } .ui-page :is(h1, h2, p) { margin: 0; }
+  .go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .go .ui-btn { min-width: 84px; }
+  .res { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-4); margin-top: var(--sp-3); } .res[hidden] { display: none; }
+  .res__top { display: flex; gap: 10px; align-items: flex-start; } .res__top > .ui-icon { flex: none; } .res__top b { font-weight: var(--fw-strong); } .is-good > .res__top > .ui-icon { color: var(--good); } .is-bad > .res__top > .ui-icon { color: var(--bad); } .is-warn > .res__top > .ui-icon { color: var(--warn); }
+  .res .ui-dl { margin: var(--sp-2) 0 0 30px; } .res__do { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--sp-3) 0 0 30px; }
+  .set { display: grid; gap: var(--sp-5); } .set h2 { font-size: var(--fs-16); line-height: 24px; }
+  .ui-segment { max-width: 100%; } .people { display: grid; gap: 0; } .people .ui-choice { min-height: 44px; align-items: center; border-bottom: 1px solid var(--line); } .people .ui-choice > .ui-small { margin-left: auto; text-align: right; }
+  .sum { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .sum b { font-weight: var(--fw-strong); }
+  #more > summary { list-style: none; } #more > summary::-webkit-details-marker { display: none; } #more > summary .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } #more[open] > summary .ui-icon { rotate: 180deg; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .marks { display: flex; gap: 4px; align-items: end; margin-top: var(--sp-3); } .marks i { width: 10px; height: 24px; border-radius: 2px; background: var(--surface-2); } .marks i.ok { background: var(--text-muted); }
+  @media (max-width: 640px) { .ui-page { padding: var(--sp-4); } .res .ui-dl, .res__do { margin-left: 0; } .foot .ui-btn { flex: 1; } #often { width: 100%; } #often button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 class="ui-title">Watch a web address</h1><p class="ui-muted">We open it again and again, and tell you when it does not answer.</p></header>
+  <form id="form" class="set" novalidate>
+    <div class="ui-field"><label class="ui-label" for="url">Address</label><div class="go"><input class="ui-input" id="url" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="shop.example" aria-describedby="url-e"><button class="ui-btn ui-btn--lg" type="button" id="test">Test</button></div><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div id="res" class="res" hidden></div></div>
+    <div class="ui-field"><span class="ui-label" id="often-l">Check every</span><div><span class="ui-segment" role="group" aria-labelledby="often-l" id="often"><button type="button" aria-pressed="false" data-value="1">1 min</button><button type="button" aria-pressed="true" data-value="5">5 min</button><button type="button" aria-pressed="false" data-value="15">15 min</button><button type="button" aria-pressed="false" data-value="60">1 hour</button></span></div></div>
+    <fieldset class="ui-choices people" id="who"><legend>When it is down, tell</legend>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="you" checked><span>You</span><span class="ui-small ui-muted">Email and phone</span></label>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="Joel Abara" checked><span>Joel Abara</span><span class="ui-small ui-muted">Email and phone</span></label>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="Tomas Lindgren"><span>Tomas Lindgren</span><span class="ui-small ui-muted">Email</span></label>
+      <p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one person</span></p></fieldset>
+    <details id="more"><summary class="ui-btn ui-btn--ghost" style="margin-left:-10px;width:fit-content">More options<i data-ui-icon="chevron-down sm"></i></summary><div class="set" style="padding-top:12px">
+      <div class="ui-field"><label class="ui-label" for="word">The page must contain <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="word" aria-describedby="word-h"><p class="ui-help" id="word-h">A word such as “Add to basket”. Some pages answer, but are empty.</p></div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="slow"><span>Also tell when it takes longer than 5 seconds</span></label></div></details>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Start watching</button></div>
+    <div class="try" id="try"><span>Try it with:</span><button class="ui-btn ui-btn--sm" type="button" data-try="fernhill.example/sale">a page that is gone</button><button class="ui-btn ui-btn--sm" type="button" data-try="admin.fernhill.example">a page behind a sign-in</button><button class="ui-btn ui-btn--sm" type="button" data-try="old.fernhill.example">no answer</button></div>
+  </form>
+  <section id="done" class="set" hidden><div class="res is-good" style="margin:0"><div class="res__top"><i data-ui-icon="check-circle"></i><div><h2 id="done-t" tabindex="-1" style="outline:0"></h2><p id="done-p"></p><div class="marks" id="marks" aria-hidden="true"></div></div></div></div>
+    <div class="foot"><button class="ui-btn" id="alarm">Send a test alert</button><button class="ui-btn" id="edit">Change</button><button class="ui-btn" id="next">Watch another address</button></div></section>
+</main>
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. The same business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const START = 'fernhill.example/checkout'; let every = 5, tested = null, run = 0;
+  const bare = (t) => t.trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  /* What the test found. ok: watch as it is. warn: can be watched after a choice. bad: does not answer now */
+  function look(a) {
+    if (/\/sale$/.test(a)) return { kind: 'bad', t: 'Page not found', p: 'The site answers, but there is no page at this address (404). Is the address right?', acts: [['Watch the home page instead', 'home']] };
+    if (/^admin\./.test(a)) return { kind: 'warn', t: 'This page asks for a sign-in', p: 'We can watch that the sign-in page opens. We cannot see what is behind it.', soft: true };
+    if (/^old\./.test(a)) return { kind: 'bad', t: 'No answer after 10 seconds', p: 'We tried from Sydney, Singapore and London. You can still watch it: you then hear when it answers for the first time.', soft: true };
+    return { kind: 'good', t: 'It works: answered in 0.4 seconds', p: '', facts: [['Page', /checkout/.test(a) ? 'Checkout, Fernhill Homewares' : 'Fernhill Homewares'], ['Tried from', 'Sydney, Singapore, London'], ['Certificate', 'Valid until 14 March, we remind you before']] };
+  }
+  const ICON = { good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+  function result(r) { const el = $('res'); el.hidden = !r; if (!r) return; el.className = `res is-${r.kind}`; el.innerHTML = `<div class="res__top">${ui.icon(ICON[r.kind])}<div><b>${r.t}</b>${r.p ? `<p class="ui-muted">${r.p}</p>` : ''}</div></div>${r.facts ? `<dl class="ui-dl ui-dl--start">${r.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}${r.acts ? `<div class="res__do">${r.acts.map(([t, d]) => `<button class="ui-btn ui-btn--sm" type="button" data-do="${d}">${t}</button>`).join('')}</div>` : ''}`; }
+  function bad(words) { $('url-e').hidden = !words; if (words) { $('url-e').querySelector('span').textContent = words; $('url').setAttribute('aria-invalid', 'true'); } else $('url').removeAttribute('aria-invalid'); }
+  function valid() { const a = bare($('url').value); if (!a) { bad('Write the address to watch, such as fernhill.example'); return null; } if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/\S*)?$/i.test(a)) { bad(/\s/.test(a) ? 'An address has no spaces' : 'Add the ending, such as .example'); return null; } bad(''); return a; }
+  function test(then) {
+    const a = valid(); if (!a) { $('url').focus(); return; } const me = ++run; result(null); tested = null;
+    $('test').setAttribute('aria-busy', 'true'); ui.say('Testing');
+    setTimeout(() => { if (me !== run) return; $('test').removeAttribute('aria-busy'); $('url').value = a; const r = look(a); tested = { a, ...r }; result(r); ui.say(`${r.t}. ${r.p}`); sum(); then?.(r); }, 1100);
+  }
+  const names = () => [...$('who').querySelectorAll('input:checked')].map((x) => x.value), and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+  const min = (n) => n < 60 ? `${n} ${n === 1 ? 'minute' : 'minutes'}` : n === 60 ? '1 hour' : `${n / 60} hours`;
+  function sum() { const n = names(), a = bare($('url').value); $('sum').innerHTML = n.length ? `We open <b>${a ? esc(a) : 'the address'}</b> every ${every === 1 ? 'minute' : min(every)}. If it fails twice in a row, <b>${esc(and(n))}</b> ${n.length > 1 || n[0] === 'you' ? 'hear' : 'hears'} about it, at most ${min(every * 2)} after it went down.` : 'Nobody would be told. Choose at least one person.'; }
+  const HOLD = { get on() { return !tested || tested.a !== bare($('url').value); } };
+  function start() {
+    if (!names().length) { $('who-e').hidden = false; $('who').querySelector('input').focus(); return; }
+    if (HOLD.on) { test((r) => { if (r.kind === 'good') save(true); else $('res').scrollIntoView({ block: 'nearest' }); }); return; }
+    if (tested.kind === 'bad' && !tested.soft) { bad('This page does not exist. Change the address or watch the home page'); $('url').focus(); return; }
+    save(true);
+  }
+  function save(focus) { $('form').hidden = true; $('done').hidden = false; const down = tested.kind === 'bad'; $('done-t').textContent = `Watching ${tested.a}`; $('done-p').textContent = `${down ? 'It does not answer yet. You hear when it does.' : 'First check at 10:43 am: it works.'} Next one in ${min(every)}.`; $('marks').innerHTML = Array.from({ length: 20 }, (_, k) => `<i${k === 0 && !down ? ' class="ok"' : ''}></i>`).join(''); if (focus) { ui.settle($('done')); $('done-t').focus({ focusVisible: false }); } }
+  $('test').onclick = () => test();
+  $('url').addEventListener('input', () => { bad(''); if (tested || run) { run++; tested = null; result(null); $('test').removeAttribute('aria-busy'); } sum(); });
+  $('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); test(); } });
+  $('often').addEventListener('ui:change', (e) => { every = +e.detail.value; sum(); });
+  $('who').addEventListener('change', () => { $('who-e').hidden = names().length > 0; sum(); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); start(); });
+  $('res').addEventListener('click', (e) => { if (e.target.closest('[data-do=home]')) { $('url').value = bare($('url').value).split('/')[0]; $('url').focus(); test(); } });
+  $('try').addEventListener('click', (e) => { const t = e.target.closest('[data-try]')?.dataset.try; if (t) { $('url').value = t; bad(''); sum(); test(); $('url').scrollIntoView({ block: 'center' }); } });
+  $('edit').onclick = () => { $('done').hidden = true; $('form').hidden = false; $('url').focus({ focusVisible: false }); };
+  $('next').onclick = () => { $('done').hidden = true; $('form').hidden = false; $('url').value = ''; tested = null; result(null); sum(); $('url').focus(); };
+  $('alarm').onclick = () => ui.toast(`Test sent to ${and(names())}. It says “Test” in the first line.`);
+  const FIRST = { start: '', 'page-not-found': 'fernhill.example/sale', 'asks-for-a-sign-in': 'admin.fernhill.example' }[state] ?? START;
+  $('url').value = FIRST; if (FIRST) { tested = { a: FIRST, ...look(FIRST) }; result(tested); } sum(); if (state === 'watching') save();
+</script>
+</body>
+</html>

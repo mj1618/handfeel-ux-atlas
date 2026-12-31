@@ -77,4 +77,4 @@ Stays in one row, with the number keyboard. The boxes are at least 44 px high.
 - [Serial or tracking number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/serial-number-field.md): Groups the characters as printed, counts them and offers a fix for look-alikes.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
+- [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN, expiry date and number plate fields: Month and year in one box, as printed, read back in words.

@@ -3,7 +3,7 @@
 
 Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Five or more known papers that people keep in one folder: loans, tax returns, new suppliers, new employees.

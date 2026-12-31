@@ -3,7 +3,7 @@
   "name": "Voice and video calls",
   "section": "messaging",
   "job": "Let people talk to each other, answer or refuse a call, and read what is said.",
-  "summary": "Video call, voice call, call card, incoming call, caller ID, captions and transcript, side by side.",
+  "summary": "Video call, voice call, call card, weak line, incoming call, caller ID, captions and transcript, side by side.",
   "usefulness": 47,
   "aka": [
     "call screen",
@@ -22,7 +22,12 @@
     "video call",
     "voice call",
     "push to talk",
-    "raise hand"
+    "raise hand",
+    "poor connection",
+    "network quality",
+    "unstable connection",
+    "call quality warning",
+    "reconnecting"
   ],
   "tags": [
     "call",
@@ -30,7 +35,9 @@
     "voice",
     "phone",
     "captions",
-    "accessibility"
+    "accessibility",
+    "connection",
+    "network"
   ],
   "decide": [
     {
@@ -72,6 +79,11 @@
       "if": "People join late, take notes or need the exact words afterwards",
       "use": "live-transcript-beside-the-call",
       "because": "Everything said stays, and can be searched and marked."
+    },
+    {
+      "if": "Calls run over home or mobile internet and sometimes break up",
+      "use": "weak-connection-notice",
+      "because": "It says whose line it is and gives one press that saves the sound."
     }
   ],
   "compare": {
@@ -97,6 +109,20 @@
         "Made for it",
         "Medium"
       ],
+      "weak-connection-notice": [
+        "The call, a bar on top",
+        "No",
+        "1: video off",
+        "Bar with full-width buttons",
+        "Medium: measuring, phone lines"
+      ],
+      "live-captions": [
+        "Faces, 3 lines of text",
+        "No",
+        "1: on or off",
+        "Four lines under the faces",
+        "High: speech to text"
+      ],
       "call-card-in-the-corner": [
         "Your work, call in a corner",
         "Yes",
@@ -111,6 +137,13 @@
         "Card across the top",
         "Low"
       ],
+      "live-transcript-beside-the-call": [
+        "Half faces, half text",
+        "Partly",
+        "0: it writes by itself",
+        "Text takes two thirds",
+        "High: speech, storage, consent"
+      ],
       "full-screen-incoming-call": [
         "The caller",
         "No",
@@ -124,27 +157,13 @@
         "1 to decide, 2 to ask first",
         "One card",
         "High: speech to text"
-      ],
-      "live-captions": [
-        "Faces, 3 lines of text",
-        "No",
-        "1: on or off",
-        "Four lines under the faces",
-        "High: speech to text"
-      ],
-      "live-transcript-beside-the-call": [
-        "Half faces, half text",
-        "Partly",
-        "0: it writes by itself",
-        "Text takes two thirds",
-        "High: speech, storage, consent"
       ]
     }
   },
   "smallVariations": [
     "Grid, speaker view or one large face with a strip",
     "Dark or light background in the call",
-    "Camera effects, blur and backgrounds",
+    "Where the button for blur and backgrounds stands: see call-set-up/background-and-effects",
     "A recording mark in the header",
     "Answer with or without camera as two buttons",
     "Ring sounds, vibration and their volume",
@@ -160,7 +179,8 @@
     "A name where only a number was sent. Caller names can be faked: say when the network could not check it.",
     "Captions that jump: change earlier words rarely, and keep the height fixed so the faces do not move.",
     "Writing a transcript without telling everybody in the call.",
-    "A ringing card that takes the focus away while somebody is typing, so that Enter answers."
+    "A ringing card that takes the focus away while somebody is typing, so that Enter answers.",
+    "Your connection is unstable, and nothing to press. Say whose line it is and what helps."
   ],
   "usedIn": [
     "help-desk-screen/phone-support-call-screen",
@@ -175,7 +195,9 @@
     "device-permission-prompts",
     "toasts",
     "notification-centres",
-    "meeting-notes"
+    "meeting-notes",
+    "sync-presence",
+    "banners"
   ],
   "sources": [
     {
@@ -232,6 +254,22 @@
       "publisher": "Google",
       "howUsed": "Captions are switched on in the call, have their own size, font and colours, can be translated, and can be scrolled back.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Fix Zoom Error: Your Internet Connection is Unstable",
+      "url": "https://www.technipages.com/fix-zoom-error-your-internet-connection-is-unstable/",
+      "publisher": "Technipages",
+      "howUsed": "The message in the call, and turning the camera off as the quickest help. Basis for weak-connection-notice.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Meeting policy settings for audio and video",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-audio-and-video",
+      "publisher": "Microsoft",
+      "howUsed": "A message tells people in a meeting that the network is poor when there is not enough bandwidth.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -474,6 +512,125 @@
         "crm",
         "support",
         "health"
+      ]
+    },
+    {
+      "id": "weak-connection-notice",
+      "name": "Weak connection notice",
+      "usefulness": 45,
+      "idea": "A bar in the call says whose line is weak and offers what helps: no video, or go on by phone.",
+      "bestFor": "Any call over the internet, above all with people at home or on the move",
+      "avoidWhen": "The dip lasts only a second or two: say nothing, the sound comes back before anybody has read it",
+      "tradeoffs": {
+        "gains": [
+          "Ends the question is it me or you",
+          "One press saves the sound",
+          "The call goes on even without internet"
+        ],
+        "costs": [
+          "Covers a strip of the faces",
+          "Wrong or nervous measuring makes people distrust it",
+          "The way by phone costs money and a number"
+        ]
+      },
+      "seenIn": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A bar between the name of the call and the faces, in a pale warning colour",
+          "Three small bars that show how good the line is",
+          "Whose line it is, in bold, and what the others notice",
+          "At most two buttons, the one that helps most first and filled",
+          "A cross to hide it, only when nothing has to be decided",
+          "A dark mark Weak connection on the face it is about, with an amber outline"
+        ],
+        "flow": [
+          "Your line gets weak: the bar comes and your own picture is marked.",
+          "Press Turn my video off. The bar says that your voice gets through now.",
+          "When the line is good again it offers to turn the video on.",
+          "Or press Go on by phone: be rung, or dial the number with the PIN. The faces stay on the screen."
+        ],
+        "behaviour": [
+          "It appears after about 5 seconds of a weak line and goes after about 10 good ones, so that it does not blink.",
+          "If your line is weak it speaks only about yours, even if others are weak too.",
+          "Another person’s line: It is not you. You can ask them to turn the video off, never do it for them. That picture stands still without colour.",
+          "The video is never turned off or on without asking.",
+          "Hidden, the mark on the face stays. Pressing it brings the bar back.",
+          "Cut off: all other faces lose their colour, a spinner, and Go on by phone. After about 12 seconds it says that it did not work and offers to try again.",
+          "By phone: the microphone of the computer goes off, so there is no echo, and your tile says You, by phone.",
+          "One bar at a time. It changes its words and never stacks."
+        ],
+        "states": [
+          "Default: your line is weak",
+          "their-line: Colleen’s line, it is not you",
+          "video-off: the sound gets through",
+          "good-again: turn the video on",
+          "cut-off: trying to get back",
+          "not-coming-back: try again or by phone",
+          "phone-number: be rung or dial",
+          "on-the-phone: how to come back"
+        ],
+        "keyboard": [
+          "Tab: the buttons of the bar come before the faces and the controls",
+          "Enter or Space on the mark: show the bar again",
+          "Escape: close the phone dialog"
+        ],
+        "phone": "The bar stands above the faces, its buttons fill a second row and the cross stays in the corner. The phone dialog is a sheet.",
+        "a11y": [
+          "The bar is a status message: it is read out and does not take the focus",
+          "The state is said in words, not only with bars and colour",
+          "The mark on a face is a button with the name of the person"
+        ],
+        "copy": [
+          "Your connection is weak. The others hear you with gaps.",
+          "It is not you.",
+          "Never Network quality degraded, packet loss or numbers"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A bar on top. Going on by phone hands over to the phone app."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "toasts-on-watch",
+          "how": "A tap on the wrist and one line: weak, video is off."
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Sound only from the start. A short spoken sentence when the line drops."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "toasts-on-tv",
+          "how": "A line at the top edge that needs no button."
+        }
+      ],
+      "alternatives": [
+        "voice-call-screen",
+        "video-call-with-control-bar",
+        "banners"
+      ],
+      "states": [
+        "default",
+        "their-line",
+        "video-off",
+        "good-again",
+        "cut-off",
+        "not-coming-back",
+        "phone-number",
+        "on-the-phone"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock for several cities</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .clock { padding: var(--sp-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .bar h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; min-width: 120px; }
+  .cities { margin: 0; padding: 0; list-style: none; } .cities li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 32px; gap: 0 var(--sp-3); align-items: center; min-height: 60px; padding: 6px 0; border-top: 1px solid var(--line); } .cities li:first-child { border-top: 0; }
+  .cities .ui-icon { color: var(--text-muted); } .cities .is-day > .ui-icon { color: var(--text); } .where { min-width: 0; line-height: 20px; overflow-wrap: anywhere; } .where b { font-weight: var(--fw-strong); } .where small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .t { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; } .t small { font-size: var(--fs-14); color: var(--text-muted); }
+  .is-dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); padding: var(--sp-2) 0; } .is-dials li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 4px; padding: 0; border: 0; text-align: center; } .is-dials .t { font-size: var(--fs-16); line-height: 24px; text-align: center; } .is-dials .t small { font-size: var(--fs-13); }
+  .face { width: 100%; max-width: 116px; height: auto; } .face circle.f { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .face path { stroke: var(--text); stroke-linecap: round; fill: none; } .face .night.f { fill: var(--strong); stroke: var(--strong); } .face .night ~ path { stroke: var(--on-strong); }
+  .is-dials .x { position: absolute; top: -6px; right: -6px; }
+  .ahead { display: grid; gap: 4px; padding-top: var(--sp-3); border-top: 1px solid var(--line); } .ahead__top { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--h-lg); } .ahead label { font-weight: var(--fw-medium); } .ahead output { flex: 1; color: var(--text-muted); font-variant-numeric: tabular-nums; } .ahead .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; } .forms > div { padding: var(--sp-4) var(--sp-5); } .forms > div + div { border-left: 1px solid var(--line); } .forms dt { margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .forms dd { margin: 0; line-height: 24px; font-variant-numeric: tabular-nums; } .forms .big { font-size: var(--fs-24); line-height: 28px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .clock { padding: var(--sp-4); } .bar .ui-segment { flex: 1; } .bar .ui-segment button { flex: 1; } .cities li { grid-template-columns: 24px minmax(0, 1fr) auto 36px; gap: 0 8px; } .t { font-size: var(--fs-20); } .is-dials, .cities.is-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cities.is-dials li { grid-template-columns: minmax(0, 1fr); } .forms { grid-template-columns: minmax(0, 1fr); } .forms > div { padding: var(--sp-3) var(--sp-4); } .forms > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Clock for several cities</h1>
+  <section class="ui-card clock">
+    <div class="bar"><h2 id="head">Time now</h2><div class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" aria-pressed="true" value="list">List</button><button type="button" aria-pressed="false" value="dials">Dials</button></div><button type="button" class="ui-btn" data-ui-menu="add" data-ui-align="end" id="plus"><i data-ui-icon="plus"></i>Add city</button></div>
+    <ul class="cities" id="cities" aria-label="Cities"></ul>
+    <div class="ahead"><div class="ahead__top"><label for="later">Look ahead</label><output id="gap"></output><button type="button" class="ui-btn ui-btn--sm" id="now" hidden>Back to now</button></div><input class="ui-range" type="range" id="later" min="0" max="96" value="0"><div class="ends" aria-hidden="true"><span>Now</span><span>A day later</span></div></div>
+  </section>
+  <dl class="ui-card forms"><div><dt>One place only</dt><dd class="big" id="f0"></dd></div><div><dt>In one line</dt><dd id="f1"></dd></div><div><dt>Beside a name</dt><dd id="f2"></dd></div></dl>
+</main>
+<div class="ui-menu" id="add" popover aria-label="Add a city"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="City or country" aria-label="Find a city"></label><div role="menu" aria-label="Cities" id="more"></div><p class="ui-menu__none" hidden>No city by that name</p></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // [city, zone, words to find it by]
+  const ALL = [['Sydney', 'Australia/Sydney'], ['Los Angeles', 'America/Los_Angeles', 'United States California'], ['Warsaw', 'Europe/Warsaw', 'Poland'], ['Auckland', 'Pacific/Auckland', 'New Zealand'], ['London', 'Europe/London', 'United Kingdom'], ['Mumbai', 'Asia/Kolkata', 'India'], ['New York', 'America/New_York', 'United States'], ['São Paulo', 'America/Sao_Paulo', 'Brazil Sao'], ['Singapore', 'Asia/Singapore', ''], ['Tokyo', 'Asia/Tokyo', 'Japan'], ['Nairobi', 'Africa/Nairobi', 'Kenya'], ['Adelaide', 'Australia/Adelaide', 'Australia'], ['Chatham Islands', 'Pacific/Chatham', 'New Zealand']];
+  const HOME = 'Sydney', START = Date.UTC(2026, 11, 28, 3, 40), opened = performance.now(), Q = 9e5;
+  let shown = ['Sydney', 'Los Angeles', 'Warsaw', 'Auckland'], view = 'list';
+  const zone = (c) => ALL.find((a) => a[0] === c)[1], live = () => START + performance.now() - opened;
+  /** 0 is now. Every step after it is the next round quarter of an hour. */
+  const at = () => { const k = +$('later').value; return k ? Math.ceil((live() + 1) / Q) * Q + (k - 1) * Q : live(); };
+  const parts = (tz, t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(t).map((p) => [p.type, +p.value]));
+  const wall = (tz, t) => { const p = parts(tz, t); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute); };
+  const said = (tz, t) => { const p = parts(tz, t); return [`${p.hour % 12 || 12}:${String(p.minute).padStart(2, '0')}`, p.hour < 12 ? 'am' : 'pm', p]; };
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && `${h} hour${h > 1 ? 's' : ''}`, m && `${m} min`].filter(Boolean).join(' '); };
+  function facts(c, t) {
+    const [clock, half, p] = said(zone(c), t), mine = wall(zone(HOME), t), here = wall(zone(c), t), diff = Math.round((here - mine) / 6e4), days = Math.floor(here / 864e5) - Math.floor(mine / 864e5), day = p.hour >= 7 && p.hour < 19;
+    const date = new Date(here), name = `${ui.date.DAYS[date.getUTCDay()].slice(0, 3)} ${date.getUTCDate()} ${ui.date.MONTHS[date.getUTCMonth()].slice(0, 3)}`;
+    return { clock, half, p, day, line: c === HOME ? `Your time, ${name}` : `${days ? `${name}, ` : ''}${diff ? `${span(Math.abs(diff))} ${diff < 0 ? 'behind' : 'ahead'}` : 'same time as you'}` };
+  }
+  const dial = (p, day) => { const hand = (a, l, w) => { const r = a * Math.PI / 180; return `<path d="M50 50L${(50 + Math.sin(r) * l).toFixed(1)} ${(50 - Math.cos(r) * l).toFixed(1)}" stroke-width="${w}"/>`; }; let ticks = ''; for (let i = 0; i < 12; i++) { const r = i * Math.PI / 6, a = i % 3 ? 42 : 38; ticks += `M${(50 + Math.sin(r) * a).toFixed(1)} ${(50 - Math.cos(r) * a).toFixed(1)}L${(50 + Math.sin(r) * 45).toFixed(1)} ${(50 - Math.cos(r) * 45).toFixed(1)}`; } return `<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle class="f ${day ? '' : 'night'}" cx="50" cy="50" r="49"/><path d="${ticks}" stroke-width="1.5"/>${hand(p.hour % 12 * 30 + p.minute / 2, 23, 4)}${hand(p.minute * 6, 34, 2.5)}</svg>`; };
+  function build() {
+    $('cities').className = `cities ${view === 'dials' ? 'is-dials' : ''}`;
+    $('cities').innerHTML = shown.map((c) => { const x = c === HOME ? '<span></span>' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" data-off="${c}" aria-label="Remove ${c}">${ui.icon('x', 'sm')}</button>`; return `<li data-c="${c}">${view === 'dials' ? '<span class="pic"></span>' : '<span class="pic" style="display:contents"></span>'}<span class="where"><b>${c}</b><small></small></span><span class="t"></span>${x}</li>`; }).join('');
+    $('more').innerHTML = ALL.filter((a) => !shown.includes(a[0])).map((a) => `<button class="ui-menu__item" data-on="${a[0]}" data-words="${a[2]}"><span>${a[0]}</span><span class="ui-menu__end"></span></button>`).join(''); tick(true);
+  }
+  /** Only the words change while the clock runs, so nothing jumps and no button is lost under a finger. */
+  function tick() {
+    const t = at(), k = +$('later').value;
+    for (const li of $('cities').children) { const f = facts(li.dataset.c, t); li.className = f.day ? 'is-day' : 'is-night'; li.querySelector('.pic').innerHTML = view === 'dials' ? dial(f.p, f.day) : ui.icon(f.day ? 'sun' : 'moon'); li.querySelector('small').textContent = f.line; li.querySelector('.t').innerHTML = `${f.clock} <small>${f.half}</small><span class="ui-sr">, ${f.day ? 'day' : 'night'}</span>`; }
+    const min = Math.round((t - live()) / 6e4), here = facts(HOME, t); $('head').textContent = k ? 'Time then' : 'Time now'; $('gap').textContent = k ? `in ${span(min)}` : ''; $('now').hidden = !k; $('later').setAttribute('aria-valuetext', k ? `${here.clock} ${here.half} for you, in ${span(min)}` : 'Now');
+    const say = (c) => { const f = facts(c, live()); return `${f.clock} ${f.half}`; };
+    $('f0').textContent = say(HOME); $('f1').textContent = `Sydney ${say('Sydney')}, London ${say('London')}, New York ${say('New York')}`; $('f2').textContent = `Maya Okafor, ${say('Los Angeles')} for her`;
+  }
+  $('more').addEventListener('click', (e) => { const c = e.target.closest('[data-on]')?.dataset.on; if (!c) return; ui.hide($('add')); shown.push(c); build(); $('plus').focus({ preventScroll: true }); ui.say(`${c} added`); });
+  $('add').addEventListener('ui:open', () => { for (const b of $('more').children) { const f = facts(b.dataset.on, at()); b.lastChild.textContent = `${f.clock} ${f.half}`; } });
+  $('cities').addEventListener('click', (e) => { const c = e.target.closest('[data-off]')?.dataset.off; if (!c) return; const was = [...shown]; shown = shown.filter((x) => x !== c); build(); $('plus').focus({ preventScroll: true }); ui.toast(`${c} removed`, { action: 'Undo', onAction() { shown = was; build(); } }); });
+  $('view').addEventListener('ui:change', (e) => { view = e.detail.value; build(); });
+  $('later').addEventListener('input', tick); $('now').onclick = () => { $('later').value = 0; tick(); $('later').focus({ preventScroll: true }); };
+  setInterval(() => { if (!hf.paused) tick(); }, 1000);
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'dials') { view = 'dials'; document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'dials')); } if (s === 'later') $('later').value = 25; if (s === 'many') shown = ALL.map((a) => a[0]).slice(0, 8); build(); });
+</script>
+</body>
+</html>

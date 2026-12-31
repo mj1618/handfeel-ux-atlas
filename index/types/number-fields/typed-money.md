@@ -3,7 +3,7 @@
 
 Type or paste an amount any way; it is formatted as money when you leave.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, invoices, bills and payments.

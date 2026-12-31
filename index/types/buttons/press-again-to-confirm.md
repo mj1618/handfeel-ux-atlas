@@ -3,7 +3,7 @@
 
 The first press turns it red and asks. The second press does it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Small deletes, repeated down a list, that cannot be undone
@@ -79,7 +79,7 @@ The same. The button gets a 44 px touch area, and both presses land under the sa
 - [Popover confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Reset button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/reset-button.md) in Archive, print, swap, play and other single-job buttons: Puts one setting, a section or a form back to its start, with Undo.
+- Alternative to [Reset button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/reset-button.md) in Archive, print, swap, lock and other single-job buttons: Puts one setting, a section or a form back to its start, with Undo.
 
 ## Tested by agents, not by people
 

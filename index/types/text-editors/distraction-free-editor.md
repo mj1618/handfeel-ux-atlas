@@ -3,7 +3,7 @@
 
 All buttons fade away while you type, and only the current paragraph stays dark.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Long texts written in long sittings: articles, reports, chapters, course material.

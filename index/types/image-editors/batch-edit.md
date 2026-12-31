@@ -3,7 +3,7 @@
 
 Set shape, background and light once for all photos, and check only the doubtful ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and agencies with new collections, imports from suppliers
@@ -83,3 +83,4 @@ Settings on top, then two photos in a row. One photo opens as a sheet. Save stay
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md): One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
+- Alternative to [One design in many sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/one-design-many-sizes.md): Tick the sizes you need; text, photo and button are arranged anew in each one.

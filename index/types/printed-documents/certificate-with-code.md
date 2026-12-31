@@ -3,7 +3,7 @@
 
 One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you.

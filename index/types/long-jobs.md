@@ -3,8 +3,8 @@
 
 Start something that takes minutes, carry on, and come back to a clear result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: long-jobs/send-it-to-the-background, long-jobs/one-bar-for-this-one-for-all.
-10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed, row status column, progress per row, run a column, two progress bars, overall progress, current file progress, file transfer dialog, skip this file, progress dialog, run in background, background queue, minimise to background, multi-step loader.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: long-jobs/send-it-to-the-background, long-jobs/go-on-where-it-stopped, long-jobs/one-bar-for-this-one-for-all.
+11 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed, row status column, progress per row, run a column, two progress bars, overall progress, current file progress, file transfer dialog, skip this file, progress dialog, run in background, background queue, minimise to background, multi-step loader, resume upload, resume import, resumable upload, continue interrupted job, continue after a break, checkpoint, pick up where you left off.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the job changes records in a list, and people need some of those records before the rest is done: **Progress on each table row** (`state-on-each-row`). Each row says whether it is done, so the one order somebody needs can be used at once.
 - If it cannot be undone and a mistake would hit everybody: **Test run first** (`try-a-few-first`). Ten people get the mistake, not all 1,250. It costs one more look each time.
 - If a batch runs for some minutes, and a person can fix each fault in seconds, such as a wrong address: **Fix problems while it runs** (`fix-while-it-runs`). Waiting time is used for fixing. Fixed ones go back into the queue, so the job ends complete.
+- If the whole job can break off half way: connection lost, browser closed, computer asleep: **Go on where it stopped** (`go-on-where-it-stopped`). It says how much is safely done and goes on from the next item, so nobody starts an hour of work again.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Run in background | Window first, then bottom strip | Yes, after one press | In its row, or a message | Try again in the row | 1 to 30 minutes | A job list on the server |
 | Staged progress steps | On the page, step by step | Yes, but come back to look | At the step that stops | Answer there, go on there | 2 to 30 minutes | Every step can resume |
 | Progress on each table row | In the list, on each record | Yes, the states stay there | In the row, at once | Fix or Try again there | 1 to 30 minutes | A state per record, live |
+| Go on where it stopped | Where it broke off, or on return | Yes, the place is kept | When it stops | Go on, or begin again | A minute to a day | Medium: remember each finished item |
 | Test run first | On the page, in two rounds | The rest waits for your yes | After the first 10 | Change it, test 10 others | Any, if hard to undo | A good pick of samples |
 | One bar for this file, one for all | On the page or a window | Only if the server does it | In a row, at once | Skip it, or try again | 1 minute to an hour | Sizes known before the start |
 | Fix problems while it runs | On the page, list below | Yes, it waits for you | As they happen | Fix it, back in the queue | 3 to 30 minutes | A queue that takes items back |
@@ -72,17 +74,22 @@ Named steps, one below the other: done, running now, still to come. Best for: Jo
 Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once. Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels. Avoid when: The job makes one file, or works on records nobody has on screen. Take status-trackers/progress-in-a-list to follow orders over days; this one is for a job you started. In the test: The list you know, with an answer on every row. You stop waiting for the whole job and use what is done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/state-on-each-row.html)
 
-### 8. Test run first (`try-a-few-first`)
+### 8. Go on where it stopped (`go-on-where-it-stopped`)
+
+A job that broke off shows how far it came. Go on from there, or begin again. Best for: Imports, uploads, backups and long runs that depend on a connection or an open browser. Avoid when: The server can finish by itself: then it should. Jobs under a minute: just run them again.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/go-on-where-it-stopped.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/go-on-where-it-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/go-on-where-it-stopped-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/go-on-where-it-stopped.html)
+
+### 9. Test run first (`try-a-few-first`)
 
 Run 10 first, look at the results, then run the other 1,240 or change something. Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns. Avoid when: It can be undone with one press, or there are fewer than about 50 items. In the test: Slower at the start and much calmer at the big button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/try-a-few-first.html)
 
-### 9. One bar for this file, one for all (`one-bar-for-this-one-for-all`)
+### 10. One bar for this file, one for all (`one-bar-for-this-one-for-all`)
 
 Two bars: a thick one for all 24 files, a thin one for the file it is on, with Skip this file. Best for: A handful to some hundred things of very different size: uploads, downloads, copies, backups, imports of several files. Avoid when: There is one file, or every item takes a moment, such as an email. The small bar then only flickers: use one bar with a count.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/one-bar-for-this-one-for-all.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/one-bar-for-this-one-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/one-bar-for-this-one-for-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/one-bar-for-this-one-for-all.html)
 
-### 10. Fix problems while it runs (`fix-while-it-runs`)
+### 11. Fix problems while it runs (`fix-while-it-runs`)
 
 New idea, not seen in a product yet. Failed ones show under the bar at once. Fix one and it goes back into the queue. Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields. Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others. In the test: The wait becomes useful. When the bar is full, the job really is finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/fix-while-it-runs.html)

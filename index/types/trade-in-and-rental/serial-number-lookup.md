@@ -77,4 +77,4 @@ The button goes under the field. Scanning is the first way there, because the ca
 
 - [Trade-in estimator with condition questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/condition-questions.md): Pick your model, answer two plain questions, and the price is there.
 - [Trade-in from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photo-trade-in.md): Take four guided photos; the marks are found and a price range appears.
-- [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.
+- [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.

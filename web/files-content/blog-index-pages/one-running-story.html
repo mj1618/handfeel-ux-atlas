@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic page on one running story</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-crumbs a { display: inline-block; min-width: 24px; }
+  /* The site around the journal */
+  body { background: var(--surface); }
+  .site { justify-content: center; } .site > div { display: flex; align-items: stretch; gap: var(--sp-8); width: 100%; max-width: 1200px; }
+  .ui-topbar a { flex: 1; padding-left: var(--sp-1); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+  .wrap { width: 100%; max-width: calc(1200px + 2 * var(--sp-6)); margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-8); }
+  .intro > div:first-child { flex: 1 1 380px; }
+  .intro h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); letter-spacing: -.022em; }
+  .intro p { margin: var(--sp-1) 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .intro .ui-control { width: 300px; }
+  .topics { margin-top: var(--sp-6); }
+  .t { color: inherit; text-decoration: none; text-wrap: pretty; } .t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .is-read .t { color: var(--text-muted); }
+  time { white-space: nowrap; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .frame { overflow: hidden; border-radius: var(--r-md); }
+  .foot { border-top: 1px solid var(--line); }
+  .foot > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-8); padding-block: var(--sp-8); }
+  .foot form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .foot form label { margin-right: var(--sp-2); } .foot form .ui-input { width: 220px; } .foot form .ui-error { flex-basis: 100%; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); }
+  /* One row for search results and lists */
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) 128px 48px; gap: 0 var(--sp-5); align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .row > * { margin: 0; } .row .t { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); } .row .t::after { content: ""; position: absolute; inset: 0; }
+  .row .line { margin: 0; color: var(--text-muted); text-wrap: pretty; } .row .side { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .row .side:last-child { text-align: right; white-space: nowrap; }
+  .found { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-8) 0 var(--sp-4); } .found h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .more { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+  /* The article */
+  #post { max-width: calc(680px + 2 * var(--sp-6)); } #post h1 { margin: var(--sp-6) 0 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; outline: 0; }
+  #post .stand { margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-20); line-height: 30px; color: var(--text-muted); text-wrap: pretty; } #post .frame { aspect-ratio: 2; margin-top: var(--sp-6); }
+  .prose { font-size: 17px; line-height: 28px; } .prose p { margin: var(--sp-5) 0 0; text-wrap: pretty; } .prose h3 { margin: var(--sp-8) 0 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .prose h3 + p { margin-top: var(--sp-2); }
+  #post .next { margin-top: var(--sp-12); } #post .next .row { grid-template-columns: 88px minmax(0, 1fr) 48px; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+    .intro { display: block; } .intro h1 { font-size: 28px; line-height: 36px; } .intro .ui-control { width: 100%; margin-top: var(--sp-4); }
+    .topics { margin: var(--sp-4) calc(var(--sp-4) * -1) 0; padding-inline: var(--sp-4); }
+    #post h1 { font-size: 26px; line-height: 34px; } #post .stand { font-size: 18px; line-height: 27px; }
+  }
+  @media (max-width: 640px) {
+    .row, #post .next .row { grid-template-columns: auto auto 1fr; gap: 2px var(--sp-3); padding: 13px 0; } .row > div { grid-column: 1 / -1; order: -1; } .row .side:last-child { text-align: left; }
+    .foot > div { display: block; } .foot form { display: grid; grid-template-columns: 1fr auto; } .foot form label { grid-column: 1 / -1; } .foot form .ui-input { width: 100%; } .foot form .ui-error { grid-column: 1 / -1; } .foot nav { margin-top: var(--sp-5); } .foot nav a, .found .ui-link { display: inline-flex; align-items: center; min-height: 44px; }
+    .prose { font-size: 16px; line-height: 26px; }
+  }
+  .pic { display: block; width: 100%; height: 100%; --g: color-mix(in oklab, var(--t0) 16%, var(--surface)); --a: color-mix(in oklab, var(--t1) 78%, var(--surface)); --b: color-mix(in oklab, var(--t2) 58%, var(--surface)); --paper: color-mix(in oklab, var(--t0) 4%, var(--surface)); --ink: color-mix(in oklab, var(--t0) 46%, var(--text-muted)); background: var(--g); }
+  .pic .a { fill: var(--a); } .pic .b { fill: var(--b); } .pic .p { fill: var(--paper); } .pic .s { fill: var(--paper); } .pic .v { fill: color-mix(in oklab, var(--c6) 70%, var(--surface)); } .pic .t { fill: color-mix(in oklab, var(--t0) 28%, var(--surface)); }
+  .pic .d { fill: color-mix(in oklab, var(--t0) 42%, var(--text-muted)); } .pic .b2 { fill: color-mix(in oklab, var(--t0) 30%, var(--surface)); }
+  .pic :is(.l, .l2, .l3, .k, .o, .ray, .vine, .chk, .chk2, .num, .hdl, .hand, .grid) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .l { stroke: var(--paper); stroke-width: 5; } .pic .l2 { stroke: color-mix(in oklab, var(--paper) 80%, var(--a)); stroke-width: 6; } .pic .l3 { stroke: var(--ink); stroke-width: 4; } .pic .k { stroke: color-mix(in oklab, var(--t0) 40%, var(--surface)); stroke-width: 7; }
+  .pic .o { stroke: color-mix(in oklab, var(--t0) 30%, var(--surface)); stroke-width: 5; } .pic .ray { stroke: color-mix(in oklab, var(--t0) 40%, var(--surface)); stroke-width: 3; } .pic .vine { stroke: color-mix(in oklab, var(--c6) 80%, var(--text)); stroke-width: 5; }
+  .pic .chk { stroke: var(--paper); stroke-width: 7; } .pic .chk2 { stroke: var(--paper); stroke-width: 4; } .pic .num { stroke: var(--ink); stroke-width: 5; } .pic .hdl { stroke: var(--paper); stroke-width: 16; } .pic .hand { stroke: var(--ink); stroke-width: 7; } .pic .grid { stroke: color-mix(in oklab, var(--t0) 24%, var(--surface)); stroke-width: 2; }
+
+  /* This layout */
+  [hidden] { display: none !important; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: end; margin-top: var(--sp-3); } .head h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; }
+  .head p { margin: var(--sp-2) 0 0; max-width: 700px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .head .upd { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .parts { display: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--sp-12); margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); align-items: start; }
+  .two h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .two section { scroll-margin-top: var(--sp-6); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); }
+  .top { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-6); align-items: center; padding-bottom: var(--sp-5); } .top .frame { aspect-ratio: 1.6; } .top h3 { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .top .t::after { content: ""; position: absolute; inset: 0; } .top .line { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .list .row { grid-template-columns: 76px minmax(0, 1fr) 104px; } .row .ui-badge { margin-right: var(--sp-2); vertical-align: 2px; } .list .row h3 { font-size: inherit; font-weight: inherit; }
+  .since { display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .back { margin-top: var(--sp-12); max-width: 680px; } .back > p { margin: var(--sp-3) 0 0; font-size: 16px; line-height: 26px; text-wrap: pretty; } .back .ui-accordion { margin-top: var(--sp-5); }
+  aside.side section + section { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } aside.side h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-3); }
+  .who { margin: 0 calc(var(--sp-2) * -1); padding: 0; list-style: none; } .who button { display: flex; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who button:hover { background: var(--wash-1); } .who button[aria-pressed="true"] { background: var(--wash-accent); }
+  .note { margin-bottom: var(--sp-5); }
+  .fol { width: 304px; }
+  @media (max-width: 1000px) { .two { gap: var(--sp-8); grid-template-columns: minmax(0, 1fr) 264px; } .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .top .frame { aspect-ratio: 2.2; } }
+  @media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-1); } .head h1 { font-size: 26px; line-height: 34px; } .head .ui-btn { width: 100%; }
+    .parts { display: flex; gap: var(--sp-2); margin: var(--sp-4) calc(var(--sp-4) * -1) 0; padding: 2px var(--sp-4); overflow-x: auto; scrollbar-width: none; } .parts .ui-btn { flex: none; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-4); padding-top: var(--sp-5); } .two section { scroll-margin-top: 64px; } aside.side { border-top: 1px solid var(--line); padding-top: var(--sp-6); } }
+  @media (max-width: 640px) { .list .row { grid-template-columns: auto 1fr; } .list .row > div { grid-column: 1 / -1; } .top h3 { font-size: 22px; line-height: 29px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar site"><div><a class="ui-navbar__brand" href="#/">Plainbook</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#/">Product</a><a class="ui-tab" href="#/" aria-current="page">Blog</a><a class="ui-tab" href="#/">Pricing</a><a class="ui-tab" href="#/">Help</a></nav></div></header>
+<div class="ui-topbar"><a href="#/">Plainbook</a><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/" data-ui-close><span>Product</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close aria-current="page"><span>Blog</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Pricing</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Help</span></a></li></ul></div></dialog>
+<main>
+<div class="wrap" id="index">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#/">Blog</a></li><li><a href="#/">Tax</a></li></ol></nav>
+  <header class="head"><div><h1>E-invoicing becomes compulsory</h1><p id="stand"></p><p class="upd" id="upd"></p></div>
+    <button class="ui-btn ui-btn--lg" id="follow" data-ui-popover="fol" data-ui-align="end"><i data-ui-icon="bell"></i><span>Follow this story</span></button></header>
+  <nav class="parts" aria-label="On this page"><a class="ui-btn ui-btn--sm" href="#latest">Latest</a><a class="ui-btn ui-btn--sm" href="#background">Background</a><a class="ui-btn ui-btn--sm" href="#dates">Key dates</a><a class="ui-btn ui-btn--sm" href="#people">Who is who</a></nav>
+  <div class="two">
+    <div>
+      <section id="latest" aria-labelledby="h-l"><div id="note"></div><div class="bar"><h2 id="h-l">Latest</h2><span class="ui-segment" role="group" aria-label="Order" id="order"><button data-value="new" aria-pressed="true">Newest first</button><button data-value="old" aria-pressed="false">From the start</button></span></div><div id="posts"></div></section>
+      <section class="back" id="background" aria-labelledby="h-b"><h2 id="h-b">The background, in one minute</h2>
+        <p>An e-invoice is not a PDF. It is a small file that one accounting program sends straight to another, so nobody types the amount again. The tax office wants all businesses to use it with each other, because one paper invoice in seven has a mistake in it.</p>
+        <p>Larger businesses have to start on 1 July 2027. Those with sales under $200,000 a year have one year more. Invoices to private customers stay as they are.</p>
+        <div class="ui-accordion"><details><summary>Does this apply to me?</summary><p>Yes, if you send invoices to other businesses. If you only sell to private customers, nothing changes for you.</p></details><details><summary>What do I have to do now?</summary><p>Check that your program can send e-invoices, and ask your regular customers for their business number. Both take an afternoon.</p></details><details><summary>What does it cost?</summary><p>Sending is free in Plainbook. Other programs charge between nothing and 30 cents an invoice.</p></details></div></section>
+    </div>
+    <aside class="side" aria-label="About this story">
+      <section id="dates" aria-labelledby="h-d"><h2 id="h-d">Key dates</h2><ol class="ui-timeline" id="line"></ol></section>
+      <section id="people" aria-labelledby="h-w"><h2 id="h-w">Who is who</h2><ul class="who" id="who"></ul></section>
+    </aside>
+  </div>
+</div>
+<div class="wrap" id="post" hidden></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fol" popover aria-label="Follow this story"><form class="ui-stack fol" id="folf" novalidate><div class="ui-field"><label class="ui-label" for="fm">Email</label><input class="ui-input" id="fm" type="email" autocomplete="email" placeholder="you@company.example"><p class="ui-error" id="fme" hidden><i data-ui-icon="alert sm"></i><span>Write your address like name@company.example</span></p></div><fieldset class="ui-choices"><legend>Write to me</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="steps" checked><span>Only when a date or a rule changes</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="all"><span>With every new post</span></label></fieldset><button class="ui-btn ui-btn--primary ui-btn--block">Follow</button><p class="ui-help">It stops by itself when the story ends.</p></form></div>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
+  <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
+<script>
+/* Pictures: drawn here from theme colours, so they follow every theme. */
+const PIC = (() => {
+  const at = (x, y, r, s, inner) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+  const box = (c, x, y, w, h, r = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const dot = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const path = (c, d) => `<path class="${c}" d="${d}"/>`;
+  const lines = (x, y, widths, gap = 16, c = 'k') => path(c, widths.map((w, i) => `M${x} ${y + i * gap}h${w}`).join(''));
+  const floor = box('b2', 0, 276, 480, 44);
+  const DRAW = {
+    invoice: () => at(306, 168, 8, 1, box('t', -92, -122, 184, 250, 6)) + at(212, 164, -5, 1, box('p', -98, -130, 196, 268, 6) + box('a', -76, -106, 44, 30, 5) + lines(18, -100, [58, 38], 13) + lines(-76, -44, [96, 74, 88], 24) + lines(44, -44, [32, 32, 32], 24) + path('ray', 'M-76 32H76') + box('b', 6, 50, 70, 22, 4) + lines(-76, 98, [70], 16)) + dot('v', 344, 236, 44) + path('chk', 'M323 237l15 15 28-31'),
+    receipt: () => [[136, -8, 250, 'p'], [250, 4, 290, 'p'], [358, -3, 220, 'p']].map(([x, r, h], i) => at(x, 18, r, 1, path('p', `M-46 0H46V${h - 40}l-11.5 12-11.5-12-11.5 12-11.5-12-11.5 12-11.5-12-11.5 12-11.5-12Z`) + dot(['a', 'b', 'v'][i], 0, 32, 14) + lines(-30, 68, i === 2 ? [60, 44] : [60, 44, 52, 38], 18) + box(['a', 'b', 'v'][i], -30, h - 78, 60, 12, 3))).join(''),
+    calendar: () => { let d = ''; for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) { const n = y * 7 + x; if (n < 2 || n > 25) continue; d += box(n === 23 ? 'a' : n > 18 && n < 23 ? 'b' : 't', 112 + x * 38, 122 + y * 38, 28, 28, 6); } return box('p', 92, 40, 296, 250, 14) + path('a', 'M92 54a14 14 0 0 1 14-14H374a14 14 0 0 1 14 14V92H92Z') + box('d', 148, 24, 12, 38, 6) + box('d', 320, 24, 12, 38, 6) + d + path('chk', 'M196 250l5 5 10-11'); },
+    chart: () => { const v = [70, 96, 84, 124, 112, 150, 176]; return path('grid', 'M60 90H420M60 150H420M60 210H420') + v.map((h, i) => box(i === 6 ? 'a' : 'b', 74 + i * 50, 270 - h, 32, h, 4)).join('') + path('ray', 'M60 270H420') + path('l3', 'M' + v.map((h, i) => `${90 + i * 50} ${238 - h * 1.02}`).join('L')) + v.map((h, i) => dot('d', 90 + i * 50, 238 - h * 1.02, i === 6 ? 8 : 5)).join(''); },
+    card: () => at(270, 126, 9, 1, box('b', -122, -76, 244, 152, 16)) + at(218, 188, -7, 1, box('a', -122, -76, 244, 152, 16) + box('t', -98, -30, 42, 32, 6) + path('l', 'M-98-14h42M-77-30v32') + lines(-98, 34, [60], 1, 'l2') + lines(-24, 34, [60], 1, 'l2') + path('l2', 'M66-46a22 22 0 0 1 0 32M80-54a36 36 0 0 1 0 48')),
+    shop: () => floor + box('p', 92, 96, 296, 180) + box('t', 116, 152, 150, 92, 4) + path('l', 'M191 152v92') + box('d', 292, 152, 68, 124, 4) + box('t', 304, 164, 44, 50, 3) + dot('b', 350, 226, 4) + [0, 1, 2, 3, 4, 5, 6].map(i => path(i % 2 ? 's' : 'a', `M${76 + i * 47} 74h47v44a23.5 20 0 0 1-47 0Z`)).join('') + box('d', 76, 60, 329, 16, 4) + dot('b', 144, 226, 14) + dot('v', 170, 230, 11) + dot('a', 224, 228, 13),
+    laptop: () => box('d', 106, 44, 268, 190, 12) + box('p', 118, 56, 244, 166, 4) + box('t', 118, 56, 60, 166) + lines(130, 78, [36, 26, 32, 24], 18) + box('a', 194, 74, 70, 14, 4) + [0, 1, 2, 3].map(i => lines(194, 112 + i * 26, [66]) + lines(324, 112 + i * 26, [24]) + dot(i === 1 ? 'b' : 'v', 294, 112 + i * 26, 6)).join('') + path('d', 'M70 236H410l-14 20a10 10 0 0 1-8 4H92a10 10 0 0 1-8-4Z') + box('t', 208, 236, 64, 8, 3),
+    envelope: () => path('b', 'M96 138L240 34 384 138Z') + box('p', 132, 62, 216, 170, 6) + box('a', 154, 84, 34, 24, 4) + lines(154, 130, [160, 132, 148], 16) + path('a', 'M96 138L240 226 384 138V272a12 12 0 0 1-12 12H108a12 12 0 0 1-12-12Z') + path('l2', 'M102 280L206 206M378 280L274 206'),
+    coins: () => floor + [[104, 3], [186, 5], [268, 7], [350, 9]].map(([x, n], i) => Array.from({ length: n }, (_, k) => `<rect class="${(k + i) % 2 ? 'a' : 'b'}" x="${x - 34}" y="${262 - k * 21}" width="68" height="18" rx="6"/>`).join('')).join('') + at(350, 72, 0, 1, path('vine', 'M0 18V-8') + path('v', 'M0-6C-22-6-28-20-28-30-10-32 0-22 0-6ZM0-10C0-24 10-36 28-36 28-20 16-10 0-10Z')),
+    team: () => [[96, 'b', 150], [240, 'a', 126], [384, 'v', 150], [168, 't', 176], [312, 'd', 176]].map(([x, c, y]) => path(c, `M${x - 66} 330V${y + 88}a50 50 0 0 1 50-50h32a50 50 0 0 1 50 50V330Z`) + dot('p', x, y, 38) + dot('o', x, y, 38)).join(''),
+    desk: () => at(190, 166, -8, 1, box('p', -96, -116, 192, 232, 8) + box('a', -96, -116, 26, 232, 6) + lines(-50, -78, [116, 92, 108, 70, 100, 84], 28)) + at(330, 214, 28, 1, box('b', -7, -88, 14, 150, 3) + path('d', 'M-7 62H7L0 84Z')) + dot('p', 392, 92, 48) + dot('d', 392, 92, 36) + path('o', 'M432 118q26 14 18 32'),
+    phone: () => box('d', 158, 20, 164, 320, 24) + box('p', 168, 32, 144, 320, 16) + box('t', 184, 54, 112, 74, 8) + lines(198, 76, [56, 80, 40], 16) + box('a', 212, 144, 84, 52, 12) + lines(226, 162, [54, 36], 16, 'l') + box('t', 184, 212, 76, 34, 12) + box('v', 184, 264, 112, 34, 8) + path('chk', 'M228 281l9 9 16-18') + at(376, 96, 10, 1, box('b', -44, -30, 88, 60, 12) + path('b', 'M-30 24v24l22-22Z') + lines(-24, -8, [48, 30], 16, 'l')),
+    calc: () => { let k = ''; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) k += box(x === 3 ? 'a' : 't', 152 + x * 46, 128 + y * 40, 36, 30, 6); return at(26, -10, 3, 1, box('d', 132, 28, 214, 276, 16) + box('p', 150, 46, 178, 62, 6) + path('num', 'M252 64v26M266 90h18V77H266V64h18M298 64h16v26H298Z') + k); },
+    bank: () => floor + path('a', 'M88 116L240 36 392 116Z') + dot('p', 240, 86, 14) + box('d', 88, 116, 304, 18, 3) + [0, 1, 2, 3, 4].map(i => box('p', 110 + i * 58, 134, 28, 118) + path('ray', `M${117 + i * 58} 144v98M${131 + i * 58} 144v98`)).join('') + box('d', 92, 252, 296, 14, 2) + box('b', 78, 266, 324, 14, 2),
+    van: () => floor + path('a', 'M66 96a12 12 0 0 1 12-12H272V240H66Z') + path('b', 'M272 118h62a14 14 0 0 1 12 6l40 58a14 14 0 0 1 3 8V240H272Z') + path('p', 'M292 136h36l30 46H292Z') + box('t', 98, 114, 132, 56, 8) + lines(116, 134, [70, 96], 18) + box('d', 58, 236, 338, 12, 4) + [138, 326].map(x => dot('d', x, 248, 32) + dot('p', x, 248, 14)).join('') + box('t', 376, 200, 13, 16, 3),
+    cup: () => [[128, 112, 1.1, 20], [350, 96, .8, -30], [288, 246, 1, 10]].map(([x, y, s, r]) => at(x, y, r, s, dot('p', 0, 0, 82) + dot('t', 0, 0, 60) + path('hdl', 'M46 0H82') + dot('p', 0, 0, 52) + dot('a', 0, 0, 44) + path('s', 'M0 24C-26 4-26-20-10-20-4-20 0-16 0-10 0-16 4-20 10-20 26-20 26 4 0 24Z'))).join(''),
+    clock: () => { let t = ''; for (let i = 0; i < 12; i++) t += `<path class="${i % 3 ? 'k' : 'hand'}" transform="rotate(${i * 30} 240 160)" d="M240 46v${i % 3 ? 8 : 14}"/>`; return dot('a', 240, 160, 138) + dot('p', 240, 160, 122) + path('b', 'M240 160V56A104 104 0 0 1 330 212Z') + t + path('hand', 'M240 160V82M240 160L300 194') + dot('d', 240, 160, 9); },
+    list: () => box('d', 128, 34, 224, 270, 14) + box('p', 142, 56, 196, 234, 6) + box('a', 196, 22, 88, 34, 10) + [0, 1, 2, 3, 4].map(i => (i < 3 ? box('v', 160, 80 + i * 40, 24, 24, 6) + path('chk2', `M166 ${93 + i * 40}l5 5 8-10`) : box('t', 160, 80 + i * 40, 24, 24, 6)) + lines(200, 92 + i * 40, [[108, 84, 100, 72, 96][i]])).join('')
+  };
+  /* ground, main, second */
+  const TONE = { invoice: [1, 1, 4], receipt: [4, 2, 1], calendar: [5, 5, 4], chart: [6, 1, 6], card: [3, 3, 2], shop: [1, 2, 4], laptop: [3, 1, 4], envelope: [2, 2, 4], coins: [6, 4, 2], team: [4, 2, 3], desk: [6, 3, 4], phone: [1, 1, 5], calc: [2, 2, 4], bank: [3, 3, 1], van: [4, 1, 4], cup: [2, 2, 4], clock: [5, 5, 4], list: [1, 4, 2] };
+  const cache = {};
+  return name => cache[name] || (cache[name] = `<svg class="pic" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--t0:var(--c${TONE[name][0]});--t1:var(--c${TONE[name][1]});--t2:var(--c${TONE[name][2]})">${DRAW[name]()}</svg>`);
+})();
+
+/* day|kind|minutes|title|one line|picture|who appears|what the post says */
+const RAW = `
+2026-12-28|News|3|Small businesses get until July 2028|Under $200,000 a year, the start moves by twelve months. Larger businesses still start in July 2027.|calendar|rv gl|The tax office announced the longer time this morning. About 410,000 businesses fall under the new limit, which counts sales in the year before.|Nothing changes for those who are ready. Anyone may start earlier, and from July 2027 every business has to be able to receive e-invoices.
+2026-12-18|Guide|5|What has to be on an e-invoice|The same nine things as today, and two new ones.|invoice|im|The two new ones are the business number of your customer and the kind of tax for every line. Both can be filled in once and kept.|A due date is still what most people forget.
+2026-12-09|News|2|First banks will show e-invoices in their app|You approve the invoice where you pay it.|bank||Three banks start in spring. An invoice arrives as a payment that only waits for your yes.|You can still send all invoices to your accounting program instead.
+2026-11-24|Guide|7|Are you ready? Five questions|Print it, or answer it with your accountant.|list|im|Can your program send e-invoices? Do you have the business numbers of your ten largest customers? Who gets the invoices that arrive?|If you can say yes to three of the five, an afternoon is enough for the rest.
+2026-11-12|Customer story|6|A builder with four vans tried it for a month|Two customers complained. Nineteen paid sooner.|van||He switched 21 regular customers on one day. The first week was spent on wrong business numbers.|After four weeks the average invoice was paid nine days sooner.
+2026-10-30|News|3|The rules are final: what changed since the draft|Fines are gone for the first year.|receipt|rv|The first twelve months are without fines. The list of required fields shrank from 31 to 11.|The dates stayed the same in this version.
+2026-10-07|News|2|Plainbook sends and receives e-invoices from today|No extra charge, in all plans.|laptop|im|A new button stands beside Send as PDF. Plainbook looks up whether your customer can receive e-invoices and tells you before you send.|
+2026-09-15|Guide|4|PDF or e-invoice: what is the difference?|One is a picture of an invoice, the other is the invoice.|envelope||A PDF has to be read by a person or guessed by a program. An e-invoice carries the amounts as fields.|
+2026-08-20|News|2|A test system opens for everyone|Send a practice invoice to yourself.|phone|rv|Nothing sent there counts. The test system stays open until June 2028.|
+2026-07-02|Customer story|6|What a café with 300 suppliers expects to save|Eleven hours a month of typing.|cup||She counted for four weeks how long each supplier invoice takes. The answer was two minutes and ten seconds.|
+2026-06-11|News|3|What 1,900 businesses wrote about the draft|Most asked for more time.|chart|gl|Two in three wanted a later start for small businesses. One in five wanted an earlier one for everybody.|
+2026-05-06|News|5|The draft rules, in plain words|Fifty pages on one.|desk|rv|The draft names two starting dates and 31 required fields. Comments are open until 31 May.|
+2026-03-17|News|2|Paper and PDF invoices between businesses are to end|The tax office names 2027 as the year.|envelope|rv|The plan was presented on Tuesday. Details follow in May.|`;
+const POSTS = RAW.trim().split('\n').map((l) => { const [id, kind, min, title, line, pic, who, a, b] = l.split('|'); return { id, kind, min, title, line, pic, who: (who || '').split(' '), body: [a, b].filter(Boolean) }; });
+const PEOPLE = { rv: ['Renata Voss', 'Leads the change at the tax office', 'RV', 2], gl: ['Grace Lindqvist', 'Speaks for small businesses', 'GL', 4], im: ['Idris Malouf', 'Builds e-invoicing at Plainbook', 'IM', 6] };
+const $ = (s) => document.querySelector(s), esc = ui.escape, LAST = '2026-12-18';
+const END = { id: '2028-07-03', kind: 'News', min: '2', title: 'Everybody has started', line: 'The last group joined on Saturday. 96 in 100 invoices between businesses are now e-invoices.', pic: 'team', who: ['rv', 'gl'], body: ['The first working day went by without a fault. The tax office counted 1.8 million e-invoices by the evening.', 'This is the last post of this story.'] };
+const day = (id, full) => { const d = ui.date.fromIso(id), m = ui.date.MONTHS[d.getMonth()]; if (!full && id[3] === '8') return `${d.getDate()} ${m.slice(0, 3)} 2028`; return !full && id === '2026-12-28' ? (first ? '28 Dec 2026' : 'Today') : `${d.getDate()} ${full ? m : m.slice(0, 3)}${full ? ' ' + d.getFullYear() : ''}`; };
+let first = false, order = 'new', person = '', all = false, failed = false, off = 0; const seen = new Set(['2026-12-18', '2026-11-24', '2026-10-30']);
+const link = (p) => `<a class="t" href="#/post/${p.id}">${esc(p.title)}</a>`, cls = (p) => seen.has(p.id) ? ' is-read' : '';
+const row = (p, news) => `<li class="row${cls(p)}"><time class="side" datetime="${p.id}">${day(p.id)}</time><div><h3 class="t0" style="margin:0">${news ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}${link(p)}</h3><p class="line">${esc(p.line)}</p></div><span class="side">${p.kind}</span></li>`;
+function posts() {
+  const list = POSTS.slice(off); let l = person ? list.filter((p) => p.who.includes(person)) : [...list]; if (order === 'old') l.reverse();
+  $('#h-l').textContent = person ? `${l.length} posts with ${PEOPLE[person][0]}` : order === 'old' ? 'From the start' : 'Latest';
+  if (failed) { $('#posts').innerHTML = `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The posts did not load</p><p>The background and the dates below are up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; $('#again').onclick = () => { failed = false; posts(); $('#posts a').focus(); }; return; }
+  const lead = !person && order === 'new' ? l.shift() : null, cap = person || all || order === 'old' ? 99 : 5, left = l.length - cap;
+  $('#posts').innerHTML = (lead ? `<article class="top${cls(lead)}"><div class="frame">${PIC(lead.pic)}</div><div><p class="meta"><time datetime="${lead.id}">${day(lead.id)}${lead.id === '2026-12-28' ? ', 9:40 am' : ''}</time><span>${lead.kind}</span><span>${lead.min} min read</span></p><h3>${link(lead)}</h3><p class="line">${esc(lead.line)}</p></div></article>` : '')
+    + `<ul class="rows list">${l.slice(0, cap).map((p) => row(p)).join('')}</ul>` + (left > 0 ? `<div class="more"><button class="ui-btn" id="all">Show ${left} earlier posts</button></div>` : person ? '<div class="more"><button class="ui-btn" id="un">Show all posts</button></div>' : '');
+  if (lead && !off && !first) $('#posts .rows').insertAdjacentHTML('beforebegin', '<p class="since">From here on: before your last visit on 18 December</p>');
+  if ($('#all')) $('#all').onclick = () => { all = true; const n = 5; posts(); $('#posts').querySelectorAll('.row a')[n]?.focus(); }; if ($('#un')) $('#un').onclick = () => pickPerson('');
+}
+function pickPerson(k) { person = k; posts(); who(); ui.say($('#h-l').textContent); if (innerWidth <= 860 && k) $('#latest').scrollIntoView(); }
+const who = () => { $('#who').innerHTML = Object.entries(PEOPLE).map(([k, [n, r, i, c]]) => `<li><button aria-pressed="${k === person}" data-who="${k}"><span class="ui-avatar ui-avatar--${c}">${i}</span><span class="ui-two ui-two--wrap"><span>${n}</span><small>${r}</small></span></button></li>`).join(''); };
+$('#who').onclick = (e) => { const b = e.target.closest('[data-who]'); if (!b) return; const k = b.dataset.who; pickPerson(person === k ? '' : k); $(`[data-who="${k}"]`).focus({ preventScroll: true }); };
+$('#order').addEventListener('ui:change', (e) => { order = e.detail.value; posts(); });
+function dates(mode) {
+  const D = [['done', 'Plan announced', '17 March 2026'], ['done', 'Rules are final', '30 October 2026'], ...(mode === 'quiet' ? [] : [['done', 'More time for small businesses', '28 December 2026']]), ['next', 'Larger businesses start', '1 July 2027'], ['next', 'Everybody else starts', mode === 'quiet' ? '1 July 2027' : '1 July 2028'], ['next', 'Test system closes', '30 June 2028']];
+  if (mode === 'ended') D.forEach((d) => { d[0] = 'done'; }); if (mode !== 'quiet') D.splice(D.length - 2, 2, D[D.length - 1], D[D.length - 2]);
+  $('#line').innerHTML = D.map(([k, t, d]) => `<li class="is-${k}"><span>${t}</span><time>${d}</time></li>`).join('');
+}
+/* one post of the story, with the one before and after it */
+let from = 0, last = '';
+function route() {
+  const id = location.hash.match(/^#\/post\/(.+)/)?.[1], i = POSTS.findIndex((p) => p.id === id), p = POSTS[i];
+  if (!p) { if (!$('#post').hidden) { $('#post').hidden = true; $('#index').hidden = false; posts(); scrollTo(0, from); ($(`#latest a[href="#/post/${last}"]`) || $('#index h1')).focus({ preventScroll: true }); } return; }
+  if ($('#post').hidden) from = scrollY; seen.add(last = id); const older = POSTS[i + 1], newer = i > off ? POSTS[i - 1] : null;
+  $('#post').innerHTML = `<a class="ui-btn ui-btn--ghost" href="#/" style="margin-left:-12px"><i data-ui-icon="arrow-left"></i>E-invoicing becomes compulsory</a><h1 tabindex="-1">${esc(p.title)}</h1><p class="stand">${esc(p.line)}</p><p class="meta"><time>${day(p.id, true)}</time><span>${p.min} min read</span><span>Part ${POSTS.length - i} of ${POSTS.length - off}</span></p><div class="frame">${PIC(p.pic)}</div><div class="prose">${p.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+    <section class="next"><h2 class="ui-heading">More of this story</h2><ul class="rows">${newer ? `<li class="row"><span class="side">After this</span><div>${link(newer)}</div></li>` : ''}${older ? `<li class="row"><span class="side">Before this</span><div>${link(older)}</div></li>` : ''}<li class="row"><span class="side">Explained</span><div><a class="t" href="#background">The background, in one minute</a></div></li></ul></section>`;
+  $('#index').hidden = true; $('#post').hidden = false; scrollTo(0, 0); $('#post h1').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); if (/^#\w/.test(h)) { e.preventDefault(); if (!$('#post').hidden) { $('#post').hidden = true; $('#index').hidden = false; history.replaceState(null, '', location.pathname + location.search); } $(h).scrollIntoView(); const t = $(h + ' h2'); t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+addEventListener('hashchange', route);
+$('#folf').onsubmit = (e) => { e.preventDefault(); const bad = !/^\S+@\S+\.\S+$/.test($('#fm').value.trim()); $('#fme').hidden = !bad; $('#fm').toggleAttribute('aria-invalid', bad); if (bad) { $('#fm').setAttribute('aria-invalid', 'true'); $('#fm').focus(); return; } ui.hide($('#fol')); follow(true); ui.toast('You follow this story', { action: 'Undo', onAction: () => follow(false) }); };
+function follow(on) { $('#follow').innerHTML = on ? `${ui.icon('check')}<span>Following</span>` : `${ui.icon('bell')}<span>Follow this story</span>`; }
+$('#foot-form').onsubmit = (e) => { e.preventDefault(); ui.toast('Thank you. The next letter comes on Tuesday.'); };
+function apply() {
+  const s = ui.state; failed = s === 'error'; order = s === 'from-start' ? 'old' : 'new'; off = s === 'quiet' ? 1 : 0; first = s === 'ended'; if (first && POSTS[0] !== END) POSTS.unshift(END); if (!first && POSTS[0] === END) POSTS.shift();
+  document.querySelectorAll('#order button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === order));
+  $('#stand').textContent = s === 'quiet' ? 'From 1 July 2027 businesses have to send each other e-invoices instead of paper and PDF.' : s === 'ended' ? 'Since 1 July 2028 all businesses send each other e-invoices. PDF and paper remain for private customers.' : 'From 1 July 2027 businesses have to send each other e-invoices instead of paper and PDF. Small ones have until July 2028.';
+  $('#upd').textContent = s === 'quiet' ? '12 posts since March 2026. Nothing new for 10 days. Next date: 1 July 2027' : s === 'ended' ? '14 posts, March 2026 to July 2028' : '13 posts since March 2026. Last one today at 9:40 am';
+  $('#note').innerHTML = s === 'ended' ? '<div class="ui-alert ui-alert--info note"><i data-ui-icon="archive"></i><div class="ui-alert__body"><p class="ui-alert__title">This story has ended</p><p>We add nothing more here. How e-invoices work today stands in the <a class="ui-link" href="#background">background</a>.</p></div></div>' : '';
+  $('#follow').hidden = s === 'ended'; dates(s); who(); posts();
+}
+document.addEventListener('ui:state', apply); apply(); route();
+</script>
+</body>
+</html>

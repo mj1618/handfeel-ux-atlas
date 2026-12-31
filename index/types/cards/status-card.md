@@ -89,6 +89,6 @@ One column, 16 px from the edges, the same order. The button has the full width 
 - [Card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
+- [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whose side a problem is on and when it will work again, or tell people about it.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - Alternative to [Project card](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.

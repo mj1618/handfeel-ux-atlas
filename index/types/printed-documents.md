@@ -3,8 +3,8 @@
 
 Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: print layout, print view, print stylesheet, print preview, save as PDF, PDF export, PDF template, invoice PDF, packing slip, delivery note, pick list, customer statement, label printing, barcode labels, certificate, print at home ticket, document template, page breaks, paged media, A4 and Letter.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: printed-documents/calendar-sheet.
+8 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: print layout, print view, print stylesheet, print preview, save as PDF, PDF export, PDF template, invoice PDF, packing slip, delivery note, pick list, customer statement, label printing, barcode labels, certificate, print at home ticket, document template, page breaks, paged media, A4 and Letter, printed calendar, printable calendar, print calendar, wall planner, day sheet, print schedule, pocket planner, weekly planner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody walks or works with the paper in hand: **Pick list to tick off** (`pick-list`). It is sorted by place and has large figures, boxes to tick and room to write.
 - If something has to be stuck on a product, shelf or parcel: **Label sheet** (`label-sheet`). It uses up half-empty label sheets and shows where each label lands.
 - If a stranger must be able to trust the paper: **Certificate with a check code** (`certificate-with-code`). A code on the page opens a public answer: valid, ended, withdrawn or already used.
+- If people want the month, the week or the day on the wall or in a pocket: **Calendar on paper** (`calendar-sheet`). It fits one sheet, leaves room to write, and says what did not fit.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pick list to tick off | Colleagues on their feet | Where to go, what to take | 1 to 4 pages | One walk or by order | Order changes after printing | Medium: places must be known |
 | Label sheet | Shelves, products, parcels | What is this, where to | 1 or 2 sheets | Sheet, first label, numbers | Print misses the label | Medium: exact millimetres |
 | Certificate with a check code | Employers, door staff | Is this real? | 1 page | Person | Copied or changed paper | Medium: public check page |
+| Calendar on paper | The team, or one person | What happens when? | 1 page, 2 when full | Span, calendars, room to write | Busy days are cut off | Medium: measuring what fits |
 
 ## Options
 
@@ -65,6 +67,11 @@ Set how many of each, press the first free label on the sheet, and see where eve
 
 One page with a name, a date and a code. Anybody can scan it and see if it is real. Best for: Course certificates, tickets, permits, vouchers and warranties that are shown to somebody who does not know you. Avoid when: Nobody will ever check it, or a pass on the phone does the job. A thank-you needs no code. In the test: The paper and what a stranger sees when checking it stand side by side, so it is clear what the code is for.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/certificate-with-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/certificate-with-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/certificate-with-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/certificate-with-code.html)
+
+### 8. Calendar on paper (`calendar-sheet`)
+
+A month, week or day on one sheet with room to write, or a week that folds into a pocket. Best for: Break rooms, vans, reception desks and people who plan with a pen. Avoid when: The plan changes several times a day. Paper is old after the first change.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/calendar-sheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/calendar-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/previews/calendar-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/printed-documents/calendar-sheet.html)
 
 ## Pitfalls
 
@@ -115,6 +122,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=printed-documents. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.json

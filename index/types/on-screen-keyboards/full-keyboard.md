@@ -79,13 +79,13 @@ Full width at the bottom, keys 52 px high, a bubble above the pressed key becaus
 - phone: The phone’s own keyboard with the right input type.
 - tv: The gamepad and remote keyboard. See [Gamepad and remote control keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/gamepad-keyboard.md): One key is lit. Move it with the pad or arrow keys, A types, X deletes, Y makes a space.
 - car: Voice first; letters only while parked.
+- Equivalent to [Letters and signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/letters-and-signs.md) in Emoji, icon and special character pickers: Hold a letter for its accents, or search signs such as € ° × by name and put them in the text.
 
 ## Also consider
 
 - [Numeric keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/number-keypad.md): Ten big digits and only the extra keys this number needs: 00, −1 or +.
 - [Gamepad and remote control keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/gamepad-keyboard.md): One key is lit. Move it with the pad or arrow keys, A types, X deletes, Y makes a space.
-- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN and expiry date fields: Press four digits on a keypad, or touch the fingerprint sensor.
+- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - Alternative to [Previous, next and done bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/previous-next-done.md): Two arrows and Done on top of the phone keyboard, to go through a form without closing it.
 - Alternative to [Special characters row](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/special-characters.md): A row with é, ü, ß and ñ above the phone keyboard, or under the field on a computer.
-- Alternative to [One-handed, split and floating keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/movable-keyboard.md): Move the keys to one side, split them for two thumbs, float them, or drag them taller.

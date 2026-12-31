@@ -73,7 +73,7 @@ The same, with the number keyboard. Pasting from a password manager is the usual
 
 ## The same job elsewhere
 
-- phone: The same field with the number keyboard; a signed-in device can show the number as a QR code for the next one. See [National ID number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/national-id-field.md) in ID, tax, PIN and expiry date fields: One box that groups the number as printed and says when a digit is wrong.
+- phone: The same field with the number keyboard; a signed-in device can show the number as a QR code for the next one. See [National ID number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/national-id-field.md) in ID, tax, PIN, expiry date and number plate fields: One box that groups the number as printed and says when a digit is wrong.
 - tv: Typing 16 digits with a remote is slow. Show a code and let the phone send the number. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - terminal: login followed by the number, or asked for without storing it in the history of commands.
 

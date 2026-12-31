@@ -231,10 +231,10 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Lead score `lead-score` | component | 36 | built | `customer-lists` | 0 of 0 | Why a lead is hot or cold, factor by factor |
 | Loan application `loan-application` | flow | 36 | built | `insurance-and-loans` | 2 of 3 | Need, income, offer, sign |
 | Restaurant menu editor `menu-editor` | screen | 36 | built | `food-delivery` | 4 of 5 | Dishes, prices, options and times a menu is on |
-| Multi-dimension tagging `multi-dimension-tagging` | screen | 36 | mapped |  | 0 of 3 | Tag a line with department, project and more |
+| Multi-dimension tagging `multi-dimension-tagging` | screen | 36 | built | `line-items` | 1 of 3 | Tag a line with department, project and more |
 | Patient flags `patient-flags` | component | 36 | built | `patient-lists` | 3 of 3 | Warnings pinned to a patient: fall risk, infection, violence, no resuscitation |
 | Patient list `patient-list` | page | 36 | built | `patient-lists` | 2 of 2 | Patients with last visit |
-| Personalisation rule `personalisation-rule` | screen | 36 | mapped |  | 0 of 0 | Who, where, what |
+| Personalisation rule `personalisation-rule` | screen | 36 | built | `page-builders` | 1 of 1 | Who, where, what |
 | Proof of account or income letter `proof-letter-on-request` | flow | 36 | built | `document-makers` | 2 of 3 | Makes an official letter that shows account details or earnings, to pass on |
 | Rental application `rental-application` | flow | 36 | built | `insurance-and-loans` | 1 of 1 | History, income, references and fee |
 | Table floor plan `table-floor-plan` | screen | 36 | reviewed | `point-of-sale` | 1 of 3 | Tables by state, time, server |
@@ -289,7 +289,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Request for a job `request-for-a-job` | flow | 34 | built | `job-posting` | 1 of 1 | Work, place, time and photos |
 | Request for quotation to suppliers `request-for-quotation-to-suppliers` | screen | 34 | built | `working-with-suppliers` | 3 of 3 | Ask several, due date, files |
 | Signature field placer `signature-field-placer` | component | 34 | built | `signature-requests` | 0 of 0 | Drop sign, date and initial fields on pages |
-| Pay with several methods `split-payment` | component | 34 | mapped |  | 0 of 2 | Part from a gift card or credit, the rest by card |
+| Pay with several methods `split-payment` | component | 34 | built | `payment-fields` | 1 of 3 | Part from a gift card or credit, the rest by card |
 | Supplier onboarding `supplier-onboarding` | flow | 34 | built | `working-with-suppliers` | 2 of 2 | Tax, bank, papers, approve |
 | Support team performance report `support-team-performance-report` | page | 34 | reviewed | `help-desk-screen` | 1 of 1 | Answers, times and scores |
 | Treatment plan consent `treatment-plan-consent` | flow | 34 | built | `prescriptions` | 1 of 1 | Explain risks, answer questions and sign |
@@ -360,7 +360,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Punch list `punch-list` | screen | 32 | built | `inspections` | 1 of 6 | Things to put right at the end, by place, with photo and owner |
 | Quantity, price and discount keypad `quantity-price-and-discount-keypad` | component | 32 | built | `point-of-sale` | 1 of 1 | One pad that edits the chosen line |
 | Reveal card details `reveal-card-details` | component | 32 | built | `virtual-cards` | 2 of 4 | Hidden till checked, copy, hides again |
-| Spam and delivery check `spam-and-delivery-check` | component | 32 | mapped |  | 0 of 0 | Score and fixes |
+| Spam and delivery check `spam-and-delivery-check` | component | 32 | built | `campaigns` | 1 of 1 | Score and fixes |
 | Till sign-in by PIN `till-staff-pin` | component | 32 | reviewed | `sign-in-on-tablet` | 0 of 4 | Change who is at the till in a second |
 | UTM link builder `utm-link-builder` | screen | 32 | built | `tracked-links` | 2 of 2 | Source and name to a link |
 | Vital signs flowsheet `vital-signs-flowsheet` | component | 32 | built | `vital-signs` | 2 of 5 | Readings in time columns with out-of-range values marked |

@@ -3,7 +3,7 @@
   "name": "Presentation editors",
   "section": "files-content",
   "job": "Make slides, put them in order, and let others go through them.",
-  "summary": "Slide editor, outline, growing cards, slide sorter, slides with owners, and two viewers for a finished deck.",
+  "summary": "Slide editor, outline, cards, slide sorter, slides with owners, a view for the speaker, and two viewers.",
   "usefulness": 41,
   "aka": [
     "slide editor",
@@ -21,7 +21,15 @@
     "slide assignee",
     "deck collaboration",
     "slide owner",
-    "presentation workflow"
+    "presentation workflow",
+    "presenter view",
+    "speaker view",
+    "speaker notes",
+    "second screen control",
+    "presentation remote",
+    "clicker",
+    "audience screen",
+    "presentation timer"
   ],
   "tags": [
     "slides",
@@ -29,7 +37,8 @@
     "present",
     "outline",
     "cards",
-    "embed"
+    "embed",
+    "speaker notes"
   ],
   "decide": [
     {
@@ -66,6 +75,11 @@
       "if": "Several people write one deck against a date",
       "use": "slides-with-an-owner",
       "because": "Who does what, and what is missing, stands beside every slide."
+    },
+    {
+      "if": "Somebody stands in front of people and speaks",
+      "use": "presenter-view",
+      "because": "Notes, next slide and time are on the speaker's screen only."
     }
   ],
   "compare": {
@@ -125,6 +139,13 @@
         "In the strip, as usual",
         "Good: read and set status",
         "Medium, on top of an editor"
+      ],
+      "presenter-view": [
+        "Nothing: you speak",
+        "None, only size of notes",
+        "Jump, no new order",
+        "Best: it is the remote",
+        "Medium: windows in step"
       ]
     }
   },
@@ -158,7 +179,8 @@
     "share-dialogs",
     "versions-suggestions",
     "file-managers",
-    "task-lists"
+    "task-lists",
+    "countdowns"
   ],
   "sources": [
     {
@@ -238,6 +260,32 @@
       "url": "https://help.pitch.com/en/articles/4318642-set-a-status-and-assignees-for-a-slide",
       "publisher": "Pitch",
       "howUsed": "To do, In progress and Done on a slide, assigning with the key A, and both for several slides at once. Basis for \"Slides with an owner and a status\".",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Presenter View in PowerPoint",
+      "url": "https://support.microsoft.com/en-us/powerpoint/training/use-presenter-view-in-powerpoint",
+      "product": "PowerPoint",
+      "publisher": "Microsoft",
+      "howUsed": "Current and next slide, notes with size, clock with pause, black screen, all slides.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Present slides",
+      "url": "https://support.google.com/docs/answer/1696787",
+      "product": "Google Slides",
+      "publisher": "Google",
+      "howUsed": "Presenter view in its own window, and keys: number and Enter, B for black.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Speaker View",
+      "url": "https://revealjs.com/speaker-view/",
+      "publisher": "reveal.js",
+      "howUsed": "A separate window that keeps in step, and a clock that starts with the talk.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -348,6 +396,127 @@
         "empty",
         "text-selected",
         "many"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "presenter-view",
+      "name": "Presenter view",
+      "usefulness": 43,
+      "idea": "The speaker sees notes, the next slide and the time. The audience screen shows only the slide.",
+      "bestFor": "Talks in a room or a video call, with notes to read and a fixed time.",
+      "avoidWhen": "The deck is sent around and read alone. Then nobody presents, and a viewer is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Notes in large letters, unseen by others",
+          "The next slide is known before the press",
+          "Time left and behind or on time at a glance"
+        ],
+        "costs": [
+          "Needs a second screen or window, which people set up under stress",
+          "Three views have to stay in step",
+          "Browsers may block the second window"
+        ]
+      },
+      "seenIn": [
+        "PowerPoint: current and next slide, notes, clock, black screen, all slides",
+        "Google Slides: presenter view in its own window, number and Enter jumps",
+        "reveal.js and Slidev: speaker window that keeps in step, phone as a clicker"
+      ],
+      "spec": {
+        "anatomy": [
+          "Top bar: name of the deck, Open audience screen, Phone as remote, End",
+          "Large: the slide the audience sees, with an accent frame",
+          "Right: the next slide, then the notes, 20 px, with smaller and larger",
+          "Bottom: Back, Next, Slide 5 of 8, Black, All slides",
+          "Bottom right: time spoken, time left, on time or behind, pause, the time of day"
+        ],
+        "flow": [
+          "Press Open audience screen and move that window to the projector.",
+          "The clock starts with the first Next.",
+          "Press Next, an arrow key or a clicker. Both screens change together.",
+          "Press B to turn the audience screen black and get the eyes back. Next shows the slide again.",
+          "For a question, open All slides and jump. The audience does not see the list."
+        ],
+        "behaviour": [
+          "All windows hold the same slide number, so a phone, a clicker and the keyboard can be mixed.",
+          "The audience screen never shows notes, clock, buttons or a pointer.",
+          "The time turns red only when it is over. Behind is said in words, in whole minutes.",
+          "A key on the last slide does nothing: only the End button ends the talk.",
+          "End turns the audience screen black, not back to the editor.",
+          "If the second window closes, the button offers to open it again. Slide and time stay."
+        ],
+        "states": [
+          "Before the start: 0:00, starts with your first Next",
+          "Black: the speaker sees that the screen is black and which slide waits",
+          "Over time: red, by how much",
+          "Last slide: This is the last slide, Next becomes End",
+          "No notes on this slide",
+          "Finished: how long it took, back or start again",
+          "Audience screen: only the slide",
+          "Phone as remote"
+        ],
+        "keyboard": [
+          "Right, Down, Space and Page Down go on. Left, Up and Page Up go back. Clickers send the same keys",
+          "B or . for black, G for all slides, P pauses the clock",
+          "A number and Enter jumps to that slide",
+          "Plus and minus change the size of the notes",
+          "Home and End for the first and last slide"
+        ],
+        "phone": "The phone is the remote: the slide small on top, then the next title, the notes, the time and a large Next at the bottom under the thumb, with Back beside it. A swipe on the slide works too. The screen should stay awake during the talk.",
+        "a11y": [
+          "Slide changes are read out with number and title, only in the speaker's window",
+          "Black is a button that says whether it is on",
+          "The seconds are not read out, the time can be read at any moment"
+        ],
+        "copy": [
+          "What the audience sees",
+          "6:17 left of 15:00",
+          "The screen is black. Slide 6 waits.",
+          "On your phone, open the address and type the code"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A remote: notes, time, large Next."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Notes on the lectern: the same view, larger letters."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Next, Back and the time left."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The audience screen: only the slide."
+        }
+      ],
+      "alternatives": [
+        "presentation-editors/slide-viewer",
+        "presentation-editors/scrolling-deck"
+      ],
+      "states": [
+        "default",
+        "before-the-start",
+        "black",
+        "over-time",
+        "last-slide",
+        "no-notes",
+        "all-slides",
+        "finished",
+        "audience",
+        "remote"
       ],
       "height": 800,
       "width": "full",

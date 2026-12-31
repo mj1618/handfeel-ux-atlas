@@ -3,7 +3,7 @@
 
 One slide at a time with arrows, a counter, all slides and full screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A deck inside an article, a help page, a course or a message.
@@ -75,3 +75,4 @@ Edge to edge, without the title in the bar. Swipe, or tap the sides. Turning the
 - [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/one-slide-with-arrows.md) in Carousels and scrolling shelves: One large slide; arrows, dots or a swipe bring the next, and a count says how many.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
 - Alternative to [Document to slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/document-to-slides.md) in AI generators: Drop a file and get slides, each beside the passage it came from, with what was left out.
+- Alternative to [Presenter view](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/presenter-view.md): The speaker sees notes, the next slide and the time. The audience screen shows only the slide.

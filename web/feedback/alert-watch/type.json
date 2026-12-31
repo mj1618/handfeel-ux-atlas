@@ -3,7 +3,7 @@
   "name": "Alerts and monitoring",
   "section": "feedback",
   "job": "Hear about real problems early, and about nothing else.",
-  "summary": "Alert list, grouping by owner or cause, following, limits, muting, retries, missing events and a status board.",
+  "summary": "Alert list, grouping, following, limits, muting, retries, missing events, a board, all rules, uptime check set-up.",
   "usefulness": 45,
   "aka": [
     "monitoring alerts",
@@ -33,7 +33,19 @@
     "subscribers",
     "collaborators on a task",
     "watch issue",
-    "why am I getting this"
+    "why am I getting this",
+    "alert rules list",
+    "monitors list",
+    "alert definitions",
+    "manage alerts",
+    "noisy alerts",
+    "uptime check",
+    "uptime monitor",
+    "monitor setup",
+    "health check",
+    "ping monitor",
+    "API monitor",
+    "website monitoring"
   ],
   "tags": [
     "alerts",
@@ -90,6 +102,16 @@
       "if": "Many things are watched, on a wall or at the start of the day",
       "use": "health-board",
       "because": "Fixed places and no colour when fine: one look is enough."
+    },
+    {
+      "if": "There are more than about ten rules, and some alert all day while others never do",
+      "use": "all-alert-rules",
+      "because": "Counts per rule show at once which two to fix, and which ones nobody has ever tested."
+    },
+    {
+      "if": "Nothing is measured yet and you want to know when a website or service is down",
+      "use": "watch-an-address",
+      "because": "An address is all it takes. The test shows at once whether the check will work."
     }
   ],
   "compare": {
@@ -173,6 +195,22 @@
         "Look, open one",
         "Fair, becomes a list",
         "Low"
+      ],
+      "all-alert-rules": [
+        "Are our rules any good?",
+        "Most alerts first, or by service",
+        "Shows which rules cause them",
+        "Turn off, change, test",
+        "Good, as cards",
+        "Medium: count per rule"
+      ],
+      "watch-an-address": [
+        "Is this address up?",
+        "One address at a time",
+        "Two failures make one alert",
+        "Test it, choose who hears",
+        "Good, one column",
+        "Low: a check from outside"
       ]
     }
   },
@@ -350,6 +388,30 @@
       "product": "Jira",
       "publisher": "Atlassian",
       "howUsed": "A watch button on the item, a list of watchers that people with the right can change, and a setting for watching what you comment on.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "View alert rules",
+      "url": "https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-rules/",
+      "publisher": "Grafana Labs",
+      "howUsed": "One page for all rules, grouped in folders that open, with filters for state, type and who is told, and saved searches.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Uptime monitor",
+      "url": "https://betterstack.com/docs/uptime/uptime-monitor/",
+      "publisher": "Better Stack",
+      "howUsed": "One field for the address and one button. If the page does not answer as it should, the person on call is told.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create public uptime checks",
+      "url": "https://cloud.google.com/monitoring/uptime-checks",
+      "publisher": "Google Cloud",
+      "howUsed": "Address, how often, from which regions, what the page must contain, whom to tell, and a test before saving.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1255,6 +1317,118 @@
       ]
     },
     {
+      "id": "all-alert-rules",
+      "name": "All alert rules in one list",
+      "usefulness": 39,
+      "idea": "Every rule with a switch, its last alert and how often it alerted in 30 days, noisiest first.",
+      "bestFor": "Teams with more than ten rules, made by several people over the years",
+      "avoidWhen": "There are only a handful of fixed alerts. Switches in the settings are enough.",
+      "tradeoffs": {
+        "gains": [
+          "Noisy rules and rules that never alerted stand out without a report",
+          "Off is visible, with who did it and since when",
+          "A new limit shows what it would have done before it is saved"
+        ],
+        "costs": [
+          "It says nothing about what is wrong right now: that is the alert list",
+          "Counts per rule and \"led to nothing\" have to be recorded"
+        ]
+      },
+      "seenIn": [
+        "Grafana"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"Alert rules\", and under it how many are on and how many alerts came from how many rules. \"New rule\" at the right",
+          "Four figures that are also tabs: All rules, Too often, Never yet, Off",
+          "Search, and the order: Most alerts first, or By service",
+          "Table: switch, name with its condition below, last alert, count in 30 days, who is told, one button and a menu",
+          "A rule that alerts too often has the badge \"Too often\" and how many alerts led to nothing"
+        ],
+        "flow": [
+          "Read the line under the title: 105 of 120 alerts come from 2 rules",
+          "Press Change limit on the first row: a small window with the limit and \"With 90%: 8 alerts in the last 30 days, instead of 64\"",
+          "Change the number, the sentence follows. Save. The count in the row changes",
+          "For a rule that never alerted press Send a test, to see that the message arrives",
+          "Turn a rule off with its switch. The row then says since when and by whom"
+        ],
+        "behaviour": [
+          "Order: rules that are on first, most alerts on top. By service puts them under headings, in the same order",
+          "\"Too often\" means more than 20 alerts in 30 days",
+          "\"Led to nothing\" counts alerts that ended by themselves, or that nobody acted on",
+          "The switch works at once, with Undo for 6 seconds. A row stays in place until the tab changes, also when it no longer belongs there",
+          "The menu offers \"Turn off until tomorrow, 8:00 am\", so a pause is not forgotten",
+          "Delete asks nothing and offers Undo for 10 seconds",
+          "If a new limit would have missed alerts that somebody acted on, the window says so",
+          "\"Never\" always comes with the age of the rule: never in 14 months is different from never in 3 weeks",
+          "A test is sent to the same people in the same way and says \"Test\" first"
+        ],
+        "states": [
+          "Default: 11 rules, 2 too often, 2 that never alerted, 1 off",
+          "Too often: only the noisy ones",
+          "By service: under headings",
+          "Change the limit: the window with what the limit would have done",
+          "Not found: \"No rule with “printer” here.\"",
+          "Empty: two rules most shops start with, each one press"
+        ],
+        "keyboard": [
+          "Tab: figures, search, order, then switch, button and menu of each row",
+          "Space: turns a switch",
+          "Enter in the limit field: saves. Escape: closes without a change",
+          "Left and right: change between the figures"
+        ],
+        "phone": "Each row becomes a card: switch, name and condition, then last alert and who is told, then the count with its button. The figures scroll sideways. The window comes up from the bottom.",
+        "a11y": [
+          "Each switch is named after its rule",
+          "Buttons carry the name of the rule",
+          "The sentence about the new limit is a live region",
+          "After a change the focus stays on the same row"
+        ],
+        "copy": [
+          "Name the problem, then the condition: \"The website is slow\", \"Page load above 3 s\"",
+          "\"61 led to nothing\", not \"95% noise\"",
+          "\"Off since 4 December, by Tomas Lindgren\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list as cards; mostly used to turn a noisy rule off for the night"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A table sorted by count; one key turns a rule off, another tests it"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Two rules made most of the noise this month. Shall I turn one off until tomorrow?\""
+        }
+      ],
+      "alternatives": [
+        "alert-list",
+        "threshold-with-history",
+        "notification-preferences",
+        "automation-runs"
+      ],
+      "states": [
+        "default",
+        "too-often",
+        "by-service",
+        "change-the-limit",
+        "not-found",
+        "empty"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
       "id": "health-board",
       "name": "Health status board",
       "usefulness": 38,
@@ -1364,6 +1538,120 @@
         "no-data"
       ],
       "height": 700,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "watch-an-address",
+      "name": "Uptime check set-up",
+      "usefulness": 37,
+      "idea": "Type an address and test it at once, then choose how often it is checked and who is told.",
+      "bestFor": "Websites, checkouts, sign-in pages and interfaces for other programs that have to be reachable",
+      "avoidWhen": "You already collect the figures: set a limit on them instead. An address that answers can still be slow or wrong.",
+      "tradeoffs": {
+        "gains": [
+          "Works in half a minute, with good choices already made",
+          "The test finds a wrong address before the first false alarm",
+          "One sentence says what will happen and how soon"
+        ],
+        "costs": [
+          "It only knows whether the page answers, not whether people can buy",
+          "A check from outside cannot see pages behind a sign-in"
+        ]
+      },
+      "seenIn": [
+        "Better Stack",
+        "Google Cloud Monitoring"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one sentence on what it does",
+          "Field for the address with Test beside it. The result opens below: works or not, page title, tried from where, how long the certificate is valid",
+          "Check every: 1, 5, 15 minutes or 1 hour",
+          "When it is down, tell: people with a box each, and how they are reached",
+          "More options, folded: a word the page must contain, and also tell when it is slow",
+          "A sentence that sums up everything: \"We open fernhill.example/checkout every 5 minutes. If it fails twice in a row, you and Joel Abara hear about it, at most 10 minutes after it went down.\"",
+          "Button \"Start watching\""
+        ],
+        "flow": [
+          "Paste or type the address and press Test or Enter",
+          "Read the result. If the page is not found, press \"Watch the home page instead\" or correct the address",
+          "Change how often and who, or leave both",
+          "Press Start watching. The form turns into \"Watching ...\", with the result of the first check and a row of marks that fills up",
+          "Send a test alert, to be sure the message arrives"
+        ],
+        "behaviour": [
+          "https:// is added by itself. Spaces and a missing ending are named under the field",
+          "A test takes at most 10 seconds and runs from three places",
+          "Changing the address takes the old result away",
+          "Start watching without a test runs the test first, and starts only if the address works",
+          "An address that does not answer can still be watched. A page that does not exist cannot",
+          "A page that asks for a sign-in: only the sign-in page can be watched, and the result says so",
+          "Preset: every 5 minutes, told after two failures in a row, the person who sets it up",
+          "One failure alone tells nobody",
+          "The certificate is watched too, with a reminder 14 days before it ends"
+        ],
+        "states": [
+          "Default: tested, it works",
+          "Start: empty field, everything else is preset",
+          "Page not found: what was found, and the home page as a way out",
+          "Asks for a sign-in: what can be watched and what cannot",
+          "No answer after 10 seconds: may still be watched",
+          "Watching: first result, next check, test alert",
+          "Nobody chosen: \"Choose at least one person\""
+        ],
+        "keyboard": [
+          "Enter in the address field: tests, does not send the form",
+          "Tab: address, Test, how often, people, more options, Start watching",
+          "Space: ticks a person"
+        ],
+        "phone": "One column. Test stays beside the address. The four times share the width, and Start watching fills it.",
+        "a11y": [
+          "The result is read out when the test is done",
+          "Test says that it is busy",
+          "The sentence is a live region, so a change of time or people is read out",
+          "Errors belong to their field"
+        ],
+        "copy": [
+          "The result in plain words: \"Page not found\", with the code in brackets",
+          "\"Tell\", not \"Configure notification channels\"",
+          "Say the longest time until somebody hears"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same form; the address comes from the share sheet of the browser"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One line with the address, then the result and \"Start watching? y/n\""
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Watch our checkout page, and call Joel if it is down\""
+        }
+      ],
+      "alternatives": [
+        "threshold-with-history",
+        "did-not-happen",
+        "status-pages/status-page-with-connection-check",
+        "integrations"
+      ],
+      "states": [
+        "default",
+        "start",
+        "page-not-found",
+        "asks-for-a-sign-in",
+        "watching"
+      ],
+      "height": 860,
       "width": "container",
       "apps": [
         "any"

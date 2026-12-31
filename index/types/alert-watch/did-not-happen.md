@@ -3,7 +3,7 @@
 
 Knows when each thing usually arrives, and tells you when one has not come.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Backups, reports, files, deliveries and imports that come at regular times
@@ -81,3 +81,4 @@ The line of hours gets a row of its own under each name, without the hour labels
 - [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Alert list with severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
+- Alternative to [Uptime check set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/watch-an-address.md): Type an address and test it at once, then choose how often it is checked and who is told.

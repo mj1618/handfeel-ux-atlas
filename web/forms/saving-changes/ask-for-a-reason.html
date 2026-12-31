@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit product: ask for a reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h2, p { margin: 0; }
+  .ui-page { max-width: 1040px; margin-inline: auto; width: 100%; } .ui-pagehead h1 { overflow-wrap: anywhere; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+  .ui-label__hint { white-space: nowrap; } .asks { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: 16px; }
+  .do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; } .after { display: flex; gap: 6px; margin-left: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .after .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .after.is-bad { color: var(--bad); } .after:empty { display: none; }
+  .hist h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hist ol { list-style: none; margin: 8px 0 0; padding: 0; } .hist li { padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .hist b { font-size: var(--fs-14); font-weight: var(--fw-medium); } .hist .why { margin-top: 2px; overflow-wrap: anywhere; } .hist .by { color: var(--text-muted); } .hist li.is-new { animation: new 1.6s ease-out; } @keyframes new { from { background: var(--wash-accent); } } @media (prefers-reduced-motion: reduce) { .hist li.is-new { animation: none; } }
+  .q + .q { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; } .q { display: grid; gap: 12px; } .q .ui-choices > legend, .q legend { font-weight: var(--fw-medium); } .q .ui-field textarea { min-height: 64px; }
+  #ask .ui-dialog__title { font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .ui-page { padding-top: 20px; } }
+  @media (max-width: 640px) { .do .ui-btn { flex: 1; } .after { flex-basis: 100%; margin-left: 0; } #ask .ui-dialog__foot .ui-btn--primary { flex: 2; } #ask .ui-dialog__foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#products" aria-current="page">Products</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#products" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Edit product</span></header>
+<main class="ui-page">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ceramic mug 350 ml</h1></div></div>
+  <div class="two">
+    <form id="form" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="title"><span>Name</span><span class="ui-label__hint" id="title-was"></span></label><input class="ui-input" id="title" autocomplete="off" aria-describedby="title-was title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="sku"><span>SKU</span><span class="ui-label__hint" id="sku-was"></span></label><input class="ui-input" id="sku" autocomplete="off" aria-describedby="sku-was sku-e"><p class="ui-error" id="sku-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="cat"><span>Category</span><span class="ui-label__hint" id="cat-was"></span></label><span class="ui-select"><select id="cat" aria-describedby="cat-was"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="price"><span>Price</span><span class="ui-label__hint ui-num" id="price-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-was price-e asks"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="stock"><span>In stock</span><span class="ui-label__hint ui-num" id="stock-was"></span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="stock-was stock-e asks"><p class="ui-error" id="stock-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div><p class="asks" id="asks">Changing the price or the stock asks for a reason.</p>
+    <div class="do"><button class="ui-btn ui-btn--primary" id="save">Save</button><button class="ui-btn" type="button" id="cancel">Cancel</button><p class="after" id="after" role="status"></p></div></form>
+    <section class="hist" aria-labelledby="h-t"><h2 id="h-t">History</h2><ol id="hist"></ol></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="ask-f" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to editing"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-alert ui-alert--bad" id="ask-bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved: no answer from the server</p><p>Your reason is still here. Try again.</p></div></div><div id="qs"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" id="ask-go"></button></div></form></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape, born = performance.now();
+const clock = () => { const m = 642 + Math.floor((performance.now() - born) / 60000); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, "0")} am`; };
+const F = { title: 'Name', sku: 'SKU', cat: 'Category', price: 'Price', stock: 'In stock' };
+/* the fields that ask, each with its own short list. The commonest reason stands first. */
+const WHY = { price: ['Supplier changed their price', 'Sale or promotion', 'Correcting a mistake'], stock: ['Counted again', 'Damaged or lost', 'Returned by a customer', 'Correcting a mistake'] };
+let saved = { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', stock: '240' }, down = ui.state === 'failed', busy = false, before = null, fresh = 0;
+let log = [
+  { what: [['stock', '252', '240']], why: 'Damaged or lost', note: 'One box dropped in the storeroom', who: 'Emma Clarke', at: 'Thu 24 December, 4:10 pm' },
+  { what: [['price', '17.50', '18.00']], why: 'Supplier changed their price', note: '', who: 'You', at: 'Mon 3 August, 9:20 am' },
+  { what: [['cat', 'Kitchen', 'Drinkware']], who: 'Emma Clarke', at: 'Tue 12 May, 11:41 am' },
+];
+const show = (k, v) => (k === 'price' ? '$' + v : v), tidy = (k, v) => { v = v.trim(); if (k === 'price' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (k === 'stock' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = () => Object.fromEntries(Object.keys(F).map((k) => [k, tidy(k, $(k).value)])), diff = () => { const v = read(); return Object.keys(F).filter((k) => v[k] !== saved[k]); };
+const put = () => { for (const k in F) $(k).value = saved[k]; paint(); };
+function paint() { const d = diff(); for (const k in F) $(k + '-was').textContent = d.includes(k) ? (k === 'price' || k === 'stock' ? `Was ${show(k, saved[k])}` : 'Changed') : ''; }
+function history() { $('hist').innerHTML = log.map((e, i) => `<li class="${i < fresh ? 'is-new' : ''}">${e.what.map(([k, a, b]) => `<p><b class="ui-num" style="white-space:normal">${F[k]}: ${esc(show(k, a))} to ${esc(show(k, b))}</b></p>`).join('')}${e.why ? `<p class="why">${esc(e.why)}${e.note ? `. “${esc(e.note)}”` : ''}</p>` : ''}<p class="by">${e.who}, ${e.at}</p></li>`).join(''); fresh = 0; }
+const tell = (t, bad) => { $('after').className = 'after' + (bad ? ' is-bad' : ''); $('after').innerHTML = t; };
+const fault = (k, t) => { const p = $(k + '-e'); if (!p) return; p.hidden = !t; p.lastElementChild.textContent = t; t ? $(k).setAttribute('aria-invalid', 'true') : $(k).removeAttribute('aria-invalid'); };
+const check = (v) => ({ title: v.title ? '' : 'Give the product a name', sku: v.sku ? '' : 'Add an SKU, such as MUG-350', price: /^\d+\.\d\d$/.test(v.price) ? '' : 'Use numbers, such as 18.00', stock: /^\d+$/.test(v.stock) ? '' : 'Use a whole number, 0 or more' });
+
+$('form').addEventListener('input', (e) => { paint(); fault(e.target.id, ''); tell(''); });
+$('form').addEventListener('change', (e) => { const k = e.target.id, v = tidy(k, e.target.value); if ((k === 'price' || k === 'stock') && v !== e.target.value) ui.write(e.target, v); });
+$('cancel').addEventListener('click', () => { const d = diff(), was = Object.fromEntries(d.map((k) => [k, $(k).value])); for (const k in F) fault(k, ''); put(); tell(''); if (d.length) ui.toast('Changes dropped', { action: 'Undo', onAction() { for (const k in was) $(k).value = was[k]; paint(); } }); });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (busy) return; const v = read(), bad = check(v); for (const k in bad) fault(k, bad[k]); const first = Object.keys(bad).find((k) => bad[k]);
+  if (first) { tell('Not saved. See the field in red', true); return $(first).focus(); }
+  const d = diff(); if (!d.length) return tell('Nothing has changed');
+  const asks = d.filter((k) => WHY[k]); if (asks.length) return ask(asks); save([{ what: d.map((k) => [k, saved[k], v[k]]) }], $('save'));
+});
+/* ---- the question ---- */
+function ask(asks) {
+  const v = read(), one = asks.length === 1; $('ask-bad').hidden = true; $('ask-go').textContent = 'Save with this reason'; if (!one) $('ask-go').textContent = 'Save with these reasons';
+  $('ask-t').textContent = one ? `${F[asks[0]]}: ${show(asks[0], saved[asks[0]])} to ${show(asks[0], v[asks[0]])}` : 'Why did these change?';
+  const others = diff().filter((k) => !WHY[k]);
+  $('qs').innerHTML = asks.map((k) => `<div class="q" data-k="${k}"><fieldset class="ui-choices" aria-describedby="${k}-why-e"><legend>${one ? 'Why does it change?' : `${F[k]}: ${show(k, saved[k])} to ${show(k, v[k])}`}</legend>${[...WHY[k], 'Something else'].map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why-${k}" value="${w}"${i ? '' : ' data-first'}><span>${w}</span></label>`).join('')}<p class="ui-error" id="${k}-why-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a reason</span></p></fieldset><div class="ui-field"><label class="ui-label" for="note-${k}">Note <span class="ui-label__hint" id="note-${k}-h">Optional</span></label><textarea class="ui-textarea" id="note-${k}" rows="2" maxlength="200" aria-describedby="note-${k}-h note-${k}-e"></textarea><p class="ui-error" id="note-${k}-e" hidden>${ui.icon('alert', 'sm')}<span>Say in a few words what the reason is</span></p></div></div>`).join('') + (others.length ? `<p class="ui-small ui-muted" style="margin-top:12px">Also saved: ${others.map((k) => F[k].toLowerCase()).join(', ')}. No reason needed.</p>` : '');
+  ui.open('ask', $('save')); $('qs').querySelector('input').focus(); ui.settle($('ask').querySelector('.ui-dialog__foot'));
+}
+$('qs').addEventListener('change', (e) => { const q = e.target.closest('.q'), k = q?.dataset.k; if (!e.target.matches('[type=radio]')) return; $(`${k}-why-e`).hidden = true; const need = e.target.value === 'Something else'; $(`note-${k}-h`).textContent = need ? '' : 'Optional'; $(`note-${k}`).toggleAttribute('required', need); if (!need) { $(`note-${k}-e`).hidden = true; $(`note-${k}`).removeAttribute('aria-invalid'); } });
+$('qs').addEventListener('input', (e) => { if (e.target.matches('textarea') && e.target.value.trim()) { $(e.target.id + '-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('qs').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target.matches('[type=radio]') || e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!e.repeat) $('ask-f').requestSubmit(); } });
+$('ask-f').addEventListener('submit', (e) => {
+  e.preventDefault(); if (busy) return; let bad = null; const v = read(), rows = [];
+  for (const q of $('qs').querySelectorAll('.q')) { const k = q.dataset.k, why = q.querySelector('input:checked')?.value, note = $(`note-${k}`).value.trim(), noNote = why === 'Something else' && !note;
+    $(`${k}-why-e`).hidden = !!why; $(`note-${k}-e`).hidden = !noNote; if (noNote) $(`note-${k}`).setAttribute('aria-invalid', 'true'); bad ||= !why ? q.querySelector('input') : noNote ? $(`note-${k}`) : null; rows.push({ what: [[k, saved[k], v[k]]], why: why === 'Something else' ? note : why, note: why === 'Something else' ? '' : note }); }
+  if (bad) return bad.focus(); const rest = diff().filter((k) => !WHY[k]); if (rest.length) rows.push({ what: rest.map((k) => [k, saved[k], v[k]]) });
+  save(rows, $('ask-go'));
+});
+$('ask').addEventListener('close', () => { if ($('ask').returnValue !== 'saved' && diff().length) tell('Not saved yet'); $('ask').returnValue = ''; });
+function save(rows, button) {
+  busy = true; button.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    busy = false; button.removeAttribute('aria-busy'); if (down) { down = false; $('ask-bad').hidden = false; $('ask-go').textContent = 'Try again'; return; }
+    before = { saved, log }; saved = read(); log = [...rows.map((r) => ({ ...r, who: 'You', at: `today, ${clock()}` })), ...log]; fresh = rows.length; history(); put();
+    if ($('ask').open) ui.close('ask', 'saved'); tell(`${ui.icon('check', 'sm')}<span>Saved ${clock()}. <button class="ui-link" type="button" id="undo" style="border:0;background:none;padding:2px 4px;margin:-2px;font:inherit;cursor:pointer">Undo</button></span>`);
+    $('undo').onclick = () => { const now = saved; saved = before.saved; const what = Object.keys(F).filter((k) => now[k] !== saved[k]).map((k) => [k, now[k], saved[k]]); log = [{ what, why: 'Undone', who: 'You', at: `today, ${clock()}` }, ...log]; fresh = 1; history(); put(); tell('Put back. The history keeps both'); $('save').focus(); };
+  }, ui.state === 'default' ? 600 : 30);
+}
+addEventListener('beforeunload', (e) => { if (diff().length) e.preventDefault(); });
+/* ---- states ---- */
+const S = ui.state, set = (o) => { for (const k in o) $(k).value = o[k]; paint(); }, choose = (k, i, note) => { const r = $('qs').querySelectorAll(`[name="why-${k}"]`)[i]; r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); if (note) $(`note-${k}`).value = note; };
+put(); history();
+if (S === 'default') { set({ price: '19.50' }); ask(['price']); }
+if (S === 'form') set({ price: '19.50' });
+if (S === 'two-reasons') { set({ price: '19.50', stock: '228' }); ask(['price', 'stock']); choose('price', 0); }
+if (S === 'needs-a-note') { set({ price: '19.50' }); ask(['price']); choose('price', 3); $('ask-f').requestSubmit(); }
+if (S === 'saved' || S === 'failed') { set({ price: '19.50' }); ask(['price']); choose('price', 0, 'New price list from January'); $('ask-f').requestSubmit(); }
+if (S === 'no-question') { set({ cat: 'Gifts' }); $('form').requestSubmit(); }
+});
+</script>
+</body>
+</html>

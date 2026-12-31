@@ -83,7 +83,6 @@ The same line under the title, full width. In the rows only Undo stays at the en
 - watch: One small clock on the thing you ticked. The phone sends it later.
 - car: Say it once: “I will send it when there is a signal.”.
 - Equivalent to [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- Equivalent to [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 
 ## Also consider
 
@@ -92,3 +91,4 @@ The same line under the title, full width. In the rows only Undo stays at the en
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Go on where it stopped](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/go-on-where-it-stopped.md) in Progress and long jobs: A job that broke off shows how far it came. Go on from there, or begin again.

@@ -3,7 +3,7 @@
 
 Press the button for the usual action, or the arrow for other versions of it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: One action with two to five versions, where one is chosen most of the time

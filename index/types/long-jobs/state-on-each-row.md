@@ -3,7 +3,7 @@
 
 Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels.

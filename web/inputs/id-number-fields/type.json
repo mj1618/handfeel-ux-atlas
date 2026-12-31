@@ -1,9 +1,9 @@
 {
   "id": "id-number-fields",
-  "name": "ID, tax, PIN and expiry date fields",
+  "name": "ID, tax, PIN, expiry date and number plate fields",
   "section": "inputs",
   "job": "Take a number from a paper or from memory without mistakes, and keep it private.",
-  "summary": "National ID, tax number, hidden number, PIN keypad, expiry date, picture of where it is, fill from a photo.",
+  "summary": "National ID, tax number, hidden number, PIN keypad, expiry date, where to find it, photo, number plate.",
   "usefulness": 46,
   "aka": [
     "national ID input",
@@ -32,7 +32,21 @@
     "best before field",
     "masked field",
     "structured number mask",
-    "scan ID"
+    "scan ID",
+    "number plate lookup",
+    "licence plate field",
+    "license plate input",
+    "plate number field",
+    "registration number",
+    "rego lookup",
+    "VIN decoder",
+    "VIN field",
+    "chassis number",
+    "vehicle lookup",
+    "find my car",
+    "number plate check",
+    "year make model",
+    "part finder"
   ],
   "tags": [
     "form",
@@ -41,7 +55,9 @@
     "privacy",
     "security",
     "number",
-    "keypad"
+    "keypad",
+    "vehicle",
+    "lookup"
   ],
   "decide": [
     {
@@ -78,6 +94,11 @@
       "if": "People have the paper at hand and a phone, or enter many of them",
       "use": "fill-from-photo",
       "because": "Reading is quicker than typing, and the cut-out makes checking easy."
+    },
+    {
+      "if": "You need the exact vehicle: for a service, a part, a policy or a sale",
+      "use": "number-plate-lookup",
+      "because": "The plate gives make, model, year and engine at once. Lists by hand stay as the way out."
     }
   ],
   "compare": {
@@ -137,6 +158,13 @@
         "Photo is deleted",
         "One photo, then check",
         "High: a text reader"
+      ],
+      "number-plate-lookup": [
+        "One plate or VIN",
+        "You confirm the vehicle",
+        "Anyone at the screen",
+        "Type 6, press yes",
+        "High: a register per country"
       ]
     }
   },
@@ -165,7 +193,8 @@
     "Two lists for month and year where one short box is enough",
     "A PIN that can be tried without end",
     "Taking what a photo reader says without letting anyone check it",
-    "Personal numbers in web addresses, logs, emails or analytics"
+    "Personal numbers in web addresses, logs, emails or analytics",
+    "A plate lookup with no way on when the register does not know the car"
   ],
   "usedIn": [
     "form-layouts",
@@ -183,7 +212,8 @@
     "address-fields",
     "form-validation",
     "field-labels",
-    "identity-checks"
+    "identity-checks",
+    "vehicle-listings"
   ],
   "sources": [
     {
@@ -304,6 +334,30 @@
       "publisher": "Stripe",
       "howUsed": "Photos are checked for legibility while they are taken, and printed text is compared with the machine-readable lines.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Get vehicle information from DVLA",
+      "url": "https://www.gov.uk/get-vehicle-information-from-dvla",
+      "publisher": "GOV.UK",
+      "howUsed": "What one plate gives: make, year, engine size, colour. Nothing about the owner.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "VIN Decoder",
+      "url": "https://vpic.nhtsa.dot.gov/decoder/",
+      "publisher": "NHTSA",
+      "howUsed": "Reads make, model and plant from a VIN, also from part of one, and checks the ninth sign.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Check if a vehicle is taxed and has an MOT",
+      "url": "https://vehicleenquiry.service.gov.uk/",
+      "publisher": "DVLA",
+      "howUsed": "One field for the plate, with an example, before anything else.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -891,6 +945,141 @@
       "width": "container",
       "apps": [
         "commerce",
+        "any"
+      ]
+    },
+    {
+      "id": "number-plate-lookup",
+      "name": "Number plate or VIN lookup",
+      "usefulness": 39,
+      "idea": "Type or photograph the plate, and make, model and year come up to confirm.",
+      "bestFor": "Garages, insurance, parts shops, parking and selling a car: anything about one vehicle",
+      "avoidWhen": "People only look around. Then let them choose make, model and year as filters",
+      "tradeoffs": {
+        "gains": [
+          "Six signs in place of five lists",
+          "The exact engine and version, which owners often do not know",
+          "Everybody has the plate at hand, or on a photo"
+        ],
+        "costs": [
+          "A register for each country, often paid for each question",
+          "New, imported and special plates are missing",
+          "A plate can lead to a person: ask for it only with a reason"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK (get vehicle information from the plate)",
+        "NHTSA VIN decoder (also takes a VIN that is not complete)",
+        "Car dealer plugins (VIN decoder, and year, make, model)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label Number plate, and a hint",
+          "Field shaped like a plate: state on the left, large letters in the middle, camera at the end",
+          "Button Find vehicle, and the links Use the VIN and Choose by hand",
+          "Answer: a drawing in the colour of the car, year, make and model in bold, colour and engine under it",
+          "Question “Is this the vehicle?” with Yes, use it and No, choose by hand",
+          "By hand: make, model, year, in this order",
+          "Once chosen: the vehicle, where it comes from, and Change"
+        ],
+        "flow": [
+          "Choose the state, type the plate, press Enter or Find vehicle",
+          "After about a second the vehicle is there. Say yes",
+          "Two versions fit: both are listed, the first is marked. Use this one, or None of them",
+          "Not found: the lists for make, model and year open by themselves, and the plate is kept",
+          "Camera: take a photo of the plate. The photo stays above the field, the plate is filled in, you compare and press Find vehicle",
+          "No plate at hand: Use the VIN, 17 signs",
+          "No number at all: Choose by hand opens the lists at once"
+        ],
+        "behaviour": [
+          "Capitals by themselves. With or without the space, both are right",
+          "Plates have no fixed length, so it asks only when you press. It never asks at every key",
+          "A VIN has 17 signs and never I, O or Q. The ninth sign is worked out from the others, so slips are found before asking (North America; elsewhere only a caution)",
+          "Changing the plate or the state takes the old answer away",
+          "The register is never the last word: you can always say no and choose by hand",
+          "Register down: says so, and opens the lists",
+          "Model waits for make, year waits for model",
+          "Show only facts about the vehicle, never the owner. The photo is not kept",
+          "Limit how often one visitor may ask"
+        ],
+        "states": [
+          "Empty",
+          "Asking",
+          "Found, to confirm",
+          "Two versions",
+          "Not in the register: by hand",
+          "Register does not answer",
+          "Photo read",
+          "VIN with a sign missing or wrong",
+          "Chosen"
+        ],
+        "keyboard": [
+          "Enter: find",
+          "Tab: state, plate, camera, Find vehicle",
+          "After the answer the focus is on Yes, use it"
+        ],
+        "phone": "One column, the plate as wide as the screen. The camera is the quick way, 44 px. The answer stands right under the field.",
+        "a11y": [
+          "Plain text field with a label. The plate shape is only its looks",
+          "The answer is read out as one sentence with the question",
+          "The drawing of the car is hidden, its colour is said in words",
+          "What is wrong stands under the field and says how to repair it"
+        ],
+        "copy": [
+          "“Is this the vehicle?”",
+          "“ZTB 118 in NSW is not in the register. New and imported vehicles can be missing.”",
+          "“That is 16 of 17 signs. 1 is missing.”",
+          "“A VIN never has the letter O. It is a 0.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same field with the camera as the main button"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Parking machine: large keys, and a photo of your car to confirm the plate"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“C X R, forty-two K.” It reads back make and colour"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command: plate in, make, model and year out"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "The car knows its own VIN and passes it on"
+        }
+      ],
+      "alternatives": [
+        "fill-from-photo",
+        "tax-number-field",
+        "number-shown-on-document",
+        "vehicle-listings/car-cards-with-filters",
+        "comboboxes/company-lookup"
+      ],
+      "states": [
+        "forms-and-states",
+        "try-it",
+        "two-versions",
+        "by-hand",
+        "photo",
+        "register-down"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "booking",
         "any"
       ]
     },

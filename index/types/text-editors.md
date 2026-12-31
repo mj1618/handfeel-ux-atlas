@@ -3,8 +3,8 @@
 
 Let someone write and format text, from a short field to a long page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/block-toolbar, text-editors/embed-from-elsewhere.
-13 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load, block toolbar, element toolbar, quick edit toolbar, contextual toolbar, block controls.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-editors/add-a-link, text-editors/picture-in-the-text, text-editors/table-in-the-text, text-editors/block-toolbar, text-editors/embed-from-elsewhere, text-editors/show-hidden-marks.
+14 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: rich text editor, WYSIWYG, block editor, markdown editor, document editor, note editor, formatting toolbar, bubble menu, inline toolbar, slash commands, focus mode, zen mode, article editor, text formatting, TK reminders, placeholder text check, unfinished text warning, fill in later, link editor, insert link, add hyperlink, edit link, link popover, link bubble, paste link over text, internal link search, unlink, image in text, inline image, resize image in editor, image caption, alt text, alt text field, image description, wrap text around image, insert table, table editor, table size picker, add row or column, row and column handles, paste from spreadsheet, embed, media embed, iframe, inline frame, oEmbed, embed code, embedded video, embedded map, embedded form, embedded document, link preview card, click to load, block toolbar, element toolbar, quick edit toolbar, contextual toolbar, block controls, show formatting marks, formatting marks, show invisibles, nonprinting characters, non-printing characters, pilcrow button, show whitespace, whitespace marks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many people write the same kind of document, and parts get forgotten: **Guided template editor** (`guided-template`). Questions show what belongs where, and empty parts are counted.
 - If the writers are developers, or the text is kept as plain files: **Markdown editor with preview** (`markdown-with-preview`). Fast without a mouse, and changes compare line by line.
 - If one person writes long texts in long sittings: **Distraction-free editor** (`distraction-free-editor`). Nothing on screen but the words, and the line stays at one height.
+- If text jumps, or columns do not line up, and nobody sees why: **Show hidden marks** (`show-hidden-marks`). Signs for spaces, tabs and line ends show the cause. Add it to any editor for long texts.
 
 ## Compare
 
@@ -39,6 +40,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Embed a video, map or page | Above the embed | Any: it is one tool | High: paste an address | Move up and down | Good, full width only | High: asking other sites |
 | Guided template editor | Beside the part being written | Five to ten short parts | Best: it asks questions | No: the template sets the order | Good, one part after another | Medium: plus making templates |
 | Markdown editor with preview | Typed as symbols | Any | Low: symbols must be learned | Move lines of text | Works, preview is a second tab | Low: text box and parser |
+| Show hidden marks | One ¶ button in the bar | Any: it is one tool | Medium: signs are learned | Does not apply | Good, count at the bottom | Medium: a layer above text |
 | Distraction-free editor | Gone while you type | Long texts | Low: formatting needs shortcuts | Cut and paste | Good, tools appear on selection | Medium: scrolling and dimming |
 
 ## Options
@@ -103,7 +105,12 @@ The headings are there; each asks a question, and your answer becomes the text. 
 Type plain text with symbols such as ## on the left, and see the page on the right. Best for: Developers and technical writers, and text that is stored in files and compared line by line. Avoid when: Anybody else writes here now and then. Symbols look like mistakes to them. In the test: Fewest presses of all, for those who know the symbols. The page beside it removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/markdown-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/markdown-with-preview.html)
 
-### 13. Distraction-free editor (`distraction-free-editor`)
+### 13. Show hidden marks (`show-hidden-marks`)
+
+A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write. Best for: Long documents, text pasted from elsewhere, translations and templates, where a gap or a jump has to be explained. Avoid when: Short messages and fields. There a tidy paste is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/show-hidden-marks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/show-hidden-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/show-hidden-marks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/show-hidden-marks.html)
+
+### 14. Distraction-free editor (`distraction-free-editor`)
 
 All buttons fade away while you type, and only the current paragraph stays dark. Best for: Long texts written in long sittings: articles, reports, chapters, course material. Avoid when: The text is short, or layout, tables and pictures are most of the work. In the test: Very quiet: the words stay at one height and the rest is gone. Formatting is an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/distraction-free-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/previews/distraction-free-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/text-editors/distraction-free-editor.html)
@@ -125,6 +132,7 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 - Loading videos and maps from other sites before the reader asked. The other site then follows every visit, and the page gets slow.
 - A description written by a computer that goes out unread. Mark it, and count it only after somebody checked it.
 - A toolbar above a part that covers the line you read before you typed. Take it away while people type.
+- Hidden marks that are put into the text itself. They then turn up in copies, counts and prints. Draw them above it.
 
 ## Test results
 

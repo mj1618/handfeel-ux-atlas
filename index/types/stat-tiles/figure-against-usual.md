@@ -3,7 +3,7 @@
 
 A number with one line that says better or worse than before, and by how much.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Overviews of all kinds: the first thing on a dashboard, a report or a customer record.

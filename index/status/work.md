@@ -196,7 +196,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Equipment booking `equipment-booking` | flow | 35 | built | `court-and-equipment-booking` | 4 of 4 | Reserve a tool or machine and bring it back |
 | Booking for a group `group-booking` | flow | 35 | built | `booking-forms` | 1 of 3 | One person books for many, with names and needs later |
 | Risk register `risk-register` | page | 35 | built | `risk-and-compliance` | 3 of 3 | Risks by chance and harm, with what is done about each |
-| Save changes back to the template `save-changes-to-template` | component | 35 | mapped |  | 0 of 3 | After changing one run of a template, asks if the template should change too |
+| Save changes back to the template `save-changes-to-template` | component | 35 | built | `saving-changes` | 1 of 4 | After changing one run of a template, asks if the template should change too |
 | Daily site log `daily-log` | screen | 34 | mapped |  | 0 of 4 | People, weather, work and trouble of one day |
 | Morning brief `day-summary` | component | 34 | reviewed | `dashboards` | 1 of 3 | Weather, meetings and tasks of today in one glance |
 | Effort estimate field `estimate-field` | component | 34 | mapped |  | 0 of 3 | Say how big a task is in points, sizes or hours, and see the total |
@@ -213,7 +213,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Focus timer `focus-timer` | component | 32 | mapped |  | 0 of 3 | Work and rest in turns, tied to a task |
 | Meeting type template `meeting-type-template` | screen | 32 | mapped |  | 0 of 3 | Decides per kind of call what to listen for and which parts the notes will have |
 | On my way message `on-my-way` | component | 32 | mapped |  | 1 of 2 | Tells the customer who comes and when, from the field |
-| Printable calendar `printed-calendar` | page | 32 | mapped |  | 0 of 3 | A month, week or day laid out for paper |
+| Printable calendar `printed-calendar` | page | 32 | built | `printed-documents` | 1 of 3 | A month, week or day laid out for paper |
 | Publish a plan `publish-plan` | flow | 32 | built | `rosters` | 1 of 2 | Work on a draft plan, then tell only the people it changes |
 | Retrospective board `retrospective-board` | screen | 32 | built | `canvas-editors` | 1 of 4 | A team writes what went well and what to change, then votes |
 | Meeting room door screen `room-door-panel` | screen | 32 | mapped |  | 0 of 2 | Free or taken, until when, and book now |

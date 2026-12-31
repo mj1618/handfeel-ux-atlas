@@ -3,7 +3,7 @@
 
 The same small form repeats for each item; “Add another” adds the next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once

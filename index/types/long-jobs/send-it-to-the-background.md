@@ -3,7 +3,7 @@
 
 A progress window with a “Run in background” button. Press it and the job moves to a list below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs people start and first want to watch, then leave: sending, importing, exporting, copying. Also desktop-style apps that already show a progress window.

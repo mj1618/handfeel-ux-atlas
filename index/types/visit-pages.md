@@ -4,7 +4,7 @@
 Tell people when to come, what it costs, how to get there and whether they can get in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: visitor information, plan your visit, getting here, directions page, opening hours page, visit us, access guide, accessibility guide, visitor route, museum trail, self-guided tour, know before you go.
+6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: visitor information, plan your visit, getting here, directions page, opening hours page, visit us, access guide, accessibility guide, visitor route, museum trail, self-guided tour, know before you go, museum website, gallery website, collection highlights, plan your visit by artwork, build your own tour.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people get lost, park wrongly or arrive at the wrong door: **Getting here, by train, car or bike** (`getting-here-page`). They pick how they come and get the last steps to the right door.
 - If the place is big and people ask what to see first: **Visitor route by time available** (`visitor-route`). Hours available turn into a short list of rooms in walking order.
 - If visitors need to know about steps, toilets, sound or seats before they set out: **Access guide** (`access-guide`). It gives measurements and barriers for the needs they choose.
+- If people come for certain works or shows and fear they are not there: **Start from what you want to see** (`start-from-what-you-want-to-see`). They pick first and learn the rooms, the time, the right day and the ticket.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Visitor information page | Open today, price, address | None | Days before, at home | Low | Short answers, details unfold |
 | Open today, with a day picker | Open or closed right now | A day, if not today | On the day | High: every exception | Best: one glance |
 | Getting here, by train, car or bike | How far from train, tram, car | How they come | Just before, on the way | Medium: works, closures | Good, steps before map |
+| Start from what you want to see | Whether your works are on show | What they want to see | Before booking | High: what is on show | Good, bar with the sum |
 | Visitor route by time available | How many rooms fit | Time, children, lift | At the entrance | Medium: closed rooms | Good, plan above list |
 | Access guide | What is step-free | What matters to them | Days before, carefully | Medium: measure once, update faults | Long, shorter once filtered |
 
@@ -42,12 +44,17 @@ The headline says "Open today until 5:00 pm". Press another day and the whole pa
 Pick how you come and get the last steps to the right door, with the walk drawn on a map. Best for: Places with several entrances, hard parking or many first-time visitors: museums, hospitals, campuses, venues, offices. Avoid when: The door is on a main street with parking in front: an address and a Directions button do it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/getting-here-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/getting-here-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/getting-here-page.html)
 
-### 4. Visitor route by time available (`visitor-route`)
+### 4. Start from what you want to see (`start-from-what-you-want-to-see`)
+
+Pick works and shows. The page adds up rooms, time and ticket, and says if they are on show. Best for: Museums, zoos and gardens whose visitors come for certain works, shows or animals. Avoid when: There is one show or one room, or visitors have no idea yet what there is: offer a route by time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/start-from-what-you-want-to-see.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/start-from-what-you-want-to-see.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/start-from-what-you-want-to-see-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/start-from-what-you-want-to-see.html)
+
+### 5. Visitor route by time available (`visitor-route`)
 
 Say how much time you have and get a numbered route on the floor plan. Best for: Large museums, zoos, gardens, castles, trade fairs and open days. Avoid when: There are fewer than about eight stops, or people come for one thing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/visitor-route.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/visitor-route-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/visitor-route.html)
 
-### 5. Access guide (`access-guide`)
+### 6. Access guide (`access-guide`)
 
 Pick what matters to you, such as a wheelchair or quiet, and see only those facts. Best for: Every public place, and required reading for venues, hospitals, schools, hotels and town halls. Avoid when: You have not measured anything yet: a phone number and an honest sentence are better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/access-guide.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/access-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/previews/access-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/visit-pages/access-guide.html)
@@ -62,9 +69,10 @@ Pick what matters to you, such as a wheelchair or quiet, and see only those fact
 - Hours and prices only in a picture or a PDF, where nobody can search, enlarge or translate them.
 - Prices without who pays less, or "from" without the price for an adult.
 - A map that catches the scroll on a phone.
+- A famous work on the front page that is on loan. Say when it is back, and which day has all of it.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Event page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Charity websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md), [Clinic websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Waiting room, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Event page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-page-designs.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Hotel websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites.md), [Charity websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites.md), [Clinic websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Waiting room, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md), [Venue hire, linked bookings and event tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=visit-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.json

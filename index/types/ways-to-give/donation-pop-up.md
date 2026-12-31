@@ -3,7 +3,7 @@
 
 A small window over the page asks for amount, details and card, one step at a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A Give button on every page of a site, and people on phones.

@@ -3,7 +3,7 @@
 
 Uploads run in a small corner panel while you keep working on other pages.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Dozens to thousands of files, or large ones such as video, that take minutes.
@@ -95,7 +95,7 @@ A bar along the bottom edge with title, bar and time. A tap anywhere on it opens
 - [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 - Alternative to [Run in background](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md) in Progress and long jobs: A progress window with a “Run in background” button. Press it and the job moves to a list below.
 - Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/full-page-drop-target.md): Drag files anywhere over the page; a frame and one line say where they will go.
-- Alternative to [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
+- Alternative to [Go on where it stopped](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/go-on-where-it-stopped.md) in Progress and long jobs: A job that broke off shows how far it came. Go on from there, or begin again.
 
 ## Tested by agents, not by people
 

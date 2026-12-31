@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button that acts by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 928px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 36px; }
+  .cell { position: relative; min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; } .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .tell { margin: 10px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; } .live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  /* Two layers with the same words: a light one, and a filled one that is uncovered from the left. So the words are readable at every point. */
+  .timed { --p: 0; position: relative; display: inline-grid; min-width: 0; min-height: var(--h-xl); padding: 0; border: 1px solid var(--primary); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-14)/20px var(--font-ui); cursor: pointer; overflow: hidden; touch-action: manipulation; }
+  .timed > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 16px; } .timed > .on { background: var(--primary); color: var(--on-primary); clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+  .timed:hover { box-shadow: 0 0 0 1px var(--primary); } .timed:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .timed .n { font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: right; } .timed .n:empty { display: none; } .timed .ui-icon { margin-inline: -4px; }
+  .timed.is-plain > .on { clip-path: none; }
+  .box { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .box__in { padding: 16px; display: grid; gap: 14px; } .box p { margin: 0; } .box h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .film { position: relative; display: grid; align-content: end; min-height: 116px; padding: 14px 16px; background: var(--strong); color: var(--on-strong); } .film p { font-size: var(--fs-13); line-height: 18px; } .film b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .film .ui-icon { position: absolute; right: 16px; top: 14px; width: 28px; height: 28px; }
+  .film i.run { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: currentColor; } .film.is-on i.run { width: 6%; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .ui-btn { min-height: var(--h-xl); }
+  @media (max-width: 760px) { main { padding: 16px 16px 40px; gap: 24px; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .live { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cell > h2 { margin-bottom: 10px; } .steps .timed { width: 100%; } .acts .timed { flex: 1 1 160px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Button that acts by itself</h1>
+  <div class="live">
+    <section class="cell"><h2>Do nothing: the next one starts</h2>
+      <div class="box" id="film"><div class="film" id="screen"><i data-ui-icon="play"></i><p id="part">Part 2 of 5 is finished</p><b id="title">Lifting and carrying</b><i class="run"></i></div>
+        <div class="box__in"><p id="next">Next: <b>Working at height</b>, 6 minutes</p><div class="acts" id="filmActs"></div><p class="ui-small ui-muted" id="filmSay" role="status"></p></div></div></section>
+    <section class="cell"><h2>The other way round: do nothing, and it is refused</h2>
+      <div class="box" id="order"><div class="box__in"><div><h3>New order 1048, $420.00</h3><p class="ui-muted">Harbour Bakery, collect today at 4:00 pm</p></div><div class="acts" id="orderActs"></div><p class="ui-small ui-muted" id="orderSay" role="status"></p></div></div></section>
+  </div>
+  <div class="steps">
+    <section class="cell"><h2>Counting</h2><button class="timed" style="--p:60" data-still="4">Play next</button><p class="tell">Fills up. A press runs it at once.</p></section>
+    <section class="cell"><h2>Paused</h2><button class="timed" style="--p:60" data-still="pause">Play next</button><p class="tell">While you point at it, or look at another tab.</p></section>
+    <section class="cell"><h2>It ran</h2><button class="ui-btn ui-btn--done ui-btn--xl" aria-disabled="true"><i data-ui-icon="check"></i>Playing</button><p class="tell">With a way back to where you were.</p></section>
+    <section class="cell"><h2>Stopped</h2><button class="timed is-plain" data-still="">Play next</button><p class="tell">Now an ordinary button. It never starts again by itself.</p></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" style="width:16px;height:16px"><path d="M7 5v10M13 5v10" stroke-width="2.500"/></svg>';
+  const face = (words) => `<span>${words}<span class="n"></span></span><span class="on" aria-hidden="true">${words}<span class="n"></span></span>`;
+  /** A button with `secs` of time. `hold` is the part of the page that pauses it while the pointer or the focus is in it. */
+  function timed(words, secs, { act, tick = () => {}, hold, from = 0 }) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'timed'; b.innerHTML = face(words); b.setAttribute('aria-label', words);
+    let gone = from * 1000, last = 0, over = false, point = false, shown = '';
+    const hint = document.createElement('span'); hint.className = 'ui-sr'; hint.textContent = `Runs by itself in ${secs - from} seconds unless you stop it`; hint.id = `h${Math.random().toString(36).slice(2, 8)}`; b.setAttribute('aria-describedby', hint.id);
+    const put = (x) => { if (x === shown) return; shown = x; b.querySelectorAll('.n').forEach((n) => { n.innerHTML = x === 'pause' ? PAUSE : x; }); };
+    const end = () => { over = true; hint.remove(); hold.removeEventListener('pointerenter', inn); hold.removeEventListener('pointerleave', out); };
+    const inn = (e) => { if (e.pointerType === 'mouse') point = true; }, out = () => { point = false; };
+    hold.addEventListener('pointerenter', inn); hold.addEventListener('pointerleave', out);
+    const still = () => point || hf.paused || document.hidden || hold.contains(document.activeElement) && document.activeElement.matches(':focus-visible') || !!document.querySelector('dialog[open]');
+    const beat = (t) => { if (over || !b.isConnected) return; if (still()) { last = t; put('pause'); } else { gone += last ? Math.min(t - last, 250) : 0; last = t; put(String(Math.max(1, Math.ceil(secs - gone / 1000)))); } b.style.setProperty('--p', Math.min(100, gone / secs / 10)); tick(Math.ceil(secs - gone / 1000), still()); if (gone >= secs * 1000) { end(); act(true); } else requestAnimationFrame(beat); };
+    b.onclick = () => { if (over && !b.classList.contains('is-plain')) return; end(); act(false); };
+    b.stop = () => { end(); b.removeAttribute('aria-describedby'); b.classList.add('is-plain'); put(''); };
+    requestAnimationFrame(beat); return [b, hint];
+  }
+  const btn = (words, run, cls = 'ui-btn') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = words; b.onclick = run; return b; };
+  document.querySelectorAll('[data-still]').forEach((b) => { const s = b.dataset.still; b.innerHTML = face(b.textContent); b.querySelectorAll('.n').forEach((n) => { n.innerHTML = s === 'pause' ? PAUSE : s; }); b.onclick = () => ui.toast('Runs at once'); });
+
+  /* The next part of a course */
+  const PARTS = [['Lifting and carrying', 2], ['Working at height', 3]];
+  const scene = (playing) => { const [t, n] = PARTS[playing ? 1 : 0]; $('screen').classList.toggle('is-on', playing); $('title').textContent = t; $('part').textContent = playing ? `Part ${n} of 5 is playing` : `Part ${n} of 5 is finished`; $('next').hidden = playing; };
+  function film({ from = 0, stopped = false } = {}) {
+    scene(false); $('filmSay').textContent = matchMedia('(hover: none), (max-width: 640px)').matches ? 'Starts by itself. Stay here stops it.' : 'Point here to pause. Escape stops it.';
+    const [b, h] = timed('Play next', 10, { from, hold: $('film'), act(self) { const had = $('film').contains(document.activeElement); scene(true); const back = btn('Back to part 2', () => { film({ stopped: true }); $('filmActs').querySelector('button').focus({ preventScroll: true }); }); $('filmActs').replaceChildren(back); ui.settle(back); $('filmSay').textContent = self ? 'Started by itself.' : 'Started.'; if (had) back.focus({ preventScroll: true }); } });
+    const no = btn('Stay here', () => halt()); const halt = () => { if (!no.isConnected) return; const had = document.activeElement === no; b.stop(); no.remove(); $('filmSay').textContent = 'Stopped. Part 3 waits until you press.'; if (had) b.focus({ preventScroll: true }); };
+    film.halt = halt; $('filmActs').replaceChildren(b, h, no); if (stopped) halt();
+  }
+  /* A new order: here the time does not say yes for you */
+  function order({ from = 0, gone = false } = {}) {
+    const done = (text, again = true) => { $('orderActs').replaceChildren(...(again ? [btn('Show another order', () => { order(); })] : [])); if (again) ui.settle($('orderActs')); $('orderSay').textContent = text; };
+    if (gone) return done('Nobody answered in 60 seconds. It went to the shop in Brunswick.');
+    $('orderSay').textContent = 'Not answered in time? It goes to the shop in Brunswick.'; let left = 60 - from;
+    const b = btn(`Accept, ${left} s left`, () => { clearInterval(t); done('Accepted. Ready by 4:00 pm.'); }, 'ui-btn ui-btn--xl ui-btn--primary ui-num'); b.setAttribute('aria-label', 'Accept'); $('orderActs').replaceChildren(b, btn('Decline', () => { clearInterval(t); done('Declined. It went to the shop in Brunswick.'); }));
+    const t = setInterval(() => { if (!b.isConnected) return clearInterval(t); if (hf.paused) return; left--; b.textContent = `Accept, ${left} s left`; if (left === 10) ui.say('10 seconds left to accept'); if (left <= 0) { clearInterval(t); order({ gone: true }); } }, 1000);
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') film.halt?.(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; film({ from: 4, stopped: s === 'stopped' }); order({ from: 18, gone: s === 'time-is-up' }); if (s === 'time-is-up') { film({ from: 9.99 }); } });
+</script>
+</body>
+</html>

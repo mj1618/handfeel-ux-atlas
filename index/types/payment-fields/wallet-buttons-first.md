@@ -3,7 +3,7 @@
 
 Press a wallet button and approve, or fill in the card form below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, first-time buyers and one-off payments, where typing a card loses people.

@@ -3,7 +3,7 @@
 
 A warning above the text says the page may be wrong, and which part.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages that are late for their check, and pages known to be wrong until they are corrected.

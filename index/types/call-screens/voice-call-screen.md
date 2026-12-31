@@ -3,7 +3,7 @@
 
 One name, the time, six round buttons and a red one to hang up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone calls from a CRM, help desk or team app, above all on a phone.
@@ -87,4 +87,5 @@ It is the phone form: full height, buttons in the lower half for the thumb. The 
 
 - [Call card in the corner](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
 - [Phone support call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- Alternative to [Weak connection notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/weak-connection-notice.md): A bar in the call says whose line is weak and offers what helps: no video, or go on by phone.
 - Alternative to [Spoken recording notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/spoken-recording-notice.md) in Calls and recordings: Press Record. The caller first hears that the call is recorded and can say no.

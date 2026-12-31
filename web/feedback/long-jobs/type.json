@@ -3,7 +3,7 @@
   "name": "Progress and long jobs",
   "section": "feedback",
   "job": "Start something that takes minutes, carry on, and come back to a clear result.",
-  "summary": "Progress bars, one or two at once, steps, background jobs, and results where some of it failed.",
+  "summary": "Progress bars, steps, background jobs, results where some of it failed, and jobs that broke off half way.",
   "usefulness": 70,
   "aka": [
     "progress bar",
@@ -33,7 +33,14 @@
     "run in background",
     "background queue",
     "minimise to background",
-    "multi-step loader"
+    "multi-step loader",
+    "resume upload",
+    "resume import",
+    "resumable upload",
+    "continue interrupted job",
+    "continue after a break",
+    "checkpoint",
+    "pick up where you left off"
   ],
   "tags": [
     "progress",
@@ -95,6 +102,11 @@
       "if": "A batch runs for some minutes, and a person can fix each fault in seconds, such as a wrong address",
       "use": "fix-while-it-runs",
       "because": "Waiting time is used for fixing. Fixed ones go back into the queue, so the job ends complete."
+    },
+    {
+      "if": "The whole job can break off half way: connection lost, browser closed, computer asleep",
+      "use": "go-on-where-it-stopped",
+      "because": "It says how much is safely done and goes on from the next item, so nobody starts an hour of work again."
     }
   ],
   "compare": {
@@ -186,6 +198,14 @@
         "Skip it, or try again",
         "1 minute to an hour",
         "Sizes known before the start"
+      ],
+      "go-on-where-it-stopped": [
+        "Where it broke off, or on return",
+        "Yes, the place is kept",
+        "When it stops",
+        "Go on, or begin again",
+        "A minute to a day",
+        "Medium: remember each finished item"
       ]
     }
   },
@@ -399,6 +419,22 @@
       "url": "https://winscp.net/eng/docs/transfer_queue",
       "publisher": "WinSCP",
       "howUsed": "A running job can be moved to a queue, two run at once and the others wait, and background can be made the default.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resumable upload protocol",
+      "url": "https://tus.io/protocols/resumable-upload",
+      "publisher": "tus",
+      "howUsed": "An interrupted upload asks the server how far it came and goes on from that point.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Upload file data",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-uploads",
+      "publisher": "Google Drive",
+      "howUsed": "Uploads that go on after a break, and a place that is only kept for a limited time.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1266,6 +1302,123 @@
         "crm",
         "logistics",
         "analytics"
+      ]
+    },
+    {
+      "id": "go-on-where-it-stopped",
+      "name": "Go on where it stopped",
+      "usefulness": 51,
+      "idea": "A job that broke off shows how far it came. Go on from there, or begin again.",
+      "bestFor": "Imports, uploads, backups and long runs that depend on a connection or an open browser.",
+      "avoidWhen": "The server can finish by itself: then it should. Jobs under a minute: just run them again.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing that is done is done twice",
+          "Says what is safely in, so work can go on with it",
+          "Works days later, also after the browser was closed"
+        ],
+        "costs": [
+          "Every finished item has to be recorded",
+          "A file from the computer has to be chosen again after the browser was closed",
+          "Begin again needs a clean way to take out the first part"
+        ]
+      },
+      "seenIn": [
+        "GitHub Actions",
+        "Google Drive",
+        "tus"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the place: \"Import stopped at 2,310 of 4,800\", with a warning sign",
+          "The bar with the done part and a mark at the break",
+          "Under it what is in, and what is still to come with the time it needs",
+          "Three facts: why it stopped and whether the file is fine, that the finished part can be used, until when the place is kept",
+          "Two buttons: \"Go on from row 2,311\" filled, \"Begin again\" plain",
+          "After the browser was closed: the same on return, and a field to choose the file again, with its name and size"
+        ],
+        "flow": [
+          "The connection breaks: the bar turns amber and says \"Waiting for the internet\". A short break ends by itself",
+          "After 2 minutes it stops and the choice appears",
+          "Press Go on: it runs on from the next row, in the same bar",
+          "Or come back after closing the browser: the page of the import says \"Your import is not finished\". Choose the same file and it goes on at once",
+          "At the end it says how many came before and after the break, and that nobody is in twice"
+        ],
+        "behaviour": [
+          "Each row is recorded when it is finished. The row that was being worked on counts as not done",
+          "Going on never repeats a finished row, also when it breaks a second time",
+          "Begin again asks first, because it takes out what is in: it names the number and what was changed since. The safe button has the focus",
+          "The file is compared by name, size and content. Another file is refused by name, with both ways out",
+          "The place is kept for 7 days, and the date is on the card. Later only Begin again is left, with the reason",
+          "What a person stopped looks the same without the warning: \"Stopped at ...\", with the same two buttons",
+          "With steps instead of items: \"Go on with step 4\"",
+          "Email or bell when it stopped while nobody was looking"
+        ],
+        "states": [
+          "Default: stopped by a break",
+          "Running: goes on, with \"Went on from row 2,311\"",
+          "Waiting for the internet: goes on by itself",
+          "After closing: choose the file again",
+          "Another file: refused, says which one is needed",
+          "Done: before and after the break",
+          "Too old: only Begin again, and why"
+        ],
+        "keyboard": [
+          "Tab: Go on, then Begin again",
+          "Enter on the file field: opens the file window",
+          "Escape in the question: keeps everything",
+          "After each change the focus is on the heading"
+        ],
+        "phone": "The buttons fill the width, Go on first. A phone stops uploads when it is locked, so say \"Keep this page open\" or let the app do it.",
+        "a11y": [
+          "Stopped, waiting, going on and done are read out, the running number is not",
+          "The mark on the bar is only a picture, the place is in the heading",
+          "The error belongs to the file field"
+        ],
+        "copy": [
+          "Say the number: \"Go on from row 2,311\", not \"Resume\"",
+          "First what is safe, then what is missing",
+          "\"Your file is fine\", when it is",
+          "Never \"Failed\" when half of it worked"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The system goes on with uploads in the background and sends one message when it needs you"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A list of transfers with Go on in the row"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The same command again finds the place and says \"Going on from 2,311\""
+        }
+      ],
+      "alternatives": [
+        "partly-done",
+        "count-in-place",
+        "one-bar-for-this-one-for-all",
+        "uploads/background-upload-queue",
+        "sync-presence/waiting-to-send"
+      ],
+      "states": [
+        "default",
+        "running",
+        "waiting-for-the-internet",
+        "after-closing",
+        "another-file",
+        "done"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

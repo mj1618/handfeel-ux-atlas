@@ -3,7 +3,7 @@
 
 The camera finds the edges of the paper, straightens each page and makes one PDF.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Papers that exist only on paper and have more than one page: contracts, certificates, delivery notes, receipts.

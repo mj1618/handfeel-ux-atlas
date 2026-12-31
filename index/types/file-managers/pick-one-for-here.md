@@ -86,7 +86,7 @@ The dialog fills the screen. Pictures stand two in a row, the button to use one 
 
 ## Also consider
 
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Choose by placement and size](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
 - [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.

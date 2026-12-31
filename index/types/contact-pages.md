@@ -3,8 +3,8 @@
 
 Reach the right person and know when they will answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: contact-pages/answer-first-then-contact.
-6 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call, contact support page, help and support, get support, self-service first, contact deflection, ticket deflection.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: contact-pages/answer-first-then-contact, contact-pages/formal-complaint.
+7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call, contact support page, help and support, get support, self-service first, contact deflection, ticket deflection, complaint form, make a complaint, file a complaint, complaints page, grievance form, dispute form, complaints procedure.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people need a call on a set day, or ten minutes of a named person: **Book a call page** (`book-a-call-page`). It was the only layout that could fix a call on a later day, in 5 presses. The others offer a call back on the next open day at the latest.
 - If you have several offices and also a lot of messages: **Contact form with details beside** (`contact-form-with-details-beside`). Keep it as the contact page with the places in short below, and link to a locations page of its own.
 - If most messages ask what is already written down, and the team is small: **Answer first, then contact** (`answer-first-then-contact`). The answer comes at once, and one No or one search is enough to reach a person.
+- If somebody has a complaint that needs a written answer by a date: **Complaint form with answer dates** (`formal-complaint`). It asks what happened and what would put it right, gives a case number, and names the day of each answer and who decides after that.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Answer first, then contact | A search field and answers | 5, after a search | One shared inbox | Answers still help | High: answers need an owner | Search, answer, then the ways |
 | Office locations page | Branches and a map | 4, far down the page | The head office, not the branch | Next opening for each branch | Medium: hours of every branch | List first, map on request |
 | Book a call page | A person and free times | 4, or 5 to book | One person, or the office | Later times can be booked | Medium: real, current diaries | Days, then times, then fields |
+| Complaint form with answer dates | What happened, and what next | One form | A named person | Same dates, counted in working days | Dates, names, ombudsman details | Dates in short, then the form |
 
 ## Options
 
@@ -59,6 +61,11 @@ A list of branches with hours, phone and distance, next to a map. Best for: Shop
 
 Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do. Take calls-to-action/talk-to-someone when you only need a section at the end of a page; this one when booking a call is a page of its own. In the test: Calm and exact. The button carries the day and time, and a named person promises to call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/book-a-call-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/book-a-call-page.html)
+
+### 7. Complaint form with answer dates (`formal-complaint`)
+
+What happened, what would put it right, and the days on which you get an answer. Best for: Firms and offices that must answer complaints in writing: banks, energy, health, housing, trades. Avoid when: Most messages are small troubles: a normal message to the right team solves them sooner.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/formal-complaint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/formal-complaint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/previews/formal-complaint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/contact-pages/formal-complaint.html)
 
 ## Pitfalls
 

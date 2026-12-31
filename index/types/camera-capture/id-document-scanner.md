@@ -82,5 +82,6 @@ The camera stands above the form at full width, the choice of document in two ha
 ## Also consider
 
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN, expiry date and number plate fields: Take a photo of the paper, then check each number beside its cut-out.
 - [Scan text into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/scan-text-into-field.md): A scan button in the field opens the camera there; press Insert to take what it reads.
+- Alternative to [Scan the card](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/scan-the-card.md) in Payment fields: Hold the card before the camera: number and date fill in, you check them and type the code.

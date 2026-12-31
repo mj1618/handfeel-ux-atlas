@@ -76,5 +76,5 @@ The slide first, the passage under it with its page, then the strip of slides. T
 ## Also consider
 
 - [AI slides with an outline first](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/slides-outline-first.md): From a topic you get a list of titles and points. Put it right, then make the slides.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Slide viewer with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md) in Presentation editors: One slide at a time with arrows, a counter, all slides and full screen.

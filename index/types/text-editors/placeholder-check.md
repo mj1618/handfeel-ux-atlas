@@ -3,7 +3,7 @@
 
 Mark what is still missing while you write. Publish then names every gap that is left.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else.
@@ -103,6 +103,7 @@ The foot sits above the keyboard with the count at the left and Fill in later at
 - [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- Alternative to [Show hidden marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/show-hidden-marks.md): A ¶ button shows spaces, tabs, line ends and page breaks as faint signs while you write.
 
 ## Tested by agents, not by people
 

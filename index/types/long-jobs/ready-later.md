@@ -3,7 +3,7 @@
 
 You ask for a file and leave. An email tells you when it is ready to download.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Large exports, year-end reports and archives that take ten minutes to a day.

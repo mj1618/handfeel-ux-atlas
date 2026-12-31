@@ -3,7 +3,7 @@
 
 Two questions and a photo. It says the usual cost and by when you get a price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Builders, plumbers, movers, tailors, event and colour work: jobs priced one by one

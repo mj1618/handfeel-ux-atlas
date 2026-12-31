@@ -3,7 +3,7 @@
 
 Picture, name, role and every way to reach one person, always in view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: “Your contact” beside a customer, order or project, contact pages and team pages

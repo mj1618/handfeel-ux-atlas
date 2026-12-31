@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* site */
+  .site { --s-bg: oklch(0.985 0.006 85); --s-ink: oklch(0.26 0.02 60); --s-mute: oklch(0.46 0.02 60); --s-main: oklch(0.42 0.07 155); --s-on: oklch(0.99 0.005 85); --s-soft: oklch(0.93 0.025 85); --s-line: oklch(0.88 0.015 80); --s-r: 6px; --s-head: Georgia, "Times New Roman", serif; --s-body: var(--font-ui); container: site / inline-size; background: var(--s-bg); color: var(--s-ink); font-family: var(--s-body); color-scheme: light; overflow: hidden; }
+  .s-note { padding: 8px 16px; background: var(--s-main); color: var(--s-on); text-align: center; font-size: 13px; line-height: 18px; }
+  .s-head { display: flex; align-items: center; gap: 8px 28px; padding: 16px 28px; border-bottom: 1px solid var(--s-line); }
+  .s-logo { font: 600 20px/26px var(--s-head); white-space: nowrap; color: var(--s-ink); } .s-menu { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+  .s-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--s-soft); } .s-hero h3 { margin: 0 0 8px; font: 600 clamp(24px, 4.2cqi, 40px)/1.12 var(--s-head); } .s-hero p { margin: 0 0 16px; font-size: 14px; line-height: 21px; color: var(--s-mute); } .s-hero > div { padding: 28px; } .s-hero svg { display: block; width: 100%; height: 100%; min-height: 180px; }
+  .s-btn { display: inline-block; padding: 9px 18px; border-radius: var(--s-r); background: var(--s-main); color: var(--s-on); font-size: 14px; font-weight: 600; line-height: 20px; }
+  .s-goods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 28px; } .s-goods div { font-size: 13px; line-height: 19px; } .s-goods svg { display: block; width: 100%; border-radius: var(--s-r); background: var(--s-soft); margin-bottom: 8px; } .s-goods span { color: var(--s-mute); display: block; }
+  .s-foot { padding: 16px 28px; border-top: 1px solid var(--s-line); font-size: 13px; line-height: 18px; color: var(--s-mute); }
+  .site .a { fill: var(--s-main); } .site .b { fill: color-mix(in oklab, var(--s-main) 45%, var(--s-soft)); } .site .c { fill: oklch(0.62 0.07 60); } .site .d { fill: oklch(0.85 0.08 85); }
+  @container site (max-width: 520px) { .s-head { padding: 12px 16px; } .s-logo { white-space: normal; min-width: 0; } .s-burger { flex: none; } .s-hero { grid-template-columns: 1fr; } .s-hero > div { padding: 20px 16px; } .s-hero > svg { order: -1; min-height: 0; max-height: 150px; } .s-goods { grid-template-columns: 1fr 1fr; padding: 16px; } .s-foot { padding: 14px 16px; } }
+/* end */
+  /* Shared by the settings that show the website beside them: one column and a switch on a phone */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px; align-items: start; } .side { position: sticky; top: 24px; display: grid; gap: 12px; } .flip { display: none; }
+  .frame { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  @media (max-width: 1039px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .flip { display: flex; } .flip button { flex: 1; } .is-see .main { display: none; } .is-set .side { position: absolute; width: calc(100% - 32px); height: 0; overflow: hidden; visibility: hidden; } }
+  /* This option */
+  .main { display: grid; gap: 16px; } .main > * { min-width: 0; } .hint { margin: 0; }
+  .ed { display: grid; grid-template-columns: 44px minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: hidden; height: 380px; } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .ed.is-bad { border-color: var(--bad); }
+  .ed pre, .ed textarea { margin: 0; padding: 12px 0; font: 13px/20px var(--font-mono); tab-size: 2; } .ed pre { overflow: hidden; background: var(--surface-2); color: var(--text-muted); text-align: right; padding-right: 10px; user-select: none; } .ed pre b { display: block; margin-right: -10px; padding-right: 10px; background: var(--bad); color: var(--surface); }
+  .ed textarea { width: 100%; height: 100%; box-sizing: border-box; padding-inline: 12px; border: 0; outline: 0; resize: none; background: none; color: var(--text); white-space: pre; overflow: auto; } .is-off .ed textarea { color: var(--text-muted); }
+  .frame iframe { display: block; width: 100%; height: 480px; border: 0; } #said { margin: 0; min-height: 40px; }
+  .own { display: flex; align-items: center; gap: 10px; padding-right: 8px; } .vers { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; align-content: start; } .vers button { width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .vers button:hover { background: var(--wash-1); } .vers [aria-current] { background: var(--wash-accent); }
+  .diff { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; } .diff .ui-code pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; } .diff h3 { margin: 0 0 8px; font-size: var(--fs-14); }
+  .foot code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; } .foot { margin: 0; } .foot .ui-link { min-height: 24px; }
+  @media (max-width: 639px) { .diff { grid-template-columns: minmax(0, 1fr); } .ed { height: 320px; } .ed pre, .ed textarea { font-size: 16px; line-height: 24px; } }
+  @media (max-width: 639px) { .ui-pagehead__title { flex-basis: 100%; } .ui-pagehead__actions { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your own code</h1></div><div class="ui-pagehead__actions"><label class="own"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Code is on</span></label><button class="ui-btn" id="hist"><i data-ui-icon="history"></i>Versions</button><button class="ui-btn ui-btn--primary" id="live">Put live</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your own code is switched off</p><p>The website runs without it. Nothing is lost: mend the code here, look at it, then switch it on again.</p></div></div>
+  <div class="ui-segment flip" role="group" aria-label="Show" id="flip"><button aria-pressed="true" data-value="set">Code</button><button aria-pressed="false" data-value="see">Preview</button></div>
+  <div class="two is-set" id="two">
+    <div class="main">
+      <div class="ui-tabs" role="tablist" aria-label="Where the code goes" id="tabs"></div>
+      <div id="box" class="ui-stack ui-stack--sm"><p class="ui-small ui-muted hint" id="hint"></p><div class="ed" id="ed"><pre id="num" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="hint err"></textarea></div><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <p class="ui-small ui-muted foot">If the website no longer opens, add <code>?own-code=off</code> to any address. You then see it without your code. <button class="ui-link" type="button" data-ui-copy="larkfield.example/?own-code=off">Copy the address</button></p>
+    </div>
+    <section class="side" aria-label="Preview"><div class="ui-spread"><span class="ui-label">Preview, not live yet</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="again"><i data-ui-icon="refresh sm"></i>Load again</button></div><div class="frame"><iframe id="view" title="Your website with the code in the boxes" sandbox="allow-scripts"></iframe></div><div id="said" role="status"></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="stop" aria-labelledby="st"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st">The preview found a problem</h2></div><div class="ui-dialog__body" id="stops"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back to the code</button><button class="ui-btn ui-btn--danger" data-ui-close="go">Put live anyway</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="old" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot">Versions</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body diff"><ul class="vers" id="vers"></ul><div id="what" class="ui-stack"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="back">Go back to this version</button></div></dialog>
+<script>
+const DRAW = {
+  sofa: '<rect class="b" x="34" y="52" width="132" height="42" rx="14"/><rect class="a" x="22" y="70" width="156" height="36" rx="12"/><rect class="c" x="36" y="106" width="6" height="16"/><rect class="c" x="158" y="106" width="6" height="16"/>',
+  lamp: '<path class="d" d="M74 28h52l18 42H56z"/><rect class="c" x="97" y="70" width="6" height="48"/><rect class="c" x="74" y="116" width="52" height="7" rx="3.500"/>',
+  table: '<rect class="c" x="28" y="58" width="144" height="10" rx="4"/><path class="c" d="M44 68h9l-7 54h-7zM147 68h9l5 54h-7z"/><circle class="a" cx="100" cy="44" r="14"/><rect class="b" x="90" y="46" width="20" height="13" rx="3"/>',
+  rug: '<path class="b" d="M44 56h112l22 56H22z"/><path class="a" d="M56 66h88l11 34H45z"/><path class="d" d="M70 74h60l6 18H64z"/>' };
+const drawing = (n, more = '') => `<svg viewBox="0 0 200 140" aria-hidden="true" ${more}>${DRAW[n]}</svg>`;
+const ROOM = '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="d" width="400" height="200" opacity=".45"/><rect class="c" y="200" width="400" height="60" opacity=".5"/><rect class="b" x="40" y="30" width="80" height="96" rx="2"/><g transform="translate(90 86) scale(1.150)">' + DRAW.sofa + '</g><g transform="translate(262 82) scale(1.050)">' + DRAW.lamp + '</g></svg>';
+const GOODS = [['sofa', 'Marlow two-seat sofa', '$1,890'], ['lamp', 'Linen table lamp', '$149'], ['table', 'Oak side table', '$320'], ['rug', 'Woven wool rug', '$540']];
+const siteBody = (o = {}) => `<section class="s-hero"><div><h3>${ui.escape(o.hero || 'Furniture that stays')}</h3><p>${ui.escape(o.tag || 'Solid timber and wool, made to be repaired. Delivered across the country.')}</p><span class="s-btn">Shop sofas</span></div>${ROOM}</section><section class="s-goods">${GOODS.map(([d, n, p]) => `<div>${drawing(d)}<b>${n}</b><span>${p}</span></div>`).join('')}</section>`;
+const $id = (n) => document.getElementById(n), e_ = ui.escape, S = '<' + 'script>', X = '<' + '/script>', Y = '<' + 'style>', Z = '<' + '/style>';
+const BOX = { css: ['Styles', 'CSS for every page. It comes after the styles of the theme, so it wins.'], head: ['Head', 'HTML in the head of every page, before anything shows. For checks and visit counters.'], foot: ['End of page', 'HTML before the end of every page. For a chat button and other extras, so the page shows first.'], paid: ['After payment', 'Runs once on the thank-you page. For counting sales. {order} and {total} are filled in.'] };
+const V1 = { css: '/* Round buttons */\n.s-btn {\n  border-radius: 24px;\n}\n', head: '<!-- Shows that this website is ours -->\n<meta name="site-check" content="lark-7741">\n', foot: '', paid: '' };
+const CHAT = `${S}\n  const ask = document.createElement('button');\n  ask.textContent = 'Ask us';\n  ask.className = 'ask';\n  ask.onclick = () => { ask.textContent = 'We are here from 9 to 5'; };\n  document.body.append(ask);\n${X}\n${Y}\n  .ask {\n    position: fixed; right: 16px; bottom: 16px;\n    padding: 10px 18px; border: 0; border-radius: 24px;\n    background: var(--s-ink); color: var(--s-bg);\n    font: 600 14px/20px system-ui; cursor: pointer;\n  }\n${Z}\n`;
+const V2 = { ...V1, foot: CHAT }, V3 = { ...V2, css: `/* A thick line under the header */\n.s-head {\n  border-bottom: 3px solid var(--s-main);\n}\n\n${V1.css}` };
+let vers, draft, tab, seen = null, report = { errors: [], buy: true }, on, pick;
+const live = () => vers[0].c, diffs = () => Object.keys(BOX).filter((k) => draft[k] !== live()[k]);
+/* The preview is a page of its own: the code really runs in it, and tells what broke */
+const SITE = document.querySelector('style').textContent.split('/* end */')[0].replace('/* site */', '');
+function page() {
+  const c = on ? draft : { css: '', head: '', foot: '' }, spy = `${S}var told={errors:[],buy:true};onerror=function(m,f,l){told.errors.push([String(m).replace(/^Uncaught /,''),l]);tell();return true};function tell(){parent.postMessage({told:told},'*')}addEventListener('load',function(){setTimeout(function(){var b=document.querySelector('.s-hero .s-btn'),r=b&&b.getBoundingClientRect(),s=b&&getComputedStyle(b);told.buy=!!b&&r.width>8&&r.height>8&&s.visibility!=='hidden'&&+s.opacity>.1;tell()},60)});${X}`;
+  let h = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Larkfield Home</title>${spy}${Y}:root{--font-ui:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}${SITE}.site .s-goods{grid-template-columns:1fr 1fr}${Z}\n`;
+  const at = {}; const add = (k, t) => { at[k] = h.split('\n').length; h += t; };
+  add('head', c.head); h += '\n</head><body><div class="site"><div class="s-head"><span class="s-logo">Larkfield Home</span></div>' + siteBody() + '</div>\n'; add('css', ''); h += `${Y}${c.css.replace(/<\//g, '<\\/')}${Z}\n`; add('foot', c.foot); page.at = at; page.len = Object.fromEntries(Object.keys(at).map((k) => [k, c[k].split('\n').length])); return h + '\n</body></html>';
+}
+let timer; const run = (now) => { clearTimeout(timer); timer = setTimeout(() => { report = { errors: [], buy: true }; $id('view').srcdoc = page(); }, now ? 0 : 400); };
+addEventListener('message', (e) => { if (e.source !== $id('view').contentWindow || !e.data?.told) return; report = e.data.told; check(); });
+const problems = () => { if (!on) return []; const l = report.errors.map(([m, n]) => { const k = ['foot', 'css', 'head'].find((x) => n >= page.at[x]); return { k, n: Math.min(n - page.at[k] + 1, page.len[k]), t: m }; }); const css = draft.css.replace(/\/\*[\s\S]*?\*\//g, ''), o = css.split('{').length - css.split('}').length; if (o) l.push({ k: 'css', n: 0, t: o > 0 ? 'A } is missing' : 'There is one } too many' }); if (!report.buy) l.push({ k: 'css', n: 0, t: 'The button “Shop sofas” can no longer be seen' }); return l; };
+const words = (p) => `${BOX[p.k][0]}${p.n ? `, line ${p.n}` : ''}: ${p.t}`;
+function check() {
+  const l = problems(), mine = l.find((p) => p.k === tab); $id('ed').classList.toggle('is-bad', !!mine); $id('err').hidden = !mine; if (mine) $id('err').querySelector('span').textContent = `${mine.n ? `Line ${mine.n}. ` : ''}${mine.t}`; lines(mine?.n);
+  $id('said').innerHTML = !on ? '<p class="ui-small ui-muted" style="margin:0">Shown without your code.</p>' : l.length ? `<div class="ui-stack ui-stack--sm">${l.map((p) => `<p class="ui-error" style="margin:0">${ui.icon('alert', 'sm')}<span>${e_(words(p))}</span></p>`).join('')}</div>` : '<p class="ui-small ui-muted" style="margin:0">No faults. The button “Shop sofas” can be seen.</p>';
+}
+const lines = (bad) => { $id('num').innerHTML = $id('code').value.split('\n').map((_, i) => (i + 1 === bad ? `<b>${i + 1}</b>` : i + 1)).join('\n').replace(/<\/b>\n/g, '</b>'); $id('num').scrollTop = $id('code').scrollTop; };
+function top_() { const d = diffs(); $id('lead').textContent = d.length ? `Draft: ${d.map((k) => BOX[k][0]).join(' and ')} changed. The website still runs version ${vers[0].v}.` : `Version ${vers[0].v} is live, since ${vers[0].d}.`; $id('live').disabled = !d.length; $id('on').checked = on; $id('off').hidden = on; $id('page').classList.toggle('is-off', !on); document.querySelectorAll('#tabs [data-value]').forEach((b) => { b.querySelector('span').hidden = !draft[b.dataset.value].trim() && !d.includes(b.dataset.value); b.querySelector('span').textContent = d.includes(b.dataset.value) ? 'changed' : draft[b.dataset.value].trim().split('\n').length; }); }
+const show = (k) => { tab = k; $id('hint').textContent = BOX[k][1]; $id('code').value = draft[k]; $id('code').setAttribute('aria-label', `${BOX[k][0]}: code`); $id('code').placeholder = k === 'paid' ? 'Nothing here yet' : ''; $id('code').scrollTop = 0; lines(); check(); };
+const all = () => { show(tab); top_(); run(true); };
+$id('tabs').innerHTML = Object.entries(BOX).map(([k, [n]]) => `<button class="ui-tab" role="tab" aria-controls="box" data-value="${k}" id="t-${k}">${n} <span class="ui-tab__n" hidden></span></button>`).join('');
+$id('tabs').addEventListener('ui:change', (e) => { if (vers) show(e.detail.value); });
+$id('code').addEventListener('input', () => { draft[tab] = $id('code').value; lines(); top_(); run(); }); $id('code').addEventListener('scroll', () => { $id('num').scrollTop = $id('code').scrollTop; });
+$id('code').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.isComposing || e.metaKey || e.ctrlKey) return; const c = e.target, line = c.value.slice(0, c.selectionStart).split('\n').at(-1), pad = /^\s*/.exec(line)[0] + (/\{\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+$id('again').addEventListener('click', () => run(true));
+$id('flip').addEventListener('ui:change', (e) => { $id('two').className = `two is-${e.detail.value}`; });
+$id('on').addEventListener('change', (e) => { on = e.target.checked; top_(); run(true); ui.toast(on ? 'Your code runs on the website again' : 'Your code is off on the whole website', { kind: on ? 'good' : 'warn' }); });
+function put(c, d) { const was = [structuredClone(vers), { ...draft }]; vers.unshift({ v: vers[0].v + 1, d: 'today, 2:40 pm', who: 'You', t: d, c: { ...c } }); draft = { ...c }; all(); ui.toast(`Version ${vers[0].v} is live`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { [vers, draft] = was; all(); } }); }
+const name = () => `Changed ${diffs().map((k) => BOX[k][0]).join(' and ')}`;
+$id('live').addEventListener('click', () => { const l = problems(); if (!l.length) return put(draft, name()); $id('stops').innerHTML = `<ul style="margin:0;padding-left:20px">${l.map((p) => `<li>${e_(words(p))}</li>`).join('')}</ul><p style="margin:12px 0 0">Visitors would meet this at once. The code stays here as a draft.</p>`; ui.open('stop', $id('live')); });
+$id('stop').addEventListener('close', () => { if ($id('stop').returnValue === 'go') put(draft, name()); $id('stop').returnValue = ''; });
+/* Lines taken out and put in, by the longest run of lines both have */
+function diff(a, b) { const m = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0)); for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) m[i][j] = a[i] === b[j] ? m[i + 1][j + 1] + 1 : Math.max(m[i + 1][j], m[i][j + 1]); const o = []; let i = 0, j = 0; while (i < a.length || j < b.length) { if (i < a.length && j < b.length && a[i] === b[j]) { o.push(['', a[i]]); i++; j++; } else if (j < b.length && (i >= a.length || m[i][j + 1] >= m[i + 1][j])) o.push(['is-add', b[j++]]); else o.push(['is-del', a[i++]]); } return o; }
+function old() {
+  $id('vers').innerHTML = vers.map((v, i) => `<li><button data-v="${i}" ${i === pick ? 'aria-current="true"' : ''}><span class="ui-two"><span>Version ${v.v}${i ? '' : ', live'}</span><small>${v.d}. ${v.who}</small></span></button></li>`).join('');
+  const v = vers[pick], p = vers[pick + 1]?.c ?? { css: '', head: '', foot: '', paid: '' }, ks = Object.keys(BOX).filter((k) => v.c[k] !== p[k]);
+  $id('what').innerHTML = `<h3>${e_(v.t)}</h3>${ks.map((k) => `<div class="ui-code"><div class="ui-code__head">${BOX[k][0]}</div><pre tabindex="0"><code>${diff(p[k].trim().split('\n').filter((x) => p[k].trim() || x), v.c[k].trim().split('\n')).map(([c, t]) => `<span class="${c}">${e_(t) || ' '}</span>`).join('')}</code></pre></div>`).join('') || '<p class="ui-muted">Same code as the version before.</p>'}`; $id('back').hidden = !pick; $id('back').textContent = `Go back to version ${v.v}`;
+}
+$id('hist').addEventListener('click', () => { pick = Math.min(1, vers.length - 1); old(); ui.open('old', $id('hist')); });
+$id('vers').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; pick = +b.dataset.v; old(); $id('vers').querySelector('[aria-current]').focus(); });
+$id('back').addEventListener('click', () => { const v = vers[pick]; ui.close('old'); put(v.c, `Back to version ${v.v}`); });
+function go(s) {
+  for (const d of ['stop', 'old']) if ($id(d).open) ui.close(d); vers = [{ v: 7, d: '18 December', who: 'Imogen Kettle', t: 'Thick line under the header', c: { ...V3 } }, { v: 6, d: '2 December', who: 'Malik Osei', t: 'Chat button at the end of the page', c: { ...V2 } }, { v: 5, d: '14 October', who: 'Imogen Kettle', t: 'Round buttons, and a check for search', c: { ...V1 } }]; on = s !== 'safe-mode'; draft = { ...V3 }; let k = 'css';
+  if (s === 'default') draft.css = `${V3.css}\n/* Names of products a little smaller */\n.s-goods b {\n  font-size: 12px;\n}\n`; if (s === 'code-fault') { draft.foot = CHAT.replace('document.body.append(ask)', 'document.body.append(asks)'); k = 'foot'; } if (s === 'button-hidden') draft.css = V3.css.replace('  border-radius: 24px;', '  border-radius: 24px;\n  display: none;'); if (s === 'end-of-page') k = 'foot';
+  tab = k; all(); queueMicrotask(() => { $id(`t-${k}`).click(); $id('flip').children[0].click(); if (s === 'versions') $id('hist').click(); });
+}
+let booted = false; document.addEventListener('ui:state', () => { if (booted) go(ui.state); }); addEventListener('load', () => { booted = true; go(ui.state); });
+</script>
+</body>
+</html>

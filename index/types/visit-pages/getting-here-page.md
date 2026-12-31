@@ -3,7 +3,7 @@
 
 Pick how you come and get the last steps to the right door, with the walk drawn on a map.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places with several entrances, hard parking or many first-time visitors: museums, hospitals, campuses, venues, offices

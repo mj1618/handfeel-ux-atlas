@@ -78,9 +78,9 @@ The camera takes the place of the keyboard, and the field stays visible above it
 
 ## Also consider
 
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN, expiry date and number plate fields: Take a photo of the paper, then check each number beside its cut-out.
 - [Select text in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/select-text-in-photo.md): Drag across words in a photo or screenshot to copy them; press a phone number to use it.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Scan the card](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/scan-the-card.md) in Payment fields: Hold the card before the camera: number and date fill in, you check them and type the code.
 - Alternative to [ID document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/id-document-scanner.md): Hold a licence or passport in the frame; it takes the photo and fills in the form.
 - Alternative to [Scan the label or the pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/scan-medicine-label.md) in Medicines and interaction warnings: Hold the box to the camera. Name, strength and plan are filled in, and unclear print is asked about.
-- Alternative to [Business card scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/business-card-scanner.md): Take a photo of the card; name, phone and email go into the right contact fields.

@@ -3,7 +3,7 @@
 
 All campaigns on a month; drag to move them, and see how many emails one person gets.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send several campaigns a month to lists that overlap.

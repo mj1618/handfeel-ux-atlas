@@ -3,7 +3,7 @@
 
 Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries.
@@ -111,6 +111,8 @@ The panel is a sheet from the bottom with the same order. Back and the button sh
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - Alternative to [Effective-dated rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- Alternative to [Change that starts on a day](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/starts-on-a-day.md): Today’s value and the planned ones stand on a line of dates. Move or withdraw any of them.
+- Alternative to [Ask for a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-for-a-reason.md): Save asks why when a field matters: a short list and a note. The history keeps the answer.
 
 ## Tested by agents, not by people
 

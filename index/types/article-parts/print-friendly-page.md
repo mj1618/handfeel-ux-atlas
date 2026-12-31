@@ -3,7 +3,7 @@
 
 On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Instructions, checklists, recipes, tickets, policies: anything used away from the screen
@@ -77,3 +77,4 @@ The button opens the system’s sheet for printing and saving as PDF. Page and p
 
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- Alternative to [Page tools (copy link, share, save, print)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/page-tools-row.md): Copy link, share, save and print in one quiet row under the title or at the end.

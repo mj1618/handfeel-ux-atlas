@@ -54,7 +54,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Review shot `review-shot` | component | 37 | built | `picture-fields` | 0 of 0 | Look at the photo and keep it or take it again |
 | Swatches panel `swatches-panel` | component | 37 | reviewed | `colour-pickers` | 1 of 3 | Named or saved colours to click |
 | Tool options bar `tool-options-bar` | component | 37 | reviewed | `toolbars` | 1 of 4 | Settings of the active tool, changing with the tool |
-| Waveform player `waveform-player` | component | 37 | mapped |  | 0 of 3 | Click the shape of the sound to play from there |
+| Waveform player `waveform-player` | component | 37 | built | `media-players` | 1 of 3 | Click the shape of the sound to play from there |
 | Zoomable picture `zoomable-picture` | component | 37 | reviewed | `file-viewers` `product-zoom` | 2 of 7 | Move deep into a very large image |
 | Affinity map `affinity-map` | component | 36 | built | `affinity-maps` | 3 of 3 | Notes into themes |
 | Selection box with handles `selection-box-with-handles` | component | 36 | built | `design-editors` | 1 of 4 | Box with grips to move, size and turn the chosen thing |
@@ -64,12 +64,12 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Floating toolbar `floating-toolbar` | component | 35 | reviewed | `toolbars` | 0 of 4 | A bar of tools you can move out of the way or dock |
 | Full-page map `full-page-map` | page | 35 | reviewed | `map-search-pages` | 1 of 3 | A map that fills the screen with tools on it |
 | Palette generator `palette-generator` | component | 35 | reviewed | `colour-pickers` | 1 of 4 | Make a set of colours that fit, lock the ones you like |
-| QR code maker `qr-code-maker` | screen | 35 | mapped |  | 0 of 2 | Choose the content, style it, test and download |
+| QR code maker `qr-code-maker` | screen | 35 | built | `free-tool-pages` | 1 of 3 | Choose the content, style it, test and download |
 | Shape tools `shape-tools` | component | 35 | reviewed | `toolbars` | 1 of 3 | Draw basic shapes by dragging |
 | Address not found on a map `address-not-found-on-a-map` | component | 33 | reviewed | `address-fields` | 1 of 1 | Offers likely places when a search fails |
 | Artboards on a canvas `artboards-on-a-canvas` | component | 33 | built | `canvas-editors` | 1 of 4 | Several framed pages lying on one surface |
 | Blur or censor areas `blur-or-censor-areas` | component | 33 | reviewed | `file-viewers` `image-editors` | 2 of 5 | Hide faces, names or numbers in a picture or film |
-| Canvas grid settings `canvas-grid-settings` | component | 33 | mapped |  | 0 of 4 | Show a grid, set its size and whether things stick to it |
+| Canvas grid settings `canvas-grid-settings` | component | 33 | built | `canvas-editors` | 1 of 5 | Show a grid, set its size and whether things stick to it |
 | Canvas minimap `canvas-minimap` | component | 33 | built | `pan-and-zoom` | 1 of 3 | A tiny copy of a big board; drag the frame to move there |
 | Clip trimmer `clip-trimmer` | component | 33 | built | `video-editors` | 4 of 4 | Pull in the start and end of a clip |
 | Edit a picture by words `edit-a-picture-by-words` | component | 33 | built | `image-editors` | 1 of 1 | Write what should change and choose among the results |
@@ -77,11 +77,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Game settings `game-settings` | screen | 33 | reviewed | `settings-pages-on-console` | 0 of 0 | Picture, sound and controls of a game |
 | Hotspot editor for pictures `hotspot-editor-for-pictures` | component | 33 | built | `image-labelling` | 2 of 2 | Place spots with notes or links on a picture |
 | Image size dialog `image-size-dialog` | component | 33 | built | `image-editors` | 1 of 3 | Change pixels or print size with ratio kept |
-| Magic resize `magic-resize` | component | 33 | mapped |  | 0 of 2 | One design turned into many formats |
+| Magic resize `magic-resize` | component | 33 | built | `image-editors` | 1 of 3 | One design turned into many formats |
 | Map legend `map-legend` | component | 33 | reviewed | `maps` | 1 of 1 | What the colours and signs mean |
 | Pause menu `pause-menu` | screen | 33 | mapped |  | 0 of 2 | Go on, options, leave |
 | Route on map `route-on-map` | component | 33 | reviewed | `maps` | 1 of 3 | The way between places, drawn |
-| Split view of one document `split-view-of-one-document` | component | 33 | mapped |  | 0 of 0 | The same work at two zooms or two places |
+| Split view of one document `split-view-of-one-document` | component | 33 | built | `file-viewers` | 1 of 1 | The same work at two zooms or two places |
 | Straighten ruler `straighten-ruler` | component | 33 | built | `image-editors` | 1 of 3 | A fine scale to level and turn a picture |
 | Avatar maker `avatar-maker` | component | 31 | built | `picture-fields` | 1 of 6 | Build a figure of yourself |
 | Basemap picker `basemap-picker` | component | 31 | mapped |  | 0 of 2 | Streets, satellite or plain |

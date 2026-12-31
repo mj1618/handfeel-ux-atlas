@@ -3,7 +3,7 @@
 
 Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Import and bulk tools report failures at the end, and some block retrying until then. Here the minutes of waiting are used for fixing, so there is no second round. The closest things found are a mailing library that can take failed emails back into a running queue, but has no screen, and upload lists with a retry per file. It fails if new rows push the one being edited, if the job is too short, or if nobody is watching: then it must turn into the partial success result.

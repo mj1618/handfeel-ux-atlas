@@ -3,7 +3,7 @@
 
 A colleague deleted what you are editing: bring it back with your changes, or leave it deleted.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared records that people can delete: products, customers, tasks, pages. Also after working offline.
@@ -90,3 +90,4 @@ The two cards stand under each other, Bring it back first, with buttons over the
 - [Trash with restore](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
 - [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
+- Alternative to [Update the template too?](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/update-the-template-too.md): When a run is finished it lists what differed from the template, and you tick what to keep.

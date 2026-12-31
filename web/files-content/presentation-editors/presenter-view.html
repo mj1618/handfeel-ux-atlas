@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Presenter view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same slides in every option of this type: 16:9, always light, text in hundredths of the slide's width */
+  html, body { height: 100%; } body { margin: 0; }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+
+/* This option */
+  body { background: var(--bg); } .slide.is-black { background: #000; } .slide .off { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; color: #d7dedb; font-size: 16px; text-align: center; padding: 16px; }
+  .pv { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; } .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 8px 16px 8px 24px; box-sizing: border-box; background: var(--surface); border-bottom: 1px solid var(--line); } .bar h1 { flex: 1 1 160px; min-width: 0; margin: 0; font-size: var(--fs-16); }
+  .main { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 24px; padding: 20px 24px; min-height: 0; } .main > * { min-width: 0; min-height: 0; } h2 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: 500; color: var(--text-muted); }
+  .now { container-type: size; } .now .fitw { width: min(100cqw, calc((100cqh - 26px) * 16 / 9)); } .now .slide { box-shadow: 0 0 0 2px var(--accent); }
+  .right { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 20px; } .next .slide { max-width: 300px; } .notes { display: flex; flex-direction: column; min-height: 0; } .notes__h { display: flex; align-items: center; gap: 4px; } .notes__h h2 { flex: 1; margin: 0; } .notes__t { flex: 1; overflow: auto; font-size: var(--ns, 20px); line-height: 1.45; padding: 4px 8px 12px 0; } .notes__t p { margin: 0 0 .6em; text-wrap: pretty; } .notes__t:focus-visible { outline: 2px solid var(--accent); }
+  .foot { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 24px; align-items: center; padding: 12px 24px; background: var(--surface); border-top: 1px solid var(--line); } .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .go #fwd { min-width: 120px; } .go .n { padding: 0 8px; } .go .push { margin-left: auto; }
+  .time { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; } .time .t { font-size: 32px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .time .of { flex: 1 1 110px; line-height: 18px; } .time.is-over .t, .time.is-over .of b { color: var(--bad); } .of b { font-weight: 500; } .time .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; } .grid button { display: grid; gap: 6px; width: 100%; padding: 4px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .grid button:hover { background: var(--wash-1); } .grid button:focus-visible { outline: 2px solid var(--accent); } .grid [aria-current] .slide { box-shadow: 0 0 0 3px var(--accent); }
+  .code { font: 600 32px/40px var(--font-mono); letter-spacing: .06em; margin: 4px 0; } .done { place-self: center; grid-column: 1 / -1; }
+  /* what a phone shows: the remote */
+  .small .pv { max-width: 440px; margin: 0 auto; background: var(--surface); } .small .bar { padding: 6px 8px 6px 16px; } .small .bar #open, .small .bar #phone, .small .push { display: none; } .small .main { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 0; } .small .pair { display: contents; } .small .now { container-type: normal; } .small .now .fitw { width: 100%; } .small .right { flex: 1; display: flex; flex-direction: column; gap: 10px; } .small .next { display: grid; grid-template-columns: auto 96px; align-items: center; justify-content: space-between; gap: 12px; } .small .next h2 { margin: 0; } .small .next h2 b { display: block; color: var(--text); font-size: 14px; } .small .notes { flex: 1; }
+  .small .foot { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 10px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); } .small .go { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .small .go .ui-btn { min-height: 64px; font-size: 18px; } .small .go .n { display: none; } .small .time .t { font-size: 24px; line-height: 28px; } .next h2 b, .small #next > .ui-muted { display: none; } .small .next h2 b { display: block; } .small .only-big { display: none; } .only-small { display: none; } .small .only-small { display: inline-flex; }
+  .audience { display: none; } .is-audience .pv { display: none; } .is-audience .audience { display: grid; place-items: center; position: fixed; inset: 0; background: #000; } .is-audience .slide { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<div class="pv">
+  <header class="bar"><h1 class="ui-truncate">Q4 sales review</h1><button class="ui-btn" id="open"><i data-ui-icon="external"></i>Open audience screen</button><button class="ui-btn" id="phone" data-ui-popover="pair" data-ui-align="end"><i data-ui-icon="mobile"></i>Phone as remote</button><button class="ui-btn ui-btn--ghost ui-btn--icon only-small" id="black2" aria-label="Black screen" aria-pressed="false"><i data-ui-icon="eye-off"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon only-small" data-all aria-label="All slides"><i data-ui-icon="grid"></i></button><button class="ui-btn ui-btn--ghost" id="end">End</button></header>
+  <main class="main" id="main">
+    <section class="now" aria-labelledby="h-now" id="now-s"><h2 id="h-now">What the audience sees</h2><div class="fitw" id="now"></div></section>
+    <div class="right"><section class="next" aria-labelledby="h-next"><h2 id="h-next">Next<b class="ui-truncate" id="next-t"></b></h2><div id="next"></div></section>
+      <section class="notes" aria-labelledby="h-notes"><div class="notes__h"><h2 id="h-notes">Your notes</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="less" aria-label="Smaller notes" data-ui-tip="Smaller notes" data-ui-tip-key="-">A−</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="more" aria-label="Larger notes" data-ui-tip="Larger notes" data-ui-tip-key="+">A+</button></div><div class="notes__t" id="notes" tabindex="0" role="region" aria-labelledby="h-notes"></div></section></div>
+  </main>
+  <footer class="foot" data-ui-foot id="foot"><div class="go"><button class="ui-btn ui-btn--lg" id="back" aria-label="Slide before"><i data-ui-icon="chevron-left"></i>Back</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="fwd">Next<i data-ui-icon="chevron-right"></i></button><span class="n ui-num" id="count"></span><button class="ui-btn ui-btn--toggle push" id="black" aria-pressed="false" data-ui-tip="Black screen" data-ui-tip-key="b"><i data-ui-icon="eye-off"></i>Black</button><button class="ui-btn push" style="margin-left:0" data-all data-ui-tip="All slides" data-ui-tip-key="g"><i data-ui-icon="grid"></i>All slides</button></div>
+    <div class="time" id="time" role="group" aria-label="Time"><span class="t" id="t"></span><span class="of ui-small"><b id="left"></b><br><span class="ui-muted" id="pace"></span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="run"></button><span class="clock ui-muted only-big" id="clock"></span></div></footer>
+</div>
+<div class="audience" id="audience"></div>
+<div class="ui-popover" id="pair" popover aria-label="Phone as remote" style="max-width:300px"><p style="margin:0">On your phone, open <b>present.example</b> and type</p><p class="code">482 913</p><p class="ui-small ui-muted" style="margin:0 0 12px">You get Next, Back, the notes and the clock. Anybody with this code can turn slides, so it ends with the talk.</p><button class="ui-btn" id="remote">Show the remote here</button></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="all" aria-labelledby="all-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="all-h" style="margin:0;font-size:20px;color:var(--text)">Go to a slide</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 12px">The audience does not see this list.</p><ul class="grid" id="grid"></ul></div></dialog>
+<script>
+/* ---- The deck. The same eight slides in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+
+/* ---- This option ---- */
+/* What the speaker reads. until: the minute at which this slide should be done. */
+const SAY = { s1: [1, 'Welcome everyone. Fifteen minutes, then two decisions.\nAsk for questions at the end.'], s2: [3, 'The growth is all online. Stores stayed level.\nThe last quarter was $710,000.'], s3: [5, 'The sale week brought in $96,000 of the $302,000.\nDecember would have been higher with enough lamps.'], s4: [7, 'We ran out of lamps for six days in December.\nMalik knows the numbers if somebody asks.'], s5: [10, 'This is the slide to talk about. Pause here.\nMost late orders waited in packing, not with the courier. The second shift fixes that part.\nIf asked about refunds: 4 of 10 name the late delivery, that is about $11,000.'], s6: [12, 'The packing shift costs $6,200 a month.\nThe second courier costs nothing extra per parcel.'], s7: [13.5, 'Q1 is always quieter. Last year it was $655,000.'], s8: [15, 'Ask for a yes or no on each. Then stop talking.'] };
+const PLAN = 15 * 60, slides = DECK(), last = slides.length - 1, START_AT = (10 * 60 + 2) * 60; /* the talk began at 10:02 am */
+let S = { i: 4, black: false, sec: 522, run: true, over: false }, size = 20, digits = '', noNotes = false; const role = ui.state === 'audience' ? 'audience' : ui.state === 'remote' ? 'remote' : 'speaker';
+/* All open screens hold the same few facts. Whoever changes one tells the others. */
+const wire = 'BroadcastChannel' in window ? new BroadcastChannel('deck-q4-review') : null; let linked = false;
+const tell = () => wire?.postMessage({ s: S });
+if (wire) wire.onmessage = ({ data }) => { if (data.hello) { linked = true; if (role === 'speaker') { tell(); if (data.hello === 'audience') $('#open').lastChild.textContent = 'Audience screen is open'; } } if (data.bye === 'audience') $('#open').lastChild.textContent = 'Open audience screen'; if (data.s && (role !== 'speaker' || linked)) { const turned = data.s.i !== S.i; S = data.s; draw(turned); } };
+addEventListener('pagehide', () => wire?.postMessage({ bye: role }));
+
+const clock = (n) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+function draw(turned = true) {
+  const s = slides[S.i], n = slides[S.i + 1], ended = S.over;
+  if (role === 'audience') { $('#audience').innerHTML = S.black || ended ? '' : slideHtml(s, { hidden: false }); return; }
+  $('#main').classList.toggle('is-ended', ended); $('#foot').hidden = ended; $('#foot').style.display = ended ? 'none' : ''; for (const el of $$('#now-s, .right')) el.hidden = ended, el.style.display = ended ? 'none' : ''; $('.done')?.remove(); $('#end').hidden = ended;
+  if (ended) { $('#main').insertAdjacentHTML('beforeend', `<div class="done ui-empty"><h3>Finished in ${clock(S.sec)}</h3><p>${S.sec > PLAN ? `${clock(S.sec - PLAN)} longer than planned.` : `${clock(PLAN - S.sec)} to spare.`} The audience screen is black.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="resume">Go back to slide ${S.i + 1}</button><button class="ui-btn" id="again">Start again</button></div></div>`); return; }
+  $('#now').innerHTML = S.black ? '<div class="slide is-black"><div class="off"><b>The screen is black</b><span>Slide ' + (S.i + 1) + ' waits. Press B or Next to go on.</span></div></div>' : slideHtml(s, { hidden: false });
+  $('#h-now').textContent = S.black ? 'The audience sees a black screen' : 'What the audience sees';
+  $('#next').innerHTML = n ? slideHtml(n) + `<p class="ui-sr">${esc(words(n))}</p>` : '<p class="ui-muted" style="margin:0">This is the last slide</p>'; $('#next-t').textContent = n ? n.title : 'This is the last slide';
+  const say = noNotes ? '' : SAY[s.id][1]; $('#notes').innerHTML = say ? say.split('\n').map((p) => `<p>${esc(p)}</p>`).join('') : '<p class="ui-muted" style="font-size:16px">No notes on this slide.</p>'; if (turned) $('#notes').scrollTop = 0;
+  $('#count').textContent = `Slide ${S.i + 1} of ${slides.length}`; $('#back').disabled = !S.i; $('#fwd').firstChild.textContent = S.black ? 'Show slide' : S.i === last ? 'End' : 'Next'; for (const b of ['#black', '#black2']) $(b).setAttribute('aria-pressed', S.black); tick();
+}
+function tick() {
+  const left = PLAN - S.sec, late = S.sec / 60 - SAY[slides[S.i].id][0]; $('#t').textContent = clock(S.sec); $('#time').classList.toggle('is-over', left < 0);
+  $('#left').textContent = !S.sec ? 'Starts with your first Next' : left < 0 ? `${clock(-left)} over time` : `${clock(left)} left of 15:00`; $('#pace').textContent = !S.sec ? 'Planned for 15 minutes' : left < 0 ? 'Planned for 15 minutes' : !S.run && S.sec ? 'Paused' : late > .5 ? `About ${Math.max(1, Math.round(late))} min behind your plan` : 'On time';
+  const c = START_AT + S.sec, h = Math.floor(c / 3600); $('#clock').textContent = `${h % 12 || 12}:${String(Math.floor(c / 60) % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  const r = $('#run'), f = S.run ? 'pause' : 'play'; if (r.dataset.f !== f) { r.dataset.f = f; r.innerHTML = icon(f); r.setAttribute('aria-label', S.run ? 'Pause the clock' : 'Start the clock'); }
+}
+setInterval(() => { if (role === 'audience' || !S.run || S.over || window.hf?.paused) return; S.sec++; tick(); }, 1000);
+function set(x, turned = false) { Object.assign(S, x); tell(); draw(turned); }
+function go(to, spoken = true) { to = Math.max(0, Math.min(last, to)); if (S.black) return set({ black: false }); if (to === S.i) return; set({ i: to, run: S.sec ? S.run : true }, true); if (spoken) ui.say(`Slide ${to + 1} of ${slides.length}. ${slides[to].title}`); }
+const forward = () => (!S.black && S.i === last ? set({ over: true, run: false }) : go(S.i + 1)), black = () => { set({ black: !S.black }); ui.say(S.black ? 'The screen is black' : 'The slide shows again'); };
+const bigger = (n) => { size = Math.max(16, Math.min(36, size + n)); $('#notes').style.setProperty('--ns', size + 'px'); };
+const list = () => { $('#grid').innerHTML = slides.map((s, i) => `<li><button data-to="${i}" ${i === S.i ? 'aria-current="true"' : ''}>${slideHtml(s)}<span class="ui-small"><span class="ui-num">${i + 1}</span> ${esc(s.title)}</span></button></li>`).join(''); ui.open('all', $$('[data-all]').find((b) => b.offsetParent)); $('#grid [aria-current]').focus(); };
+const second = (state) => { const w = window.open(`${location.pathname}?state=${state}`, 'deck-' + state, state === 'remote' ? 'width=390,height=780' : 'width=960,height=540'); if (!w) ui.toast('The browser did not open the window. Allow pop-ups for this page, then press again.', { kind: 'warn' }); return w; };
+
+$('#fwd').onclick = forward; $('#back').onclick = () => go(S.i - 1); $('#black').onclick = $('#black2').onclick = black; $('#more').onclick = () => bigger(2); $('#less').onclick = () => bigger(-2); $('#run').onclick = () => set({ run: !S.run }); $('#open').onclick = () => second('audience'); $('#remote').onclick = () => second('remote'); $('#end').onclick = () => { set({ over: true, run: false }); $('#resume').focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('all' in b.dataset) list(); if (b.dataset.to) { ui.close('all'); S.black = false; go(+b.dataset.to); } if (b.id === 'resume') { set({ over: false, run: true }); $('#fwd').focus(); } if (b.id === 'again') { set({ over: false, run: false, i: 0, sec: 0, black: false }, true); $('#fwd').focus(); } });
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || $('.ui-popover:popover-open') || S.over) return; const k = e.key, press = !digits && (k === ' ' || k === 'Enter') && e.target.closest('button'), scroll = e.target.id === 'notes' && /ArrowUp|ArrowDown/.test(k); if (press || scroll) return;
+  if (/^\d$/.test(k)) { digits += k; clearTimeout(go.t); go.t = setTimeout(() => { digits = ''; }, 2000); return; } if (k === 'Enter') { if (digits) { e.preventDefault(); go(+digits - 1); } digits = ''; return; }
+  const f = { ArrowRight: forwardKey, ArrowDown: forwardKey, PageDown: forwardKey, ' ': forwardKey, ArrowLeft: () => go(S.i - 1), ArrowUp: () => go(S.i - 1), PageUp: () => go(S.i - 1), Home: () => go(0), End: () => go(last), b: black, '.': black, g: list, p: () => set({ run: !S.run }), '+': () => bigger(2), '=': () => bigger(2), '-': () => bigger(-2) }[k.length === 1 ? k.toLowerCase() : k]; if (f) { e.preventDefault(); f(); } });
+function forwardKey() { if (S.black || S.i < last) forward(); } /* a key never ends the talk */
+let sx = null; $('#now').addEventListener('pointerdown', (e) => { sx = e.clientX; }); $('#now').addEventListener('pointerup', (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) d < 0 ? forwardKey() : go(S.i - 1); }); $('#now').style.touchAction = 'pan-y';
+const narrow = matchMedia('(max-width: 860px)'), shape = () => { document.documentElement.classList.toggle('small', narrow.matches || role === 'remote'); if (narrow.matches || role === 'remote') { size = Math.min(size, 18); bigger(0); } }; narrow.addEventListener('change', shape);
+document.addEventListener('ui:state', () => { const s = ui.state; Object.assign(S, { i: 4, black: false, sec: 522, run: true, over: false }); if (s === 'black') S.black = true; if (s === 'over-time') Object.assign(S, { i: 6, sec: 958 }); if (s === 'last-slide') Object.assign(S, { i: 7, sec: 812 }); if (s === 'before-the-start') Object.assign(S, { i: 0, sec: 0, run: false }); if (s === 'finished') Object.assign(S, { i: 7, sec: 861, over: true, run: false }); noNotes = s === 'no-notes';
+  document.documentElement.classList.toggle('is-audience', role === 'audience'); shape(); draw(); if (role !== 'speaker') { linked = true; wire?.postMessage({ hello: role }); } if (s === 'all-slides') queueMicrotask(list); });
+</script>
+</body>
+</html>

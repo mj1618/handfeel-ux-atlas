@@ -3,7 +3,7 @@
 
 A few round buttons float on the picture itself and fade when nobody uses them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pictures, slides, maps, live video and short silent clips that need two to six buttons and no time line.

@@ -3,7 +3,7 @@
 
 Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups where marketing, calls or sharing with others are asked at the same time

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now and the next hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .demo :is(h1, h2, h3, p) { margin: 0; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+  .main { padding: var(--sp-4) var(--sp-6) var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); } .head h1 { font-size: var(--fs-16); line-height: 24px; } .place { margin-left: -10px; font-weight: var(--fw-strong); }
+  .when { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); min-height: 28px; } .when .ui-icon { flex: none; } .when.is-old { color: var(--warn); font-weight: var(--fw-medium); }
+  .now { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4) var(--sp-10); align-items: center; }
+  .temp { display: flex; align-items: center; gap: var(--sp-4); } .temp b { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .temp .wx { width: 56px; height: 56px; }
+  .temp span { display: block; } .temp small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .next { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .next + p { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .wx { display: block; width: 28px; height: 28px; fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .wx .r { stroke: var(--accent); stroke-width: 2; } .wx .s { stroke: var(--text); }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(68px, 1fr); overflow-x: auto; margin: 0 calc(var(--sp-3) * -1); padding: 3px; scrollbar-width: none; scroll-padding: 24px; border-top: 1px solid var(--line); padding-top: var(--sp-3); }
+  .hour { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 8px 2px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; } .hour:hover { background: var(--wash-1); } .hour[aria-checked="true"] { background: var(--wash-accent); } .hour[aria-checked="true"] .t { color: var(--text); font-weight: var(--fw-strong); } .hour:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .hour .t { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; } .hour b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .hour .bar { display: flex; align-items: end; width: 20px; height: 28px; margin-top: 2px; border-bottom: 1px solid var(--line-press); } .hour .bar i { display: block; width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; } .hour small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); min-height: 16px; }
+  .other { margin-top: var(--sp-4) !important; font-size: var(--fs-16); line-height: 24px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); } .forms > div { display: grid; grid-template-rows: auto 1fr; gap: 6px; min-width: 0; } .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .forms .card { padding: var(--sp-4); display: grid; align-content: start; gap: 6px; } .forms h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .forms .card p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .forms .big { display: flex; align-items: center; gap: 10px; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; } .forms .say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .crowd { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; align-items: end; height: 48px; margin-top: 2px; } .crowd i { background: color-mix(in oklab, var(--text-muted) 35%, var(--surface)); border-radius: 2px 2px 0 0; } .crowd .is-now { background: var(--accent); } .axis { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); }
+  .load { display: grid; gap: var(--sp-4); } .load .ui-skel { display: block; }
+  @media (max-width: 860px) { .now { grid-template-columns: minmax(0, 1fr); } .forms { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .main { padding: var(--sp-3) var(--sp-4); } .strip { grid-auto-columns: 62px; margin: 0 calc(var(--sp-4) * -1); padding-inline: 10px; } .temp b { font-size: 48px; line-height: 56px; } .hour { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card main" id="main" aria-labelledby="h"></section>
+  <h2 class="other">Other forms</h2>
+  <div class="forms">
+    <div><p class="cap">Small, one of several tiles</p><section class="card"><h3>Weather at the store</h3><div class="big"><span id="i1"></span>31°</div><p>Thunderstorm from 5 pm</p></section></div>
+    <div><p class="cap">Words first, when people have to do something</p><section class="card"><h3>Pick-up at the store</h3><p class="say" style="font-size:var(--fs-20);line-height:28px;color:var(--text)">Bring the tables in before 5 pm</p><p>31° and sunny now. A thunderstorm with strong wind passes from 5 to 8 pm.</p></section></div>
+    <div><p class="cap">Not only weather: any state that changes by the hour</p><section class="card"><h3>People in the store</h3><div class="big">46</div><p>Busiest at 4 pm, about 70. Quiet again from 6 pm.</p><div class="crowd" id="crowd" role="img" aria-label="Expected people from 1 pm to 8 pm: 38, 46, 58, 70, 52, 24, 15, 6"></div><div class="axis" aria-hidden="true"><span>1 pm</span><span>8 pm</span></div></section></div>
+  </div>
+</main>
+<div class="ui-menu" id="places" popover aria-label="Place"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-place="store"><i data-ui-icon="check"></i><span>Store, Brunswick</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-place="depot"><i data-ui-icon="check"></i><span>Warehouse, Geelong</span></button></div>
+<script>
+  /* The same online shop as in every option of this type, with a store. Monday 28 December, 2:40 pm. */
+  const $ = (id) => document.getElementById(id), state = ui.state;
+  const CLOUD = 'M9 22h13a5 5 0 0 0 .6-10A8 8 0 0 0 7.3 14 4.1 4.1 0 0 0 9 22Z', LOW = 'M9 19h13a5 5 0 0 0 .6-10A8 8 0 0 0 7.3 11 4.1 4.1 0 0 0 9 19Z';
+  const SKY = { sun: ['Sunny', '<circle class="s" cx="16" cy="16" r="5.5"/><path class="s" d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.1 2.1M22.4 22.4l2.1 2.1M7.5 24.5l2.1-2.1M22.4 9.6l2.1-2.1"/>'],
+    part: ['Partly cloudy', '<path class="s" d="M12 9.5A5 5 0 0 1 20.6 7M11 3v1.5M4.5 9.5 6 10M17 2.5V3"/><path d="M10 25h12a4.6 4.6 0 0 0 .5-9.2A7.4 7.4 0 0 0 8.4 17.6 3.8 3.8 0 0 0 10 25Z"/>'],
+    cloud: ['Cloudy', `<path d="${CLOUD}"/>`], rain: ['Rain', `<path d="${LOW}"/><path class="r" d="m11 23-1.4 4M16.5 23l-1.4 4M22 23l-1.4 4"/>`],
+    storm: ['Thunderstorm', `<path d="${LOW}"/><path class="s" d="m17 15-3.5 6h5L15 27.5"/><path class="r" d="m9.5 23-1.4 4M23 23l-1.4 4"/>`], night: ['Clear night', '<path class="s" d="M25 19.5A10 10 0 1 1 13 6.5a8 8 0 0 0 12 13Z"/>'] };
+  const wx = (k) => `<svg class="wx" viewBox="0 0 32 32" aria-hidden="true">${SKY[k][1]}</svg>`;
+  // hour, sky, degrees, feels like, chance of rain in %, mm, wind km/h
+  const DATA = { store: { name: 'Store, Brunswick', hi: 33, lo: 17, next: 'Thunderstorm from 5 pm', then: 'About 14 mm by 8 pm, with gusts up to 70 km/h. Dry and cooler after that.', h: [[14, 'sun', 31, 33, 0, 0, 18], [15, 'sun', 33, 35, 0, 0, 20], [16, 'part', 32, 34, 20, 0, 26], [17, 'storm', 26, 27, 80, 4, 52], [18, 'storm', 21, 20, 90, 7, 48], [19, 'rain', 20, 19, 70, 3, 35], [20, 'cloud', 19, 19, 20, 0, 24], [21, 'cloud', 19, 18, 10, 0, 18], [22, 'night', 18, 18, 0, 0, 14], [23, 'night', 18, 17, 0, 0, 12], [0, 'night', 17, 17, 0, 0, 10], [1, 'night', 17, 16, 0, 0, 10]] },
+    depot: { name: 'Warehouse, Geelong', hi: 27, lo: 15, next: 'Dry until tonight', then: 'A little rain is possible around 9 pm, less than 1 mm.', h: [[14, 'part', 26, 26, 0, 0, 28], [15, 'part', 27, 27, 0, 0, 30], [16, 'part', 26, 26, 0, 0, 30], [17, 'cloud', 24, 24, 10, 0, 26], [18, 'cloud', 22, 22, 10, 0, 24], [19, 'cloud', 20, 20, 20, 0, 20], [20, 'cloud', 19, 18, 30, 0, 18], [21, 'rain', 18, 17, 40, 0.5, 18], [22, 'cloud', 17, 17, 20, 0, 16], [23, 'cloud', 16, 16, 10, 0, 14], [0, 'night', 16, 15, 0, 0, 12], [1, 'night', 15, 15, 0, 0, 12]] } };
+  const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+  let place = 'store', at = 0, old = state === 'not-updated';
+  function top_() {
+    const p = DATA[place], [h, sky, deg, feels, chance, mm, wind] = p.h[at], now = at === 0;
+    $('when').className = `when${old ? ' is-old' : ''}`;
+    $('when').innerHTML = !now ? `<button class="ui-btn ui-btn--sm" id="back">Back to now</button>` : old ? `${ui.icon('alert', 'sm')}<span>From 11:10 am, 3 hours old</span><button class="ui-btn ui-btn--sm" id="again">Try again</button>` : `<span>Updated 2:30 pm</span>`;
+    $('temp').innerHTML = `${wx(sky)}<b>${deg}°</b><div><span>${now ? 'Now' : `At ${clock(h)}`}: ${SKY[sky][0].toLowerCase()}</span><small>Feels like ${feels}°</small><small>${now ? `Today ${p.lo}° to ${p.hi}°` : `${chance ? `${chance}% chance of rain` : 'No rain'}${mm ? `, ${mm} mm` : ''}, wind ${wind} km/h`}</small></div>`;
+  }
+  function draw() {
+    const p = DATA[place], main = $('main');
+    if (state === 'loading') { main.setAttribute('aria-busy', 'true'); main.innerHTML = `<h1 id="h" class="ui-sr">Weather is loading</h1><div class="load"><span class="ui-skel" style="width:160px;height:20px"></span><span class="ui-skel" style="width:min(360px,80%);height:56px"></span><span class="ui-skel" style="width:100%;height:120px"></span></div>`; return; }
+    main.innerHTML = `<header class="head"><h1 id="h"><span class="ui-sr">Weather: </span><button class="ui-btn ui-btn--ghost place" data-ui-menu="places">${p.name}<i data-ui-icon="chevron-down sm"></i></button></h1><div class="when" id="when"></div></header>
+      <div class="now"><div class="temp" id="temp"></div><div><p class="next">${p.next}</p><p>${p.then}</p></div></div>
+      <div class="strip" id="strip" role="radiogroup" aria-label="Next 12 hours">${p.h.map(([h, sky, deg, , chance], k) => `<button class="hour" role="radio" aria-checked="${k === at}" tabindex="${k === at ? 0 : -1}" data-k="${k}" aria-label="${k ? clock(h) : 'Now'}, ${SKY[sky][0].toLowerCase()}, ${deg} degrees, ${chance}% chance of rain"><span class="t">${k ? clock(h) : 'Now'}</span>${wx(sky)}<b>${deg}°</b><span class="bar"><i style="height:${chance}%"></i></span><small>${chance ? `${chance}%` : ''}</small></button>`).join('')}</div>`;
+    ui.enhance?.(main); top_();
+  }
+  function pick(k, focus) {
+    at = k; for (const b of $('strip').children) { const on = +b.dataset.k === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    top_(); ui.say($('temp').textContent);
+  }
+  $('main').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) pick(+b.dataset.k);
+    if (b.id === 'back') pick(0, true);
+    if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { old = false; top_(); ui.say('Updated 2:40 pm'); $('strip').querySelector('[tabindex="0"]').focus({ focusVisible: false }); }, 900); }
+  });
+  $('main').addEventListener('keydown', (e) => { if (!e.target.dataset.k) return; const n = $('strip').children.length, to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: n - 1 }[e.key]; if (to === undefined) { if (e.key === 'Escape' && at) pick(0, true); return; } e.preventDefault(); pick(Math.max(0, Math.min(n - 1, to)), true); });
+  $('places').addEventListener('click', (e) => { const x = e.target.closest('[data-place]'); if (!x) return; place = x.dataset.place; at = 0; ui.hide($('places')); draw(); document.querySelector('.place').focus({ focusVisible: false }); });
+  $('i1').innerHTML = wx('sun'); $('crowd').innerHTML = [38, 46, 58, 70, 52, 24, 15, 6].map((v, k) => `<i style="height:${v / 70 * 100}%"${k === 1 ? ' class="is-now"' : ''}></i>`).join('');
+  if (state === 'a-later-hour') at = 4; if (state === 'another-place') { place = 'depot'; document.querySelectorAll('[data-place]').forEach((x) => x.setAttribute('aria-checked', x.dataset.place === 'depot')); }
+  draw();
+</script>
+</body>
+</html>

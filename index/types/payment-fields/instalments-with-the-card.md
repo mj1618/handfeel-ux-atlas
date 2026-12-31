@@ -3,7 +3,7 @@
 
 Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Larger one-off sums in countries where banks split card payments, such as Brazil, Mexico and Japan: furniture, travel, courses, repairs.
@@ -86,3 +86,4 @@ One column: card fields, list, button, then the dates. Rows are at least 52 px h
 - [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Pay with several methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-with-several-methods.md): Add a gift card, credit or another card, each with its own amount, until nothing is left to pay.

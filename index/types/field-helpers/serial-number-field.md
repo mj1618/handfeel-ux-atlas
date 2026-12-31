@@ -78,6 +78,6 @@ One box, never four. 16 px letters, capitals keyboard, no autocorrect. Put a Sca
 
 - [Scan a barcode into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/scan-into-field.md): Press Scan, hold the code in the frame, and the number is in the box.
 - [Where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/where-to-find-it.md): A picture of the label, the box or the letter, with a ring around the number.
-- [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN and expiry date fields: Type a company number and the register shows whose it is and fills the name.
+- [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN, expiry date and number plate fields: Type a company number and the register shows whose it is and fills the name.
 - Alternative to [Split input (two fields, one answer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/split-input.md): Short boxes in a row that are read as one answer, such as a number and its unit.
 - Alternative to [Read it back in large type](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/read-back.md): When you leave the box, the number stands below, large and in groups, to compare.

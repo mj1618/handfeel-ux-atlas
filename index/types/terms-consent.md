@@ -4,7 +4,7 @@
 Say yes to what is needed and no to what is not, knowing the difference.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: terms and conditions checkbox, i agree checkbox, accept terms, clickwrap, sign-in wrap, terms of service acceptance, privacy consent, GDPR consent, marketing opt-in, opt-in checkbox, consent form, updated terms, scroll to accept, EULA.
+7 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: terms and conditions checkbox, i agree checkbox, accept terms, clickwrap, sign-in wrap, terms of service acceptance, privacy consent, GDPR consent, marketing opt-in, opt-in checkbox, consent form, updated terms, scroll to accept, EULA, data processing agreement, DPA signing, accept on behalf of company, company terms, master agreement, authority to sign, memorandum of understanding.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one feature needs more data than the rest of the product: **Just-in-time consent** (`just-in-time-consent`). The question makes sense at the moment the feature is used.
 - If people who already have an account must accept new terms: **Updated terms prompt** (`terms-have-changed`). It shows only what is different and lets the answer wait.
 - If the text matters more than speed: staff rules, contracts, risky services: **Read, then accept** (`read-then-accept`). The text is on the page, and the main points are read first.
+- If the agreement binds a company: data processing, master terms, a public body’s memorandum: **Accept for the company** (`accept-for-the-company`). It records who signed, in which role and with what right, and lets the wrong person pass it on.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Just-in-time consent | A Yes button at the feature | 1 | Equal No button | For one feature | First use of a feature |
 | Updated terms prompt | Agree at a later visit | 1 | Says what happens then | No | When terms change |
 | Read, then accept | Accept after the end | 1, after reading | Decline is always there | No | Before a contract starts |
+| Accept for the company | Name, role, tick, then Accept | 2, plus typing the role | Send it to who may sign | No | Before company data goes in |
 
 ## Options
 
@@ -59,6 +61,11 @@ At your next visit it shows what changed, old beside new, and until when you can
 The full text is on the page with its main points on top. Accept works once you reach the end. Best for: Staff rules, contracts, medical and financial services, software for whole companies. Avoid when: An ordinary sign-up: people drag to the end without reading and are annoyed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/read-then-accept.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/read-then-accept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/read-then-accept.html)
 
+### 7. Accept for the company (`accept-for-the-company`)
+
+Asks name, role and the right to sign, or sends it to a colleague who may. Keeps a signed copy. Best for: Data processing agreements, master terms, partner and reseller terms, and agreements between public bodies, accepted online. Avoid when: Somebody accepts only for themselves, or the contract is negotiated and signed on both sides. Take terms-checkbox or a signing flow.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/accept-for-the-company.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/accept-for-the-company.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/previews/accept-for-the-company-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/terms-consent/accept-for-the-company.html)
+
 ## Pitfalls
 
 - A box that is ticked already. It is not consent in the EU or the UK, and people notice.
@@ -71,9 +78,10 @@ The full text is on the page with its main points on top. Accept works once you 
 - Not saving which version was accepted, when and where. Without that a yes proves little.
 - No way to take a yes back later. It must be as easy as giving it.
 - This page is about the design, not legal advice. Ask a lawyer for the countries you sell in.
+- Letting whoever is signed in accept for a company. Ask for the role and the right to sign, and make it easy to pass it on.
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=terms-consent. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.json

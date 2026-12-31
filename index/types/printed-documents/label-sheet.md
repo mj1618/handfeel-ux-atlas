@@ -3,7 +3,7 @@
 
 Set how many of each, press the first free label on the sheet, and see where every label lands.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Shelf and price labels, address labels, name badges and asset tags on ready-made sticker sheets.

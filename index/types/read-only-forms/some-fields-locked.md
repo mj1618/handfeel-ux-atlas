@@ -76,3 +76,4 @@ One column. The reason stays under its field. The links have a 44 px target.
 - [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
 - [Ask to edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- Alternative to [Lock button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/lock-button.md) in Archive, print, swap, lock and other single-job buttons: A padlock on the row stops it from being moved or changed, and says who locked it.

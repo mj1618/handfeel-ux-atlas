@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; } .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .stack { display: grid; gap: 28px; align-content: start; } .stack > * { min-width: 0; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+  @media (max-width: 860px) { .c5, .c7 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+  .rows { margin: 0; padding: 0; list-style: none; } .row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 104px 40px; gap: 0 12px; align-items: center; min-height: 64px; padding: 8px 8px 8px 8px; border-top: 1px solid var(--line); } .rows li:first-child .row { border-top: 0; }
+  .moves { display: flex; } .moves .ui-btn { width: 36px; } .row .ui-input { text-align: right; } .fixed { padding-right: 11px; text-align: right; font-variant-numeric: tabular-nums; } .who { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .name { min-width: 0; line-height: 20px; overflow-wrap: anywhere; }
+  .pad[aria-pressed="true"] { background: var(--wash-2); color: var(--text); } .pad[aria-pressed="false"] { color: var(--text-muted); }
+  .page { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .put { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px 10px 16px; background: var(--surface-2); } .put p { flex: 1 1 160px; min-width: 0; margin: 0; } .page__in { padding: 16px; } .page__in h3 { margin: 0 0 2px; font-size: var(--fs-16); line-height: 24px; } .page__in p { margin: 0; }
+  .ask { max-width: 300px; display: grid; gap: 10px; } .ask p { margin: 0; }
+  @media (max-width: 640px) { .keys { display: none; } .row { grid-template-columns: minmax(0, 1fr) 96px 44px; padding: 10px 4px 10px 12px; } .moves { grid-column: 1; grid-row: 2; margin-left: -10px; } .moves:empty { display: none; } .moves .ui-btn { width: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Lock button</h1>
+<section class="cell c7"><h2>On the row: it cannot be moved or changed</h2><div class="ui-card"><ul class="rows" id="rows" aria-label="Price list 2027"></ul></div>
+  <p class="note keys">With the focus in a row, <kbd class="ui-kbd" data-ui-kbd="mod+shift+l"></kbd> locks and unlocks it.</p></section>
+<div class="c5 stack">
+<section class="cell"><h2>On a whole page: a line says who and why</h2><div class="page"><div class="put"><i data-ui-icon="lock"></i><p id="pageSay">Locked by Priya Raghunathan on 19 December: “Sent to the printer.”</p><button class="ui-btn ui-btn--sm" id="pageAsk">Ask to unlock</button></div><div class="page__in"><h3>Summer catalogue</h3><p class="ui-muted">You can read it and make a copy.</p></div></div></section>
+<section class="cell"><h2>With a word</h2><button class="ui-btn" id="word" aria-pressed="false"></button><p class="note" id="wordSay">Anyone in the team can change it.</p></section></div>
+<section class="cell c3"><h2>Open</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg pad" data-demo aria-pressed="false" aria-label="Lock"></button></section>
+<section class="cell c3"><h2>Locked by you</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg pad" data-demo aria-pressed="true" aria-label="Lock"></button></section>
+<section class="cell c3"><h2>By somebody else</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg pad" data-other="2" aria-haspopup="dialog" aria-label="Locked by Priya Raghunathan. Show who can unlock it"></button></section>
+<section class="cell c3"><h2>Locked for good</h2><span class="ui-row"><i data-ui-icon="lock"></i><span>Paid</span></span><p class="note">No button, only the reason.</p></section>
+</main>
+<div class="ui-popover" id="who" popover aria-label="Who locked it"><div class="ask"><p id="whoSay"></p><button class="ui-btn" id="whoAsk"></button></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const OPEN = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M6.750 9V5.750a3.250 3.250 0 0 1 6.300-1.100"/></svg>', SHUT = ui.icon('lock');
+const FIRST = [{ id: 1, name: 'Shelf fitting, per hour', price: '85.00' }, { id: 2, name: 'Delivery inside the city', price: '45.00', by: 'Priya Raghunathan', on: '19 December', why: 'Agreed with the courier until June.' }, { id: 3, name: 'Wall bracket, powder coated', price: '26.00', by: 'you', on: '12 December' }, { id: 4, name: 'Call-out on a public holiday', price: '240.00' }, { id: 5, name: 'Warehouse relabelling and stocktake', price: '1,150.00' }];
+let rows = [], asked = new Set();
+/* Who locked it stands under the name, always in view. A locked row has no fields and no arrows, so nothing looks as if it could be used. */
+const row = (r, i) => { const free = rows.map((x, n) => (x.by ? -1 : n)).filter((n) => n >= 0), at = free.indexOf(i), other = r.by && r.by !== 'you';
+  return `<li data-id="${r.id}"><div class="row"><span class="moves">${r.by ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-move="-1" aria-label="Move ${esc(r.name)} up" ${at === 0 ? 'aria-disabled="true"' : ''}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-move="1" aria-label="Move ${esc(r.name)} down" ${at === free.length - 1 ? 'aria-disabled="true"' : ''}>${ui.icon('arrow-down', 'sm')}</button>`}</span><span class="name">${esc(r.name)}${r.by ? `<span class="who">Locked by ${esc(r.by)}, ${r.on}</span>` : ''}</span>${r.by ? `<span class="fixed">${r.price}</span>` : `<input class="ui-input ui-input--num" inputmode="decimal" value="${r.price}" aria-label="Price of ${esc(r.name)}">`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg pad" ${other ? `data-other="${r.id}" aria-haspopup="dialog" data-look="shut" aria-label="${esc(r.name)}: locked by ${esc(r.by)}. Show who can unlock it"` : `data-lock aria-pressed="${!!r.by}" aria-label="Lock ${esc(r.name)}" data-ui-tip="${r.by ? 'Unlock' : 'Lock'}"`}>${r.by ? SHUT : OPEN}</button></div></li>`; };
+const draw = (focus) => { $('rows').innerHTML = rows.map(row).join(''); if (focus) document.querySelector(focus)?.focus({ preventScroll: true }); };
+const lock = (id) => { const r = rows.find((x) => x.id === id); if (r.by && r.by !== 'you') return tell(document.querySelector(`li[data-id="${id}"] [data-other]`), r); r.by = r.by ? undefined : 'you'; r.on = 'today'; draw(`li[data-id="${id}"] [data-lock]`); ui.say(`${r.name} ${r.by ? 'locked' : 'unlocked'}`); };
+function tell(by, r) { $('who').dataset.id = r.id; $('whoSay').innerHTML = `<b>${esc(r.by)}</b> locked this on ${r.on}. ${esc(r.why)} Priya and admins can unlock it.`; const b = $('whoAsk'), done = asked.has(r.id); b.textContent = done ? 'Priya has been asked' : 'Ask Priya to unlock it'; done ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); ui.show($('who'), by, { align: 'end' }); }
+document.addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-id]'), b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.other) tell(b, rows.find((r) => r.id === +b.dataset.other && r.why) ?? FIRST[1]);
+  if (b.hasAttribute('data-lock')) lock(+li.dataset.id);
+  if (b.dataset.move && b.getAttribute('aria-disabled') !== 'true') { const d = +b.dataset.move, i = rows.findIndex((r) => r.id === +li.dataset.id); let to = i + d; while (rows[to]?.by) to += d; [rows[i], rows[to]] = [rows[to], rows[i]]; draw(`li[data-id="${li.dataset.id}"] [data-move="${d}"]`); ui.say(`${rows[to].name} is now number ${to + 1}`); }
+  if (b.hasAttribute('data-demo')) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.innerHTML = on ? SHUT : OPEN; }
+});
+$('rows').addEventListener('change', (e) => { const i = e.target.closest('input'), r = i && rows.find((x) => x.id === +i.closest('li').dataset.id), n = i && parseFloat(i.value.replace(/[^0-9.]/g, '')); if (!i) return; if (Number.isFinite(n)) r.price = ui.money(n, ''); ui.write(i, r.price); });
+$('rows').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+shift+l')) { e.preventDefault(); const i = e.target.closest('input'); i?.dispatchEvent(new Event('change', { bubbles: true })); lock(+e.target.closest('li').dataset.id); } });
+$('whoAsk').onclick = (e) => { if (e.currentTarget.getAttribute('aria-disabled')) return; asked.add(+$('who').dataset.id); ui.hide($('who')); ui.toast('Priya Raghunathan has been asked to unlock it'); };
+$('pageAsk').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-disabled')) return; b.textContent = 'Asked today'; b.setAttribute('aria-disabled', 'true'); ui.say('Priya Raghunathan has been asked'); };
+const word = (on) => { $('word').setAttribute('aria-pressed', on); $('word').innerHTML = `<span aria-hidden="true" style="display:contents">${on ? SHUT : OPEN}${on ? 'Locked' : 'Lock'}</span><span class="ui-sr">Lock price list</span>`; $('wordSay').textContent = on ? 'Only you and admins can change it. Press to unlock.' : 'Anyone in the team can change it.'; };
+$('word').onclick = () => { const on = $('word').getAttribute('aria-pressed') !== 'true'; word(on); ui.say(on ? 'Locked' : 'Unlocked'); };
+document.querySelectorAll('.cell > .pad').forEach((b) => { b.innerHTML = b.getAttribute('aria-pressed') === 'false' ? OPEN : SHUT; });
+document.addEventListener('ui:state', () => { const s = ui.state; rows = FIRST.map((r) => ({ ...r, ...(s === 'nothing-locked' ? { by: undefined } : s === 'all-locked' && !r.by ? { by: 'you', on: 'today' } : {}) })); draw(); word(s === 'all-locked'); if (s === 'who-locked-it') setTimeout(() => tell(document.querySelector('#rows [data-other]'), rows[1]), 60); });
+</script>
+</body>
+</html>

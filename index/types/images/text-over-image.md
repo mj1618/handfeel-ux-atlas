@@ -3,7 +3,7 @@
 
 A few words stand on the photo, with a dark fade or a box behind them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Category tiles, banners, covers and heroes with a title and one line
@@ -80,3 +80,4 @@ One tile below the other, 260 px high, title 24 px. Longer text goes below the p
 - [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
 - [Clickable card](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
 - Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.
+- Alternative to [Complex picture with a full text version](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-full-text.md): A diagram, plan or chart with all it says in words or as a table, beside it or behind a button.

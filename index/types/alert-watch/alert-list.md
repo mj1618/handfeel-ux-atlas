@@ -3,7 +3,7 @@
 
 A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that watches several things and has more than one person to look at them
@@ -88,3 +88,5 @@ Each row becomes a card: severity and who handles it, then title and value, then
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - Alternative to [Missing event alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/did-not-happen.md): Knows when each thing usually arrives, and tells you when one has not come.
+- Alternative to [All alert rules in one list](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/all-alert-rules.md): Every rule with a switch, its last alert and how often it alerted in 30 days, noisiest first.
+- Alternative to [Write a status update (editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/write-an-update.md) in Service status pages: For the team: choose the stage, adapt the ready text, and see the page as readers will.

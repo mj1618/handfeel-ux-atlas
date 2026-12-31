@@ -3,7 +3,7 @@
 
 The corner button greets you, asks who you need, then which chat app to use.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms with two to five people who each answer their own questions, and customers with different chat apps
@@ -76,3 +76,4 @@ The panel is as wide as the screen less 12 px at each side, above the round butt
 - [Message us button](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/message-us-button.md): Press it and your own chat app opens with the first sentence already written.
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 - [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Tab at the page edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/tab-at-the-page-edge.md): An upright tab on the side of the page that opens a short form, and can be moved or hidden.

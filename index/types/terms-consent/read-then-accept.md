@@ -3,7 +3,7 @@
 
 The full text is on the page with its main points on top. Accept works once you reach the end.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff rules, contracts, medical and financial services, software for whole companies
@@ -78,4 +78,5 @@ No frame: the page itself scrolls, and the foot with progress, Decline and Accep
 - [Terms checkbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
 - [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
 - [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md) in Signature fields: Type your name and see it as a signature. Choose a style if you like.
+- Alternative to [Accept for the company](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/accept-for-the-company.md): Asks name, role and the right to sign, or sends it to a colleague who may. Keeps a signed copy.
 - Alternative to [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.

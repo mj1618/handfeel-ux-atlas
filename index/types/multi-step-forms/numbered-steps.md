@@ -3,7 +3,7 @@
 
 Named steps in a line on top; you fill in one step at a time and press Next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts.

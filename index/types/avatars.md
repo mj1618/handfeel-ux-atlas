@@ -3,8 +3,8 @@
 
 Show who somebody is, and let people get to them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: avatars/person-card.
-7 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: avatar, facepile, avatar group, user chip, persona, initials, profile picture, assignee picker, hover card, presence, person card, contact card, profile card, user card, team member card.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: avatars/person-card, avatars/ai-with-its-state.
+8 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: avatar, facepile, avatar group, user chip, persona, initials, profile picture, assignee picker, hover card, presence, person card, contact card, profile card, user card, team member card, AI avatar, agent avatar, assistant icon, bot avatar, bot face, robot avatar, AI blob, AI orb, agent state indicator, thinking indicator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If colleagues do not all know each other, and names turn up inside text: **Profile hover card** (`card-on-hover-or-press`). It is the only one that gives role, local time and a way to write without leaving the page.
 - If a team stands round one board and asks "what does Maya have?": **Avatar filter** (`faces-that-filter`). One press per person, and the numbers show who has much before anything is filtered. The first seven stand in the row, the rest wait under More.
 - If two people can change the same page at the same moment: **Live presence avatars** (`who-is-here-now`). They see each other before they collide. If your data is not live, leave it out: a stale face is worse than none.
+- If one of those who speak or work here is a machine: **AI avatar that shows its state** (`ai-with-its-state`). The square says it is no person, and its sign says whether to wait, to answer or to help.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Avatar stack with list | Opens the full list | No | One or two; more on hover | 3 to hundreds | List slides up from below | Members with roles |
 | Contact card | Writes, calls or copies | Yes, one press | Yes | One, or a small team | Full width, large rows | Up-to-date contact details |
 | Profile hover card | Opens a contact card | Yes, in the card | Yes | One at a time | Card slides up from below | Up-to-date contact details |
+| AI avatar that shows its state | Nothing, or opens its settings | You write to it directly | Yes | One moves at a time | Same, in the chat head | A live state from the server |
 | Avatar filter | Filters the list | No | First name | Up to about 15 | Row slides sideways | A list with owners |
 | Live presence avatars | Follows that person | No, only their place | On hover | 2 to 5, then a number | One button with a list | A live connection |
 
@@ -56,12 +58,17 @@ Picture, name, role and every way to reach one person, always in view. Best for:
 Hover or press a name to see a small card with role, local time and contact buttons. Best for: Comments, messages and documents in companies where people do not all know each other. Avoid when: Everybody knows everybody, or your contact facts are out of date. In the test: Helpful in the middle of reading: rest on a face or a name, see who it is and write, and the page stays put.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/card-on-hover-or-press.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/card-on-hover-or-press.html)
 
-### 6. Avatar filter (`faces-that-filter`)
+### 6. AI avatar that shows its state (`ai-with-its-state`)
+
+A square mark for an AI assistant that changes while it listens, thinks, works or waits for you. Best for: Chats, comments and task lists where an AI assistant works beside people. Avoid when: The AI only fills in a field or sorts a list. Then a small label AI is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/ai-with-its-state.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/ai-with-its-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/ai-with-its-state-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/ai-with-its-state.html)
+
+### 7. Avatar filter (`faces-that-filter`)
 
 A row of avatars above a list; press one to show only that person’s items. Best for: Task lists and boards of one team of up to about 15 people. Avoid when: Hundreds of people can own rows, or people mostly filter by something else. In the test: Direct: press a face and only their work is left. The numbers already say who has much.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/faces-that-filter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/faces-that-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/faces-that-filter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/faces-that-filter.html)
 
-### 7. Live presence avatars (`who-is-here-now`)
+### 8. Live presence avatars (`who-is-here-now`)
 
 Shows who has the page open right now; press an avatar to follow them. Best for: Documents, sheets, boards and plans that several people change at the same time. Avoid when: Nobody works at the same time, or you cannot send changes live. In the test: Lively but steady: faces stay put under the pointer, and one press takes you to what a colleague is doing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/avatars/who-is-here-now.html)
@@ -78,6 +85,7 @@ Shows who has the page open right now; press an avatar to follow them. Best for:
 - Facts that exist only on hover: a phone has none, and a keyboard user never sees them.
 - Reading the face out as "image, MO, Milo Ostrander". Hide the picture from screen readers when the name is next to it.
 - A row of live faces that is rebuilt on every update, or moves while somebody aims at it. Presses go missing or reach the wrong person.
+- An AI that shows the same moving sign for thinking, waiting for you and stuck.
 
 ## Test results
 
@@ -108,6 +116,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=avatars. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.json

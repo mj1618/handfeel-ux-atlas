@@ -3,7 +3,7 @@
   "name": "Dates and times as text",
   "section": "foundations-elements",
   "job": "Show when something happened or will happen, so it is understood at once.",
-  "summary": "Relative times, exact dates, ranges, durations and time zones: which to write, and when to switch.",
+  "summary": "Relative times, exact dates, ranges, durations, time zones, world clock: which to write, and when to switch.",
   "usefulness": 74,
   "aka": [
     "timestamp",
@@ -14,13 +14,25 @@
     "last updated",
     "duration",
     "time zone label",
-    "date range format"
+    "date range format",
+    "world clock",
+    "analogue clock",
+    "digital clock",
+    "city clocks",
+    "time zones list",
+    "local time",
+    "time zone clock",
+    "time zone chip",
+    "relative time card",
+    "time zone converter"
   ],
   "tags": [
     "date",
     "time",
     "log",
-    "list"
+    "list",
+    "clock",
+    "time zone"
   ],
   "decide": [
     {
@@ -52,6 +64,11 @@
       "if": "The people who read it are in different zones",
       "use": "time-with-zone",
       "because": "9:00 am without a place is a missed meeting."
+    },
+    {
+      "if": "People ask what time it is somewhere else before they call or write",
+      "use": "world-clock",
+      "because": "All cities stand together with day or night, and the slider shows them at a later hour."
     }
   ],
   "compare": {
@@ -104,6 +121,13 @@
         "None, it is worked out",
         "Two lines or more",
         "Offset wrong after clock changes"
+      ],
+      "world-clock": [
+        "What time it is there now",
+        "No, it runs on",
+        "None, it is worked out",
+        "A card, or one line",
+        "Mistaken for a meeting time"
       ]
     }
   },
@@ -142,7 +166,8 @@
     "date-time-fields",
     "date-ranges",
     "countdowns",
-    "language-region-pickers"
+    "language-region-pickers",
+    "team-schedulers"
   ],
   "sources": [
     {
@@ -183,6 +208,30 @@
       "publisher": "Google Calendar Help",
       "howUsed": "An event shows in the local time of each guest, a second zone beside your own, and a world clock",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Time Converter and World Clock",
+      "url": "https://www.worldtimebuddy.com/",
+      "publisher": "World Time Buddy",
+      "howUsed": "Cities as rows with their difference to home, and one chosen hour for all of them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Every Time Zone",
+      "url": "https://everytimezone.com/",
+      "publisher": "Every Time Zone",
+      "howUsed": "Compare zones and look at another hour in all of them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Relative Time Card",
+      "url": "https://vercel.com/geist/relative-time-card",
+      "publisher": "Vercel Geist",
+      "howUsed": "A small card that gives one time in UTC and in local time.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -799,6 +848,129 @@
       "width": "small",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "world-clock",
+      "name": "Clock for several cities",
+      "usefulness": 45,
+      "idea": "The time now in each city, with day or night, and a slider to look at a later hour.",
+      "bestFor": "Teams and customers in several places: “Is it too late to call Warsaw?”",
+      "avoidWhen": "It is about one meeting that is already fixed. Show that one moment for everybody",
+      "tradeoffs": {
+        "gains": [
+          "No counting of hours, no wrong day",
+          "Day or night is seen at once",
+          "The slider answers “and at five?” for all cities together"
+        ],
+        "costs": [
+          "Takes a card of its own",
+          "Has to run on and stay right when clocks change",
+          "Compares hours but does not book anything"
+        ]
+      },
+      "seenIn": [
+        "World Time Buddy (cities as rows, choose an hour for all)",
+        "Every Time Zone (one slider over all zones)",
+        "Vercel Geist (a card with UTC and local time on a time)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: Time now, a switch List or Dials, and Add city",
+          "Row: sun or moon, city, under it the difference to you, the time in large digits, a cross to remove",
+          "Your own city stands first and cannot be removed",
+          "Slider Look ahead from now to a day later, with the hours ahead in words and Back to now",
+          "As dials: a clock face for each city, light by day and dark by night, with the time in digits under it",
+          "Small forms: one place in large digits, three places in one line, the time beside a name"
+        ],
+        "flow": [
+          "Open it: the time now, running on by itself",
+          "Drag the slider: all cities change together, the head says Time then, and the line says in 6 hours 20 min",
+          "Press Back to now",
+          "Press Add city, type a city or a country, choose it: it is added at the end",
+          "Press the cross: the city goes, with Undo"
+        ],
+        "behaviour": [
+          "Worked out from the zone name (Europe/Warsaw), never from a fixed number of hours, so summer time is right",
+          "The first step of the slider goes to the next round quarter of an hour, then 15 minutes a step",
+          "The day is written only when it differs from yours: Sun 27 Dec, 19 hours behind",
+          "Differences can have half and quarter hours: 5 hours 30 min behind",
+          "Day is 7 am to 7 pm. With the place known, use sunrise and sunset",
+          "The digits change when the minute does. Seconds are not shown",
+          "Cities are kept for the person, in the order they were added. Up to 8 in a card",
+          "12 or 24 hours follow the reader’s setting"
+        ],
+        "states": [
+          "Now",
+          "Looking ahead: head, line and Back to now",
+          "Dials",
+          "Eight cities",
+          "No city by that name in the search"
+        ],
+        "keyboard": [
+          "Left and Right on the slider: 15 minutes",
+          "Page up and Page down: larger steps",
+          "Home: back to now",
+          "In the list of cities: type to search, arrows, Enter"
+        ],
+        "phone": "One row for each city, digits 20 px. Dials stand two by two. The slider is as wide as the card.",
+        "a11y": [
+          "The slider says the time: 9:00 pm for you, in 6 hours 20 min",
+          "Day and night are said in words, not only by the picture",
+          "The running time is not announced",
+          "Dials have the digits below, so nobody has to read the hands"
+        ],
+        "copy": [
+          "“19 hours behind”, not “−19”",
+          "City names, not EST or IST",
+          "“Your time, Mon 28 Dec”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list, or a widget with two or four dials"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One second city in a corner of the watch face"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "In the menu of the clock in the menu bar, with the slider"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What time is it in Warsaw?” gives time and day"
+        },
+        {
+          "formFactor": "panel",
+          "ref": "",
+          "how": "A row of large clocks on the office wall, each with its city"
+        }
+      ],
+      "alternatives": [
+        "time-with-zone",
+        "team-schedulers/hour-that-suits-all-zones",
+        "exact-date-time"
+      ],
+      "states": [
+        "default",
+        "later",
+        "dials",
+        "many"
+      ],
+      "height": 640,
+      "width": "small",
+      "apps": [
+        "any",
+        "support",
+        "projects"
       ]
     }
   ],

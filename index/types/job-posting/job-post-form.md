@@ -81,3 +81,4 @@ One column. The advert opens from “See advert” in the bottom bar as a sheet 
 - [Post a job step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/job-post-step-by-step.md): One question on each screen, with ready answers and the usual pay to choose from.
 - [Reuse an earlier job post](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-posting/repost-earlier-job.md): Pick a job you posted before and answer only what has gone out of date.
 - [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md) in Job board and careers pages: One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
+- Alternative to [Pay with its period](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/pay-with-its-period.md) in Number, money and slider fields: Pay or a pay range, with per hour, week or year chosen in the same box and converted.

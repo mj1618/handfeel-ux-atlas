@@ -3,7 +3,7 @@
 
 One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters, offers and announcements that one person sends a few times a month.
@@ -98,5 +98,5 @@ One column. The parts come first, the preview below them. Send a test and Review
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md): Approve first, then send in a separate step that starts slowly and can be stopped.
 - [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [Spam and delivery check](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/will-it-land-in-spam.md): A score out of 10, and the few things that cost points, each with a button that fixes it.
 - Alternative to [A/B test setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-setup.md) in A/B tests and feature rollouts: Set two versions, their shares, what decides and how long, with the test in words beside it.
-- Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/ad-campaign-one-page.md) in Customer journey builders: Goal, people, budget and ad on one page, with the ad and an estimate beside them.

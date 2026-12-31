@@ -3,7 +3,7 @@
 
 See yourself, write your name, press Join. No account needed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guests from a link: customers, patients, applicants, parents.
@@ -85,4 +85,4 @@ Picture on top at 4 to 3, at most 40 percent of the height, then title, who is t
 - [Video call](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
 - Alternative to [Waiting room list with Admit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/admit-from-the-waiting-room.md) in Waiting room, screen sharing and webinar controls: Whoever waits stands on top of the list of people. Press Admit to let them in.
 - Alternative to [Waiting room screen for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/waiting-room-for-guests.md) in Waiting room, screen sharing and webinar controls: Tells a guest who will let them in, how many are before them, and about how long.
-- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
+- Alternative to [Video background and effects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/background-and-effects.md): Blur your room or put a picture behind you, and see it yourself before anybody else does.

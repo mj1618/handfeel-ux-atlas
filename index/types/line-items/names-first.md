@@ -3,7 +3,7 @@
 
 List everything by name in one go, then answer the same few questions for each, with its name in them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists from memory or from a conversation: people in a household, travellers, staff to insure, what a customer asks for on the phone

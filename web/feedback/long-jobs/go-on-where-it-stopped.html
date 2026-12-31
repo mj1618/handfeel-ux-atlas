@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go on where it stopped</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { display: grid; gap: var(--sp-6); width: min(720px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); } .wrap > * { min-width: 0; }
+  .job { padding: var(--sp-5); } .job :is(h1, p) { margin: 0; }
+  .job__top { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 36px; } .job__top h1 { flex: 1; min-width: 0; padding: 4px 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; } .job__top > .ui-icon { flex: none; margin-top: 8px; }
+  .is-warn { color: var(--warn); } .is-good { color: var(--good); }
+  /* The done part is firm, the break is marked, the rest is open */
+  .broke { position: relative; margin: var(--sp-3) 0 var(--sp-2); padding-top: 2px; } .broke::after { content: ""; position: absolute; left: var(--at); top: -3px; width: 2px; height: 18px; background: var(--warn); }
+  .job > .ui-progress { margin: calc(var(--sp-3) + 2px) 0 var(--sp-2); }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-4); font-variant-numeric: tabular-nums; } .line b { font-weight: var(--fw-strong); }
+  .facts { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: 6px; } .facts li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; } .facts .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .job__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); } .note { margin-top: var(--sp-3) !important; font-size: var(--fs-13); color: var(--text-muted); text-wrap: pretty; }
+  .pick { margin-top: var(--sp-4); } .pick .ui-drop { flex-wrap: wrap; } .pick .ui-error { margin-top: 8px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: calc(var(--sp-3) * -1); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-5) var(--sp-4); } .forms figure { display: grid; grid-template-rows: auto 1fr; gap: 6px; margin: 0; min-width: 0; } .forms figcaption { font-size: var(--fs-13); color: var(--text-muted); }
+  .box { display: grid; align-content: start; gap: 8px; padding: var(--sp-3) var(--sp-4); } .box > b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .box .line { font-size: var(--fs-13); color: var(--text-muted); align-items: center; }
+  @media (max-width: 640px) { .job { padding: var(--sp-4); } .job__acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="ui-card job" id="job" aria-labelledby="t"></section>
+  <div class="try" id="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="cut">Cut the connection</button><button class="ui-btn ui-btn--sm" type="button" id="same">Choose the right file</button><button class="ui-btn ui-btn--sm" type="button" id="other">Choose another file</button><button class="ui-btn ui-btn--sm" type="button" id="shut">Close the browser</button><button class="ui-btn ui-btn--sm" type="button" id="reset">Back to the start</button></div>
+  <section class="ui-stack" aria-labelledby="f"><h2 class="ui-heading" id="f" style="margin:0">Usual forms</h2><div class="forms">
+    <figure><figcaption>A file in a list of uploads</figcaption><div class="ui-card box"><b>shop-tour.mp4</b><progress class="ui-progress ui-progress--warn" max="640" value="410" aria-label="shop-tour.mp4, stopped"></progress><div class="line"><span>Stopped at 410 of 640 MB</span><button class="ui-btn ui-btn--sm" type="button" data-row="Going on from 410 MB">Go on</button></div></div></figure>
+    <figure><figcaption>Goes on by itself, for short breaks</figcaption><div class="ui-card box"><b>Saving the backup</b><progress class="ui-progress" max="100" value="58" aria-label="Saving the backup, waiting"></progress><div class="line"><span>Waiting for the internet, then it goes on by itself</span></div></div></figure>
+    <figure><figcaption>Only the missing step</figcaption><div class="ui-card box"><b>Closing the month</b><progress class="ui-progress ui-progress--warn" max="4" value="3" aria-label="Closing the month, stopped after step 3"></progress><div class="line"><span>Steps 1 to 3 are done</span><button class="ui-btn ui-btn--sm" type="button" data-row="Going on with step 4">Go on with step 4</button></div></div></figure>
+    <figure><figcaption>Too old to go on: say so, and why</figcaption><div class="ui-card box"><b>products-november.csv</b><div class="line"><span>Stopped on 14 November. The place was kept for 7 days.</span><button class="ui-btn ui-btn--sm" type="button" data-row="Starting from the first row">Begin again</button></div></div></figure>
+  </div></section>
+</main>
+<dialog class="ui-dialog" id="over" aria-labelledby="over-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="over-t">Begin again from row 1?</h2></div><div class="ui-dialog__body"><p id="over-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep them</button><button class="ui-btn ui-btn--danger" data-ui-close="again">Begin again</button></div></dialog>
+<script>
+  /* Pell and Rowe, accounting. Monday 28 December, 2:31 pm. The company of the other options, bringing in its customers. */
+  const $ = (id) => document.getElementById(id), num = (n) => Math.floor(n).toLocaleString('en-AU');
+  const TOTAL = 4800, REAL = 12, FAST = 25, FILE = 'customers.csv';
+  let mode = 'stopped', n = 2310, from = 0, lost = 0, wrong = '', timer = 0;
+  const left = () => { const m = Math.round((TOTAL - n) / REAL / 60); return m < 1 ? 'Less than a minute left' : `About ${m} ${m === 1 ? 'minute' : 'minutes'} left`; };
+  const bar = (kind = '') => `<progress class="ui-progress ui-progress--thick ${kind}" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress>`;
+  const broke = () => `<div class="broke" style="--at:${n / TOTAL * 100}%">${bar()}</div>`;
+  const head = (t, icon, btn = '') => `<div class="job__top">${icon}<h1 id="t" tabindex="-1">${t}</h1>${btn}</div>`;
+  const warn = () => ui.icon('alert').replace('class="', 'class="is-warn ');
+  const facts = (l) => `<ul class="facts">${l.map(([i, t]) => `<li>${ui.icon(i)}<span>${t}</span></li>`).join('')}</ul>`;
+  const VIEWS = {
+    stopped: () => `${head(`Import stopped at ${num(n)} of 4,800`, warn())}${broke()}<div class="line"><span><b>${num(n)}</b> customers are in</span><span class="ui-muted">${num(TOTAL - n)} still to come, ${left().replace(' left', '').toLowerCase()}</span></div>
+      ${facts([['info', 'The connection broke at 2:31 pm. Your file is fine.'], ['check', 'The customers that are in are complete, and you can use them.'], ['clock', 'We keep the place until Monday 4 January.']])}
+      <div class="job__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="go">Go on from row ${num(n + 1)}</button><button class="ui-btn" type="button" data-do="over">Begin again</button></div>`,
+    closed: () => `${head('Your import is not finished', warn())}${broke()}<div class="line"><span><b>${num(n)}</b> of 4,800 customers are in</span><span class="ui-muted">Stopped at 2:31 pm</span></div>
+      <p style="margin-top:16px">The browser was closed while it read your file. Choose the same file again, and we go on from row ${num(n + 1)}. Nobody comes in twice.</p>
+      <div class="pick"><label class="ui-drop ui-drop--sm${wrong ? ' is-bad' : ''}" id="drop"><i data-ui-icon="upload"></i><b>Choose ${FILE}</b><span>1.8 MB, the file from this morning</span><input type="file" id="file" aria-label="Choose ${FILE}"${wrong ? ' aria-invalid="true" aria-describedby="file-e"' : ''}></label>${wrong ? `<p class="ui-error" id="file-e"><i data-ui-icon="alert sm"></i><span>${wrong}</span></p>` : ''}</div>
+      <div class="job__acts"><button class="ui-btn" type="button" data-do="over">Begin again</button></div>`,
+    waiting: () => `${head('Waiting for the internet', '', '<button class="ui-btn" type="button" data-do="stop">Stop</button>')}${bar('ui-progress--warn')}<div class="line"><span><b>${num(n)}</b> of 4,800 customers are in</span><span class="is-warn">No connection since 2:31 pm</span></div><p class="note">It goes on by itself when the connection is back. After 2 minutes it stops, and you decide.</p>`,
+    running: () => `${head('Importing your customers', '', '<button class="ui-btn" type="button" data-do="stop">Stop</button>')}${bar()}<div class="line"><span><b id="n">${num(n)}</b> of 4,800 customers are in</span><span class="ui-muted" id="left">${left()}</span></div><p class="note">${from ? `Went on from row ${num(from + 1)}. ` : ''}Keep this page open while it reads ${FILE}.</p>`,
+    paused: () => `${head(`Stopped at ${num(n)} of 4,800`, '')}${bar()}<div class="line"><span><b>${num(n)}</b> customers are in</span><span class="ui-muted">You stopped it just now</span></div><div class="job__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="go">Go on from row ${num(n + 1)}</button><button class="ui-btn" type="button" data-do="over">Begin again</button></div>`,
+    done: () => `${head('All 4,800 customers are in', ui.icon('check-circle').replace('class="', 'class="is-good '))}<p class="ui-muted">${from ? `The first ${num(from)} before the break, the other ${num(TOTAL - from)} after it. Nobody is in twice.` : 'Finished at 2:40 pm.'}</p><div class="job__acts"><a class="ui-btn" href="#customers">See the customers</a></div>` };
+  function show(next, move) { const had = $('job').contains(document.activeElement); clearTimeout(timer); mode = next; $('job').innerHTML = VIEWS[mode](); $('cut').hidden = mode !== 'running'; $('shut').hidden = !['running', 'stopped'].includes(mode); $('same').hidden = $('other').hidden = mode !== 'closed'; $('reset').hidden = mode === 'stopped' && n === 2310; if (move || had) { $('t').focus({ preventScroll: true, focusVisible: false }); ui.settle($('job')); } if (mode === 'waiting') timer = setTimeout(() => { show('stopped'); ui.say('The import has stopped. You can go on from here.'); }, 5000); }
+  const go = () => { from = Math.floor(n); n = from; wrong = ''; show('running', true); ui.say(`Going on from row ${num(from + 1)}`); };
+  const file = (name, size) => { if (name === FILE) { go(); return; } wrong = `This is ${ui.escape(name)}${size ? `, with ${size}` : ''}. Choose ${FILE}, or begin again with the new file.`; show('closed'); $('file').focus(); };
+  $('job').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+    if (d === 'go') { const b = e.target.closest('button'); b.setAttribute('aria-busy', 'true'); setTimeout(go, 500); } if (d === 'stop') { n = Math.floor(n); show('paused', true); }
+    if (d === 'over') { $('over-p').textContent = `The ${num(n)} customers that are in are taken out first, and with them what you changed in 4 of them today. Then all 4,800 come in from the start.`; ui.open('over', e.target.closest('button')); } });
+  $('job').addEventListener('change', (e) => { if (e.target.id === 'file' && e.target.files[0]) file(e.target.files[0].name); });
+  $('job').addEventListener('ui:files', (e) => { const f = e.detail.files?.[0]; if (f && mode === 'closed') file(f.name); });
+  $('over').addEventListener('close', () => { if ($('over').returnValue === 'again') { n = 0; from = 0; wrong = ''; show('running', true); } $('over').returnValue = ''; });
+  $('cut').onclick = () => { n = Math.floor(n); show('waiting', true); ui.say('No connection. Waiting.'); }; $('shut').onclick = () => { n = Math.floor(n); show('closed', true); }; $('same').onclick = () => file(FILE); $('other').onclick = () => file('customers-old.csv', '3,920 rows'); $('reset').onclick = () => { n = 2310; from = 0; wrong = ''; show('stopped', true); };
+  document.querySelectorAll('[data-row]').forEach((b) => b.addEventListener('click', () => { const l = b.parentElement, bar = l.previousElementSibling; l.innerHTML = `<span tabindex="-1">${b.dataset.row}</span>`; bar.classList?.remove('ui-progress--warn'); l.firstChild.focus({ focusVisible: false }); ui.say(b.dataset.row); }));
+  let then = performance.now();
+  setInterval(() => { const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at; if (hf.paused || mode !== 'running') return; n = Math.min(TOTAL, n + dt * REAL * FAST); if (n >= TOTAL) { show('done'); ui.say('All 4,800 customers are in'); return; } $('n').textContent = num(n); $('job').querySelector('progress').value = n; if ($('left').textContent !== left()) $('left').textContent = left(); }, 200);
+  const AT = { 'after-closing': 'closed', 'another-file': 'closed', 'waiting-for-the-internet': 'waiting', running: 'running', done: 'done' }[ui.state];
+  if (ui.state === 'another-file') wrong = `This is customers-old.csv, with 3,920 rows. Choose ${FILE}, or begin again with the new file.`;
+  if (AT === 'running' || AT === 'done') from = 2310; if (AT === 'done') n = TOTAL; show(AT ?? 'stopped'); if (AT === 'waiting') clearTimeout(timer);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Number, expiry, security code and name, each in its own labelled field.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings.
@@ -87,7 +87,6 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - phone: Pick a card from the wallet instead of typing it. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - kiosk: No typing: tap or insert the card at the reader, with the amount in large type.
 - tv: A code to scan, and the card form opens on the phone.
-- Equivalent to [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
 
 ## Also consider
 
@@ -96,6 +95,7 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
 - Alternative to [Card form with instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/instalments-with-the-card.md): Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.
+- Alternative to [Pay with several methods](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-with-several-methods.md): Add a gift card, credit or another card, each with its own amount, until nothing is left to pay.
 
 ## Tested by agents, not by people
 

@@ -97,7 +97,7 @@ The share sheet of the system comes first, because it knows the apps and people.
 - [Publish to the web](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
 - [General access selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - Alternative to [Social links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
-- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/publish-a-form.md) in Form and field builders: Link, QR code or website code, when it opens and closes, and what people see now.
+- Alternative to [Page tools (copy link, share, save, print)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/page-tools-row.md) in Parts of an article: Copy link, share, save and print in one quiet row under the title or at the end.
 
 ## Tested by agents, not by people
 

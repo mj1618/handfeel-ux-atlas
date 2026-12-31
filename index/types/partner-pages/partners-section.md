@@ -3,7 +3,7 @@
 
 Partner logos, each with one line on what it does for you, and a call to join below.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home and product pages of firms with two to a dozen partners worth naming

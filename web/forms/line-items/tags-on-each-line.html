@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Department and project on each line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 100dvh; padding-bottom: 0; } .ui-pagehead h1 { font-size: var(--fs-20); line-height: 28px; } .ui-page > .ui-savebar { margin-top: auto; }
+  .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); } .set b { font-weight: 500; margin-right: 4px; }
+  .grid { --cols: 44px minmax(200px, 1fr) 156px 168px 140px 112px; } .grid .ui-cells__row { grid-template-columns: var(--cols); } .grid .ck { place-items: center; } .grid .n { text-align: right; align-content: center; padding: 0 12px; font-variant-numeric: tabular-nums; } .it { align-content: center; padding: 6px 10px; line-height: 20px; } .it small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row.is-on { background: var(--wash-accent); }
+  .cell { position: relative; } .cell .ui-icon { position: absolute; right: 8px; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--text-muted); } .cell select { padding-right: 28px; min-height: 52px; } .cell select.is-none { color: var(--text-muted); } .cell select[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+  .tagb { display: none; } .sums { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px; align-items: start; } .sums > section { grid-column: 2; display: grid; gap: 8px; } .sums .ui-dl { margin: 0; } .sums .is-none { color: var(--bad); }
+  #bar-say.is-bad { color: var(--bad); } #pop { width: 320px; } .pop { display: grid; gap: 14px; } .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; overflow-wrap: anywhere; } html { --bar-bottom: 72px; }
+  @media (max-width: 860px) { .grid .ui-cells__head, .cell { display: none !important; } .grid .ui-cells__row { grid-template-columns: 44px minmax(0, 1fr) auto; } .grid .ui-cells__row > * + * { border-left: 0; } .grid .it { padding: 10px 0 0; } .grid .n { padding: 10px 12px 0; align-content: start; } .tagb { display: block !important; grid-column: 2 / -1; padding: 0 12px 6px 0; } .tagb button { width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; text-decoration: underline var(--line-press); text-underline-offset: 4px; } .tagb button.is-bad { color: var(--bad); } .ck { grid-row: 1 / 3; align-self: start; padding-top: 12px; } .sums { grid-template-columns: minmax(0, 1fr); } .sums > section { grid-column: 1; } .set b { flex-basis: 100%; } .set .ui-btn { min-height: 44px; }
+    .ui-savebar { flex-wrap: wrap; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .ui-savebar > p { flex: 1 1 100%; } .ui-savebar .ui-btn { flex: 1; } html { --bar-bottom: 112px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title">Bill 20418</h1><span class="ui-badge" id="badge">Draft</span></div><p class="ui-pagehead__lead">Alder Office Supply, for quote Q-1187. Say what each line belongs to. Prices before GST.</p></header>
+  <div class="set" id="set" role="group" aria-label="Set several lines"></div>
+  <div class="ui-cells grid" id="grid" role="group" aria-label="Lines on this bill"></div>
+  <div class="sums"><section aria-label="Totals"><div class="ui-spread"><span class="ui-segment" role="group" aria-label="Total by" id="by"><button aria-pressed="true" data-value="d">By department</button><button aria-pressed="false" data-value="p">Project</button><button aria-pressed="false" data-value="l">Place</button></span></div><dl class="ui-dl ui-dl--rows" id="tot"></dl></section></div>
+  <div class="ui-savebar"><p id="bar-say" role="status"></p><button class="ui-btn" id="save">Save as draft</button><button class="ui-btn ui-btn--primary" id="post">Post bill</button></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="ph"><form class="pop" id="pf" novalidate><h2 id="ph"></h2><div id="pc" class="ui-row ui-row--wrap" hidden></div>
+  <div class="ui-field"><label class="ui-label" for="pd">Department</label><span class="ui-select"><select id="pd"></select></span></div><div class="ui-field"><label class="ui-label" for="pp">Project</label><span class="ui-select"><select id="pp"></select></span></div><div class="ui-field"><label class="ui-label" for="pl">Place</label><span class="ui-select"><select id="pl"></select></span></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"><span>Save as a combination</span></label><div class="ui-field" id="kn" hidden><label class="ui-label" for="kname">Name of the combination</label><input class="ui-input" id="kname" maxlength="32" aria-describedby="kne"><p class="ui-error" id="kne" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <button class="ui-btn ui-btn--primary" id="papply">Set</button></form></div>
+<script>
+const $id = (n) => document.getElementById(n), $$ = (s) => [...document.querySelectorAll(s)], e_ = ui.escape;
+// item | how many | amount in cents
+const RAW = [['Standing desk, 140 cm', '12 at 540.00', 648000], ['Office chair, black', '12 at 285.00, less 10%', 307800], ['Monitor, 27 inch', '12 at 329.00', 394800], ['Monitor arm', '12 at 89.50', 107400], ['Printer paper, A4', '6 boxes at 34.90', 20940], ['Assembly on site', '8 hours at 75.00', 60000], ['Coffee beans, 1 kg', '4 at 32.00', 12800]];
+const OPT = { d: ['Operations', 'Sales', 'Support', 'Marketing', 'Finance', 'People'], p: ['Office move', 'Support hub', 'Showroom refresh', 'New website'], l: ['Fitzroy', 'Brunswick', 'Geelong'] }, NAME = { d: 'Department', p: 'Project', l: 'Place' }, EMPTY = { d: 'Choose', p: 'No project', l: 'No place' };
+const HOME = { 'Office move': ['Operations', 'Fitzroy'], 'Support hub': ['Support', 'Geelong'], 'Showroom refresh': ['Sales', 'Brunswick'] }, OVER = 'New website';
+let lines, sets, by, tried, posted, target = null;
+const cash = (c) => ui.money(c / 100, ''), pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, ticked = () => lines.filter((l) => l.on), none = () => lines.filter((l) => !l.d);
+const opts = (k, v, z = EMPTY[k]) => `<option value="">${z}</option>${OPT[k].map((o) => `<option ${o === v ? 'selected' : ''} ${o === OVER && v !== OVER ? 'disabled' : ''} value="${o}">${o}${o === OVER ? ' (ended 30 Nov)' : ''}</option>`).join('')}`;
+const aim = () => { const t = ticked(); return t.length ? [t, `Set ${pl(t.length, 'ticked line')} to`] : none().length && none().length < lines.length ? [none(), `Set ${none().length === 1 ? 'the line' : `the ${none().length} lines`} without a department to`] : [lines, `Set all ${lines.length} lines to`]; };
+const textOf = (l) => [l.d, l.p, l.l].filter(Boolean).join(', ');
+function draw() {
+  const all = lines.every((l) => l.on);
+  $id('grid').innerHTML = `<div class="ui-cells__row ui-cells__head"><span class="ck" style="padding:0"><input class="ui-check" type="checkbox" id="all" aria-label="Tick all lines" ${all ? 'checked' : ''}></span><span>Item</span>${Object.values(NAME).map((n) => `<span>${n}</span>`).join('')}<span class="n">Amount</span></div>${lines.map((l, i) => `<div class="ui-cells__row row ${l.on ? 'is-on' : ''}" data-i="${i}"><div class="ck"><input class="ui-check" type="checkbox" data-t="${i}" aria-label="Tick ${e_(l.n)}" ${l.on ? 'checked' : ''}></div><div class="it"><span>${e_(l.n)}</span><small>${l.q}</small></div>${Object.keys(NAME).map((k) => `<div class="cell"><select class="ui-cell ${l[k] ? '' : 'is-none'}" data-k="${k}" data-l="${i}" aria-label="${NAME[k]} for ${e_(l.n)}" ${k === 'd' && tried && !l.d ? 'aria-invalid="true"' : ''} ${posted ? 'disabled' : ''}>${opts(k, l[k])}</select>${ui.icon('chevron-down', 'sm')}</div>`).join('')}<div class="n">${cash(l.a)}</div><div class="tagb" style="display:none"><button type="button" data-tag="${i}" class="${tried && !l.d ? 'is-bad' : ''}" aria-label="Tags for ${e_(l.n)}: ${e_(textOf(l) || 'none')}">${e_(l.d ? textOf(l) : l.p || l.l ? `${textOf(l)}, no department` : 'Choose department and project')}</button></div></div>`).join('')}`;
+  $id('all').indeterminate = !all && ticked().length > 0; extra();
+}
+function extra() {
+  const [, t] = aim(); $id('set').hidden = posted; $id('set').innerHTML = `<b>${t}</b>${sets.map((s, i) => `<button class="ui-btn ui-btn--sm" data-set="${i}" title="${e_(textOf(s))}">${e_(s.n)}</button>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-hand aria-haspopup="dialog">Choose by hand</button>`;
+  const m = {}; lines.forEach((l) => { m[l[by]] = (m[l[by]] ?? 0) + l.a; }); const r = Object.entries(m).sort((a, b) => !a[0] - !b[0] || b[1] - a[1]);
+  $id('tot').innerHTML = `${r.map(([k, v]) => `<div class="${!k && by === 'd' ? 'is-none' : ''}"><dt>${k || (by === 'd' ? 'No department yet' : EMPTY[by])}</dt><dd class="ui-num">${cash(v)}</dd></div>`).join('')}<div><dt><b>Total before GST</b></dt><dd class="ui-num"><b>${cash(lines.reduce((s, l) => s + l.a, 0))}</b></dd></div>`;
+  $id('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); const n = none().length, s = $id('bar-say'); s.classList.toggle('is-bad', tried && n > 0); s.textContent = posted ? 'Posted. Each department sees its own lines' : n ? `${pl(n, 'line')} still ${n === 1 ? 'needs' : 'need'} a department` : 'Every line has a department'; $id('badge').textContent = posted ? 'Posted' : 'Draft'; $id('save').hidden = $id('post').hidden = posted;
+}
+/** A project brings its department and place along, but never over something chosen */
+const project = (l, p) => { l.p = p; const h = HOME[p]; if (!h) return []; const did = []; if (!l.d) { l.d = h[0]; did.push(h[0]); } if (!l.l) { l.l = h[1]; did.push(h[1]); } return did; };
+const undoable = (say, was) => ui.toast(say, { ms: 10000, action: 'Undo', onAction() { lines = was; draw(); } });
+const apply = (list, s) => { const was = structuredClone(lines), n = list.length, one = list[0].n; list.forEach((l) => { l.d = s.d; l.p = s.p; l.l = s.l; l.on = false; }); draw(); undoable(`${n === 1 ? one : pl(n, 'line')} set to ${s.n || textOf(s)}`, was); };
+document.addEventListener('change', (e) => { const t = e.target, d = t.dataset;
+  if (d.k) { const l = lines[+d.l], did = d.k === 'p' ? project(l, t.value) : ((l[d.k] = t.value), []); draw(); document.querySelector(`[data-k="${d.k}"][data-l="${d.l}"]`).focus(); if (did.length) ui.say(`${did.join(' and ')} filled in from the project`); }
+  if (d.t) { lines[+d.t].on = t.checked; draw(); document.querySelector(`[data-t="${d.t}"]`).focus(); } if (t.id === 'all') { lines.forEach((l) => { l.on = t.checked; }); draw(); $id('all').focus(); }
+  if (t.id === 'keep') { $id('kn').hidden = !t.checked; if (t.checked) $id('kname').focus(); } if (t.id === 'pp') { const h = HOME[t.value]; if (h) { if (!$id('pd').value) $id('pd').value = h[0]; if (!$id('pl').value) $id('pl').value = h[1]; } } });
+const byHand = (list, title, from, el) => { target = list; $id('ph').textContent = title; const o = from ?? { d: '', p: '', l: '' }; $id('pd').innerHTML = opts('d', o.d); $id('pp').innerHTML = opts('p', o.p); $id('pl').innerHTML = opts('l', o.l); $id('keep').checked = false; $id('kn').hidden = $id('kne').hidden = true; $id('kname').value = ''; $id('pc').hidden = !from; $id('pc').innerHTML = from ? sets.map((s, i) => `<button class="ui-btn ui-btn--sm" type="button" data-use="${i}">${e_(s.n)}</button>`).join('') : ''; ui.show($id('pop'), el, { align: 'start' }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.set) { apply(aim()[0], sets[+d.set]); document.querySelector(`[data-set="${d.set}"]`).focus(); } if ('hand' in d) { const [l, t] = aim(); byHand(l, t, null, b); } if (d.tag && !posted) { const l = lines[+d.tag]; byHand([l], l.n, l, b); }
+  if (d.use) { const s = sets[+d.use]; [$id('pd').value, $id('pp').value, $id('pl').value] = [s.d, s.p, s.l]; } });
+$id('pf').addEventListener('submit', (e) => { e.preventDefault(); const s = { d: $id('pd').value, p: $id('pp').value, l: $id('pl').value, n: '' }; if ($id('keep').checked) { const n = $id('kname').value.trim(), t = !n ? 'Give it a name, such as Team lunch' : sets.some((x) => x.n.toLowerCase() === n.toLowerCase()) ? 'There is one with this name already' : ''; $id('kne').hidden = !t; $id('kne').querySelector('span').textContent = t; if (t) return $id('kname').focus(); s.n = n; sets.push({ ...s }); } const i = lines.indexOf(target[0]), one = target.length === 1; ui.hide($id('pop')); apply(target, s); (one && $$(`[data-tag="${i}"]`).find((x) => x.getClientRects().length) || document.querySelector('[data-hand]')).focus(); });
+$id('by').addEventListener('ui:change', (e) => { by = e.detail.value; extra(); });
+$id('save').addEventListener('click', () => ui.toast('Saved as a draft', { kind: 'good' }));
+$id('post').addEventListener('click', () => { const i = lines.findIndex((l) => !l.d); if (i >= 0) { tried = true; draw(); const el = $$(`[data-l="${i}"][data-k="d"], [data-tag="${i}"]`).find((x) => x.getClientRects().length); el.focus(); return; } posted = true; draw(); ui.toast('Bill 20418 is posted', { kind: 'good', action: 'Undo', onAction() { posted = false; draw(); } }); });
+function go(s) {
+  const M = ['Operations', 'Office move', 'Fitzroy'], H = ['Support', 'Support hub', 'Geelong'], Z = ['', '', ''], T = s === 'nothing-set' ? RAW.map(() => Z) : [M, M, H, H, Z, s === 'all-set' ? M : Z, s === 'all-set' ? ['People', '', 'Fitzroy'] : Z]; if (s === 'all-set') T[4] = ['Operations', '', 'Fitzroy'];
+  lines = RAW.map(([n, q, a], i) => ({ n, q, a, d: T[i][0], p: T[i][1], l: T[i][2], on: s === 'lines-ticked' && i < 3 })); sets = [{ n: 'Office move', d: M[0], p: M[1], l: M[2] }, { n: 'Support hub', d: H[0], p: H[1], l: H[2] }, { n: 'Running costs, Fitzroy', d: 'Operations', p: '', l: 'Fitzroy' }]; by = 'd'; tried = s === 'department-missing'; posted = false; ui.hide($id('pop')); draw();
+  if (s === 'by-hand') setTimeout(() => document.querySelector('[data-hand]').click(), 60);
+}
+let booted = false; document.addEventListener('ui:state', () => { if (booted) go(ui.state); }); addEventListener('load', () => { booted = true; go(ui.state); });
+</script>
+</body>
+</html>

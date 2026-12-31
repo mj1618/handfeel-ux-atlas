@@ -87,7 +87,7 @@ This is the main form. The photo fills the width at the top, the send button sta
 
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - Alternative to [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - Alternative to [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 

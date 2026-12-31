@@ -3,7 +3,7 @@
 
 Mark a word or sentence and see what it means beside it; the page stays as it is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readers who know the language fairly well, and pages with a few foreign words.

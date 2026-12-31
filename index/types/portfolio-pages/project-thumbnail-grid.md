@@ -90,7 +90,7 @@ The first tile across the full width, the others in two columns. The filters are
 - [Project matcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
 - [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
 - [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
+- Alternative to [Photo-led site, book from a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
 - Alternative to [Before and after gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
 - Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/full-screen-slideshow-portfolio.md): One project fills the window; go on with arrows, keys or a swipe.
 

@@ -163,7 +163,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | App footer `app-footer` | section | 38 | reviewed | `footers` | 1 of 3 | Version, legal links and help at the end of an app's pages |
 | Choose who you are `audience-navigation` | component | 38 | mapped |  | 1 of 3 | Leads each group of people to its own part |
 | Home screen made of doors `hub-screen` | screen | 38 | reviewed | `phone-navigation` | 1 of 3 | The first screen is a grid or list of separate parts; you return to it |
-| Page tools `page-tools` | component | 38 | mapped |  | 1 of 3 | Print, share, copy the link or save this page |
+| Page tools `page-tools` | component | 38 | reviewed | `article-parts` `share-dialogs` | 2 of 4 | Print, share, copy the link or save this page |
 | You are looking at a preview `preview-bar` | section | 38 | built | `draft-previews` | 1 of 4 | Tells you this is a draft or preview, and offers edit, share and publish |
 | Quick settings `quick-settings` | screen | 38 | reviewed | `settings-pages-on-home` | 0 of 3 | Switches and sliders for the usual settings |
 | Return to what you left `return-to-draft` | component | 38 | reviewed | `wayfinding` | 1 of 3 | Takes you back to a half-done form after a side trip |
@@ -173,7 +173,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Cover over a part while it works `blocked-area` | component | 36 | built | `locked-features` | 2 of 2 | Stops presses in one part until it is ready |
 | Add to home screen prompt `install-prompt` | component | 36 | built | `app-listings` | 4 of 11 | Offers to put a website on the phone or computer like an app |
 | Menu items you cannot open `locked-nav-item` | element | 36 | built | `locked-features` | 2 of 4 | Shows, hides or explains places outside your plan or role |
-| Magazine layout `magazine` | layout | 36 | reviewed | `blog-index-pages` | 0 of 3 | One large story with smaller ones around it |
+| Magazine layout `magazine` | layout | 36 | built | `blog-index-pages` | 0 of 3 | One large story with smaller ones around it |
 | Speed dial `speed-dial` | component | 36 | built | `phone-main-actions` | 1 of 7 | A floating button that opens a few named actions |
 | Number on an app icon `icon-badge` | element | 35 | built | `count-badges` | 1 of 5 | Shows on the icon that something waits in the app |
 | Back and forward `back-forward` | element | 34 | built | `back-and-history` | 3 of 3 | Goes to where you were before, inside one app |
@@ -188,7 +188,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Shortcuts on an app icon `app-shortcuts` | component | 32 | mapped |  | 0 of 3 | Hold an icon for its usual actions |
 | Browser inside an app `browser-style-bar` | component | 32 | mapped |  | 0 of 3 | Opens a web page without leaving the app, with address and close |
 | History page `history-page` | page | 32 | built | `back-and-history` | 3 of 3 | What you opened, by day, with search and removal |
-| Tab stuck to the page edge `side-tab-handle` | component | 32 | mapped |  | 0 of 3 | A small handle at the side that opens feedback, chat or filters |
+| Tab stuck to the page edge `side-tab-handle` | component | 32 | built | `quick-contact-marks` | 1 of 3 | A small handle at the side that opens feedback, chat or filters |
 | Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 5 | Lists the steps of a long real-life process and links to each page |
 | Embedded page in a frame `embedded-page` | layout | 30 | mapped |  | 0 of 3 | Shows another app or page inside yours, with its own size and scroll |
 | Find a command in the menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |

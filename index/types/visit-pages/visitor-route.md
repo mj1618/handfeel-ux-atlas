@@ -3,7 +3,7 @@
 
 Say how much time you have and get a numbered route on the floor plan.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large museums, zoos, gardens, castles, trade fairs and open days
@@ -78,4 +78,5 @@ Plan above the list, not sticky. Time choice over the full width. Room names on 
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md): Hours, price and address on top, then every question people ask, each with a short answer.
 - [Route planner with stops](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
 - [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
+- Alternative to [Start from what you want to see](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/start-from-what-you-want-to-see.md): Pick works and shows. The page adds up rooms, time and ticket, and says if they are on show.
 - Alternative to [Access guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/access-guide.md): Pick what matters to you, such as a wheelchair or quiet, and see only those facts.

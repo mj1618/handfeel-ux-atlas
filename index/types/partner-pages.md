@@ -4,7 +4,7 @@
 Show what each kind of partner gets and how to become one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: partner pages, partner programme page, become a partner, reseller page, affiliate page, our partners, partners section, partners list, supported by logos, sponsors section, sponsor logos, gold and silver sponsors, sponsor wall, sponsorship page, referral landing page, refer a friend landing, invited by a friend page, invite page.
+9 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: partner pages, partner programme page, become a partner, reseller page, affiliate page, our partners, partners section, partners list, supported by logos, sponsors section, sponsor logos, gold and silver sponsors, sponsor wall, sponsorship page, referral landing page, refer a friend landing, invited by a friend page, invite page, affiliate programme page, affiliate program, ambassador page, creator programme page, commission calculator, earnings calculator, earn by referring.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sponsors ask “what do I get?”, and there are single things to sell: **Sponsor a slot** (`sponsor-a-slot`). They choose one thing, see their name on it and hold it for three days.
 - If an existing customer sends a personal link: **Invited by a friend page** (`invited-by-a-friend-page`). The friend is the reason to trust you, so she comes first, and her gift stays in sight.
 - If the code goes round in groups, posts or on paper: **Referral offer page** (`referral-offer-page`). The reader may not know the sender. What it saves, until when, and the conditions decide.
+- If people with an audience should send you customers for a share: **What you would earn (affiliate programme)** (`what-you-would-earn`). They ask one thing first: is it worth it? The sum follows their own numbers, with the pay dates and what does not count below.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Partner programme page | Firms that may join | What you get, what we ask | A short application | Levels and shares | Any | Labels above three columns |
 | Sponsors by level | Guests and sponsors | Large and small logos | Sponsor’s site, or prices | Logos in one colour | Three sponsors | Centred, smaller steps |
 | Invited by a friend page | Friend of a customer | The friend’s name | Sign-up with the gift | Links that run out | One friend | Friend, gift, then the rest |
+| What you would earn (affiliate programme) | People with an audience | What they would earn a month | A link at once | Share, average rate, pay dates | Any | Sum above the slider |
 | Sponsors list with what each pays for | Guests, members, press | Who pays for what | Sponsor’s site | One sentence per firm | One sponsor | Name above the sentence |
 | Partner application with a check first | A firm that wants in | Two questions | An answer, then details | Somebody who calls in time | Many applications | Questions fill the screen |
 | Referral offer page | Anybody with a code | The offer and its price | Email, with the code kept | Codes and conditions | Many codes | Plans in rows |
@@ -53,22 +55,27 @@ Sponsor logos in rows by level: the more a firm gave, the larger its logo. Best 
 The friend’s name and words first, her gift beside them, and it stays in sight until you are in. Best for: Personal links from one customer to one friend. Avoid when: The code is shared with strangers, or you may not show the customer’s name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/invited-by-a-friend-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/invited-by-a-friend-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/invited-by-a-friend-page.html)
 
-### 5. Sponsors list with what each pays for (`sponsors-list`)
+### 5. What you would earn (affiliate programme) (`what-you-would-earn`)
+
+A slider for the people you send, the monthly sum it brings, when it is paid, and your link. Best for: Affiliate and ambassador programmes for writers, podcasters, trainers and consultants. Avoid when: Partners sell or install for you: they need levels, training and a contact, not a slider.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/what-you-would-earn.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/what-you-would-earn.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/what-you-would-earn-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/what-you-would-earn.html)
+
+### 6. Sponsors list with what each pays for (`sponsors-list`)
 
 A sentence for each sponsor: what it pays for, who it is, and a link. Best for: Clubs, charities, conferences and open projects that want to be open about money. Avoid when: Sponsors paid for being seen large.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsors-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsors-list.html)
 
-### 6. Partner application with a check first (`partner-application-page`)
+### 7. Partner application with a check first (`partner-application-page`)
 
 Two questions say at once whether it fits and at which level. Only then come the details. Best for: Programmes with conditions, where many ask and some must be turned down. Avoid when: Everybody may join: three fields are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/partner-application-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/partner-application-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/partner-application-page.html)
 
-### 7. Referral offer page (`referral-offer-page`)
+### 8. Referral offer page (`referral-offer-page`)
 
 The offer in large letters, what you pay and when, and the friend’s code already in the price. Best for: Codes shared in groups, posts, newsletters and on paper. Avoid when: One customer invites one friend by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/referral-offer-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/referral-offer-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/referral-offer-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/referral-offer-page.html)
 
-### 8. Sponsor a slot (`sponsor-a-slot`)
+### 9. Sponsor a slot (`sponsor-a-slot`)
 
 Choose one thing, such as the coffee or a newsletter date, and see your name on it. Best for: Events, newsletters, podcasts and clubs with single things or dates to sell. Avoid when: You sell only two or three fixed packages.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsor-a-slot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/previews/sponsor-a-slot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/partner-pages/sponsor-a-slot.html)

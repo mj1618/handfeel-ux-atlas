@@ -283,7 +283,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Age or licence check when buying `restricted-item-check` | flow | 33 | built | `identity-checks` | 1 of 4 | Stops or proves a buyer for alcohol, knives or medicine |
 | Ride in progress screen `ride-in-progress` | screen | 33 | built | `flight-and-ride-status` | 3 of 4 | Who comes, plate, where you are, share and help |
 | Send a parcel `send-parcel` | flow | 33 | built | `sending-parcels` | 4 of 4 | Size, address, label and where to bring it |
-| Cinema showtimes `showtimes` | section | 33 | mapped |  | 0 of 4 | Films and times by day and cinema |
+| Cinema showtimes `showtimes` | section | 33 | built | `timetables` | 1 of 4 | Films and times by day and cinema |
 | Walk-in waitlist place `walk-in-waitlist-place` | component | 33 | reviewed | `local-business-pages` | 1 of 3 | Your place in line and when to come back |
 | Nutrition facts label `nutrition-label` | component | 32 | built | `ingredients-and-nutrition` | 4 of 10 | Energy, sugar, salt and the rest per portion |
 | Several shipments at checkout `split-shipping-at-checkout` | component | 32 | mapped |  | 0 of 2 | Shows that one order comes in parts and lets the buyer choose delivery for each |

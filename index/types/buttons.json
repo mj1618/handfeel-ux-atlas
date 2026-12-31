@@ -4,7 +4,7 @@
  "section": "foundations-elements",
  "usefulness": 100,
  "job": "Let someone press to do something, and see that it worked.",
- "summary": "Standard buttons in all forms and states, then loading, close, group, split, disabled with reason, toggle, two-press.",
+ "summary": "Standard buttons in all forms and states, then loading, close, group, split, disabled, toggle, two-press and timed.",
  "aka": [
   "action button",
   "call to action",
@@ -39,7 +39,14 @@
   "close button",
   "close icon",
   "dismiss button",
-  "x button"
+  "x button",
+  "countdown button",
+  "timed button",
+  "autoplay next",
+  "next episode button",
+  "auto-advance button",
+  "accept order countdown",
+  "auto-confirm"
  ],
  "tags": [
   "action",
@@ -49,7 +56,9 @@
   "disabled",
   "destructive",
   "group",
-  "close"
+  "close",
+  "timer",
+  "countdown"
  ],
  "decide": [
   {
@@ -91,6 +100,11 @@
    "if": "A small delete, repeated down a list, that cannot be undone",
    "use": "press-again-to-confirm",
    "because": "Faster than a dialog for each row. If it can be undone, do it at once and offer Undo."
+  },
+  {
+   "if": "Nearly everybody takes the same small next step, and it can be taken back",
+   "use": "acts-when-time-is-up",
+   "because": "Doing nothing means yes. Never use it to pay, send or delete."
   }
  ],
  "compare": {
@@ -157,6 +171,13 @@
     "On the thing, or a message",
     "One strip, any width",
     "Even widths, rest in a sheet"
+   ],
+   "acts-when-time-is-up": [
+    "0, or 1 to be quicker",
+    "Goes back with one press",
+    "On the page, with Back",
+    "Button and a way to stop",
+    "Same, stop always in view"
    ]
   }
  },
@@ -184,7 +205,8 @@
   "A finished button in the same grey as a disabled one. It looks as if nothing happened.",
   "An icon alone that nobody knows, or without a name for screen readers.",
   "A cross that may mean close, cancel or delete. Ask when something would be lost, or write the word.",
-  "Joined buttons for a choice that stays on. That is a segmented control."
+  "Joined buttons for a choice that stays on. That is a segmented control.",
+  "A button that runs by itself and cannot be stopped, or starts to count again after somebody stopped it."
  ],
  "usedIn": [
   "page-headers",
@@ -200,7 +222,8 @@
   "confirmations",
   "toasts",
   "form-validation",
-  "segmented-controls"
+  "segmented-controls",
+  "countdowns"
  ],
  "sources": [
   {
@@ -345,6 +368,30 @@
    "publisher": "W3C",
    "howUsed": "24 by 24 px as the least for a press area, 44 by 44 as the better size.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Button Timed",
+   "url": "https://github.com/uber/baseweb/blob/main/documentation-site/pages/components/button-timed.mdx",
+   "publisher": "Uber Base Web",
+   "howUsed": "A button that acts after a few seconds, to be used sparingly and for decisions that are not critical.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Autoplay videos",
+   "url": "https://support.google.com/youtube/answer/6327615",
+   "publisher": "YouTube Help",
+   "howUsed": "Shows what plays next, a switch to turn it off, and a stop after a long time without anybody pressing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understanding Timing Adjustable",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+   "publisher": "W3C WAI",
+   "howUsed": "People must be able to turn off, change or extend a time limit.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1337,6 +1384,132 @@
     432
    ],
    "previewPhone": "web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg"
+  },
+  {
+   "id": "acts-when-time-is-up",
+   "name": "Button that acts by itself",
+   "usefulness": 38,
+   "idea": "The button fills up and runs when its time is over, unless you stop it or press earlier.",
+   "bestFor": "The next part of a course, film or queue, and other small steps that nearly everybody takes",
+   "avoidWhen": "It pays, sends, deletes or agrees to something. Those need a press",
+   "tradeoffs": {
+    "gains": [
+     "No press for what most people want",
+     "The time left is on the button itself",
+     "One press stops it for good"
+    ],
+    "costs": [
+     "Things happen that nobody asked for",
+     "It hurries slow readers",
+     "Needs a pause, a stop and a way back"
+    ]
+   },
+   "seenIn": [
+    "YouTube (Autoplay: shows what is next, then plays it; can be switched off)",
+    "Uber Base Web (Button Timed, for offers and small confirmations, to be used sparingly)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What comes next, in words, above the button: title and length",
+     "Button: the action and the seconds left. It fills from the left",
+     "Beside it an ordinary button that stops the clock: Stay here",
+     "A line below: how to pause",
+     "After it ran: a button back to where you were"
+    ],
+    "flow": [
+     "Something ends, and the button starts to fill: 10 seconds",
+     "Do nothing: at 0 the next one starts, and the line says that it started by itself",
+     "Press the button: it starts at once",
+     "Point at the card, or move the focus into it with the keyboard: the clock stands still and shows a pause sign. Leave: it goes on from there",
+     "Press Stay here or Escape: the clock is gone, the button stays as an ordinary one",
+     "Press Back: you are where you were, and nothing counts down again"
+    ],
+    "behaviour": [
+     "5 to 10 seconds for a next part. Longer when there is more to read",
+     "It counts only what the person can see: it waits while the tab is hidden or a dialog is open",
+     "Once stopped, it never starts again by itself on this page",
+     "A setting switches it off everywhere, and it is remembered",
+     "After three in a row without a press, stop and ask if anybody is there",
+     "The other way round, for an offer that runs out: when doing nothing means no, the button does not fill up. It says the seconds left, and the line says what happens then: It goes to the shop in Brunswick",
+     "The server decides when the time is over, not the clock on the screen"
+    ],
+    "states": [
+     "Counting: seconds, filling",
+     "Paused: pause sign, the fill stands still",
+     "Ran: what started, and Back",
+     "Stopped: filled like any main button, no number",
+     "Time is up for an offer: what happened to it"
+    ],
+    "keyboard": [
+     "Enter or Space: run now",
+     "Escape: stop",
+     "Focus in the card: pauses"
+    ],
+    "phone": "Both buttons share one row at the bottom of the card. There is no pointer to pause it, so Stay here is always in view and 44 px high.",
+    "a11y": [
+     "The name of the button is the action without the number, which would be read out every second",
+     "Its description says that it runs by itself and in how many seconds",
+     "People can stop it, as WCAG 2.2.1 asks for every time limit",
+     "The words are readable on the filled and on the empty part"
+    ],
+    "copy": [
+     "“Play next 6” and “Stay here”, not OK and Cancel",
+     "“Started by itself.”",
+     "“Not answered in time? It goes to the shop in Brunswick.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same card at the end of the film, with Stay here in thumb reach"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "A card in the corner over the credits. The focus stands on Play next, Back stops it"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The ring round the button empties. Turning the crown stops it"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Only while parked, or by voice: “Next part in five seconds. Say stop.”"
+    }
+   ],
+   "alternatives": [
+    "ranked-actions",
+    "reports-its-own-progress",
+    "countdowns/cooldown-button",
+    "countdowns/time-left-ring",
+    "toasts/toast-with-undo",
+    "confirmations/wait-then-gone",
+    "video-pages/player-with-up-next-list"
+   ],
+   "states": [
+    "default",
+    "stopped",
+    "time-is-up"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "any",
+    "content",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/foundations-elements/buttons/acts-when-time-is-up.html",
+   "preview": "web/foundations-elements/buttons/previews/acts-when-time-is-up.jpg",
+   "previewSize": [
+    928,
+    526
+   ],
+   "previewPhone": "web/foundations-elements/buttons/previews/acts-when-time-is-up-phone.jpg"
   }
  ],
  "created": "2026-12-28",

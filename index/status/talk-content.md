@@ -115,7 +115,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Post composer `post-composer` | component | 48 | built | `post-composers` | 4 of 4 | Write and publish a post with pictures, link or poll |
 | Post with its replies `post-page` | page | 48 | reviewed | `discussion-pages` | 2 of 2 | One post on its own with the talk below |
 | Report content `report-content` | flow | 48 | built | `content-moderation` | 2 of 4 | Tell the team about a harmful post or person |
-| Save as PDF `save-as-pdf` | component | 48 | reviewed | `printed-documents` | 0 of 3 | Get a page or record as a file to keep |
+| Save as PDF `save-as-pdf` | component | 48 | built | `printed-documents` | 0 of 3 | Get a page or record as a file to keep |
 | Spelling and grammar check `spelling-grammar-check` | component | 48 | reviewed | `writing-help` `versions-suggestions` | 2 of 2 | See mistakes and accept better wording |
 | Author box `author-box` | component | 47 | built | `article-parts` | 1 of 1 | A few lines about the writer after the text |
 | Block and mute `block-mute` | component | 47 | built | `content-moderation` | 1 of 3 | Stop seeing or hearing from someone |
@@ -147,7 +147,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Email template builder `email-template-builder` | screen | 46 | built | `message-templates` `campaigns` | 2 of 2 | Blocks, merge fields and phone view |
 | Embed and install code `embed-code` | component | 46 | reviewed | `share-dialogs` | 1 of 6 | Copy code that puts our thing on another site |
 | Embedded content `embed-media` | component | 46 | built | `text-editors` | 1 of 11 | Show a video, map or page from elsewhere |
-| Featured posts `featured-posts` | section | 46 | reviewed | `blog-index-pages` | 0 of 4 | Lift a few articles above the rest |
+| Featured posts `featured-posts` | section | 46 | built | `blog-index-pages` | 0 of 4 | Lift a few articles above the rest |
 | Survey or review request email `feedback-request-email` | page | 46 | reviewed | `ratings` | 1 of 1 | Ask for an opinion after the event |
 | File details panel `file-details` | component | 46 | reviewed | `file-viewers` | 1 of 2 | Size, owner, sharing and history of one file |
 | Find and replace `find-and-replace` | component | 46 | reviewed | `search-boxes` | 1 of 5 | Find words in a text and change some or all |
@@ -311,7 +311,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Call history `call-history` | page | 36 | built | `call-recordings` | 3 of 3 | See missed and past calls and call back |
 | Community rules and join questions `community-guidelines` | flow | 36 | built | `support-and-safety-pages` | 3 of 3 | Agree to the rules before joining or posting |
 | Messages from the contact form `contact-form-inbox` | page | 36 | built | `form-responses` | 1 of 1 | Read and answer what visitors sent from the site |
-| File request link `file-request-link` | flow | 36 | mapped |  | 0 of 3 | Let someone without an account send you files |
+| File request link `file-request-link` | flow | 36 | built | `uploads` | 1 of 3 | Let someone without an account send you files |
 | File sync marks `file-sync-status` | element | 36 | built | `sync-presence` | 0 of 0 | Show what is on this device, in the cloud or waiting |
 | Link to a heading `heading-anchor-link` | element | 36 | built | `text-marks` | 2 of 5 | Copy the address of one part of a page |
 | Location in a message `location-message` | component | 36 | mapped |  | 0 of 2 | Send where you are, once or live |
@@ -332,17 +332,17 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | People in the call `call-participants` | component | 35 | mapped |  | 0 of 2 | Who is here, who is muted, and add others |
 | Correction note `correction-note` | component | 35 | reviewed | `change-history` | 1 of 3 | Say openly what was wrong and is now fixed |
 | Duplicate finder `duplicate-finder` | screen | 35 | built | `duplicate-files` | 2 of 2 | Find copies and keep the best one |
-| Test a mail before sending `email-test-send` | component | 35 | mapped |  | 2 of 5 | See it in several mailboxes and send one to yourself |
-| Topic page `event-topic-page` | page | 35 | mapped |  | 0 of 1 | Everything on one running subject |
+| Test a mail before sending `email-test-send` | component | 35 | built | `campaigns` `message-templates` | 3 of 6 | See it in several mailboxes and send one to yourself |
+| Topic page `event-topic-page` | page | 35 | built | `blog-index-pages` | 1 of 1 | Everything on one running subject |
 | Same name conflict `file-conflict` | component | 35 | built | `duplicate-files` | 3 of 7 | Two files with one name: keep both, replace or skip |
 | Find friends `find-friends` | flow | 35 | built | `add-friends` | 4 of 6 | Find people you know who already use it |
 | Friend requests `friend-requests` | component | 35 | built | `add-friends` | 3 of 3 | Ask to connect and answer requests |
 | Live class `live-class` | screen | 35 | reviewed | `lesson-pages` | 1 of 1 | Teach online with screen, people and questions |
 | Now playing screen `now-playing` | screen | 35 | built | `music-podcast-players` | 2 of 4 | The song in full with cover and controls |
-| Arrange PDF pages `pdf-page-organiser` | screen | 35 | mapped |  | 0 of 2 | Move, turn, delete, join and split pages |
+| Arrange PDF pages `pdf-page-organiser` | screen | 35 | built | `file-viewers` | 1 of 3 | Move, turn, delete, join and split pages |
 | Podcast episode page `podcast-episode` | page | 35 | reviewed | `video-pages` | 1 of 1 | One episode with notes and words |
 | Film, book or series page `profile-of-a-work` | page | 35 | reviewed | `video-pages` | 1 of 3 | What it is about, who is in it, where to get it |
-| Reusable content block `reusable-content` | component | 35 | mapped |  | 0 of 2 | Change it once, and it changes everywhere |
+| Reusable content block `reusable-content` | component | 35 | built | `page-builders` | 1 of 2 | Change it once, and it changes everywhere |
 | Ad slot and sponsored label `sponsored-label` | element | 35 | built | `advert-slots` | 1 of 7 | Show paid content honestly, without the page jumping |
 | Sticky note board `sticky-note-board` | component | 35 | built | `kanban` | 0 of 3 | Notes you stick, move and peel off |
 | Changed terms e-mail `terms-change-email` | page | 35 | built | `policy-pages` | 0 of 0 | Say what changes, from when, and the choice |
@@ -352,17 +352,17 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Embedded document from cloud `embedded-document-from-cloud` | component | 34 | built | `text-editors` | 1 of 1 | A shared document in the page |
 | Flashcards `flashcards` | component | 34 | reviewed | `quizzes` `study-tape-recall` | 1 of 3 | Recall, turn, and see it again when due |
 | Marking workspace `grading-workspace` | screen | 34 | built | `education-screen` | 4 of 6 | Read work, give points and comments, go on |
-| Outliner `outliner` | screen | 34 | mapped |  | 0 of 4 | Write in short lines under lines, fold them, move them with all below |
+| Outliner `outliner` | screen | 34 | built | `notes-apps` | 1 of 4 | Write in short lines under lines, fold them, move them with all below |
 | Replace a file and keep its page `replace-media-keep-page` | flow | 34 | built | `duplicate-files` | 2 of 4 | Swaps the picture or file while address, comments and counts stay |
 | Shareable picture of a result `share-image-maker` | component | 34 | mapped |  | 0 of 3 | Turn a result or quote into a picture worth posting |
-| Show formatting marks `show-formatting-marks` | element | 34 | mapped |  | 0 of 2 | Make spaces, tabs and paragraph ends visible while editing |
-| Special character picker `special-character-picker` | screen | 34 | mapped |  | 0 of 3 | Find and insert letters and signs the keyboard lacks |
+| Show formatting marks `show-formatting-marks` | element | 34 | built | `text-editors` | 1 of 2 | Make spaces, tabs and paragraph ends visible while editing |
+| Special character picker `special-character-picker` | screen | 34 | built | `emoji-icon-pickers` | 1 of 3 | Find and insert letters and signs the keyboard lacks |
 | Stories row `stories-row` | component | 34 | built | `stories` | 1 of 3 | Round faces that open short stories |
 | Translation manager `translation-manager` | page | 34 | built | `page-builders` | 1 of 1 | Texts of a site side by side per language |
 | Video review with comments `video-comments-review` | screen | 34 | reviewed | `video-pages` | 1 of 3 | Give feedback on a cut at the exact frame |
 | Voice search `voice-search` | component | 34 | reviewed | `search-boxes-on-home` | 0 of 1 | Say what you are looking for |
-| Video background and effects `call-effects` | component | 33 | mapped |  | 0 of 3 | Blur or change what is behind you |
-| Poor connection notice `call-quality-warning` | component | 33 | mapped |  | 0 of 2 | Say whose line is weak and what helps |
+| Video background and effects `call-effects` | component | 33 | built | `call-set-up` | 1 of 3 | Blur or change what is behind you |
+| Poor connection notice `call-quality-warning` | component | 33 | built | `call-screens` | 1 of 3 | Say whose line is weak and what helps |
 | Class announcements `class-stream` | page | 33 | reviewed | `course-home-pages` | 1 of 1 | News, tasks and talk of one class |
 | Clear formatting button `clear-formatting` | element | 33 | reviewed | `text-editors` | 1 of 3 | Turns marked text back to the plain style of the document |
 | Close a thread `close-a-thread` | component | 33 | mapped |  | 0 of 3 | Stops new replies while the thread stays readable, now or at a set time |
@@ -383,12 +383,12 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Upgrade guide `upgrade-guide` | page | 33 | reviewed | `changelog-pages` | 1 of 1 | Move from an old version to the new one |
 | Border picker `border-picker` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Choose which sides of a cell, table or paragraph get a line, and how it looks |
 | Client photo gallery `client-photo-gallery` | page | 32 | built | `client-portal-pages` | 1 of 7 | Give a customer pictures to pick from and download |
-| E-book reader `ebook-reader` | screen | 32 | mapped |  | 0 of 4 | Read a whole book with your place kept |
+| E-book reader `ebook-reader` | screen | 32 | built | `file-viewers` | 1 of 5 | Read a whole book with your place kept |
 | Mark own post as sensitive `own-content-rating` | component | 32 | mapped |  | 0 of 4 | The person who posts says that it holds nudity, violence or a spoiler, so others can filter it |
 | Personal space `personal-space` | page | 32 | reviewed | `app-home-pages` | 1 of 1 | A place with your own things |
-| Petition page `petition` | page | 32 | mapped |  | 0 of 6 | Read a demand, sign it and pass it on |
+| Petition page `petition` | page | 32 | built | `ways-to-give` | 1 of 7 | Read a demand, sign it and pass it on |
 | Play queue `play-queue` | component | 32 | reviewed | `video-pages` | 1 of 2 | See and change what plays next |
-| Presenter view `presenter-view` | screen | 32 | mapped |  | 0 of 2 | Notes, next slide and clock for the speaker only |
+| Presenter view `presenter-view` | screen | 32 | built | `presentation-editors` | 1 of 2 | Notes, next slide and clock for the speaker only |
 | Screen recorder `screen-recorder` | screen | 32 | built | `uploads` | 1 of 6 | Record the screen with your voice |
 | Table style gallery `table-style-gallery` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Give a whole table a ready look, with parts to switch on or off |
 | Accessibility check panel `accessibility-check-panel` | component | 31 | built | `reading-settings` | 1 of 4 | Faults with their place and the rule behind them |

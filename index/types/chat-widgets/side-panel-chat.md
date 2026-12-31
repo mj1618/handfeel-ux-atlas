@@ -89,6 +89,7 @@ A sheet over the lower half, and the page above it can still be scrolled and use
 - [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 - [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-blocks/help-card-at-the-side.md) in Need help blocks and help menus: A card beside the form with the ways to ask and how long each takes.
+- Alternative to [Tab at the page edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/tab-at-the-page-edge.md) in Call bars, app badges and open-now marks: An upright tab on the side of the page that opens a short form, and can be moved or hidden.
 
 ## Tested by agents, not by people
 

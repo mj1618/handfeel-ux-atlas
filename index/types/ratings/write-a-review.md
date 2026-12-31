@@ -85,7 +85,7 @@ One column. The preview follows below the button, since stars and words are alre
 
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/public-reply-preview.md) in Answering the reviews you receive: You write the answer inside the public page, and a check finds private details.
 - Alternative to [Double-blind reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/double-blind-reviews.md) in Answering the reviews you receive: Both sides review each other; neither sees the other’s until both are in or time is up.

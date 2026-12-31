@@ -77,3 +77,4 @@ The same button, at the full width if the form’s other buttons are.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Button that acts by itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/acts-when-time-is-up.md) in Buttons: The button fills up and runs when its time is over, unless you stop it or press earlier.

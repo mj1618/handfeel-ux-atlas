@@ -4,7 +4,7 @@
 Write a thought down fast and find it again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: notes app, note taking, notebook, notes list, notes list and folders, sticky notes, note editor, note cards, tags sidebar, tag browser, checklist in a note, daily notes, journal, backlinks, quick note, scratchpad, memo.
+8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: notes app, note taking, notebook, notes list, notes list and folders, sticky notes, note editor, note cards, tags sidebar, tag browser, checklist in a note, daily notes, journal, backlinks, quick note, scratchpad, memo, outliner, outline editor, nested notes, bullet notes, outline list, indented list editor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people write notes about what is on the screen: a customer, an order, a project: **Quick note over any page** (`quick-note`). Nobody leaves the page, and the note is kept with the record.
 - If people type fast and keep hundreds of small facts: **One field to search and create** (`search-or-create`). Typing the title shows what is already there, before a second note is made.
 - If people keep a log and do not want to decide where a note goes: **Daily notes with linked pages** (`daily-notes-with-links`). Everything goes under today, and links bring it together by subject.
+- If people think in points under points and move them around a lot: **Lines under lines** (`outliner`). A line moves with everything under it, and folds away when it is not needed.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tags sidebar | Takes the tags in view | One: New | One tag, then narrow | High: tags need tidying | Thousands | Tags in a sheet |
 | Quick note over any page | With the record in view | One: N or Note | On the record itself | None | A few per record | Lower half of the screen |
 | Daily notes with linked pages | Under today | None: today is open | By day, or a linked page | Medium: links are typed | Years of days | Good, pages in a drawer |
+| Lines under lines | Under the line you choose | One: Enter | Open a branch, or search | Medium: branches grow | Hundreds of lines in one tree | Bar for level and order |
 | One field to search and create | One flat list | Type the title, Enter | Type any word in it | None | Thousands of short ones | Works, needs typing |
 
 ## Options
@@ -61,7 +63,12 @@ A small note opens in the corner of any page and remembers what you were looking
 One page per day, today on top. Type [[ to link a name, and its page collects every mention. Best for: People who keep a log: managers, consultants, researchers, support leads. Everything that starts with “today”. Avoid when: Occasional users, or notes that are looked up by title. The [[ has to be learned.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/daily-notes-with-links.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/daily-notes-with-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/daily-notes-with-links.html)
 
-### 7. One field to search and create (`search-or-create`)
+### 7. Lines under lines (`outliner`)
+
+Every thought is a line, and any line can hold more lines. Fold them, or open one as its own page. Best for: Planning and thinking in steps: projects, meeting notes, the parts of a text. People who type fast and move things around. Avoid when: Notes are mostly running text, pictures or tables, or people only write now and then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/outliner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/outliner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/outliner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/outliner.html)
+
+### 8. One field to search and create (`search-or-create`)
 
 Type: notes with those words show up. If yours is not there, Enter makes it. Best for: Many small facts, kept by people who work from the keyboard: support, administration, development. Avoid when: People browse, or mostly use a phone. Nothing here can be found without typing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/search-or-create.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/previews/search-or-create-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/notes-apps/search-or-create.html)
@@ -82,6 +89,6 @@ Type: notes with those words show up. If yours is not there, Enter makes it. Bes
 
 ## Often used with it
 
-[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md)
+[Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=notes-apps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.json

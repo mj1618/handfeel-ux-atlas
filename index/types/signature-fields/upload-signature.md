@@ -77,4 +77,4 @@ The picture stands above the result. Choosing offers the camera first. The butto
 
 - [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
 - [Saved signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.

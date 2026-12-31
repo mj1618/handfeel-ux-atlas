@@ -3,7 +3,7 @@
 
 A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details.

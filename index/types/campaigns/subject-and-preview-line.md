@@ -3,7 +3,7 @@
 
 Two fields beside a mock inbox: see the cut-off on a phone, and test two versions.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any email to more than a few people, on its own page or as the subject step of a campaign.
@@ -86,4 +86,5 @@ One column: fields, switch, then the phone inbox over the full width. The comput
 - [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - [Block email editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md): Build the email from blocks: add, drag and type right in it, with settings at the side.
 - [Full-width list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
+- Alternative to [Email preview in many mail programs](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/check-in-several-mail-programs.md): The email as eight mail programs show it, light and dark, beside a list of what to fix.
 - Alternative to [Push message A/B test](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/push-ab-test.md) in Push messages and announcements: Write two versions, send each to a small part, and the one more people open goes to the rest.

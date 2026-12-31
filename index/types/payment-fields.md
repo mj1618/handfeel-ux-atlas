@@ -3,8 +3,8 @@
 
 Let someone pay by card or another way, without typing errors or doubt.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: payment-fields/instalments-with-the-card, payment-fields/agree-to-a-top-amount.
-9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: credit card form, card input, card number field, payment form, payment method picker, payment element, saved cards, wallet buttons, express checkout buttons, direct debit form, bank details form, iban field, sort code, pay by bank, cvv field, checkout payment fields, instalments, pay in installments, monthly payments, spending limit, variable recurring payment, pay as you go agreement.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: payment-fields/instalments-with-the-card, payment-fields/pay-with-several-methods, payment-fields/agree-to-a-top-amount, payment-fields/scan-the-card.
+11 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: credit card form, card input, card number field, payment form, payment method picker, payment element, saved cards, wallet buttons, express checkout buttons, direct debit form, bank details form, iban field, sort code, pay by bank, cvv field, checkout payment fields, instalments, pay in installments, monthly payments, spending limit, variable recurring payment, pay as you go agreement, split payment, split tender, multiple payment methods, part payment, pay the rest by card, pay with two cards, card scanner, credit card scan, scan card with camera.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your customers' banks support approval in the app: **Approve in bank app** (`approve-in-bank-app`). People type one thing they know by heart and approve at their own bank.
 - If buyers want to spread a larger sum over months on their own card: **Card form with instalments** (`instalments-with-the-card`). The choice stands in the card form, with the sum of every payment. No credit form, no second company.
 - If the amount differs every time: energy, parking, charging, visits with extras: **Agree to a spending limit** (`agree-to-a-top-amount`). One yes covers all payments below a limit the person set. Above it they are asked.
+- If sums are large, or people have gift cards and credit to use up before the card: **Pay with several methods** (`pay-with-several-methods`). Each way has its own amount, the rest is always in view, and nothing is charged until the whole sum is covered.
+- If people type a new card on a phone, standing up or in a hurry: **Scan the card** (`scan-the-card`). The camera reads the sixteen digits. They compare them and type only the code.
 
 ## Compare
 
@@ -30,8 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Card form with instalments | Number, expiry, code, name | High: every payment has a date | High where banks offer it | Good, but long | In seconds, for all payments | Medium: plans depend on the card |
 | Bank account and direct debit | Name, bank and account number | High: checked with the bank | Medium: numbers must be looked up | Good | After about 2 working days | High: legal text, notices |
 | Single-line card field | Number, expiry, code | Medium: caught early, but folded | Medium: fields move on alone | Good, number folds away | In seconds | High: focus rules |
+| Pay with several methods | An amount, then each way’s fields | High: every part has a line | Medium: several rounds | Good: one way at a time | In seconds, all or none | High: hold, release, refund parts |
 | Agree to a spending limit | One amount | High: an example month | Medium: a limit, not a price | Good, short form | At once, charged later | High: limits, asking, stopping |
 | Approve in bank app | Mobile number or email | Medium: wrong number goes elsewhere | Medium: still new to many | Very good: app on same device | About a minute after approval | High: waiting, expiry, decline |
+| Scan the card | The code, sometimes the date | High: photo above the number | Good, if typing is beside it | Best: made for it | In seconds | Medium to high: reading, permission |
 
 ## Options
 
@@ -70,15 +74,25 @@ Enter bank details, have the name checked, then allow clearly written terms. Bes
 Number, expiry and code in one box that moves on by itself. Best for: Small panels, popovers and inline "update card" rows, for people who know such fields. Avoid when: Customers are new or older, or there is room for separate labelled fields. In the test: The quickest way to type a card, as long as every digit is right.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/single-line-card-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/single-line-card-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/single-line-card-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/single-line-card-field.html)
 
-### 8. Agree to a spending limit (`agree-to-a-top-amount`)
+### 8. Pay with several methods (`pay-with-several-methods`)
+
+Add a gift card, credit or another card, each with its own amount, until nothing is left to pay. Best for: Shops and services with gift cards or account credit, larger sums that go over one card’s limit, two people who share a bill, and the till. Avoid when: Nearly everybody pays the whole sum one way. Then show one form, with a line for a gift card: gift-vouchers/pay-part-with-gift-card.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-with-several-methods.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/pay-with-several-methods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/pay-with-several-methods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/pay-with-several-methods.html)
+
+### 9. Agree to a spending limit (`agree-to-a-top-amount`)
 
 Set the most that may be taken in a month. Payments below it go through by themselves. Best for: Services whose sum changes every time: energy, parking, car charging, weekly groceries, cleaning with extras. Avoid when: The price is fixed: then show the price. Or the payment happens once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/agree-to-a-top-amount.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/agree-to-a-top-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/agree-to-a-top-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/agree-to-a-top-amount.html)
 
-### 9. Approve in bank app (`approve-in-bank-app`)
+### 10. Approve in bank app (`approve-in-bank-app`)
 
 Enter your mobile number, then approve the payment in your own bank app. Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms. Avoid when: Many customers have a bank that does not take part, or their phone is not at hand. In the test: Very little to type, but it leaves the page and trusts that the mobile number is right.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/approve-in-bank-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/approve-in-bank-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/approve-in-bank-app.html)
+
+### 11. Scan the card (`scan-the-card`)
+
+Hold the card before the camera: number and date fill in, you check them and type the code. Best for: Phone checkouts and apps where many people add a new card, and staff who take cards that are in front of them. Avoid when: Most people have a wallet or a saved card, which are quicker, or they pay at a desk without a good camera. Never offer it without the typed form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/scan-the-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/scan-the-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/previews/scan-the-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/payment-fields/scan-the-card.html)
 
 ## Pitfalls
 
@@ -99,6 +113,8 @@ Enter your mobile number, then approve the payment in your own bank app. Best fo
 - Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards.
 - A plan in instalments that shows only the monthly sum. Say the total and the interest in the same row.
 - A spending limit that is raised without asking, or a payment that goes over it without a new yes.
+- Charging the first of several methods before the last one is known to work. Hold all of them, then charge together or not at all.
+- Opening the camera without being asked, or keeping the picture. Start it on a press, read on the device, and say that nothing is kept.
 
 ## Test results
 
@@ -130,6 +146,6 @@ Goals:
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md)
+[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-promises.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=payment-fields. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.json

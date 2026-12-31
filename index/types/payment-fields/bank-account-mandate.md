@@ -3,7 +3,7 @@
 
 Enter bank details, have the name checked, then allow clearly written terms.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions.

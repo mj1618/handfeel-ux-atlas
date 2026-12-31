@@ -3,7 +3,7 @@
 
 Press Listen and a player reads the article to you; a small bar stays while you scroll away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long articles, news and courses, heard on the way or while doing something else
@@ -85,4 +85,5 @@ Play button 56 px. The small bar has 8 px to each edge, above the system’s own
 - [Read aloud with word highlight](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/read-aloud-with-word-highlight.md): The computer reads and marks each word; press any sentence to hear it from there.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 - [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- Alternative to [Page tools (copy link, share, save, print)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/page-tools-row.md): Copy link, share, save and print in one quiet row under the title or at the end.
 - Alternative to [Listen to your reading list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/listen-to-reading-list.md) in Read later and saved things: Saved articles are read out one after another, with a player on top and the queue below.

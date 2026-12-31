@@ -3,7 +3,7 @@
 
 Someone vouches for the page until a set date, and the badge shows in lists too.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team knowledge, help pages for support staff, and anything an assistant answers from.

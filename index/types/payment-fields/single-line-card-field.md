@@ -3,7 +3,7 @@
 
 Number, expiry and code in one box that moves on by itself.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Small panels, popovers and inline "update card" rows, for people who know such fields.
@@ -85,7 +85,7 @@ Always the folding form, because the box is narrow. The number keypad stays up f
 
 - [Card details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- Alternative to [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
+- Alternative to [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN, expiry date and number plate fields: Month and year in one box, as printed, read back in words.
 
 ## Tested by agents, not by people
 

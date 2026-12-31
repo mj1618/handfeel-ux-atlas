@@ -4,7 +4,7 @@
 Let someone see whether a page, price or guide can be trusted today.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: last updated, last modified, last reviewed, last checked, data freshness, stale content, outdated content, out of date, verified page, content expiry, review date, as of date, updated ago, refresh, old version banner, deprecated version, what changed.
+7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: last updated, last modified, last reviewed, last checked, data freshness, stale content, outdated content, out of date, verified page, content expiry, review date, as of date, updated ago, refresh, old version banner, deprecated version, what changed, preliminary figures, provisional data, partial data, incomplete data, degraded service notice, degraded experience, not final.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a page is late for its check, or known to be wrong: **Out-of-date warning banner** (`out-of-date-banner`). A grey date is overlooked. This needs saying before people read on.
 - If the page describes a product or price list with several versions in use: **Older version notice** (`older-version-notice`). Links and search lead people to old versions without their noticing.
 - If the same people come back to rules or prices that change now and then: **What changed since you last read** (`changed-since-you-read`). They read two lines instead of the whole page again.
+- If some of the data is still missing, or a source is down: **Figures not final** (`figures-not-final`). The number stays useful, and people see what is missing and when it will be complete.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Verified badge with an end date | Who vouches, until when | A named person | Quiet | Verify again | Team knowledge | Medium, plus reminders |
 | Older version notice | A newer version counts | Whoever publishes versions | Loud, stays in view | Go to the current version | Product documentation, price lists | Medium |
 | What changed since you last read | What is new for you | The system, with a short summary | Medium | Jump to each change | Pages people reread | High |
+| Figures not final | What is missing, when it is complete | The system, per source | Medium, beside the figure | Complete weeks only, tell me | Reports, month end, outages | Medium |
 
 ## Options
 
@@ -59,6 +61,11 @@ A bar that stays in view says this is an old version and takes you to the curren
 A short list of what is new for you, with each change marked in the text. Best for: Price lists, policies and instructions that the same people come back to. Avoid when: Visitors are not signed in or read the page once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/changed-since-you-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/changed-since-you-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/changed-since-you-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/changed-since-you-read.html)
 
+### 7. Figures not final (`figures-not-final`)
+
+The number is marked not final, with what is missing, and when it will be complete. Best for: Month-end reports, dashboards fed by several sources, and pages where one service is down. Avoid when: The figures are complete and only old. Then the time of the last update is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/figures-not-final.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/figures-not-final.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/previews/figures-not-final-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/content-freshness/figures-not-final.html)
+
 ## Pitfalls
 
 - A date that moves when somebody corrects a comma. Say “Checked” only when a person checked the whole page.
@@ -74,6 +81,6 @@ A short list of what is new for you, with each change marked in the text. Best f
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Rates and fees pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md), [Search ranking and site checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Rates and fees pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages.md), [Search ranking and site checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/seo-tools.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=content-freshness. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.json

@@ -198,7 +198,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Sync direction and conflict rules `sync-conflict-rules` | component | 36 | built | `sync-setup` | 4 of 4 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
 | Change phone number `change-phone-number` | flow | 35 | mapped |  | 0 of 3 | Move my account to another number and keep chats, groups and profile |
-| Consent and cookie setup `consent-setup` | page | 35 | mapped |  | 0 of 4 | Texts, purposes and rules of our consent notice |
+| Consent and cookie setup `consent-setup` | page | 35 | built | `site-settings` | 1 of 4 | Texts, purposes and rules of our consent notice |
 | Record types and data model editor `data-model-editor` | page | 35 | mapped |  | 0 of 2 | Create own kinds of record and how they relate |
 | Domain name search `domain-search` | component | 35 | mapped |  | 0 of 6 | Find a free web address and buy it |
 | Give credit or extend a trial `manual-credit` | flow | 35 | built | `admin-panels` | 1 of 2 | Help a customer with days, credit or a higher limit, with a reason |
@@ -208,7 +208,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Claim a company domain `company-domain-claim` | flow | 34 | mapped |  | 1 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
 | Sample data switch `demo-data` | component | 34 | built | `test-and-live-mode` | 3 of 3 | Fill with examples and take them out again |
 | Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
-| Rules by customer type and item type `loan-rules-matrix` | screen | 34 | mapped |  | 0 of 2 | Sets limits, periods and fees for each pair of customer and item type |
+| Rules by customer type and item type `loan-rules-matrix` | screen | 34 | built | `rule-builders` | 1 of 3 | Sets limits, periods and fees for each pair of customer and item type |
 | Merge two accounts `merge-accounts` | flow | 34 | built | `account-changes` | 1 of 2 | One person or company has two accounts: join them |
 | Service accounts `service-accounts` | page | 34 | built | `developer-apps` | 2 of 2 | Accounts for programs instead of people |
 | Settings presets `settings-presets` | component | 34 | mapped |  | 0 of 3 | Start from a ready set and change a little |
@@ -217,10 +217,10 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Unit switch `unit-switch` | element | 34 | built | `numbers-as-text` | 1 of 4 | Show the same figures in other units or currency |
 | Conditional access rules `conditional-access` | page | 33 | built | `device-access-rules` | 4 of 4 | If this person, device and place, then allow, ask more or block |
 | Device inventory `device-fleet` | page | 33 | built | `device-access-rules` | 3 of 3 | Company devices with owner, state and last contact |
-| Accept an agreement for the company `dpa-signing` | flow | 33 | mapped |  | 0 of 3 | Someone with authority signs data or service terms |
+| Accept an agreement for the company `dpa-signing` | flow | 33 | built | `terms-consent` | 1 of 4 | Someone with authority signs data or service terms |
 | Focus mode setup `focus-mode` | flow | 33 | reviewed | `notification-preferences` | 1 of 5 | Choose who and what may interrupt, and when |
 | Go-live check `go-live-request` | flow | 33 | built | `test-and-live-mode` | 2 of 2 | Prove that a new account is ready, then leave trial mode |
-| Maintenance mode `maintenance-mode` | component | 33 | mapped |  | 0 of 5 | Close the product to visitors for a while, with a message |
+| Maintenance mode `maintenance-mode` | component | 33 | built | `site-settings` | 1 of 5 | Close the product to visitors for a while, with a message |
 | Mail and calendar accounts `online-accounts` | page | 33 | built | `sync-setup` | 1 of 2 | Add accounts whose mail, calendar or files show here |
 | Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
 | Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
@@ -234,13 +234,13 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
 | Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
 | Compliance checklist `compliance-checklist` | screen | 32 | built | `risk-and-compliance` | 3 of 3 | Rules with pass, fail and proof |
-| Custom code settings `custom-code` | page | 32 | mapped |  | 0 of 5 | Add own CSS or scripts to a site or portal |
+| Custom code settings `custom-code` | page | 32 | built | `site-settings` | 1 of 5 | Add own CSS or scripts to a site or portal |
 | History import choice `data-backfill` | component | 32 | built | `sync-setup` | 3 of 3 | How far back a new connection fetches data |
 | Settings for one item `per-item-settings` | component | 32 | reviewed | `settings-pages` | 1 of 3 | Own speed, alerts or view for one show, chat or project |
 | Policy acknowledgement `policy-acknowledgement` | flow | 32 | built | `terms-consent` | 1 of 3 | Staff confirm that they read a rule |
 | Till settings `pos-settings` | page | 32 | built | `till-setup` | 2 of 2 | What a till shows, prints and asks |
 | Printer and hardware setup `printer-setup` | flow | 32 | built | `till-setup` | 5 of 5 | Find a receipt, label or office printer and test it |
-| Redirect manager `redirects` | page | 32 | mapped |  | 0 of 3 | Send old addresses to new ones |
+| Redirect manager `redirects` | page | 32 | built | `site-settings` | 2 of 3 | Send old addresses to new ones |
 | Restore from earlier copies `restore-browser` | screen | 32 | built | `storage-and-backups` | 1 of 4 | Go back through dates and take one thing out |
 | Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |
 | Adoption report for admins `adoption-report` | page | 31 | mapped |  | 0 of 3 | Who uses what we pay for |

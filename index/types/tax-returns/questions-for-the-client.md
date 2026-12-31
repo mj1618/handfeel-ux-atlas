@@ -84,4 +84,4 @@ Questions first, papers below. Under each Yes a line names the paper it asks for
 - [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md): One plain question per page, with your figures under it, and the amount to pay always shown.
 - [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.

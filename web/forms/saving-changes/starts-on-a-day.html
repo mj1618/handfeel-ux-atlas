@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product price: a change that starts on a day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1:focus, h2:focus, li:focus { outline: 0; }
+  .ui-page { max-width: 840px; margin-inline: auto; width: 100%; gap: 32px; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); row-gap: 28px; } .line li { position: relative; padding: 24px 20px 0 0; min-width: 0; } .line li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; border-top: 2px dashed var(--line-press); } .line li:first-child::before { border-top-style: solid; border-color: var(--text); } .line li:last-child::before { right: 24px; } .line li::after { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--surface); } .line li:first-child::after { background: var(--text); border-color: var(--text); }
+  .line .d { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .line .v { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .line .is-next .v { color: var(--text-muted); } .line .s { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .line .do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .plan { display: grid; gap: 14px; } .plan__f { display: grid; grid-template-columns: 160px 200px auto; gap: 12px; align-items: start; } .plan__f > .ui-btn { margin-top: 26px; justify-self: start; } .plan .ui-help { min-height: 0; }
+  .test { display: grid; gap: 6px 24px; grid-template-columns: 200px minmax(0, 1fr); align-items: end; padding-top: 24px; border-top: 1px solid var(--line); } .test h2 { grid-column: 1 / -1; } .test p { padding-bottom: 8px; } .test .ui-error, .test .ui-help { grid-column: 1; }
+  .past summary { cursor: pointer; font-weight: var(--fw-medium); padding: 4px 0; } .past .ui-dl { margin-top: 8px; max-width: 380px; }
+  .move form { display: grid; gap: 14px; } .move .foot { display: flex; justify-content: flex-end; gap: 8px; }
+  @media (max-width: 860px) { .ui-page { padding-top: 20px; } }
+  @media (max-width: 640px) { .line { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .line li { padding: 0 0 24px 28px; } .line li::before, .line li:last-child::before { top: 6px; bottom: -6px; left: 5px; right: auto; border-top: 0; border-left: 2px dashed var(--line-press); } .line li:first-child::before { border-left-style: solid; } .line li:last-child::before { display: none; } .line li::after { top: 4px; } .line .v { font-size: var(--fs-24); line-height: 32px; } .plan__f { grid-template-columns: 1fr 1fr; } .plan__f > .ui-btn { grid-column: 1 / -1; margin: 0; justify-self: stretch; white-space: normal; } .test { grid-template-columns: minmax(0, 1fr); } .past summary { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#products" aria-current="page">Products</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#products" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Edit product</span></header>
+<main class="ui-page">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="top">Price of Ceramic mug 350 ml</h1></div></div>
+  <div class="ui-alert ui-alert--info" id="came" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The price changed today, as planned</p><p>From $18.00 to $19.50. You planned it on 14 December. Orders placed before today keep $18.00.</p></div><button class="ui-btn ui-btn--sm" type="button" id="revert">Go back to $18.00</button></div>
+  <ol class="line" id="line" aria-label="The price now and the changes to come"></ol>
+  <form class="plan" id="plan" novalidate><h2 id="plan-t">Plan a change</h2><div class="plan__f"><div class="ui-field"><label class="ui-label" for="new">New price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new" inputmode="decimal" autocomplete="off" aria-describedby="say"></div></div>
+    <div class="ui-field"><label class="ui-label" for="day">First day</label><div class="ui-control" data-ui-date id="day-box"><input class="ui-input" id="day" data-min="2026-12-29" autocomplete="off" aria-describedby="say"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Plan change</button></div>
+    <p class="ui-small ui-muted" id="say" role="status"></p></form>
+  <section class="test" aria-labelledby="test-t"><h2 id="test-t">Which price counts on a day?</h2><div class="ui-field"><label class="ui-sr" for="when">Day of the order</label><div class="ui-control" data-ui-date id="when-box"><input class="ui-input" id="when" data-value="2027-02-15" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="told" role="status"></p></section>
+  <details class="past"><summary>Earlier prices</summary><dl class="ui-dl" id="past"></dl></details>
+</main>
+<div class="ui-popover ui-popover--sheet move" id="move" popover aria-labelledby="move-t"><form id="move-f" novalidate><h2 id="move-t"></h2><div class="ui-field"><label class="ui-label" for="to">New first day</label><div class="ui-control" data-ui-date id="to-box"><input class="ui-input" id="to" data-min="2026-12-29" autocomplete="off" aria-describedby="to-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move</button></div></form></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), { iso, fromIso, today, MONTHS, DAYS } = ui.date, S = ui.state, T = iso(today());
+/* one list of prices, each with its first day. Now is the last one that has begun. */
+let list = [{ day: '2025-06-01', c: 1650 }, { day: '2025-11-03', c: 1750 }, { day: '2026-08-03', c: 1800 }];
+if (S === 'took-over') list.push({ day: T, c: 1950 }, { day: '2027-03-01', c: 2100 }); else if (S !== 'nothing-planned') list.push({ day: '2027-01-01', c: 1950, by: 'You' }, { day: '2027-03-01', c: 2100, by: 'Emma Clarke' });
+const usd = (c) => ui.money(c / 100), text = (d) => { const x = fromIso(d); return `${DAYS[x.getDay()]} ${x.getDate()} ${MONTHS[x.getMonth()]}${x.getFullYear() === 2026 ? '' : ' ' + x.getFullYear()}`; }, short = (d) => { const x = fromIso(d); return `${x.getDate()} ${MONTHS[x.getMonth()]}${x.getFullYear() === 2026 ? '' : ' ' + x.getFullYear()}`; };
+const sort = () => list.sort((a, b) => a.day.localeCompare(b.day)), on = (d) => list.filter((p) => p.day <= d).at(-1), now = () => on(T), next = () => list.filter((p) => p.day > T);
+const inDays = (d) => { const n = Math.round((fromIso(d) - today()) / 864e5); return n === 1 ? 'tomorrow' : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`; };
+const cents = (t) => { const s = t.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : NaN; };
+function draw() {
+  sort(); const n = now(), later = next();
+  $('line').innerHTML = `<li><p class="d">Now, since ${short(n.day)}</p><p class="v">${usd(n.c)}</p><p class="s">${later.length ? `Until ${text(iso(ui.date.addDays(fromIso(later[0].day), -1)))}` : 'No change planned'}</p></li>` + later.map((p, i) => { const was = i ? later[i - 1].c : n.c, up = p.c - was; return `<li class="is-next" data-day="${p.day}" tabindex="-1"><p class="d">From ${text(p.day)}</p><p class="v">${usd(p.c)}</p><p class="s">${usd(Math.abs(up))} ${up > 0 ? 'more' : 'less'}, ${inDays(p.day)}. ${p.by === 'You' ? 'Planned by you' : p.by ? `Planned by ${p.by}` : ''}</p><div class="do"><button class="ui-btn ui-btn--sm" type="button" data-move="${p.day}" aria-label="Move the change to ${usd(p.c)}">Move</button><button class="ui-btn ui-btn--sm" type="button" data-off="${p.day}" aria-label="Withdraw the change to ${usd(p.c)}">Withdraw</button></div></li>`; }).join('');
+  $('past').innerHTML = list.filter((p) => p.day < n.day).reverse().map((p) => `<dt>From ${short(p.day)}</dt><dd class="ui-num">${usd(p.c)}</dd>`).join(''); test(); say();
+}
+/* the line under the form says what will happen, before it is planned */
+let red = '';
+function say() {
+  const c = cents($('new').value), d = $('day-box').uiValue, hit = d && next().find((p) => p.day === d), before = d && list.filter((p) => p.day < d).at(-1), after = d && next().find((p) => p.day > d);
+  $('go').textContent = c > 0 && d ? (hit ? `Replace with ${usd(c)}` : `Plan ${usd(c)} from ${short(d)}`) : 'Plan change'; $('say').className = red ? 'ui-error' : 'ui-small ui-muted';
+  $('say').innerHTML = red ? `${ui.icon('alert', 'sm')}<span>${red}</span>` : c > 0 && d ? (hit ? `On ${short(d)} a change to ${usd(hit.c)} is planned. This one takes its place.` : `${usd(before.c)} counts until the day before. ${after ? `Then ${usd(c)} until ${short(after.day)}, when ${usd(after.c)} takes over.` : 'Then this one, until you change it again.'}`) : 'The price of today stays until that day. It changes by itself at midnight.';
+}
+function test() { const d = $('when-box').uiValue || '2027-02-15', p = on(d); $('told').innerHTML = p ? `An order placed on ${text(d)} ${d < T ? 'paid' : 'pays'} <b class="ui-num">${usd(p.c)}</b>, and keeps it.` : 'This product was not sold yet on that day.'; }
+$('new').addEventListener('input', () => { red = ''; $('new').removeAttribute('aria-invalid'); say(); }); $('new').addEventListener('change', () => { const c = cents($('new').value); if (c >= 0) ui.write($('new'), (c / 100).toFixed(2)); });
+$('day-box').addEventListener('ui:change', () => { red = ''; $('day').removeAttribute('aria-invalid'); say(); }); $('when-box').addEventListener('ui:change', (e) => { if (!e.detail.bad) test(); });
+const refuse = (id, t) => { red = t; say(); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+$('plan').addEventListener('submit', (e) => {
+  e.preventDefault(); const c = cents($('new').value), d = $('day-box').uiValue; if (!(c > 0)) return refuse('new', 'Enter the new price, such as 19.50'); if (!d) return refuse('day', 'Choose the first day of the new price'); if (d <= T) return refuse('day', 'Choose a day from tomorrow on. For today, change the price itself');
+  const was = list.filter((p) => p.day < d).at(-1); if (was.c === c) return refuse('new', `It is ${usd(c)} on that day already`);
+  const old = structuredClone(list); list = list.filter((p) => p.day !== d); list.push({ day: d, c, by: 'You' }); $('new').value = ''; $('day-box').uiSet(''); red = ''; draw(); focus(d); ui.toast(`${usd(c)} is planned from ${short(d)}`, { action: 'Undo', onAction() { list = old; draw(); } });
+});
+const focus = (d) => { const li = $('line').querySelector(`[data-day="${d}"]`) || $('plan-t'); if (li === $('plan-t')) li.tabIndex = -1; li.focus(); };
+let moving, by;
+$('line').addEventListener('click', (e) => {
+  const off = e.target.closest('[data-off]'), mv = e.target.closest('[data-move]');
+  if (off) { const old = structuredClone(list), p = list.find((x) => x.day === off.dataset.off); list = list.filter((x) => x !== p); draw(); focus(next()[0]?.day); ui.toast(`Withdrawn. ${usd(on(p.day).c)} stays on ${short(p.day)}`, { action: 'Undo', onAction() { list = old; draw(); }, ms: 10000 }); }
+  if (mv) { moving = mv.dataset.move; $('move-t').textContent = `Move the change to ${usd(list.find((x) => x.day === moving).c)}`; $('to-e').hidden = true; $('to').removeAttribute('aria-invalid'); $('to-box').uiSet(moving); ui.show($('move'), mv, { align: 'start' }); $('to').focus(); }
+});
+$('move-f').addEventListener('submit', (e) => {
+  e.preventDefault(); const d = $('to-box').uiValue, why = !d ? 'Choose a day' : d <= T ? 'Choose a day from tomorrow on' : d !== moving && list.some((p) => p.day === d) ? `Another change starts on ${short(d)}. Choose another day` : ''; $('to-e').hidden = !why; $('to-e').lastElementChild.textContent = why; if (why) { $('to').setAttribute('aria-invalid', 'true'); return $('to').focus(); }
+  const old = structuredClone(list); if (d !== moving) { list.find((p) => p.day === moving).day = d; draw(); ui.toast(`Moved to ${text(d)}`, { action: 'Undo', onAction() { list = old; draw(); } }); } ui.hide($('move')); focus(d);
+});
+$('revert').addEventListener('click', () => { const old = structuredClone(list); list.find((p) => p.day === T).c = 1800; $('came').hidden = true; draw(); $('top').focus(); ui.toast('The price is $18.00 again', { action: 'Undo', onAction() { list = old; $('came').hidden = false; draw(); } }); });
+/* ---- states ---- */
+$('came').hidden = S !== 'took-over'; draw();
+queueMicrotask(() => setTimeout(() => {
+  if (S === 'adding') { $('new').value = '18.75'; $('day-box').uiSet('2027-02-01'); } if (S === 'same-day') { $('new').value = '20.00'; $('day-box').uiSet('2027-01-01'); } say(); test();
+  if (S === 'moving') $('line').querySelector('[data-move]').click(); if (S === 'withdrawn') $('line').querySelector('[data-off]').click();
+}, 30));
+});
+</script>
+</body>
+</html>

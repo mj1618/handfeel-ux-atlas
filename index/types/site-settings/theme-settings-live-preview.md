@@ -3,7 +3,7 @@
 
 Colours, fonts and header at the left, your real website at the right. It changes as you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, booking pages and portals that carry the brand of the customer
@@ -78,3 +78,4 @@ The page fills the upper 46%, the settings the rest with a scroll of their own. 
 - [Section-based page builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 - [Responsive preview switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/responsive-preview.md) in Draft previews and checks: Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
+- Alternative to [Your own code](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/your-own-code.md): One code box for each place on the site, and a preview that runs it before it goes live.

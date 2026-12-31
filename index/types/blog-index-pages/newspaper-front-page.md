@@ -3,7 +3,7 @@
 
 Stories in different sizes, placed by an editor: the biggest matters most.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them

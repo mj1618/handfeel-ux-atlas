@@ -71,7 +71,7 @@ The camera is upright, 3 to 4, with the shutter in reach of the thumb. After tha
 
 - phone: This is its home: the camera opens from the home screen or a share sheet. See [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.
 - watch: Only the way of the report: Fixed, with the crew's photo.
-- desktop: Drop a photo. The place is asked, because it was not taken here. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- desktop: Drop a photo. The place is asked, because it was not taken here. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 
 ## Also consider
 

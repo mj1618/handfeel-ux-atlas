@@ -3,7 +3,7 @@
 
 Place first, large quantities, a box to tick and room to write, in the order you walk.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Work done standing up with full hands: picking, packing, stock counts, cleaning rounds, equipment checks.
@@ -85,6 +85,7 @@ The paper is shown whole, with print at the bottom. Somebody who picks with a ph
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 - [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md): Know what is in stock and where, keep the counts right, and order in time.
+- Alternative to [Calendar on paper](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/calendar-sheet.md): A month, week or day on one sheet with room to write, or a week that folds into a pocket.
 
 ## Tested by agents, not by people
 

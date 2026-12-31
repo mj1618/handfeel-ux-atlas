@@ -96,7 +96,7 @@ The picture fills the screen, cropped around the point you chose for it. The who
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - [Previous and next record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- [Photo-led one-page site](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
+- [Photo-led site, book from a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type a formula with suggestions, read it back in words, and see it work on real rows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calculated columns in tables and reports, for people who know spreadsheets.
@@ -74,3 +74,4 @@ Formula, sentence and rows in one column. The fields and functions follow below,
 - [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md): Pick a ready-made formula, or build one from steps that each show the value so far.
 - [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- Alternative to [Formula from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md): Say what a column should work out; get the formula, each part explained, tried on real rows.

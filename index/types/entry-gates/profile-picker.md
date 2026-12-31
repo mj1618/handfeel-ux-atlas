@@ -92,5 +92,5 @@ Two faces in a row. The PIN field brings up the number keyboard.
 
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN and expiry date fields: Press four digits on a keypad, or touch the fingerprint sensor.
+- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Workspace picker page](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.

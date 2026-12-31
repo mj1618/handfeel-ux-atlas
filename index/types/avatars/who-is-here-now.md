@@ -3,7 +3,7 @@
 
 Shows who has the page open right now; press an avatar to follow them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, sheets, boards and plans that several people change at the same time
@@ -90,9 +90,9 @@ One button with three small faces and "4 here". It opens a list from the bottom 
 - [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
 - [Avatar stack with list](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [AI avatar that shows its state](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/ai-with-its-state.md): A square mark for an AI assistant that changes while it listens, thinks, works or waits for you.
 - Alternative to [Edit lock with take over](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/edit-lock.md) in Offline, sync and live presence: One person edits; the others see the form as read-only and can ask or take over.
 - Alternative to [Shared editing toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/shared-editing-toolbar.md) in Offline, sync and live presence: One floating bar holds the tools and the people, with a small sign for what each is doing.
-- Alternative to [Team status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md) in Status and availability: The whole team sorted by who can answer now, later today or not today.
 
 ## Tested by agents, not by people
 

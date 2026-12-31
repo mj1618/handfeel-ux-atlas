@@ -3,7 +3,7 @@
 
 Faces above, and one row of labelled buttons at the foot that never moves.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings, lessons, appointments and support with two to about nine faces.
@@ -85,11 +85,12 @@ Tiles two by two. The bar keeps Mute, Stop video, Raise hand, More and Leave; sh
 - watch: Sound only: mute, volume with the crown, hang up.
 - car: Sound only while driving: mute and hang up on the wheel, no picture.
 - kiosk: One person on the screen, one large button to end. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/)
-- Equivalent to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
 
 ## Also consider
 
 - [Video call](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
 - [Call card in the corner](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
 - [Live captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-captions.md): What people say appears as text under the faces, with the name in front.
+- Alternative to [Weak connection notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/weak-connection-notice.md): A bar in the call says whose line is weak and offers what helps: no video, or go on by phone.
 - Alternative to [Screen sharing picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/screen-share-picker.md) in Joining a call: Pictures of your tabs, windows and screens; pick one, or draw an area.
+- Alternative to [Video background and effects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/background-and-effects.md) in Joining a call: Blur your room or put a picture behind you, and see it yourself before anybody else does.

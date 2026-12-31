@@ -4,7 +4,7 @@
 Make a web page without code, and put it online.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder, page tree, site map, sitemap editor, site structure, pages panel, draft and published pages, reorder pages, hide page from menu, block inserter, block picker, add block, insert block, component picker, plus button between blocks, page structure, navigator, layers, layers panel, layer tree, list view, element tree, outline panel, document outline.
+12 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: website builder, page editor, site editor, visual editor, WYSIWYG page editor, landing page builder, drag and drop builder, theme editor, CMS editor, block editor, publishing, schedule a page, pre-publish checks, edit on page, localization editor, AI website builder, page tree, site map, sitemap editor, site structure, pages panel, draft and published pages, reorder pages, hide page from menu, block inserter, block picker, add block, insert block, component picker, plus button between blocks, page structure, navigator, layers, layers panel, layer tree, list view, element tree, outline panel, document outline, shared block, reusable content, reusable block, synced block, synced pattern, content snippet, shared page parts, global block, global section, global parts, template part, reusable symbol, detach a copy, library publish and update, review library changes, repeater, repeater field, dynamic repeater, CMS collection list, query loop, dataset, bind to data, dynamic content, personalisation, personalization, personalisation rule, show this to these people, smart content, audience targeting, dynamic banner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people get stuck on an empty page: **AI page generator** (`ai-page-draft`). It plans and writes the first version. Add it in front of another editor.
 - If pages are seen by many, or go live at a set time: **Publish checklist** (`publish-checklist`). It catches dead buttons and wrong dates. Add it to any editor.
 - If the site has more than one language: **Side-by-side translation editor** (`translation-editor`). It shows what is missing and what changed since. Add it to any editor.
+- If the same text or block stands on many pages and must stay the same: **Shared block** (`shared-block`). It is changed once, and people see on which pages before they do.
+- If the page shows a list from data: products, articles, people: **One design for every record** (`one-design-for-every-record`). One card is designed, and every record fills it, also the ones added later.
+- If new visitors, customers or people in one place should read different words: **A version for each kind of visitor** (`different-for-each-visitor`). Versions stand in order, and the page can be seen as each kind of visitor.
 
 ## Compare
 
@@ -28,9 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Publish checklist | Go live | A list of checks | Does not touch it | Very good | Low |
 | Block inserter | Add one part | The gap in the page | No | Good, a sheet from below | Medium |
 | Inline visual editing | Change words and pictures | The page itself | No | Very good | Medium |
+| Shared block | Change many pages at once | One block, with its pages | No, but every page changes | Good, two tabs | Medium to high |
 | Page structure tree (layers) | Find and move parts | A nested list of parts | No, it checks each move | Good, tree under the page | Medium |
+| One design for every record | Show a list from data | One card, all records | No, but long names cut | Good, two tabs | High |
 | Drag-and-drop page builder | Build and change | Parts on a grid | Yes, easily | Only the phone layout | Very high |
 | AI page generator | Start a page | A request and a draft | No | Good | Medium, plus running costs |
+| A version for each kind of visitor | Change words per visitor | Versions of one section | No | Good, two tabs | High |
 | Side-by-side translation editor | Translate | Pairs of texts | Rarely, by long words | Good, one column | Medium |
 
 ## Options
@@ -60,22 +66,37 @@ Press the plus between two parts and pick a block by its picture. It lands right
 Press a text or picture on the finished page and change it right there. The design stays locked. Best for: Sites that a designer built and other people keep up to date: opening hours, prices of a sale, team pictures, a new sentence. Avoid when: People add and order whole parts of a page, or the same text appears on many pages.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/inline-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/inline-editing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/inline-editing.html)
 
-### 6. Page structure tree (layers) (`page-structure-tree`)
+### 6. Shared block (`shared-block`)
+
+One block stands on many pages. Change it once and it changes everywhere, or detach it on one page. Best for: Texts that must be the same everywhere: delivery terms, opening hours, a newsletter sign-up, a notice. Avoid when: The part only looks the same but says something else on each page. Use a section with its own words.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/shared-block.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/shared-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/shared-block-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/shared-block.html)
+
+### 7. Page structure tree (layers) (`page-structure-tree`)
 
 A nested list of every part of one page. Press a row to find that part, drag it to move it. Best for: Builders where parts sit inside parts: columns, grids, cards. It stands beside any editor as a second way to reach things. Avoid when: A page is a flat row of sections: then the plain list of a section builder says the same with less.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-structure-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/page-structure-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/page-structure-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/page-structure-tree.html)
 
-### 7. Drag-and-drop page builder (`drag-and-drop-grid`)
+### 8. One design for every record (`one-design-for-every-record`)
+
+Design one card and tie its parts to fields. Every product, article or person gets the same card. Best for: Lists that come from data: products, articles, team members, courses, rooms. Ten or ten thousand records. Avoid when: There are three or four things that each need their own words and look. Place them by hand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/one-design-for-every-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/one-design-for-every-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/one-design-for-every-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/one-design-for-every-record.html)
+
+### 9. Drag-and-drop page builder (`drag-and-drop-grid`)
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones. Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages. Avoid when: Many people without an eye for layout edit the site, or most work is done on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/drag-and-drop-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/drag-and-drop-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/drag-and-drop-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/drag-and-drop-grid.html)
 
-### 8. AI page generator (`ai-page-draft`)
+### 10. AI page generator (`ai-page-draft`)
 
 Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up. Best for: The first version of a page, for people who stop at an empty one. Followed by one of the other editors. Avoid when: The page already exists and needs a small change, or every word has to be approved by a lawyer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/ai-page-draft.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/ai-page-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/ai-page-draft-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/ai-page-draft.html)
 
-### 9. Side-by-side translation editor (`translation-editor`)
+### 11. A version for each kind of visitor (`different-for-each-visitor`)
+
+One banner has several versions with a rule each. The first version that fits is the one a visitor sees. Best for: One or two important places on a page, where new visitors, customers or people in one city need different words. Avoid when: All visitors need the same, or nobody has time to keep several versions right.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/different-for-each-visitor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/different-for-each-visitor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/different-for-each-visitor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/different-for-each-visitor.html)
+
+### 12. Side-by-side translation editor (`translation-editor`)
 
 Every text of the page in two columns: the original at the left, the translation at the right. Best for: Sites and shops in two or more languages, where a page changes after it was translated. Avoid when: The site has one language, or each country has its own pages with other content.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/translation-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/previews/translation-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-builders/translation-editor.html)
@@ -97,6 +118,6 @@ Every text of the page in two columns: the original at the left, the translation
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=page-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.json

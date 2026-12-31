@@ -3,7 +3,7 @@
 
 One line across the top of every page, with a colour, a message and at most one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Something that is true for the whole product or account right now: an outage, a mode, a trial that ends, being offline.

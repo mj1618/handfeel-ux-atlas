@@ -75,4 +75,4 @@ Each row becomes a card with name, share seen and days. Closed is only in the pa
 
 - [Announcement composer with preview in place](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/announcement-composer.md): Type right in the banner, on a picture of your app, then set who sees it and until when.
 - [Sent mail log](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/sent-mail-log.md) in Subscriber lists: One row per mail with arrived, opened or failed. Open it to see why and send it again.
-- [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
+- [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whose side a problem is on and when it will work again, or tell people about it.

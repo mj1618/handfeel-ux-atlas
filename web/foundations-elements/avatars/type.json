@@ -3,7 +3,7 @@
   "name": "People and avatars",
   "section": "foundations-elements",
   "job": "Show who somebody is, and let people get to them.",
-  "summary": "Profile pictures and initials: with a name, on a contact card, in a stack, as a picker, as a filter, and live.",
+  "summary": "Profile pictures and initials: with a name, on a contact card, in a stack, as a picker or filter, live, and for an AI.",
   "usefulness": 82,
   "aka": [
     "avatar",
@@ -20,7 +20,17 @@
     "contact card",
     "profile card",
     "user card",
-    "team member card"
+    "team member card",
+    "AI avatar",
+    "agent avatar",
+    "assistant icon",
+    "bot avatar",
+    "bot face",
+    "robot avatar",
+    "AI blob",
+    "AI orb",
+    "agent state indicator",
+    "thinking indicator"
   ],
   "tags": [
     "people",
@@ -29,7 +39,9 @@
     "presence",
     "initials",
     "profile",
-    "contact"
+    "contact",
+    "ai",
+    "assistant"
   ],
   "decide": [
     {
@@ -66,6 +78,11 @@
       "if": "Two people can change the same page at the same moment",
       "use": "who-is-here-now",
       "because": "They see each other before they collide. If your data is not live, leave it out: a stale face is worse than none."
+    },
+    {
+      "if": "One of those who speak or work here is a machine",
+      "use": "ai-with-its-state",
+      "because": "The square says it is no person, and its sign says whether to wait, to answer or to help."
     }
   ],
   "compare": {
@@ -133,6 +150,14 @@
         "2 to 5, then a number",
         "One button with a list",
         "A live connection"
+      ],
+      "ai-with-its-state": [
+        "Nothing, or opens its settings",
+        "You write to it directly",
+        "Yes",
+        "One moves at a time",
+        "Same, in the chat head",
+        "A live state from the server"
       ]
     }
   },
@@ -156,7 +181,8 @@
     "\"+1\" at the end of a stack. That place could hold the face itself.",
     "Facts that exist only on hover: a phone has none, and a keyboard user never sees them.",
     "Reading the face out as \"image, MO, Milo Ostrander\". Hide the picture from screen readers when the name is next to it.",
-    "A row of live faces that is rebuilt on every update, or moves while somebody aims at it. Presses go missing or reach the wrong person."
+    "A row of live faces that is rebuilt on every update, or moves while somebody aims at it. Presses go missing or reach the wrong person.",
+    "An AI that shows the same moving sign for thinking, waiting for you and stuck."
   ],
   "usedIn": [
     "record-pages",
@@ -176,7 +202,9 @@
     "sync-presence",
     "share-dialogs",
     "people-directories",
-    "customer-profiles"
+    "customer-profiles",
+    "ai-assistant-pages",
+    "prompt-boxes"
   ],
   "sources": [
     {
@@ -281,6 +309,30 @@
       "publisher": "Microsoft",
       "howUsed": "A card with picture, name and role, then sections for contact details, organisation and messages.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Agent state",
+      "url": "https://docs.livekit.io/frontends/build/agent-state/",
+      "publisher": "LiveKit",
+      "howUsed": "The list of states a voice agent reports, and that the screen should follow them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Carbon for AI",
+      "url": "https://carbondesignsystem.com/guidelines/carbon-for-ai/",
+      "publisher": "IBM",
+      "howUsed": "Mark every place where AI is at work, and never use the mark as decoration.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Agent Avatar",
+      "url": "https://smoothui.dev/docs/components/agent-avatar",
+      "publisher": "SmoothUI",
+      "howUsed": "A different picture for each agent, made from its name.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -888,6 +940,129 @@
         "hr"
       ],
       "origin": "sourced"
+    },
+    {
+      "id": "ai-with-its-state",
+      "name": "AI avatar that shows its state",
+      "usefulness": 54,
+      "idea": "A square mark for an AI assistant that changes while it listens, thinks, works or waits for you.",
+      "bestFor": "Chats, comments and task lists where an AI assistant works beside people",
+      "avoidWhen": "The AI only fills in a field or sorts a list. Then a small label AI is enough",
+      "tradeoffs": {
+        "gains": [
+          "Nobody takes a machine for a colleague",
+          "A long wait is not mistaken for a crash",
+          "You see from afar that it waits for your answer"
+        ],
+        "costs": [
+          "The server has to report the state all the time",
+          "Movement draws the eye: only one may move at a time",
+          "Six signs mean nothing without their words"
+        ]
+      },
+      "seenIn": [
+        "LiveKit (agent states: connecting, listening, thinking, speaking, failed)",
+        "IBM Carbon for AI (an AI label wherever AI is at work)",
+        "SmoothUI Agent Avatar (a shape made from the name of each agent)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Square with round corners (26% of its size). People stay round",
+          "Inside at rest: the assistant’s own mark or first letter, in its own colour",
+          "Inside while busy: a sign for the state",
+          "Beside it: the name, and under it the state in words",
+          "In a thread: the name, then a small badge AI",
+          "Stop button at the end of the head while it works"
+        ],
+        "flow": [
+          "Ask by text, or press the microphone and speak",
+          "Thinking: three dots, and the seconds after the first one",
+          "Working: a ring turns round the small mark, and the words name the task: Checking 48 orders, 3 s",
+          "It answers. If it needs a yes, the square is filled with a question mark and the line says Needs your answer",
+          "Answer: it works again, says what it did, and its mark comes back",
+          "Stop at any time: it says that nothing was sent or changed, with Carry on"
+        ],
+        "behaviour": [
+          "Six states: ready, listening, thinking, working, needs you, stopped. Two at once: the one that needs a person wins",
+          "Picture and words come from one value, so they never differ",
+          "Thinking has no result to name yet; as soon as there is a task, it is working and the task is named",
+          "Only the avatar in the head moves. Those in old messages show the mark, still",
+          "Colour and mark come from the assistant and stay the same on every screen. Two assistants never share both",
+          "Colour changes only for two states: filled when it needs you, red when it stopped",
+          "Under 24 px show the sign only, with the sentence beside it",
+          "No human face and no human name",
+          "When the state is not known for 10 seconds, show stopped and the reason, never an endless ring"
+        ],
+        "states": [
+          "Ready: its own mark",
+          "Listening: four bars that follow the voice",
+          "Thinking: three dots",
+          "Working: a ring round its mark, and the task",
+          "Needs you: filled, question mark, buttons in the answer",
+          "Stopped: red, exclamation mark, the reason and a way on"
+        ],
+        "keyboard": [
+          "Enter: ask",
+          "Tab: Stop comes before the answer",
+          "After the answer to its question the focus goes back to the text field"
+        ],
+        "phone": "The same head stays on top of the chat with the state in words. Avatars in messages are 32 px, the six states never shrink under 20 px.",
+        "a11y": [
+          "The picture is hidden from screen readers; name and state are text",
+          "Each new state is announced once and politely, the seconds are not",
+          "With reduced motion the signs stand still and stay different in shape"
+        ],
+        "copy": [
+          "Say the task: “Checking 48 orders”, not “Processing”",
+          "“Needs your answer”",
+          "“Stopped by you. Nothing was sent or changed.”",
+          "Who it is: “AI, set up by Colette Aubert”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same square in the head of the chat and in the notification"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The square fills the middle, the state in one word under it"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "A short tone for listening, and “Give me a moment” when it takes longer than two seconds"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A sign before the line, and the task in words: “checking 48 orders”"
+        }
+      ],
+      "alternatives": [
+        "person-line",
+        "who-is-here-now",
+        "ai-assistant-pages/assistant-side-panel",
+        "prompt-boxes/talk-to-it"
+      ],
+      "states": [
+        "needs-you",
+        "ready",
+        "listening",
+        "thinking",
+        "working",
+        "stopped"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "any",
+        "support",
+        "commerce"
+      ]
     },
     {
       "id": "faces-that-filter",

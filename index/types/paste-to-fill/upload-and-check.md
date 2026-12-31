@@ -87,5 +87,5 @@ The start offers the camera first. The page is a low strip on top that moves to 
 
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/paste-and-review.md): The pasted text stays on the left; every word that was used is marked with its field.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - Alternative to [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.

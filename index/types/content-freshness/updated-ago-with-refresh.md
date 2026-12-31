@@ -3,7 +3,7 @@
 
 The age of the figures counts up beside a Refresh button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, stock, balances, reports and dashboards that come from somewhere else.
@@ -82,3 +82,4 @@ Age and Refresh stand on one line under the title. The age is always visible. Pu
 - [Live-updating table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Figures not final](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/figures-not-final.md): The number is marked not final, with what is missing, and when it will be complete.

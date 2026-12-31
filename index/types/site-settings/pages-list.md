@@ -3,7 +3,7 @@
 
 All pages with address and state. A panel changes the address and keeps old links working.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites where somebody looks after addresses: shops, help centres, company sites
@@ -83,3 +83,4 @@ Rows become cards: name, address, state, More. The panel fills the screen. The t
 - [Page tree with publish state](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 - [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md): Change the details of what is selected while you see the result.
 - [Web address field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
+- Alternative to [Old addresses to new ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/old-addresses-to-new.md): Addresses visitors did not find, each with a page offered to send it on to.

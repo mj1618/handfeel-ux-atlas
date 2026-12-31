@@ -3,8 +3,8 @@
 
 See what is new and pick something worth reading.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: blog home, blog index, blog listing page, post list, article list, news page, magazine home page, news front page, resource centre, content hub, newsletter archive, insights page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: blog-index-pages/one-running-story.
+7 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: blog home, blog index, blog listing page, post list, article list, news page, magazine home page, news front page, resource centre, content hub, newsletter archive, insights page, hub page, topical event page, topic page, story page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If different readers want different topics, and your best posts are old: **Blog with category sections** (`sections-by-topic`). Each topic keeps its best three in view, whatever was published last.
 - If the email is the product and the page has to win subscribers: **Newsletter archive with sign-up** (`newsletter-archive-with-sign-up`). People read a whole issue beside the form, which is better proof than a promise about it.
 - If several new stories a day, and an editor who ranks them: **News front page** (`newspaper-front-page`). Size shows what matters. Without daily editing the sizes soon mean nothing.
+- If one subject keeps moving for months: a new law, an election, a building project: **Topic page for one running story** (`one-running-story`). People find where it stands, the newest post, the background and the next date at one address.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Blog with category sections | Three newest, then topics | 6 | 3 presses | Open its topic, or search | Yes, but plain | Three picks per topic | 30 to 500 |
 | Newsletter archive with sign-up | One whole issue, sign-up form | 1 issue | By search only, no topics | Search only | Made for it | One issue a month | 5 to 300 issues |
 | News front page | The top story | 11, in three sizes | 2 presses | Search only | Lead needs one | Every day | 500 or more |
+| Topic page for one running story | Where it stands today | 6 | Not its job | From the start, oldest first | Made for it | One sentence per change | 5 to 50 on one story |
 
 ## Options
 
@@ -58,6 +60,11 @@ Read the latest issue in full beside the sign-up form, with past issues below. B
 
 Stories in different sizes, placed by an editor: the biggest matters most. Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them. Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week. In the test: Lively and ranked. The eye knows where to start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newspaper-front-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newspaper-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/newspaper-front-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/newspaper-front-page.html)
+
+### 7. Topic page for one running story (`one-running-story`)
+
+Everything on one story at one address: where it stands, latest posts, background, dates and people. Best for: A subject with news over months: a law on its way, an election, a merger, a long building project. Avoid when: There are fewer than about five posts, or the posts share a topic but no story. Then it is an ordinary topic list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/one-running-story.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/one-running-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/previews/one-running-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/blog-index-pages/one-running-story.html)
 
 ## Pitfalls
 
@@ -106,6 +113,6 @@ Goals:
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Parts of an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=blog-index-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.json

@@ -28,11 +28,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, terms-consent, footers
 - public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings
-- shared-item-pages (Shared link and password; public share): file-viewers, extra-checks, share-dialogs
+- shared-item-pages (Shared link and password; public share): extra-checks, share-dialogs
 - side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
-- status-pages (uptime page; incident page): timelines, status-labels
+- status-pages (uptime page; incident page): timelines, status-labels, alert-watch
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
@@ -77,7 +77,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
 - download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs
-- portfolio-pages (work samples; project gallery): card-grids, file-viewers, footers
+- portfolio-pages (work samples; project gallery): card-grids, footers
 - course-catalogues (school programme; course catalogue by level): group-bookings, quizzes
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
@@ -91,7 +91,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts, subscription-changes
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
-- call-screens (Voice and video calls; call control bar): message-threads, device-permission-prompts, meeting-notes
+- call-screens (Voice and video calls; call control bar): message-threads, device-permission-prompts, meeting-notes, sync-presence
 - discussion-pages (thread page; forum topic): message-composers, comments
 - call-set-up (join meeting; green room): device-permission-prompts, event-editors
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
@@ -113,23 +113,24 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Files and content
 
-- uploads (file upload; dropzone): file-viewers, imports-exports, form-validation, editable-grids, media-players, long-jobs
+- uploads (file upload; dropzone): imports-exports, form-validation, editable-grids, media-players, long-jobs
 - article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
 - content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels
-- blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, footers
+- blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, timelines, footers
+- file-viewers (lightbox; image viewer): comments, card-grids, search-boxes, imports-exports, comparisons, reading-settings, share-dialogs
 - file-managers (documents page; files page): wayfinding, bulk-actions, table-filters, card-grids, selects, share-dialogs, menus, confirmations
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
 - changelog-pages (what's new; release notes): product-tours, status-labels, tabs
-- media-library-pages (digital asset management; DAM): file-viewers, card-grids, table-filters, search-boxes, bulk-actions, saved-views, share-dialogs, confirmations
+- media-library-pages (digital asset management; DAM): card-grids, table-filters, search-boxes, bulk-actions, saved-views, text-editors, share-dialogs, confirmations
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
-- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
+- page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering, data-tables, rule-builders
 - article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
 - video-pages (watch page; player page): comments, search-boxes
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
-- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
+- presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs, countdowns
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts

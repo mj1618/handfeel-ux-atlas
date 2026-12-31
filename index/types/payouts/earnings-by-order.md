@@ -80,3 +80,4 @@ One column. An open row puts the steps first and the sum below.
 - [Payouts overview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
 - [Payout breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- Alternative to [What you would earn (affiliate programme)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/what-you-would-earn.md) in Partner, sponsor and referral pages: A slider for the people you send, the monthly sum it brings, when it is paid, and your link.

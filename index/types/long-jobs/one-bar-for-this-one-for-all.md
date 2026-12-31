@@ -3,7 +3,7 @@
 
 Two bars: a thick one for all 24 files, a thin one for the file it is on, with Skip this file.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A handful to some hundred things of very different size: uploads, downloads, copies, backups, imports of several files.
@@ -87,3 +87,4 @@ The same order in one column, Pause and Stop all under the title. The list of fi
 - [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- Alternative to [Go on where it stopped](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/go-on-where-it-stopped.md): A job that broke off shows how far it came. Go on from there, or begin again.

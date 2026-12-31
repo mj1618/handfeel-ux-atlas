@@ -4,7 +4,7 @@
 Let people place, draw and arrange things freely on a surface, alone or together, and find their way around it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker.
+8 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker, grid settings, grids and guides, layout grid, pixel grid, isometric grid, dot grid, snap to grid.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to sketch, mark or write by hand: **Drawing canvas** (`drawing-canvas`). A pen, colours and an eraser, and nothing to arrange.
 - If the surface is larger than several screens: **Infinite canvas with overview map** (`infinite-canvas`). An overview map and a list of frames bring people to the right part.
 - If a group must come to a decision in one meeting: **Whiteboard with steps** (`workshop-board`). Write, group, vote and decide are steps, so nobody has to explain them.
+- If everything has to keep the same spacing: screens, plans, icons, maps: **Visible grid with snapping** (`visible-grid`). A grid people can see gives the sizes and gaps, and things jump onto it.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Drawing canvas | One sheet | Strokes | Not needed | Possible, slow | Very good | Medium |
 | Infinite canvas with overview map | No edges, very large | Frames made elsewhere | Map, list, next and previous | Everything | Frame by frame | Medium to high |
 | Whiteboard with steps | Groups that fill themselves | Notes | Steps | Notes to groups by menu | Good | High |
+| Visible grid with snapping | On any canvas | Nothing: it measures | Not its job | One arrow, one square | Good | Low to medium |
 
 ## Options
 
@@ -65,6 +67,11 @@ A very large surface with a small map, a list of frames and titles that stay rea
 
 A board that leads a group: write alone, sort together, vote, then decide who does what. Best for: Looking back at a project, choosing ideas and planning, with four to twelve people. Avoid when: People want to think freely, or the group works at different times without a leader.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/workshop-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/workshop-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/workshop-board.html)
+
+### 8. Visible grid with snapping (`visible-grid`)
+
+Squares, dots, columns or isometric lines behind the work, and things jump onto them. Best for: Screens, floor plans, icons, pixel work, maps and diagrams where all sizes come from one measure. Avoid when: People place a few things freely and only want them in line. Smart guides do that without a pattern behind the work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/visible-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/visible-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/previews/visible-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/canvas-editors/visible-grid.html)
 
 ## Pitfalls
 

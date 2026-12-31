@@ -4,7 +4,7 @@
 Hear about real problems early, and about nothing else.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: monitoring alerts, alert list, alert centre, incident list, incident management, on-call alerts, watchdog, health status, status board, anomaly alert, alert rule, threshold alert, snooze alert, mute alert, alert grouping, alert fatigue, retry, escalation, heartbeat monitor, cron monitor, dead man’s switch, follow a task, watchers, task followers, subscribers, collaborators on a task, watch issue, why am I getting this.
+11 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: monitoring alerts, alert list, alert centre, incident list, incident management, on-call alerts, watchdog, health status, status board, anomaly alert, alert rule, threshold alert, snooze alert, mute alert, alert grouping, alert fatigue, retry, escalation, heartbeat monitor, cron monitor, dead man’s switch, follow a task, watchers, task followers, subscribers, collaborators on a task, watch issue, why am I getting this, alert rules list, monitors list, alert definitions, manage alerts, noisy alerts, uptime check, uptime monitor, monitor setup, health check, ping monitor, API monitor, website monitoring.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have to live with a known problem for a while: **Mute until threshold** (`quiet-until-worse`). A plain mute hides it when it gets worse. This one does not.
 - If something should come every day, such as a backup or a file: **Missing event alert** (`did-not-happen`). Silence raises no error, so only the usual time can tell.
 - If many things are watched, on a wall or at the start of the day: **Health status board** (`health-board`). Fixed places and no colour when fine: one look is enough.
+- If there are more than about ten rules, and some alert all day while others never do: **All alert rules in one list** (`all-alert-rules`). Counts per rule show at once which two to fix, and which ones nobody has ever tested.
+- If nothing is measured yet and you want to know when a website or service is down: **Uptime check set-up** (`watch-an-address`). An address is all it takes. The test shows at once whether the check will work.
 
 ## Compare
 
@@ -31,7 +33,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Auto-retry with escalation | Is it being dealt with? | By connection | Few reach a person | Wait, try now, pause | Good, tries stand upright | Medium: safe repeats |
 | Mute until threshold | May I ignore this for now? | One alert at a time | Quietens the known ones | Accept up to a limit | Good | Medium |
 | Missing event alert | What did not come? | Missing first, then by time | One row per expected thing | Chase it, or excuse it | Good | Medium: learns usual times |
+| All alert rules in one list | Are our rules any good? | Most alerts first, or by service | Shows which rules cause them | Turn off, change, test | Good, as cards | Medium: count per rule |
 | Health status board | Is everything all right? | Fixed places | Good: shows where | Look, open one | Fair, becomes a list | Low |
+| Uptime check set-up | Is this address up? | One address at a time | Two failures make one alert | Test it, choose who hears | Good, one column | Low: a check from outside |
 
 ## Options
 
@@ -75,10 +79,20 @@ Mute a known problem up to a limit. It speaks again only if it gets worse, or on
 Knows when each thing usually arrives, and tells you when one has not come. Best for: Backups, reports, files, deliveries and imports that come at regular times. Avoid when: Things come irregularly: then silence means nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/did-not-happen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/did-not-happen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/did-not-happen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/did-not-happen.html)
 
-### 9. Health status board (`health-board`)
+### 9. All alert rules in one list (`all-alert-rules`)
+
+Every rule with a switch, its last alert and how often it alerted in 30 days, noisiest first. Best for: Teams with more than ten rules, made by several people over the years. Avoid when: There are only a handful of fixed alerts. Switches in the settings are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/all-alert-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/all-alert-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/all-alert-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/all-alert-rules.html)
+
+### 10. Health status board (`health-board`)
 
 A tile for every check, always in the same place. Only the ones with trouble have colour. Best for: Twenty to a hundred things that are watched, on a wall screen or first thing in the morning. Avoid when: You watch fewer than ten things, or people only need the problems.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/health-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/health-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/health-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/health-board.html)
+
+### 11. Uptime check set-up (`watch-an-address`)
+
+Type an address and test it at once, then choose how often it is checked and who is told. Best for: Websites, checkouts, sign-in pages and interfaces for other programs that have to be reachable. Avoid when: You already collect the figures: set a limit on them instead. An address that answers can still be slow or wrong.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/watch-an-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/watch-an-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/previews/watch-an-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/alert-watch/watch-an-address.html)
 
 ## Pitfalls
 

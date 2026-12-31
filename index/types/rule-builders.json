@@ -3,7 +3,7 @@
  "name": "Rule and condition builders",
  "section": "forms",
  "job": "Let someone say which records a rule applies to, and what then happens.",
- "summary": "Set conditions and an action, and see which records the rule catches before it is on.",
+ "summary": "Conditions and an action in rows, sentences, groups, tables or a grid, with a check of what the rule catches.",
  "usefulness": 62,
  "aka": [
   "condition builder",
@@ -21,7 +21,15 @@
   "business rules",
   "natural language rule builder",
   "AI rule builder",
-  "if this then that"
+  "if this then that",
+  "rules matrix",
+  "rule grid",
+  "fallback rules",
+  "default and exceptions",
+  "rules by customer and item type",
+  "circulation rules",
+  "loan policy matrix",
+  "price matrix"
  ],
  "tags": [
   "conditions",
@@ -66,6 +74,11 @@
    "if": "There are many fields and people do not know their names",
    "use": "describe-in-words",
    "because": "Writing it is quickest, as long as the reading is shown phrase by phrase. Keep condition rows below it to correct it."
+  },
+  {
+   "if": "Two kinds decide together, such as customer and item, and most pairs follow a default",
+   "use": "grid-with-fallback",
+   "because": "Every pair shows its answer and where it comes from, and only the exceptions are filled in."
   }
  ],
  "compare": {
@@ -133,6 +146,14 @@
     "Try a record, count per rule",
     "Fair, rules become cards",
     "High"
+   ],
+   "grid-with-fallback": [
+    "Fill in a cell",
+    "One answer per pair, with defaults",
+    "Good: look up row and column",
+    "Every result is in its cell",
+    "Good: one customer at a time",
+    "Medium"
    ]
   }
  },
@@ -161,7 +182,8 @@
   "A rule that is on and changes with every key: half an amount is live for a moment. Hold changes until Save, and offer Discard.",
   "Redrawing a row while somebody types in its select. The browser then starts the search again, and \"Deliv\" picks Earlier orders. Leave the control in use in the page.",
   "Two buttons with the same words, one inside the group and one outside. Say how it joins: And condition, Or condition.",
-  "Reading \"but not if they collect it\" as its opposite. Try the exceptions first when a model or a parser writes the rule."
+  "Reading \"but not if they collect it\" as its opposite. Try the exceptions first when a model or a parser writes the rule.",
+  "An empty cell in a grid of rules with nothing in it. Nobody knows if it means no, not set or the default. Show the value it takes and where from."
  ],
  "usedIn": [
   "automation-builders",
@@ -182,7 +204,8 @@
   "segmented-controls",
   "form-validation",
   "saving-changes",
-  "toasts"
+  "toasts",
+  "editable-grids"
  ],
  "sources": [
   {
@@ -291,6 +314,14 @@
    "publisher": "Brex",
    "howUsed": "If and then pairs for expenses, in sections. Here the last rule that fits wins, which shows why the direction must be written on the page.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Administration: circulation and fines rules",
+   "url": "https://koha-community.org/manual/latest/en/html/administration.html",
+   "publisher": "Koha",
+   "howUsed": "Rules by patron category and item type, with All for either, and a fixed order from the most specific rule to the default for everything.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1241,11 +1272,11 @@
      "as": "alternative"
     },
     {
-     "ref": "support-inboxes/routing-rules",
+     "ref": "rule-builders/grid-with-fallback",
      "as": "alternative"
     },
     {
-     "ref": "experiments-rollouts/feature-flag-rules",
+     "ref": "support-inboxes/routing-rules",
      "as": "alternative"
     }
    ],
@@ -1256,6 +1287,139 @@
     620
    ],
    "previewPhone": "web/forms/rule-builders/previews/decision-table-phone.jpg"
+  },
+  {
+   "id": "grid-with-fallback",
+   "name": "Grid of two kinds with a fallback",
+   "usefulness": 41,
+   "idea": "Customers down, items across, a rule where they meet. An empty cell shows the default it follows.",
+   "bestFor": "Return periods, loan rules, prices, fees, delivery times and access by two kinds: customer and item, role and place, plan and country.",
+   "avoidWhen": "Three or more things decide, amounts and ranges matter, or the order of rules does. Take a decision table.",
+   "tradeoffs": {
+    "gains": [
+     "Every pair has a visible answer, so nothing is forgotten",
+     "A new customer kind works at once, from the defaults",
+     "Only exceptions have to be kept up",
+     "One default changes many cells in one go"
+    ],
+    "costs": [
+     "Two kinds only",
+     "The order of the defaults must be learned: customer before item",
+     "Wide with more than about eight columns",
+     "A changed default reaches cells people are not looking at"
+    ]
+   },
+   "seenIn": [
+    "Koha (circulation rules)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading and one line with the order: an empty cell follows its customer, then its item, then the rule for everything",
+     "Two views: Grid, and List of rules",
+     "The grid: customers down the side, items across. The first row is Every customer, the first column Every item; both have a grey ground because they hold the defaults",
+     "A cell with its own rule: the value in bold, the second fact below it (60 days, we pay postage)",
+     "An empty cell: the value it takes, in grey and not bold, and “from Member” or “from Electrical”",
+     "Under the grid one line about the cell you point at: its value, and which rule decides it",
+     "The list: one row per rule that somebody made, with how many cells it decides, and a cross",
+     "A bar at the bottom while something is not saved"
+    ],
+    "flow": [
+     "Point at an empty cell. The cell it takes its value from lights up",
+     "Press the cell. A small panel offers: Leave empty with the value it then has, Own rule with days and postage, or No returns",
+     "Press Apply. The cell turns bold, and a dot marks it until it is saved",
+     "Change a default the same way. The panel says how many empty cells follow it, and they all change",
+     "To go back to the default choose Leave empty, or press Delete on the cell",
+     "Press Save. New orders follow the new rules"
+    ],
+    "behaviour": [
+     "Only rules that somebody made are stored. Never copy a default into the cells",
+     "The order is fixed and written on the page: own rule, then the customer’s, then the item’s, then the one for everything",
+     "A cell follows as a whole: days and postage come from the same rule, never one from each",
+     "The rule for everything cannot be emptied, so every pair has an answer",
+     "An own rule with the same value as the default stays an own rule. It does not move when the default does",
+     "A new customer or item starts empty and works at once",
+     "Changes wait for Save. Discard offers Undo",
+     "What was ordered before keeps the rules of its day",
+     "List of rules is ordered from general to special. Adding a pair that has a rule is refused with a word"
+    ],
+    "states": [
+     "default: a few own rules, the rest follow",
+     "editing: the panel of one cell",
+     "changed: dots, and the bar with the count",
+     "as-list: one row per rule",
+     "only-the-default: one rule decides all",
+     "no-permission: to read only, with who may change it"
+    ],
+    "keyboard": [
+     "Arrow keys, Home and End: move between cells, one stop for Tab",
+     "Enter: opens the cell",
+     "A digit: opens it as an own rule and starts the number",
+     "Delete or Backspace: empties the cell, with Undo",
+     "Escape: closes the panel, focus back on the cell"
+    ],
+    "phone": "Choose one customer above. Below it stands a list of all items with their value and where it comes from. The panel is a sheet from the bottom.",
+    "a11y": [
+     "A grid with row and column headers and one tab stop",
+     "Each cell says all of it: Member, Electrical: 60 days, we pay postage. Empty, follows Member",
+     "Own and followed differ in weight and words, not only in grey",
+     "The line under the grid follows focus as well as the pointer"
+    ],
+    "copy": [
+     "Every customer, Every item, not All, Any or an asterisk",
+     "“from Member” in the cell",
+     "Leave empty: 60 days. Say what happens, not Reset or Inherit",
+     "“5 empty cells follow this rule and change with it.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One kind is chosen on top, the other is a list with values"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "editable-grids",
+     "how": "The full grid, with the first row and column fixed while it scrolls"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Answers for one pair: Members can return electrical goods for 60 days, as they can everything"
+    }
+   ],
+   "alternatives": [
+    "decision-table",
+    "permissions/grid-of-rights",
+    "settings-pages/set-for-everyone-or-here",
+    "condition-rows"
+   ],
+   "states": [
+    "default",
+    "editing",
+    "changed",
+    "as-list",
+    "only-the-default",
+    "no-permission"
+   ],
+   "height": 560,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking",
+    "hr",
+    "logistics",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/rule-builders/grid-with-fallback.html",
+   "preview": "web/forms/rule-builders/previews/grid-with-fallback.jpg",
+   "previewSize": [
+    1200,
+    560
+   ],
+   "previewPhone": "web/forms/rule-builders/previews/grid-with-fallback-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -1265,7 +1429,7 @@
   "customer-lists",
   "report-builders",
   "form-builders",
-  "journey-builders"
+  "page-builders"
  ],
  "path": "web/forms/rule-builders",
  "doc": "index/types/rule-builders.md",

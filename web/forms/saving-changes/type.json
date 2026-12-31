@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 85,
   "job": "Save what someone changed, and show that it is saved.",
-  "summary": "Save and Cancel, unsaved changes bar, autosave, drafts, conflicts, deleted records, what a change applies to.",
+  "summary": "Save, unsaved changes bar, autosave, drafts, conflicts, reasons, start dates, templates, what a change applies to.",
   "aka": [
     "save button",
     "save and cancel",
@@ -35,7 +35,20 @@
     "edit and delete conflict",
     "keep or drop",
     "restore with my changes",
-    "record no longer exists"
+    "record no longer exists",
+    "reason for change",
+    "change reason",
+    "audit reason",
+    "justification",
+    "edit comment",
+    "effective-dated change",
+    "scheduled field change",
+    "change takes effect later",
+    "pending changes",
+    "update template",
+    "apply changes to template",
+    "save changes back to the template",
+    "keep original"
   ],
   "tags": [
     "form",
@@ -86,6 +99,21 @@
       "if": "Somebody can delete a record while a colleague has it open. Add this to any of the others",
       "use": "deleted-while-you-edited",
       "because": "There is nothing to compare field by field. The question is whether it exists. Not tested yet."
+    },
+    {
+      "if": "Prices, pay, rents or rates change on a known day, and more changes are already planned",
+      "use": "starts-on-a-day",
+      "because": "The value of today and those to come stand on one line, and each can be moved or withdrawn."
+    },
+    {
+      "if": "Somebody will ask later why a price, a stock count or a date was changed. Add this to any of the others",
+      "use": "ask-for-a-reason",
+      "because": "The reason is known now and forgotten next week. It asks only for the fields that matter."
+    },
+    {
+      "if": "People start from a template and adjust it on the way: orders, checklists, workouts, projects",
+      "use": "update-the-template-too",
+      "because": "The question comes once, when the work is done, and shows each difference. Nobody has to edit the template apart."
     }
   ],
   "compare": {
@@ -161,6 +189,30 @@
         "Your changes stay beside the form",
         "Undo leads back to the question",
         "Medium: needs a trash"
+      ],
+      "starts-on-a-day": [
+        "At midnight on the chosen day",
+        "1",
+        "A new point on the line",
+        "Asks nothing: the form is short",
+        "Withdraw or move until the day",
+        "Medium to high: dated values"
+      ],
+      "ask-for-a-reason": [
+        "On Save, after a reason",
+        "1, plus 2 for the reason",
+        "Saved, and in the history",
+        "Asks if something changed",
+        "Undo, which is recorded too",
+        "Low to medium"
+      ],
+      "update-the-template-too": [
+        "For the next run",
+        "0 to keep, 1 to update",
+        "A line names the changes",
+        "The run is safe already",
+        "One Undo for the template",
+        "Medium: compare run and template"
       ]
     }
   },
@@ -191,7 +243,10 @@
     "Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.",
     "Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.",
     "Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer.",
-    "Saving over a deletion without a word. The record is back, and the person who deleted it finds out from a customer."
+    "Saving over a deletion without a word. The record is back, and the person who deleted it finds out from a customer.",
+    "Asking for a reason at every save. People then press the first line without reading. Ask only for the fields somebody will question later.",
+    "Asking about the template before the work itself is safe, or at each small change on the way. Finish the run first, then ask once.",
+    "A planned change that can be seen only on its day. Show it beside the value of today, with who planned it."
   ],
   "usedIn": [
     "settings-pages",
@@ -212,7 +267,8 @@
     "versions-suggestions",
     "change-history",
     "sync-presence",
-    "file-managers"
+    "file-managers",
+    "approvals"
   ],
   "sources": [
     {
@@ -364,6 +420,46 @@
       "url": "https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/concurrency?view=aspnetcore-8.0",
       "publisher": "Microsoft",
       "howUsed": "The usual poor answer: Unable to save, the department was deleted by another user. What deleted-while-you-edited replaces.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Reason for Change",
+      "url": "https://quality.veevavault.help/en/lr/769482",
+      "publisher": "Veeva Vault",
+      "howUsed": "Saving certain fields asks for a reason from a list, some reasons need a comment, and the history shows both.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Update template",
+      "url": "https://help.motra.com/en/articles/9696236-update-template",
+      "publisher": "Motra",
+      "howUsed": "At the end of a workout you choose which kinds of changes go back into the template.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Creating and completing a workout",
+      "url": "https://www.metric.coach/user-guide/creating-and-completing-a-workout",
+      "publisher": "Metric",
+      "howUsed": "Finishing offers to save the workout only, or to update the program as well.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Effective dating for employee information",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_4659236711.html",
+      "publisher": "Oracle NetSuite",
+      "howUsed": "A change can carry a day in the future or the past, and takes effect on it whenever it was entered.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Subscription schedules",
+      "url": "https://docs.stripe.com/billing/subscriptions/subscription-schedules",
+      "publisher": "Stripe",
+      "howUsed": "Changes follow each other in phases; coming ones can be edited, and a schedule can be released.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1422,6 +1518,374 @@
         "commerce",
         "crm",
         "projects"
+      ]
+    },
+    {
+      "id": "starts-on-a-day",
+      "name": "Change that starts on a day",
+      "usefulness": 50,
+      "idea": "Today’s value and the planned ones stand on a line of dates. Move or withdraw any of them.",
+      "bestFor": "Prices, pay, rents, tax rates, opening hours and roles that change on a known day, often more than once.",
+      "avoidWhen": "A date is a rare exception. Then a date as one answer after Save is enough: ask-what-it-applies-to. If a whole page goes live on a day, take draft-and-publish.",
+      "tradeoffs": {
+        "gains": [
+          "Changes are entered when they are known, not at midnight on the day",
+          "Old and new value are in view together until then",
+          "Several changes in a row stay clear",
+          "For any day you can ask which value counts"
+        ],
+        "costs": [
+          "Every use of the value must ask for its day, which is deep work in the data",
+          "A planned change can surprise a colleague who only looks at today",
+          "Moving or withdrawing one changes what the next one is compared with"
+        ]
+      },
+      "seenIn": [
+        "Oracle NetSuite (employee records)",
+        "Stripe (subscription schedules)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the value and its record: Price of Ceramic mug 350 ml",
+          "A line of dates. First point, filled: Now, since 3 August, $18.00, until Thursday 31 December",
+          "Then one open point per planned change: From Friday 1 January 2027, $19.50, how much more or less, in how many days, who planned it, Move and Withdraw",
+          "Plan a change: New price, First day, and a button that repeats both: Plan $19.50 from 1 January 2027",
+          "Under it one line on what will happen, with the changes before and after",
+          "Which price counts on a day? A date, and the answer as a sentence",
+          "Earlier prices, folded"
+        ],
+        "flow": [
+          "Type the new price and choose the first day. The line below says how long it counts and what takes over",
+          "Press the button. The change joins the line at its place, with Undo",
+          "Move opens a small panel with the date. Withdraw takes the change off the line, with Undo",
+          "At midnight on the day the first planned change becomes the value of now, and the old one goes to Earlier prices",
+          "Whoever opens the record that day reads: The price changed today, as planned, with a way back"
+        ],
+        "behaviour": [
+          "A change is one value with its first day. It has no last day: the next one ends it",
+          "The first day is tomorrow or later. For today, change the value itself",
+          "One change per day. A second one for the same day says that it takes the place of the first, and the button becomes Replace",
+          "A value that is the same as the one before it is refused with a word",
+          "Moving a change past another one is allowed; the order and the differences follow. Moving onto a taken day is not",
+          "Orders and invoices keep the value of their own day, whatever changes later. An order for a later delivery uses the day it was placed",
+          "The day begins at midnight in the time zone of the business. Say it if the team works in several",
+          "A plan is visible wherever the value is edited",
+          "Withdrawing is possible until the day. After that, it is a new change"
+        ],
+        "states": [
+          "default: two changes to come",
+          "nothing-planned: only the value of now",
+          "adding: price and day filled in, with what will happen",
+          "same-day: this one takes the place of another",
+          "moving: the panel with the date",
+          "withdrawn: one change fewer, with Undo",
+          "took-over: the day has come"
+        ],
+        "keyboard": [
+          "Tab: through the planned changes, then the form",
+          "Enter in the form: plans the change",
+          "In a date field: 1 jan, +14 or fri can be typed",
+          "Escape: closes the panel, focus back on Move"
+        ],
+        "phone": "The line of dates stands upright, now on top, each change below with its two buttons. The panel to move one is a sheet from the bottom.",
+        "a11y": [
+          "The line is an ordered list, named The price now and the changes to come",
+          "The buttons name their change: Withdraw the change to $19.50",
+          "The sentence under the form and the answer for a day are live regions",
+          "After planning, the focus is on the new entry"
+        ],
+        "copy": [
+          "From Friday 1 January, with the day of the week",
+          "Withdraw, not Delete or Cancel: Cancel means close",
+          "Until Thursday 31 December, so nobody asks if the day itself counts",
+          "Say who planned it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Under the value one line: $19.50 from 1 January. It opens the upright list"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the news on the day: the price is now $19.50, as planned"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A note two days before to the person who planned it, with Keep, Move and Withdraw"
+        }
+      ],
+      "alternatives": [
+        "ask-what-it-applies-to",
+        "draft-and-publish",
+        "change-history/field-history-popover"
+      ],
+      "states": [
+        "default",
+        "nothing-planned",
+        "adding",
+        "same-day",
+        "moving",
+        "withdrawn",
+        "took-over"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "hr",
+        "property",
+        "accounting"
+      ]
+    },
+    {
+      "id": "ask-for-a-reason",
+      "name": "Ask for a reason",
+      "usefulness": 45,
+      "idea": "Save asks why when a field matters: a short list and a note. The history keeps the answer.",
+      "bestFor": "Prices, stock counts, pay, hours, dates and results that somebody checks later: accounting, warehouses, health, labs, payroll.",
+      "avoidWhen": "Nobody ever reads the reasons, or the field changes many times a day. Then a history without a question is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The reason is written down while it is still known",
+          "A list can be counted: how much stock is lost to damage",
+          "People look twice at the change before it is saved",
+          "Fields that do not matter save without a question"
+        ],
+        "costs": [
+          "Two more presses each time",
+          "People choose the first line when the list does not fit",
+          "The list has to be looked after"
+        ]
+      },
+      "seenIn": [
+        "Veeva Vault (reason for change)",
+        "Oracle NetSuite (change reasons)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The ordinary form with Save and Cancel. A changed field shows its old value: Was $18.00",
+          "One line under the fields: Changing the price or the stock asks for a reason",
+          "The panel that Save opens: the change itself as the title, Price: $18.00 to $19.50",
+          "Why does it change? Three or four reasons that fit this field, the commonest first, then Something else. None is chosen",
+          "Note, optional",
+          "Back, and Save with this reason",
+          "History beside the form: each change with old and new value, the reason, the note in quotation marks, who and when"
+        ],
+        "flow": [
+          "Change the price and press Save. The panel opens",
+          "Choose a reason, add a note if you like, and press Save with this reason",
+          "The panel closes. Beside Save stands Saved 10:42 am and Undo, and the change with its reason is on top of the history",
+          "A change to the category alone is saved without a question",
+          "Back or Escape closes the panel. Nothing is saved, and what was typed stays"
+        ],
+        "behaviour": [
+          "Only marked fields ask, and the form says which before anybody types",
+          "Each field has its own list. Stock offers Counted again and Damaged or lost, a price does not",
+          "Nothing is chosen beforehand: a default would become the reason for everything",
+          "Something else needs the note. For the others it stays optional",
+          "Two marked fields in one save: one panel, one question for each",
+          "Other changed fields are saved along with it, without a reason. The panel names them",
+          "Checks run before the question, so nobody explains a value that is then refused",
+          "Saved together: value and reason, or neither. No answer from the server keeps the panel and its answer",
+          "A reason cannot be edited later. Undo adds a line of its own to the history and removes none",
+          "Lists stay at five reasons or fewer. Look at Something else now and then: what comes often gets its own line"
+        ],
+        "states": [
+          "default: the question is open, nothing chosen",
+          "form: a change that is not saved yet",
+          "two-reasons: price and stock in one save",
+          "needs-a-note: Something else without a note",
+          "saved: result beside Save, reason in the history",
+          "no-question: a field that does not ask",
+          "failed: no answer from the server"
+        ],
+        "keyboard": [
+          "Enter in a one-line field: save, which opens the question",
+          "Up and Down: choose a reason. Enter: save with it",
+          "Ctrl or Cmd+Enter in the note: save",
+          "Escape: back to the form"
+        ],
+        "phone": "The panel is a sheet from the bottom with the same order. The history stands under the form.",
+        "a11y": [
+          "The panel is a dialog named by the change",
+          "The reasons are one radio group per field, named by the question or the change",
+          "The two fields that ask point to the line that says so",
+          "A missing reason takes the focus and is said beside the list"
+        ],
+        "copy": [
+          "The change is the title, not Reason required",
+          "Reasons in words of the trade: Counted again, not Adjustment type B",
+          "Something else, then a note, never Other alone",
+          "Say in a few words what the reason is"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "An action sheet after Save: one press on a reason saves. Something else opens the keyboard"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Three reasons as large rows. Notes are left to the phone, or spoken"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Asks once: Why? The answer is kept as the note and sorted into the list"
+        }
+      ],
+      "alternatives": [
+        "ask-what-it-applies-to",
+        "save-button",
+        "change-history/field-history-popover",
+        "change-history/record-history-panel"
+      ],
+      "states": [
+        "default",
+        "form",
+        "two-reasons",
+        "needs-a-note",
+        "saved",
+        "no-question",
+        "failed"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "accounting",
+        "hr",
+        "health",
+        "logistics"
+      ]
+    },
+    {
+      "id": "update-the-template-too",
+      "name": "Update the template too?",
+      "usefulness": 41,
+      "idea": "When a run is finished it lists what differed from the template, and you tick what to keep.",
+      "bestFor": "Work that starts from a template and is adjusted each time: stock orders, checklists, workouts, projects, meeting agendas, invoices.",
+      "avoidWhen": "The template is a rule others must follow, such as a safety checklist. Then changes go through its owner. Not for a repeating date either: ask-what-it-applies-to.",
+      "tradeoffs": {
+        "gains": [
+          "Templates stay up to date without anybody editing them",
+          "One question at the end, not one at each change",
+          "Some changes can be kept and others left",
+          "What repeats is ticked already, so most answers are one press"
+        ],
+        "costs": [
+          "One more thing after the work is done",
+          "Run and template must be compared line by line",
+          "People who share a template change it for each other"
+        ]
+      },
+      "seenIn": [
+        "Hevy (update routine or keep original)",
+        "Motra (update template)",
+        "Metric (save and update program)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "First the result: Order PO-1042 is placed",
+          "Below it a box: Change the template too? “5 things differed from Monthly stock order. Tick what next month’s order should start with.”",
+          "One row per difference: a tick box, the name, old and new (24 struck through, 36), or Add 10, Take out, Replace. Under the name how often it happened: The same in the last 3 orders, First time",
+          "Update template with 3 changes, Keep it as it is, Save as a new template"
+        ],
+        "flow": [
+          "Start from the template and change what you need. Nothing is asked on the way",
+          "Finish: Place order. The order is safe before the question comes",
+          "Look at the ticks, change them if you like, and press Update template with 3 changes",
+          "One line takes the place of the box: Monthly stock order is updated with 3 changes. 2 stay in this order only. Undo",
+          "Or Keep it as it is. Or Save as a new template: give it a name, and it holds the whole run as it was",
+          "Leaving the page without an answer keeps the template"
+        ],
+        "behaviour": [
+          "No difference, no question: one line says that the template stays as it is",
+          "What also differed in an earlier run is ticked beforehand. What happened for the first time is not",
+          "Compare what the template holds: products, amounts, order, texts. Not the date, the number or who did it",
+          "The first button counts the ticks. With none ticked it is Keep it as it is",
+          "If somebody changed the template during the run, compare with the template of now, say who changed what, and leave that row without a tick",
+          "Updating changes the next run only. Runs that have started or are finished stay",
+          "A new template takes everything from this run, ticked or not. Its name must be free",
+          "Without the right to change it, the button becomes Suggest 3 changes to Emma, and an own copy can be saved",
+          "Undo stays until the page is left"
+        ],
+        "states": [
+          "default: five differences, three ticked",
+          "before-the-end: the run, not finished",
+          "nothing-differs: no question",
+          "updated: what the template took, with Undo",
+          "new-template: the name of the new one",
+          "changed-meanwhile: a colleague changed the template",
+          "may-not-change-it: suggest it to the owner"
+        ],
+        "keyboard": [
+          "Tab and Space: through the ticks",
+          "Tab: Update, Keep, Save as new",
+          "Enter in the name: saves the new template"
+        ],
+        "phone": "The same page in one column without the box. Old and new stand under the name, and the three buttons are full width.",
+        "a11y": [
+          "Focus goes to the result first, not into the question",
+          "Each tick box says the whole change: Ceramic mug 350 ml: from 24 to 36. The same in the last 3 orders",
+          "The answer is a status line"
+        ],
+        "copy": [
+          "Name the template in the question",
+          "Keep it as it is, not No or Cancel",
+          "“2 stay in this order only”: say what happens to the rest"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The end screen of the run, with the list and two large buttons"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "After the work: Update template or Keep. Which changes is left to the phone"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "You ordered 36 mugs again. Should I make that the usual number?"
+        }
+      ],
+      "alternatives": [
+        "ask-what-it-applies-to",
+        "save-button",
+        "deleted-while-you-edited"
+      ],
+      "states": [
+        "default",
+        "before-the-end",
+        "nothing-differs",
+        "updated",
+        "new-template",
+        "changed-meanwhile",
+        "may-not-change-it"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "projects",
+        "logistics",
+        "health"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where each business sends its own invoices, quotes or slips and wants its own words and columns.
@@ -83,7 +83,6 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - tablet: The page fills the screen; settings slide over it from the left.
 - desktop: The page in a second window, or a real test print beside the keyboard.
 - Equivalent to [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
-- Equivalent to [Job offer letter editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-letter-editor.md) in Candidates and job offers: Fill in pay and first day on the left; the letter on the right changes as you type.
 
 ## Also consider
 
@@ -91,7 +90,8 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
-- Alternative to [On-canvas text editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/on-canvas-text-editing.md) in Design editor tools: Press a text in the picture and type right there: on one line, or in a box that wraps.
+- Alternative to [Shared block](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/shared-block.md) in Page builders and publishing: One block stands on many pages. Change it once and it changes everywhere, or detach it on one page.
+- Alternative to [One design for every record](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/one-design-for-every-record.md) in Page builders and publishing: Design one card and tie its parts to fields. Every product, article or person gets the same card.
 
 ## Tested by agents, not by people
 

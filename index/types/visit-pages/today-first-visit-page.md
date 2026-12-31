@@ -3,7 +3,7 @@
 
 The headline says "Open today until 5:00 pm". Press another day and the whole page changes.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places people visit on impulse, with late nights, holidays or changing hours: museums, pools, gardens, libraries
@@ -85,4 +85,4 @@ Headline 40 px on two lines, button below it. Days scroll sideways with the sixt
 - [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md) in Public timetables: The next class is the headline. Below it what is left today, and tomorrow beside it.
 - Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School and club websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
 - Alternative to [Get help first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/get-help-first.md) in Charity websites: The page opens with where to get help today. Giving is a quiet link.
-- Alternative to [Today in town](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md) in Council and government websites: What is open, moved or closed today, what is on, and any other day of the week.
+- Alternative to [Start from what you want to see](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/start-from-what-you-want-to-see.md): Pick works and shows. The page adds up rooms, time and ticket, and says if they are on show.

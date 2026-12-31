@@ -3,7 +3,7 @@
 
 Every note is a card on one wall, as high as its text. Write in the box on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, ideas, small lists and facts of up to ten lines. Notes a team looks at together.

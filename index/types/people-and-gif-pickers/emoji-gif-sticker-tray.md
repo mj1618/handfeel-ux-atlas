@@ -77,4 +77,4 @@ The tray stands where the keyboard was, at the same height, so the messages do n
 
 - [GIF picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/gif-picker.md): Popular GIFs first, search by feeling, and the chosen one waits in your message.
 - [Sticker picker with packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-packs.md): Swipe through your packs and press a sticker to send it; the plus adds more packs.
-- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md) in Emoji and icon pickers: A panel with search on top, often used first, and all emoji in groups below.
+- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md) in Emoji, icon and special character pickers: A panel with search on top, often used first, and all emoji in groups below.

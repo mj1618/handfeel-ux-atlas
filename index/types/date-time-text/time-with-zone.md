@@ -3,7 +3,7 @@
 
 Your time with the city beside it, and the same moment for everybody else in theirs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls, webinars, deadlines, deliveries and logs with people in several zones
@@ -77,3 +77,4 @@ The same rows, one under the other. The three choices fill the width.
 - [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 - [Time zone picker by city](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
 - [Exact date and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Clock for several cities](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/world-clock.md): The time now in each city, with day or night, and a slider to look at a later hour.

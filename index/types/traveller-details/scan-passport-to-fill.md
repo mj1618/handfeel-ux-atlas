@@ -82,6 +82,6 @@ The camera opens with a frame and takes the picture by itself when it is sharp. 
 ## Also consider
 
 - [Passenger details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN, expiry date and number plate fields: Take a photo of the paper, then check each number beside its cut-out.
 - [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/upload-and-check.md) in Paste text and fill the form: Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
 - Alternative to [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/hotel-check-in-with-door-code.md) in Check-in and waiting: A short list of jobs before arrival. When all are done, the room number and door code appear.

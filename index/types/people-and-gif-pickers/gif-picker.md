@@ -79,5 +79,5 @@ The panel takes the place of the keyboard, two columns, topics slide sideways.
 ## Also consider
 
 - [Emoji, GIF and sticker tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/emoji-gif-sticker-tray.md): One button opens three tabs, and one search looks through all of them.
-- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md) in Emoji and icon pickers: A panel with search on top, often used first, and all emoji in groups below.
+- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/emoji-picker-grid.md) in Emoji, icon and special character pickers: A panel with search on top, often used first, and all emoji in groups below.
 - [Sticker picker with packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-packs.md): Swipe through your packs and press a sticker to send it; the plus adds more packs.

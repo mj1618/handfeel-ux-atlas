@@ -3,7 +3,7 @@
 
 All answers on one page, each with a Change button, before you send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers.

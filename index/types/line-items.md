@@ -3,8 +3,8 @@
 
 Let someone add several lines to a quote, invoice, order or bill, with correct totals.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: line-items/names-first.
-8 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line item editor, editable line items, expandable rows, quick add products, paste from spreadsheet, barcode entry, quote sections, invoice lines, repeater, repeating field group, field array, add another, order lines, quote builder, product picker, bulk add, quick order, split transaction, split expense, remaining amount, allocate a total, control total, names first, list then details, list and loop, household members, roster, add people then ask about each, loop over a list.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: line-items/tags-on-each-line, line-items/names-first.
+9 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line item editor, editable line items, expandable rows, quick add products, paste from spreadsheet, barcode entry, quote sections, invoice lines, repeater, repeating field group, field array, add another, order lines, quote builder, product picker, bulk add, quick order, split transaction, split expense, remaining amount, allocate a total, control total, names first, list then details, list and loop, household members, roster, add people then ask about each, loop over a list, multi-dimension tagging, cost centre picker, cost center, tracking categories, accounting dimensions, department per line, project per line, class and location, line item coding.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the total is known first and has to be shared out: a supplier’s bill, a card payment, a shared cost: **Split a total with amount remaining** (`split-a-total`). It always says what is left, so nobody needs a calculator, and it does not post a bill whose lines disagree with the total.
 - If the document has more than about 12 lines and somebody else has to understand it: **Line items with sections and subtotals** (`sections-and-extras`). Named sections with subtotals explain a large sum, and extras can be offered without adding to it.
 - If the list is people or things somebody must recall, such as household members, travellers or what a customer asks for on the phone: **Names first, then questions about each** (`names-first`). They write down everybody first and answer about each one afterwards, so nobody is forgotten halfway.
+- If each line has to be booked to a department, project or place: **Department and project on each line** (`tags-on-each-line`). Saved combinations set many lines in one press, and totals show who pays what.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product picker | Good, about one press each | Very good, press Add | Quantity, rest in a dialog | 60 lines | Picker on its own screen |
 | Split a total with amount remaining | Good, and rows can be pasted | Good, the remainder leads | Purpose, and amount or share | About 25 lines | Same layout, remainder stays visible |
 | Line items with sections and subtotals | Fair, rows can be pasted | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
+| Department and project on each line | Good, one press sets many | Good, plain lists | 3 tags, all visible | 100 lines | Tags open as a sheet |
 | Names first, then questions about each | Slow, one item a screen | Very good, one at a time | 3 to 8, all visible | 15 items | Best: one item on screen |
 | Bulk add line items | Fastest, at list prices | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
 
@@ -63,12 +65,17 @@ Type the total first, then share it over lines until “Left to place” is $0.0
 Lines are grouped under headings with subtotals; some can be optional extras. Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras. Avoid when: Short invoices, and documents where every line must be paid. In the test: Reads as a proposal: headings explain the sum and extras stay outside it. Filling it in is an ordinary grid with more to look at.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/sections-and-extras.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/sections-and-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/sections-and-extras.html)
 
-### 7. Names first, then questions about each (`names-first`)
+### 7. Department and project on each line (`tags-on-each-line`)
+
+Each line has a department, a project and a place; one press sets many lines at once. Best for: Bills, expenses and orders whose cost has to show up under the right department or project. Avoid when: The whole document belongs to one project: ask once at the top.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/tags-on-each-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/tags-on-each-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/tags-on-each-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/tags-on-each-line.html)
+
+### 8. Names first, then questions about each (`names-first`)
 
 List everything by name in one go, then answer the same few questions for each, with its name in them. Best for: Lists from memory or from a conversation: people in a household, travellers, staff to insure, what a customer asks for on the phone. Avoid when: The same people enter lines all day, or there is only one thing to ask about each.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/names-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/names-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/names-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/names-first.html)
 
-### 8. Bulk add line items (`paste-or-scan-many`)
+### 9. Bulk add line items (`paste-or-scan-many`)
 
 Paste or scan many codes at once, then fix only the rows it could not match. Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner. Avoid when: Fewer than about eight lines, or items known only by loose names. In the test: A list from an email is on the quote in seconds, and the one bad row is held up with the likely fix. In the way for a single line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/previews/paste-or-scan-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/line-items/paste-or-scan-many.html)
@@ -89,6 +96,7 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 - A pasted list that loses something without a word: a price column that is ignored, or forty rows in one name box. Say what was not used, and turn rows into lines.
 - A box that is selected by the program and loses that on the next click: 15 typed over 12 becomes 1512. Keep it selected on the first press.
 - Reading every leading number as a quantity. “24 inch” is a monitor, not 24 of something: look for the whole phrase first, and show the number on the button.
+- Asking for four tags on every line. Require one, fill the others from the project, and let people set many lines in one press.
 
 ## Test results
 

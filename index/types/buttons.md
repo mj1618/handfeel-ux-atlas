@@ -3,8 +3,8 @@
 
 Let someone press to do something, and see that it worked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: buttons/close-button, buttons/button-group.
-8 options, most useful first. Usefulness 100 of 100, which is how likely a normal product needs this. Also called: action button, call to action, CTA, submit button, primary button, secondary button, ghost button, tertiary button, danger button, icon button, button sizes, button states, button hierarchy, loading button, submit button with spinner, split button, button with dropdown, disabled button, inactive button, toggle button, follow button, inline confirm, tap again to confirm, button group, button strip, action group, button toolbar, joined buttons, more actions, overflow menu, close button, close icon, dismiss button, x button.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: buttons/close-button, buttons/button-group, buttons/acts-when-time-is-up.
+9 options, most useful first. Usefulness 100 of 100, which is how likely a normal product needs this. Also called: action button, call to action, CTA, submit button, primary button, secondary button, ghost button, tertiary button, danger button, icon button, button sizes, button states, button hierarchy, loading button, submit button with spinner, split button, button with dropdown, disabled button, inactive button, toggle button, follow button, inline confirm, tap again to confirm, button group, button strip, action group, button toolbar, joined buttons, more actions, overflow menu, close button, close icon, dismiss button, x button, countdown button, timed button, autoplay next, next episode button, auto-advance button, accept order countdown, auto-confirm.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the button cannot work yet, and people may not know why: **Disabled button with reason** (`says-why-not-ready`). A plain grey button leaves them guessing. This one gives the reason and the way on.
 - If it switches something on for one person: follow, save, star, notify me: **Toggle button (Follow, Following)** (`stays-on`). The button shows what is on, and the same press takes it back.
 - If a small delete, repeated down a list, that cannot be undone: **Two-press confirm button** (`press-again-to-confirm`). Faster than a dialog for each row. If it can be undone, do it at once and offer Undo.
+- If nearly everybody takes the same small next step, and it can be taken back: **Button that acts by itself** (`acts-when-time-is-up`). Doing nothing means yes. Never use it to pay, send or delete.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Disabled button with reason | 1 when ready | Shows what is missing | Under the button | Button and a reason | Reason above, button full width |
 | Toggle button (Follow, Following) | 1 on, 1 off | Press again to take back | In the button | One small button | Same, without the hover word |
 | Two-press confirm button | 2 | Nothing, it goes back | In the row | One small button | Same, under one thumb |
+| Button that acts by itself | 0, or 1 to be quicker | Goes back with one press | On the page, with Back | Button and a way to stop | Same, stop always in view |
 
 ## Options
 
@@ -73,6 +75,11 @@ Press once and it stays on. Press again and it is off. Best for: Follow, save, s
 The first press turns it red and asks. The second press does it. Best for: Small deletes, repeated down a list, that cannot be undone. Avoid when: It can be undone (do it, offer Undo), or the loss is large or shared (use a dialog). In the test: Quick and safe for one row after another. The red button and the line in the row make the question clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/press-again-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/press-again-to-confirm.html)
 
+### 9. Button that acts by itself (`acts-when-time-is-up`)
+
+The button fills up and runs when its time is over, unless you stop it or press earlier. Best for: The next part of a course, film or queue, and other small steps that nearly everybody takes. Avoid when: It pays, sends, deletes or agrees to something. Those need a press.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/acts-when-time-is-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/acts-when-time-is-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/previews/acts-when-time-is-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/buttons/acts-when-time-is-up.html)
+
 ## Pitfalls
 
 - Two filled buttons side by side. Neither is the main one any more.
@@ -87,6 +94,7 @@ The first press turns it red and asks. The second press does it. Best for: Small
 - An icon alone that nobody knows, or without a name for screen readers.
 - A cross that may mean close, cancel or delete. Ask when something would be lost, or write the word.
 - Joined buttons for a choice that stays on. That is a segmented control.
+- A button that runs by itself and cannot be stopped, or starts to count again after somebody stopped it.
 
 ## Test results
 
@@ -117,6 +125,6 @@ Goals:
 
 ## Often used with it
 
-[Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md)
+[Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=buttons. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.json

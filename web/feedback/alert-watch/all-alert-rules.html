@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All alert rules in one list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; } .head h1, .head p { margin: 0; }
+  .ui-table td { vertical-align: middle; } .ui-table tbody tr:hover { background: var(--wash-1); } .ui-table tbody tr.ui-table__group:hover { background: none; }
+  .what b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .is-off .what b { color: var(--text-muted); }
+  .often { display: grid; gap: 2px; justify-items: start; } .often .n { font-variant-numeric: tabular-nums; } .often small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .act { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+  .none { padding: 40px 16px; text-align: center; color: var(--text-muted); border-top: 1px solid var(--line); margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; } .bar .ui-control { flex: 0 1 280px; } .bar .ui-segment { margin-left: auto; }
+  .will { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .will b { font-weight: var(--fw-strong); } .will p { margin: 0; }
+  #limit .ui-dialog__body { display: grid; gap: var(--sp-4); }
+  .last { white-space: nowrap; } @media (min-width: 1000px) { .often small { white-space: nowrap; } } .head > div { flex: 1 1 200px; }
+  @container (max-width: 639.98px) { #table [data-m="title"] { grid-column: 2 / -1; grid-row: 1; } #table [data-m="meta"], #table [data-m="meta-end"] { grid-row: 2; } #table [data-m="status"] { grid-column: 2; grid-row: 3; align-self: center; } #table [data-m="end"] { grid-column: 3; grid-row: 3; align-self: center; } #table [data-m="check"] { align-self: start; padding-top: 2px; } #table .often { margin-top: 4px; } }
+  @media (max-width: 640px) { .bar .ui-control { flex: 1 1 100%; } .bar .ui-segment { margin-left: 0; width: 100%; } .bar .ui-segment button { flex: 1; } .act .ui-btn { min-height: 44px; } .act .ui-btn--icon { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title">Alert rules</h1><p class="ui-small ui-muted" id="lead"></p></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New rule</button></header>
+  <div id="full">
+    <div class="ui-figs" role="tablist" aria-label="Rules by what they need" id="tabs">
+      <button class="ui-fig" role="tab" data-value="all" aria-controls="panel"><b id="n-all"></b><span>All rules</span></button>
+      <button class="ui-fig" role="tab" data-value="noisy" aria-controls="panel"><b id="n-noisy"></b><span>Too often</span></button>
+      <button class="ui-fig" role="tab" data-value="silent" aria-controls="panel"><b id="n-silent"></b><span>Never yet</span></button>
+      <button class="ui-fig" role="tab" data-value="off" aria-controls="panel"><b id="n-off"></b><span>Off</span></button></div>
+    <div id="panel">
+      <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a rule" placeholder="Find a rule"></div><span class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="often">Most alerts first</button><button aria-pressed="false" data-value="group">By service</button></span></div>
+      <div class="ui-tablewrap" style="margin-top:12px"><table class="ui-table ui-table--roomy ui-table--reflow" id="table"><thead><tr><th>On</th><th>Rule</th><th>Last alert</th><th>In 30 days</th><th>Tells</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="none" id="none" hidden></p>
+    </div>
+  </div>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">No rules yet</h2><p>A rule watches one number and tells somebody when it goes over a limit. Most shops start with these two.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-start>Card payments fail</button><button class="ui-btn" data-start>The website is slow</button></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Rule"><div class="ui-menu__label" id="more-t"></div>
+  <button class="ui-menu__item" data-do="limit"><i data-ui-icon="edit"></i><span>Change the limit</span></button>
+  <button class="ui-menu__item" data-do="test"><i data-ui-icon="send"></i><span>Send a test alert</span></button>
+  <button class="ui-menu__item" data-do="pause"><i data-ui-icon="clock"></i><span id="pause-t">Turn off until tomorrow, 8:00 am</span></button>
+  <div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete rule</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="limit" aria-labelledby="l-t"><form method="dialog" id="l-form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="l-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="l-in" id="l-l"></label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="l-in" inputmode="decimal" autocomplete="off" aria-describedby="l-e" autofocus><span class="ui-control__affix" id="l-u"></span></div><p class="ui-error" id="l-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number, such as 10</span></p></div>
+    <div class="will" id="will" aria-live="polite"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save limit</button></div></form></dialog>
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. The same business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  // peaks: the reading of each time it went over the limit in 30 days. idle: how many of them nobody acted on
+  const run = (n, a, b) => Array.from({ length: n }, (_, k) => +(a + (b - a) * (((k * 7) % n) / n) ** 2).toFixed(1));
+  let R = [
+    { id: 'disk', g: 'Website', name: 'Server memory is nearly full', is: 'Memory above', v: 80, u: '%', last: 'Today, 9:50 am', o: 1, peaks: run(64, 80.5, 93), idle: 61, who: 'Joel Abara' },
+    { id: 'stock', g: 'Warehouse', name: 'Stock count differs', is: 'Difference above', v: 2, u: 'items', last: 'Today, 9:58 am', o: 0.5, peaks: run(41, 3, 14).map(Math.round), idle: 33, who: 'Warehouse team' },
+    { id: 'pay', g: 'Payments', name: 'Card payments fail', is: 'Failed payments above', v: 10, u: '%', last: 'Today, 10:21 am', o: 0, peaks: [30, 14, 22], idle: 0, who: 'You, Joel Abara' },
+    { id: 'slow', g: 'Website', name: 'The website is slow', is: 'Page load above', v: 3, u: 's', last: 'Today, 10:05 am', o: 0.2, peaks: [4.8, 4.2, 3.5, 4.9, 3.4, 3.9], idle: 1, who: 'Joel Abara' },
+    { id: 'sync', g: 'Warehouse', name: 'Stock sync has stopped', is: 'Minutes since the last sync above', v: 20, u: 'min', last: 'Today, 9:40 am', o: 2, peaks: [62, 35], idle: 0, who: 'Tomas Lindgren' },
+    { id: 'mail', g: 'Messages', name: 'Order emails go out late', is: 'Emails waiting above', v: 30, u: 'emails', last: 'Today, 10:22 am', o: 0, peaks: [38], idle: 0, who: 'You' },
+    { id: 'bank', g: 'Payments', name: 'The bank feed has stopped', is: 'Hours without a feed above', v: 24, u: 'h', last: 'Yesterday, 6:00 pm', o: 3, peaks: [25], idle: 0, who: 'Priya Raghunathan' },
+    { id: 'refund', g: 'Payments', name: 'Unusually many refunds', is: 'Refunds in a day above', v: 200, u: '', last: '', age: '14 months', peaks: [], idle: 0, who: 'Priya Raghunathan' },
+    { id: 'sign', g: 'Website', name: 'Many failed sign-ins from the same place, which can mean somebody is guessing passwords', is: 'Failed sign-ins in 10 minutes above', v: 50, u: '', last: '', age: '3 weeks', peaks: [], idle: 0, who: 'Joel Abara' },
+    { id: 'sms', g: 'Messages', name: 'Text message credit runs out', is: 'Days of credit below', v: 3, u: 'days', last: 'Today, 8:00 am', o: 2.5, peaks: [2], idle: 0, below: true, who: 'You' },
+    { id: 'label', g: 'Warehouse', name: 'Courier labels do not print', is: 'Labels waiting above', v: 15, u: 'labels', last: '4 December', o: 40, peaks: [22], idle: 0, who: 'Warehouse team', off: 'Off since 4 December, by Tomas Lindgren' }];
+  if (state === 'empty') R = [];
+  let tab = 'all', order = 'often', cur = null, kept = new Set();
+  const noisy = (r) => !r.off && r.peaks.length > 20, silent = (r) => !r.off && !r.last;
+  const IN = { all: () => true, noisy, silent, off: (r) => !!r.off };
+  const show = (v) => String(v).replace(/\.0$/, ''), unit = (r, v) => `${show(v)}${r.u ? (r.u === '%' ? '%' : ` ${r.u}`) : ''}`;
+  const often = (r) => r.off ? `<span>${esc(r.off)}</span>` : r.peaks.length ? `<span class="n"><b>${r.peaks.length}</b> ${r.peaks.length === 1 ? 'alert' : 'alerts'}</span>${noisy(r) ? `<small><span class="ui-badge ui-badge--warn">Too often</span> ${r.idle} led to nothing</small>` : ''}` : `<span class="n">None</span>`;
+  const row = (r) => `<tr data-id="${r.id}"${r.off ? ' class="is-off"' : ''}><td data-m="check"><input class="ui-switch" type="checkbox" role="switch" data-on aria-label="${esc(r.name)}"${r.off ? '' : ' checked'}></td><td class="what" data-m="title"><b>${esc(r.name)}</b><small>${r.is} ${unit(r, r.v)}</small></td><td data-m="meta"><span class="last">${r.last || `<span class="ui-muted">Never, in ${r.age}</span>`}</span></td><td data-m="status"><div class="often">${often(r)}</div></td><td data-m="meta-end"><span class="ui-muted">${esc(r.who)}</span></td><td data-m="end"><div class="act">${noisy(r) ? `<button class="ui-btn ui-btn--sm" data-limit aria-label="Change the limit: ${esc(r.name)}">Change limit</button>` : silent(r) ? `<button class="ui-btn ui-btn--sm" data-test aria-label="Send a test: ${esc(r.name)}">Send a test</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more aria-haspopup="menu" aria-label="More for ${esc(r.name)}">${ui.icon('more')}</button></div></td></tr>`;
+  function draw(focus) {
+    for (const k of Object.keys(IN)) $(`n-${k}`).textContent = R.filter(IN[k]).length;
+    $('full').hidden = !R.length; $('empty').hidden = R.length > 0; $('new').hidden = !R.length;
+    const on = R.filter((r) => !r.off).length, sum = R.reduce((t, r) => t + r.peaks.length, 0), loud = R.filter(noisy).reduce((t, r) => t + r.peaks.length, 0);
+    $('lead').textContent = !R.length ? 'Nothing is being watched' : `${on} of ${R.length} are on. ${sum} alerts in 30 days${loud ? `, ${loud} of them from ${R.filter(noisy).length === 1 ? 'one rule' : `${R.filter(noisy).length} rules`}` : ''}.`;
+    const q = $('find').value, l = R.filter((r) => (IN[tab](r) || kept.has(r.id)) && ui.matches(`${r.name} ${r.g} ${r.who}`, q)).sort((a, b) => !!a.off - !!b.off || b.peaks.length - a.peaks.length);
+    $('rows').innerHTML = order === 'group' ? [...new Set(R.map((r) => r.g))].map((g) => { const x = l.filter((r) => r.g === g); return x.length ? `<tr class="ui-table__group"><td colspan="6"><b>${g}</b> ${x.length} ${x.length === 1 ? 'rule' : 'rules'}</td></tr>${x.map(row).join('')}` : ''; }).join('') : l.map(row).join('');
+    $('table').hidden = !l.length; $('none').hidden = l.length > 0;
+    $('none').textContent = q ? `No rule with “${q}” here.` : { noisy: 'No rule alerts too often.', silent: 'Every rule has alerted at least once.', off: 'No rule is turned off.', all: '' }[tab];
+    if (focus) (document.querySelector(focus) ?? $('tabs').querySelector('[aria-selected=true]'))?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function change(r, to, words, focus) { const old = { ...r }; Object.assign(r, to); kept.add(r.id); draw(focus); ui.toast(words, { action: 'Undo', onAction() { Object.assign(r, old); draw(focus); } }); }
+  const over = (r, v) => r.peaks.filter((p) => (r.below ? p < v : p > v)).length;
+  const ACT = { disk: 90, stock: 8 }; // everything somebody acted on was above this
+  const read = () => { const t = $('l-in').value.trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) && !(cur.u === '%' && +t > 100) ? +t : null; };
+  function will() {
+    const v = read(); if (v === null) { $('will').innerHTML = '<p class="ui-muted">Write a number to see what would have happened.</p>'; return; }
+    const n = over(cur, v), wider = cur.below ? v > cur.v : v < cur.v;
+    $('will').innerHTML = `<p>With ${unit(cur, v)}: <b>${wider ? `at least ${cur.peaks.length}` : n} ${n === 1 && !wider ? 'alert' : 'alerts'}</b> in the last 30 days${v === cur.v ? '' : `, instead of ${cur.peaks.length}`}.</p>${!n && cur.peaks.length ? '<p class="ui-small ui-muted">It would have missed all of them.</p>' : noisy(cur) ? `<p class="ui-small ui-muted">${v <= ACT[cur.id] ? `The ${cur.peaks.length - cur.idle} that somebody acted on are still among them.` : 'It would have missed some that somebody acted on.'}</p>` : ''}`;
+  }
+  function limit(r, by) { cur = r; $('l-t').textContent = r.name; $('l-l').textContent = `${r.is}`; $('l-u').textContent = r.u; $('l-u').hidden = !r.u; $('l-in').value = show(r.v); $('l-e').hidden = true; $('l-in').removeAttribute('aria-invalid'); will(); ui.open('limit', by); $('l-in').select(); }
+  const test = (r) => ui.toast(`Test sent to ${r.who.replace('You', 'you')}. It says “Test” in the first line.`);
+  $('l-in').addEventListener('input', () => { $('l-e').hidden = true; $('l-in').removeAttribute('aria-invalid'); will(); });
+  $('l-form').addEventListener('submit', (e) => { e.preventDefault(); const v = read(); if (v === null) { $('l-e').hidden = false; $('l-in').setAttribute('aria-invalid', 'true'); $('l-in').focus(); return; } ui.close('limit'); const r = cur; if (v === r.v) return; const keep = r.peaks.filter((p) => (r.below ? p < v : p > v)); change(r, { v, peaks: keep, idle: Math.min(r.idle, Math.max(0, keep.length - (r.peaks.length - r.idle))) }, `New limit: ${unit(r, v)}. The figures show what it would have done.`, `[data-id="${r.id}"] [data-more]`); });
+  $('rows').addEventListener('change', (e) => { const r = R.find((x) => x.id === e.target.closest('[data-id]')?.dataset.id); if (!r || !('on' in e.target.dataset)) return; change(r, { off: e.target.checked ? '' : 'Off since today, by you' }, e.target.checked ? `On: ${r.name}` : `Off: ${r.name}. Nobody is told until you turn it on.`, `[data-id="${r.id}"] [data-on]`); });
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('button'), r = b && R.find((x) => x.id === b.closest('[data-id]').dataset.id); if (!r) return; if ('limit' in b.dataset) limit(r, b); if ('test' in b.dataset) test(r); if ('more' in b.dataset) { cur = r; $('more-t').textContent = r.name.length > 40 ? `${r.name.slice(0, 38)}…` : r.name; $('pause-t').textContent = r.off ? 'Turn on' : 'Turn off until tomorrow, 8:00 am'; ui.show($('more'), b, { align: 'end' }); $('more').querySelector('.ui-menu__item').focus({ focusVisible: false }); } });
+  $('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const r = cur, at = `[data-id="${r.id}"] [data-more]`; ui.hide($('more'));
+    if (d === 'limit') limit(r, document.querySelector(at)); if (d === 'test') test(r); if (d === 'pause') change(r, { off: r.off ? '' : 'Off until tomorrow, 8:00 am' }, r.off ? `On: ${r.name}` : `Off until tomorrow: ${r.name}`, at);
+    if (d === 'del') { const k = R.indexOf(r); R.splice(k, 1); draw('#find'); ui.toast(`Deleted: ${r.name}`, { action: 'Undo', ms: 10000, onAction() { R.splice(k, 0, r); draw(at); } }); } });
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; kept.clear(); draw(); });
+  $('order').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); });
+  $('find').addEventListener('input', () => draw());
+  $('new').addEventListener('click', () => ui.toast('This is where the rule is set up: see “Alert threshold with history preview”.'));
+  $('empty').addEventListener('click', (e) => { const b = e.target.closest('[data-start]'); if (!b) return; const slow = b.textContent.includes('slow'); R = [{ id: 'first', g: slow ? 'Website' : 'Payments', name: b.textContent, is: slow ? 'Page load above' : 'Failed payments above', v: slow ? 3 : 10, u: slow ? 's' : '%', last: '', age: '1 minute', peaks: [], idle: 0, who: 'You' }]; draw('#rows [data-on]'); ui.toast('The rule is on. You get an email when it alerts.'); });
+  if (state === 'by-service') { order = 'group'; $('order').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'group')); }
+  if (state === 'too-often') { tab = 'noisy'; $('tabs').querySelector('[data-value=noisy]').setAttribute('aria-selected', 'true'); }
+  if (state === 'not-found') $('find').value = 'printer';
+  draw();
+  if (state === 'change-the-limit') queueMicrotask(() => { limit(R[0], document.querySelector('[data-limit]')); $('l-in').value = '90'; will(); });
+</script>
+</body>
+</html>

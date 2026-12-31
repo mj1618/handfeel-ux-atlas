@@ -4,7 +4,7 @@
 Show a picture that loads well, fits its place and says what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 89 of 100, which is how likely a normal product needs this. Also called: image, picture, photo, aspect ratio, responsive image, image placeholder, broken image, image fallback, object-fit, cover and contain, lazy image, figure, figcaption, caption, photo credit, image overlay, scrim, art direction, focal point.
+7 options, most useful first. Usefulness 89 of 100, which is how likely a normal product needs this. Also called: image, picture, photo, aspect ratio, responsive image, image placeholder, broken image, image fallback, object-fit, cover and contain, lazy image, figure, figcaption, caption, photo credit, image overlay, scrim, art direction, focal point, long description, complex image, described diagram, image description, text alternative, chart as table, accessible infographic, floor plan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a wide photo is shown on phones too, and one thing in it matters: **Different crop per screen** (`crop-per-screen`). Shrinking a wide photo to a phone makes the main thing a few millimetres high.
 - If the picture needs an explanation, a date or the name of its maker: **Image with caption and credit** (`image-with-caption`). The caption says what nobody can see: where, when and by whom.
 - If a category tile, a banner or a cover, with a few words: **Text over an image** (`text-over-image`). Picture and words take one place, and a dark fade or a box keeps the words readable.
+- If the picture explains something: a diagram, a plan, a chart: **Complex picture with a full text version** (`picture-with-full-text`). A caption only names it. Here everything it says is there in words or as a table, for everybody.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Image with caption and credit | Yes | Caption is there first | Write caption and credit | Caption below, full width | Caption repeats the picture |
 | Blurred until loaded | As the shape allows | Blurred copy, then sharp | Tiny copy, made once | Helps most on slow lines | Blur stays if it fails |
 | Different crop per screen | On wide screens only | Box of that crop | Two or three crops | Best: main thing large | Crops nobody checked |
+| Complex picture with a full text version | Yes, and says it too | Text is there first | Write the whole text | Text below, picture small | Text gets out of date |
 
 ## Options
 
@@ -59,6 +61,11 @@ A tiny blurred copy stands there at once and turns into the sharp photo. Best fo
 Wide on a computer, close-up on a phone, so the main thing stays large. Best for: Banners, heroes and wide article photos with one main thing in them. Avoid when: The photo has no main thing, or it is already square.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/crop-per-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/crop-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/crop-per-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/crop-per-screen.html)
 
+### 7. Complex picture with a full text version (`picture-with-full-text`)
+
+A diagram, plan or chart with all it says in words or as a table, beside it or behind a button. Best for: Diagrams, floor plans, charts and infographics that people have to understand or act on. Avoid when: The picture only shows what something looks like. Then a short alt text and a caption are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-full-text.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-full-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/previews/picture-with-full-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/images/picture-with-full-text.html)
+
 ## Pitfalls
 
 - No size in the HTML: the text jumps when the picture arrives
@@ -70,9 +77,10 @@ Wide on a computer, close-up on a phone, so the main thing stays large. Best for
 - A failed picture that leaves an empty grey box for ever
 - A 3,000 pixel photo sent to a phone
 - Decorative pictures with a description: give them an empty alt
+- A chart or diagram with the alt text “chart” and nothing else on the page that says what it shows
 
 ## Often used with it
 
-[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md)
+[Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=images. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.json

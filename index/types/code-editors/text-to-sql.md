@@ -3,7 +3,7 @@
 
 Ask in a sentence, check how it was read, then run the query it became.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analytics and admin products where people know the data but not the query language.
@@ -77,3 +77,4 @@ One column: question, readings, query, answer. The query scrolls sideways in its
 - [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
 - [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
 - [AI rule builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- Alternative to [Formula from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md): Say what a column should work out; get the formula, each part explained, tried on real rows.

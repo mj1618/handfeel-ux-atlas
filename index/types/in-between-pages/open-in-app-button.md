@@ -72,4 +72,4 @@ Full width under the name of the file. The help comes up from below.
 
 - [Open with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-with-menu.md): A button opens the app used last. Its arrow lists the other apps.
 - [Open in app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-in-app-page.md): The app opens by itself, and a button lets you go on in the browser.
-- [Archive, print, swap, play and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md): Give each small everyday command a button people recognise, with the right change of state.
+- [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md): Give each small everyday command a button people recognise, with the right change of state.

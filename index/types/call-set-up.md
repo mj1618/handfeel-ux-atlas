@@ -4,7 +4,7 @@
 Get into the right call on time, with working sound and picture, and share the right thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog, background blur, virtual background, video effects, video call effects panel, touch up my appearance, microphone mode, voice isolation, noise suppression.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have many meetings a day and plan around them: **Next meeting in the top bar** (`next-meeting-in-the-top-bar`). The time left is always in sight, and the day is one press away.
 - If people change between headset, laptop and earbuds: **Microphone and speaker picker** (`microphone-and-speaker-picker`). A moving meter and a test sound prove that the choice works.
 - If somebody shows a page, a program or a part of the screen: **Screen sharing picker** (`screen-share-picker`). Pictures show what others will see before they see it.
+- If people call from home and do not want to show their room: **Video background and effects** (`background-and-effects`). They see the blur or picture themselves first, and the others only after a press.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Screen sharing picker | During a call | Not for joining | Showing private things | Whole screen or one app | Low on the web, browser owns it |
 | Microphone and speaker picker | Before and during a call | Not for joining | "Can you hear me?" | System list, one tap | Medium: device changes |
 | Next meeting in the top bar | Always | 2, or a shortcut | Starting something too long | Short text in the top bar | Low |
+| Video background and effects | Before and during a call | 1, after choosing | Showing your home | Picture on top, tiles below | High: cutting out a person |
 | Choose app, browser or phone | After opening the link | 1, then the join page | A missing app, no internet | Calls and types the PIN | Medium: phone lines cost |
 
 ## Options
@@ -61,7 +63,12 @@ Choose what you talk into and listen with, with a live meter and a test sound. B
 The next meeting and the minutes left always stand in the top or menu bar. Best for: People with four or more meetings a day, on a computer. Avoid when: Most people have one or two a week: it would mostly say nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/next-meeting-in-the-top-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/next-meeting-in-the-top-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/next-meeting-in-the-top-bar.html)
 
-### 7. Choose app, browser or phone (`app-browser-or-phone`)
+### 7. Video background and effects (`background-and-effects`)
+
+Blur your room or put a picture behind you, and see it yourself before anybody else does. Best for: Video calls from home or a busy office, with customers or people you do not know. Avoid when: Calls are mostly sound, or everybody sits in meeting rooms.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/background-and-effects.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/background-and-effects.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/background-and-effects-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/background-and-effects.html)
+
+### 8. Choose app, browser or phone (`app-browser-or-phone`)
 
 Three ways in, one below the other: this browser, the app, or a phone call. Best for: Products with an app of their own, and calls that people join from the road. Avoid when: There is only one way in: then go straight to the join page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/app-browser-or-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/app-browser-or-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/app-browser-or-phone.html)
@@ -78,6 +85,7 @@ Three ways in, one below the other: this browser, the app, or a phone call. Best
 - A microphone list without a meter: names such as "Default (High Definition Audio)" prove nothing.
 - Offering sound for a window when the system cannot do it, instead of saying so.
 - Building your own picker for the screen on the web: the browser shows its own, and yours comes before it.
+- A background that the others see while you are still choosing. Show it to its owner first.
 
 ## Often used with it
 

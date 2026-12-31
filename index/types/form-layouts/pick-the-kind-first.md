@@ -102,6 +102,7 @@ Two full screens. The rows take the full width and all seven fit without scrolli
 - [Step-by-step product form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/category-first-steps.md) in Product and variant editors: Choose the category first. It decides which details the next steps ask for.
 - [Template categories sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Complaint form with answer dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/formal-complaint.md) in Contact pages: What happened, what would put it right, and the days on which you get an answer.
 
 ## Tested by agents, not by people
 

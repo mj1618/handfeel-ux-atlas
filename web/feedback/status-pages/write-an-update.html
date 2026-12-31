@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a status update</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { width: 100%; max-width: 1104px; margin-inline: auto; padding-inline: var(--sp-8); }
+  .top { border-bottom: 1px solid var(--line); } .top .wrap { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; } .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .top .ui-badge { margin-left: auto; }
+  main.wrap { padding-block: var(--sp-6) var(--sp-12); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); } main :is(h1, h2, p) { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.012em; } h1:focus { outline: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-6) var(--sp-10); align-items: start; } .form { display: grid; gap: var(--sp-6); min-width: 0; }
+  .stage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; } .stage label { position: relative; display: grid; place-items: center; min-height: 40px; padding: 4px 6px; text-align: center; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); cursor: pointer; border-left: 1px solid var(--line); } .stage label:first-child { border-left: 0; } .stage input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .stage label:hover { background: var(--wash-1); } .stage label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .stage label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .lab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 6px; }
+  .ui-textarea { min-height: 116px; } .svcs { margin: 0; padding: 0; list-style: none; } .svcs li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 36px; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .add { margin-top: 8px; margin-left: -10px; }
+  .who .ui-choice { min-height: 40px; align-items: center; } .who .ui-small { margin-left: auto; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .foot p { flex: 1 1 200px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .see { position: sticky; top: 16px; display: grid; gap: var(--sp-3); min-width: 0; } .see__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .see__head h2 { font-size: var(--fs-14); line-height: 20px; }
+  .page { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); overflow-wrap: anywhere; background: var(--surface); } .page__t { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .latest { display: grid; gap: 4px; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .latest b { font-size: var(--fs-16); line-height: 24px; } .latest time { color: var(--text-muted); font-size: var(--fs-13); margin-left: 8px; font-weight: var(--fw-regular); } .latest .nx { font-weight: var(--fw-medium); } .gap { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); border-radius: 3px; padding: 0 3px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .st .ui-icon { width: 16px; height: 16px; } .st--ok { color: var(--text-muted); } .st--slow { color: var(--warn); font-weight: var(--fw-medium); } .st--part, .st--down { color: var(--bad); font-weight: var(--fw-medium); }
+  .page ul { margin: 0; padding: 0; list-style: none; } .page ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 4px 0; } .old { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: var(--sp-3); } .old p { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .old b { font-weight: var(--fw-medium); color: var(--text); }
+  .mail { display: grid; gap: 2px; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .mail b { font-size: var(--fs-16); line-height: 24px; color: var(--text); }
+  #note { display: grid; gap: var(--sp-5); } #note[hidden] { display: none; } .now { display: grid; gap: var(--sp-3); max-width: 640px; } .now h2 { font-size: var(--fs-14); line-height: 20px; }
+  .turn { display: none; }
+  @media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); } .turn { display: flex; } .turn button { flex: 1; } .see { position: static; } .cols[data-v="write"] .see, .cols[data-v="see"] .form > :not(.foot) { display: none; } .cols[data-v="see"] .see { order: -1; } }
+  @media (max-width: 639px) { .wrap { padding-inline: var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } main.wrap { padding-block: var(--sp-5) var(--sp-8); gap: var(--sp-5); } .stage { grid-template-columns: minmax(0, 1fr); } .stage label { justify-items: start; place-items: center start; min-height: 44px; padding-inline: 14px; font-size: var(--fs-14); border-left: 0; border-top: 1px solid var(--line); } .stage label:first-child { border-top: 0; } .svcs li { grid-template-columns: minmax(0, 1fr) 128px 40px; padding: 6px 0; } .foot .ui-btn { width: 100%; } .foot p { flex-basis: 100%; } .who .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></span><span class="ui-badge">Team view</span></div></header>
+<main class="wrap">
+  <header><h1 id="h" tabindex="-1">Update: Some card payments fail at checkout</h1><p class="ui-muted" id="meta">Open for 54 minutes. The next update was promised for 3:00 pm, in 14 minutes.</p></header>
+  <div id="note" hidden></div>
+  <span class="ui-segment turn" role="group" aria-label="View" id="turn"><button type="button" aria-pressed="true" data-value="write">Write</button><button type="button" aria-pressed="false" data-value="see">Preview</button></span>
+  <div class="cols" id="cols" data-v="write">
+    <form class="form" id="form" novalidate>
+      <fieldset><legend class="ui-label">Where are you now?</legend><div class="stage" id="stage"></div></fieldset>
+      <div class="ui-field"><div class="lab"><label class="ui-label" for="text">What do readers need to know?</label><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="ready" hidden>Use the ready text</button></div><textarea class="ui-textarea" id="text" rows="5" aria-describedby="text-h text-e"></textarea><p class="ui-help" id="text-h">Say what people see, what still works and what they can do.</p><p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <fieldset><legend class="ui-label">Affected services</legend><ul class="svcs" id="svcs"></ul><button class="ui-btn ui-btn--ghost ui-btn--sm add" type="button" id="add" data-ui-menu="more"><i data-ui-icon="plus sm"></i>Add a service</button></fieldset>
+      <div class="ui-field" id="nextf"><label class="ui-label" for="next">Next update</label><span class="ui-select" style="max-width:260px"><select id="next"><option value="3:00 pm">In 15 minutes, 3:00 pm</option><option value="3:15 pm" selected>In 30 minutes, 3:15 pm</option><option value="3:45 pm">In 1 hour, 3:45 pm</option></select></span></div>
+      <fieldset class="who"><legend class="ui-label">Who gets it</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>Status page</span><span class="ui-small ui-muted">Everybody</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="mail" checked><span>Email and text message</span><span class="ui-small ui-muted">312 following this problem</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="app" checked><span>Line in the shop admin</span><span class="ui-small ui-muted">Shops in Australia, New Zealand</span></label></fieldset>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="post">Post update</button><p id="post-p"></p></div>
+    </form>
+    <section class="see" aria-labelledby="see-h"><div class="see__head"><h2 id="see-h">As readers see it</h2><span class="ui-segment" role="group" aria-label="Preview of" id="kind"><button type="button" aria-pressed="true" data-value="page">Page</button><button type="button" aria-pressed="false" data-value="mail">Email</button></span></div><div class="page" id="page"></div></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Add a service"></div>
+<script>
+  // The same business, the same moment, the same facts as in every option: Monday 28 December 2026, 2:46 pm in Sydney.
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const STAGE = [['look', 'Looking into it', 'Some card payments in Australia and New Zealand fail. We are looking for the cause. Other ways to pay work.'], ['cause', 'Cause found', 'We know why some card payments fail: [cause in plain words]. We are working on it now. Wallets and bank transfer still work.'], ['fix', 'Fix under way', 'We are [what you do]. We expect to finish by [time]. Customers can try again or pay by wallet or bank transfer.'], ['watch', 'Watching', 'Card payments go through again since 2:44 pm. We watch them for 30 minutes before we call it solved. Payments that failed were not charged, so customers can simply try again.'], ['solved', 'Solved', 'Card payments work again since 2:44 pm. Between 1:52 and 2:44 pm about 1 in 5 failed. Nobody was charged for a failed payment. We are sorry, and we write here by Wednesday what we change.']];
+  const NAMES = { store: 'Online stores', checkout: 'Checkout and card payments', pos: 'Point of sale', admin: 'Shop admin', orders: 'Orders and shipping labels', messages: 'Email and text messages', reports: 'Reports', api: 'API and webhooks' };
+  const WORD = { ok: ['Working', 'check'], slow: ['Slow', 'clock'], part: ['Partly down', 'alert'], down: ['Down', 'x-circle'] };
+  let OLD = [['2:31 pm', 'Fix under way', 'We are moving card payments to our second data centre. We expect to finish by 3:15 pm.'], ['2:08 pm', 'Cause found', 'The network link to the card processor drops about 1 in 5 connections.'], ['1:58 pm', 'Looking into it', 'Some card payments in Australia and New Zealand fail.']];
+  let stage = 'watch', kind = 'page', svcs = [['checkout', 'part']], made = '';
+  const S = (k) => STAGE.find((s) => s[0] === k), gaps = () => $('text').value.match(/\[[^\]]*\]/g) ?? [];
+  const st = (s) => `<span class="st st--${s}">${ui.icon(WORD[s][1])}${WORD[s][0]}</span>`;
+  const marked = (t) => esc(t).replace(/\[[^\]]*\]/g, (m) => `<span class="gap">${m}</span>`).replace(/\n/g, '<br>');
+  const TITLE = 'Some card payments fail at checkout';
+  function see() {
+    const t = $('text').value.trim(), nx = stage === 'solved' ? '' : `Next update by ${$('next').value}, even if nothing has changed.`, body = t ? marked(t) : '<span class="ui-muted">Your text appears here.</span>';
+    const list = svcs.length ? `<ul>${svcs.map(([k, s]) => `<li><span>${NAMES[k]}</span>${st(s)}</li>`).join('')}</ul>` : '';
+    $('page').innerHTML = kind === 'page' ? `<p class="page__t">${TITLE}</p><div class="latest"><p><b>${S(stage)[1]}</b><time>2:46 pm</time></p><p>${body}</p>${nx ? `<p class="nx">${nx}</p>` : ''}</div>${list}<div class="old">${OLD.map(([a, b, c]) => `<p><span>${a}</span><span><b>${b}.</b> ${c}</span></p>`).join('')}</div>` : `<div class="mail"><b>${S(stage)[1]}: ${TITLE.toLowerCase()}</b><span>Harrow status, status@harrow.example</span><span>To 312 people who follow this problem</span></div><p>${body}</p>${nx ? `<p>${nx}</p>` : ''}${list}<p class="ui-small ui-muted">You get this because you follow this problem. <span class="ui-link">Stop these emails</span></p>`;
+    const m = $('mail').checked; $('post-p').textContent = `${m ? '312 emails go out one minute later, so you can still take it back.' : 'Nobody gets an email.'}`; $('nextf').hidden = stage === 'solved';
+  }
+  function services() {
+    $('svcs').innerHTML = svcs.map(([k, s]) => `<li data-k="${k}"><span>${NAMES[k]}</span><span class="ui-select ui-select--sm"><select aria-label="State of ${NAMES[k]}">${Object.entries(WORD).map(([v, [w]]) => `<option value="${v}"${v === s ? ' selected' : ''}>${w}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="Take off ${NAMES[k]}">${ui.icon('x', 'sm')}</button></li>`).join('');
+    const rest = Object.keys(NAMES).filter((k) => !svcs.some((x) => x[0] === k)); $('more').innerHTML = rest.map((k) => `<button class="ui-menu__item" data-k="${k}"><span>${NAMES[k]}</span></button>`).join(''); $('add').hidden = !rest.length;
+  }
+  function error(words) { $('text-e').hidden = !words; if (words) { $('text-e').querySelector('span').textContent = words; $('text').setAttribute('aria-invalid', 'true'); } else $('text').removeAttribute('aria-invalid'); }
+  function choose(k) {
+    const mine = made !== $('text').value && $('text').value.trim(); stage = k; $('stage').querySelector(`[value=${k}]`).checked = true;
+    if (!mine) { made = S(k)[2]; $('text').value = made; error(''); }
+    $('ready').hidden = !mine;
+    if (k === 'watch' || k === 'solved') svcs = svcs.map(([x]) => [x, 'ok']); services(); see();
+  }
+  $('stage').innerHTML = STAGE.map(([k, w]) => `<label><input type="radio" name="stage" value="${k}"><span>${w}</span></label>`).join('');
+  $('stage').addEventListener('change', (e) => { choose(e.target.value); ui.say(gaps().length ? `Ready text, ${gaps().length} places to fill in` : ''); });
+  $('ready').onclick = () => { made = S(stage)[2]; ui.write($('text'), made); $('ready').hidden = true; error(''); see(); $('text').focus(); };
+  $('text').addEventListener('input', () => { error(''); $('ready').hidden = $('text').value === S(stage)[2]; see(); });
+  // The first press on a place to fill in marks all of it, so typing replaces it.
+  $('text').addEventListener('click', () => { const t = $('text'); if (t.selectionStart !== t.selectionEnd) return; for (const m of t.value.matchAll(/\[[^\]]*\]/g)) if (t.selectionStart > m.index && t.selectionStart < m.index + m[0].length) t.setSelectionRange(m.index, m.index + m[0].length); });
+  $('svcs').addEventListener('change', (e) => { const k = e.target.closest('li').dataset.k; svcs.find((x) => x[0] === k)[1] = e.target.value; see(); });
+  $('svcs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; svcs = svcs.filter((x) => x[0] !== b.closest('li').dataset.k); services(); see(); ($('svcs').querySelector('button') ?? $('add')).focus({ focusVisible: false }); });
+  $('more').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; ui.hide($('more')); svcs.push([k, stage === 'watch' || stage === 'solved' ? 'ok' : 'part']); services(); see(); $('svcs').querySelector(`[data-k=${k}] select`).focus({ focusVisible: false }); });
+  $('next').addEventListener('change', see); $('mail').addEventListener('change', see);
+  $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; see(); }); const view = (v) => { $('cols').dataset.v = v; $('turn').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }; $('turn').addEventListener('ui:change', (e) => view(e.detail.value));
+  function check() {
+    const g = gaps(), t = $('text'); if (!t.value.trim()) { error('Write what readers need to know'); view('write'); t.focus(); return false; }
+    if (g.length) { error(`Fill in ${g.length === 1 ? '' : `${g.length} places: `}${g.map((x) => `“${x.slice(1, -1)}”`).join(' and ')}`); view('write'); t.focus(); const i = t.value.indexOf(g[0]); t.setSelectionRange(i, i + g[0].length); return false; }
+    return true;
+  }
+  let tick = 0;
+  function posted() {
+    const mail = $('mail').checked; let left = 60; clearInterval(tick); kind = 'page'; $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'page')); see(); $('cols').hidden = true; $('turn').hidden = true; $('meta').textContent = stage === 'solved' ? 'Closed at 2:46 pm, after 54 minutes.' : `The next update is promised for ${$('next').value}. We remind you 5 minutes before.`; $('note').hidden = false;
+    $('note').innerHTML = `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">“${S(stage)[1]}” is on the status page</p><p id="left">${mail ? 'The 312 emails go out in 60 seconds.' : 'Nobody got an email.'}</p></div><button class="ui-btn ui-btn--sm" type="button" id="back">Take it back</button></div><section class="now" aria-label="The status page now"><h2>The status page now</h2><div class="page">${$('page').innerHTML}</div></section>`;
+    $('back').onclick = () => { clearInterval(tick); $('note').hidden = true; $('cols').hidden = false; $('turn').hidden = false; $('meta').textContent = mail && left <= 0 ? 'The 312 emails were sent. A correction goes to the same people.' : 'Taken back. No email was sent. Your text is still here.'; $('h').focus({ focusVisible: false }); };
+    if (mail) tick = setInterval(() => { if (hf.paused) return; left -= 1; if (left > 0) { $('left').textContent = `The 312 emails go out in ${left} ${left === 1 ? 'second' : 'seconds'}.`; return; } clearInterval(tick); $('left').textContent = 'The 312 emails were sent.'; $('back').textContent = 'Write a correction'; }, 1000);
+  }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return; $('post').setAttribute('aria-busy', 'true'); setTimeout(() => { $('post').removeAttribute('aria-busy'); posted(); scrollTo(0, 0); $('h').focus({ focusVisible: false }); ui.settle($('note')); ui.say(`Posted: ${S(stage)[1]}`); }, 600); });
+  choose({ 'places-to-fill-in': 'fix', solved: 'solved' }[state] ?? 'watch');
+  if (state === 'places-to-fill-in') check(); if (state === 'email') { kind = 'mail'; $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'mail')); view('see'); see(); } if (state === 'posted') posted();
+</script>
+</body>
+</html>

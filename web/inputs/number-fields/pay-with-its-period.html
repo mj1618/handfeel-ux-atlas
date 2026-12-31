@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary or rate field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; align-items: start; }
+  .cell { min-width: 0; display: grid; gap: 20px; }
+  .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cell fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .cell legend { padding: 0; }
+  .pay { padding-right: 0; } .pay .ui-input { flex: 1 1 0; min-width: 0; } .pay .to { flex: none; color: var(--text-muted); }
+  /* The period is part of the box: one line between them, one focus ring each */
+  .per { position: relative; flex: none; align-self: stretch; display: flex; align-items: center; border-left: 1px solid var(--line-press); }
+  .per > select { appearance: none; height: 100%; margin: 0; padding: 0 34px 0 14px; border: 0; border-radius: 0 var(--r-md) var(--r-md) 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .per option { background: var(--surface-float); color: var(--text); }
+  .per > select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } @media (hover: hover) { .per > select:hover { background: var(--wash-1); } }
+  .per > .ui-icon { position: absolute; right: 10px; pointer-events: none; color: var(--text-muted); }
+  .msg { min-height: 48px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-content: flex-start; } .msg p { flex: 1 0 100%; margin: 0; } .msg .ui-btn { height: 24px; padding: 0; font-size: var(--fs-13); }
+  .note { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); } .note .ui-icon { margin-top: 1px; flex: none; }
+  .same { border-radius: var(--r-lg); background: var(--surface-2); padding: 14px 18px 8px; }
+  .same label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .same label .ui-input { width: 56px; text-align: center; background: var(--surface); }
+  .same dl { margin: 8px 0 0; } .same dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); } .same dt { color: var(--text-muted); } .same dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } .same .is-on > * { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 32px; gap: 32px; } }
+  @media (max-width: 640px) { .msg .ui-btn { height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Salary or rate field</h1>
+  <section class="cell"><h2 class="cap">One amount</h2><div id="one"></div></section>
+  <section class="cell"><h2 class="cap">From and to</h2><div id="two"></div></section>
+</main>
+<script>
+  /* Every period as a share of a year. An hour depends on the hours a week, so it is a function */
+  const PER = { hour: { a: 'an hour', word: 'Hour', n: (h) => h * 52 }, day: { a: 'a day', word: 'Day', n: () => 260 }, week: { a: 'a week', word: 'Week', n: () => 52 }, month: { a: 'a month', word: 'Month', n: () => 12 }, year: { a: 'a year', word: 'Year', n: () => 1 } };
+  const KEYS = Object.keys(PER), WORDS = [['hour', /(\/|\bper |\ban? )?\s*(h|hr|hrs|hour|hourly)$/], ['day', /(\/|\bper |\ba )?\s*(d|day|daily)$/], ['week', /(\/|\bper |\ba )?\s*(w|wk|week|weekly)$/], ['month', /(\/|\bper |\ba )?\s*(m|mo|mth|month|monthly)$/], ['year', /(\/|\bper |\ba )?\s*(y|yr|pa|p\.a\.|year|yearly|annum|annual)$/]];
+  const LOW = 12, HIGH = 400; // what an hour of work usually costs. Outside it the period is probably wrong
+  const cents = (n, p) => { const r = Math.round((n + Number.EPSILON) * 100) / 100; return r.toLocaleString('en-AU', p === 'hour' ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : p === 'year' ? { maximumFractionDigits: 0 } : { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  const whole = (n, p) => '$' + (p === 'hour' ? cents(n, p) : Math.round(n).toLocaleString('en-AU')), said = (n, p) => '$' + cents(n, p).replace(/\.00$/, '');
+
+  /** "42.50", "$85k", "85,000 a year". Gives the number, and the period when one was typed */
+  function readPay(raw) {
+    let t = raw.toLowerCase().trim(), p = null; if (!t) return { empty: true };
+    for (const [k, re] of WORDS) if (re.test(t)) { p = k; t = t.replace(re, ''); break; }
+    t = t.replace(/aud|[$\s]/g, '').replace(/,(?=\d{3}(\D|$))/g, ''); const m = /^(\d+(?:[.,]\d+)?|[.,]\d+)(k)?$/.exec(t);
+    if (!m) return { bad: /^[-−]/.test(t) ? 'Enter an amount without a minus.' : 'Enter an amount, such as 42.50 or 85,000.' };
+    const v = +m[1].replace(',', '.') * (m[2] ? 1000 : 1); return v > 0 ? { v, p } : { bad: 'Enter more than zero.' };
+  }
+
+  function Pay(id, o) {
+    const root = document.getElementById(id), box = (k, name) => `<input class="ui-input ui-num" id="${id}-${k}" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="${name}" aria-describedby="${id}-m">`;
+    root.innerHTML = `<fieldset><legend class="ui-label">${o.label}</legend><div class="ui-control pay"><span class="ui-control__affix" aria-hidden="true">$</span>${o.range ? `${box('0', 'Pay, from')}<span class="to">to</span><span class="ui-control__affix" aria-hidden="true">$</span>${box('1', 'Pay, to')}` : box('0', 'Pay')}
+      <span class="per"><select id="${id}-p" aria-label="Paid per">${KEYS.map((k) => `<option value="${k}">per ${k}</option>`).join('')}</select>${ui.icon('chevron-down', 'sm')}</span></div><div class="msg" id="${id}-m"></div></fieldset>
+      <div class="same"><label>The same pay at <input class="ui-input ui-input--sm ui-num" id="${id}-h" inputmode="decimal" autocomplete="off" aria-label="Hours a week"> hours a week</label><dl></dl></div>`;
+    const els = [...root.querySelectorAll('.pay input')], sel = document.getElementById(`${id}-p`), hrs = document.getElementById(`${id}-h`), msg = document.getElementById(`${id}-m`), list = root.querySelector('dl');
+    /* What is kept: the numbers as typed, with the period they were typed in. The box may show them in another period. */
+    let kept = [], home = o.period, per = o.period, hours = 38, doubt = false, sure = false, start = null;
+    const conv = (v, from, to) => v * PER[from].n(hours) / PER[to].n(hours), hourly = (v, p) => conv(v, p, 'hour');
+    const text = (vs, p, f = whole) => { const t = vs.map((v) => f(conv(v, home, p), p)); return t.length > 1 && t[0] !== t[1] ? t.join(' to ') : t[0]; };
+    function say(kind, words, acts = []) {
+      msg.innerHTML = ''; const p = document.createElement('p'); p.className = { help: 'ui-help', note: 'note', bad: 'ui-error' }[kind]; p.innerHTML = (kind === 'help' ? '' : ui.icon('alert', 'sm')) + `<span>${ui.escape(words)}</span>`; msg.append(p);
+      for (const [label, fn] of acts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ui-btn ui-btn--link'; b.textContent = label; b.onclick = () => { fn(); els[0].focus(); els[0].select(); }; msg.append(b); }
+      els.forEach((e) => e.toggleAttribute('aria-invalid', false)); if (kind === 'bad') els.forEach((e) => { if (!o.range || readPay(e.value).bad || readPay(e.value).empty) e.setAttribute('aria-invalid', 'true'); });
+      if (kind !== 'help') ui.say(words);
+    }
+    const table = (vs = kept) => { list.innerHTML = KEYS.map((k) => `<div${k === per ? ' class="is-on"' : ''}><dt>${PER[k].word}</dt><dd>${vs.length ? text(vs, k) : '–'}</dd></div>`).join(''); };
+    const show = () => { els.forEach((e, i) => { const t = kept.length ? cents(conv(kept[i], home, per), per) : ''; if (e.value !== t) ui.write(e, t); }); sel.value = per; hrs.value = hours; table(); };
+    const settle = () => say('help', !kept.length ? 'Any way you like: 42.50, 85k or 85,000 a year.' : per !== home ? `Same pay as ${text(kept, home, said)} ${PER[home].a}.` : `Shown as ${text(kept, per, said)} ${PER[per].a}.`);
+    const take = (vs, p) => { kept = vs; home = per = p; doubt = false; show(); settle(); };
+    /** Which period makes this number a usual wage? */
+    const guess = (v) => KEYS.map((k) => [k, hourly(v, k)]).filter(([, x]) => x >= LOW && x <= HIGH).sort((a, b) => Math.abs(Math.log(a[1] / 45)) - Math.abs(Math.log(b[1] / 45)))[0]?.[0];
+    function read() {
+      const r = els.map((e) => readPay(e.value)); doubt = false;
+      if (r.every((x) => x.empty)) { kept = []; home = per; show(); return settle(); }
+      const wrong = r.find((x) => x.bad); if (wrong) { kept = []; table(); return say('bad', wrong.bad); }
+      if (r.some((x) => x.empty)) { kept = []; table(); return say('bad', r[0].empty ? 'Add the lowest amount too.' : 'Add the highest amount too.'); }
+      const p = r.findLast((x) => x.p)?.p ?? per, vs = r.map((x) => x.v), same = kept.length && p === per && vs.every((v, i) => cents(v, p) === cents(conv(kept[i], home, per), per));
+      if (!same) { kept = vs; home = per = p; sure = false; } show();
+      if (vs.length > 1 && vs[0] > vs[1]) return say('note', 'The first amount is the higher one.', [['Swap them', () => take([vs[1], vs[0]], p)]]);
+      const odd = kept.find((v) => hourly(v, home) < LOW || hourly(v, home) > HIGH);
+      if (odd !== undefined && !sure) { const g = guess(odd); doubt = true; return say('note', `${said(odd, home)} ${PER[home].a} is ${hourly(odd, home) > HIGH ? 'far more' : 'far less'} than usual.`, [...(g ? [[`I meant ${PER[g].a}`, () => take(kept, g)]] : []), ['It is right', () => { sure = true; doubt = false; settle(); }]]); }
+      settle();
+    }
+    els.forEach((e, i) => {
+      e.addEventListener('focus', () => { start = { kept, home, per }; });
+      e.addEventListener('click', () => { if (e.fresh !== false && e.selectionStart === e.selectionEnd) e.select(); e.fresh = false; }); e.addEventListener('blur', () => { e.fresh = true; });
+      e.addEventListener('input', () => { e.fresh = false; const r = els.map((x) => readPay(x.value)); if (r.every((x) => x.v)) { const h0 = home, p0 = per; home = per = r.findLast((x) => x.p)?.p ?? per; table(r.map((x) => x.v)); home = h0; per = p0; } });
+      /* A range is one answer: read it when the whole box is left */
+      e.addEventListener('focusout', (ev) => { if (els.includes(ev.relatedTarget)) return; if (msg.contains(ev.relatedTarget)) return; read(); });
+      e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { if (o.range && !i && !els[1].value) els[1].focus(); else { read(); e.select(); } } else if (ev.key === 'Escape' && start) { ev.preventDefault(); ({ kept, home, per } = start); doubt = false; show(); settle(); e.select(); } });
+    });
+    /* A new period converts, so the pay stays the same. When the number only makes sense in the new period, the period was wrong: the number stays. */
+    sel.addEventListener('change', () => {
+      const to = sel.value; if (els.some((e, i) => e.value !== (kept.length ? cents(conv(kept[i], home, per), per) : ''))) { sel.value = per; read(); sel.value = to; } if (!kept.length) { home = per = to; table(); if (els.some((e) => e.value)) read(); return; }
+      if (doubt && hourly(kept[0], to) >= LOW && hourly(kept[0], to) <= HIGH) { take(kept, to); ui.say(`Now ${text(kept, to, said)} ${PER[to].a}`); return; }
+      const was = kept; per = to; doubt = false; show(); const ok = to !== home && was.every((v) => hourly(v, to) >= LOW && hourly(v, to) <= HIGH);
+      say('help', to === home ? `Shown as ${text(kept, per, said)} ${PER[per].a}.` : `Same pay as ${text(kept, home, said)} ${PER[home].a}.`, ok ? [[`I meant ${was.map((v) => said(v, to)).join(' to ')} ${PER[to].a}`, () => take(was, to)]] : []);
+      ui.say(`${text(kept, to, said)} ${PER[to].a}, the same pay as before`);
+    });
+    const setHours = () => { const h = +hrs.value.replace(',', '.'); if (h >= 1 && h <= 60) { hours = h; show(); if (kept.length) settle(); } else { hrs.value = hours; ui.toast('Enter 1 to 60 hours a week'); } };
+    hrs.addEventListener('change', setHours); hrs.addEventListener('click', () => hrs.select());
+    take(o.start, o.period);
+    return { type(...t) { els.forEach((e, i) => { e.value = t[i] ?? ''; }); read(); }, per(p) { sel.value = p; sel.dispatchEvent(new Event('change')); }, hours(h) { hrs.value = h; setHours(); } };
+  }
+  addEventListener('DOMContentLoaded', () => {
+    const one = Pay('one', { label: 'Pay', period: 'hour', start: [42.5] }), two = Pay('two', { label: 'Pay range', period: 'year', start: [85000, 98000], range: true });
+    ({ 'period-changed': () => { one.per('year'); two.per('hour'); }, 'wrong-period': () => { one.type('85,000'); two.type('38', '45'); }, 'part-time': () => { one.hours(20); two.hours(20); }, 'range-problems': () => { one.type('to be agreed'); two.type('98,000', '85,000'); }, empty: () => { one.type(''); two.type('', ''); } })[ui.state]?.();
+  });
+</script>
+</body>
+</html>

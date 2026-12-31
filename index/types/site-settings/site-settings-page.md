@@ -3,7 +3,7 @@
 
 A list of sections at the left that shows each present value, the fields at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Name, web address, language, home page and who can see a site, shop or customer portal
@@ -81,3 +81,5 @@ First only the list with values, then one section with "Website settings" as the
 - [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Cookie notice setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/cookie-notice-setup.md): The cookies found on your site, sorted by purpose, beside the notice as each country sees it.
+- Alternative to [Close the site for a while](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/close-for-a-while.md): One switch closes the whole site or a part, with a message and a time when it opens again.

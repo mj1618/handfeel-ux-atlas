@@ -4,7 +4,7 @@
 Show when something happened or will happen, so it is understood at once.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: timestamp, time ago, relative date, date format, datetime, last updated, duration, time zone label, date range format.
+7 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: timestamp, time ago, relative date, date format, datetime, last updated, duration, time zone label, date range format, world clock, analogue clock, digital clock, city clocks, time zones list, local time, time zone clock, time zone chip, relative time card, time zone converter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a long list in order of time, with several entries a day: **Day headings with times** (`day-headings`). The date is said once, so each row needs only a time.
 - If it has a start and an end, or a length: **Date ranges and durations** (`date-range-text`). It says only once what both ends share.
 - If the people who read it are in different zones: **Time with time zone** (`time-with-zone`). 9:00 am without a place is a missed meeting.
+- If people ask what time it is somewhere else before they call or write: **Clock for several cities** (`world-clock`). All cities stand together with day or night, and the slider shows them at a later hour.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Day headings with times | Which day, what time | Yes | Looks up to the heading | A time, plus heading rows | Useless when sorted otherwise |
 | Date ranges and durations | From when to when, how long | Yes | None | 10 to 40 characters | Midnight and year ends |
 | Time with time zone | When, for each person | Yes | None, it is worked out | Two lines or more | Offset wrong after clock changes |
+| Clock for several cities | What time it is there now | No, it runs on | None, it is worked out | A card, or one line | Mistaken for a meeting time |
 
 ## Options
 
@@ -59,6 +61,11 @@ Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is 
 Your time with the city beside it, and the same moment for everybody else in theirs. Best for: Calls, webinars, deadlines, deliveries and logs with people in several zones. Avoid when: Everybody is in one zone: a label on each time is noise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/time-with-zone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/time-with-zone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/time-with-zone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/time-with-zone.html)
 
+### 7. Clock for several cities (`world-clock`)
+
+The time now in each city, with day or night, and a slider to look at a later hour. Best for: Teams and customers in several places: “Is it too late to call Warsaw?”. Avoid when: It is about one meeting that is already fixed. Show that one moment for everybody.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/world-clock.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/world-clock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/previews/world-clock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/date-time-text/world-clock.html)
+
 ## Pitfalls
 
 - Numbers only, such as 03/04/2027: read as 3 April or 4 March
@@ -72,6 +79,6 @@ Your time with the city beside it, and the same moment for everybody else in the
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md), [Article cards, lists and related articles](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=date-time-text. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.json

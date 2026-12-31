@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab at the page edge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+[tabindex="-1"]:focus { outline: 0; }
+main { width: min(1080px, 100% - 64px); margin-inline: auto; padding-block: 32px 40px; }
+.fine, figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .line { display: inline-flex; align-items: center; gap: 8px; }
+.pick { display: none; }
+/* This option */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; } .pair figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; min-width: 0; } figcaption { text-align: center; }
+.web { position: relative; height: 560px; overflow: hidden; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .web.is-phone { border-radius: 32px; }
+.web__page { height: 100%; overflow: auto; } .web__page:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .web__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .web__in { display: grid; gap: 16px; padding: 32px 88px 32px; } .is-phone .web__head { padding: 0 24px; } .is-phone .web__in { padding: 24px 56px 32px 24px; } .is-phone h2 { font-size: 24px; line-height: 30px; }
+.rows li { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); } .web__foot { padding-top: 16px; }
+/* The tab hangs on the edge; the panel comes out of the same edge and pushes it along */
+.tab { position: absolute; z-index: 3; right: 0; display: flex; align-items: center; justify-content: center; gap: 8px; width: 44px; min-height: 44px; padding: 16px 0; border: 0; border-radius: var(--r-lg) 0 0 var(--r-lg); background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); font: inherit; font-size: 15px; font-weight: var(--fw-medium); line-height: 20px; writing-mode: vertical-rl; cursor: pointer; touch-action: none; user-select: none; transition: right var(--dur-2) var(--ease-out), left var(--dur-2) var(--ease-out); } .tab span { transform: rotate(180deg); } .tab .ui-icon { flex: none; } .tab:hover { filter: brightness(1.08); } .tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } .tab.is-held { cursor: grabbing; transition: none; }
+.is-left .tab { right: auto; left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; } .is-icon .tab span { display: none; } .is-icon .tab { padding: 0; height: 48px; } .is-open .tab { right: var(--pw); } .is-left.is-open .tab { right: auto; left: var(--pw); }
+.panel { --w: var(--pw); position: absolute; z-index: 2; right: 0; width: var(--pw); box-sizing: border-box; padding: 20px; display: grid; gap: 14px; background: var(--surface-float); border: 1px solid var(--line-press); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg); box-shadow: var(--shadow); } .is-left .panel { right: auto; left: 0; border-right: 1px solid var(--line-press); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; } .panel[hidden] { display: none; } .web { --pw: 340px; } .web.is-phone { --pw: calc(100% - 48px); }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .panel form { display: grid; gap: 12px; } .panel .ui-textarea { min-height: 72px; } .panel__move { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); } .panel__move span { flex: 1 0 100%; } .panel__move [data-hide] { margin-left: auto; } .is-left .web__in { padding-inline: 88px 32px; } .is-left.is-phone .web__in { padding-inline: 60px 24px; }
+@media (max-width: 860px) { main { width: calc(100% - 32px); padding-block: 16px 24px; } .pick { display: flex; justify-content: center; margin-bottom: 16px; } .pair { grid-template-columns: minmax(0, 1fr); } .pair figure:not(.is-on) { display: none; } .web { --pw: calc(100% - 48px); } .web__in { padding: 24px 60px 32px 20px; } .is-left .web__in { padding-inline: 60px 20px; } .web__head { padding: 0 20px; } .panel { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Tab at the page edge</h1>
+  <span class="ui-segment pick" role="group" aria-label="Form of the tab"><button type="button" aria-pressed="true" data-value="words">Upright words</button><button type="button" aria-pressed="false" data-value="icon">Icon only</button></span>
+  <div class="pair"><figure class="is-on" data-form="words"><div class="web" id="a"></div><figcaption>Upright words. Press it, or drag it up and down.</figcaption></figure>
+  <figure data-form="icon"><div class="web is-phone is-icon" id="b"></div><figcaption>Icon only, for a phone</figcaption></figure></div></main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, PHONE = '(03) 7010 5528';
+  const page = (id) => `<div class="web__page" tabindex="0" role="region" aria-label="Web page"><div class="web__head"><b class="ui-strong">Harbour Street Dental</b><button class="ui-btn ui-btn--link" type="button" data-open>Contact</button></div><div class="web__in"><h2>Check-up and clean</h2><p class="ui-muted">45 minutes with a dentist and a hygienist. X-rays only if you need them.</p><ul class="rows"><li><span>Adults</span><b class="ui-num">$189</b></li><li><span>Children under 18</span><b class="ui-num">$120</b></li><li><span>With most health funds</span><b>No gap to pay</b></li></ul><h3>What happens</h3><p>We look at every tooth, clean above and below the gum, and show you on a screen what we see. You get a written plan with prices before anything else is done.</p><h3>Before you come</h3><p>Bring your health fund card and a list of your medicines. If you are nervous, tell us: we book a longer time and stop whenever you raise a hand.</p><h3>After the clean</h3><p>Your teeth can feel cold things more for a day or two. If it lasts longer than a week, call us and we look again, free of charge.</p><h3>Opening hours</h3><p>Monday to Wednesday 8 am to 5:30 pm, Thursday to 7 pm, Friday to 5 pm, Saturday 9 am to 1 pm.</p><p class="web__foot fine">14 Harbour Street, Geelong<br><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-show hidden>Show the question tab again</button></p></div></div>
+    <button class="tab" type="button" aria-expanded="false" aria-controls="${id}-p" aria-label="Questions?">${ui.icon('chat')}<span>Questions?</span></button><section class="panel" id="${id}-p" aria-label="Ask the front desk" hidden></section>`;
+  function Tab(id) {
+    const root = $('#' + id); root.innerHTML = page(id); const tab = $('.tab', root), panel = $('.panel', root), desk = $('.web__page', root);
+    /* The place is kept as a share of the height, so it fits every screen */
+    let at = .5, left = false, open = false, hidden = false, draft = '', reach = '';
+    const room = () => root.clientHeight, lim = (y) => Math.max(8, Math.min(room() - tab.offsetHeight - 8, y));
+    function place() { root.classList.toggle('is-left', left); root.classList.toggle('is-open', open); tab.hidden = hidden && !open; tab.style.display = tab.hidden ? 'none' : ''; const y = lim(at * room() - tab.offsetHeight / 2); tab.style.top = y + 'px'; if (open) panel.style.top = Math.max(8, Math.min(room() - panel.offsetHeight - 8, y + tab.offsetHeight / 2 - panel.offsetHeight / 2)) + 'px'; $('[data-show]', root).hidden = !hidden; }
+    const foot = () => `<div class="panel__move" role="group" aria-label="Place of the tab"><span class="fine">Tab in the way?</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-mv="-1" aria-label="Move the tab up">${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-mv="1" aria-label="Move the tab down">${ui.icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-side>Other side</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-hide>Hide</button></div>`;
+    const head = (t) => `<div class="panel__head"><h3 tabindex="-1">${t}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-close aria-label="Close">${ui.icon('x')}</button></div>`;
+    const ask = () => { panel.innerHTML = `${head('Ask the front desk')}<p class="line fine"><span class="dot"></span>Answers in about 10 minutes, until 5:30 pm</p><form novalidate><div class="ui-field"><label class="ui-label" for="${id}-t">Your question</label><textarea class="ui-textarea" id="${id}-t" rows="3">${esc(draft)}</textarea><p class="ui-error" id="${id}-t-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="${id}-r">Mobile or email</label><input class="ui-input" id="${id}-r" value="${esc(reach)}" autocomplete="email"><p class="ui-error" id="${id}-r-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--block">Send question</button></form><p class="fine">Or call <a class="ui-link" href="tel:+61370105528">${PHONE}</a></p>${foot()}`; };
+    const sent = () => { panel.innerHTML = `${head('The front desk has it')}<p>We answer to <b class="ui-strong">${esc(reach)}</b> by 11 am.</p><p class="fine">“${esc(draft)}”</p><button class="ui-btn" type="button" data-more>Ask something else</button>${foot()}`; place(); $('h3', panel).focus(); };
+    function show(on, focus = true) { open = on; panel.hidden = !on; if (on) ask(); tab.setAttribute('aria-expanded', String(on)); tab.setAttribute('aria-label', on ? 'Close questions' : 'Questions?'); place(); if (focus) (on ? $('textarea', panel) : tab.hidden ? $('[data-open]', root) : tab).focus({ preventScroll: true }); }
+    const move = (dy, words) => { at = Math.max(0, Math.min(1, (lim(at * room() - tab.offsetHeight / 2 + dy) + tab.offsetHeight / 2) / room())); place(); if (words) ui.say(at < .25 ? 'Tab near the top' : at > .75 ? 'Tab near the bottom' : 'Tab moved'); };
+    const side = () => { left = !left; place(); ui.say(`Tab on the ${left ? 'left' : 'right'}`); };
+    /* A drag starts after 6 pixels. Less than that is a press */
+    let hold = null, dragged = false;
+    tab.addEventListener('pointerdown', (e) => { if (e.button) return; dragged = false; hold = { y: e.clientY, x: e.clientX, at }; tab.setPointerCapture(e.pointerId); });
+    tab.addEventListener('pointermove', (e) => { if (!hold) return; const dy = e.clientY - hold.y; if (!dragged && Math.hypot(dy, e.clientX - hold.x) < 6) return; dragged = true; tab.classList.add('is-held'); at = hold.at; const y = lim(at * room() - tab.offsetHeight / 2 + dy); at = (y + tab.offsetHeight / 2) / room(); const b = root.getBoundingClientRect(); if (!open) left = e.clientX < b.left + b.width / 2; place(); });
+    const drop = () => { hold = null; tab.classList.remove('is-held'); }; tab.addEventListener('pointerup', drop); tab.addEventListener('pointercancel', () => { if (hold) at = hold.at; drop(); place(); });
+    tab.addEventListener('click', () => { if (dragged) { dragged = false; return; } show(!open); });
+    tab.addEventListener('keydown', (e) => { const d = { ArrowUp: -32, ArrowDown: 32 }[e.key]; if (d) { e.preventDefault(); move(d, true); } else if ((e.key === 'ArrowLeft' && !left) || (e.key === 'ArrowRight' && left)) { e.preventDefault(); side(); } });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); show(false); } });
+    const say = (i, t) => { const p = $(`#${i.id}-e`); p.hidden = !t; p.innerHTML = t ? ui.icon('alert', 'sm') + `<span>${t}</span>` : ''; if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', p.id); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } return !t; };
+    const okT = (v) => v.trim() ? '' : 'Write your question', okR = (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) || v.replace(/\D/g, '').length >= 8 ? '' : 'Enter a number or a whole address, so we can answer';
+    panel.addEventListener('input', (e) => { const i = e.target, r = i.matches('textarea') ? okT : okR; if (i.matches('textarea')) draft = i.value; else reach = i.value; if (i.hasAttribute('aria-invalid') && !r(i.value)) { say(i, ''); place(); } });
+    panel.addEventListener('submit', (e) => { e.preventDefault(); const t = $('textarea', panel), r = $('input', panel), a = say(t, okT(t.value)), b = say(r, okR(r.value)); place(); if (!a) return t.focus(); if (!b) return r.focus(); const go = $('.ui-btn--primary', panel); if (go.getAttribute('aria-busy')) return; go.setAttribute('aria-busy', 'true'); setTimeout(sent, 600); });
+    root.addEventListener('click', (e) => {
+      const t = e.target.closest('button, a'); if (!t) return; const d = t.dataset;
+      if ('open' in d) show(true); if ('close' in d) show(false); if (d.mv) move(d.mv * 48, true); if ('side' in d) side(); if ('more' in d) { draft = ''; ask(); place(); $('textarea', panel).focus(); }
+      if ('hide' in d) { hidden = true; show(false, false); $('[data-open]', root).focus({ preventScroll: true }); ui.toast('Tab hidden. Contact at the top opens the same.', { action: 'Undo', onAction() { hidden = false; place(); tab.focus(); } }); }
+      if ('show' in d) { hidden = false; place(); tab.focus({ preventScroll: true }); } if (t.matches('a')) { e.preventDefault(); ui.toast(`Your phone now shows ${PHONE}, ready to call`); }
+    });
+    new ResizeObserver(place).observe(root); place();
+    return { open: () => show(true, false), set(o) { if ('left' in o) left = o.left; if ('at' in o) at = o.at; if ('hidden' in o) hidden = o.hidden; place(); }, send() { draft = 'Do you have a time for two children on the same afternoon?'; reach = '0400 555 010'; show(true, false); sent(); }, end() { desk.scrollTop = 9999; } };
+  }
+  $('.pick').addEventListener('ui:change', (e) => document.querySelectorAll('.pair figure').forEach((f) => f.classList.toggle('is-on', f.dataset.form === e.detail.value)));
+  const a = Tab('a'), b = Tab('b');
+  ({ open: () => { a.open(); b.open(); }, moved: () => { a.set({ left: true, at: .82 }); b.set({ left: true, at: .82 }); }, sent: () => { b.send(); a.send(); }, hidden: () => { a.set({ hidden: true }); b.set({ hidden: true }); a.end(); b.end(); } })[ui.state]?.();
+}
+</script>
+</body>
+</html>

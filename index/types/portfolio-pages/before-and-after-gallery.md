@@ -89,6 +89,7 @@ Pictures are square, from edge to edge, and one below the other. Side by side be
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Builder website: how a project runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/how-a-project-runs.md) in Websites for local trades: The whole job as a line of stages. Each says how long, what you decide and what you pay.
 
 ## Tested by agents, not by people
 

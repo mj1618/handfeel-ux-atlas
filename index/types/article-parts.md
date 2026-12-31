@@ -4,7 +4,7 @@
 Let a reader see what a text gives, who wrote it and how long it takes, and take it along.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration.
+8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: article header, article intro, post header, featured image, hero image, standfirst, summary box, key information, key takeaways, key points, TL;DR, TLDR, abstract, at a glance, AI summary of an article, author bio, author box, about the author, about the writer, author block, reading time, minutes read, min read, time to read, time left, print version, printer friendly, print button, print this page, print stylesheet, print CSS, listen to article, audio article, audio version, text to speech, TTS, read aloud, read along, word highlighting, narration, page tools, page actions, share and print, utility list, copy link button, save for later, bookmark article, share buttons.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the page is used away from the screen: checklists, instructions: **Print-friendly page** (`print-friendly-page`). Only the text, with addresses and boxes to tick.
 - If people want to hear it on the way, with the phone in the pocket: **Listen to this article (audio player)** (`listen-player-bar`). A player that goes on while they do something else.
 - If people want to read and hear at the same time, or learn a language: **Read aloud with word highlight** (`read-aloud-with-word-highlight`). The word is marked and any sentence can be heard again.
+- If people send the page on, print it or come back to it: **Page tools (copy link, share, save, print)** (`page-tools-row`). Copy link, share, save and print stand together where people look for them, before and after reading.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|
 | Article header with featured picture | What is this? | Top of the page | Summary and picture | Manuals, policies |
 | Key points box (TL;DR) | What does it say? | Before the first paragraph | Three to five sentences | Under 400 words |
+| Page tools (copy link, share, save, print) | What can I do with it? | Under the title or the end | None | One screen, nothing to keep |
 | Reading time | How long does it take? | Beside the date, and on top | None | Under a minute |
 | Author box | Who says so? | After the last paragraph | None after the first | No named author |
 | Print-friendly page | Can I take it along? | A button, then paper | None once set up | Nothing to use offline |
@@ -41,27 +43,32 @@ Topic, title, short summary, author and date, then one large picture before the 
 Three to five main points in a tinted box above the text, each with a link to its part. Best for: Long guides, reports, policies and help pages that people open to get one answer. Avoid when: The text has fewer than about 400 words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/key-points-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/key-points-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/key-points-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/key-points-box.html)
 
-### 3. Reading time (`reading-time`)
+### 3. Page tools (copy link, share, save, print) (`page-tools-row`)
+
+Copy link, share, save and print in one quiet row under the title or at the end. Best for: Guides, help pages, policies, news and recipes that people pass on or use again. Avoid when: Short pages, checkouts and forms in progress. The link in the address bar is enough there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/page-tools-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/page-tools-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/page-tools-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/page-tools-row.html)
+
+### 4. Reading time (`reading-time`)
 
 “4 min read” beside the date, and what is left while you scroll. Best for: Blogs, courses, newsletters and lists where people choose what fits their time. Avoid when: People come to look something up. How long the page is does not matter then.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/reading-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/reading-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/reading-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/reading-time.html)
 
-### 4. Author box (`author-box`)
+### 5. Author box (`author-box`)
 
 Picture, name, two sentences on why they know, and more from them, after the text. Best for: Expert articles, guest posts, company blogs, health and money topics. Avoid when: Nobody is named as the author: product pages, help pages, policies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/author-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/author-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/author-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/author-box.html)
 
-### 5. Print-friendly page (`print-friendly-page`)
+### 6. Print-friendly page (`print-friendly-page`)
 
 On paper only the text remains, with link addresses, boxes to tick and where it came from. Best for: Instructions, checklists, recipes, tickets, policies: anything used away from the screen. Avoid when: The paper itself is the product, such as an invoice. Make a PDF for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/print-friendly-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/print-friendly-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/print-friendly-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/print-friendly-page.html)
 
-### 6. Listen to this article (audio player) (`listen-player-bar`)
+### 7. Listen to this article (audio player) (`listen-player-bar`)
 
 Press Listen and a player reads the article to you; a small bar stays while you scroll away. Best for: Long articles, news and courses, heard on the way or while doing something else. Avoid when: The text changes often or is made to be scanned: tables, steps, prices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/listen-player-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/listen-player-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/listen-player-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/listen-player-bar.html)
 
-### 7. Read aloud with word highlight (`read-aloud-with-word-highlight`)
+### 8. Read aloud with word highlight (`read-aloud-with-word-highlight`)
 
 The computer reads and marks each word; press any sentence to hear it from there. Best for: Learning a language, dyslexia, tired eyes, checking your own text. Avoid when: People want to put the phone away. Give them the audio player.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/read-aloud-with-word-highlight.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/previews/read-aloud-with-word-highlight-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/article-parts/read-aloud-with-word-highlight.html)

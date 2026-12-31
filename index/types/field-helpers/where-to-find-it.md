@@ -74,6 +74,6 @@ The picture has the full width under the box, never in a new window, so the numb
 
 ## Also consider
 
-- [Picture of where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/number-shown-on-document.md) in ID, tax, PIN and expiry date fields: A drawing of the card marks the number that the field asks for.
+- [Picture of where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/number-shown-on-document.md) in ID, tax, PIN, expiry date and number plate fields: A drawing of the card marks the number that the field asks for.
 - [Serial or tracking number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/serial-number-field.md): Groups the characters as printed, counts them and offers a fix for look-alikes.
 - [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md): Tell people what a field wants and whether it can stay empty.

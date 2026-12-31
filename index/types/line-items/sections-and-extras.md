@@ -3,7 +3,7 @@
 
 Lines are grouped under headings with subtotals; some can be optional extras.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras

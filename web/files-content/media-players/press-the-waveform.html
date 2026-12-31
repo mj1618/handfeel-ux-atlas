@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Waveform player</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 920px; margin: 0 auto; display: grid; gap: 36px; } main > * { min-width: 0; }
+  .player { display: grid; gap: 14px; padding: 20px 24px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .player > * { min-width: 0; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .top p { margin: 0; }
+  /* the shape of the sound */
+  .wv { position: relative; cursor: pointer; touch-action: pan-y; border-radius: 4px; user-select: none; -webkit-user-select: none; } .wv:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wv svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .wv .ahead path { fill: color-mix(in oklab, var(--tone) 42%, var(--surface)); } .wv .played path { fill: var(--tone); }
+  .wv--big { height: 128px; } .wv--row { height: 36px; } .t0 { --tone: var(--accent); } .t1 { --tone: var(--c1); } .t2 { --tone: var(--c2); } .t3 { --tone: var(--c6); } .t4 { --tone: var(--c5); } .tq { --tone: var(--text-muted); }
+  .needle { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); pointer-events: none; }
+  i.ghost { font-style: normal; } .ghost { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-field); pointer-events: none; } .ghost span { position: absolute; bottom: calc(100% + 4px); left: 0; transform: translateX(var(--shift, -50%)); padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: 12px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .parts { display: grid; gap: 2px; margin-bottom: -6px; } .parts button { min-width: 0; padding: 4px 0 4px; border: 0; border-top: 3px solid var(--tone); background: none; color: var(--text); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .parts button:hover { background: var(--wash-1); } .parts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .parts b { font-weight: 500; } .parts small { display: none; }
+  .pins { position: relative; height: 30px; margin-top: -8px; } .pin { position: absolute; top: 4px; width: 24px; height: 24px; margin-left: -12px; padding: 0; border: 0; border-radius: 50%; background: var(--strong); color: var(--on-strong); font: 600 11px/24px var(--font-ui); cursor: pointer; } .pin::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 6px; border-left: 2px solid var(--strong); margin-left: -1px; } .pin::after { content: ''; position: absolute; inset: -10px -8px; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pin.is-now { background: var(--primary); color: var(--on-primary); }
+  .keys { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .keys .play { width: 44px; height: 44px; } .keys .end { margin-left: auto; } .play { border-radius: 50% !important; flex: none; }
+  .time { font-variant-numeric: tabular-nums; white-space: nowrap; } .time b { font-weight: 600; font-size: var(--fs-16); }
+  .write { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); } .write label { font-weight: 500; font-variant-numeric: tabular-nums; } .write .ui-input { flex: 1 1 200px; min-width: 0; width: auto; }
+  .notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .notes li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); } .notes li:last-child { border-bottom: 0; } .notes li.is-now { background: var(--wash-accent); } .note { flex: 1; min-width: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .note:hover { background: var(--wash-1); } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .note time { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; } .note small { color: var(--text-muted); font-size: 13px; }
+  .none { padding: 14px 8px; color: var(--text-muted); border-top: 1px solid var(--line); margin: 0; }
+  h2 { margin: 0 0 12px; font-size: var(--fs-13); font-weight: 500; color: var(--text-muted); } .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) 92px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .rows .time { text-align: right; font-size: 13px; color: var(--text-muted); }
+  .wait .wv--big svg { opacity: 0; } .wait .wv--big::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--line-field); }
+  @media (max-width: 639px) { body { padding: 16px 12px; } .player { padding: 16px 16px 8px; } .wv--big { height: 104px; } .parts { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; order: 1; } .parts button { display: flex; align-items: center; gap: 6px; min-height: 40px; border: 0; } .parts button::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: var(--tone); } .parts small { display: inline; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .keys, .write, .notes, .none, #err, #slow { order: 2; } .pins { height: 40px; } .pin { width: 28px; height: 28px; margin-left: -14px; line-height: 28px; } .note { grid-template-columns: 40px minmax(0, 1fr); padding-block: 12px; } .note small { grid-column: 2; } .rows li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; } .rows .wv { grid-column: 2 / -1; grid-row: 2; } .keys .end { margin: 0; flex: 1 1 100%; } .write .ui-input { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="player" id="player" aria-labelledby="name">
+    <div class="top"><div><h1 id="name">Call with Bellbird Primary School</h1><p class="ui-small ui-muted">Today, 10:12 am, with Dermot Walsh</p></div><span class="ui-segment" role="group" aria-label="Colour" id="look"><button aria-pressed="true" data-value="parts">By part</button><button aria-pressed="false" data-value="plain">Plain</button></span></div>
+    <div class="parts" id="parts" role="group" aria-label="Parts of the call"></div>
+    <div class="wv wv--big" data-w="call" role="slider" tabindex="0" aria-label="Position in the call"></div>
+    <div class="pins" id="pins" role="group" aria-label="Notes on the sound"></div>
+    <p class="ui-small ui-muted" id="slow" hidden style="margin:0"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span> Drawing the shape of the sound. You can play already.</p>
+    <p class="ui-error" id="err" role="alert" hidden style="margin:0"><i data-ui-icon="alert sm"></i><span>The sound stopped loading at 2:41. <button class="ui-link" id="again">Try again</button></span></p>
+    <div class="keys"><button class="ui-btn ui-btn--primary ui-btn--icon play" data-play="call"></button><span class="time"><b data-at="call"></b> <span class="ui-muted">/ 6:12</span></span><button class="ui-btn ui-btn--ghost" id="speed" aria-label="Speed, normal">1x</button><button class="ui-btn end" id="add" data-ui-key="n" data-ui-tip="Write a note at this moment" data-ui-tip-key="n"><i data-ui-icon="chat"></i><span>Add note at <span id="add-at" class="ui-num"></span></span></button></div>
+    <form class="write" id="write" hidden><label for="text">Note at <span id="write-at"></span></label><input class="ui-input" id="text" autocomplete="off" placeholder="What happens here?"><button class="ui-btn">Save note</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></form>
+    <ul class="notes" id="notes" aria-label="Notes"></ul>
+  </section>
+  <section aria-labelledby="h2"><h2 id="h2">In a list: plain bars, one line for each recording</h2><ul class="rows" id="rows"></ul></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const solid = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`, PLAY = solid('<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'), PAUSE = solid('<path d="M6.500 4v12M13.500 4v12" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/>');
+const clock = (t) => { t = Math.max(0, Math.floor(t + .001)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+const spoken = (t) => { t = Math.floor(t); const m = Math.floor(t / 60); return `${m ? `${m} minute${m > 1 ? 's' : ''} ` : ''}${t % 60} seconds`; };
+/* Invented loudness, four values a second. quiet: stretches with music on hold; the rest is speech with pauses. A real product works these out once, on the server. */
+const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const shape = (len, seed, hold = []) => Array.from({ length: len * 4 }, (_, i) => { const s = i / 4; if (hold.some(([a, b]) => s >= a && s < b)) return .13 + .05 * Math.sin(i / 3) + rnd(i + seed) * .04; const turn = Math.floor(s / 7.3), gap = rnd(Math.floor(i / 5) + seed) < .2 || s % 7.3 < .9; return gap ? .03 + rnd(i + seed) * .04 : (.34 + rnd(turn + seed * 3) * .4) * (.45 + rnd(i * 1.7 + seed) * .75); });
+const PARTS = [['Hello', 0, 't1'], ['Delivery', 38, 't2'], ['On hold', 156, 'tq'], ['Prices', 204, 't3'], ['What we agreed', 300, 't4']];
+const A = { call: { len: 372, name: 'the call', peaks: shape(372, 3, [[156, 204]]) }, okaf: { len: 64, name: 'Call with Okafor and Daughters Joinery, about the delivery to the second address', day: 'Yesterday, 4:40 pm', peaks: shape(64, 11) }, mail: { len: 27, name: 'Voicemail from Ailsa McKinnon', day: 'Friday, 8:05 am', peaks: shape(27, 23) } };
+$('rows').innerHTML = ['okaf', 'mail'].map((k) => `<li><button class="ui-btn ui-btn--ghost ui-btn--icon play" data-play="${k}"></button><span class="ui-two"><span title="${A[k].name}">${A[k].name}</span><small>${A[k].day}</small></span><div class="wv wv--row" data-w="${k}" role="slider" tabindex="0" aria-label="Position in ${A[k].name}"></div><span class="time" data-both="${k}"></span></li>`).join('');
+for (const [k, a] of Object.entries(A)) Object.assign(a, { k, t: 0, on: false, rate: 1, el: document.querySelector(`[data-w="${k}"]`), b: document.querySelector(`[data-play="${k}"]`) });
+const call = A.call, partAt = (t) => PARTS.findLast((p) => p[1] <= t);
+let look = 'parts', notes = [], serial = 0, now = null, last = 0, writing = null;
+
+/* One bar for every 5 px: the loudest moment in its stretch. Drawn twice, the front one is cut off at the position. */
+function drawShape(a) {
+  const w = a.el.clientWidth, h = a.el.clientHeight; if (!w) return; const step = a.k === 'call' ? 5 : 4, n = Math.floor(w / step), by = {};
+  for (let i = 0; i < n; i++) { const from = Math.floor(i / n * a.peaks.length), to = Math.max(from + 1, Math.floor((i + 1) / n * a.peaks.length)), part = a.peaks.slice(from, to), v = Math.min(1, (Math.max(...part) + part.reduce((x, y) => x + y, 0) / part.length) * .56), hh = Math.max(3, v * h), tone = a.k === 'call' && look === 'parts' ? partAt((i + .5) / n * a.len)[2] : 't0', bw = step - 2, r = bw / 2; by[tone] = (by[tone] || '') + `M${i * step} ${(h - hh) / 2 + r}a${r} ${r} 0 0 1 ${bw} 0v${hh - bw}a${r} ${r} 0 0 1 ${-bw} 0z`; }
+  const all = Object.entries(by).map(([c, d]) => `<path class="${c}" d="${d}"/>`).join(''), box = `viewBox="0 0 ${n * step} ${h}" preserveAspectRatio="none" aria-hidden="true"`;
+  a.el.innerHTML = `<svg class="ahead" ${box}>${all}</svg><svg class="played" ${box}>${all}</svg><i class="needle"></i>`; a.pl = a.el.querySelector('.played'); a.ne = a.el.querySelector('.needle'); paint(a);
+}
+function paint(a) {
+  const at = a.t / a.len * 100; if (a.pl) { a.pl.style.clipPath = `inset(0 ${100 - at}% 0 0)`; a.ne.style.left = at + '%'; a.ne.hidden = a.k !== 'call' && !a.t; }
+  const s = a.el; s.setAttribute('aria-valuemin', 0); s.setAttribute('aria-valuemax', a.len); s.setAttribute('aria-valuenow', Math.floor(a.t)); s.setAttribute('aria-valuetext', `${spoken(a.t)} of ${spoken(a.len)}${a === call ? ', ' + partAt(a.t)[0] : ''}`);
+  if (a.b.dataset.face !== String(a.on)) { a.b.dataset.face = a.on; a.b.innerHTML = a.on ? PAUSE : PLAY; a.b.setAttribute('aria-label', `${a.on ? 'Pause' : 'Play'} ${a.name}`); }
+  if (a !== call) { document.querySelector(`[data-both="${a.k}"]`).textContent = a.t ? `${clock(a.t)} / ${clock(a.len)}` : clock(a.len); return; }
+  document.querySelector('[data-at]').textContent = $('add-at').textContent = clock(a.t);
+  const cur = notes.findLast((n) => n.at <= a.t + .01 && a.t < n.at + 6); for (const el of document.querySelectorAll('[data-ids]')) el.classList.toggle('is-now', !!cur && el.dataset.ids.split(' ').includes(cur.id));
+}
+const tick = (n) => { if (!now) return; const a = now; if (!(window.hf && hf.paused)) a.t = Math.min(a.len, a.t + Math.min(1, (n - last) / 1000) * a.rate); last = n; if (a.t >= a.len) { a.on = false; a.t = 0; now = null; ui.say(`${a.name} has ended`); } paint(a); if (now) requestAnimationFrame(tick); };
+const stop = () => { if (now) { const a = now; a.on = false; now = null; paint(a); } };
+const play = (a) => { $('err').hidden = true; if (now === a) return; stop(); a.on = true; now = a; last = performance.now(); paint(a); requestAnimationFrame(tick); };
+const go = (a, t) => { a.t = Math.min(a.len - .1, Math.max(0, t)); paint(a); };
+
+function drawNotes() {
+  notes.sort((a, b) => a.at - b.at);
+  $('notes').innerHTML = notes.map((n) => `<li data-ids="${n.id}"><button class="note" data-go="${n.at}"><time>${clock(n.at)}</time><span>${esc(n.text)}</span><small>${n.who}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${n.id}" aria-label="Delete the note at ${clock(n.at)}"><i data-ui-icon="trash sm"></i></button></li>`).join('') || '<li class="none" style="border:0">No notes yet. Press “Add note” when you hear something worth keeping.</li>';
+  /* pins that would touch become one with a number */
+  const w = $('pins').clientWidth, near = matchMedia('(max-width: 639px)').matches ? 34 : 28, groups = [];
+  for (const n of notes) { const x = n.at / call.len * w, g = groups.at(-1); g && x - g.x < near ? g.all.push(n) : groups.push({ x, all: [n] }); }
+  $('pins').innerHTML = groups.map((g) => `<button class="pin" data-go="${g.all[0].at}" data-ids="${g.all.map((n) => n.id).join(' ')}" style="left:${Math.min(w - 12, Math.max(12, g.x))}px" data-ui-tip="${esc(g.all.map((n) => `${clock(n.at)} ${n.text}`).join(' / '))}" data-ui-tip-side="bottom">${g.all.length > 1 ? g.all.length : g.all[0].who === 'You' ? 'Y' : g.all[0].who[0]}</button>`).join(''); paint(call);
+}
+function write(open) { writing = open ? call.t : null; $('write').hidden = !open; if (open) { $('write-at').textContent = clock(writing); $('text').value = ''; $('text').focus(); } }
+function drawParts() { const on = look === 'parts'; $('parts').hidden = !on; $('parts').style.display = on ? '' : 'none'; $('parts').style.gridTemplateColumns = PARTS.map((p, i) => `minmax(0, ${(PARTS[i + 1]?.[1] ?? call.len) - p[1]}fr)`).join(' '); $('parts').innerHTML = PARTS.map(([n, t, c]) => `<button class="${c}" data-go="${t}" aria-label="${n}, from ${clock(t)}" title="${n}"><b>${n}</b> <small>${clock(t)}</small></button>`).join(''); drawShape(call); }
+
+/* press and drag on the shape */
+for (const a of Object.values(A)) { const s = a.el; let down = false, ghost;
+  const at = (e) => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * a.len; };
+  const hint = (e) => { if (e.pointerType === 'touch' && !down) return; if (!ghost?.isConnected) { ghost = document.createElement('i'); ghost.className = 'ghost'; ghost.innerHTML = '<span></span>'; s.append(ghost); } const t = at(e), x = t / a.len; ghost.style.left = x * 100 + '%'; ghost.style.setProperty('--shift', x < .08 ? '0%' : x > .92 ? '-100%' : '-50%'); ghost.firstChild.textContent = clock(t) + (a === call && look === 'parts' ? '  ' + partAt(t)[0] : ''); };
+  s.addEventListener('pointerdown', (e) => { if (e.button) return; down = true; s.setPointerCapture(e.pointerId); go(a, at(e)); });
+  s.addEventListener('pointermove', (e) => { hint(e); if (down) go(a, at(e)); });
+  s.addEventListener('pointerup', () => { if (!down) return; down = false; play(a); }); s.addEventListener('pointercancel', () => { down = false; ghost?.remove(); });
+  s.addEventListener('pointerleave', () => { if (!down) ghost?.remove(); });
+  s.addEventListener('keydown', (e) => { const small = a.len < 60 ? 2 : 5, d = { ArrowLeft: -small, ArrowDown: -small, ArrowRight: small, ArrowUp: small, PageDown: -30, PageUp: 30, Home: -1e4, End: 1e4 }[e.key]; if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ' || e.key === 'Enter') now === a ? stop() : play(a); else if (d) go(a, a.t + (e.shiftKey ? Math.sign(d) : d)); else return; e.preventDefault(); });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.play) { const a = A[b.dataset.play]; now === a ? stop() : play(a); }
+  if (b.dataset.go) { go(call, +b.dataset.go); play(call); }
+  if (b.dataset.del) { const n = notes.find((x) => x.id === b.dataset.del), i = notes.indexOf(n); notes.splice(i, 1); drawNotes(); ($('notes').querySelectorAll('[data-del]')[i] || $('notes').querySelector('li:last-child [data-del]') || $('add')).focus(); ui.toast('Note deleted', { action: 'Undo', onAction() { notes.push(n); drawNotes(); } }); }
+});
+$('look').addEventListener('ui:change', (e) => { look = e.detail.value; drawParts(); });
+$('speed').onclick = () => { call.rate = { 1: 1.5, 1.5: 2, 2: 1 }[call.rate]; $('speed').textContent = call.rate + 'x'; $('speed').setAttribute('aria-label', call.rate === 1 ? 'Speed, normal' : `Speed, ${call.rate} times`); };
+$('add').onclick = () => write(true); $('cancel').onclick = () => { write(false); $('add').focus(); };
+$('write').onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); $('cancel').click(); } };
+$('write').onsubmit = (e) => { e.preventDefault(); const text = $('text').value.trim(); if (!text) return $('text').focus(); notes.push({ id: 'n' + ++serial, at: writing, text, who: 'You' }); write(false); drawNotes(); $('add').focus(); ui.say('Note saved'); };
+$('again').onclick = () => { play(call); call.el.focus(); };
+let wide = 0; new ResizeObserver(() => { const w = call.el.clientWidth; if (w === wide) return; wide = w; Object.values(A).forEach(drawShape); drawNotes(); }).observe(call.el);
+document.addEventListener('ui:state', () => { const s = ui.state; stop(); write(false); serial = 0; look = s === 'plain' ? 'plain' : 'parts'; $('look').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === look));
+  notes = s === 'no-notes' ? [] : [[72, 'Use the Wattle Street gate, never the front office', 'Malik'], [83, 'Gate is locked from 12.30 to 1.30', 'You'], [231, 'Asks for 5% off from 40 bowls', 'You'], [318, 'We promised the new price in writing by Friday', 'Imogen']].map(([at, text, who]) => ({ id: 'n' + ++serial, at, text, who }));
+  for (const a of Object.values(A)) { a.t = 0; } call.t = s === 'error' ? 161 : s === 'playing' ? 229 : 134; $('err').hidden = s !== 'error'; $('slow').hidden = s !== 'loading'; $('player').classList.toggle('wait', s === 'loading'); drawParts(); drawNotes(); paint(A.okaf); paint(A.mail); if (s === 'playing') play(call); if (s === 'writing') write(true); });
+</script>
+</body>
+</html>

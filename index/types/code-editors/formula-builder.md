@@ -3,7 +3,7 @@
 
 Pick a ready-made formula, or build one from steps that each show the value so far.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where many people want a margin, a due date or a label, and few have typed a formula.
@@ -72,3 +72,4 @@ Ready-made formulas become a row that scrolls sideways. Each step is a card with
 - [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md): Type a formula with suggestions, read it back in words, and see it work on real rows.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Calculated field](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/calculated-field.md) in Fields that depend on other fields: The answer stands as text, not in a box, and changes as you type in the fields above.
+- Alternative to [Formula from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md): Say what a column should work out; get the formula, each part explained, tried on real rows.

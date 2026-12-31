@@ -4,7 +4,7 @@
 Let people talk to each other, answer or refuse a call, and read what is said.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: call screen, call UI, in-call screen, call control bar, call controls, mute button, mic toggle, incoming call, ringing screen, caller ID, live captions, call transcript, softphone, video call, voice call, push to talk, raise hand.
+9 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: call screen, call UI, in-call screen, call control bar, call controls, mute button, mic toggle, incoming call, ringing screen, caller ID, live captions, call transcript, softphone, video call, voice call, push to talk, raise hand, poor connection, network quality, unstable connection, call quality warning, reconnecting.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many calls come from numbers nobody knows: **Caller ID, spam warning and call screening** (`caller-id-and-call-screening`). You read who it is and why before you speak a word.
 - If people follow by reading: hard of hearing, noisy room, another language: **Live captions** (`live-captions`). Two or three lines close to the faces, with your own text size.
 - If people join late, take notes or need the exact words afterwards: **Live transcript beside the call** (`live-transcript-beside-the-call`). Everything said stays, and can be searched and marked.
+- If calls run over home or mobile internet and sometimes break up: **Weak connection notice** (`weak-connection-notice`). It says whose line it is and gives one press that saves the sound.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Video call with control bar | Faces or the shared page | No | 1: mute, leave | Five buttons, rest under More | High: many states |
 | Voice call screen | Name and large buttons | No | 1: mute, hold, hang up | Made for it | Medium |
+| Weak connection notice | The call, a bar on top | No | 1: video off | Bar with full-width buttons | Medium: measuring, phone lines |
 | Live captions | Faces, 3 lines of text | No | 1: on or off | Four lines under the faces | High: speech to text |
 | Call card in the corner | Your work, call in a corner | Yes | 1: mute, hold, hang up | Becomes a bar on top | Medium: drag and corners |
 | Incoming call card | Your work, card on top | Yes, until you answer | 1: answer or decline | Card across the top | Low |
@@ -43,32 +45,37 @@ Faces above, and one row of labelled buttons at the foot that never moves. Best 
 One name, the time, six round buttons and a red one to hang up. Best for: Phone calls from a CRM, help desk or team app, above all on a phone. Avoid when: People write or look something up during the call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/voice-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/voice-call-screen-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/voice-call-screen.html)
 
-### 3. Live captions (`live-captions`)
+### 3. Weak connection notice (`weak-connection-notice`)
+
+A bar in the call says whose line is weak and offers what helps: no video, or go on by phone. Best for: Any call over the internet, above all with people at home or on the move. Avoid when: The dip lasts only a second or two: say nothing, the sound comes back before anybody has read it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/weak-connection-notice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/weak-connection-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/weak-connection-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/weak-connection-notice.html)
+
+### 4. Live captions (`live-captions`)
 
 What people say appears as text under the faces, with the name in front. Best for: Everybody who cannot hear well: deaf people, noisy rooms, second languages. Avoid when: People need the words later: a caption is gone after the call.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-captions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-captions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/live-captions.html)
 
-### 4. Call card in the corner (`call-card-in-the-corner`)
+### 5. Call card in the corner (`call-card-in-the-corner`)
 
 A small card or a bar on top holds the call while you go on working. Best for: CRM, orders and help desk, where people read and write while they talk. Avoid when: The call itself is what people look at, or the screen is small and full.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/call-card-in-the-corner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/call-card-in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/call-card-in-the-corner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/call-card-in-the-corner.html)
 
-### 5. Incoming call card (`incoming-call-card`)
+### 6. Incoming call card (`incoming-call-card`)
 
 A card in the corner says who calls and why: answer, decline or reply. Best for: Web apps with calls, on a computer, while people do something else. Avoid when: The device is locked or in a pocket, or the app is not open.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/incoming-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/incoming-call-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/incoming-call-card.html)
 
-### 6. Live transcript beside the call (`live-transcript-beside-the-call`)
+### 7. Live transcript beside the call (`live-transcript-beside-the-call`)
 
 A scrolling record of everything said, with names, times, search and marks. Best for: Meetings and calls whose words matter later: agreements, interviews, support. Avoid when: People only need to follow, or have not agreed to be written down.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-transcript-beside-the-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-transcript-beside-the-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/live-transcript-beside-the-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/live-transcript-beside-the-call.html)
 
-### 7. Full-screen incoming call with slide to answer (`full-screen-incoming-call`)
+### 8. Full-screen incoming call with slide to answer (`full-screen-incoming-call`)
 
 The caller fills the screen; slide the green knob to the right to answer. Best for: Phones, tablets and wall panels that ring while locked or out of the hand. Avoid when: People work on a computer: a call should not cover everything there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/full-screen-incoming-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/full-screen-incoming-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/full-screen-incoming-call.html)
 
-### 8. Caller ID, spam warning and call screening (`caller-id-and-call-screening`)
+### 9. Caller ID, spam warning and call screening (`caller-id-and-call-screening`)
 
 Shows what is known about a number, and can ask the caller first. Best for: Small firms and anybody who gets calls from numbers they do not know. Avoid when: All calls come from inside the company, or from customers with an account.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/caller-id-and-call-screening.html)
@@ -85,9 +92,10 @@ Shows what is known about a number, and can ask the caller first. Best for: Smal
 - Captions that jump: change earlier words rarely, and keep the height fixed so the faces do not move.
 - Writing a transcript without telling everybody in the call.
 - A ringing card that takes the focus away while somebody is typing, so that Enter answers.
+- Your connection is unstable, and nothing to press. Say whose line it is and what helps.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [Waiting room, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [Waiting room, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=call-screens. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.json

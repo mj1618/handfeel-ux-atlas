@@ -3,7 +3,7 @@
 
 Monday to Saturday side by side, morning to evening. Press a class for its details.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, studios, pools, community centres and schools with 10 to 50 classes a week

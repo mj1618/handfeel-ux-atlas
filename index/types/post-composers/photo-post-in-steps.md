@@ -79,6 +79,6 @@ Picture above, controls below, buttons in the top bar. On a desktop the controls
 ## Also consider
 
 - [Create post box above a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
 - Alternative to [Story editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/story-editor.md) in Stories: Choose a picture, put words on it, say who sees it, and post it for a day.

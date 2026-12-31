@@ -3,7 +3,7 @@
  "name": "Payment fields",
  "section": "forms",
  "job": "Let someone pay by card or another way, without typing errors or doubt.",
- "summary": "Card number, expiry and code, instalments, saved cards, wallets, bank details and spending limits.",
+ "summary": "Card fields, scanning, saved cards, wallets, bank details, instalments, limits, several methods for one sum.",
  "usefulness": 72,
  "aka": [
   "credit card form",
@@ -27,7 +27,16 @@
   "monthly payments",
   "spending limit",
   "variable recurring payment",
-  "pay as you go agreement"
+  "pay as you go agreement",
+  "split payment",
+  "split tender",
+  "multiple payment methods",
+  "part payment",
+  "pay the rest by card",
+  "pay with two cards",
+  "card scanner",
+  "credit card scan",
+  "scan card with camera"
  ],
  "tags": [
   "payment",
@@ -85,6 +94,16 @@
    "if": "The amount differs every time: energy, parking, charging, visits with extras",
    "use": "agree-to-a-top-amount",
    "because": "One yes covers all payments below a limit the person set. Above it they are asked."
+  },
+  {
+   "if": "Sums are large, or people have gift cards and credit to use up before the card",
+   "use": "pay-with-several-methods",
+   "because": "Each way has its own amount, the rest is always in view, and nothing is charged until the whole sum is covered."
+  },
+  {
+   "if": "People type a new card on a phone, standing up or in a hurry",
+   "use": "scan-the-card",
+   "because": "The camera reads the sixteen digits. They compare them and type only the code."
   }
  ],
  "compare": {
@@ -168,6 +187,22 @@
     "Good, short form",
     "At once, charged later",
     "High: limits, asking, stopping"
+   ],
+   "pay-with-several-methods": [
+    "An amount, then each way’s fields",
+    "High: every part has a line",
+    "Medium: several rounds",
+    "Good: one way at a time",
+    "In seconds, all or none",
+    "High: hold, release, refund parts"
+   ],
+   "scan-the-card": [
+    "The code, sometimes the date",
+    "High: photo above the number",
+    "Good, if typing is beside it",
+    "Best: made for it",
+    "In seconds",
+    "Medium to high: reading, permission"
    ]
   }
  },
@@ -179,7 +214,6 @@
   "A picture of the card that fills in as people type. Pretty, but it repeats the fields",
   "A box to save the card for next time, unticked, when a one-off payment does not need it",
   "Bank details by country: BSB, sort code or routing number with an account number, or one IBAN field grouped in fours",
-  "A camera button that reads the card, as an extra beside the number field",
   "A card fee shown under the number once the card is known"
  ],
  "pitfalls": [
@@ -199,7 +233,9 @@
   "An error line that appears while somebody presses the button. The button moves and the press is lost. Show the error after the press.",
   "Opening a wallet or bank request with the focus on Approve. A second Enter then pays unread. Put the focus on the heading or the list of cards.",
   "A plan in instalments that shows only the monthly sum. Say the total and the interest in the same row.",
-  "A spending limit that is raised without asking, or a payment that goes over it without a new yes."
+  "A spending limit that is raised without asking, or a payment that goes over it without a new yes.",
+  "Charging the first of several methods before the last one is known to work. Hold all of them, then charge together or not at all.",
+  "Opening the camera without being asked, or keeping the picture. Start it on a press, read on the device, and say that nothing is kept."
  ],
  "usedIn": [
   "checkouts",
@@ -212,7 +248,9 @@
   "address-fields",
   "choice-lists",
   "form-layouts",
-  "billing-pages"
+  "billing-pages",
+  "gift-vouchers",
+  "camera-capture"
  ],
  "sources": [
   {
@@ -360,6 +398,22 @@
    "howUsed": "The seller suggests a highest amount for each period and the person can change it before agreeing. Different sums are taken below it. Basis for agree-to-a-top-amount.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Multiple and partial payments",
+   "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/multiple-partial-payments",
+   "publisher": "Shopify",
+   "howUsed": "Choose a method, enter its amount, repeat; after the first one the amount is filled with what is left.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Automatically fill in forms on iPad",
+   "url": "https://support.apple.com/ur-in/guide/ipad/automatically-fill-in-forms-ipadf4bab20e/16.0/ipados/16.0",
+   "publisher": "Apple",
+   "howUsed": "Press the card field and choose Scan Card to photograph the front of the card.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -494,8 +548,8 @@
      "as": "alternative"
     },
     {
-     "ref": "id-number-fields/expiry-date-field",
-     "as": "equivalent"
+     "ref": "payment-fields/pay-with-several-methods",
+     "as": "alternative"
     }
    ],
    "path": "web/forms/payment-fields/stacked-card-form.html",
@@ -1025,7 +1079,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "payment-fields/pay-with-several-methods",
+     "as": "alternative"
+    }
+   ],
    "path": "web/forms/payment-fields/instalments-with-the-card.html",
    "preview": "web/forms/payment-fields/previews/instalments-with-the-card.jpg",
    "previewSize": [
@@ -1287,6 +1346,129 @@
    "previewPhone": "web/forms/payment-fields/previews/single-line-card-field-phone.jpg"
   },
   {
+   "id": "pay-with-several-methods",
+   "name": "Pay with several methods",
+   "usefulness": 46,
+   "idea": "Add a gift card, credit or another card, each with its own amount, until nothing is left to pay.",
+   "bestFor": "Shops and services with gift cards or account credit, larger sums that go over one card’s limit, two people who share a bill, and the till.",
+   "avoidWhen": "Nearly everybody pays the whole sum one way. Then show one form, with a line for a gift card: gift-vouchers/pay-part-with-gift-card.",
+   "tradeoffs": {
+    "gains": [
+     "Gift cards and credit are used up to the last cent",
+     "A sum above one card’s limit can still be paid",
+     "What is left is always the largest figure on the page",
+     "If one is refused, the others stay in the list"
+    ],
+    "costs": [
+     "Several rounds instead of one form",
+     "Holding and releasing several payments is real work",
+     "Refunds have to go back in parts",
+     "Some wallets and bank payments cannot be combined"
+    ]
+   },
+   "seenIn": [
+    "Shopify POS",
+    "Square (split tender)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with what is paid, and the full price",
+     "“Left to pay” with the largest figure on the page, and a bar with one piece per way to pay",
+     "A list of what was added: kind, last four digits, one line of detail, its amount in a field, and a cross to remove it",
+     "“Pay the rest with”: Card, Gift card, Account credit. Below it an Amount, filled with everything that is left, and the fields of that way",
+     "A button that names the amount: Add $400.00 from this card",
+     "When nothing is left the form goes, and “The whole sum is covered” stands there with Pay $960.00"
+    ],
+    "flow": [
+     "Choose a way. The amount is already what is left",
+     "Lower it to pay only a part. The line below says what is then left for another way",
+     "Fill in the fields and press Add. It joins the list, the figure falls, and the form is empty again",
+     "A gift card needs only its number: it gives what is on it, up to what is left",
+     "Repeat until $0.00 is left, then press Pay $960.00",
+     "All are charged together. The receipt lists each with its amount"
+    ],
+    "behaviour": [
+     "Nothing is charged when a way is added. All are held first, and charged only if every one of them works",
+     "Amounts in the list can be changed. A lower one raises what is left. A higher one stops at what is on the card or what the others leave open, and says so",
+     "What is left never goes below zero, and no change is given on a gift card: the rest stays on it and is named",
+     "A gift card number is accepted once. Empty and unknown cards are told apart",
+     "Count in cents",
+     "Removing a line offers Undo",
+     "If the bank refuses one card, nothing is charged. That line is marked and no longer counts, the others keep their amounts, and the form asks for that part again",
+     "A refund goes back in parts, each to where it came from: the card first, then credit and gift card"
+    ],
+    "states": [
+     "default: a gift card is in, the rest is asked for",
+     "nothing-yet: the whole sum is left",
+     "two-ways: gift card and one card, a third is needed",
+     "covered: nothing left, one button to pay",
+     "refused: nothing charged, one line marked",
+     "paid: the amounts of each way"
+    ],
+    "keyboard": [
+     "Left and Right or Tab: between the kinds",
+     "Enter in any field: adds this way",
+     "Enter in an amount in the list: takes the new amount",
+     "After adding, the focus goes to “Pay the rest with”, or to the heading above Pay"
+    ],
+    "phone": "One column in the same order. Kinds share the full width, buttons are full width, and amounts in the list stay beside the name.",
+    "a11y": [
+     "What is left is a live region",
+     "Each amount field is named by its way: Amount from Gift card ending 2264",
+     "The refusal is an alert that takes the focus",
+     "The bar is decoration: the figures say it all"
+    ],
+    "copy": [
+     "Left to pay, not Balance or Outstanding",
+     "Buttons carry the amount: Add $400.00 from this card",
+     "“$20.00 stays on it”",
+     "“Nothing was charged” comes first after a refusal"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Each way is a sheet over the sum; after adding, it closes to the list"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "At a till: press an amount or a share, take cash or a card, and the rest stays large on the screen until it is zero"
+    }
+   ],
+   "alternatives": [
+    "gift-vouchers/pay-part-with-gift-card",
+    "payment-method-list",
+    "instalments-with-the-card",
+    "stacked-card-form"
+   ],
+   "states": [
+    "default",
+    "nothing-yet",
+    "two-ways",
+    "covered",
+    "refused",
+    "paid"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/pay-with-several-methods.html",
+   "preview": "web/forms/payment-fields/previews/pay-with-several-methods.jpg",
+   "previewSize": [
+    560,
+    894
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/pay-with-several-methods-phone.jpg"
+  },
+  {
    "id": "agree-to-a-top-amount",
    "name": "Agree to a spending limit",
    "usefulness": 45,
@@ -1541,6 +1723,132 @@
     468
    ],
    "previewPhone": "web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg"
+  },
+  {
+   "id": "scan-the-card",
+   "name": "Scan the card",
+   "usefulness": 40,
+   "idea": "Hold the card before the camera: number and date fill in, you check them and type the code.",
+   "bestFor": "Phone checkouts and apps where many people add a new card, and staff who take cards that are in front of them.",
+   "avoidWhen": "Most people have a wallet or a saved card, which are quicker, or they pay at a desk without a good camera. Never offer it without the typed form.",
+   "tradeoffs": {
+    "gains": [
+     "No sixteen digits to type and none to swap",
+     "The photo stands above the number, so checking takes one look",
+     "Typing stays one press away all the time"
+    ],
+    "costs": [
+     "Asks for the camera, which some people refuse",
+     "Worn, bright or numberless cards cannot be read",
+     "The code still has to be typed",
+     "Reading on the device is a part to build or buy, and to keep safe"
+    ]
+   },
+   "seenIn": [
+    "Safari on iPad (Scan Card)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Above the card form a wide button: Scan the card with the camera, then “or type it”",
+     "The camera picture with four corners in the shape of a card, and one short line on top that says what to do",
+     "Under the picture: Type it instead, and Light",
+     "“The picture is read on this device and is not kept.”",
+     "After reading: a cut-out of the photo with the number, large, above the filled form, and Scan again"
+    ],
+    "flow": [
+     "Press Scan the card. The browser asks for the camera the first time",
+     "Hold the front of the card in the frame. The line says Hold still, the corners turn green, and it reads by itself. There is no shutter",
+     "The camera closes. Number, date and name are in the form, and the focus is in Security code",
+     "Compare the number with the cut-out above it, type the code and press Add card",
+     "If the date could not be read, it stays empty and the focus goes there"
+    ],
+    "behaviour": [
+     "The camera starts only on a press, never when the page opens",
+     "A number is taken only when its check digit is right and two pictures in a row agree",
+     "What was not read stays empty. Never fill in a guess",
+     "Too bright, too dark or too far: the line says what to do. After about 10 seconds without a result, point to Type it instead",
+     "The security code is never read, even if it is on the front",
+     "The picture stays on the device and goes when the form is sent or left",
+     "Every filled field can be changed, and is checked like a typed one",
+     "No camera on this device: leave the button out. Camera refused: say so above the form, with Try again",
+     "Many cards have the number on the back or nowhere. Read both sides, and say Type it instead when there is none"
+    ],
+    "states": [
+     "default: the camera is open, the card not yet in the frame",
+     "before: the form with the scan button on top",
+     "too-bright: what to do is on the picture",
+     "read: fields filled, focus in the code",
+     "date-missing: number read, date to be typed",
+     "camera-off: a message above the empty form",
+     "added: kind, last four digits and date"
+    ],
+    "keyboard": [
+     "Enter or Space on Scan the card: opens the camera",
+     "Escape: closes it and goes back to the form",
+     "Tab in the camera: Type it instead, then Light"
+    ],
+    "phone": "The picture goes from edge to edge, with its two buttons right below it. Afterwards the number keys are up for the security code.",
+    "a11y": [
+     "The line on the picture is a live region, so “Hold still” and “Too bright” are heard",
+     "After reading: “Card ending 4242, expires 08 / 28 read. Type the security code.”",
+     "The typed form is always there as the equal way",
+     "The cut-out has a text of its own; the number is in the field"
+    ],
+    "copy": [
+     "Scan the card with the camera",
+     "Type it instead, not Skip or Cancel",
+     "Too bright to read. Tilt the card a little",
+     "The date could not be read. Type it from the card"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The system’s own scan entry above the keyboard, or the camera as a full screen with the frame"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The camera opens in a panel beside the form, so both stay in view"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Mostly leave it out: a laptop camera reads small print badly. Offer to scan with the phone by a code on the screen"
+    }
+   ],
+   "alternatives": [
+    "stacked-card-form",
+    "wallet-buttons-first",
+    "camera-capture/scan-text-into-field",
+    "camera-capture/id-document-scanner"
+   ],
+   "states": [
+    "default",
+    "before",
+    "too-bright",
+    "read",
+    "date-missing",
+    "camera-off",
+    "added"
+   ],
+   "height": 620,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/scan-the-card.html",
+   "preview": "web/forms/payment-fields/previews/scan-the-card.jpg",
+   "previewSize": [
+    520,
+    563
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/scan-the-card-phone.jpg"
   }
  ],
  "created": "2026-12-28",

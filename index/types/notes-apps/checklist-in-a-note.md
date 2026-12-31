@@ -3,7 +3,7 @@
 
 Lines in a note get tick boxes. Ticked ones are crossed out and move down.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shopping, packing, opening and closing the shop, preparing an event: short lists used by one person or a few.
@@ -84,3 +84,4 @@ The note fills the screen. Handles always show and rows are at least 44 px high.
 
 - [Note cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/note-cards.md): Every note is a card on one wall, as high as its text. Write in the box on top.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Lines under lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/outliner.md): Every thought is a line, and any line can hold more lines. Fold them, or open one as its own page.

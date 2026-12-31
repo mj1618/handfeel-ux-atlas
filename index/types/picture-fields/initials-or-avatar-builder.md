@@ -83,4 +83,4 @@ The preview stays at the top, 96 px, while the rows scroll under it. Every choic
 
 - [Profile picture upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
 - [Picture found from email or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/picture-from-email-or-website.md): Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
-- [Emoji and icon pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji or icon among hundreds, by look or by word.
+- [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji, icon or sign among hundreds, by look or by word.

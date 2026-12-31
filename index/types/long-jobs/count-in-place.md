@@ -3,7 +3,7 @@
 
 A bar where you pressed the button, with "340 of 1,250" and the time left.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch.

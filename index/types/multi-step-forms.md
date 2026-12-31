@@ -3,8 +3,8 @@
 
 Get someone through a long form in parts, without losing answers or giving up.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: multi-step-forms/save-and-come-back, multi-step-forms/earlier-answers-used.
-8 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form, delegate a question, ask someone else to answer, collaborative form, assign a question, save and return, save and resume, save and continue later, resume form, return code, save progress, save for later form, answer piping, question piping, piped text, personalised questions, recall information, carry forward answers, merge fields in a form, prefilled from earlier answers.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: multi-step-forms/save-and-come-back, multi-step-forms/earlier-answers-used, multi-step-forms/each-fills-a-part.
+9 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form, delegate a question, ask someone else to answer, collaborative form, assign a question, save and return, save and resume, save and continue later, resume form, return code, save progress, save for later form, answer piping, question piping, piped text, personalised questions, recall information, carry forward answers, merge fields in a form, prefilled from earlier answers, form filled by several people, joint application, co-signer, second signer, multi-party form, co-applicant form, pass the form on.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people stop halfway: a paper is missing, or they start on a phone and finish at a desk: **Save and come back later** (`save-and-come-back`). A link or a code brings them back on any device, to a page that says what is left. Add it to any of the others.
 - If one person fills it in, but an accountant, partner or colleague knows one or two of the answers: **Delegate a question** (`delegate-a-question`). They answer one question from a link, and the rest of the form goes on. Nobody sees the whole form or copies a number out of an email.
 - If later questions are about a person, company or choice named before: **Earlier answers used later** (`earlier-answers-used`). “How much of Whitlock Design Studio does Rafael own?” needs no explaining, and answers that follow from others are filled in. Add it to any of the others.
+- If two or more people must each give and confirm their own answers: owners, couples, tenant and guarantor: **Each person fills a part** (`each-fills-a-part`). Everybody has a part with their name on it, private answers stay private, and the page says who is still missing.
 - If staff fill in the same form many times a day: **Single-column form** (`form-layouts/one-column`). Do not split it. Every step costs a press, and experts want all fields in reach of Tab.
 
 ## Compare
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Earlier answers used later | One step, with your own words | “Step 4 of 5” | Beside the question, 2 presses | As in the form it joins | One per step, 4 or 5 | Earlier answers below the step |
 | Task list form | The whole job as a list | “3 of 8 done”, task states | Open the task again, 3 | Made for it | Two per task: in, back | Same list, state under name |
 | Delegate a question | One part, and who you wait for | “Part 3 of 6”, “1 waiting” | Press its part, 3 to 5 presses | Same part; others answer meanwhile | One per part, 5 or 6 | Part on top, Ask under question |
+| Each person fills a part | Every part, its person, its state | “2 of 3 confirmed” and names | Change in your own part, 2 | Made for it: others act meanwhile | One per person, then Send | Same list, state under name |
 
 ## Options
 
@@ -74,6 +76,11 @@ A list of tasks with a status each; do them in any order and come back later. Be
 Ask somebody else for one answer. They reply from a link, and it lands in your form. Best for: Applications, onboarding and questionnaires that one person fills in, where one or two answers sit with an accountant, partner or colleague. Avoid when: One person knows everything, others have to do whole parts or sign, or the answer must be given by the applicant in person. In the test: A relief: the one thing you do not know leaves your desk, and the rest of the form just goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/delegate-a-question.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/delegate-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/delegate-a-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/delegate-a-question.html)
 
+### 9. Each person fills a part (`each-fills-a-part`)
+
+Every part has a person. Each fills in and confirms their own, and it is sent when all have. Best for: Joint applications and forms with a second signer: business owners, couples, tenant and guarantor, parent and school, employee and manager. Avoid when: One person can answer everything, or lacks only a fact or two. Then let them ask for that answer: delegate-a-question.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/each-fills-a-part.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/each-fills-a-part.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/previews/each-fills-a-part-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/multi-step-forms/each-fills-a-part.html)
+
 ## Pitfalls
 
 - Steps that hide the length: “Step 2” without saying of how many
@@ -90,6 +97,7 @@ Ask somebody else for one answer. They reply from a link, and it lands in your f
 - A message that comes or goes when a field is left moves Next away, and the first press is lost
 - Sending a colleague the whole form for one number: it shows them private answers, and two people then edit the same page
 - A return page that opens in the middle of the form without saying what is done and what is left
+- Several people in one form without a name on each part. Nobody knows who has to act, and somebody confirms for another person
 
 ## Test results
 
@@ -121,6 +129,6 @@ Goals:
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md)
+[Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=multi-step-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.json

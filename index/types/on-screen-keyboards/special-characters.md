@@ -67,9 +67,10 @@ The bar stands above the keyboard. Holding a letter offers its accents as well.
 - phone: Hold a letter for its accents.
 - desktop: A key with a comma, slash or hash that types a sign after the next letter, or the system’s character picker.
 - tv: A second page of keys. See [Gamepad and remote control keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/gamepad-keyboard.md): One key is lit. Move it with the pad or arrow keys, A types, X deletes, Y makes a space.
+- Equivalent to [Letters and signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/letters-and-signs.md) in Emoji, icon and special character pickers: Hold a letter for its accents, or search signs such as € ° × by name and put them in the text.
 
 ## Also consider
 
 - [On-screen keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/full-keyboard.md): Letters, numbers and signs drawn in the page. Touch the keys to fill the field above.
 - [Formatting bar above the keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/formatting-bar.md): Bold, italic and lists stand on top of the phone keyboard. Aa opens more styles in its place.
-- [Emoji and icon pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji or icon among hundreds, by look or by word.
+- [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md): Find the right emoji, icon or sign among hundreds, by look or by word.

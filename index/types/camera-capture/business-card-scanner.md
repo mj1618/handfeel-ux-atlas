@@ -69,7 +69,7 @@ Card on top at full width, form below, the menu of a line comes up from the bott
 
 ## The same job elsewhere
 
-- desktop: Drop photos of cards, check them one by one. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- desktop: Drop photos of cards, check them one by one. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - phone: No paper: a code or a tap hands over the contact. See [Digital business card with save button](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/digital-business-card.md) in Staff profile pages: Name, role and ways to reach; one press downloads the contact for your phone.
 - tablet: On a stand at the booth, the visitor holds the card in front of it.
 

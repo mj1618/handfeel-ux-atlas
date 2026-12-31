@@ -3,7 +3,7 @@
 
 All slides in one grid with sections; choose several and move them together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks of 15 slides or more, putting a talk together from older ones, and the last check of the order.

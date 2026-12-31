@@ -3,7 +3,7 @@
 
 Cannot be closed: names the deadline and stays on every page until it is solved.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Failed payments, missing papers, an address to confirm, access that runs out.

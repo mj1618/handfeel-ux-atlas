@@ -3,8 +3,8 @@
 
 Show a few key numbers and whether they are good.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stat-tiles/figure-with-questions.
-7 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar, stats with trend, KPI tabs, goal tracker card, clickable stat cards, suggested questions, ask about a metric, question chips, follow-up questions, explain this number.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stat-tiles/figure-with-questions, stat-tiles/now-and-the-next-hours.
+8 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar, stats with trend, KPI tabs, goal tracker card, clickable stat cards, suggested questions, ask about a metric, question chips, follow-up questions, explain this number, weather widget, weather card, current conditions, weather forecast, hourly forecast, now and next, busy times.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is a list right below, and each figure counts rows of it: **Stat tiles as filters** (`press-to-filter`). The figure is the filter. The number and the rows are one count, so they cannot disagree.
 - If people doubt the number, or must explain it to somebody: **Stat with breakdown** (`opens-into-its-parts`). It shows the sum, down to single records, in the place where the question came up.
 - If people see a figure and do not know what to ask about it, or which chart would tell them: **Stat with suggested questions** (`figure-with-questions`). The questions stand ready in plain words, and each opens a sentence and one small chart. The next questions follow from the answer.
+- If the figure changes by the hour and people plan the rest of the day by it, such as weather or visitors: **Now and the next hours (weather card)** (`now-and-the-next-hours`). The others look back. This one says in words what is coming and when, with the hours below it.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Stat tiles as filters | Which ones need work? | No | Filters the list | The rows themselves | Two by two, then list |
 | Stat with breakdown | Why this number? | No | Opens the sum | Every record behind it | Two by two, then sum |
 | Stat with suggested questions | What should I ask next? | No, says why | Answers a question | Daily values, prepared questions | One tile, answer below it |
+| Now and the next hours (weather card) | What is it now, what next? | No, says what comes | Shows that hour | A forecast by the hour | Card with hours to swipe |
 
 ## Options
 
@@ -65,6 +67,11 @@ Press a number to see the sum behind it, down to single orders. Best for: Number
 
 Two or three questions under each figure. A press answers in a sentence with a small chart. Best for: Owners and managers who read figures now and then, and do not build reports. Avoid when: People know their charts and want to choose period and split themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/figure-with-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/figure-with-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/figure-with-questions.html)
+
+### 8. Now and the next hours (weather card) (`now-and-the-next-hours`)
+
+The state now as a large figure, one sentence on what comes next, and the coming hours in a row. Best for: Weather, visitors in a store, waiting time, energy price: anything that changes by the hour and has a forecast. Avoid when: There is no forecast, or nobody does anything differently because of it. Then a plain figure is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/now-and-the-next-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/now-and-the-next-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/previews/now-and-the-next-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stat-tiles/now-and-the-next-hours.html)
 
 ## Pitfalls
 

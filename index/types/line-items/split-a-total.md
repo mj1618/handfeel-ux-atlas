@@ -3,7 +3,7 @@
 
 Type the total first, then share it over lines until “Left to place” is $0.00.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you
@@ -102,6 +102,7 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Repeating field group](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Department and project on each line](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/tags-on-each-line.md): Each line has a department, a project and a place; one press sets many lines at once.
 - Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
 
 ## Tested by agents, not by people

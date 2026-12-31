@@ -26,11 +26,11 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, sales-targets
+- Parts: kanban, text-editors, task-project-creation, gantt, project-settings, hours-reports, inspections, sales-targets
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: checkouts, baskets, slot-pickers, my-bookings-pages, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
+- Screens: baskets, local-business-pages, my-bookings-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
 - Parts: payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
 
 ## Banking: accounts, payments, cards
@@ -51,17 +51,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, recipe-pages, quiz-and-campaign-pages
-- Parts: text-editors, share-dialogs, comments, content-moderation, gantt, video-galleries, design-editors, music-podcast-players
+- Parts: text-editors, share-dialogs, campaigns, gantt, image-editors, video-galleries, design-editors, music-podcast-players
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, staff-booking-lists, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages
+- Screens: slot-pickers, booking-screen, local-business-pages, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages
 - Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, diagnosis-lists
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders, design-editors, door-check-in
+- Parts: text-editors, campaigns, content-moderation, hiring, media-players, quizzes, course-builders, door-check-in
 
 ## Property: listings, tenants, viewings
 

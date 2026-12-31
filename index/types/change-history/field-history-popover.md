@@ -78,9 +78,9 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Change that starts on a day](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/starts-on-a-day.md) in Saving changes: Today’s value and the planned ones stand on a line of dates. Move or withdraw any of them.
 - Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
-- Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.
-- Alternative to [Last-changed note under a setting](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/last-changed-note.md) in Changes to important settings: Under each setting: who changed it, when, what it was, and a button to put it back.
+- Alternative to [Ask for a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-for-a-reason.md) in Saving changes: Save asks why when a field matters: a short list and a note. The history keeps the answer.
 
 ## Tested by agents, not by people
 

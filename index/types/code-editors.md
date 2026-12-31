@@ -4,7 +4,7 @@
 Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor.
+10 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor, AI formula helper, formula generator, formula from text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If half the people want a form and half want the file: **Form and code side by side** (`form-or-code`). Both show the same settings and follow each other.
 - If a few people write queries and many use them: **Saved query with fields** (`saved-query`). The query becomes a small form with an answer below.
 - If someone must describe what a text looks like: **Pattern field with live matches** (`regex-tester`). Matches light up in their own examples while they type.
+- If people can say what a column should show but do not know the functions: **Formula from words** (`formula-from-words`). The sentence becomes a formula, each part is explained, and real rows show whether it is right.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Write SQL from words | A question in words | Anyone, with a check | How it was read, then rows | Good | High: AI and limits |
 | Saved query with fields | Answers in fields | Anyone | Rows under the fields | Very good | Medium |
 | Pattern field with live matches | One pattern | Technical, others with help | Marked matches | Good | Low to medium |
+| Formula from words | A sentence, then a formula | Anyone, with a check | Parts explained, five real rows | Good | Medium, plus an AI model |
 
 ## Options
 
@@ -79,6 +81,11 @@ Somebody writes the query once. Everybody else fills in two fields and gets the 
 
 Type a regular expression or wildcards and see what it finds in your own examples. Best for: Bank rules, mail filters, file names and field checks where a text must fit a pattern. Avoid when: A choice such as "starts with" or "contains" is enough: use a rule row.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/regex-tester.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/regex-tester-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/regex-tester.html)
+
+### 10. Formula from words (`formula-from-words`)
+
+Say what a column should work out; get the formula, each part explained, tried on real rows. Best for: Calculated columns in tables, sheets and reports, for people who know the question but not the functions. Avoid when: The same five calculations cover nearly everything. Offer those ready-made in a formula builder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-from-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/previews/formula-from-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-editors/formula-from-words.html)
 
 ## Pitfalls
 

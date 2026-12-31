@@ -3,7 +3,7 @@
   "name": "Audio and video players",
   "section": "files-content",
   "job": "Play sound or film, with controls, captions and a way back to where you stopped.",
-  "summary": "Video controls, buttons over a picture, captions, audio players, continue watching row and resume card.",
+  "summary": "Video controls, buttons over a picture, captions, audio players, a waveform to press, and ways to continue watching.",
   "usefulness": 47,
   "aka": [
     "video player",
@@ -30,7 +30,15 @@
     "overlaid controls",
     "floating controls",
     "picture controls",
-    "auto-hide controls"
+    "auto-hide controls",
+    "waveform player",
+    "scrubbable waveform",
+    "waveform view",
+    "wave player",
+    "audio waveform",
+    "sound wave display",
+    "timeline scrubber",
+    "waveform seek"
   ],
   "tags": [
     "video",
@@ -42,7 +50,8 @@
     "media",
     "picture",
     "overlay",
-    "zoom"
+    "zoom",
+    "waveform"
   ],
   "decide": [
     {
@@ -84,6 +93,11 @@
       "if": "People follow one course or series",
       "use": "resume-card",
       "because": "There is one next step, so it gets one large button."
+    },
+    {
+      "if": "People go back into a recording to find a pause, a loud part or a moment they noted",
+      "use": "press-the-waveform",
+      "because": "The wave shows where something happens, and one press plays from there."
     }
   ],
   "compare": {
@@ -150,6 +164,13 @@
         "None: no time line",
         "Shown on tap, swipe instead",
         "Low; fading needs care"
+      ],
+      "press-the-waveform": [
+        "A wave to press",
+        "No picture, sound only",
+        "Best for sound: pauses are visible",
+        "Full width, fewer bars",
+        "Medium: peaks from the server"
       ]
     }
   },
@@ -162,7 +183,8 @@
     "The colour of the played part",
     "Loop, share, download and quality in a menu behind a gear",
     "A picture of the moment you stopped, or the cover of the series",
-    "Colour per speaker instead of a name in captions"
+    "Colour per speaker instead of a name in captions",
+    "Bars, a filled shape or one thin line for the wave"
   ],
   "pitfalls": [
     "Controls that fade while somebody uses the keyboard, so the focus is on something nobody can see.",
@@ -189,7 +211,8 @@
     "dialogs",
     "toasts",
     "loading",
-    "file-viewers"
+    "file-viewers",
+    "call-recordings"
   ],
   "sources": [
     {
@@ -277,6 +300,23 @@
       "url": "https://developer.gnome.org/hig/patterns/controls/overlaid.html",
       "publisher": "GNOME",
       "howUsed": "Use them when fewer controls should show while nobody interacts; not where they hide what matters, such as image editing; show on pointer move or tap; attached to an edge or floating.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "wavesurfer.js documentation",
+      "url": "https://wavesurfer.xyz/docs/",
+      "publisher": "wavesurfer.js",
+      "howUsed": "Marked regions, the time while pointing, and peaks worked out beforehand for long files.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Audacity Waveform",
+      "url": "https://manual.audacityteam.org/man/audacity_waveform.html",
+      "product": "Audacity",
+      "publisher": "Audacity",
+      "howUsed": "What the height of a wave means: the loudest and the average sound of a stretch.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1193,6 +1233,120 @@
         "education",
         "content",
         "hr"
+      ]
+    },
+    {
+      "id": "press-the-waveform",
+      "name": "Press the waveform",
+      "usefulness": 39,
+      "idea": "The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment.",
+      "bestFor": "Recorded calls, interviews and voice notes that people go back into: to find a pause, a loud part or a moment they noted.",
+      "avoidWhen": "People listen from start to end, or search for words. Then a plain player or a transcript is quicker.",
+      "tradeoffs": {
+        "gains": [
+          "Pauses and loud parts can be seen before listening",
+          "One press on the wave replaces guessing on a thin line",
+          "Notes stand at the moment they are about"
+        ],
+        "costs": [
+          "The shape has to be worked out on the server for long files",
+          "It shows where somebody speaks, not what is said",
+          "Wants a wide place: on a phone an hour is very dense"
+        ]
+      },
+      "seenIn": [
+        "wavesurfer.js: regions, time while pointing, bars drawn from ready peaks",
+        "Audacity: a wave to see silence and loud parts",
+        "Sound sharing sites: listeners' notes along the wave"
+      ],
+      "spec": {
+        "anatomy": [
+          "Head: name of the recording, date and length, the switch By part or Plain",
+          "Names of the parts above the wave, each over its stretch",
+          "The wave: bars 3 px wide, played bars dark, the rest light, one line at the place now",
+          "Pins for notes under the wave. Two close pins become one with a number",
+          "Row: play, time now and total, speed, Add note at 2:36",
+          "Below: the notes with their time, then the other recordings, each with a small wave"
+        ],
+        "flow": [
+          "Press the wave. It plays from there.",
+          "Drag along it to look for a place. The time and the name of the part follow the finger.",
+          "Press Add note. The recording stops, the note opens with the time already in it.",
+          "Type and press Enter. The pin stands on the wave and playing goes on if it was playing.",
+          "Press a pin or a note to hear that moment again."
+        ],
+        "behaviour": [
+          "The height of a bar mixes the loudest and the average sound of its stretch, so short pauses stay visible.",
+          "The bars are fetched as ready numbers, a few hundred per recording. The sound file itself loads only on play.",
+          "Pointing shows time and part and changes nothing. Only a press moves the place.",
+          "Starting one recording stops the other.",
+          "Bars fill the width: fewer bars on a phone, never thinner ones.",
+          "A deleted note can be brought back from the message."
+        ],
+        "states": [
+          "Playing: the line moves, bars turn dark",
+          "Writing a note: the field with its time, sound stopped",
+          "Plain: one colour, no parts",
+          "No notes yet: one line that says how to add one",
+          "Loading: a flat line and the length, play already works",
+          "Stopped loading: a sentence and Try again, the wave stays"
+        ],
+        "keyboard": [
+          "The wave is one stop with Tab. Left and Right go 5 seconds, 2 seconds in recordings under a minute",
+          "Shift with an arrow goes 1 second, Page Up and Page Down 30 seconds, Home and End to the ends",
+          "Space or Enter plays and stops",
+          "N adds a note at the place now"
+        ],
+        "phone": "The wave takes the full width at 96 px height, with about 90 bars. The names of the parts move under it as a legend. Dragging sideways looks for a place, dragging up and down still scrolls the page.",
+        "a11y": [
+          "The wave is a slider with a spoken value: 2 minutes 36 of 6 minutes 12, On hold",
+          "Parts differ by name as well as by colour",
+          "Pins are buttons with the time and the words of the note"
+        ],
+        "copy": [
+          "Add note at 2:36",
+          "By part, Plain",
+          "The sound stopped loading at 2:41. Try again"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Fewer bars over the full width, names of the parts as a legend below."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same as on a computer, with the finger instead of the pointer."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only play and stop. A wave is too fine for the wrist."
+        }
+      ],
+      "alternatives": [
+        "media-players/audio-player",
+        "call-recordings",
+        "file-viewers"
+      ],
+      "states": [
+        "default",
+        "playing",
+        "writing",
+        "plain",
+        "no-notes",
+        "loading",
+        "error"
+      ],
+      "height": 860,
+      "width": "container",
+      "apps": [
+        "support",
+        "crm",
+        "content",
+        "education"
       ]
     }
   ],

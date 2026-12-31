@@ -3,7 +3,7 @@
 
 All slides below each other with the speaker’s words; on a phone they turn into text.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decks sent after a meeting, read alone, searched or printed, and read on phones.
@@ -69,3 +69,4 @@ Each slide becomes a card with text at reading size. “3 of 8” in the bar ope
 - [Slide viewer with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md): One slide at a time with arrows, a counter, all slides and full screen.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Card deck editor (cards that grow)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/card-deck-editor.md): Write on cards below each other; each card grows as tall as its content.
+- Alternative to [Presenter view](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/presenter-view.md): The speaker sees notes, the next slide and the time. The audience screen shows only the slide.

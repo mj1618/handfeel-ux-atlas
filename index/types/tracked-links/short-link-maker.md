@@ -80,4 +80,5 @@ Field and Shorten under each other. The link stands over a full-width Copy.
 - [One link per channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/one-link-per-channel.md): Type the page and campaign once, tick the places, and get a named link for each.
 - [Link list with clicks and sales](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/link-list-with-clicks.md): Every link in one table with its clicks, orders and sales, the busiest first.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [QR code maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/qr-code-maker.md) in Free tool pages: Choose what the code opens, see it drawn as you type, and download it once it scans.
 - Alternative to [UTM link builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/utm-link-builder.md): Fill in source, medium and campaign, and the tagged link writes itself below.

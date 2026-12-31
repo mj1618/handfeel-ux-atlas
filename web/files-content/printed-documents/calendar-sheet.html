@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Calendar on paper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The desk and its sheets. A sheet has the real size of the paper; on screen it is only scaled with zoom, so what you see is what prints. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); }
+.pd { display: flex; flex-direction: column; min-height: 100dvh; }
+.pd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); padding: 10px var(--sp-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pd-bar h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); min-width: 0; }
+.pd-bar__end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px var(--sp-3); margin-left: auto; }
+.pd-note { padding: var(--sp-4) var(--sp-6) 0; }
+.pd-note > .ui-alert { max-width: 1160px; margin-inline: auto; }
+.desk { flex: 1; min-width: 0; padding: var(--sp-6); overflow-x: auto; display: flex; flex-wrap: wrap; justify-content: safe center; align-content: flex-start; align-items: flex-start; gap: var(--sp-6); }
+.desk[data-view="real"] { flex-wrap: nowrap; flex-direction: column; align-items: safe center; }
+.ui-paper.sheet { zoom: var(--z, 1); transition: none !important; /* measured right after a change */ flex: none; box-sizing: border-box; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; position: relative; font-size: 9.5pt; line-height: 1.42; text-align: left; }
+.sheet *, .measure * { box-sizing: border-box; }
+.sheet__in { display: flex; flex-direction: column; height: 100%; padding: 14mm 16mm 10mm 20mm; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; }
+.measure .sheet__in { height: auto; display: block; }
+.measure-box { position: absolute; width: 0; height: 0; overflow: hidden; left: 0; top: 0; }
+.s-foot { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; line-height: 1.4; color: var(--text-muted); }
+.s-foot span:last-child { white-space: nowrap; }
+.s-next { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 4mm; font-size: 8.5pt; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.t th { padding: 0 0 1.6mm; font-size: 8pt; font-weight: 400; color: var(--text-muted); text-align: left; vertical-align: bottom; border-bottom: .35mm solid var(--text); overflow-wrap: anywhere; }
+.t td { padding: 1.7mm 3mm 1.7mm 0; vertical-align: top; border-bottom: .2mm solid var(--line-field); overflow-wrap: anywhere; }
+.t .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.t td.n { white-space: nowrap; }
+.t small { display: block; font-size: 8pt; line-height: 1.35; color: var(--text-muted); }
+.t .t-carry td { border-bottom: 0; color: var(--text-muted); font-size: 8.5pt; }
+.t .t-carry--in td { border-bottom: .2mm solid var(--line-field); }
+.sheet--tight .t td { padding-block: .85mm; }
+.sheet--tight .t { line-height: 1.3; }
+@media (max-width: 640px) {
+  .pd-bar { padding: 8px var(--sp-4); } .pd-bar__end { width: 100%; margin: 0; }
+  .pd-note { padding: var(--sp-3) var(--sp-3) 0; }
+  .desk { padding: var(--sp-3); gap: var(--sp-3); padding-bottom: 88px; }
+  .pd-print { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .pd-print .ui-btn { width: 100%; min-height: 48px; }
+}
+@media print {
+  html, body { height: auto; background: none !important; }
+  .pd, .desk { display: block; min-height: 0; padding: 0; overflow: visible; }
+  .ui-noprint, .measure-box { display: none !important; }
+  .ui-paper.sheet { zoom: 1 !important; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; height: calc(var(--h) - .4mm); }
+  .ui-paper.sheet:last-child { break-after: auto; }
+  .sheet svg, .sheet .ink { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+.work { flex: 1; display: grid; grid-template-columns: 372px minmax(0, 1fr); align-items: stretch; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: var(--sp-5) var(--sp-6) var(--sp-8); min-width: 0; }
+.side h2 { margin: 0 0 var(--sp-3); font-size: 16px; line-height: 24px; } .side h2:not(:first-child) { margin-top: var(--sp-6); }
+.work > .right { min-width: 0; display: flex; flex-direction: column; }
+@media (min-width: 901px) { .work { flex: none; height: calc(100dvh - 53px); min-height: 440px; grid-template-rows: minmax(0, 1fr); } .work > * { min-height: 0; overflow-y: auto; } .work > .right { overflow: auto; } .work .desk { overflow: visible; flex: 1 0 auto; } }
+@media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); align-content: start; } .work > .right { display: contents; } .work .pd-note { order: -1; padding-bottom: var(--sp-4); } .side { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 640px) { .side { padding: var(--sp-4) var(--sp-4) var(--sp-6); } }
+@media print { .work { display: block; height: auto; } .work > .right { display: block; overflow: visible; } }
+.side .ui-stack { gap: 14px; } .side h2 { font-size: 14px; line-height: 20px; } .side .ui-segment { display: flex; } .side .ui-segment button { flex: 1; } .when { margin-bottom: 14px; display: flex; align-items: center; gap: 4px; } .when b { flex: 1; text-align: center; min-width: 0; } .side .ui-choice .n { color: var(--text-muted); font-size: 13px; }
+.opts > summary { display: none; } .opts h2 { margin: 0; } @media (max-width: 900px) { .opts > summary { display: list-item; min-height: 44px; line-height: 44px; font-weight: 500; cursor: pointer; } .opts[open] > summary { margin-bottom: 8px; } } @media print { .side { display: none; } }
+.pd-bar #what { max-width: 100%; }
+/* the sheet */
+.c.ui-paper { --fs: 8pt; line-height: 1.25; } .c--large.ui-paper { --fs: 10.5pt; } .c .sheet__in { padding: 10mm 11mm 7mm; } .c .s-foot { padding-top: 2mm; }
+.c-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; padding-bottom: 3mm; } .c-h b { font-size: 20pt; line-height: 1.1; font-weight: 600; } .c-h span { font-size: 8.5pt; color: var(--text-muted); text-align: right; }
+.c-body { flex: 1; min-height: 0; display: flex; gap: 5mm; } .c-body > * { min-width: 0; }
+.ruled { overflow: hidden; } .ruled i { display: block; height: 8mm; box-sizing: border-box; border-bottom: .25mm solid var(--line-field); } .notes { flex: none; display: flex; flex-direction: column; } .notes > b { font-size: 9pt; font-weight: 600; padding-bottom: 1mm; } .notes .ruled { flex: 1; }
+.ev { display: block; font-size: var(--fs); padding: .35mm 0; overflow-wrap: anywhere; } .ev i { display: inline-block; width: 1.9mm; height: 1.9mm; margin-right: 1mm; box-sizing: border-box; border: .35mm solid var(--text); vertical-align: -.1mm; } .ev .k-D { background: var(--text); print-color-adjust: exact; -webkit-print-color-adjust: exact; } .ev .k-T { border-radius: 50%; } .ev .k-L { border-width: 0 0 .5mm; } .ev b { font-weight: 600; font-variant-numeric: tabular-nums; } .ev small { display: block; font-size: .9em; color: var(--text-muted); } .more { display: block; font-size: var(--fs); font-weight: 600; padding-top: .3mm; }
+.m { flex: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto repeat(var(--weeks), minmax(0, 1fr)); border-left: .25mm solid var(--text); border-top: .25mm solid var(--text); } .m > * { border-right: .25mm solid var(--text); border-bottom: .25mm solid var(--text); } .m .dn { padding: .8mm 1.2mm; font-size: 8.5pt; font-weight: 600; }
+.cell { display: flex; flex-direction: column; min-height: 0; padding: .8mm 1.2mm; overflow: hidden; } .cell .no { font-size: 11pt; line-height: 1.15; font-weight: 600; } .cell .no small { font-size: 7.5pt; font-weight: 400; margin-left: 1mm; } .cell.is-out .no { color: var(--text-muted); font-weight: 400; font-size: 9pt; } .cell.is-off .no::after { content: ' closed'; font-size: 7.5pt; font-weight: 400; } .evs { flex: 1; min-height: 0; overflow: hidden; }
+.w { flex: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); border: .25mm solid var(--text); } .w > div { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; } .w > div + div { border-left: .25mm solid var(--text); } .w .dn { padding: 1mm 1.6mm; border-bottom: .25mm solid var(--text); font-size: 9.5pt; font-weight: 600; } .w .dn b { font-size: 14pt; margin-right: 1mm; } .w .dn small { display: block; font-size: 7.5pt; font-weight: 400; min-height: 1.25em; } .w .evs { flex: 1 0 auto; max-height: 100%; padding: 1mm 1.6mm; } .w .ev { padding: .9mm 0; font-size: calc(var(--fs) * 1.1); } .w .ruled { flex: 0 1 var(--room); min-height: 0; margin: 0 1.6mm; }
+.d { flex: 1; position: relative; } .hr { position: absolute; left: 0; right: 0; border-top: .2mm solid var(--line-field); font-size: 9pt; font-weight: 600; font-variant-numeric: tabular-nums; } .hr::after { content: ''; position: absolute; left: 14mm; right: 0; top: calc(var(--hh) / 2); border-top: .2mm dotted var(--line-field); } .bl { position: absolute; overflow: hidden; padding: .6mm 1.6mm; border: .35mm solid var(--text); border-radius: 1mm; background: var(--surface); } .bl .ev { font-size: calc(var(--fs) * 1.12); padding: 0; } .allday { padding-bottom: 3mm; font-size: 9.5pt; } .allday .ev { font-size: calc(var(--fs) * 1.2); }
+.p.ui-paper .sheet__in { padding: 0; } .pk { flex: 1; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); } .pk > div { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 7mm 6mm 6mm; overflow: hidden; } .pk > .is-up { transform: rotate(180deg); } .pk .dn { font-size: 12pt; line-height: 1.2; font-weight: 600; padding-bottom: 1.5mm; border-bottom: .35mm solid var(--text); } .pk .dn small { display: block; font-size: 8pt; font-weight: 400; } .pk .evs { flex: 0 1 auto; padding: 1mm 0; } .pk .ruled { flex: 1 1 0; min-height: 0; } .pk .front b { display: block; font-size: 19pt; line-height: 1.15; } .pk .front p { font-size: 9pt; margin: 2mm 0 0; } .fold { position: absolute; border: 0 dashed var(--text-muted); } .fold--h { left: 0; right: 0; top: 50%; border-top-width: .25mm; } .fold--v { top: 0; bottom: 0; border-left-width: .2mm; }
+.l dl { margin: 0; columns: 2; column-gap: 10mm; } .l dt { font-size: 10pt; font-weight: 600; padding-top: 2mm; break-after: avoid; } .l dd { margin: 0; break-inside: avoid; } .l .ev { font-size: calc(var(--fs) * 1.15); }
+</style>
+</head>
+<body>
+<div class="pd">
+  <header class="pd-bar ui-noprint"><h1>Print calendar</h1><div class="pd-bar__end">
+    <span class="ui-segment" role="group" aria-label="What to print" id="what"><button aria-pressed="true" data-value="month">Month</button><button aria-pressed="false" data-value="week">Week</button><button aria-pressed="false" data-value="day">Day</button><button aria-pressed="false" data-value="pocket">Pocket week</button></span>
+    <span class="ui-segment" role="group" aria-label="Paper" id="paper"><button aria-pressed="true" data-value="a4">A4</button><button aria-pressed="false" data-value="letter">Letter</button></span>
+    <span class="ui-segment" role="group" aria-label="Size on screen" id="view"><button aria-pressed="true" data-value="whole">Whole page</button><button aria-pressed="false" data-value="real">Real size</button></span>
+    <div class="pd-print" data-ui-foot><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i><span id="print-t">Print</span></button></div></div></header>
+  <div class="work">
+    <section class="side ui-noprint" aria-label="What goes on the paper">
+      <div class="when"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Before"><i data-ui-icon="chevron-left"></i></button><b id="when" role="status"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="After"><i data-ui-icon="chevron-right"></i></button></div>
+      <details class="opts" id="opts" open><summary>What goes on the paper</summary><div class="ui-stack">
+      <h2>Show</h2><div class="ui-choices" id="cals"></div>
+      <h2>Leave out</h2><div class="ui-choices"><label class="ui-choice" id="wk-b"><input class="ui-check" type="checkbox" id="wk"><span>Saturday and Sunday</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="pl"><span>Places and names</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="pr" checked><span class="ui-choice__text"><span>What private entries say</span><span class="ui-small ui-muted">They print as “Busy”</span></span></label></div>
+      <h2 id="room-h">Room to write</h2><span class="ui-segment" role="group" aria-labelledby="room-h" id="room"><button aria-pressed="false" data-value="0">None</button><button aria-pressed="true" data-value="1">Some</button><button aria-pressed="false" data-value="2">A lot</button></span>
+      <h2 id="let-h">Letters</h2><span class="ui-segment" role="group" aria-labelledby="let-h" id="letters"><button aria-pressed="true" data-value="normal">Normal</button><button aria-pressed="false" data-value="large">Large</button></span></div></details>
+    </section>
+    <div class="right"><div class="pd-note ui-noprint" id="note" hidden></div><main class="desk" id="desk" data-view="whole" tabindex="0" aria-label="The pages"></main></div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* ---------- Paper: sizes, and how large it stands on the screen ---------- */
+const PAPER = { a4: { w: 210, h: 297, css: 'A4' }, letter: { w: 215.9, h: 279.4, css: 'letter' } };
+const pageRule = document.head.appendChild(document.createElement('style'));
+let paper = 'a4', turned = false;
+function setPaper(name, landscape = false) {
+  paper = name; turned = landscape;
+  const p = PAPER[name], w = landscape ? p.h : p.w, h = landscape ? p.w : p.h;
+  pageRule.textContent = `:root { --w: ${w}mm; --h: ${h}mm; } @page { size: ${p.css} ${landscape ? 'landscape' : 'portrait'}; margin: 0; }`;
+}
+const MM = 96 / 25.4;
+const sheetPx = () => { const p = PAPER[paper]; return { w: (turned ? p.h : p.w) * MM, h: (turned ? p.w : p.h) * MM }; };
+const box = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'measure-box ui-noprint', ariaHidden: 'true' }));
+const sheet = (pg, label) => `<article class="ui-paper sheet ${pg.cls ?? ''}" aria-label="${esc(label ?? `Page ${pg.n} of ${pg.of}`)}"><div class="sheet__in">${pg.html}</div></article>`;
+const pagesWord = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+/** Whole pages side by side, or real size. */
+const desk = $('desk');
+function fit() {
+  if (desk.dataset.view === 'thumbs') return;
+  const n = desk.querySelectorAll('.sheet').length || 1, s = sheetPx(), cs = getComputedStyle(desk);
+  const w = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+  const cols = Math.min(n, turned ? 1 : w >= 1500 ? 3 : w >= 900 ? 2 : 1);
+  const port = desk.closest('.right'), high = port ? port.clientHeight - (desk.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop) : innerHeight - desk.offsetTop;
+  const tall = innerWidth > 900 && desk.dataset.view !== 'width' ? Math.max(.62, (high - parseFloat(cs.paddingTop) * 2) / s.h) : 9; // the whole page, not only its width
+  desk.style.setProperty('--z', desk.dataset.view === 'real' ? 1 : Math.max(.2, Math.floor(Math.min(1, tall, (w - gap * (cols - 1)) / cols / s.w) * 1000 - 1) / 1000));
+}
+{
+  new ResizeObserver(fit).observe(desk); addEventListener('resize', fit);
+  $('view')?.addEventListener('ui:change', (e) => { desk.dataset.view = e.detail.value; fit(); });
+  desk.addEventListener('click', (e) => { // press the page: closer, at the spot that was pressed
+    const s = e.target.closest('.sheet'); if (!s || !$('view')?.offsetParent || e.target.closest('button') || String(getSelection())) return;
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const to = desk.dataset.view === 'real' ? 'whole' : 'real';
+    $('view').querySelector(`[data-value="${to}"]`).click();
+    const q = s.getBoundingClientRect();
+    const port = desk.closest('.right'), own = port && port.clientHeight && innerWidth > 900 && getComputedStyle(desk).overflowX === 'visible' ? port : null, v = (own ?? desk).getBoundingClientRect();
+    const right = q.left + x * q.width - v.left - v.width / 2, down = q.top + y * q.height - (own ? v.top + v.height / 2 : innerHeight / 2);
+    if (own) own.scrollBy(right, down); else { desk.scrollLeft += right; scrollBy(0, down); }
+  });
+}
+/* ---------- The calendar of an invented business ---------- */
+const US = 'Brightwell Safety Supply', CALS = { D: 'Deliveries', T: 'Training courses', L: 'Team and leave' }, HOL = { '2027-01-01': 'New Year’s Day', '2027-01-26': 'Australia Day', '2026-12-28': 'Boxing Day holiday' };
+const E = (d, t, e, cal, name, more = '', priv = 0) => ({ d: d.length > 2 ? d : `2027-01-${d}`, t, e, cal, name, more, priv });
+const EVENTS = [
+  E('04', '08:00', '09:00', 'D', 'Glove restock arrives', 'Dock 2, Portside Freight'), E('04', '09:30', '10:00', 'L', 'Week planning', 'Meeting room, everybody'),
+  E('05', '09:00', '16:30', 'T', 'First aid, level 2', 'Room A, 12 people, Dana Whitlock'), E('05', '14:00', '14:30', 'D', 'Greenhill Primary School', '14 Wingrove Street, 30 boxes'),
+  E('06', '07:30', '08:15', 'D', 'Van check and loading', 'Dock 1, Malik Osei'), E('06', '08:30', '09:15', 'D', 'Harbour Bakery', '3 Beach Street, 4 boxes, back door'), E('06', '09:00', '12:00', 'T', 'Fire extinguisher practice', 'Car park, 18 people, Tom Achterberg'), E('06', '10:00', '11:00', 'D', 'Wellington Point Community Aged Care and Rehabilitation', 'Building C, loading dock 4. Call 15 minutes before'), E('06', '13:00', '14:00', 'L', 'Dentist', 'Priya Raghunathan', 1), E('06', '14:30', '15:30', 'L', 'Interview, storeroom assistant', 'Meeting room, Ailsa McKinnon'), E('06', '16:00', '17:00', 'D', 'Pell and Rowe Builders, site 12', '9 Foundry Lane, helmets and vests'),
+  E('07', '08:30', '09:00', 'D', 'Northgate Dental', 'Level 2, 210 High Street'), E('07', '13:00', '15:00', 'T', 'Safe lifting', 'Room B, 8 people'), E('08', '11:00', '11:30', 'D', 'Laneway Coffee', '21 Degraves Street'), E('08', '15:00', '15:30', 'L', 'Stock count starts', 'Aisles B and C'), E('09', '09:00', '13:00', 'T', 'First aid, weekend course', 'Room A, 9 people'),
+  E('12', '08:00', '08:30', 'D', 'Okafor and Daughters', '77 Union Road'), E('12', '09:00', '16:30', 'T', 'First aid, level 2', 'Room A, 12 people'), E('12', '10:30', '11:00', 'D', 'Riverside Swim Centre', 'Footscray, side gate'), E('12', '13:00', '13:30', 'L', 'Call with the bank', 'Imogen Hale', 1), E('12', '14:00', '15:00', 'D', 'Portside Freight, pallets back', 'Dock 2'), E('12', '16:00', '16:30', 'L', 'Rota for February', 'Meeting room'), E('12', '16:30', '17:30', 'T', 'Trainers meet', 'Room B'),
+  E('14', '09:00', '12:00', 'T', 'Working at heights', 'Car park, 6 people'), E('15', '08:30', '09:00', 'D', 'Harbour Bakery', '3 Beach Street'), E('18', '09:30', '10:00', 'L', 'Week planning', 'Meeting room'), E('19', '09:00', '16:30', 'T', 'First aid, level 2', 'Room A, 11 people'), E('20', '08:00', '10:00', 'D', 'Fire cabinets, 40 pieces', 'Dock 1'), E('20', '13:00', '13:45', 'L', 'School visit', 'Priya Raghunathan', 1), E('21', '13:00', '15:00', 'T', 'Safe lifting', 'Room B'), E('22', '10:00', '10:30', 'D', 'Greenhill Primary School', '14 Wingrove Street'),
+  E('27', '09:00', '12:00', 'T', 'Fire extinguisher practice', 'Car park, 16 people'), E('27', '14:00', '14:30', 'D', 'Northgate Dental', 'Level 2, 210 High Street'), E('28', '09:00', '16:30', 'T', 'First aid, refresher', 'Room A, 14 people'), E('29', '15:00', '16:00', 'L', 'Month end count', 'Aisles D to F'), E('30', '09:00', '13:00', 'T', 'First aid, weekend course', 'Room A, 7 people'),
+  ...['11', '12', '13', '14', '15'].map((d) => E(d, '', '', 'L', 'Malik away')), ...['06', '07', '08'].map((d) => E(d, '', '', 'L', 'Rosa away')), E('2027-02-01', '09:30', '10:00', 'L', 'Week planning', 'Meeting room'), E('2027-02-02', '09:00', '16:30', 'T', 'First aid, level 2', 'Room A, 10 people'), E('2027-02-10', '09:00', '12:00', 'T', 'Fire extinguisher practice', 'Car park'),
+];
+const { iso, addDays, MONTHS, DAYS } = ui.date, pad = (n) => String(n).padStart(2, '0'), first = () => ui.date.fromIso('2027-01-06');
+let what = 'month', at = first(), show = { D: 1, T: 1, L: 1 }, noWk = false, plain = false, hide = true, room = 1, large = false;
+const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3), time = (t) => { const h = +t.slice(0, 2), m = t.slice(3); return `${h % 12 || 12}${m === '00' ? '' : '.' + m}${h < 12 ? 'am' : 'pm'}`; };
+const day = (d) => EVENTS.filter((e) => e.d === iso(d) && show[e.cal]).sort((a, b) => a.t.localeCompare(b.t)), monday = (d) => addDays(d, -((d.getDay() + 6) % 7)), weekend = (d) => d.getDay() % 6 === 0;
+const dname = (d, n) => { const s = d.toLocaleDateString('en-AU', { weekday: 'long' }); return n ? s.slice(0, n) : s; }, dm = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const label = (e) => (e.priv && hide ? 'Busy' : e.name), extra = (e) => (plain || (e.priv && hide) ? '' : e.more);
+const ev = (e, long, end) => `<span class="ev" data-e="${EVENTS.indexOf(e)}"><i class="k-${e.cal}"></i>${e.t ? `<b>${time(e.t)}${end ? ' to ' + time(e.e) : ''}</b> ` : ''}${esc(label(e))}${long && extra(e) ? `<small>${esc(extra(e))}</small>` : ''}</span>`;
+const legend = () => { const on = Object.keys(CALS).filter((k) => show[k]); return on.length ? on.map((k) => `<span class="ev" style="display:inline;margin-right:4mm;font-size:7.5pt"><i class="k-${k}"></i>${CALS[k]}</span>`).join('') : ''; };
+const foot = (n, of) => `<footer class="s-foot"><span style="white-space:normal">${legend()}</span><span>${US}. Printed 28 December 2026${of > 1 ? `. Page ${n} of ${of}` : ''}</span></footer>`;
+const head = (t, s = '') => `<div class="c-h"><b>${t}</b><span>${s}</span></div>`, notes = (w) => (w ? `<div class="notes" style="width:${w}"><b>Notes</b>${LINES}</div>` : '');
+const LINES = `<div class="ruled">${'<i></i>'.repeat(34)}</div>`;
+const cls = () => `c ${large ? 'c--large' : ''}`;
+
+function monthHtml() {
+  const a = new Date(at.getFullYear(), at.getMonth(), 1), z = new Date(at.getFullYear(), at.getMonth() + 1, 0), days = []; for (let d = monday(a); d <= z || (d.getDay() + 6) % 7; d = addDays(d, 1)) if (!noWk || !weekend(d)) days.push(d);
+  const cols = noWk ? 5 : 7; while (days.slice(0, cols).every((d) => d < a)) days.splice(0, cols); while (days.slice(-cols).every((d) => d > z)) days.splice(-cols); const cells = days.map((d) => { const out = d.getMonth() !== a.getMonth(), h = HOL[iso(d)]; return `<div class="cell${out ? ' is-out' : ''}" data-d="${iso(d)}"><span class="no">${out ? `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}` : d.getDate()}${h && !out ? `<small>${h}</small>` : ''}</span><div class="evs">${out ? '' : day(d).map((e) => ev(e)).join('')}</div></div>`; });
+  return `${head(`${MONTHS[a.getMonth()]} ${a.getFullYear()}`)}<div class="c-body"><div class="m" style="--cols:${cols};--weeks:${days.length / cols}">${days.slice(0, cols).map((d) => `<div class="dn">${dname(d)}</div>`).join('')}${cells.join('')}</div>${notes(['', '46mm', '86mm'][room])}</div>`;
+}
+const weekDays = () => Array.from({ length: 7 }, (_, i) => addDays(monday(at), i)).filter((d) => !noWk || !weekend(d)), weekName = (l = weekDays()) => { const a = l[0], z = l.at(-1); return `${a.getMonth() === z.getMonth() ? a.getDate() : dm(a)} to ${dm(z)} ${z.getFullYear()}`; };
+function weekHtml() { const l = weekDays(); return `${head(weekName(l))}<div class="c-body"><div class="w" style="--cols:${l.length};--room:${['0%', '45%', '75%'][room]}">${l.map((d) => `<div data-d="${iso(d)}"><div class="dn"><b>${d.getDate()}</b>${dname(d)}<small>${HOL[iso(d)] || ''}</small></div><div class="evs">${day(d).map((e) => ev(e, 1, 1)).join('')}</div>${room ? LINES : ''}</div>`).join('')}</div></div>`; }
+function dayHtml() {
+  const l = day(at), all = l.filter((e) => !e.t), timed = l.filter((e) => e.t), from = Math.min(7, ...timed.map((e) => Math.floor(mins(e.t) / 60))), to = Math.max(18, ...timed.map((e) => Math.ceil(mins(e.e) / 60))), H = to - from, Y = (m) => `${(m / 60 - from) / H * 100}%`;
+  /* things at the same time stand beside each other */
+  const lanes = []; let group = [], until = 0; const close = () => { const n = Math.max(0, ...group.map((g) => g.lane + 1)); group.forEach((g) => { g.of = n; }); lanes.push(...group); group = []; };
+  timed.forEach((e) => { if (group.length && mins(e.t) >= until) { close(); until = 0; } let k = 0; while (group.some((g) => g.lane === k && mins(g.e.e) > mins(e.t))) k++; group.push({ e, lane: k }); until = Math.max(until, mins(e.e)); }); close();
+  return `${head(`${dname(at)} ${dm(at)}`, HOL[iso(at)] || String(at.getFullYear()))}${all.length ? `<div class="allday">${all.map((e) => ev(e)).join('')}</div>` : ''}<div class="c-body"><div class="d">${Array.from({ length: H }, (_, i) => `<div class="hr" style="top:${i / H * 100}%;--hh:${(turned ? 160 : 235) / H}mm">${(from + i) % 12 || 12} ${from + i < 12 ? 'am' : 'pm'}</div>`).join('')}${lanes.map(({ e, lane, of }) => `<div class="bl" style="top:${Y(mins(e.t))};height:calc(${(mins(e.e) - mins(e.t)) / 60 / H * 100}% - .5mm);left:calc(14mm + (100% - 14mm) * ${lane / of});width:calc((100% - 14mm) / ${of} - 1mm)">${ev(e, 1, 1)}</div>`).join('')}</div>${notes(['', '38%', '58%'][room])}</div>`;
+}
+function pocketHtml() {
+  const l = weekDays(), panels = [`<div class="front"><b>${weekName(l)}</b><p>${US}</p><p>Office (03) 5550 0148<br>Dock (03) 5550 0152</p><div class="evs" style="margin-top:4mm">${Object.keys(CALS).filter((k) => show[k]).map((k) => `<span class="ev"><i class="k-${k}"></i>${CALS[k]}</span>`).join('')}</div></div>`, ...l.map((d) => `<div data-d="${iso(d)}"><div class="dn">${dname(d)} ${d.getDate()}<small>${HOL[iso(d)] || MONTHS[d.getMonth()]}</small></div><div class="evs">${day(d).map((e) => ev(e, room < 2)).join('')}</div>${room ? LINES : ''}</div>`)]; while (panels.length < 8) panels.push(`<div><div class="dn">Notes<small>&nbsp;</small></div>${LINES}</div>`);
+  /* the upper row stands on its head: folded back, it reads the right way round */
+  return `<div class="pk">${panels.slice(4).reverse().map((p) => p.replace(/^<div( class="|)/, (m, c) => (c ? '<div class="is-up ' : '<div class="is-up"'))).join('')}${panels.slice(0, 4).join('')}</div><i class="fold fold--h"></i>${[25, 50, 75].map((x) => `<i class="fold fold--v" style="left:${x}%"></i>`).join('')}`;
+}
+/* Draws the page out of sight at its real size. What does not fit into a day moves to a list on its own page: nothing vanishes. */
+function build() {
+  const c = what === 'pocket' ? cls() + ' p' : cls(), html = { month: monthHtml, week: weekHtml, day: dayHtml, pocket: pocketHtml }[what](), left = [];
+  box.innerHTML = `<div class="ui-paper sheet ${c}" style="zoom:1;visibility:hidden"><div class="sheet__in">${html}${what === 'pocket' ? '' : foot(1, 2)}</div></div>`;
+  for (const el of box.querySelectorAll('[data-d] .evs')) { const cell = el.closest('[data-d]'), over = () => (cell.scrollHeight > cell.clientHeight + 1 || el.scrollHeight > el.clientHeight + 1), gone = []; if (!over()) continue; const m = el.appendChild(Object.assign(document.createElement('span'), { className: 'more' })); m.textContent = '9 more, page 2'; let list = [...el.querySelectorAll('.ev')]; while (list.length && over()) { const x = list.pop(); gone.unshift(+x.dataset.e); x.remove(); } m.textContent = `${gone.length} more, page 2`; left.push([cell.dataset.d, gone]); }
+  const inner = box.querySelector('.sheet__in'); inner.querySelector('.s-foot')?.remove(); const one = inner.innerHTML; box.replaceChildren(); const of = left.length ? 2 : 1, out = [{ n: 1, of, cls: c, html: one + (what === 'pocket' ? '' : foot(1, of)) }];
+  if (left.length) out.push({ n: 2, of, cls: cls() + ' l', html: `${head('What did not fit', `${$('when').textContent}, by day`)}<div class="c-body" style="display:block"><dl>${left.map(([d, g]) => { const x = ui.date.fromIso(d); return `<dt>${dname(x)} ${dm(x)}</dt>${g.map((i) => `<dd>${ev(EVENTS[i], 1, 1)}</dd>`).join('')}`; }).join('')}</dl></div>${foot(2, 2)}` });
+  return { out, left: left.reduce((n, [, g]) => n + g.length, 0) };
+}
+function draw() {
+  $('when').textContent = what === 'month' ? `${MONTHS[at.getMonth()]} ${at.getFullYear()}` : what === 'day' ? `${dname(at, 3)} ${dm(at)} ${at.getFullYear()}` : weekName(); const unit = { month: 'month', week: 'week', day: 'day', pocket: 'week' }[what]; $('prev').setAttribute('aria-label', `The ${unit} before`); $('next').setAttribute('aria-label', `The next ${unit}`);
+  $('wk-b').hidden = what === 'day'; $('wk-b').style.display = what === 'day' ? 'none' : ''; $('wk').checked = noWk; $('pl').checked = plain; $('pr').checked = hide;
+  for (const [id, v] of [['what', what], ['room', String(room)], ['letters', large ? 'large' : 'normal']]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  setPaper(paper, what !== 'day'); const { out, left } = build(); desk.innerHTML = out.map((p) => sheet(p)).join(''); fit(); $('print-t').textContent = `Print ${pagesWord(out.length)}`;
+  const n = $('note'); n.hidden = !left && what !== 'pocket';
+  n.innerHTML = left ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${left === 1 ? '1 entry does' : `${left} entries do`} not fit into ${what === 'month' ? 'the month' : 'the week'} and stand${left === 1 ? 's' : ''} on page 2.</p></div>${room ? `<button class="ui-btn ui-btn--sm" id="less">Less room to write</button>` : large ? '<button class="ui-btn ui-btn--sm" id="norm">Normal letters</button>' : ''}</div>` : what === 'pocket' ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>Fold the upper half back along the long line, then fold like a fan. No cutting: the days follow each other round to the back.</p></div></div>` : '';
+}
+$('cals').innerHTML = Object.entries(CALS).map(([k, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-cal="${k}" checked><span>${n}</span></label>`).join('');
+$('what').addEventListener('ui:change', (e) => { what = e.detail.value; draw(); }); $('paper').addEventListener('ui:change', (e) => { paper = e.detail.value; draw(); }); $('room').addEventListener('ui:change', (e) => { room = +e.detail.value; draw(); }); $('letters').addEventListener('ui:change', (e) => { large = e.detail.value === 'large'; draw(); });
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.cal) show[t.dataset.cal] = t.checked; else if (t.id === 'wk') noWk = t.checked; else if (t.id === 'pl') plain = t.checked; else if (t.id === 'pr') hide = t.checked; else return; draw(); });
+const small = matchMedia('(max-width: 900px)'), foldAway = () => { $('opts').open = !small.matches; }; small.addEventListener('change', foldAway); foldAway();
+const step = (n) => { at = what === 'month' ? new Date(at.getFullYear(), at.getMonth() + n, 1) : addDays(at, what === 'day' ? n : n * 7); draw(); }; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('print').onclick = () => print();
+$('note').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'less') room--; else large = false; draw(); ($('less') || $('norm') || $('room').querySelector('[aria-pressed="true"]')).focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; at = first(); show = { D: 1, T: 1, L: 1 }; noWk = plain = large = false; hide = true; room = 1; what = { week: 'week', day: 'day', 'pocket-week': 'pocket' }[s] || 'month'; if (s === 'does-not-fit') { large = true; } if (s === 'empty-to-write-in') { show = { D: 0, T: 0, L: 0 }; room = 0; } if (s === 'wall-sheet') { noWk = true; plain = true; room = 0; } document.querySelectorAll('[data-cal]').forEach((c) => { c.checked = !!show[c.dataset.cal]; }); draw(); });
+</script>
+</body>
+</html>

@@ -78,3 +78,4 @@ The bar takes the full width and the button stands under the text. Unfolded it p
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - Alternative to [Some fields locked, with the reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms/some-fields-locked.md): Most fields are open. Each locked one has a lock and says who or what sets it.
+- Alternative to [Lock button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/lock-button.md) in Archive, print, swap, lock and other single-job buttons: A padlock on the row stops it from being moved or changed, and says who locked it.

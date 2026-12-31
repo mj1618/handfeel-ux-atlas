@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a complaint</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ct { gap: var(--sp-8); padding-block: var(--sp-8) var(--sp-16); } .ct p, .ct h1, .ct h2, .ct h3, .ct ol, .ct ul, .ct dl, .ct dd, .ct blockquote { margin: 0; } .ct ol, .ct ul { padding: 0; list-style: none; } .ct p { text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .top { display: grid; gap: var(--sp-2); max-width: 720px; } .top h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.022em; text-wrap: balance; overflow-wrap: anywhere; } .top p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 72px; align-items: start; }
+  .cf { display: grid; gap: 40px; } .cf section { display: grid; gap: var(--sp-5); min-width: 0; } .cf section + section { padding-top: 32px; border-top: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } .pair > * { min-width: 0; }
+  .cf .ui-textarea { min-height: 132px; } .cf fieldset { min-width: 0; }
+  .money { max-width: 220px; margin: 4px 0 4px 28px; }
+  .files { display: grid; gap: 4px; } .files li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--line); } .files span { overflow-wrap: anywhere; } .files:empty { display: none; }
+  .send { display: grid; gap: var(--sp-3); justify-items: start; }
+  /* What happens next: the promise beside the form, and the case afterwards */
+  .next { position: sticky; top: 24px; padding: 24px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 18px; } .next h2 { font-size: var(--fs-16); line-height: 24px; }
+  .way { display: grid; } .way li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 26px; } .way li:last-child { padding-bottom: 0; } .way li::before { content: ""; position: absolute; left: 1px; top: 5px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--text-muted); background: var(--surface); } .way li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 20px; bottom: 0; width: 1px; background: var(--line-press); }
+  .way .is-done::before { background: var(--text); border-color: var(--text); } .way .is-now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--wash-accent); } .way b { font-weight: var(--fw-strong); } .way span { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .way small { display: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .case { display: grid; gap: 32px; min-width: 0; } .case .no { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .copy { display: grid; gap: 14px; } .copy .ui-dl dd { white-space: pre-line; overflow-wrap: anywhere; } .ans { display: grid; gap: 14px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .add { display: grid; gap: 10px; justify-items: start; } .add .ui-field { width: 100%; } .added li { padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .mark { width: 24px; height: 24px; color: var(--accent); } .mark svg { display: block; width: 100%; height: 100%; } .ui-topbar .mark { margin-left: 8px; }
+  @media (max-width: 960px) { .two { gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); } }
+  @media (max-width: 860px) { .ct { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } .top h1 { font-size: 26px; line-height: 32px; } .two { grid-template-columns: minmax(0, 1fr); } .next { position: static; padding: 18px; } .two > .next { order: -1; } .two.is-case > .next { order: 0; } .way li { padding-bottom: 12px; } }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } .send .ui-btn { width: 100%; } .ans { padding: 18px; } .is-form .way li span { display: none; } .is-form .way li small { display: block; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="mark"></span>Whitethorn Boiler Care</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Repairs</a><a class="ui-tab" href="#x">Servicing</a><a class="ui-tab" href="#x">New boilers</a><a class="ui-tab" href="#x">Care plans</a><a class="ui-tab" href="#x" aria-current="page">Contact</a></nav><div class="ui-navbar__end"><a class="ui-btn ui-btn--ghost" href="#x">Your account</a></div></header>
+<header class="ui-topbar"><span class="mark"></span><span class="ui-truncate">Whitethorn Boiler Care</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></header>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x"><span>Repairs</span></a></li><li><a class="ui-nav__item" href="#x"><span>Servicing</span></a></li><li><a class="ui-nav__item" href="#x"><span>Care plans</span></a></li><li><a class="ui-nav__item" href="#x" aria-current="page"><span>Contact</span></a></li></ul></nav></div></dialog>
+<main class="ui-page ui-page--wide ct" id="page"></main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+  $$('.mark').forEach((m) => { m.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.400 0 7-2.700 7-6.600C19 9.500 14.500 8 13 3c-3.500 2.300-3.600 5.400-3.200 7.200C8.300 9.900 7.700 8.900 7.500 8 5.900 9.700 5 11.900 5 14.400 5 18.300 7.600 21 12 21Z"/><path d="M12 21v-6m0 0 2.500-2M12 17.500 9.800 16"/></svg>'; });
+  /* Every date is counted in working days from the day it is sent, past weekends and bank holidays */
+  const OFF = ['2026-12-28', '2027-01-01'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], day = (d) => `${WD[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+  const working = (n) => { let d = D.today(); while (n) { d = D.addDays(d, 1); if (d.getDay() % 6 && !OFF.includes(D.iso(d))) n--; } return d; };
+  const NAMED = day(working(2)), ANSWER = day(working(10)), OUTSIDE = day(D.addDays(D.today(), 56));
+  const ABOUT = ['A visit or repair', 'A bill or payment', 'A missed or moved appointment', 'How somebody treated me', 'Something else'];
+  const WANT = { right: 'Put the work right', back: 'Money back', sorry: 'An apology and an explanation', other: 'Something else' };
+  const EX = { about: ABOUT[0], job: 'WB-3318', when: '2026-12-17', text: 'The engineer replaced the pump on 17 December and left. The boiler lost pressure again the same evening. I called three times and was told somebody would ring back. Nobody did, and we had no heating for four days.', want: ['right', 'back'], sum: '186.00', files: [['Invoice WB-3318.pdf', '84 KB'], ['Pressure gauge, 18 December.jpg', '2.1 MB']], name: 'Rosalind Achterberg', mail: 'rosalind@achterberg.example', added: [] };
+  let c = { about: '', job: '', when: '', text: '', want: [], sum: '', files: [], name: '', mail: '', added: [] };
+  const steps = (at) => `<ol class="way">${[
+    ['When you send it', at ? 'Today' : 'At once', 'You get a case number and a copy of what you wrote', 'Case number and copy sent', 'Your case number'],
+    ['', `By ${NAMED}`, 'Helen Marsh, who runs complaints, writes to say who looks into it. Never the person it is about', '', 'A named person takes it on'],
+    ['', `By ${ANSWER}`, 'You get our answer in writing: what we found and what we will do', '', 'Our answer in writing'],
+    ['', `After ${OUTSIDE}`, 'No answer, or not happy with it? The Home Services Ombudsman decides, free of charge. You can go there sooner once you have our answer', '', 'You can go to the ombudsman, free']
+  ].map(([, a, b, done, short], i) => `<li class="${at > i ? 'is-done' : at && at === i ? 'is-now' : ''}"${at && at === i ? ' aria-current="step"' : ''}><b>${a}</b><span>${at > i && done ? done : b}</span><small>${short}</small></li>`).join('')}</ol>`;
+  const err = (id) => `<p class="ui-error" id="${id}-e" hidden></p>`;
+  const say = (el, text) => { const p = $(`#${el.dataset.e || el.id}-e`); p.hidden = !text; p.innerHTML = text ? icon('alert', 'sm') + `<span>${h(text)}</span>` : ''; if (el.matches('input, textarea, select')) { if (text) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); } else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); } } return !text; };
+  const RULE = {
+    about: () => c.about ? '' : 'Choose what it is about',
+    text: () => c.text.trim().length >= 20 ? '' : c.text.trim() ? 'Add a little more, such as what happened first and what you did then' : 'Write what happened',
+    want: () => c.want.length ? '' : 'Choose at least one, so we know what would settle it',
+    sum: () => !c.want.includes('back') || !c.sum.trim() || /^\d[\d,]*(\.\d{1,2})?$/.test(c.sum.trim().replace(/^£/, '')) ? '' : 'Enter an amount, such as 186.00, or leave it empty',
+    name: () => c.name.trim() ? '' : 'Enter your name',
+    mail: () => /^\S+@[^\s.@]+(\.[^\s.@]+)+$/.test(c.mail.trim()) ? '' : 'Enter the whole address, such as name@company.example'
+  };
+  const head = (t, p) => `<div class="top"><h1 id="h1" tabindex="-1">${t}</h1><p>${p}</p></div>`;
+
+  function form() {
+    $('#page').innerHTML = `${head('Make a complaint', 'In writing, with a case number and an answer by a set day. Is your heating off now? Call <a class="ui-link" style="white-space:nowrap" href="tel:08081570199">0808 157 0199</a> first.')}
+    <div class="two is-form"><form class="cf" novalidate>
+      <section aria-labelledby="s1"><h2 id="s1">What happened</h2>
+        <div class="ui-field"><label class="ui-label" for="about">What is it about?</label><span class="ui-select"><select id="about"><option value="">Choose one</option>${ABOUT.map((a) => `<option${a === c.about ? ' selected' : ''}>${a}</option>`).join('')}</select></span>${err('about')}</div>
+        <div class="pair"><div class="ui-field"><label class="ui-label" for="job">Job or invoice number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="job" placeholder="WB-3318" value="${h(c.job)}"></div>
+        <div class="ui-field"><label class="ui-label" for="when">When <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="${c.when}" data-max="${D.iso(D.today())}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div>
+        <div class="ui-field"><label class="ui-label" for="text">Tell us in your own words</label><textarea class="ui-textarea" id="text" rows="6">${h(c.text)}</textarea><p class="ui-help">In the order it happened. Names and dates help.</p>${err('text')}</div></section>
+      <section aria-labelledby="s2"><fieldset class="ui-choices"><legend><h2 id="s2">What would put it right?</h2></legend>
+        ${Object.entries(WANT).map(([k, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-want="${k}"${c.want.includes(k) ? ' checked' : ''}><span>${t}</span></label>${k === 'back' ? `<div class="ui-field money" id="money"${c.want.includes('back') ? '' : ' hidden'}><label class="ui-label" for="sum">How much? <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" value="${h(c.sum)}"></div>${err('sum')}</div>` : ''}`).join('')}</fieldset><div id="want" data-e="want" tabindex="-1">${err('want')}</div></section>
+      <section aria-labelledby="s3"><h2 id="s3">Proof <span class="ui-label__hint">Optional</span></h2><label class="ui-drop ui-drop--sm">${icon('upload')}<b>Add photos, bills or letters</b><span>up to 20 MB each</span><input type="file" multiple aria-label="Choose files"></label><ul class="files" id="files"></ul></section>
+      <section aria-labelledby="s4"><h2 id="s4">Where we send the answer</h2><div class="pair"><div class="ui-field"><label class="ui-label" for="name">Your name</label><input class="ui-input" id="name" autocomplete="name" value="${h(c.name)}">${err('name')}</div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="${h(c.mail)}">${err('mail')}</div></div></section>
+      <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">Send complaint</button><p class="fine">You get your case number straight away. Complaining never changes your care plan or your place in the queue for a repair.</p></div></form>
+      <aside class="next" aria-labelledby="nx"><h2 id="nx">What happens next</h2>${steps(0)}<p class="fine">Prefer paper? Complaints, Whitethorn Boiler Care, Unit 4, Kiln Road, Kelderby WT1 4QP. The same days count from when it arrives.</p></aside></div>`;
+    const f = $('form'); files();
+    for (const k of ['about', 'job', 'text', 'sum', 'name', 'mail']) { const el = $('#' + k); const get = () => { c[k] = el.value; }; el.addEventListener('input', () => { get(); if (el.hasAttribute('aria-invalid') && !RULE[k]()) say(el, ''); }); if (RULE[k]) el.addEventListener('change', () => { get(); if (el.value.trim()) say(el, RULE[k]()); }); }
+    f.addEventListener('ui:change', (e) => { if (e.target.closest('[data-ui-date]')) c.when = e.detail.value || ''; });
+    f.addEventListener('ui:files', (e) => { for (const x of e.detail.files) c.files.push([x.name, x.size > 1e6 ? (x.size / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(x.size / 1e3)) + ' KB']); files(); ui.say(`${c.files.length} files added`); });
+    $$('[data-want]').forEach((b) => b.addEventListener('change', () => { c.want = $$('[data-want]').filter((x) => x.checked).map((x) => x.dataset.want); $('#money').hidden = !c.want.includes('back'); if (c.want.length) say($('#want'), ''); }));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const b = $('[type=submit]', f); if (b.getAttribute('aria-busy')) return;
+      const bad = Object.keys(RULE).filter((k) => !say($('#' + k), RULE[k]())); if (bad.length) { (bad[0] === 'want' ? $('[data-want]') : $('#' + bad[0])).focus(); return; }
+      if (f.querySelector('#when').getAttribute('aria-invalid')) return $('#when').focus();
+      b.setAttribute('aria-busy', 'true'); setTimeout(() => sent(true), 700);
+    });
+  }
+  function files() { $('#files').innerHTML = c.files.map(([n, s], i) => `<li>${icon('paperclip', 'sm')}<span>${h(n)}</span><span class="fine">${s}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-rm="${i}" aria-label="Remove ${h(n)}">${icon('x', 'sm')}</button></li>`).join(''); $$('[data-rm]').forEach((b) => { b.onclick = () => { const i = +b.dataset.rm, was = c.files.splice(i, 1)[0]; files(); ($$('[data-rm]')[i] || $('.ui-drop input')).focus(); ui.toast(`${was[0]} removed`, { action: 'Undo', onAction() { c.files.splice(i, 0, was); if ($('#files')) files(); } }); }; }); }
+
+  const copy = () => `<section class="copy" aria-labelledby="cp"><h2 id="cp">What you sent</h2><dl class="ui-dl ui-dl--rows"><div><dt>About</dt><dd>${h(c.about)}${c.job ? `, ${h(c.job)}` : ''}${c.when ? `, ${day(D.fromIso(c.when))}` : ''}</dd></div><div><dt>What happened</dt><dd>${h(c.text)}</dd></div><div><dt>To put it right</dt><dd>${c.want.map((w) => WANT[w] + (w === 'back' && c.sum ? `, £${h(c.sum.replace(/^£/, ''))}` : '')).join('\n')}</dd></div><div><dt>Proof</dt><dd>${c.files.length ? c.files.map((x) => h(x[0])).join('\n') : 'Nothing added'}</dd></div></dl></section>`;
+  function sent(focus) {
+    $('#page').innerHTML = `${head('We have your complaint', `A copy is on its way to ${h(c.mail)}. It holds a link back to this page.`)}<div class="two is-case"><div class="case">
+      <div><p class="fine">Your case number</p><p class="no">WC-4471</p><p class="ui-strong" style="margin-top:4px">Our answer comes by ${ANSWER}</p><div class="acts" style="margin-top:16px"><button class="ui-btn" type="button" data-ui-copy="WC-4471">Copy number</button><button class="ui-btn" type="button" onclick="print()">${icon('printer')}Print or save</button></div></div>
+      ${copy()}<section class="add" id="more"><h2>Forgot something?</h2><ul class="added" id="added" style="width:100%"></ul><div class="ui-field"><label class="ui-label" for="plus">Add to this case</label><textarea class="ui-textarea" id="plus" rows="3"></textarea>${err('plus')}</div><button class="ui-btn" type="button" id="plusgo">Add it</button><p class="fine">What you already sent stays as it is, so both sides have the same text.</p></section></div>
+      <aside class="next" aria-labelledby="nx"><h2 id="nx">What happens next</h2>${steps(1)}</aside></div>`;
+    const list = () => { $('#added').innerHTML = c.added.map((x) => `<li>${h(x)}<br><span class="fine">Added today</span></li>`).join(''); }; list();
+    $('#plusgo').onclick = () => { const t = $('#plus'); if (!say(t, t.value.trim() ? '' : 'Write what you want to add')) return t.focus(); c.added.push(t.value.trim()); t.value = ''; list(); ui.toast('Added to WC-4471'); };
+    if (focus) { scrollTo(0, 0); $('#h1').focus({ preventScroll: true }); }
+  }
+  function answered(settled) {
+    $('#page').innerHTML = `${head(settled ? 'Settled' : 'Our answer', 'Case WC-4471, sent on Mon 28 December.')}<div class="two is-case"><div class="case">
+      <section class="ans" aria-label="Answer"><p><b class="ui-strong">You were right.</b> The pump was fitted without the new seal, and nobody returned your calls.</p><ul class="ui-stack ui-stack--sm"><li><b class="ui-strong">The work:</b> a senior engineer comes on Thu 14 January, 8 am to 10 am, free of charge</li><li><b class="ui-strong">The money:</b> £186.00 back to the card ending 2208, within 5 days</li><li><b class="ui-strong">The calls:</b> missed callbacks now go to a team leader within the hour</li></ul><p class="fine">Helen Marsh, complaints, Mon 11 January</p></section>
+      ${settled ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">You accepted this answer</p><p>If the visit or the refund does not come, open the case again until 11 July.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Open again</button></div>`
+        : `<section><h2>Does this settle it?</h2><p class="ui-muted" style="margin:4px 0 14px">No rush. If you say nothing, the case stays open until 11 July.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="yes">Yes, that settles it</button><button class="ui-btn" type="button" id="no" aria-expanded="false" aria-controls="un">No, it does not</button></div><div id="un" hidden style="margin-top:20px"><dl class="ui-dl ui-dl--rows"><div><dt>Second look</dt><dd>Our director, Owen Pryce, reads the whole case and answers by Mon 25 January.</dd><dd><button class="ui-btn ui-btn--sm" type="button" id="second">Ask for it</button></dd></div><div><dt>Ombudsman</dt><dd>Home Services Ombudsman, free, up to 6 months from this answer. Give them WC-4471.</dd><dd><a class="ui-btn ui-btn--sm" href="#x">Their website</a></dd></div></dl></div></section>`}${copy()}</div>
+      <aside class="next" aria-labelledby="nx"><h2 id="nx">Your case so far</h2><ol class="way"><li class="is-done"><b>Mon 28 December</b><span>You sent it</span></li><li class="is-done"><b>Tue 29 December</b><span>Helen Marsh took it on</span></li><li class="is-done"><b>Tue 5 January</b><span>She spoke to the engineer and heard the calls</span></li><li class="${settled ? 'is-done' : 'is-now'}"><b>Mon 11 January</b><span>Our answer, one day early</span></li>${settled ? '<li class="is-now"><b>Settled</b><span>You accepted the answer</span></li>' : ''}</ol></aside></div>`;
+    if (settled) $('#again').onclick = () => { answered(); $('#h1').focus(); };
+    else { $('#yes').onclick = () => { answered(true); scrollTo(0, 0); $('#h1').focus({ preventScroll: true }); }; $('#no').onclick = (e) => { const u = $('#un'); u.hidden = !u.hidden; e.currentTarget.setAttribute('aria-expanded', String(!u.hidden)); }; $('#second').onclick = (e) => { const b = e.currentTarget; b.textContent = 'Asked'; b.setAttribute('aria-disabled', 'true'); b.classList.add('ui-btn--done'); b.onclick = null; ui.toast('Owen Pryce answers by Mon 25 January'); }; }
+  }
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"], a[href^="tel:"]'); if (a) { e.preventDefault(); if (a.href.startsWith('tel:')) ui.toast('Your phone now calls 0808 157 0199'); } });
+  const S = ui.state; if (['filled', 'sent', 'answered'].includes(S)) c = structuredClone(EX);
+  if (S === 'sent') sent(); else if (S === 'answered') answered(); else form();
+  if (S === 'errors') { c.want = []; $('#mail').value = c.mail = 'rosalind@achterberg'; $('form').requestSubmit(); }
+}
+</script>
+</body>
+</html>

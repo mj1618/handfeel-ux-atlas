@@ -3,7 +3,7 @@
   "name": "Number, money and slider fields",
   "section": "inputs",
   "job": "Let someone enter a number, an amount of money or a range.",
-  "summary": "Number and money inputs, steppers, tally counters, sliders, preset amounts, percent splits, measures, ranges.",
+  "summary": "Number and money inputs, steppers, tally counters, sliders, preset amounts, percent splits, measures, pay, ranges.",
   "usefulness": 88,
   "aka": [
     "stepper",
@@ -60,7 +60,15 @@
     "fixed length range",
     "time window slider",
     "sliding window",
-    "move the whole range"
+    "move the whole range",
+    "salary field",
+    "salary input",
+    "pay rate",
+    "pay range field",
+    "wage input",
+    "hourly rate",
+    "per hour or per year",
+    "salary range"
   ],
   "tags": [
     "number",
@@ -71,7 +79,9 @@
     "percent",
     "range",
     "guests",
-    "passengers"
+    "passengers",
+    "salary",
+    "pay rate"
   ],
   "decide": [
     {
@@ -143,6 +153,11 @@
       "if": "A stretch of a known length has to find its place, such as two hours in a day",
       "use": "drag-the-whole-span",
       "because": "One drag moves both ends together, and the length stays as it was"
+    },
+    {
+      "if": "It is pay: a wage, a salary or a range in a job post",
+      "use": "pay-with-its-period",
+      "because": "A sum says nothing without its period. Here it stands in the same box, and an hourly rate typed as a yearly one is noticed."
     }
   ],
   "compare": {
@@ -266,6 +281,14 @@
         "Yes, while dragging",
         "Good, wide block to grab",
         "Medium: three handles, edges"
+      ],
+      "pay-with-its-period": [
+        "Yes, with its period",
+        "Yes",
+        "No, amounts are typed",
+        "The same pay in other periods",
+        "Box, period menu inside",
+        "Medium: conversion and limits"
       ]
     }
   },
@@ -319,7 +342,8 @@
     "product-pages",
     "bills-expenses",
     "booking-screen",
-    "event-pages"
+    "event-pages",
+    "job-posting"
   ],
   "goesWith": [
     "text-fields",
@@ -580,6 +604,30 @@
       "publisher": "Quasar",
       "howUsed": "A range that can be moved as a whole, with or without ends that can be moved alone, and with steps.",
       "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Job board salary optimization",
+      "url": "https://help.datapeople.io/article/220-job-board-salary-optimization",
+      "publisher": "Datapeople",
+      "howUsed": "Why a range must not mix hourly and yearly amounts, and which period words are understood",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Pay transparency for ASE and student hourly positions",
+      "url": "https://hr.uw.edu/studentemployment/resources-for-managers/pay-transparency-for-ase-and-student-hourly-positions/",
+      "publisher": "University of Washington",
+      "howUsed": "A pay range has a lowest and a highest amount; open-ended ranges are not allowed",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Job posting structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting",
+      "publisher": "Google Search Central",
+      "howUsed": "Base salary is stored as a value or a range together with its unit, such as HOUR",
+      "accessed": "2026-12-28",
       "verified": true
     }
   ],
@@ -2182,6 +2230,113 @@
       "width": "small",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "pay-with-its-period",
+      "name": "Pay with its period",
+      "usefulness": 50,
+      "idea": "Pay or a pay range, with per hour, week or year chosen in the same box and converted.",
+      "origin": "sourced",
+      "width": "container",
+      "apps": [
+        "hr",
+        "accounting",
+        "any"
+      ],
+      "height": 520,
+      "bestFor": "Job posts, contracts, pay runs and rate cards, where pay is given by the hour, week, month or year",
+      "avoidWhen": "Everybody is paid the same way: then a money field with “per year” in its label is enough",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to ask “per what?”",
+          "Notices an hourly rate typed as a salary",
+          "People compare it with what they earn now"
+        ],
+        "costs": [
+          "Needs hours a week to convert",
+          "The limits for “far more than usual” must be kept up",
+          "Rounded amounts when converted back"
+        ]
+      },
+      "seenIn": [
+        "Google Search Central (salary and unit in job posting data)",
+        "University of Washington (lowest and highest amount)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Label, then one box: currency sign, amount, thin line, period menu",
+          "Range: two amounts with “to” between them, and one period for both",
+          "Line below: “Shown as $42.50 an hour.”",
+          "The same pay per hour, day, week, month and year, at a number of hours that can be changed"
+        ],
+        "flow": [
+          "Type the amount",
+          "Leave the period, or choose another",
+          "Read the line below, as others will see it"
+        ],
+        "behaviour": [
+          "A typed period counts: “85k a year” sets both",
+          "Choosing another period converts the amount. “I meant …” keeps the number and changes only its period",
+          "An hourly rate under $12 or over $400 is questioned, never blocked",
+          "Hours a week change the table, not the amount that was typed",
+          "Lowest above highest: one press swaps them",
+          "Months are a year divided by 12, weeks a year divided by 52"
+        ],
+        "states": [
+          "One amount and a range (default)",
+          "Period changed, with the way back (?state=period-changed)",
+          "Unlikely for this period (?state=wrong-period)",
+          "Part-time hours (?state=part-time)",
+          "Range the wrong way round (?state=range-problems)",
+          "Empty (?state=empty)"
+        ],
+        "keyboard": [
+          "Tab: amount, second amount, period, hours",
+          "Enter: reads and formats the amount",
+          "Escape: puts the last amount back",
+          "Arrow keys or a first letter: change the period"
+        ],
+        "phone": "Both amounts and the period stay in one box over the full width. A number pad with a decimal sign opens; the period is the system’s own list.",
+        "a11y": [
+          "The two amounts of a range are a named group",
+          "The period menu has a name of its own: “Paid per”",
+          "The question about an unlikely amount is tied to the field and announced"
+        ],
+        "copy": [
+          "“an hour”, “a year”: words, not “p.h.” or “p.a.”",
+          "“$85,000 an hour is far more than usual.” then “I meant a year”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Amount with the number pad, period in the system’s list"
+        },
+        {
+          "formFactor": "spreadsheet",
+          "ref": "",
+          "how": "Two columns: amount and period, never one column of text"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Forty-two fifty an hour.” It repeats the amount and the period"
+        }
+      ],
+      "alternatives": [
+        "number-fields/measure-with-its-unit",
+        "number-fields/typed-money",
+        "job-posting/job-post-form"
+      ],
+      "states": [
+        "default",
+        "period-changed",
+        "wrong-period",
+        "part-time",
+        "range-problems",
+        "empty"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first version of a page, for people who stop at an empty one. Followed by one of the other editors.

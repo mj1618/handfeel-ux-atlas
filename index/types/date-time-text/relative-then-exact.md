@@ -3,7 +3,7 @@
 
 New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that hold new and old things: comments, files, orders, history

@@ -3,7 +3,7 @@
 
 All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites of about 5 to 100 pages where people decide which pages exist, where they stand in the menu and what is online.

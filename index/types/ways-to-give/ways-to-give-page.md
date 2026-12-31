@@ -3,7 +3,7 @@
 
 Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Organisations that live from helpers and goods as much as from money.
@@ -78,6 +78,6 @@ The five ways become a list with lines between them. Each part is one column. Da
 - [Donation form with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
 - [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md): See whether a firm does what you need, what it involves and how to start.
 - [Section landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
+- Alternative to [Petition page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/sign-a-petition.md): The demand beside a short form: how many have signed, sign, confirm by email, pass it on.
 - Alternative to [Three doors: need, give, help out](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/three-doors-need-give-help.md) in Charity websites: Three big pictures ask what brings you here. Each opens a short page for that person.
 - Alternative to [Sponsors by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-by-level.md) in Partner, sponsor and referral pages: Sponsor logos in rows by level: the more a firm gave, the larger its logo.
-- Alternative to [Local group page](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/local-group-page.md) in Charity websites: What is on in your suburb this week: food for you, hands needed, and who runs it.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures not final, with what is missing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; } [hidden] { display: none !important; }
+  .wrap { max-width: 840px; margin-inline: auto; padding: 32px 32px 40px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 16px; } .big b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big .ui-badge { translate: 0 -6px; } .big p { flex-basis: 100%; color: var(--text-muted); }
+  .why { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); align-items: start; } .why > svg { margin-top: 1px; color: var(--warn); } .why.is-ok > svg { color: var(--good); } .why b { font-weight: var(--fw-strong); } .why .ui-btn { align-self: center; } .why ul { padding: 0; list-style: none; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 24px 0 8px; } .bar h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; height: 150px; align-items: end; border-bottom: 1px solid var(--line-press); } .ch > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-variant-numeric: tabular-nums; } .ch span { font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .ch i { display: block; width: min(100%, 96px); background: var(--c1); border-radius: 4px 4px 0 0; } .ch i.gap { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 34%, var(--surface)) 0 2px, transparent 2px 7px); border: 1.5px dashed var(--c1); border-bottom: 0; box-sizing: border-box; } .ch i.gap + i { border-radius: 0; }
+  .wk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; padding-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-align: center; } .key { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key i { flex: none; width: 20px; height: 12px; border: 1.5px dashed var(--c1); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 34%, var(--surface)) 0 2px, transparent 2px 7px); box-sizing: border-box; }
+  .ct { width: 100%; border-collapse: collapse; margin-top: 20px; font-variant-numeric: tabular-nums; } .ct :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .ct thead th { color: var(--text-muted); font-size: var(--fs-13); padding-block: 6px; } .ct :is(th, td) + :is(th, td) { padding-left: 16px; } .ct .n { text-align: right; white-space: nowrap; } .ct tbody th { font-weight: var(--fw-medium); } .ct small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ct tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .st { display: inline-flex; gap: 6px; align-items: flex-start; } .st svg { flex: none; margin-top: 2px; color: var(--warn); }
+  .part { margin-top: 24px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .part p { flex: 1 1 260px; } .part h2 { font-size: var(--fs-14); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .head h1 { flex-basis: 100%; } .big b { font-size: 34px; line-height: 42px; } .why { grid-template-columns: 20px minmax(0, 1fr); } .why .ui-btn { grid-column: 2; justify-self: start; } .ch, .wk { gap: 0 8px; } .ch span { white-space: normal; text-align: center; } .ct .o { display: none; } .bar .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Delivery costs, December 2026</h1><button class="ui-btn" id="down"><i data-ui-icon="download"></i>Download</button></div>
+  <div class="big"><b id="sum"></b><span id="mark"></span><p id="cmp"></p></div>
+  <div id="why"></div>
+  <section class="part" id="map"></section>
+  <div class="bar"><h2>By week</h2><label class="ui-choice" id="onlyl"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Only complete weeks</span></label></div>
+  <div class="ch" id="ch" role="img"></div><div class="wk" id="wk" aria-hidden="true"></div><p class="key" id="key"><i></i><span>Still missing, estimated from the parcels sent</span></p>
+  <table class="ct"><thead><tr><th scope="col">Carrier</th><th scope="col">Figures</th><th scope="col" class="n o">Parcels</th><th scope="col" class="n">Cost</th></tr></thead><tbody id="rows"></tbody><tfoot id="tot"></tfoot></table>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), W = ['1 to 7 Dec', '8 to 14 Dec', '15 to 21 Dec', '22 to 28 Dec'], money = (n) => '$' + Math.round(n).toLocaleString('en');
+/* cost for each week; what a carrier has not billed yet is an estimate from the parcels that left */
+const BASE = [['Greenline Couriers', [1840, 2010, 2260, 1190], [193, 211, 238, 125]], ['Kestrel Logistics', [1310, 1420, 1530, 880], [130, 141, 151, 87]], ['Harbour Freight Post', [960, 1040, 1180, 640], [107, 116, 131, 71]], ['Overnight Direct', [420, 380, 610, 350], [24, 22, 35, 20]]];
+const HOLE = { default: { 2: { from: 2, est: [1180, 640], say: 'Bill for 15 to 28 December is missing', due: 'due 4 January' } } };
+HOLE['several-missing'] = { ...HOLE.default, 1: { from: 3, est: [880], say: 'Bill for 22 to 28 December is missing', due: 'due 5 January' }, 3: { from: 0, est: [420, 380, 610, 350], say: 'No connection since 1 December', due: '', broken: true } };
+const NOV = [4310, 4720, 5150, 2890]; // the same weeks of November
+let mode = 'default', only = false, tell = false, late = false;
+const holes = () => mode === 'final' ? {} : HOLE[mode] || HOLE.default, firstHole = () => Math.min(4, ...Object.values(holes()).map((h) => h.from)), bare = (i, w) => { const h = holes()[i]; return !!h && w >= h.from; };
+function draw() {
+  BASE[2][1] = mode === 'final' ? [960, 1040, 1200, 650] : [960, 1040, 1180, 640]; // the bill was $30 higher than the estimate
+  const H = holes(), n = Object.keys(H).length, cut = only ? firstHole() : 4, weeks = [0, 1, 2, 3].map((w) => { let have = 0, gone = 0; BASE.forEach((c, i) => { bare(i, w) ? gone += c[1][w] : have += c[1][w]; }); return { have, gone }; }), shown = weeks.slice(0, cut), sum = shown.reduce((a, w) => a + w.have, 0), gone = shown.reduce((a, w) => a + w.gone, 0), open = gone > 0;
+  const nothing = mode === 'nothing-yet', last = cut < 4 ? W[cut - 1].split(' to ')[1] : '28 Dec', nov = NOV.slice(0, cut).reduce((a, b) => a + b, 0);
+  $('#sum').textContent = nothing ? 'No figures yet' : money(sum); $('#mark').innerHTML = nothing ? '' : open ? '<span class="ui-badge ui-badge--warn">Not final</span>' : only ? `<span class="ui-badge">Complete to ${last}</span>` : mode === 'final' ? '<span class="ui-badge">Final</span>' : '';
+  const d = sum - nov, p = Math.round(Math.abs(d) / nov * 100);
+  $('#cmp').textContent = nothing ? 'The first bills for January arrive on 8 January.' : open ? `About ${money(Math.round((sum + gone) / 100) * 100)} when everything is in. Not compared with November until then.` : `${money(Math.abs(d))} (${p}%) ${d > 0 ? 'more' : 'less'} than in the same ${cut === 4 ? 'four' : cut === 2 ? 'two' : cut} weeks of November`;
+  const names = Object.keys(H).map((i) => BASE[i][0]), say = n === 1 ? `<b>${names[0]} has not billed 15 to 28 December.</b>` : `<b>${n} of 4 carriers are not complete.</b>`, miss = Object.entries(H).reduce((a, [i, h]) => a + BASE[i][2].slice(h.from).reduce((x, y) => x + y, 0), 0);
+  $('#why').hidden = nothing || only; $('#why').className = 'why' + (mode === 'final' ? ' is-ok' : '');
+  $('#why').innerHTML = mode === 'final' ? `${ui.icon('check-circle')}<div><b>Final since 4 January.</b> The first version of 28 December showed ${money(16200)}. The bill of Harbour Freight Post added $1,850, $30 more than estimated.</div>` : `${ui.icon('alert')}<div><p>${say} The total leaves out ${miss} parcels, about ${money(gone)}. ${n === 1 ? 'Final on 4 January.' : 'No final date while Overnight Direct is not connected.'}</p></div><button class="ui-btn ui-btn--sm${tell ? ' ui-btn--done' : ''}" id="tell">${tell ? ui.icon('check', 'sm') + 'We will tell you' : n === 1 ? 'Tell me when final' : 'Connect again'}</button>`;
+  if ($('#tell')) $('#tell').onclick = () => { if (n > 1) { mode = 'default'; draw(); ui.toast('Overnight Direct is connected again. $1,760 added.'); $('#tell').focus(); return; } tell = !tell; draw(); $('#tell').focus(); ui.say(tell ? 'You get a message when the figures are final' : 'No message'); };
+  const top = Math.max(...weeks.map((w) => w.have + w.gone)); $('.bar').hidden = $('#ch').hidden = $('#wk').hidden = nothing; $('#key').hidden = !open || nothing; $('#down').hidden = nothing; $('h1').textContent = `Delivery costs, ${nothing ? 'January 2027' : 'December 2026'}`; $('#onlyl').hidden = mode === 'final' || firstHole() === 0;
+  $('#ch').innerHTML = weeks.map((w, k) => k >= cut ? '<div><span class="ui-muted">Left out</span></div>' : `<div><span>${w.gone ? `${money(w.have)} so far` : money(w.have)}</span>${w.gone ? `<i class="gap" style="height:${w.gone / top * 118}px"></i>` : ''}<i style="height:${w.have / top * 118}px"></i></div>`).join('');
+  $('#ch').setAttribute('aria-label', weeks.slice(0, cut).map((w, k) => `${W[k]}: ${money(w.have)}${w.gone ? `, not final, about ${money(w.gone)} missing` : ''}`).join('. ')); $('#wk').innerHTML = W.map((w) => `<span>${w}</span>`).join('');
+  $('.ct').hidden = nothing; $('#rows').innerHTML = BASE.map(([name, c, q], i) => { const h = H[i], use = c.slice(0, cut).filter((_, w) => !bare(i, w)), cost = use.reduce((a, b) => a + b, 0), num = q.slice(0, cut).reduce((a, b) => a + b, 0), gap = h && cut > h.from; return `<tr><th scope="row">${name}</th><td>${gap ? `<span class="st">${ui.icon('alert', 'sm')}<span>${h.say}${h.due ? `<small>${h.due[0].toUpperCase() + h.due.slice(1)}</small>` : ''}</span></span>` : 'Complete'}</td><td class="n o">${num.toLocaleString('en')}</td><td class="n">${gap && !use.length ? 'No figure' : money(cost)}${gap && use.length ? '<small>so far</small>' : ''}</td></tr>`; }).join('');
+  $('#tot').innerHTML = `<tr><th scope="row">Total${open ? ' so far' : ''}</th><td></td><td class="n o">${BASE.reduce((a, c) => a + c[2].slice(0, cut).reduce((x, y) => x + y, 0), 0).toLocaleString('en')}</td><td class="n">${money(sum)}</td></tr>`;
+  /* a part of the page that is down does not take the rest with it */
+  $('#map').hidden = !late; $('#map').innerHTML = late ? `<div style="flex:1 1 260px"><h2>Late parcels</h2><p>We cannot reach the tracking service since 2:10 pm. The costs do not need it.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button>` : '';
+  if ($('#again')) $('#again').onclick = () => { const b = $('#again'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { late = false; draw(); $('#down').focus(); ui.toast('Tracking is back. 3 parcels are late.'); }, 900); };
+}
+$('#only').onchange = (e) => { only = e.target.checked; draw(); ui.say(only ? 'Complete weeks only' : 'All weeks, not final'); };
+$('#down').onclick = () => ui.toast(mode === 'final' || only ? 'delivery-costs-december.csv saved' : 'delivery-costs-december-not-final.csv saved. The open rows are marked in it.');
+document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'several-missing' || s === 'final' || s === 'nothing-yet' ? s : 'default'; only = s === 'complete-weeks'; late = s === 'one-part-down'; $('#only').checked = only; draw(); });
+</script>
+</body>
+</html>

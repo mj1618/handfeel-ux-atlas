@@ -3,7 +3,7 @@
 
 A picture or initials, the name beside it, and one detail under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, authors, senders and contacts in tables, lists, details and page headers

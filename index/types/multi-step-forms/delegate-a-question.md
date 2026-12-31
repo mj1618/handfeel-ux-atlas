@@ -3,7 +3,7 @@
 
 Ask somebody else for one answer. They reply from a link, and it lands in your form.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Applications, onboarding and questionnaires that one person fills in, where one or two answers sit with an accountant, partner or colleague.
@@ -98,6 +98,7 @@ The left column becomes one line under the header: “Part 3 of 6 Payments”, �
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [Each person fills a part](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/each-fills-a-part.md): Every part has a person. Each fills in and confirms their own, and it is sent when all have.
 - Alternative to [A link for each traveller](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/link-for-each-traveller.md) in Traveller details and places: Everybody fills in their own passport by link. You see who is done, but not their numbers.
 
 ## Tested by agents, not by people

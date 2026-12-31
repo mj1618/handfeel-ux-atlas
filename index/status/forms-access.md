@@ -156,20 +156,20 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Skip the introduction `skip-onboarding` | component | 36 | built | `coming-back` | 2 of 3 | Let people pass the first steps and find them again later |
 | Where to find a number `where-to-find-a-number` | component | 36 | built | `field-helpers` | 1 of 3 | Shows where on a letter or card a number is printed |
 | Decision table `rule-table` | component | 35 | reviewed | `rule-builders` | 1 of 2 | Conditions and results as rows |
-| Card scanner `card-scanner` | component | 34 | mapped |  | 0 of 0 | Read a payment card with the camera |
-| Reason for a change `change-reason` | component | 34 | mapped |  | 1 of 3 | Ask why before a sensitive change is saved |
+| Card scanner `card-scanner` | component | 34 | built | `payment-fields` | 1 of 1 | Read a payment card with the camera |
+| Reason for a change `change-reason` | component | 34 | built | `saving-changes` | 2 of 4 | Ask why before a sensitive change is saved |
 | Embedded calculator `embedded-calculator` | component | 34 | reviewed | `checkers-calculators` | 1 of 1 | Sums on the reader's own figures inside a page |
 | Form closed or full `form-closed` | page | 34 | built | `closed-or-not-eligible-pages` | 4 of 4 | Say that a form takes no more answers, and what to do instead |
 | Other ways than the online form `offer-another-route` | flow | 34 | built | `rebooking` | 2 of 3 | Offer phone, post, paper or in person to those who cannot use a form |
 | Parental consent `parental-consent` | flow | 34 | mapped |  | 0 of 6 | Let a child ask, and a parent prove who they are and agree |
 | Pause motion `pause-motion` | component | 34 | built | `single-job-buttons` | 1 of 1 | Stops moving things |
 | Restore a closed account `reactivate-account` | flow | 34 | built | `coming-back` | 3 of 4 | Come back after closing or pausing an account |
-| Form filled by several people `second-signer` | flow | 34 | mapped |  | 1 of 3 | Each person fills and confirms a part of one form |
+| Form filled by several people `second-signer` | flow | 34 | reviewed | `multi-step-forms` | 2 of 4 | Each person fills and confirms a part of one form |
 | Choose or change a PIN `set-pin` | flow | 34 | built | `id-number-fields` | 1 of 4 | Set a short code for a device, card or till, and repeat it once |
 | You are all set `setup-finished` | section | 34 | built | `result-messages` | 2 of 4 | Close the set-up with a clear first thing to do |
 | Touch gestures `touch-gestures` | component | 34 | mapped, brief ready |  | 0 of 0 | Finger moves as input |
 | Tell us about a change `update-details-everywhere` | flow | 34 | built | `account-changes` | 1 of 1 | Change a detail once for several bodies |
-| Complaint form `complaint-form` | flow | 33 | mapped |  | 1 of 3 | Send a formal complaint and get a number and a date |
+| Complaint form `complaint-form` | flow | 33 | reviewed | `contact-pages` `form-layouts` | 2 of 3 | Send a formal complaint and get a number and a date |
 | Join with a code `join-with-code` | flow | 33 | built | `polls` | 2 of 4 | Type a short code or scan to get into a room, class or game |
 | Survey question step `survey-question-step` | screen | 33 | built | `multi-step-forms` | 0 of 0 | One question or test per screen |
 | Client onboarding portal `client-onboarding` | flow | 32 | reviewed | `setup-checklists` `client-portal-pages` | 2 of 2 | Bring a new client through papers, signature, payment and first meeting |

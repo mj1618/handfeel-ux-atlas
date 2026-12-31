@@ -3,7 +3,7 @@
 
 Wide on a computer, close-up on a phone, so the main thing stays large.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banners, heroes and wide article photos with one main thing in them

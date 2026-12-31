@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New version with a way back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .phase { border-bottom: 1px solid var(--line); background: var(--surface); } .phase__in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; padding: 8px 32px; } .phase p { flex: 1 1 320px; margin: 0; text-wrap: pretty; } .phase__acts { display: flex; flex-wrap: wrap; gap: 8px; } .phase:focus { outline: 0; }
+  .phase.is-soon { background: color-mix(in oklab, var(--warn) 7%, var(--surface)); border-color: color-mix(in oklab, var(--warn) 28%, var(--surface)); }
+  body { margin: 0; background: var(--surface); }
+  .app { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+  .app__name { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; } .app .ui-tabs { align-self: stretch; margin: 0 0 -1px; box-shadow: none; border: 0; } .app .ui-tab { height: 100%; }
+  main { padding: 24px 32px 48px; } main h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } main h1:focus { outline: 0; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 110px 84px; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); } .rows .n { text-align: right; }
+  .oldpage h1 { font-size: var(--fs-20); } .oldpage .ui-table { border: 1px solid var(--line-press); } .oldpage .ui-table th, .oldpage .ui-table td { border-right: 1px solid var(--line); white-space: nowrap; }
+  #talk .ui-dialog__body { display: grid; gap: var(--sp-5); } .rate { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  @media (max-width: 640px) {
+    .phase__in { padding: 12px 16px; gap: 10px; } .phase p { flex-basis: 100%; } .phase__acts { width: 100%; } .phase__acts .ui-btn { flex: 1 1 auto; min-height: 44px; }
+    .app { gap: 12px; padding: 0 16px; } .app__name span:last-child { display: none; } main { padding: 20px 16px 48px; } main h1 { font-size: 22px; }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .rows .s { grid-row: 2; font-size: var(--fs-13); } .rows .b { grid-column: 2; grid-row: 2; text-align: right; } .rows .n { grid-column: 2; grid-row: 1; } .rate { display: grid; } .rate .ui-choice { min-height: 44px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<header class="app"><span class="app__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northlight Supplies</span></span>
+  <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#invoices" data-page="Invoices">Invoices</a><a class="ui-tab" href="#customers" data-page="Customers">Customers</a><a class="ui-tab" href="#products" data-page="Products">Products</a></nav></header>
+<section class="phase" id="phase" tabindex="-1" aria-label="About this version"></section>
+<main id="main"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="talk" aria-labelledby="talk-t"><form method="dialog" id="talkform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="talk-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><fieldset class="ui-choices" id="how"><legend>How do you find the new version?</legend><div class="rate"><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="Better" autofocus><span>Better</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="The same"><span>About the same</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="Worse"><span>Worse</span></label></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="say" id="say-l"></label><textarea class="ui-textarea" id="say" rows="4" aria-describedby="say-h say-e"></textarea><p class="ui-help" id="say-h">We see which page you are on. Leave out names of customers.</p><p class="ui-error" id="say-e" hidden><i data-ui-icon="alert sm"></i><span>Choose an answer or write a few words</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send feedback</button></div></form></dialog>
+<script>
+  /* Northlight Supplies, invoices. The same page as in every option of this type. */
+  const $ = (id) => document.getElementById(id), state = ui.state, soon = state === 'last-week';
+  const INV = [['INV-2046', 'Harbour Bakery', 'due 27 January', 'Draft', 1377.6], ['INV-2045', 'Lakeside Property Management and Maintenance Services', 'due 27 January', 'Draft', 4290], ['INV-2044', 'Okafor and Daughters', 'due 25 January', 'Sent', 318.4], ['INV-2043', 'Bellbird Primary School', 'due 13 January', 'Sent', 2850], ['INV-2042', 'Priya Raghunathan', 'due 9 January', 'Paid', 412.5]];
+  let ver = state === 'old-version' || soon ? 'old' : state === 'no-old-version' ? 'only' : 'new', page = 'Invoices', sent = false;
+  const SAY = {
+    new: () => [`<span class="ui-badge ui-badge--accent">New</span> <b>This is the new Northlight.</b> ${sent ? 'Thank you, your feedback has arrived.' : 'We are still working on it. The old version stays until 1 March.'}`, [['talk', sent ? 'Say more' : 'Give feedback'], ['old', 'Go back to the old version']]],
+    old: () => [soon ? '<b>This version closes on Friday 1 January.</b> Your invoices and settings are already in the new one.' : '<b>You are using the old version.</b> It stays until 1 March. Everything you do here is in the new one too.', [['new', 'Try the new version', soon], ['why', 'Say what was missing']]],
+    only: () => [`<span class="ui-badge ui-badge--accent">Beta</span> <b>This is a new service.</b> ${sent ? 'Thank you, your feedback has arrived.' : 'Some parts may still change. Your feedback helps us improve it.'}`, [['talk', sent ? 'Say more' : 'Give feedback']]] };
+  function line() { const [t, a] = SAY[ver](); $('phase').className = `phase${soon && ver === 'old' ? ' is-soon' : ''}`; $('phase').innerHTML = `<div class="phase__in"><p>${t}</p><div class="phase__acts">${a.map(([d, w, main]) => `<button class="ui-btn ui-btn--sm${main ? ' ui-btn--primary' : ''}" type="button" data-do="${d}">${w}</button>`).join('')}</div></div>`; }
+  function body() {
+    const old = ver === 'old', m = $('main'); m.className = old ? 'oldpage' : '';
+    if (page !== 'Invoices') m.innerHTML = `<h1 id="h" tabindex="-1">${page}</h1><p class="ui-muted">The line above is on this page too, and going back opens the same page in the other version.</p>`;
+    else if (old) m.innerHTML = `<div class="top"><h1 id="h" tabindex="-1">Invoice list</h1></div><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Invoice list"><table class="ui-table ui-table--compact"><thead><tr><th>No.</th><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody>${INV.map(([no, n, d, s, v]) => `<tr><td>${no}</td><td>${n}</td><td>${d.slice(4)}</td><td>${s}</td><td class="is-num">${ui.money(v)}</td></tr>`).join('')}</tbody></table></div>`;
+    else m.innerHTML = `<div class="top"><h1 id="h" tabindex="-1">Invoices</h1></div><ul class="rows">${INV.map(([no, n, d, s, v]) => `<li><span class="ui-two"><span title="${n}">${n}</span><small>${no}, ${d}</small></span><span class="s"><span class="ui-status${s === 'Draft' ? '' : s === 'Sent' ? ' ui-status--part' : ' ui-status--done'}">${s}</span></span><span class="n ui-num">${ui.money(v)}</span><span class="b">${s === 'Draft' ? `<button class="ui-btn ui-btn--sm" type="button" data-send="${no}" aria-label="Send ${no}">Send</button>` : ''}</span></li>`).join('')}</ul>`;
+    document.querySelectorAll('[data-page]').forEach((a) => a.dataset.page === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  }
+  function talk(why, by) { $('talk-t').textContent = why ? 'What was missing?' : 'Your feedback'; $('how').hidden = why; $('say-l').textContent = why ? 'What could you not do in the new version?' : 'What should we change?'; $('say').value = ''; document.querySelectorAll('[name=r]').forEach((r) => { r.checked = false; }); $('say-e').hidden = true; ui.open('talk', by); if (why) $('say').focus(); }
+  function go(to, quiet) { ver = to; line(); body(); if (quiet) return; ui.settle($('phase')); scrollTo(0, 0); $('phase').focus({ focusVisible: false }); ui.say(to === 'old' ? 'You are in the old version' : 'You are in the new version'); }
+  $('phase').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'talk' || d === 'why') talk(d === 'why', b); else go(d); });
+  $('talkform').addEventListener('submit', (e) => { e.preventDefault(); if (!$('say').value.trim() && !document.querySelector('[name=r]:checked')) { $('say-e').hidden = false; $('say').focus(); return; } ui.close('talk', 'sent'); if (ver !== 'old') { sent = true; line(); $('phase').querySelector('[data-do]').focus({ focusVisible: false }); ui.say('Thank you, your feedback has arrived'); } else ui.toast('Thank you. We write to you when it is in the new version.'); });
+  $('say').addEventListener('input', () => { $('say-e').hidden = true; }); $('how').addEventListener('change', () => { $('say-e').hidden = true; });
+  document.querySelector('.app nav').addEventListener('click', (e) => { const a = e.target.closest('[data-page]'); if (!a) return; e.preventDefault(); page = a.dataset.page; body(); });
+  $('main').addEventListener('click', (e) => { const n = e.target.closest('[data-send]')?.dataset.send; if (!n) return; const r = INV.find((x) => x[0] === n); r[3] = 'Sent'; body(); $('h').focus({ focusVisible: false }); ui.toast(`${n} sent`, { action: 'Undo', onAction() { r[3] = 'Draft'; body(); } }); });
+  if (state === 'feedback-sent') sent = true;
+  line(); body();
+  if (state === 'giving-feedback') queueMicrotask(() => talk(false, document.querySelector('[data-do=talk]')));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Give each row a share; the total says what is left until it is exactly 100%.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dividing one whole: a bill between departments, a budget, commission, ownership, traffic in a test, marks for a course.

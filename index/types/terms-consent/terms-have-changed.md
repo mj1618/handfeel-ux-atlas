@@ -3,7 +3,7 @@
 
 At your next visit it shows what changed, old beside new, and until when you can wait.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with accounts, when a change in the terms needs a new yes
@@ -81,3 +81,4 @@ A sheet from the bottom that scrolls, with the buttons fixed at its foot.
 - [Policy changes page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
 - [Required action banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- Alternative to [Accept for the company](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/accept-for-the-company.md): Asks name, role and the right to sign, or sends it to a colleague who may. Keeps a signed copy.

@@ -111,7 +111,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Timer `timer` | component | 38 | built | `countdowns` | 1 of 6 | Set a time, start it and be told when it ends |
 | Health board `health-board` | screen | 37 | built | `alert-watch` | 1 of 1 | A tile for every check, always in the same place |
 | Help topic page `help-topic-page` | page | 36 | reviewed | `help-centres` | 1 of 2 | All articles of one topic |
-| Beta banner `beta-banner` | component | 35 | mapped |  | 0 of 2 | Says the service is being tested and asks for feedback |
+| Beta banner `beta-banner` | component | 35 | built | `banners` | 1 of 3 | Says the service is being tested and asks for feedback |
 | Blocked permission help `blocked-permission` | component | 35 | reviewed | `device-permission-prompts` | 2 of 2 | Shows how to turn a refused permission back on |
 | Troubleshooter `troubleshooter` | flow | 35 | reviewed | `help-centres` | 2 of 4 | Questions that lead to the cause of a problem and its cure |
 | Welcome back message `welcome-back` | component | 35 | reviewed | `notification-centres` | 1 of 3 | Eases people in after time away |
@@ -122,13 +122,13 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Changed terms notice `terms-changed` | component | 34 | built | `terms-consent` | 3 of 3 | Tells of new rules or prices, may ask to agree; only the full policy page exists |
 | Emergency banner `emergency-banner` | component | 33 | reviewed | `banners` | 1 of 3 | Site-wide notice of danger, closure or a serious event |
 | Live indicator `live-badge` | element | 33 | built | `live-stream-pages` | 1 of 4 | Marks something as happening now |
-| Incomplete results notice `partial-data` | component | 33 | mapped |  | 0 of 3 | Some of the data is missing or still coming |
+| Incomplete results notice `partial-data` | component | 33 | built | `content-freshness` | 1 of 4 | Some of the data is missing or still coming |
 | Press and hover feedback `press-feedback` | element | 33 | mapped, brief ready |  | 0 of 4 | Things react when pointed at, pressed or focused |
 | Reconnecting notice `reconnecting` | component | 33 | built | `sync-presence` | 1 of 3 | The live link broke and is being restored |
 | Answers while you write to support `suggested-answers` | component | 33 | built | `contact-pages` | 1 of 4 | Offers matching articles before the message is sent |
 | Achievement badge `achievement` | component | 32 | built | `badges-and-streaks` | 3 of 10 | A thing earned, with date and level |
 | Not eligible page `not-eligible-page` | page | 32 | built | `closed-or-not-eligible-pages` | 2 of 2 | Stops people kindly and says what else they can do |
-| Continue an interrupted job `resume-job` | component | 32 | mapped |  | 0 of 3 | Picks up an upload, import or run where it stopped |
+| Continue an interrupted job `resume-job` | component | 32 | built | `long-jobs` | 1 of 4 | Picks up an upload, import or run where it stopped |
 | Streak `streak` | component | 32 | built | `badges-and-streaks` | 2 of 6 | Days in a row, and how to keep it going |
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
 | Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |

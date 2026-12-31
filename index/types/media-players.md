@@ -4,7 +4,7 @@
 Play sound or film, with controls, captions and a way back to where you stopped.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls.
+9 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player, overlay controls, on-media controls, overlaid controls, floating controls, picture controls, auto-hide controls, waveform player, scrubbable waveform, waveform view, wave player, audio waveform, sound wave display, timeline scrubber, waveform seek.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people speak in the video: **Subtitles and captions with a style panel** (`subtitles-and-captions`). Many watch without sound, and some cannot hear it. Combine it with any player here.
 - If people have several unfinished videos at once: **Continue watching row** (`continue-watching-row`). All of them stand side by side with the time that is left.
 - If people follow one course or series: **Resume card on top** (`resume-card`). There is one next step, so it gets one large button.
+- If people go back into a recording to find a pause, a loud part or a moment they noted: **Press the waveform** (`press-the-waveform`). The wave shows where something happens, and one press plays from there.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Minimal tap controls | Controls over a video | All of it, only when tapped | Weak: steps of 10 seconds | Made for it | Medium: gestures clash |
 | Controls over a picture or video | Buttons on a picture | Corners only, then nothing | None: no time line | Shown on tap, swipe instead | Low; fading needs care |
 | Resume card on top | Way back to one video | No player until pressed | Goes on where you stopped | Card fills the width | Medium: store positions |
+| Press the waveform | A wave to press | No picture, sound only | Best for sound: pauses are visible | Full width, fewer bars | Medium: peaks from the server |
 
 ## Options
 
@@ -73,6 +75,11 @@ A few round buttons float on the picture itself and fade when nobody uses them. 
 One large card with the last lesson, where you stopped, and a Continue button. Best for: A course, a series or a training that people go through in order. Avoid when: People watch many things side by side, or in no order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/resume-card.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/resume-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/resume-card.html)
 
+### 9. Press the waveform (`press-the-waveform`)
+
+The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment. Best for: Recorded calls, interviews and voice notes that people go back into: to find a pause, a loud part or a moment they noted. Avoid when: People listen from start to end, or search for words. Then a plain player or a transcript is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/press-the-waveform.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/press-the-waveform.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/previews/press-the-waveform-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/media-players/press-the-waveform.html)
+
 ## Pitfalls
 
 - Controls that fade while somebody uses the keyboard, so the focus is on something nobody can see.
@@ -89,6 +96,6 @@ One large card with the last lesson, where you stopped, and a Continue button. B
 
 ## Often used with it
 
-[Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md)
+[Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=media-players. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.json

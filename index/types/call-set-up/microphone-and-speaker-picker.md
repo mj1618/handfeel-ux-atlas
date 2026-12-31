@@ -3,7 +3,7 @@
 
 Choose what you talk into and listen with, with a live meter and a test sound.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product with calls, voice notes or dictation on a computer.
@@ -80,3 +80,4 @@ The panel is as wide as the screen, or the list of the system. Two or three devi
 
 - [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
 - [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- Alternative to [Video background and effects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/background-and-effects.md): Blur your room or put a picture behind you, and see it yourself before anybody else does.

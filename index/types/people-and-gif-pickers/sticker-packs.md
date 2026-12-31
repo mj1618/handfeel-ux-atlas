@@ -79,5 +79,5 @@ In the place of the keyboard, four in a row. The row of packs slides sideways, t
 
 - [Emoji, GIF and sticker tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/emoji-gif-sticker-tray.md): One button opens three tabs, and one search looks through all of them.
 - [Sticker from your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-from-your-photo.md): Pick a photo, press the person or thing to keep, and it becomes your sticker.
-- [Custom emoji upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji and icon pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
+- [Custom emoji upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji, icon and special character pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
 - Alternative to [GIF picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/gif-picker.md): Popular GIFs first, search by feeling, and the chosen one waits in your message.

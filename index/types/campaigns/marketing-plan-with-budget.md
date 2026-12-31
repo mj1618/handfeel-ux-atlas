@@ -3,7 +3,7 @@
 
 Campaigns as bars over six months, with the money of each month above them. Drag and it adds up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A shop or marketing team that plans ads, print, events and email for a quarter or half a year against a fixed budget.

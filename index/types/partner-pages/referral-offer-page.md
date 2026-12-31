@@ -3,7 +3,7 @@
 
 The offer in large letters, what you pay and when, and the friend’s code already in the price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Codes shared in groups, posts, newsletters and on paper
@@ -73,3 +73,4 @@ Plans in three rows with the price at the end, dates in three narrow columns, th
 - [Invited by a friend page](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/invited-by-a-friend-page.md): The friend’s name and words first, her gift beside them, and it stays in sight until you are in.
 - [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
+- Alternative to [What you would earn (affiliate programme)](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/what-you-would-earn.md): A slider for the people you send, the monthly sum it brings, when it is paid, and your link.

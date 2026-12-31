@@ -3,7 +3,7 @@
 
 Every service with its time and price. Add one or more, see the total, then pick a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Salons, clinics, garages, studios and cleaners with fixed prices
@@ -93,7 +93,7 @@ One column. The settings stand on top, the strip sticks under the header. In a r
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
 - Alternative to [Services with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
-- Alternative to [Garage price list by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-price-list.md) in Garage and car dealer websites: Every job with its price in one list. Choose small, medium or large car, add jobs, book.
+- Alternative to [Order ahead for a day](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/order-ahead-for-a-day.md): Choose the day you collect, see what is made then, and reserve it with your name.
 
 ## Tested by agents, not by people
 

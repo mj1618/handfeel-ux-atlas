@@ -96,7 +96,7 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 - [Alert on the row](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
 - Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
 - Alternative to [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
-- Alternative to [Inline warnings by severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/inline-interaction-warning.md) in Medicines and interaction warnings: Warnings stand under the medicine field: a red box, a plain line or a folded note, by danger.
+- Alternative to [Official site banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/how-to-know-it-is-official.md) in Banners and site-wide notices: A slim line on top says whose site it is, and opens to show how to check the address and the lock.
 
 ## Tested by agents, not by people
 

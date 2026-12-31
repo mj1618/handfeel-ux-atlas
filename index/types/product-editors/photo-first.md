@@ -80,14 +80,14 @@ The photo on top, small photos in a row that scrolls, the fields below, and the 
 - phone: The natural home: camera, check, next.
 - tablet: On a stand at a photo table, with the form beside the picture.
 - glasses: Look at the thing, say the price, check later at a desk.
-- desktop: The same for receipts and bills. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- desktop: The same for receipts and bills. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 
 ## Also consider
 
 - [Quick add product](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
 - [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
 - [Step-by-step product form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - Alternative to [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md) in Selling something: Take a photo. Title, category, text and price are written for you to check.
 - Alternative to [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 

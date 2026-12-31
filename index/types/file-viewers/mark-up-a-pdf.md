@@ -3,7 +3,7 @@
 
 Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Papers that come back with remarks or answers: reports, contracts, plans, application forms
@@ -97,3 +97,4 @@ Pages fit the width, two fingers zoom. The tools are a row of icons at the botto
 - [Document redaction](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Arrange, merge and split PDF pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/arrange-pdf-pages.md): All pages as small pictures: drag to reorder, turn, delete, add a file or split.

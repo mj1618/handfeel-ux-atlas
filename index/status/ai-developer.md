@@ -138,7 +138,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
 | Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | built | `chatbot-builders` | 2 of 3 | Set the look and greeting, copy the code and see it live |
 | Form made from a table `form-made-from-a-table` | screen | 34 | built | `form-builders` | 1 of 1 | Choose fields to ask and share a link |
-| Formula from words `formula-from-words` | component | 34 | mapped |  | 0 of 2 | Say what to work out and get a formula with an explanation |
+| Formula from words `formula-from-words` | component | 34 | built | `code-editors` | 1 of 3 | Say what to work out and get a formula with an explanation |
 | Insert a value from elsewhere `insert-variable` | component | 34 | built | `message-templates` | 3 of 3 | Put live data into a text field as a chip |
 | Link or video to summary `link-summary` | flow | 34 | built | `ai-summaries` | 1 of 2 | Paste an address and get the main points |
 | Low-code app builder `low-code-app-builder` | screen | 34 | built | `page-builders` | 0 of 3 | Make an internal tool from parts and data |
@@ -158,7 +158,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Guardrail settings `ai-guardrail-settings` | screen | 33 | built | `chatbot-builders` | 2 of 3 | Set topics an assistant must not touch and what it says then |
 | Change part of a picture with AI `inpainting` | component | 33 | built | `image-editors` | 1 of 4 | Paint over a spot and say what should be there |
 | Software test results `test-results` | screen | 33 | built | `browser-ide` | 2 of 4 | What failed, expected against got |
-| AI avatar `agent-avatar` | element | 32 | mapped |  | 0 of 2 | A sign that this speaker is a machine, and which one |
+| AI avatar `agent-avatar` | element | 32 | built | `avatars` | 1 of 2 | A sign that this speaker is a machine, and which one |
 | Data clean-up suggestions `ai-cleanup-suggestions` | component | 32 | mapped |  | 1 of 5 | Find doubles, odd values and gaps and offer fixes |
 | Who wrote what: person or AI `ai-text-attribution` | component | 32 | reviewed | `writing-help` `ink-authorship-notes` | 1 of 2 | Show which passages a person wrote, and which nobody checked |
 | Artifact card in a chat `artifact-card` | element | 32 | reviewed | `ai-assistant-pages` | 1 of 3 | Small card that opens the thing the AI made |
@@ -171,12 +171,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Event stream `event-stream` | screen | 32 | built | `log-explorers` | 1 of 2 | Events as they arrive, to check that sending works |
 | Code editor window `ide-layout` | layout | 32 | built | `browser-ide` | 2 of 4 | Files, code, terminal and tools in one window |
 | Image prompt options `image-prompt-options` | component | 32 | built | `ai-generators` | 2 of 3 | Set look, shape and number of pictures beside the words |
-| Incident page `incident-page` | page | 32 | reviewed | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
-| Uptime check set-up `monitor-setup` | flow | 32 | mapped |  | 0 of 2 | Which address to watch, how often, and whom to tell |
+| Incident page `incident-page` | page | 32 | built | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
+| Uptime check set-up `monitor-setup` | flow | 32 | built | `alert-watch` | 1 of 3 | Which address to watch, how often, and whom to tell |
 | Ask about a photo `photo-question` | component | 32 | built | `prompt-boxes` | 1 of 3 | Send a picture and ask what is in it or what to do |
 | Pipeline graph `pipeline-graph` | component | 32 | built | `error-tracking` | 1 of 5 | Stages of a build, what runs next to what, and what failed |
 | Result grid of a query `result-grid-of-a-query` | section | 32 | built | `code-editors` | 1 of 1 | Rows from a query with edit and copy |
-| Status page editor `status-page-editor` | screen | 32 | mapped |  | 0 of 2 | Write an update in a hurry and tell the right people |
+| Status page editor `status-page-editor` | screen | 32 | built | `status-pages` | 1 of 3 | Write an update in a hurry and tell the right people |
 | Step settings `step-settings-panel` | component | 32 | reviewed | `automation-builders` | 1 of 2 | Fill in one step, with data from the steps before |
 | Token counter `token-counter` | element | 32 | built | `prompt-checks` | 3 of 3 | Size and price of a request while it is written |
 | Trace waterfall `trace-waterfall` | screen | 32 | reviewed | `log-explorers` | 1 of 4 | Where the time of one request went |

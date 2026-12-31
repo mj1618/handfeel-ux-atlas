@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old addresses to new ones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ad { font-family: var(--font-mono); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; } .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .r { display: grid; grid-template-columns: 72px minmax(0, 1fr) 20px minmax(0, 340px) auto 36px; gap: 2px 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); } .r p { margin: 0; } .r > .n { text-align: right; line-height: 36px; font-variant-numeric: tabular-nums; } .r > .from { padding-top: 8px; min-width: 0; } .r > .ui-icon { margin-top: 10px; color: var(--text-muted); } .r .to { display: grid; gap: 4px; min-width: 0; }
+  .hd { display: grid; grid-template-columns: 72px minmax(0, 1fr) 20px minmax(0, 340px) auto; gap: 16px; padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); } .hd > :first-child { text-align: right; }
+  .p { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 168px 36px; align-items: center; padding: 8px 0; min-height: 52px; } .p > .ui-icon { margin: 0; } .p > .n { line-height: 20px; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); min-height: 46px; } .path.is-bad { border-color: var(--bad); } .path .ui-icon { color: var(--text-muted); }
+  .robots { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; }
+  @media (max-width: 767px) { .hd { display: none; } .r { grid-template-columns: 20px minmax(0, 1fr) auto; } .r:not(.p) > .n { grid-area: 1 / 3; line-height: 20px; padding-top: 8px; } .r:not(.p) > .n::after { content: ' visits'; } .r:not(.p) > .from { grid-area: 1 / 1 / 2 / 3; } .r:not(.p) > .ui-icon { grid-area: 2 / 1; } .r:not(.p) > .to { grid-area: 2 / 2 / 3 / 4; padding-top: 6px; } .r:not(.p) > .do { grid-area: 3 / 2; margin-top: 8px; } .r:not(.p) > .ui-btn--icon { grid-area: 3 / 3; margin-top: 8px; }
+    .p { grid-template-columns: 20px minmax(0, 1fr) auto; } .p > .from { grid-area: 1 / 1 / 2 / 3; padding: 0; } .p > .ui-icon { grid-area: 2 / 1; } .p > .to { grid-area: 2 / 2; } .p > .n { grid-area: 3 / 1 / 4 / 3; text-align: left; } .p > .ui-btn { grid-area: 1 / 3 / 4 / 4; } }
+  @media (max-width: 639px) { .ui-pagehead__title { flex-basis: 100%; } .ui-pagehead__actions { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Old addresses</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a pair</button><button class="ui-btn ui-btn--primary" id="sure"></button></div><p class="ui-pagehead__lead">Addresses that visitors opened and did not find. Send each one on to a page you have.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Old addresses"><button class="ui-tab" role="tab" aria-controls="p1" id="t1">Not found <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="p2" id="t2">Sent on <span class="ui-tab__n" id="n2"></span></button></div>
+  <div id="p1" class="ui-stack"><div><div class="hd" id="hd"><span>Visits</span><span>Not found, last 30 days</span><span></span><span>Send on to</span></div><ul class="rows" id="miss"></ul></div><div class="ui-empty" id="none" hidden><h3>Every visitor finds a page</h3><p>New addresses that lead nowhere turn up here within the hour.</p></div><p class="robots ui-small ui-muted" id="robots"></p></div>
+  <div id="p2" class="ui-stack"><div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find an address" placeholder="Old or new address"></div></div><ul class="rows" id="sent"></ul></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" data-do="gone"><i data-ui-icon="x-circle"></i><span>Say that it is gone</span></button><button class="ui-menu__item" data-do="skip"><i data-ui-icon="eye-off"></i><span>Leave it out of this list</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="menu2" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Change</span></button><button class="ui-menu__item" data-do="stop"><i data-ui-icon="trash"></i><span>Stop sending on</span></button></div>
+<dialog class="ui-dialog" id="dlg" aria-labelledby="dt" data-ui-strict><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Add a pair</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="a">Old address</label><div class="ui-control"><span class="ui-control__addon">larkfield.example/</span><input class="ui-input" id="a" spellcheck="false" autocapitalize="none" autocomplete="off" autofocus aria-describedby="res"></div></div>
+    <div class="ui-field"><label class="ui-label" for="b">New address</label><div class="ui-control"><span class="ui-control__addon">larkfield.example/</span><input class="ui-input" id="b" list="pages" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="res"></div><datalist id="pages"></datalist></div>
+    <div class="ui-field"><label class="ui-label" for="kind">Moved</label><span class="ui-select"><select id="kind"><option value="good">For good. Search engines learn the new address (301)</option><option value="now">For a while. They keep the old one (302)</option></select></span></div>
+    <div><p class="ui-small ui-muted" style="margin:0 0 4px">What a visitor goes through</p><p class="path ad" id="path"></p></div><div id="res" role="status"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Send on</button></div></form></dialog>
+<script>
+const $id = (n) => document.getElementById(n), e_ = ui.escape, ar = ui.icon('arrow-right', 'sm');
+const PAGES = { '': 'Home', about: 'About us', 'about/careers': 'Careers', delivery: 'Delivery and returns', contact: 'Contact', 'help/care-guide': 'Looking after wood and wool', 'help/measure-before-you-order': 'How to measure your room, your doors and your staircase before you order', trade: 'Trade accounts', journal: 'Journal', privacy: 'Privacy policy', 'collections/sofas': 'Sofas', 'collections/armchairs': 'Armchairs', 'products/marlow-two-seat-sofa': 'Marlow two-seat sofa' };
+// address | visits | where they came from | offered page | why | sure
+const RAW = [['shipping-costs', 84, 'Link in your November newsletter', 'delivery', 'This page was renamed on 3 November', 1], ['products/marlow-2-seater', 61, 'Search results', 'products/marlow-two-seat-sofa', 'Same product number', 1], ['about-us', 37, 'interiors-weekly.example', 'about', 'Almost the same words', 1], ['products/tilda-armchair', 29, 'Search results', '', 'Nothing like it. The product was deleted on 9 December'], ['care', 22, 'Typed in, or from paper', 'help/care-guide', 'A guess from the words'], ['jobs', 14, 'Search results', 'about/careers', 'A guess from the meaning'], ['delivry', 6, 'Typed in, or from paper', 'delivery', 'One letter is missing', 1]];
+const PAIRS = [['shipping', 'delivery', 84, 'good'], ['our-story', 'about', 31, 'good'], ['blog', 'journal', 12, 'good'], ['stores', 'showrooms', 9, 'good'], ['christmas', 'collections/sofas', 5, 'now'], ['products/harlow-sofa', 'products/marlow-two-seat-sofa', 0, 'good']];
+let miss, pairs, gone, q = '', editing = null, cur = null, robots;
+/** Follow an address through all pairs. Ends at a page, at nothing, or in a circle. */
+const follow = (a, list = pairs) => { const way = [a]; let at = a; while (!(at in PAGES)) { const p = list.find((x) => x.a === at); if (!p) return { way, end: gone.has(at) ? 'gone' : 'lost' }; at = p.b; if (way.includes(at)) return { way: [...way, at], end: 'circle' }; way.push(at); } return { way, end: 'page' }; };
+const opts = (v) => `<option value="" ${v ? '' : 'selected'} disabled hidden>Choose a page</option>${Object.entries(PAGES).map(([a, n]) => `<option value="${a || '/'}" ${v === a && v ? 'selected' : ''}>/${a}  ${n.length > 34 ? `${n.slice(0, 32)}...` : n}</option>`).join('')}`;
+function draw() {
+  $id('n1').textContent = miss.length; $id('n2').textContent = pairs.length; const s = miss.filter((m) => m.sure).length; $id('sure').hidden = !s; $id('sure').textContent = s === 1 ? 'Send on the sure one' : `Send on ${s} sure ones`;
+  $id('hd').hidden = !miss.length; $id('none').hidden = !!miss.length; $id('miss').hidden = !miss.length;
+  $id('miss').innerHTML = miss.map((m) => `<li class="r" data-a="${m.a}"><span class="n">${m.n}</span><div class="from"><span class="ad">/${m.a}</span><p class="ui-small ui-muted">${m.from}</p></div>${ar}<div class="to"><span class="ui-select"><select data-to="${m.a}" aria-label="Send /${m.a} on to" aria-describedby="w-${m.a.replace(/\W/g, '')}">${opts(m.to)}</select></span><p class="ui-small ui-muted" id="w-${m.a.replace(/\W/g, '')}">${m.why}</p></div><button class="ui-btn do" data-send="${m.a}" ${m.to || m.own ? '' : 'disabled'} aria-label="Send on /${m.a}">Send on</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-ui-align="end" data-m="${m.a}" aria-label="More for /${m.a}"><i data-ui-icon="more"></i></button></li>`).join('');
+  $id('robots').innerHTML = robots ? `<span>3 more were tried only by robots that look for weak spots: <span class="ad">/wp-login</span>, <span class="ad">/admin.php</span>, <span class="ad">/.env</span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="rob">Hide</button>` : `<span>3 addresses that only robots tried are left out.</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="rob">Show</button>`;
+  const l = pairs.filter((p) => ui.matches(`/${p.a} /${p.b}`, q));
+  $id('sent').innerHTML = l.map((p) => { const f = follow(p.a); return `<li class="r p"><span class="ad from">/${ui.mark(p.a, q)}</span>${ar}<div class="to"><span class="ad">/${ui.mark(p.b, q)}</span>${f.end === 'page' ? '' : `<span class="ui-badge ui-badge--bad" style="justify-self:start">No such page</span>`}</div><span class="ui-small ui-muted n">${p.k === 'now' ? 'For a while. ' : ''}${p.n ? `${p.n} visits` : 'Not used yet'}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu2" data-ui-align="end" data-m="${p.a}" aria-label="More for /${p.a}"><i data-ui-icon="more"></i></button></li>`; }).join('') || `<li class="r p"><span class="ui-muted">No pair with “${e_(q)}”</span></li>`;
+}
+const keep = () => [structuredClone(miss), structuredClone(pairs), new Set(gone)], back = (o) => { [miss, pairs, gone] = o; draw(); };
+const put = (a, b, k = 'good', n = 0) => { pairs = [{ a, b, k, n }, ...pairs.filter((p) => p.a !== a)]; pairs.forEach((p) => { if (p.b === a) p.b = b; }); miss = miss.filter((m) => m.a !== a); };
+const next = (i) => { const li = $id('miss').children[Math.min(i, miss.length - 1)]; (li?.querySelector('[data-send]:enabled') ?? li?.querySelector('select') ?? $id('t1')).focus(); };
+const send = (a) => { const m = miss.find((x) => x.a === a), i = miss.indexOf(m), was = keep(); put(a, m.to, 'good', 0); draw(); next(i); ui.toast(`/${a} now leads to /${m.to}`, { kind: 'good', action: 'Undo', onAction() { back(was); } }); };
+document.addEventListener('change', (e) => { const a = e.target.dataset.to; if (a === undefined) return; const m = miss.find((x) => x.a === a); m.to = e.target.value.replace(/^\/$/, ''); m.own = true; m.sure = 1; m.why = 'You chose this page'; const row = e.target.closest('li'); row.querySelector('.to p').textContent = m.why; row.querySelector('.do').disabled = false; const s = miss.filter((x) => x.sure).length; $id('sure').hidden = false; $id('sure').textContent = `Send on ${s} sure ones`; });
+$id('sure').addEventListener('click', () => { const was = keep(), l = miss.filter((m) => m.sure); l.forEach((m) => put(m.a, m.to)); draw(); next(0); ui.toast(`${l.length} addresses now lead to a page`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { back(was); } }); });
+/* The dialog says at every key where a visitor would end */
+const clean = (t) => t.trim().toLowerCase().replace(/^https?:\/\/[^/]+/, '').replace(/^\/+|\/+$/g, '');
+function test() {
+  const a = clean($id('a').value), b = clean($id('b').value), p = $id('path'), r = $id('res'), rest = pairs.filter((x) => x.a !== a && x.a !== editing); let bad = '', hint = '';
+  if (!a || (!b && !$id('b').value.trim())) { p.innerHTML = '<span class="ui-muted">Fill in both addresses</span>'; p.classList.remove('is-bad'); r.innerHTML = ''; return { bad: a ? 'b' : 'a' }; }
+  const f = a in PAGES ? { way: [a], end: 'own' } : a === b ? { way: [a, a], end: 'circle' } : follow(a, [{ a, b }, ...rest]);
+  p.innerHTML = f.way.map((x) => `<span>/${e_(x)}</span>`).join(ar); p.classList.toggle('is-bad', f.end !== 'page');
+  if (f.end === 'own') bad = `/${a} is a page you have: ${PAGES[a]}. Visitors arrive there already.`; else if (f.end === 'circle') bad = 'This goes round in a circle. Nobody would ever arrive.'; else if (f.end !== 'page') bad = `There is no page at /${f.way.at(-1)}.`;
+  else if (f.way.length > 2) hint = `/${b} is an old address too. We send people straight to /${f.way.at(-1)}, in one step.`; else { const o = pairs.find((x) => x.a === a && x.a !== editing); hint = o ? `/${a} leads to /${o.b} now. This takes its place.` : `Ends at “${PAGES[b]}”.`; }
+  r.innerHTML = bad ? `<p class="ui-error" style="margin:0">${ui.icon('alert', 'sm')}<span>${e_(bad)}</span></p>` : `<p class="ui-help" style="margin:0">${e_(hint)}</p>`; return { bad: bad && (f.end === 'own' ? 'a' : 'b'), a, end: f.way.at(-1) };
+}
+const open = (p) => { editing = p?.a ?? null; $id('dt').textContent = p?.a ? 'Change the pair' : 'Add a pair'; $id('a').value = p?.a ?? ''; $id('b').value = p?.b ?? ''; $id('kind').value = p?.k ?? 'good'; test(); ui.open('dlg'); };
+for (const i of ['a', 'b']) $id(i).addEventListener('input', test);
+$id('f').addEventListener('submit', (e) => { e.preventDefault(); const t = test(); if (t.bad) return $id(t.bad).focus(); const was = keep(), old = pairs.find((p) => p.a === editing); if (editing) pairs = pairs.filter((p) => p.a !== editing); put(t.a, t.end, $id('kind').value, old?.n ?? 0); ui.close('dlg'); draw(); $id('t2').click(); ui.toast(`/${t.a} now leads to /${t.end}`, { kind: 'good', action: 'Undo', onAction() { back(was); } }); });
+$id('add').addEventListener('click', () => open());
+$id('q').addEventListener('input', () => { q = $id('q').value.trim(); draw(); });
+document.addEventListener('click', (e) => { const t = e.target, s = t.closest('[data-send]'), m = t.closest('[data-m]'), d = t.closest('[data-do]')?.dataset.do; if (m) cur = m.dataset.m; if (s) send(s.dataset.send); if (t.id === 'rob') { robots = !robots; draw(); $id('rob').focus(); }
+  if (!d) return; ui.hide(t.closest('.ui-menu')); const was = keep(); if (d === 'edit') return open(pairs.find((p) => p.a === cur)); const i = miss.findIndex((x) => x.a === cur);
+  if (d === 'stop') { pairs = pairs.filter((p) => p.a !== cur); draw(); $id('t2').focus(); } else { if (d === 'gone') gone.add(cur); miss = miss.filter((x) => x.a !== cur); draw(); next(i); }
+  ui.toast(d === 'stop' ? `/${cur} shows “Page not found” again` : d === 'gone' ? `/${cur} now says that the page is gone, and shows the search` : `/${cur} is left out`, { action: 'Undo', onAction() { back(was); } }); });
+$id('pages').innerHTML = Object.entries(PAGES).map(([a, n]) => `<option value="${a}">${e_(n)}</option>`).join('');
+function go(s) {
+  if ($id('dlg').open) ui.close('dlg'); miss = s === 'all-found' ? [] : RAW.map(([a, n, from, to, why, sure]) => ({ a, n, from, to, why, sure })); pairs = PAIRS.map(([a, b, n, k]) => ({ a, b, n, k })); gone = new Set(); robots = false; q = $id('q').value = ''; draw();
+  queueMicrotask(() => { $id(s === 'sent-on' || s === 'circle' || s === 'two-steps' ? 't2' : 't1').click(); if (s === 'circle') { open({ a: '', b: '' }); $id('a').value = 'showrooms'; $id('b').value = 'stores'; test(); } if (s === 'two-steps') { open(); $id('a').value = 'postage'; $id('b').value = 'shipping'; test(); } });
+}
+let booted = false; document.addEventListener('ui:state', () => { if (booted) go(ui.state); }); addEventListener('load', () => { booted = true; go(ui.state); });
+</script>
+</body>
+</html>

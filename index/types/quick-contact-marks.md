@@ -4,7 +4,7 @@
 Keep the quickest way to reach a firm, or to get its app, in sight without being in the way.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: click to chat, click to call, WhatsApp button, call now bar, open now badge, next available appointment, smart app banner, announcement pill, app store badges, get the app buttons, contact widget, quick contact buttons.
+10 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: click to chat, click to call, WhatsApp button, call now bar, open now badge, next available appointment, smart app banner, announcement pill, app store badges, get the app buttons, contact widget, quick contact buttons, edge tab, side tab, feedback tab, feedback button on the side, sticky side button, side tab handle, vertical tab button, questions tab.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If regular customers use the website on a phone and would be better off in the app: **Smart app banner** (`smart-app-banner`). It offers the app once, at the top, and never covers the page.
 - If people arrive from a link in a message that both the app and the website can show: **Open in app or continue in browser** (`open-in-app-page`). They choose once, land on the same booking either way, and never meet a dead link.
 - If you have one piece of news for new visitors: **Announcement pill** (`announcement-pill`). One short line above the headline is read first and takes no space from the offer.
+- If long pages on a computer raise questions, and the bottom corner is taken: **Tab at the page edge** (`tab-at-the-page-edge`). The tab says its word upright at the edge, can be moved or hidden, and opens the question beside the page.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | App store badges | Leads to the store | App section, footer | One, then Install | Store links, rating | QR code or a text message |
 | Announcement pill | Leads to one piece of news | Above the headline | One | The news, with an end date | The same |
 | Smart app banner | Offers or opens the app | Top of the page | One | App installed or not | Not shown |
+| Tab at the page edge | Opens a short question form | Side edge, can be moved | 2 fields | Answer time and hours | Upright words at the edge |
 | Next free appointment line | Says and books the next time | Under a title | One, then two fields | Free times, by the minute | The same |
 | Choose a person or chat app | Picks who, then which app | Panel from the corner | Two, then Send | Who is there now | Apps that work there |
 | Open in app or continue in browser | Asks app or browser | Page before the page | One | Link works in both | Skipped, page opens |
@@ -65,17 +67,22 @@ A small linked line of news above the headline, with a tag and an arrow. Best fo
 A strip at the top of the phone page that gets the app, or opens it if you have it. Best for: Services people come back to: bookings, banking, orders, tickets. Avoid when: People come once, or are in the middle of paying.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/smart-app-banner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/smart-app-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/smart-app-banner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/smart-app-banner.html)
 
-### 7. Next free appointment line (`next-free-appointment-line`)
+### 7. Tab at the page edge (`tab-at-the-page-edge`)
+
+An upright tab on the side of the page that opens a short form, and can be moved or hidden. Best for: Long pages read on a computer: questions, feedback, help with a form. Avoid when: Most visitors are on a phone: a bar at the bottom is nearer to the thumb.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/tab-at-the-page-edge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/tab-at-the-page-edge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/tab-at-the-page-edge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/tab-at-the-page-edge.html)
+
+### 8. Next free appointment line (`next-free-appointment-line`)
 
 Under the title stands the next free time with a button that books it. Best for: Clinics, salons, garages and advisers whose pages are read by people who would come today. Avoid when: Free times are not kept in a system, or you want to talk before you take a booking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/next-free-appointment-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/next-free-appointment-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/next-free-appointment-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/next-free-appointment-line.html)
 
-### 8. Choose a person or chat app (`choose-person-or-chat-app`)
+### 9. Choose a person or chat app (`choose-person-or-chat-app`)
 
 The corner button greets you, asks who you need, then which chat app to use. Best for: Firms with two to five people who each answer their own questions, and customers with different chat apps. Avoid when: One person answers everything in one app: use the plain button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/choose-person-or-chat-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/choose-person-or-chat-app.html)
 
-### 9. Open in app or continue in browser (`open-in-app-page`)
+### 10. Open in app or continue in browser (`open-in-app-page`)
 
 A link asks once: open this booking in the app, or continue here in the browser?. Best for: Links in emails and text messages that both the app and the website can show. Avoid when: The phone can open the app by itself (app links, universal links): then skip the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-in-app-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/open-in-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/previews/open-in-app-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/quick-contact-marks/open-in-app-page.html)

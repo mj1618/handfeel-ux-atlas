@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a business account: each person fills a part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .bar small { margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .as { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-2) var(--sp-6); background: var(--surface-2); border-bottom: 1px solid var(--line); } .as p { margin: 0; }
+  .col { max-width: 728px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .parts { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .part { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .part__t { min-width: 0; } .part__t h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part__t p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .part__s { padding-top: 2px; } .part__b { grid-column: 2 / -1; min-width: 0; } .part__b > * { margin: 12px 0 0; } .part__b .ui-dl { grid-template-columns: minmax(0, 168px) minmax(0, 1fr); max-width: 520px; } .part__b dd { overflow-wrap: anywhere; }
+  .part__b form { display: grid; gap: var(--sp-5); max-width: 480px; margin-top: 16px; } .part__b form > p { margin: 0; } .part__b form > .ui-btn { justify-self: start; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; } .do .ui-btn--ghost { margin-left: -4px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: var(--sp-6); } .foot p { margin: 0; color: var(--text-muted); flex: 1 1 240px; } .foot p.is-bad { color: var(--bad); }
+  .hand { max-width: 440px; margin: 12vh auto 0; display: grid; gap: 12px; justify-items: center; text-align: center; } .hand p { margin: 0; color: var(--text-muted); text-wrap: balance; } .hand .ui-btn { margin-top: 8px; }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; } .ok > .ui-icon { margin-top: 6px; color: var(--good); } .ok > div > p { margin: 4px 0 0; }
+  @media (max-width: 640px) {
+    .bar, .as { padding-inline: 16px; } .col { padding: 20px 16px 40px; } .part { grid-template-columns: 32px minmax(0, 1fr); } .part__s { grid-column: 2; } .part__b { grid-column: 1 / -1; }
+    .part__b form > .ui-btn { justify-self: stretch; } .do .ui-btn { flex: 1 1 auto; } .do .ui-btn--ghost { margin-left: 0; } .foot .ui-btn { flex: 1 1 100%; order: 2; } .foot p { flex-basis: 100%; } .hand .ui-btn { width: 100%; }
+    .part__b .ui-dl { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .part__b .ui-dl dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield Business Accounts</span></header>
+<div id="as"></div>
+<main class="col" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="wrong" aria-labelledby="wrong-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="wrong-f" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wrong-t">What is wrong in Dana’s part?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="wrong-n">Message to Dana</label><textarea class="ui-textarea" id="wrong-n" aria-describedby="wrong-n-e" autofocus></textarea><p class="ui-error" id="wrong-n-e" hidden><i data-ui-icon="alert sm"></i><span>Write what Dana should change</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to Dana</button></div></form></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* ---- three people, each with a part of one application ---- */
+const PEOPLE = {
+  dana: { name: 'Dana Whitlock', first: 'Dana', ini: 'DW', tone: 1, mail: 'dana@whitlockdesign.example', part: 'The business', about: 'started this application', you: 'You started this application', shared: true,
+    f: [['company', 'Business name', 'Enter the name of the business'], ['place', 'Registered in', 'Choose the country', ['Australia', 'New Zealand']], ['phone', 'Phone', 'Enter your phone number', null, 'tel']] },
+  priya: { name: 'Priya Nair', first: 'Priya', ini: 'PN', tone: 5, mail: 'priya@nairaccounting.example', part: 'Money in and out', about: 'accountant', you: 'You are the accountant', shared: true,
+    f: [['volume', 'Money in each month', 'Choose an amount', ['Up to $10,000', '$10,000 to $50,000', 'More than $50,000']], ['abroad', 'Payments abroad', 'Choose yes or no', ['No', 'Yes']]] },
+  rafael: { name: 'Rafael Moreno', first: 'Rafael', ini: 'RM', tone: 3, mail: 'rafael@whitlockdesign.example', part: 'The other owner', about: 'owns 40%', you: 'You own 40%', shared: false, checks: 'dana',
+    f: [['born', 'Date of birth', 'Enter your date of birth, such as 14 March 1986', null, 'bday'], ['home', 'Home address', 'Enter your home address', null, 'street-address'], ['idno', 'Passport or licence number', 'Enter the number', null, 'off']] },
+};
+const FULL = { dana: { company: 'Whitlock Design Studio', place: 'Australia', phone: '0491 570 156' }, priya: { volume: '$10,000 to $50,000', abroad: 'No' }, rafael: { born: '14 March 1986', home: '8 Alder Lane, Brunswick VIC 3056', idno: 'PA 004 6137' } };
+const v = { dana: {}, priya: {}, rafael: {} }, done = { dana: '', priya: '', rafael: '' }, news = { dana: 'It is your turn', priya: 'Link sent today, not opened yet', rafael: 'Opened the link today, 2:05 pm. Not finished' };
+let me = 'dana', together = false, hand = '', sent = false, note = '', tried = false, editing = '';
+const born = performance.now(), clock = () => { const m = 861 + Math.floor((performance.now() - born) / 60000); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} pm`; };
+const ids = Object.keys(PEOPLE), left = () => ids.filter((k) => !done[k]), names = (list) => list.map((k) => PEOPLE[k].name).join(' and ');
+const face = (p, c = '') => `<span class="ui-avatar ui-avatar--${p.tone} ${c}" aria-hidden="true">${p.ini}</span>`;
+
+function field(k, [id, label, , opts, auto]) {
+  const val = v[k][id] || '', err = `<p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>`;
+  if (opts && opts.length > 2 || id === 'abroad') return `<fieldset class="ui-choices" data-f="${id}" aria-describedby="${id}-e"><legend>${label}</legend>${opts.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${o}"${o === val ? ' checked' : ''}><span>${o}</span></label>`).join('')}${err}</fieldset>`;
+  return `<div class="ui-field" data-f="${id}"><label class="ui-label" for="${id}">${label}</label>${opts ? `<span class="ui-select"><select id="${id}" name="${id}" aria-describedby="${id}-e"><option value="">Choose</option>${opts.map((o) => `<option${o === val ? ' selected' : ''}>${o}</option>`).join('')}</select></span>` : `<input class="ui-input" id="${id}" name="${id}" value="${esc(val)}" autocomplete="${auto || 'organization'}" aria-describedby="${id}-e">`}${err}</div>`;
+}
+const answers = (k) => `<dl class="ui-dl ui-dl--start">${PEOPLE[k].f.filter(([id]) => k === me || id !== 'phone').map(([id, label]) => `<dt>${label}</dt><dd>${esc(v[k][id])}</dd>`).join('')}</dl>`;
+function part(k) {
+  const p = PEOPLE[k], mine = k === me, ok = !!done[k], open = mine && (!ok || editing === k);
+  const status = open && !ok ? `<span class="ui-status ui-status--part">Your turn</span>` : ok ? `<span class="ui-status ui-status--done">Confirmed</span>` : `<span class="ui-status">Waiting</span>`;
+  let body = '';
+  if (k === 'dana' && note && mine) body += `<div class="ui-alert ui-alert--warn">${ui.icon('chat')}<div class="ui-alert__body"><p class="ui-alert__title">Rafael says something is wrong</p><p>${esc(note)}</p></div></div>`;
+  if (open) body += `<form data-form="${k}" novalidate>${p.f.map((f) => field(k, f)).join('')}<p class="ui-small ui-muted">${p.shared ? `The other two can read these answers${k === 'dana' ? ', but not your phone number' : ''}.` : 'Only Northfield sees these answers. Dana and Priya do not.'}${ok && p.shared ? ' If you change something, Rafael has to look at it and confirm again.' : ''}</p><div class="do"><button class="ui-btn ui-btn--primary">Confirm my part</button>${ok ? '<button class="ui-btn" type="button" data-do="keep">Cancel</button>' : ''}</div></form>`;
+  else if (ok) {
+    if (p.shared || mine) body += answers(k);
+    if (mine && !sent) body += `<div class="do"><button class="ui-btn ui-btn--sm" type="button" data-do="change">Change my answers</button></div>`;
+    else if (me === 'rafael' && k === 'dana' && !done.rafael) body += `<div class="do"><button class="ui-btn ui-btn--sm" type="button" data-do="wrong">Something is wrong here</button></div>`;
+  } else if (me === 'dana') body += `<div class="do"><button class="ui-btn ui-btn--sm" type="button" data-do="remind" data-k="${k}">Remind</button><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://northfield.example/join/${k}-7Q2M">Copy link</button><button class="ui-btn ui-btn--sm" type="button" data-do="together" data-k="${k}">${p.first} is here with me</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-do="view" data-k="${k}">See ${p.first}’s page</button></div>`;
+  const line = ok ? `${mine ? p.you : `${p.name}, ${p.about}`}. Confirmed ${done[k]}${!p.shared && !mine ? '. Only Northfield sees the answers' : ''}` : mine ? p.you : `${p.name}, ${p.about}. ${news[k]}`;
+  return `<li class="part" data-part="${k}">${face(p)}<div class="part__t"><h2 tabindex="-1">${p.part}</h2><p>${esc(line)}</p></div><div class="part__s">${status}</div>${body ? `<div class="part__b">${body}</div>` : ''}</li>`;
+}
+function draw(focus) {
+  const p = PEOPLE[me], rest = left(), n = ids.length - rest.length;
+  $('as').innerHTML = hand || sent || me === 'dana' ? '' : `<div class="as"><p>${together ? `<b>${p.name}</b> is filling in on this device. Dana’s phone number is hidden.` : `This is the page <b>${p.name}</b> opens from the link.`}</p><button class="ui-btn ui-btn--sm" type="button" data-do="back">${together ? 'Give back without finishing' : 'Back to Dana’s page'}</button></div>`;
+  if (hand) { const h = PEOPLE[hand], home = hand === 'dana'; $('page').innerHTML = `<div class="hand">${face(h, 'ui-avatar--xl')}<h1 tabindex="-1">Give the device ${home ? 'back ' : ''}to ${h.first}</h1><p>${home ? `${PEOPLE[me].first}’s answers are saved and no longer on the screen.` : `${h.first} fills in one part, about 2 minutes. Your page is closed until then.`}</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-do="took">I am ${h.name}</button>${home ? '' : '<button class="ui-btn ui-btn--link" type="button" data-do="nohand">Not now</button>'}</div>`; }
+  else if (sent) $('page').innerHTML = `<div class="ok">${ui.icon('check-circle')}<div><h1 tabindex="-1">The application is sent</h1><p class="lead">Number NB-2046. All three get a copy of what they may see, and an email within 2 working days.</p></div></div><ol class="parts">${ids.map(part).join('')}</ol>`;
+  else $('page').innerHTML = `<h1 tabindex="-1">${me === 'dana' ? 'Open a business account' : `${p.first}, one part of this is yours`}</h1><p class="lead">${me === 'dana' ? 'Three people each fill in their own part.' : 'Dana Whitlock is opening an account for Whitlock Design Studio.'} It is sent when all three have confirmed.</p><ol class="parts" aria-label="Parts, ${n} of 3 confirmed">${(me === 'dana' ? ids : [me, ...ids.filter((k) => k !== me)]).map(part).join('')}</ol>${me === 'dana' ? `<div class="foot"><button class="ui-btn ${rest.length ? '' : 'ui-btn--primary'}" type="button" data-do="send" aria-describedby="who">Send application</button><p id="who" role="status" class="${tried && rest.length ? 'is-bad' : ''}">${rest.length ? `${n} of 3 confirmed. ${tried ? 'Not sent: still' : 'Still'} waiting for ${rest.includes('dana') ? ['you', ...rest.filter((k) => k !== 'dana').map((k) => PEOPLE[k].name)].join(' and ') : names(rest)}.` : 'All three have confirmed.'}</p></div>` : done[me] ? `<p class="lead" style="margin-top:20px" role="status">Thank you, that was all. We email you when the application is sent. Nothing to do until then.</p>` : ''}`;
+  if (focus) { const el = focus === 'top' ? $('page').querySelector('h1') : $('page').querySelector(focus); if (focus === 'top') scrollTo(0, 0); el?.focus({ preventScroll: focus === 'top' }); ui.settle($('page')); }
+}
+const flag = (id, text) => { const p = $(id + '-e'), box = p.closest('[data-f]'); p.hidden = !text; p.lastElementChild.textContent = text; for (const i of box.querySelectorAll('input, select')) text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); };
+document.addEventListener('input', (e) => { const f = e.target.closest('[data-form]'); if (f && e.target.value.trim()) flag(e.target.name, ''); });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'wrong-f') { const t = $('wrong-n').value.trim(); $('wrong-n-e').hidden = !!t; if (!t) { $('wrong-n').setAttribute('aria-invalid', 'true'); return $('wrong-n').focus(); } note = t; done.dana = ''; news.dana = 'Asked by you to correct something'; news.rafael = 'Waits for your correction'; ui.close('wrong'); draw('top'); return ui.toast('Sent to Dana. You get an email when it is corrected.'); }
+  const k = f.dataset.form; if (!k) return;
+  const get = (id) => (f.elements[id].value || '').trim(), bad = PEOPLE[k].f.filter(([id]) => !get(id)); for (const x of PEOPLE[k].f) flag(x[0], bad.includes(x) ? x[2] : '');
+  if (bad.length) { const b = f.querySelector(`[data-f="${bad[0][0]}"]`); return b.querySelector('input, select').focus(); }
+  const changed = PEOPLE[k].f.some(([id]) => v[k][id] !== get(id)); for (const [id] of PEOPLE[k].f) v[k][id] = get(id);
+  if (!done[k] || changed) done[k] = `today, ${clock()}`; editing = ''; tried = false; if (k === 'dana') note = '';
+  if (k === 'dana' && changed && done.rafael) { done.rafael = ''; news.rafael = 'Asked to look again, because you changed the business'; draw(`[data-part="rafael"] h2`); return ui.toast('Changed. Rafael has to confirm again and gets an email.'); }
+  if (together) { hand = 'dana'; return draw('top'); }
+  draw(k === 'dana' ? '[data-part="dana"] h2' : 'top'); ui.say(left().length ? `Confirmed. Waiting for ${names(left())}` : 'All three have confirmed');
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.k;
+  ({
+    remind() { news[k] = `Reminded today, ${clock()}`; b.closest('.part').querySelector('.part__t p').textContent = `${PEOPLE[k].name}, ${PEOPLE[k].about}. ${news[k]}`; b.textContent = 'Reminded'; b.setAttribute('aria-disabled', 'true'); delete b.dataset.do; ui.say(`Reminder sent to ${PEOPLE[k].name}`); },
+    view() { me = k; together = false; draw('top'); }, back() { if (together) { hand = 'dana'; } else me = 'dana'; draw('top'); },
+    together() { hand = k; draw('top'); }, nohand() { hand = ''; draw('top'); }, took() { together = hand !== 'dana'; me = hand; hand = ''; draw('top'); },
+    change() { editing = me; draw(`[data-part="${me}"] input`); }, keep() { editing = ''; draw(`[data-part="${me}"] h2`); },
+    wrong() { $('wrong-n').value = ''; $('wrong-n').removeAttribute('aria-invalid'); $('wrong-n-e').hidden = true; ui.open('wrong', b); },
+    send() { if (left().length) { tried = true; draw(); $('page').querySelector('[data-do="send"]').focus(); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { sent = true; draw('top'); }, 700); },
+  })[b.dataset.do]();
+});
+/* ---- states ---- */
+const S = ui.state, fill = (...k) => { for (const x of k) { Object.assign(v[x], FULL[x]); done[x] = { dana: 'today, 1:12 pm', priya: 'today, 1:48 pm', rafael: 'today, 2:19 pm' }[x]; } };
+if (S === 'first') { v.dana.company = FULL.dana.company; news.rafael = 'Link sent today, not opened yet'; }
+else if (S === 'all-confirmed' || S === 'sent') { fill('dana', 'priya', 'rafael'); sent = S === 'sent'; }
+else { fill('dana', 'priya'); if (S === 'their-page') me = 'rafael'; if (S === 'same-device') hand = 'rafael'; if (S === 'to-correct') { note = 'We are Whitlock Design Studio Pty Ltd since October.'; done.dana = ''; news.rafael = 'Waits for your correction'; } if (S === 'look-again') { v.dana.company = 'Whitlock Design Studio Pty Ltd'; news.rafael = 'Asked to look again, because you changed the business'; done.dana = 'today, 2:21 pm'; } }
+draw();
+});
+</script>
+</body>
+</html>

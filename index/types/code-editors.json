@@ -3,7 +3,7 @@
  "name": "Code, query and formula editors",
  "section": "files-content",
  "job": "Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.",
- "summary": "Code editor, SQL editor, formula field, small code field, form beside code and pattern tester.",
+ "summary": "Code editor, SQL editor, formula field, formula from words, code field, form beside code, pattern tester.",
  "usefulness": 44,
  "aka": [
   "code editor",
@@ -23,7 +23,10 @@
   "pattern field",
   "text to sql",
   "syntax highlighting",
-  "config editor"
+  "config editor",
+  "AI formula helper",
+  "formula generator",
+  "formula from text"
  ],
  "tags": [
   "code",
@@ -34,7 +37,8 @@
   "regex",
   "developers",
   "query",
-  "autocomplete"
+  "autocomplete",
+  "ai"
  ],
  "decide": [
   {
@@ -81,6 +85,11 @@
    "if": "Someone must describe what a text looks like",
    "use": "regex-tester",
    "because": "Matches light up in their own examples while they type."
+  },
+  {
+   "if": "People can say what a column should show but do not know the functions",
+   "use": "formula-from-words",
+   "because": "The sentence becomes a formula, each part is explained, and real rows show whether it is right."
   }
  ],
  "compare": {
@@ -154,6 +163,13 @@
     "Marked matches",
     "Good",
     "Low to medium"
+   ],
+   "formula-from-words": [
+    "A sentence, then a formula",
+    "Anyone, with a check",
+    "Parts explained, five real rows",
+    "Good",
+    "Medium, plus an AI model"
    ]
   }
  },
@@ -309,6 +325,15 @@
    "publisher": "regex101",
    "howUsed": "A page for trying a pattern on a text. Basis for regex-tester.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Create a formula with Gemini in Google Sheets",
+   "url": "https://support.google.com/docs/answer/14356410?hl=en",
+   "product": "Google Sheets",
+   "publisher": "Google",
+   "howUsed": "Ask for a formula in the side panel, insert it, try again or rate it; the same helper repairs a formula with an error.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -530,7 +555,12 @@
     "projects",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "code-editors/formula-from-words",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/code-editors/formula-editor.html",
    "preview": "web/files-content/code-editors/previews/formula-editor.jpg",
    "previewSize": [
@@ -627,7 +657,12 @@
     "projects",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "code-editors/formula-from-words",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/code-editors/formula-builder.html",
    "preview": "web/files-content/code-editors/previews/formula-builder.jpg",
    "previewSize": [
@@ -1042,7 +1077,12 @@
     "commerce",
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "code-editors/formula-from-words",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/code-editors/text-to-sql.html",
    "preview": "web/files-content/code-editors/previews/text-to-sql.jpg",
    "previewSize": [
@@ -1244,6 +1284,128 @@
     534
    ],
    "previewPhone": "web/files-content/code-editors/previews/regex-tester-phone.jpg"
+  },
+  {
+   "id": "formula-from-words",
+   "name": "Formula from words",
+   "usefulness": 34,
+   "idea": "Say what a column should work out; get the formula, each part explained, tried on real rows.",
+   "bestFor": "Calculated columns in tables, sheets and reports, for people who know the question but not the functions",
+   "avoidWhen": "The same five calculations cover nearly everything. Offer those ready-made in a formula builder",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to know a function by name",
+     "The formula stays an ordinary one that can be read, corrected and copied",
+     "Correcting is another short sentence"
+    ],
+    "costs": [
+     "It can be wrong and look right, so real rows must stand beside it",
+     "Needs an AI model that knows your fields and functions, and money per question",
+     "The same sentence can be read in two ways"
+    ]
+   },
+   "seenIn": [
+    "Google Sheets"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One field: \"What should the column work out?\"",
+     "The formula in colour, with Copy and Edit",
+     "What each part does, one line for each part. Pointing at a line marks the part in the formula",
+     "How your words were read, as small buttons that can be changed",
+     "The result on five real rows, each with the reason in small text",
+     "A field to say what to change, the name of the column, Add column"
+    ],
+    "flow": [
+     "Write a sentence or press an example",
+     "Look at the rows: is INV-2046 really 20 days late?",
+     "Read the parts, or change how a word was read",
+     "Not quite right: \"only after 7 days\". The formula changes and says what changed",
+     "Add the column. All rows are filled",
+     "In the cell: type = and the words. The formula and the values appear, Enter fills the column"
+    ],
+    "behaviour": [
+     "Every answer is checked by the same reader that checks typed formulas. One that does not work is never shown",
+     "Only fields that exist are used. When something is missing, it says what, and names the nearest fields",
+     "The rows are chosen so that each case appears: paid, late, not due",
+     "Changing by sentence keeps the rest of the formula, and Undo is beside the change",
+     "By hand, the formula is an ordinary field with a message in words and live rows",
+     "Nothing is added to the table before the person presses Add column or Enter",
+     "Your rows are not needed to write the formula: names and kinds of fields are enough for the model"
+    ],
+    "states": [
+     "Default: a formula with its parts and rows",
+     "Start: examples to press",
+     "In the cell of a table",
+     "Changed by a second sentence",
+     "Edited by hand",
+     "Not understood: what to name",
+     "A field is missing"
+    ],
+    "keyboard": [
+     "Enter in the field writes the formula",
+     "Tab goes through the parts, and the part is marked in the formula",
+     "In the cell: Enter fills the column, Escape closes the suggestion"
+    ],
+    "phone": "The same in one column: sentence, formula, parts, rows, change. The buttons are as wide as the screen. In the cell only the number, the amount and the new column are shown.",
+    "a11y": [
+     "A new result is announced with the value of the first row",
+     "The explanation is a list of text, the marking in the formula is only an extra",
+     "Errors stand under the field they belong to and are not only red"
+    ],
+    "copy": [
+     "Say what a part does and not what it is called: \"Something is still owed\", not \"comparison\"",
+     "Missing: \"Your invoices do not say when something was delivered. The closest fields are Issued and Due date.\"",
+     "Never \"Formula generated successfully\". Show the rows"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One column, the rows directly under the parts"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Also in the cell: = and the words"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The sentence goes in, the formula and five rows come out, and nothing is written yet"
+    }
+   ],
+   "alternatives": [
+    "formula-editor",
+    "formula-builder",
+    "text-to-sql"
+   ],
+   "states": [
+    "default",
+    "start",
+    "in-the-cell",
+    "changed",
+    "by-hand",
+    "not-understood",
+    "field-missing"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any",
+    "accounting",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/code-editors/formula-from-words.html",
+   "preview": "web/files-content/code-editors/previews/formula-from-words.jpg",
+   "previewSize": [
+    1024,
+    682
+   ],
+   "previewPhone": "web/files-content/code-editors/previews/formula-from-words-phone.jpg"
   }
  ],
  "created": "2026-12-29",

@@ -3,7 +3,7 @@
  "name": "Figures and stat tiles",
  "section": "data-display",
  "job": "Show a few key numbers and whether they are good.",
- "summary": "Tiles with a number and a comparison, a chart, a goal, a filter, a breakdown or questions to press.",
+ "summary": "Tiles with a number and a comparison, a chart, a goal, a filter, a breakdown, questions, or the next hours.",
  "usefulness": 85,
  "aka": [
   "KPI card",
@@ -25,7 +25,14 @@
   "ask about a metric",
   "question chips",
   "follow-up questions",
-  "explain this number"
+  "explain this number",
+  "weather widget",
+  "weather card",
+  "current conditions",
+  "weather forecast",
+  "hourly forecast",
+  "now and next",
+  "busy times"
  ],
  "tags": [
   "kpi",
@@ -39,7 +46,10 @@
   "overview",
   "questions",
   "answers",
-  "explain"
+  "explain",
+  "forecast",
+  "weather",
+  "hourly"
  ],
  "decide": [
   {
@@ -76,6 +86,11 @@
    "if": "People see a figure and do not know what to ask about it, or which chart would tell them",
    "use": "figure-with-questions",
    "because": "The questions stand ready in plain words, and each opens a sentence and one small chart. The next questions follow from the answer."
+  },
+  {
+   "if": "The figure changes by the hour and people plan the rest of the day by it, such as weather or visitors",
+   "use": "now-and-the-next-hours",
+   "because": "The others look back. This one says in words what is coming and when, with the hours below it."
   }
  ],
  "compare": {
@@ -135,6 +150,13 @@
     "Answers a question",
     "Daily values, prepared questions",
     "One tile, answer below it"
+   ],
+   "now-and-the-next-hours": [
+    "What is it now, what next?",
+    "No, says what comes",
+    "Shows that hour",
+    "A forecast by the hour",
+    "Card with hours to swipe"
    ]
   }
  },
@@ -245,6 +267,22 @@
    "url": "https://help.tableau.com/current/online/en-us/pulse_explore_metrics.htm",
    "publisher": "Tableau",
    "howUsed": "Suggested questions under a metric, each answered with a sentence and a chart, followed by further questions. Basis for figure-with-questions.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Weather dashboard widget",
+   "url": "https://element.siemens.io/components/dashboards/weather-widget/",
+   "publisher": "Siemens",
+   "howUsed": "Place, temperature now, sky in a word, lowest and highest of the day and an optional short forecast; only the extra figures that matter; a skeleton while loading.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Check the weather on iPhone",
+   "url": "https://support.apple.com/en-au/guide/iphone/iph1ac0b35f/ios",
+   "publisher": "Apple",
+   "howUsed": "The state now on top, then the coming hours and days.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1209,6 +1247,129 @@
     733
    ],
    "previewPhone": "web/data-display/stat-tiles/previews/figure-with-questions-phone.jpg"
+  },
+  {
+   "id": "now-and-the-next-hours",
+   "name": "Now and the next hours (weather card)",
+   "usefulness": 36,
+   "idea": "The state now as a large figure, one sentence on what comes next, and the coming hours in a row.",
+   "bestFor": "Weather, visitors in a store, waiting time, energy price: anything that changes by the hour and has a forecast.",
+   "avoidWhen": "There is no forecast, or nobody does anything differently because of it. Then a plain figure is enough.",
+   "tradeoffs": {
+    "gains": [
+     "The sentence says what to expect, so nobody has to read the hours",
+     "Works at three sizes: full card, small tile, only words"
+    ],
+    "costs": [
+     "Needs a forecast that is good enough to act on",
+     "Looks like decoration when nobody needs it",
+     "Old data is worse than none, so the age has to show"
+    ]
+   },
+   "seenIn": [
+    "Siemens Element",
+    "Apple Weather"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top row: the place, which is a menu when there are several, and at the right when it was updated",
+     "Picture of the sky, the figure now in 56 px, and beside it the state in words, what it feels like, and the lowest and highest of today",
+     "The next change as one bold sentence with its time: \"Thunderstorm from 5 pm\". Under it how much, until when, and what follows",
+     "A row of 12 hours, the first one called Now: time, picture, figure, a small bar for the chance of rain with its percentage",
+     "Small tile: name, picture, figure, one line for the next change",
+     "Words first: what to do and until when as the large text, the figures small below it",
+     "The same for other things: people in the store now, \"Busiest at 4 pm, about 70\", and a bar for each hour with the present one marked"
+    ],
+    "flow": [
+     "Read the figure, then the sentence",
+     "Press an hour: the large figure and the words beside it turn to that hour, and \"Back to now\" takes the place of the update time",
+     "Press the place: choose another one, and everything goes back to now"
+    ],
+    "behaviour": [
+     "The sentence names the next change that matters, not the average of the day. When nothing changes it says until when: \"Dry until tonight\"",
+     "Hours run on past midnight",
+     "A chance under 10% has no number and no bar",
+     "The sentence stays while an hour is chosen",
+     "Refreshed every 30 minutes without moving anything",
+     "After 2 hours without new data the age turns into a warning with \"Try again\"; the old figures stay",
+     "Whole degrees, in the unit of the country"
+    ],
+    "states": [
+     "Default: now",
+     "A later hour: the figure and words of that hour, with Back to now",
+     "Another place: a dry day, so the sentence says until when",
+     "Not updated: \"From 11:10 am, 3 hours old\", with Try again",
+     "Loading: grey shapes of the same size, so nothing jumps"
+    ],
+    "keyboard": [
+     "Tab: place, the row of hours, then the rest of the page",
+     "Left and right, Home and End: move through the hours",
+     "Escape: back to now"
+    ],
+    "phone": "Figure, then the sentence, then the hours, one under the other. The row of hours is swiped sideways and cuts off the sixth hour, so people see that it goes on.",
+    "a11y": [
+     "The hours are a radio group; each says its time, sky, figure and chance of rain",
+     "The pictures are hidden, the state is there as a word",
+     "The chosen hour is read out",
+     "The bars have a number below them, so colour is not needed"
+    ],
+    "copy": [
+     "Time first or last, never left out: \"Thunderstorm from 5 pm\"",
+     "For a tile that asks for action, say the action: \"Bring the tables in before 5 pm\"",
+     "\"About 14 mm by 8 pm\", not \"14.2 mm precipitation\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A widget on the home screen: figure, state and the next change in words"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The figure on the watch face; a tap opens the hours as a list"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"It is 31 degrees at the store. A thunderstorm comes at 5 pm.\""
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "A strip at the edge of a wall screen, with the sentence large"
+    }
+   ],
+   "alternatives": [
+    "figure-against-usual",
+    "figure-with-its-shape",
+    "trend-charts",
+    "dashboards/the-day-in-sentences"
+   ],
+   "states": [
+    "default",
+    "a-later-hour",
+    "another-place",
+    "not-updated",
+    "loading"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any",
+    "logistics",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/stat-tiles/now-and-the-next-hours.html",
+   "preview": "web/data-display/stat-tiles/previews/now-and-the-next-hours.jpg",
+   "previewSize": [
+    1104,
+    680
+   ],
+   "previewPhone": "web/data-display/stat-tiles/previews/now-and-the-next-hours-phone.jpg"
   }
  ],
  "created": "2026-12-28",

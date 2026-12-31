@@ -3,7 +3,7 @@
 
 Press it and your own chat app opens with the first sentence already written.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small firms that answer in a chat app all day, and pages where people have one short question
@@ -76,3 +76,4 @@ The same button, at least 44 px high. The round button stands 16 px from the edg
 - [Choose a person or chat app](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/choose-person-or-chat-app.md): The corner button greets you, asks who you need, then which chat app to use.
 - [Leave a message when closed](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
 - Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/sticky-call-bar.md): Call, message and directions stay at the bottom of the phone while you scroll.
+- Alternative to [Tab at the page edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/tab-at-the-page-edge.md): An upright tab on the side of the page that opens a short form, and can be moved or hidden.

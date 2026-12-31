@@ -77,6 +77,6 @@ Made for it: the camera has the full width and the back camera is used. A short 
 ## Also consider
 
 - [Serial or tracking number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/serial-number-field.md): Groups the characters as printed, counts them and offers a fix for look-alikes.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN, expiry date and number plate fields: Take a photo of the paper, then check each number beside its cut-out.
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.

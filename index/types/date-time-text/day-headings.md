@@ -3,7 +3,7 @@
 
 The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, chats, activity, calls and logs with several entries a day

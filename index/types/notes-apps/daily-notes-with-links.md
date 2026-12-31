@@ -3,7 +3,7 @@
 
 One page per day, today on top. Type [[ to link a name, and its page collects every mention.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who keep a log: managers, consultants, researchers, support leads. Everything that starts with “today”.
@@ -86,3 +86,4 @@ Days fill the screen. Pages and the calendar are in a drawer behind “Pages”,
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
 - Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
+- Alternative to [Lines under lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/outliner.md): Every thought is a line, and any line can hold more lines. Fold them, or open one as its own page.

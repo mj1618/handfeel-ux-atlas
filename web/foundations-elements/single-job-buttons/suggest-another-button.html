@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest another button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; } .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .stack { display: grid; gap: 28px; align-content: start; } .stack > * { min-width: 0; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+  @media (max-width: 860px) { .c5, .c7 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+  .form { display: grid; gap: 24px; } .say { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; min-height: var(--h-md); } .past { display: inline-flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .past[hidden] { display: none; } .past span { min-width: 44px; text-align: center; }
+  .code { font-family: var(--font-mono); letter-spacing: .04em; }
+  .pick { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; justify-items: center; text-align: center; } .pick p { margin: 0; } .pick .ui-avatar { --_s: 56px; font-size: var(--fs-20); } .pick b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); min-height: 28px; } .pick .ui-row { flex-wrap: wrap; justify-content: center; }
+  .die { transition: rotate var(--dur-3) var(--ease-out); } .die circle { fill: currentColor; stroke: none; }
+  .wide { display: grid; } .wide textarea { min-height: 76px; }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Suggest another button</h1>
+<section class="cell c7"><h2>Make one for me: fills the field, and you can go back</h2><div class="form">
+  <div class="ui-field"><label class="ui-label" for="subject">Email subject</label><textarea class="ui-textarea" id="subject" rows="2"></textarea><div class="say" id="subjectBar"></div></div>
+  <div class="ui-field"><label class="ui-label" for="code">Discount code</label><input class="ui-input code" id="code" autocomplete="off" spellcheck="false"><div class="say" id="codeBar"></div></div>
+</div></section>
+<section class="cell c5"><h2>Chance pick: one from a list</h2><div class="pick"><p>Who runs the Monday meeting?</p><span class="ui-avatar" id="face" aria-hidden="true"></span><b id="who" aria-live="polite"></b><div class="ui-row"><button class="ui-btn" id="roll"></button></div><p class="ui-small ui-muted" id="left"></p><button class="ui-btn ui-btn--link" id="undo" hidden></button></div></section>
+<section class="cell c3"><h2>Dice, in a small place</h2><button class="ui-btn ui-btn--icon ui-btn--lg" id="dice" aria-label="Another project colour"></button><p class="note" id="diceSay"></p></section>
+<section class="cell c3"><h2>With words</h2><button class="ui-btn" id="words"><i data-ui-icon="refresh"></i>Suggest another</button><p class="note" id="wordsSay">Harbour relaunch</p></section>
+<section class="cell c3"><h2>Working</h2><button class="ui-btn ui-btn--spin" aria-busy="true">Writing one</button><p class="note">The old one stays until the new one is there.</p></section>
+<section class="cell c3"><h2>No more left</h2><button class="ui-btn" aria-disabled="true"><i data-ui-icon="refresh"></i>Suggest another</button><p class="note">You have seen all 6. Go back, or write your own.</p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), any = (l) => l[Math.floor(Math.random() * l.length)];
+const DIE = '<svg class="ui-icon die" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.500" y="3.500" width="13" height="13" rx="2.500"/><circle cx="7.200" cy="7.200" r="1.200"/><circle cx="12.800" cy="7.200" r="1.200"/><circle cx="10" cy="10" r="1.200"/><circle cx="7.200" cy="12.800" r="1.200"/><circle cx="12.800" cy="12.800" r="1.200"/></svg>';
+/** Keeps every proposal, and what the person wrote. `next(seen)` gives a new one, or null when there are none left. */
+function maker(field, bar, { words, first, next, wait = 0, all }) {
+  bar.innerHTML = `<button class="ui-btn" type="button" data-new>${ui.icon('refresh')}<span></span></button><span class="past" role="group" aria-label="Proposals" hidden><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="-1" aria-label="The one before">${ui.icon('chevron-left', 'sm')}</button><span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="1" aria-label="The one after">${ui.icon('chevron-right', 'sm')}</button></span><span class="ui-small ui-muted" data-end></span>`;
+  const b = bar.querySelector('[data-new]'), past = bar.querySelector('.past'), end = bar.querySelector('[data-end]'), go = [...bar.querySelectorAll('[data-go]')]; let kept = [], at = -1, made = 0;
+  const off = (el, on) => (on ? el.setAttribute('aria-disabled', 'true') : el.removeAttribute('aria-disabled'));
+  const draw = () => { b.querySelector('span').textContent = made ? words : first; past.hidden = kept.length < 2; past.querySelector('span').textContent = `${at + 1} of ${kept.length}`; off(go[0], at <= 0); off(go[1], at >= kept.length - 1); const out = all && made >= all; off(b, out); end.textContent = out ? `You have seen all ${all}.` : ''; };
+  /* What somebody typed is never lost: it becomes one of the proposals before a new one replaces it. */
+  const keep = () => { const v = field.value.trim(); if (v && v !== kept[at]) { kept.push(v); at = kept.length - 1; } };
+  const put = (i) => { at = i; ui.write(field, kept[i]); draw(); ui.say(kept[i]); };
+  const make = async (quick) => { if (b.getAttribute('aria-busy') || b.getAttribute('aria-disabled')) return; keep(); if (wait && !quick) { b.setAttribute('aria-busy', 'true'); const was = field.value; await new Promise((r) => setTimeout(r, wait)); b.removeAttribute('aria-busy'); if (field.value !== was) keep(); } const v = next(kept); if (v == null) return draw(); made++; kept.push(v); put(kept.length - 1); };
+  b.onclick = () => make(); go.forEach((g) => { g.onclick = () => { if (g.getAttribute('aria-disabled')) return; keep(); const i = at + +g.dataset.go; if (kept[i] != null) put(i); }; });
+  field.addEventListener('input', () => { if (kept.length > 1) draw(); }); draw(); return { make, reset() { kept = []; at = -1; made = 0; field.value = ''; draw(); } };
+}
+const LINES = ['Your January price list is here', 'New prices from 4 January: what changes for you', 'Three things that cost less in 2027', 'Prices for 2027, and one that went down', 'What you pay from January, on one page', 'A short note about our prices for 2027'];
+const subject = maker($('subject'), $('subjectBar'), { first: 'Write one for me', words: 'Suggest another', wait: 700, all: LINES.length, next: (seen) => LINES.find((l) => !seen.includes(l)) });
+const SAFE = 'ACDEFGHJKLMNPQRTUVWXY34679'; // no O and 0, no I and 1, no S and 5, no B and 8
+let fixed = ['HARBOUR-7KQ4', 'HARBOUR-M3TX'];
+const code = maker($('code'), $('codeBar'), { first: 'Make one for me', words: 'Make another', next: () => fixed.shift() ?? `HARBOUR-${Array.from({ length: 4 }, () => any([...SAFE])).join('')}` });
+$('code').addEventListener('change', (e) => ui.write(e.target, e.target.value.trim().toUpperCase()));
+
+/* One person by chance. Nobody comes twice before everybody had a turn. */
+const TEAM = [['Kwame Adjei', 'KA', 1], ['Linnea Berg', 'LB', 2], ['Ravi Subramaniam', 'RS', 3], ['Maya Okonkwo', 'MO', 4], ['Yusuf Demir', 'YD', 5]]; let had = [], busy = false;
+const face = (p) => { $('face').className = `ui-avatar ${p ? `ui-avatar--${p[2]}` : 'ui-avatar--none'}`; $('face').textContent = p ? p[1] : '?'; };
+const person = () => { const p = TEAM[had.at(-1)]; face(p); $('who').textContent = p ? p[0] : 'Nobody yet'; $('roll').innerHTML = `${DIE}${p ? 'Pick another' : 'Pick somebody'}`; $('left').textContent = had.length === TEAM.length ? 'Everybody had a turn. The next pick starts again.' : `${TEAM.length - had.length} of ${TEAM.length} still in the draw`; const b = TEAM[had.at(-2)]; $('undo').hidden = !b; if (b) $('undo').textContent = `Back to ${b[0]}`; };
+$('roll').onclick = () => { if (busy) return; const last = had.at(-1); if (had.length === TEAM.length) had = [last]; const to = any(TEAM.map((_, i) => i).filter((i) => !had.includes(i))); const done = () => { busy = false; had.push(to); person(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done(); busy = true; $('roll').querySelector('.die').style.rotate = '180deg'; let n = 0; const t = setInterval(() => { face(TEAM[n++ % TEAM.length]); if (n > 6) { clearInterval(t); done(); } }, 80); };
+$('undo').onclick = () => { had.pop(); person(); if ($('undo').hidden) $('roll').focus({ preventScroll: true }); ui.say(`Back to ${$('who').textContent}`); };
+/* The small forms */
+const HUES = ['Blue', 'Green', 'Amber', 'Purple', 'Red', 'Teal']; let hue = 0; $('dice').innerHTML = DIE; const paint = () => { $('diceSay').textContent = `Project colour: ${HUES[hue].toLowerCase()}`; }; paint(); let turns = 0;
+$('dice').onclick = () => { hue = (hue + 1 + Math.floor(Math.random() * (HUES.length - 1))) % HUES.length; $('dice').querySelector('.die').style.rotate = `${++turns * 90}deg`; paint(); ui.say($('diceSay').textContent); };
+const NAMES = ['Harbour relaunch', 'New front window', 'Summer opening', 'Fresh start 2027']; let nm = 0; $('words').onclick = () => { nm = (nm + 1) % NAMES.length; $('wordsSay').textContent = NAMES[nm]; ui.say(NAMES[nm]); };
+document.addEventListener('ui:state', () => { const s = ui.state; subject.reset(); code.reset(); had = []; fixed = ['HARBOUR-7KQ4', 'HARBOUR-M3TX'];
+  if (s !== 'empty') { const n = s === 'no-more-left' ? 6 : 2; (async () => { for (let i = 0; i < n; i++) await subject.make(true); await code.make(true); })(); had = [1, 0]; } if (s === 'no-more-left') had = [1, 2, 3, 4, 0]; person(); });
+</script>
+</body>
+</html>

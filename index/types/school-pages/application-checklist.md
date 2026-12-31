@@ -70,7 +70,7 @@ Questions first, the list under them. With the last answer the page scrolls to t
 
 ## The same job elsewhere
 
-- phone: Papers are photographed one by one. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- phone: Papers are photographed one by one. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - tablet: Questions left, list right.
 - email: The list with what is missing, a week before the last day.
 - kiosk: Three questions at an open day, the list printed or sent.

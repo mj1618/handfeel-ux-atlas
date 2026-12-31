@@ -3,7 +3,7 @@
 
 Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookings, leave, projects, offers, invoice periods, shifts and meetings

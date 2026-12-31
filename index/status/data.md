@@ -140,11 +140,11 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Fill handle `fill-handle` | element | 36 | reviewed | `editable-grids` | 3 of 3 | Drag a corner to copy a value or go on with a series |
 | Undo an import or bulk change `undo-bulk-change` | flow | 36 | reviewed | `change-history` | 1 of 1 | Put hundreds of records back as they were |
 | Alert on a saved view `view-alerts` | component | 36 | mapped |  | 0 of 3 | Get a message when something enters or leaves a saved list |
-| Weather now `weather-now` | component | 35 | mapped |  | 0 of 3 | Temperature and sky now, and what comes next |
+| Weather now `weather-now` | component | 35 | built | `stat-tiles` | 1 of 4 | Temperature and sky now, and what comes next |
 | Are these details still right? `confirm-details-current` | component | 34 | reviewed | `description-lists` | 1 of 4 | From time to time asks to confirm or change known facts, and stamps the day |
 | Copy rows or a table `copy-table` | flow | 34 | built | `sharing-table-views` | 3 of 3 | Take rows to a spreadsheet or mail with one press |
 | Dismiss with a scope `dismiss-suggestion` | component | 34 | reviewed | `triage-queues` | 1 of 2 | Say no to a suggestion: now, for a while or for good |
-| Change with a start date `future-dated-change` | component | 34 | mapped |  | 0 of 4 | Enter a new value now that takes over on a chosen day, with the old one until then |
+| Change with a start date `future-dated-change` | component | 34 | built | `saving-changes` | 1 of 5 | Enter a new value now that takes over on a chosen day, with the old one until then |
 | List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 3 of 3 | New lines come at the end; the view follows until you scroll up |
 | Selection basket `selection-basket` | component | 34 | mapped |  | 0 of 3 | Keeps what was chosen while moving between pages and searches |
 | Network diagram `network-diagram` | component | 33 | reviewed | `customer-profiles` | 1 of 8 | Things as dots, and what ties them, as lines |

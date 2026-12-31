@@ -2,8 +2,8 @@
   "id": "timetables",
   "name": "Public timetables",
   "section": "marketing",
-  "job": "Show the public when classes, services, prayers or buses are, this week and today.",
-  "summary": "Week grid, today and tomorrow, filters, times by class, service, prayer and bus times.",
+  "job": "Show the public when classes, films, services, prayers or buses are, this week and today.",
+  "summary": "Week grid, today and tomorrow, filters, times by class, film showtimes, service, prayer and bus times.",
   "usefulness": 41,
   "aka": [
     "class schedule",
@@ -14,7 +14,13 @@
     "bus timetable",
     "departure times",
     "opening schedule",
-    "programme"
+    "programme",
+    "cinema showtimes",
+    "movie times",
+    "movie showtimes",
+    "film times",
+    "session times",
+    "what's on"
   ],
   "tags": [
     "schedule",
@@ -25,7 +31,10 @@
     "mosque",
     "bus",
     "studio",
-    "school"
+    "school",
+    "cinema",
+    "film",
+    "theatre"
   ],
   "decide": [
     {
@@ -62,6 +71,11 @@
       "if": "Something leaves from stops along a line",
       "use": "departure-timetable",
       "because": "It says when the next one leaves from your stop."
+    },
+    {
+      "if": "People choose a film or show first and buy a seat for one of its times",
+      "use": "times-under-each-film",
+      "because": "Every time is a button to the seats, with language, format and last seats on it."
     }
   ],
   "compare": {
@@ -108,6 +122,13 @@
         "Best: large times",
         "Very low"
       ],
+      "times-under-each-film": [
+        "What times has this film?",
+        "Up to 100 a day",
+        "Yes, line above the films",
+        "Good, times three abreast",
+        "Medium: live seats"
+      ],
       "daily-prayer-times": [
         "When is the next prayer?",
         "5 a day, all year",
@@ -140,7 +161,8 @@
     "am and pm left out, or 12:00 without saying noon.",
     "Shrinking the week grid on a phone until nothing can be read.",
     "Colours for ten kinds of classes with a legend: nobody learns it.",
-    "Times that say nothing about the last bus, or that a holiday runs another service."
+    "Times that say nothing about the last bus, or that a holiday runs another service.",
+    "A film time without its language or format. People find out at the door that it has subtitles."
   ],
   "usedIn": [
     "local-business-pages",
@@ -153,7 +175,8 @@
     "course-catalogues",
     "maps",
     "table-filters",
-    "footers"
+    "footers",
+    "seat-maps"
   ],
   "sources": [
     {
@@ -201,6 +224,22 @@
       "url": "https://www.artic.edu/visit/explore-on-your-own",
       "publisher": "Art Institute of Chicago",
       "howUsed": "Today first, then the week, then the next days that differ, by name. Informed how exceptions are shown.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Movie session times",
+      "url": "https://www.palacecinemas.com.au/session-times",
+      "publisher": "Palace Cinemas",
+      "howUsed": "One page for all films: cinema and day on top, order and kinds of showing to narrow the list. Basis for times-under-each-film.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Hackney Picturehouse",
+      "url": "https://www.picturehouses.com/cinema/hackney-picturehouse",
+      "publisher": "Picturehouse",
+      "howUsed": "One cinema with its films and dates, and a way to choose cinema, film, date and time.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -701,6 +740,130 @@
         "any",
         "content",
         "booking"
+      ]
+    },
+    {
+      "id": "times-under-each-film",
+      "name": "Cinema showtimes under each film",
+      "usefulness": 35,
+      "idea": "Films one below the other. Under each, its times by cinema. Press a time to choose seats.",
+      "bestFor": "Cinemas, theatres and tours: anything shown many times a day, where people choose the show first and then buy a time",
+      "avoidWhen": "Nothing has to be booked, or each thing runs once or twice a week: then a week grid is shorter",
+      "tradeoffs": {
+        "gains": [
+          "Choice, time and purchase are one press apart",
+          "Language, format and last seats stand on the time itself",
+          "One cinema or all, with the same page"
+        ],
+        "costs": [
+          "Long page with more than about ten films",
+          "Hard to see what starts next, so it needs the order by time",
+          "Free seats have to be live"
+        ]
+      },
+      "seenIn": [
+        "Palace Cinemas",
+        "Event Cinemas",
+        "Picturehouse"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading and a field for the cinema: all cinemas, or one",
+          "Seven days in one strip: Today, Tomorrow, then weekday and date",
+          "Buttons Subtitles, Captions, 3D, and on the right the order: By film or By time",
+          "One block per film: poster 116 px wide, title, then rating, length, kind and language in one line",
+          "In the block one row per cinema: its name, then its times as buttons",
+          "A time button: the time in bold, below it at most one short line: Subtitles, Captions, 3D, Last 6 seats or Sold out",
+          "Seats: film, day, start and end, cinema, a small seat map, total, Continue"
+        ],
+        "flow": [
+          "Look down the films and stop at one.",
+          "Press a time at the cinema that suits you.",
+          "Choose seats. The sum changes with every seat.",
+          "Continue holds the seats for 10 minutes and goes on to payment."
+        ],
+        "behaviour": [
+          "Films keep the order the cinema sets. Times go from early to late.",
+          "Times that have started are taken away. When the last one is gone, the page opens on tomorrow and says so.",
+          "The end time is the film plus 15 minutes for advertisements. It shows in the order by time and above the seats.",
+          "Last seats show from 8 downwards, and take the place of the format mark.",
+          "Sold out stays in view, struck through, and cannot be pressed.",
+          "Subtitles, Captions and 3D: one at a time, a second press takes it off. Films without such a time disappear.",
+          "With one cinema chosen its name is left out of the blocks.",
+          "By time puts every showing in one list: time, film, cinema and end.",
+          "A day with other hours has one line above the films, such as New Year’s Eve: the last film ends by 9:00 pm.",
+          "Continue without a seat says: Choose a seat first."
+        ],
+        "states": [
+          "Default: today, all cinemas",
+          "one-cinema: Riverside only",
+          "by-time: one list from now on",
+          "subtitles: only films with subtitles",
+          "seats: six seats left, the map is open",
+          "nothing-on: no 3D at this cinema today, with the ways out",
+          "after-the-last-film: tomorrow is shown and why"
+        ],
+        "keyboard": [
+          "Tab: cinema, days, marks, order, then every time",
+          "Enter or Space on a time: open the seats",
+          "Enter or Space on a seat: take it or give it back",
+          "Escape: close the seats, the focus goes back to the time"
+        ],
+        "phone": "The days scroll sideways. The poster is 72 px wide beside the title, the cinemas stand below each other and times fill rows of three. Seats open as a sheet from the bottom.",
+        "a11y": [
+          "A time is read with film, cinema, format and seats left: 6:30 pm, The Long Ferry, Riverside, last 6 seats",
+          "Days and marks say whether they are pressed",
+          "Seats are named by row and number, taken ones cannot be pressed",
+          "Sold out is said in words, not only struck through"
+        ],
+        "copy": [
+          "Captions are for English films with text on the screen, Subtitles for films in another language",
+          "Last 6 seats, not Selling fast"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same blocks, times in rows of three, seats as a sheet."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "In the foyer: what starts in the next two hours, by time, with free seats."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "By time first, because people stand in front of it now, then the seats."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"When is The Long Ferry on tonight?\" gives at most three times and the cinema."
+        }
+      ],
+      "alternatives": [
+        "today-and-tomorrow",
+        "times-by-class",
+        "seat-maps/seat-map"
+      ],
+      "states": [
+        "default",
+        "one-cinema",
+        "by-time",
+        "subtitles",
+        "seats",
+        "nothing-on",
+        "after-the-last-film"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "booking",
+        "commerce",
+        "content"
       ]
     },
     {

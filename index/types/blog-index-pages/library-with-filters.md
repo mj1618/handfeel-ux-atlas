@@ -3,7 +3,7 @@
 
 Search and tick boxes at the side narrow a long list of posts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Resource centres, guides and research with 100 posts and more, where people come with a question

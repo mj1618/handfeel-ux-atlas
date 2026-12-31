@@ -79,7 +79,7 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 
 ## The same job elsewhere
 
-- phone: Each request opens the camera first, with edges found and pages joined into one PDF. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- phone: Each request opens the camera first, with edges found and pages joined into one PDF. See [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - tablet: Folders and table side by side in landscape, a strip of folders in portrait.
 - email: The missing list with one button per document. Replying with an attachment also works.
 - desktop: A synced folder "From you" on the computer, for clients who send papers every month.
@@ -87,7 +87,7 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 ## Also consider
 
 - [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Files with a readme](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/readme-and-files.md) in Project home pages: Folders and files come first, and the readme below them explains where to start.
 - [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
 - Alternative to [Photo proofing gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/choose-your-photos.md): The client marks favourites with a heart, sees how many are included, and sends the choice.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show hidden marks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .doc { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; outline: 0; }
+  .doc > :first-child { margin-top: 0; } .doc > :last-child { margin-bottom: 0; }
+  .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre, .doc figure, .doc .tw { margin: 0 0 16px; }
+  .doc h2 { margin: 32px 0 8px; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+  .doc h3 { margin: 24px 0 4px; font-size: var(--fs-16); line-height: 26px; font-weight: var(--fw-strong); }
+  .doc ul, .doc ol { padding-left: 24px; } .doc ul { list-style: disc; } .doc ol { list-style: decimal; } .doc li { padding-left: 4px; margin: 0 0 4px; } .doc li > ul, .doc li > ol { margin: 4px 0 0; }
+  .doc b, .doc strong { font-weight: var(--fw-strong); } .doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .doc blockquote { padding-left: 16px; border-left: 2px solid var(--line-press); color: var(--text-muted); }
+  .doc hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line-press); }
+  .doc pre, .doc code { font-family: var(--font-mono); font-size: 14px; } .doc pre { padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-md); white-space: pre-wrap; }
+  .doc .tw { overflow-x: auto; } .doc table { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 15px; line-height: 24px; }
+  .doc th, .doc td { padding: 8px 12px; border: 1px solid var(--line-press); text-align: start; vertical-align: top; min-width: 88px; } .doc th { font-weight: var(--fw-strong); background: var(--bg); }
+  .doc figure { padding: 0; } .doc .pic { display: grid; place-items: center; min-height: 168px; background: var(--surface-2); border-radius: var(--r-lg); overflow: hidden; } .doc .pic img { max-width: 100%; display: block; }
+  .doc figcaption { margin-top: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .doc [data-hint]:empty::before, .doc .is-blank::before { content: attr(data-hint); color: var(--text-muted); float: left; height: 0; pointer-events: none; }
+  ::highlight(held) { background-color: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .title { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; overflow-wrap: anywhere; }
+  .title:empty::before { content: attr(data-hint); color: var(--text-muted); }
+  .top { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .top__name { font-weight: var(--fw-strong); min-width: 0; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .saved { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+/* This option */
+  body { background: var(--bg); min-height: 100vh; } .head { position: sticky; top: 0; z-index: 5; }
+  .tools { display: flex; align-items: center; gap: 2px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto; } .tools .gap { flex: none; width: 1px; height: 20px; margin: 0 6px; background: var(--line-press); } .tools .ui-btn { flex: none; } .pil { font: 600 17px/20px var(--font-ui); } #marks { gap: 8px; }
+  .work { display: grid; grid-template-columns: minmax(0, 760px) 256px; justify-content: center; gap: 32px; padding: 24px 16px 72px; align-items: start; }
+  .sheet { position: relative; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); } .sheet h1 { margin: 0 0 16px; font-size: 28px; line-height: 36px; letter-spacing: -.01em; }
+  .sheet .doc { white-space: pre-wrap; tab-size: 12; } .doc .pb { height: 72px; } .doc p { min-height: 26px; }
+  #layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; } #layer .m { stroke: var(--text-muted); fill: none; stroke-width: 1.2; } #layer .d { fill: var(--text-muted); stroke: none; } #layer text { fill: var(--text-muted); font: 14px var(--font-ui); } #layer .odd .m { stroke: var(--bad); stroke-width: 1.8; } #layer .odd .d { fill: var(--bad); } #layer .odd text { fill: var(--bad); font-weight: 600; } #layer rect { fill: color-mix(in oklab, var(--bad) 12%, transparent); } #layer .here rect { fill: color-mix(in oklab, var(--bad) 26%, transparent); }
+  .legend { position: sticky; top: 130px; display: grid; gap: 20px; } .legend h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .legend ul { margin: 0; padding: 0; list-style: none; } .legend li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 32px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .legend li > svg { width: 28px; height: 20px; } .legend li .m { stroke: currentColor; fill: none; stroke-width: 1.4; } .legend li .d { fill: currentColor; } .legend li text { fill: currentColor; font: 15px var(--font-ui); }
+  .odds { display: grid; gap: 8px; } .odds p { margin: 0; min-height: 40px; }
+  .dock { display: none; } .legend.is-off .signs { color: var(--text-muted); }
+  @media (max-width: 960px) { body { background: var(--surface); } .work { display: block; padding: 0 0 150px; } .sheet { padding: 24px 24px 24px 16px; border: 0; } .legend { position: fixed; z-index: 4; inset: auto 0 0; top: auto; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--line-press); } .legend .signs { display: none; } .legend.is-off { display: none; } .odds h2 { display: none; } .odds p { min-height: 20px; } .sheet .doc { tab-size: 8; } .saved { display: none; } .ui-btn { min-height: 44px; } .ui-btn--icon { min-width: 44px; } }
+  @media (max-width: 480px) { .tools { padding-inline: 8px; } .tools .gap, .tools [data-do="insertUnorderedList"] { display: none; } }
+  @media print { #layer { display: none; } }
+</style>
+</head>
+<body>
+<div class="head">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Back to articles" onclick="ui.toast('Would go back to the list. Your words are saved.')"><i data-ui-icon="arrow-left"></i></button><span class="top__name ui-truncate">Returns and refunds</span><span class="saved" id="saved" role="status">Saved</span><div class="top__end"><button class="ui-btn ui-btn--primary" type="button" id="publish">Publish</button></div></header>
+  <div class="tools" role="toolbar" aria-label="Format" id="tools">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><span class="gap"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="bold" data-ui-tip="Bold" data-ui-tip-key="mod+b"><i data-ui-icon="bold"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="italic" data-ui-tip="Italic" data-ui-tip-key="mod+i"><i data-ui-icon="italic"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="insertUnorderedList" data-ui-tip="List"><i data-ui-icon="list"></i></button><span class="gap"></span>
+    <button class="ui-btn ui-btn--toggle" type="button" id="marks" aria-pressed="true" data-ui-tip="Show or hide spaces, tabs and line ends" data-ui-tip-key="mod+shift+8"><span class="pil" aria-hidden="true">¶</span><span class="lbl">Hidden marks</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="where" aria-label="Where to show marks"><i data-ui-icon="chevron-down sm"></i></button></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="where" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-w="all"><i data-ui-icon="check"></i><span>In the whole text</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-w="sel"><i data-ui-icon="check"></i><span>Only in what I select</span></button></div>
+<div class="work"><main class="sheet" id="sheet"><h1>Returns and refunds</h1><div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text of the article" spellcheck="false"></div><svg id="layer" aria-hidden="true"></svg></main>
+  <aside class="legend" id="legend" aria-label="Hidden marks"><section class="odds"><h2>May make the text jump</h2><p id="odd" role="status"></p><div class="ui-row"><button class="ui-btn" type="button" id="next">Show the first</button><button class="ui-btn" type="button" id="mend" hidden>Mend it</button></div></section><section class="signs"><h2>What the marks mean</h2><ul id="signs"></ul></section></aside></div>
+<script>
+const $id = (n) => document.getElementById(n), doc = $id('doc'), N = '\u00a0';
+const TEXT = `<p>You can return most items within <b>30 days</b> of delivery.  This page explains how to send something back and when the money is in your account again.</p><p><br></p><p><br></p><h2>Before you start</h2><p>Items must be unused and in their original packaging. Have these ready:</p><ul><li>your order number, from the confirmation email</li><li>the item, with its labels still on</li></ul><h2>When you get your money</h2><p>Card\t\t3 to 5 working days<br>Bank transfer\t1 to 2 working days<br>Gift card\tThe same day</p><p>Returns from New${N}Zealand${N}cost${N}$18.50${N}and${N}can${N}take${N}up${N}to${N}15${N}days. We check every parcel first.</p><div class="pb" contenteditable="false" data-pb></div><h2>What we cannot take back</h2><p>    Gift cards, opened cosmetics and anything made to order. If one of these arrived damaged, write to us and we will put it right.</p>`;
+const TIDY = TEXT.replace('delivery.  This', 'delivery. This').replace('<p><br></p><p><br></p>', '').replace('Card\t\t', 'Card\t').replaceAll(N, ' ').replace('<p>    Gift', '<p>Gift');
+const SIGN = { space: ['Space', '<circle class="d" cx="14" cy="10" r="1.7"/>'], hard: ['Space that keeps two words together', '<circle class="m" cx="14" cy="10" r="3"/>'], tab: ['Tab', '<path class="m" d="M4 10h20m-5-4 5 4-5 4"/>'], line: ['New line, same paragraph', '<path class="m" d="M20 5v6H8m4-4-4 4 4 4"/>'], para: ['End of a paragraph', '<text x="9" y="15">¶</text>'], page: ['Page break', '<path class="m" d="M2 10h24" stroke-dasharray="4 3"/>'] };
+const SAY = { double: ['Two spaces in a row.', 'One is enough.'], start: ['Spaces at the start of a paragraph.', 'They push the first line to the right.'], empty: ['An empty paragraph.', 'It makes a gap that grows with the text size.'], tabs: ['Two tabs in a row.', 'The columns no longer line up.'], hard: ['Every word here is tied to the next.', 'The line cannot break, so it starts too early.'] };
+let on, where, odds = [], cur = -1, frame;
+const BLOCK = 'p, h2, h3, li, div:not([data-pb])';
+/* The marks are drawn on a layer above the text. They are never in it: not copied, not printed, not counted */
+function scan() {
+  const list = [], walk = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); odds = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.nodeType === 3) { for (let i = 0; i < n.data.length; i++) { const k = n.data[i] === ' ' ? 'space' : n.data[i] === N ? 'hard' : n.data[i] === '\t' ? 'tab' : 0; if (k) list.push({ k, n, i }); }
+      const b = n.parentElement.closest(BLOCK), first = b && !n.previousSibling && (n.parentElement === b); for (const m of n.data.matchAll(/[ \u00a0]{2,}|\t{2,}/g)) odds.push({ y: m[0][0] === '\t' ? 'tabs' : first && !m.index ? 'start' : 'double', n, a: m.index, b: m.index + m[0].length }); const tied = /\S+(?:\u00a0\S+){3,}/.exec(n.data); if (tied) odds.push({ y: 'hard', n, a: tied.index, b: tied.index + tied[0].length }); }
+    else if (n.matches('[data-pb]')) list.push({ k: 'page', el: n }); else if (n.tagName === 'BR' && n.nextSibling) list.push({ k: 'line', el: n }); else if (n.matches(BLOCK) && !n.querySelector('p, li')) { list.push({ k: 'para', el: n, end: true }); if (!n.textContent && !n.querySelector('br + br')) odds.push({ y: 'empty', el: n }); }
+  }
+  return list;
+}
+const rangeOf = (o) => { const r = document.createRange(); if (o.n) { r.setStart(o.n, o.a ?? o.i); r.setEnd(o.n, o.b ?? o.i + 1); } else r.selectNodeContents(o.el); return r; };
+const boxOf = (m) => { if (m.k === 'page') return m.el.getBoundingClientRect(); if (m.k !== 'para') return m.n ? rangeOf(m).getClientRects()[0] : m.el.getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(m.el); const q = [...r.getClientRects()].at(-1), e = m.el.getBoundingClientRect(); return q && m.el.textContent ? { left: q.right, top: q.top, width: 0, height: q.height } : { left: e.left, top: e.top, width: 0, height: 26 }; };
+const inside = (m, s) => { if (!s.rangeCount || s.isCollapsed) return false; const r = s.getRangeAt(0); return m.n ? r.comparePoint(m.n, m.i) === 0 && r.comparePoint(m.n, m.i + 1) === 0 : r.intersectsNode(m.el) && (m.k !== 'para' || r.comparePoint(m.el, m.el.childNodes.length) === 0); };
+function draw() {
+  const list = scan(), at = $id('sheet').getBoundingClientRect(), s = getSelection(), ox = at.left + $id('sheet').clientLeft, oy = at.top + $id('sheet').clientTop, n = {}; let out = '';
+  const bad = (m) => odds.some((o) => (m.n ? o.n === m.n && m.i >= o.a && m.i < o.b : o.el === m.el));
+  if (on && where === 'all') odds.forEach((o, i) => { const rs = o.n ? [...rangeOf(o).getClientRects()] : [(() => { const e = o.el.getBoundingClientRect(); return { left: e.left - 2, top: e.top, width: 16, height: 26 }; })()]; out += `<g class="${i === cur ? 'here' : ''}">${rs.map((r) => `<rect x="${r.left - ox}" y="${r.top - oy}" width="${Math.max(r.width, 4)}" height="${r.height}" rx="2"/>`).join('')}</g>`; });
+  for (const m of list) { n[m.k] = (n[m.k] ?? 0) + 1; if (!on || (where === 'sel' && !inside(m, s))) continue; const r = boxOf(m); if (!r) continue; const x = r.left - ox, y = r.top - oy, c = y + r.height / 2 + 1, w = r.width, o = bad(m);
+    out += `<g class="${o ? 'odd' : ''}">${m.k === 'space' ? `<circle class="d" cx="${x + w / 2}" cy="${c}" r="1.300"/>` : m.k === 'hard' ? `<circle class="m" cx="${x + w / 2}" cy="${c - 3}" r="2"/>` : m.k === 'tab' ? `<path class="m" d="M${x + 3} ${c}H${x + Math.max(w - 3, 9)}m-4-4 4 4-4 4"/>` : m.k === 'line' ? `<path class="m" d="M${x + 15} ${c - 5}v5H${x + 4}m4-4-4 4 4 4"/>` : m.k === 'para' ? `<text x="${x + 3}" y="${c + 4}">¶</text>` : `<path class="m" stroke-dasharray="5 4" d="M${x} ${c}h${w / 2 - 46}M${x + w / 2 + 46} ${c}h${w / 2 - 46}"/><text x="${x + w / 2}" y="${c + 4}" text-anchor="middle">Page break</text>`}</g>`; }
+  $id('layer').innerHTML = out; if (cur >= odds.length) cur = -1;
+  $id('signs').innerHTML = Object.entries(SIGN).map(([k, [t, p]]) => `<li><svg viewBox="0 0 28 20" aria-hidden="true">${p}</svg><span>${t}</span><span class="ui-num ui-muted">${n[k] ?? 0}</span></li>`).join('');
+  const o = odds[cur], l = odds.length; $id('odd').textContent = o ? `${cur + 1} of ${l}. ${SAY[o.y].join(' ')}` : l ? `${l} ${l === 1 ? 'place' : 'places'}, marked in red.` : 'Nothing. Spaces, tabs and paragraphs are as they should be.'; $id('next').hidden = !l || (l === 1 && !!o); $id('next').textContent = o ? 'Next' : 'Show the first'; $id('mend').hidden = !o;
+  $id('marks').setAttribute('aria-pressed', on); $id('legend').classList.toggle('is-off', !on); document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-checked', b.dataset.w === where));
+}
+const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+const flip = () => { on = !on; draw(); ui.say(on ? 'Hidden marks shown' : 'Hidden marks hidden'); };
+const pickOdd = () => { const o = odds[cur], s = getSelection(); s.removeAllRanges(); s.addRange(rangeOf(o)); (o.el ?? o.n.parentElement).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+$id('marks').addEventListener('click', flip); document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code === 'Digit8') { e.preventDefault(); flip(); } });
+$id('where').addEventListener('click', (e) => { const w = e.target.closest('[data-w]')?.dataset.w; if (!w) return; ui.hide($id('where')); where = w; on = true; cur = -1; draw(); if (w === 'sel' && getSelection().isCollapsed) ui.toast('Select some words to see their marks'); });
+$id('next').addEventListener('click', () => { if (!on || where === 'sel') { on = true; where = 'all'; } cur = (cur + 1) % odds.length; draw(); pickOdd(); });
+$id('mend').addEventListener('click', () => { const o = odds[cur], i = cur; doc.focus({ preventScroll: true }); pickOdd();
+  if (o.y === 'empty') { const s = getSelection(), r = document.createRange(); r.selectNodeContents(o.el); r.collapse(true); s.removeAllRanges(); s.addRange(r); document.execCommand('delete'); } else if (o.y === 'start') document.execCommand('delete'); else document.execCommand('insertText', false, o.y === 'double' ? ' ' : o.y === 'tabs' ? '\t' : o.n.data.slice(o.a, o.b).replaceAll(N, ' '));
+  scan(); cur = odds.length ? Math.min(i, odds.length - 1) : -1; draw(); if (cur >= 0) pickOdd(); ($id('mend').hidden ? $id('marks') : $id('mend')).focus({ preventScroll: true }); });
+let saver; doc.addEventListener('input', () => { cur = -1; later(); $id('saved').textContent = 'Saving'; clearTimeout(saver); saver = setTimeout(() => { $id('saved').textContent = 'Saved'; }, 700); });
+doc.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+$id('tools').addEventListener('mousedown', (e) => { if (e.target.closest('[data-do]')) e.preventDefault(); }); $id('tools').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d) { doc.focus({ preventScroll: true }); document.execCommand(d); later(); } });
+$id('publish').addEventListener('click', () => ui.toast('Published. Readers never see the marks', { kind: 'good' }));
+document.addEventListener('selectionchange', () => { if (on && where === 'sel') later(); }); new ResizeObserver(later).observe($id('sheet')); document.fonts?.ready.then(later);
+function go(s) { doc.innerHTML = s === 'nothing-odd' ? TIDY : TEXT; on = s !== 'marks-hidden'; where = s === 'only-selected' ? 'sel' : 'all'; cur = -1; $id('saved').textContent = 'Saved'; draw();
+  queueMicrotask(() => { if (s === 'one-by-one') $id('next').click(); if (s === 'only-selected') { const p = doc.querySelectorAll('h2')[1].nextElementSibling, r = document.createRange(); r.selectNodeContents(p); doc.focus({ preventScroll: true }); getSelection().removeAllRanges(); getSelection().addRange(r); later(); } }); }
+let booted = false; document.addEventListener('ui:state', () => { if (booted) go(ui.state); }); addEventListener('load', () => { booted = true; go(ui.state); });
+</script>
+</body>
+</html>

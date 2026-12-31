@@ -3,7 +3,7 @@
 
 Drop files on one area or press it; each file gets its own row below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms and records that take a handful of files, up to about 20, of the same kinds.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accept an agreement for the company</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .stage { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 24px; } .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .doc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .doc > .ui-icon { color: var(--text-muted); } .doc p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .doc b { font-weight: var(--fw-strong); }
+  form { display: grid; gap: 20px; } .do { display: flex; flex-wrap: wrap; gap: 8px; } .firm { display: grid; gap: 2px; } .firm span { font-size: var(--fs-13); color: var(--text-muted); } .right .ui-error { margin: 6px 0 0 28px; }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; } .ok > .ui-icon { margin-top: 4px; } .ok > .ui-icon.is-good { color: var(--good); } .ok p { color: var(--text-muted); overflow-wrap: anywhere; } .ui-dl dd { overflow-wrap: anywhere; }
+  .as { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 24px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .legal h3 { margin: 16px 0 2px; font-size: var(--fs-14); line-height: 20px; } .legal mark { padding: 0 2px; } .sign { margin-top: 24px; padding-top: 12px; border-top: 1px solid currentColor; } .sign b { font-size: var(--fs-20); line-height: 28px; font-style: italic; } .diffs { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  #copy .ui-paper { box-shadow: none; padding: 24px; width: auto; min-height: 0; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 40px; } .as { padding-inline: 16px; } .doc { grid-template-columns: auto minmax(0, 1fr); } .doc .ui-btn { grid-column: 1 / -1; } .do .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="as"></div>
+<main class="stage" id="page"></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="text" aria-labelledby="text-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="text-t">Data processing agreement</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body legal" id="text-b" tabindex="0"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="copy" aria-labelledby="copy-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="copy-t">Signed copy</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper legal" id="copy-b"></article></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" type="button" id="print">Print or save as PDF</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state, FIRM = 'Bellbird Primary School', NO = 'ABN 00 123 456 789';
+const ME = { name: 'Priya Raghunathan', mail: 'priya@bellbird.example' };
+let mode = 'ask', view = 'me', signed = null, sent = null, form = { name: ME.name, role: '' }, fresh = S === 'new-version', declined = '';
+const clauses = (v4) => [['What this covers', 'Pellrowe stores and processes the personal data that the customer enters: names, contact details and payments of families and suppliers.'], ['Where the data is', 'In Australia. It does not leave the country without the customer’s written yes.'], ['Who helps us', v4 ? 'Three companies help us run the service. <mark>We tell the customer 30 days before a new one is added, and the customer may object.</mark>' : 'Three companies help us run the service. We keep a list of them on our website.'], ['If something goes wrong', v4 ? 'We tell the customer about a data breach <mark>within 24 hours</mark>, with what we know.' : 'We tell the customer about a data breach within 48 hours, with what we know.'], ['When it ends', 'Within 90 days all data is returned or deleted, as the customer chooses.']];
+const legal = (v4) => clauses(v4).map(([h, t], i) => `<h3>${i + 1}. ${h}</h3><p>${t}</p>`).join('');
+const now = 'Mon 28 December 2026, 2:41 pm', mailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const err = (id) => `<p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>`, input = (id, label, val, auto, help = '', type = 'text') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" type="${type}" value="${esc(val)}" autocomplete="${auto}" aria-describedby="${id}-h ${id}-e">${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}${err(id)}</div>`;
+const doc = `<div class="doc">${ui.icon('file')}<div><b>Data processing agreement</b><p>Version ${fresh ? '4, from 1 February 2027' : '3, of 1 October 2026'}. 5 clauses, about 2 minutes.</p></div><button class="ui-btn" type="button" data-do="read">Read it</button></div>`;
+const flag = (id, t) => { const p = $(id + '-e'), h = $(id + '-h'); p.hidden = !t; p.lastElementChild.textContent = t || ''; if (h) h.hidden = !!t; t ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); };
+const signForm = (p) => `<form id="sign" novalidate><div class="firm"><span>Agreement for</span><b>${FIRM}</b><span>${NO}</span></div>${input('nm', 'Your full name', p.name, 'name')}${input('role', 'Your role', p.role, 'organization-title', 'As it should stand in the agreement, such as Principal or Office manager')}<div class="right"><label class="ui-choice"><input class="ui-check" type="checkbox" id="may" aria-describedby="may-e"><span>I may sign agreements for ${FIRM}, and I accept this one for it.</span></label>${err('may')}</div><div class="do"><button class="ui-btn ui-btn--primary">Accept for ${FIRM}</button>${view === 'me' ? `<button class="ui-btn" type="button" data-do="other">Somebody else has to sign</button>` : `<button class="ui-btn" type="button" data-do="no">I may not sign this either</button>`}</div></form>`;
+function draw(focus) {
+  $('as').innerHTML = view === 'tom' ? `<div class="as"><p>This is the page <b>${esc(sent.name)}</b> opens from the email.</p><button class="ui-btn ui-btn--sm" type="button" data-do="mine">Back to Priya’s page</button></div>` : '';
+  let h = '';
+  if (signed) h = `<div class="ok">${ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good')}<div><h1 class="ui-title" tabindex="-1">Accepted for ${FIRM}</h1><p>A signed copy went to ${esc([...new Set([ME.mail, signed.mail])].join(' and '))}.</p></div></div><dl class="ui-dl ui-dl--rows"><div><dt>Signed by</dt><dd>${esc(signed.name)}, ${esc(signed.role)}</dd></div><div><dt>On</dt><dd>${signed.at}</dd></div><div><dt>Version</dt><dd>${signed.v}</dd></div></dl><div class="do"><button class="ui-btn ui-btn--primary" type="button" data-do="copy">Open the signed copy</button></div><p class="ui-small ui-muted">You find it any time in Settings, Agreements.</p>`;
+  else if (mode === 'waiting' && view === 'me') h = `<div class="ok">${ui.icon('clock')}<div><h1 class="ui-title" tabindex="-1">Waiting for ${esc(sent.name)}</h1><p>${sent.line}</p></div></div>${doc}<p>You can keep working. Without a signed agreement, only importing family contacts stays closed.</p><div class="do"><button class="ui-btn" type="button" data-do="remind">Remind</button><button class="ui-btn" type="button" data-ui-copy="https://pellrowe.example/sign/7Q2M-K4">Copy link</button><button class="ui-btn" type="button" data-do="withdraw">Withdraw</button><button class="ui-btn ui-btn--ghost" type="button" data-do="theirs">See ${esc(sent.name.split(' ')[0])}’s page</button></div>`;
+  else if (mode === 'send') h = `<div><h1 class="ui-title" tabindex="-1">Who may sign for ${FIRM}?</h1><p class="lead">They get the agreement by email and sign without an account. You both get the signed copy.</p></div>${declined ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(declined)} may not sign either</p><p>Nothing was accepted. Choose somebody else.</p></div></div>` : ''}<form id="send" novalidate>${input('cn', 'Their full name', '', 'off')}${input('cm', 'Their work email', '', 'off', '', 'email')}<div class="ui-field"><label class="ui-label" for="msg">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="msg" rows="2"></textarea></div><div class="do"><button class="ui-btn ui-btn--primary">Send for signature</button><button class="ui-btn" type="button" data-do="self">Back</button></div></form>`;
+  else h = `<div><h1 class="ui-title" tabindex="-1">${view === 'tom' ? `Priya asks you to sign for ${FIRM}` : fresh ? 'The agreement has a new version' : 'Accept the agreement for your company'}</h1><p class="lead">${view === 'tom' ? (sent.msg ? `“${esc(sent.msg)}”` : 'Pellrowe keeps the school’s accounts, and needs this agreement for it.') : fresh ? 'Version 3, signed by Tom Ashworth on 6 October 2026, counts until 31 January 2027. From then on the new one is needed.' : 'Pellrowe holds personal data for you. The law asks for an agreement between the two companies.'}</p></div>${fresh ? `<div><h2 style="font-size:var(--fs-14);line-height:20px;margin-bottom:6px">What is different</h2><ul class="diffs"><li>We tell you about a data breach within 24 hours, not 48.</li><li>We tell you 30 days before a new company helps us, and you may object.</li></ul></div>` : ''}${doc}${signForm(view === 'tom' ? { name: sent.name, role: '' } : form)}`;
+  $('page').innerHTML = h; if (focus) { scrollTo(0, 0); $('page').querySelector('h1').focus({ preventScroll: true }); ui.settle($('page')); }
+}
+const keep = () => { if ($('sign') && view === 'me') form = { name: $('nm').value, role: $('role').value }; };
+document.addEventListener('input', (e) => { if ($(e.target.id + '-e') && (e.target.type === 'checkbox' || e.target.value.trim())) flag(e.target.id, ''); });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const b = e.target.querySelector('.ui-btn--primary'); if (b.getAttribute('aria-busy') === 'true') return;
+  const rules = e.target.id === 'sign' ? { nm: () => ($('nm').value.trim().includes(' ') ? '' : 'Enter your first and last name'), role: () => ($('role').value.trim() ? '' : 'Enter your role in the company'), may: () => ($('may').checked ? '' : 'Tick this if you may sign. If not, let somebody else sign') } : { cn: () => ($('cn').value.trim() ? '' : 'Enter the name of the person who may sign'), cm: () => (!mailOk($('cm').value.trim()) ? 'Enter a work email, such as name@company.example' : $('cm').value.trim().toLowerCase() === ME.mail ? 'This is your own address' : '') };
+  let first; for (const id in rules) { const t = rules[id](); flag(id, t); if (t) first ??= $(id); } if (first) return first.focus();
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => {
+    if (e.target.id === 'sign') signed = { name: $('nm').value.trim(), role: $('role').value.trim(), mail: view === 'tom' ? sent.mail : ME.mail, at: now, v: fresh ? '4, counts from 1 February 2027' : '3, of 1 October 2026' };
+    else { sent = { name: $('cn').value.trim(), mail: $('cm').value.trim(), msg: $('msg').value.trim(), line: '' }; sent.line = `Sent to ${esc(sent.mail)} today, 2:41 pm. Not opened yet. The link works until 27 January.`; mode = 'waiting'; declined = ''; }
+    if (signed) view = 'me'; draw(true);
+  }, S === 'default' ? 700 : 30);
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  ({
+    read() { $('text-b').innerHTML = legal(fresh); ui.open('text', b); }, copy() { $('copy-b').innerHTML = `<h1 class="ui-title">Data processing agreement</h1><p>Between Pellrowe Pty Ltd and ${FIRM}, ${NO}. Version ${signed.v}.</p>${legal(fresh).replace(/<\/?mark>/g, '')}<div class="sign"><b>${esc(signed.name)}</b><p>${esc(signed.role)}, for ${FIRM}<br>Accepted online on ${signed.at}, from ${esc(signed.mail)}</p></div>`; ui.open('copy', b); },
+    other() { keep(); mode = 'send'; draw(true); }, self() { mode = 'ask'; draw(true); }, theirs() { view = 'tom'; draw(true); }, mine() { view = 'me'; draw(true); }, no() { declined = sent.name; view = 'me'; mode = 'send'; draw(true); },
+    remind() { sent.line = sent.line.replace(/(Not opened yet|Reminded[^.]*)\./, 'Reminded just now.'); $('page').querySelector('.ok p').innerHTML = sent.line; b.textContent = 'Reminded'; b.setAttribute('aria-disabled', 'true'); delete b.dataset.do; ui.say('Reminder sent'); },
+    withdraw() { const was = sent; mode = 'ask'; draw(true); ui.toast('Withdrawn. The link no longer works.', { action: 'Undo', onAction() { sent = was; mode = 'waiting'; draw(true); } }); },
+  })[b.dataset.do]();
+});
+$('print').addEventListener('click', () => print());
+/* ---- states ---- */
+const tom = { name: 'Tom Ashworth', mail: 'tom@bellbird.example', msg: 'Hi Tom, only a principal can sign this. It takes two minutes.', line: 'Sent to tom@bellbird.example today, 2:41 pm. Not opened yet. The link works until 27 January.' };
+if (S === 'colleague') mode = 'send'; if (S === 'waiting' || S === 'their-page') { sent = tom; mode = 'waiting'; if (S === 'their-page') view = 'tom'; } if (S === 'signed') signed = { name: tom.name, role: 'Principal', mail: tom.mail, at: now, v: '3, of 1 October 2026' };
+draw(); if (S === 'missing') $('sign').requestSubmit();
+});
+</script>
+</body>
+</html>

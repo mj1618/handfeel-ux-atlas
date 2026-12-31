@@ -3,7 +3,7 @@
 
 Play button, time line and time. In a page, on one line in a list, or as a voice message.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, recorded calls, voicemail, voice messages, text read aloud
@@ -76,6 +76,6 @@ In a page: a 64 px cover beside the name, controls below over the full width. In
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 - [Series page with episodes](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [Voice note with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/voice-note.md) in Speaking instead of typing: The recording is kept, with the words beside it. Press a sentence to hear it.
+- Alternative to [Press the waveform](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/press-the-waveform.md): The sound is drawn as a wave. Press anywhere to play from there, and pin notes to a moment.
 - Alternative to [Now playing screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/now-playing.md) in Music and podcast players: A large cover, the song under it and the controls. The queue opens beside or behind it.
 - Alternative to [Playback speed control](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/playback-speed.md) in Music and podcast players: Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
-- Alternative to [Audio playlist with player](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/audio-playlist.md) in Video galleries and playlists: A small player on top, the songs below as lines. Press a line to hear it.

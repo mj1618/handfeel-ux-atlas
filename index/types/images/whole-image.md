@@ -3,7 +3,7 @@
 
 The picture gets smaller until all of it fits in the box. Nothing is cut off.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products on a plain background, logos, receipts, documents, drawings and screenshots
@@ -78,3 +78,4 @@ Two boxes in a row, less space inside. In their own shape the pictures go below 
 - [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
 - [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
 - Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.
+- Alternative to [Complex picture with a full text version](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-full-text.md): A diagram, plan or chart with all it says in words or as a table, beside it or behind a button.

@@ -3,7 +3,7 @@
 
 Save and Cancel stand under the form. The result appears right beside them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.
@@ -89,6 +89,8 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/panel-with-field.md) in Action panels (single settings): One field with its own Save button, and a line that shows the result.
+- Alternative to [Ask for a reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/ask-for-a-reason.md): Save asks why when a field matters: a short list and a note. The history keeps the answer.
+- Alternative to [Update the template too?](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/update-the-template-too.md): When a run is finished it lists what differed from the template, and you tick what to keep.
 
 ## Tested by agents, not by people
 

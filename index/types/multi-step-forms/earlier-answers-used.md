@@ -3,7 +3,7 @@
 
 Names and choices you gave before appear in the next questions and fill in answers for you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms about several people or things, and forms where one answer decides others: name on a card, currency, email address

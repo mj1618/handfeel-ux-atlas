@@ -76,7 +76,7 @@ One pad fills the width, keys 60 px high, the number above it.
 
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 - [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md) in Number, money and slider fields: A few ready amounts to press, and Other to type your own.
-- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN and expiry date fields: Press four digits on a keypad, or touch the fingerprint sensor.
+- [PIN keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/pin-keypad.md) in ID, tax, PIN, expiry date and number plate fields: Press four digits on a keypad, or touch the fingerprint sensor.
 - [Formula keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/formula-keyboard.md): Field names, digits and signs as keys. The result stands under the formula as you build it.
 - Alternative to [On-screen keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/full-keyboard.md): Letters, numbers and signs drawn in the page. Touch the keys to fill the field above.
 - Alternative to [Number pad, one reading at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/number-pad-entry.md) in Vital signs and shift handover: One question and large keys. It goes to the next reading by itself when the number is complete.

@@ -153,7 +153,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Leaderboard by figures `leaderboard-by-figures` | component | 34 | built | `stacked-lists` | 1 of 7 | People, shops or teams ranked by a result |
 | User flow chart `user-flow-chart` | component | 34 | built | `customer-paths` | 3 of 4 | The routes people take through pages or steps |
 | Screen click path `screen-click-path` | screen | 33 | built | `customer-paths` | 2 of 2 | Next steps after a page |
-| Alert rules list `alert-rules-list` | screen | 32 | mapped |  | 0 of 2 | All rules, their state and when they last fired |
+| Alert rules list `alert-rules-list` | screen | 32 | built | `alert-watch` | 1 of 3 | All rules, their state and when they last fired |
 | Calendar chart `calendar-chart` | component | 32 | built | `pattern-charts` | 1 of 1 | Values or icons on a calendar page |
 | Combined score card `combined-score-card` | component | 32 | built | `sales-targets` | 1 of 4 | One score from many things, with what raised or lowered it |
 | Dashboard variables `dashboard-variables` | component | 32 | built | `dashboard-filters` | 3 of 4 | Choices on top that swap server, region or customer everywhere |

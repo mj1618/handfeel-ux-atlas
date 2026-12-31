@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request files by link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .mine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; align-items: start; } .mine h1, .card h1 { margin: 0; } .mine > div { display: grid; gap: 20px; }
+  .cap { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .card { width: min(560px, 100%); margin: 0 auto; box-sizing: border-box; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .card > * { min-width: 0; margin: 0; } .card p { margin: 0; overflow-wrap: anywhere; } .card h1 { overflow-wrap: anywhere; } .who { display: flex; align-items: center; gap: 10px; } .theirs { padding: 40px 16px; } .theirs .samples { margin-top: 20px; justify-content: center; }
+  .last { display: flex; align-items: center; gap: 8px; font-weight: 500; } .last .ui-icon { flex: none; color: var(--text-muted); }
+  .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .fs { margin: 0; padding: 0; list-style: none; } .fs li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .fs li > .ui-icon { color: var(--text-muted); } .fs .is-bad small { color: var(--bad); } .fs small { white-space: normal; } .fs .ui-two { min-width: 0; } .fs .ui-progress { margin-top: 4px; }
+  .link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .link .ui-input { text-overflow: ellipsis; } .hero { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .hero h2 { margin: 0; font-size: var(--fs-16); }
+  .in h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .in h3 { margin: 16px 0 0; font-size: var(--fs-14); font-weight: 500; line-height: 20px; } .in h3 span { font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); }
+  .thumb { transform-origin: 0 0; } .side .card { padding: 20px; }
+  @media (max-width: 860px) { .mine { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 16px 40px; } .theirs { padding: 0; } .theirs .card { border: 0; border-radius: 0; padding: 24px 16px; } .theirs .samples { padding: 0 16px 24px; margin-top: 0; justify-content: flex-start; } .form ~ .side { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><span class="ui-segment" role="group" aria-label="Whose screen" id="whose"><button aria-pressed="true" data-value="me">You ask for files</button><button aria-pressed="false" data-value="them">They open the link</button></span></div>
+<main id="main"></main>
+<script>
+const $id = (n) => document.getElementById(n), e_ = ui.escape, D = (n) => ui.date.addDays(ui.date.today(), n), DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const SAMPLE = { 'oak-desk-front.jpg': 3.2, 'assembly-guide.pdf': 2.4, 'safety-certificate-2026.pdf': 0.6, 'oak-desk.mov': 96 }, URL_ = 'files.harrow.example/r/oak-desk-7k2w';
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${DAYS[d.getDay()]} ${ui.date.text(d).replace(/ \d{4}$/, '')}`; }, mb = (n) => `${n.toFixed(1)} MB`, pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+let side, r, made, ended, got, files, sent, form, who, tick, badWho;
+const FOLDERS = ['Suppliers / Oak desk / From outside', 'Suppliers / Oak desk', 'Inbox'];
+const icon = (f) => ui.icon(/pdf$/.test(f.n) ? 'file' : 'image');
+/* Their page. The same markup is the preview beside your form */
+const card = (live) => { const over = ended && !r.late, busy = files.some((f) => f.p < 100 && !f.bad), good = files.filter((f) => !f.bad); return `<div class="card"><div class="who"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-two"><span>Harrow Furniture</span><small>Imogen Kettle asks you for files</small></span></div>
+  ${sent && live ? `<div class="ui-stack"><h1 class="ui-title" tabindex="-1" id="th">${pl(sent.length, 'file')} sent</h1><p>Imogen has them and got a message. You can close this page.</p><ul class="fs">${sent.map((f) => `<li>${icon(f)}<span class="ui-two"><span>${e_(f.n)}</span><small>${mb(f.s)}</small></span>${ui.icon('check')}</li>`).join('')}</ul><div><button class="ui-btn" id="again">Send more files</button></div></div>`
+  : over ? `<h1 class="ui-title" id="th" tabindex="-1">This request has ended</h1><p>The last day for “${e_(r.t)}” was ${day(r.d)}. Files can no longer be sent here.</p><div><button class="ui-btn" id="more">Ask Imogen for more time</button></div>`
+  : `<h1 class="ui-title" id="th" tabindex="-1">${e_(r.t || 'What do you need?')}</h1>${r.m ? `<p>${e_(r.m)}</p>` : ''}<p class="last">${ui.icon('calendar', 'sm')}${ended ? `<span>The last day was ${day(r.d)}. You can still send files, marked as late.</span>` : r.d ? `<span>Until ${day(r.d)}</span>` : '<span>No last day</span>'}</p>
+  <label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop files here</b><span>or choose them. PDF, JPG or PNG, up to 20 MB each</span><input type="file" multiple aria-label="Choose files" ${live ? '' : 'disabled'}></label>
+  ${files.length && live ? `<ul class="fs" id="fs">${files.map((f, i) => `<li class="${f.bad ? 'is-bad' : ''}">${f.bad ? ui.icon('alert') : icon(f)}<span class="ui-two"><span>${e_(f.n)}</span><small>${f.bad ? 'Videos cannot be sent. Use PDF, JPG or PNG' : f.p < 100 ? `${mb(f.s * f.p / 100)} of ${mb(f.s)}` : `${mb(f.s)}, uploaded`}</small>${!f.bad && f.p < 100 ? `<progress class="ui-progress" max="100" value="${f.p}" aria-label="Uploading ${e_(f.n)}"></progress>` : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${i}" aria-label="Remove ${e_(f.n)}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul>` : ''}
+  ${r.who ? `<div class="ui-fields"><div class="ui-field"><label class="ui-label" for="${live ? 'wn' : 'pn'}">Your name</label><input class="ui-input" id="${live ? 'wn' : 'pn'}" autocomplete="name" value="${live ? e_(who.n) : ''}" ${live ? '' : 'disabled'} ${live && badWho ? 'aria-invalid="true" aria-describedby="we"' : ''}>${live && badWho ? `<p class="ui-error" id="we">${ui.icon('alert', 'sm')}<span>Write your name, so Imogen knows who sent the files</span></p>` : ''}</div></div>` : ''}
+  <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg" id="${live ? 'send' : 'psend'}" ${live && good.length && !busy ? '' : 'disabled'}>${busy ? 'Uploading' : good.length && live ? `Send ${pl(good.length, 'file')}` : 'Send files'}</button><p class="cap">No account needed. Only Harrow Furniture sees your files. You cannot see what others sent.</p></div>`}</div>`; };
+function mine() {
+  if (!made || form) return `<div class="mine"><div class="form"><h1 class="ui-title">${made ? 'Change the request' : 'Request files'}</h1><form id="f" class="ui-fields" novalidate>
+    <div class="ui-field"><label class="ui-label" for="t">What do you need?</label><input class="ui-input" id="t" value="${e_(r.t)}" maxlength="80" aria-describedby="te"><p class="ui-error" id="te" hidden>${ui.icon('alert', 'sm')}<span>Say what you need, such as Photos of the oak desk</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="m">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="m" rows="3">${e_(r.m)}</textarea></div>
+    <div class="ui-field is-half"><label class="ui-label" for="d">Last day <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="dd"><input class="ui-input" id="d" data-value="${r.d}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="fo">Files go to</label><span class="ui-select"><select id="fo" aria-describedby="foh">${FOLDERS.map((x) => `<option ${x === r.f ? 'selected' : ''}>${x}</option>`).join('')}</select></span><p class="ui-help" id="foh">People with the link never see this folder or its name.</p></div>
+    <div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="w" ${r.who ? 'checked' : ''}><span>Ask for their name</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="l" ${r.late ? 'checked' : ''}><span>Take late files too, and mark them</span></label></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${made ? 'Save' : 'Create link'}</button>${made ? '<button class="ui-btn" type="button" id="no">Cancel</button>' : ''}</div></form></div><section class="side" aria-label="What they will see"><p class="cap">What they will see</p><div id="pre" inert>${card(false)}</div></section></div>`;
+  const by = Object.entries(Object.groupBy ? Object.groupBy(got, (g) => g.w) : got.reduce((a, g) => ((a[g.w] ??= []).push(g), a), {}));
+  return `<div class="mine"><div><div class="ui-stack ui-stack--sm"><h1 class="ui-title" id="mt" tabindex="-1">${e_(r.t)}</h1><p class="ui-muted" style="margin:0">${ended ? `Ended on ${day(r.d)}.` : r.d ? `Open until ${day(r.d)}.` : 'Open, no last day.'} Files go to ${e_(r.f)}.</p></div>
+    <div class="hero"><h2>${ended ? 'The link takes no more files' : 'Send this link to anyone'}</h2><div class="link"><input class="ui-input" readonly value="${URL_}" aria-label="Link"><button class="ui-btn ui-btn--primary" data-ui-copy="${URL_}">Copy link</button></div><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-copy="${e_(`${r.t}. ${r.m} ${r.d ? `Please send them by ${day(r.d)}: ` : ''}${URL_}`)}">Copy with the message</button><button class="ui-btn" id="edit">Change</button><button class="ui-btn" id="end">${ended ? 'Open again for a week' : 'Close now'}</button></div></div></div>
+    <section class="in"><h2>Arrived <span class="ui-muted ui-num" style="font-weight:400">${got.length}</span></h2>${got.length ? by.map(([w, l]) => `<h3>${e_(w)} <span>${l[0].at}</span></h3><ul class="fs">${l.map((f) => `<li>${icon(f)}<span class="ui-two"><span>${e_(f.n)}</span><small>${mb(f.s)}${f.late ? ', late' : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open="${e_(f.n)}" aria-label="Open ${e_(f.n)}">${ui.icon('external', 'sm')}</button></li>`).join('')}</ul>`).join('') : '<p class="ui-muted">Nothing yet. You get a message when the first file is here.</p>'}</section></div>`;
+}
+const draw = () => { $id('main').innerHTML = side === 'me' ? mine() : `<div class="theirs">${card(true)}${!sent && !(ended && !r.late) ? `<div class="samples"><span>Sample files:</span>${Object.keys(SAMPLE).map((n) => `<button class="ui-btn ui-btn--sm" data-s="${n}">${n}</button>`).join('')}</div>` : ''}</div>`; $id('whose').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); };
+const add = (l) => { l.forEach(({ n, s }) => files.push({ n, s, p: 0, bad: !/\.(pdf|jpe?g|png)$/i.test(n) || s > 20 })); draw(); clearInterval(tick); tick = setInterval(() => { const f = files.find((x) => !x.bad && x.p < 100); if (!f) { clearInterval(tick); return; } f.p = Math.min(100, f.p + 34); if (side === 'them' && !sent) { const id = document.activeElement?.id, x = document.activeElement?.dataset.s, st = [document.activeElement?.selectionStart, document.activeElement?.selectionEnd]; draw(); const a = id ? $id(id) : x ? document.querySelector(`[data-s="${x}"]`) : null; a?.focus({ preventScroll: true }); if (id === 'wn') a.setSelectionRange(...st); } }, 260); };
+document.addEventListener('ui:files', (e) => add([...e.detail.files].map((f) => ({ n: f.name, s: Math.max(0.1, f.size / 1e6) }))));
+$id('whose').addEventListener('ui:change', (e) => { side = e.detail.value; draw(); });
+const pre = () => { const p = $id('pre'); if (p) p.innerHTML = card(false); };
+document.addEventListener('input', (e) => { const t = e.target; if (t.id === 't') { r.t = t.value; $id('te').hidden = true; t.removeAttribute('aria-invalid'); pre(); } if (t.id === 'm') { r.m = t.value; pre(); } if (t.id === 'wn') { who.n = t.value; if (badWho && t.value.trim()) { badWho = false; $id('we')?.remove(); t.removeAttribute('aria-invalid'); } } });
+document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'w') { r.who = t.checked; pre(); } if (t.id === 'l') r.late = t.checked; if (t.id === 'fo') r.f = t.value; });
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'dd') { r.d = e.detail.value || ''; pre(); } });
+let before;
+document.addEventListener('submit', (e) => { if (e.target.id !== 'f') return; e.preventDefault(); if (!r.t.trim()) { $id('te').hidden = false; $id('t').setAttribute('aria-invalid', 'true'); return $id('t').focus(); } if ($id('d').getAttribute('aria-invalid')) return $id('d').focus(); const isNew = !made; made = true; form = false; ended = false; draw(); ui.settle($id('main')); $id('mt').focus(); if (isNew) ui.toast('The link is ready', { kind: 'good' }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.s) add([{ n: d.s, s: SAMPLE[d.s] }]); if (d.x) { const i = +d.x, f = files.splice(i, 1)[0]; draw(); (document.querySelector(`[data-x="${Math.min(i, files.length - 1)}"]`) ?? document.querySelector('.ui-drop input')).focus(); ui.toast(`${f.n} removed`, { action: 'Undo', onAction() { files.splice(i, 0, f); draw(); } }); }
+  if (d.open) ui.toast(`${d.open} would open`); if (b.id === 'edit') { before = { ...r }; form = true; draw(); $id('t').focus(); } if (b.id === 'no') { r = before; form = false; draw(); $id('edit').focus(); }
+  if (b.id === 'end') { const was = [ended, r.d]; if (ended) { ended = false; r.d = ui.date.iso(D(7)); } else { ended = true; r.d = ui.date.iso(D(0)); r.late = false; } draw(); $id('end').focus(); ui.toast(ended ? 'Closed. Whoever opens the link reads that it has ended' : `Open again until ${day(r.d)}`, { action: 'Undo', onAction() { [ended, r.d] = was; draw(); } }); }
+  if (b.id === 'send') { if (r.who && !who.n.trim()) { badWho = true; draw(); return $id('wn').focus(); } sent = files.filter((f) => !f.bad); got = [...sent.map((f) => ({ n: f.n, s: f.s, w: who.n.trim() || 'Somebody with the link', at: 'just now', late: ended })), ...got]; files = []; draw(); $id('th').focus(); }
+  if (b.id === 'again') { sent = null; draw(); $id('th').focus(); } if (b.id === 'more') ui.toast('Imogen has been asked for more time', { kind: 'good' }); });
+for (const t of ['dragover', 'drop']) addEventListener(t, (e) => { if (!e.target.closest?.('.ui-drop')) e.preventDefault(); });
+function go(s) {
+  clearInterval(tick); r = { t: 'Photos and papers for the oak desk', m: 'Please send one photo from the front, the assembly guide and the safety certificate.', d: '2027-01-08', f: FOLDERS[0], who: true, late: false }; made = s !== 'default'; form = false; ended = s === 'ended'; files = []; sent = null; badWho = false; who = { n: '' }; side = ['their-page', 'files-chosen', 'files-sent', 'ended'].includes(s) ? 'them' : 'me';
+  if (s === 'ended') r.d = '2026-12-22'; const mk = (n) => ({ n, s: SAMPLE[n], p: 100, bad: /mov$/.test(n) });
+  got = ['files-arrived', 'files-sent'].includes(s) ? [{ n: 'oak-desk-front.jpg', s: 3.2, w: 'Dana Whitlock', at: 'today, 2:12 pm' }, { n: 'assembly-guide.pdf', s: 2.4, w: 'Dana Whitlock', at: 'today, 2:12 pm' }, { n: 'safety-certificate-2026.pdf', s: 0.6, w: 'Office of Pell and Rowe Joinery', at: 'yesterday, 4:50 pm' }] : [];
+  if (s === 'files-chosen') { files = ['oak-desk-front.jpg', 'assembly-guide.pdf', 'oak-desk.mov'].map(mk); who.n = 'Dana Whitlock'; } if (s === 'files-sent') sent = ['oak-desk-front.jpg', 'assembly-guide.pdf'].map(mk); draw();
+}
+let booted = false; document.addEventListener('ui:state', () => { if (booted) go(ui.state); }); addEventListener('load', () => { booted = true; go(ui.state); });
+</script>
+</body>
+</html>

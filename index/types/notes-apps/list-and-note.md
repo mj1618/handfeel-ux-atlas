@@ -3,7 +3,7 @@
 
 All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A notes page in any product, and any collection of texts that people open again and again.

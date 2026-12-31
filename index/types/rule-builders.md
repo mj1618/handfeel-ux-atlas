@@ -3,8 +3,8 @@
 
 Let someone say which records a rule applies to, and what then happens.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: condition builder, rule builder, segment builder, query builder, filter builder, if then rules, audience builder, workflow rules, automation rules, AND OR logic, decision table, bank rules, business rules, natural language rule builder, AI rule builder, if this then that.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: rule-builders/grid-with-fallback.
+8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: condition builder, rule builder, segment builder, query builder, filter builder, if then rules, audience builder, workflow rules, automation rules, AND OR logic, decision table, bank rules, business rules, natural language rule builder, AI rule builder, if this then that, rules matrix, rule grid, fallback rules, default and exceptions, rules by customer and item type, circulation rules, loan policy matrix, price matrix.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one rule truly needs both and and or: **Nested AND/OR groups** (`nested-groups`). Boxes show what belongs together. If the two halves can be two rules, a decision table did it in 4 presses against 10, and says why an order is left out.
 - If many similar rules differ only in their values, and order matters: **Decision table** (`decision-table`). Either-or is one more row, rules that never apply are marked, and one order can be tried to see which rule decides.
 - If there are many fields and people do not know their names: **AI rule builder** (`describe-in-words`). Writing it is quickest, as long as the reading is shown phrase by phrase. Keep condition rows below it to correct it.
+- If two kinds decide together, such as customer and item, and most pairs follow a default: **Grid of two kinds with a fallback** (`grid-with-fallback`). Every pair shows its answer and where it comes from, and only the exceptions are filled in.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Rule test on past records | Any builder, then a test | Same as its builder | Good | Caught, held needlessly, missed | Good | High: needs history and outcomes |
 | AI rule builder | Write a sentence, check the reading | And only, one rule at once | Very good to start | Phrase by phrase, with count | Good, also dictated | High: AI and checks |
 | Decision table | Fill in cells | Many rules, first fit decides | Medium | Try a record, count per rule | Fair, rules become cards | High |
+| Grid of two kinds with a fallback | Fill in a cell | One answer per pair, with defaults | Good: look up row and column | Every result is in its cell | Good: one customer at a time | Medium |
 
 ## Options
 
@@ -66,6 +68,11 @@ Type the rule in your own words and check how each phrase was understood. Best f
 Every rule is a table row; the first row that fits decides what happens. Best for: Many rules over the same few fields: approval limits, shipping prices, commission, routing, tax. Avoid when: There are only one or two rules, or each rule looks at different fields. In the test: The hard wish was just one more row. It feels like too much for a single rule and right for five.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/decision-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/decision-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/decision-table.html)
 
+### 8. Grid of two kinds with a fallback (`grid-with-fallback`)
+
+Customers down, items across, a rule where they meet. An empty cell shows the default it follows. Best for: Return periods, loan rules, prices, fees, delivery times and access by two kinds: customer and item, role and place, plan and country. Avoid when: Three or more things decide, amounts and ranges matter, or the order of rules does. Take a decision table.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/grid-with-fallback.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/grid-with-fallback.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/grid-with-fallback-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/grid-with-fallback.html)
+
 ## Pitfalls
 
 - No sign of whom the rule catches. A typing mistake such as 50 for 500 then shows only when customers complain.
@@ -84,6 +91,7 @@ Every rule is a table row; the first row that fits decides what happens. Best fo
 - Redrawing a row while somebody types in its select. The browser then starts the search again, and "Deliv" picks Earlier orders. Leave the control in use in the page.
 - Two buttons with the same words, one inside the group and one outside. Say how it joins: And condition, Or condition.
 - Reading "but not if they collect it" as its opposite. Try the exceptions first when a model or a parser writes the rule.
+- An empty cell in a grid of rules with nothing in it. Nobody knows if it means no, not set or the default. Show the value it takes and where from.
 
 ## Test results
 
@@ -116,6 +124,6 @@ Goals:
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=rule-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.json

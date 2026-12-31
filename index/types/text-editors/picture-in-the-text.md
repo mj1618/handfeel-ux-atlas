@@ -3,7 +3,7 @@
 
 Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, help pages, product texts and wiki pages in which pictures stand between the paragraphs
@@ -92,7 +92,7 @@ Pictures always take the full width of the text, whatever was chosen; the bar sa
 ## Also consider
 
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
-- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [File picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
 - Alternative to [Stock photo search in the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/stock-media-search.md) in Media library pages: Search free and licensed photos, videos and sounds beside your text, and put one in.

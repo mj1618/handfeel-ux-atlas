@@ -3,7 +3,7 @@
 
 The headline says open or closed. Address, directions and phone are right under it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, cafés, salons, clinics and garages that people walk or drive to
@@ -91,8 +91,8 @@ One column: headline, first branch with Directions and the number side by side, 
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
-- Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md): Large photos of the place and the work, with a booking bar that stays in view.
-- Alternative to [Tradesperson website with urgent call first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/urgent-call-first-site.md) in Websites for local trades: The first screen says when somebody can be there and shows the number as one large button.
+- Alternative to [Photo-led site, book from a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/photo-led-one-page-site.md): Large photos of the place and the work, with a booking bar that stays in view.
+- Alternative to [First visit, minute by minute](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/first-visit-explained.md): What happens in the first hour, who meets you, what to bring, and a free time to book.
 
 ## Tested by agents, not by people
 

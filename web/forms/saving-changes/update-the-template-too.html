@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock order: change the template too?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .ui-page { max-width: 720px; margin-inline: auto; width: 100%; } .crumb { color: var(--text-muted); font-size: var(--fs-13); }
+  .lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto 36px; gap: 4px 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .lines .ui-stepper { width: 128px; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ok { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; } .ok > .ui-icon { margin-top: 4px; color: var(--good); } .ok h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .ok p { color: var(--text-muted); }
+  .ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .ask h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ask .lead { color: var(--text-muted); margin-top: 2px; text-wrap: pretty; }
+  .diff { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .diff li { border-bottom: 1px solid var(--line); } .diff label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; cursor: pointer; } .diff label:hover { background: var(--wash-1); } .diff small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .diff .to { grid-row: 1; grid-column: 3; text-align: right; font-variant-numeric: tabular-nums; } .diff .to s { color: var(--text-muted); } .diff .nm { overflow-wrap: anywhere; } .diff input { grid-row: 1; }
+  .new { display: grid; gap: 12px; } .new .ui-field { max-width: 360px; } .after { display: flex; gap: 6px; } .after .ui-icon { flex: none; margin-top: 3px; color: var(--good); }
+  @media (max-width: 860px) { .ui-page { padding-top: 20px; } }
+  @media (max-width: 640px) { .ask { border: 0; border-top: 1px solid var(--line-press); border-radius: 0; padding: 20px 0 0; } .do .ui-btn { flex: 1 1 100%; } .diff label { grid-template-columns: auto minmax(0, 1fr); padding: 12px 0; } .diff .to { grid-column: 2; grid-row: auto; text-align: left; } .lines li { gap: 4px 8px; } .lines .ui-stepper { width: 124px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" aria-current="page">Orders</a><a class="ui-tab" href="#products">Products</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#orders" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Stock order</span></header>
+<main class="ui-page" id="page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape, born = performance.now();
+const clock = () => { const m = 642 + Math.floor((performance.now() - born) / 60000); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, "0")} am`; };
+const S = ui.state, NAMES = { mug: 'Ceramic mug 350 ml', bowl: 'Ceramic bowl', towel: 'Linen tea towel, set of 2', glass: 'Drinking glass 300 ml, box of 6', tray: 'Oak serving tray' };
+/* how often each difference happened in the last three orders: what repeats is ticked for you */
+const OFTEN = { 'mug 36': 'The same in the last 3 orders', 'towel 10': 'Also added last month', 'glass undefined': 'Also left out last month' };
+let tpl = { name: 'Monthly stock order', lines: { mug: 24, bowl: 12, glass: 8 }, note: 'Deliver to the side door' }, run = S === 'nothing-differs' ? structuredClone(tpl) : S === 'default' || S !== 'before-the-end' ? { lines: { mug: 36, bowl: 12, towel: 10, tray: 2 }, note: 'Closed on 1 January, deliver on the 4th' } : structuredClone(tpl);
+const may = S !== 'may-not-change-it', met = S === 'changed-meanwhile'; if (met) { tpl.lines.mug = 30; }
+let ticked = null, view = 'ask', out = '', naming = false;
+const n = (c, w) => `${c} ${c === 1 ? w : w + 's'}`;
+function diffs() {
+  const d = []; for (const k in NAMES) { const a = tpl.lines[k], b = run.lines[k]; if (a === b) continue; d.push({ k, name: NAMES[k], to: a == null ? `Add ${b}` : b == null ? 'Take out' : `<s>${a}</s> ${b}`, say: a == null ? `add ${b}` : b == null ? 'take out' : `from ${a} to ${b}`, small: (met && k === 'mug' ? 'Emma changed this from 24 to 30 on Tuesday. ' : '') + (OFTEN[`${k} ${b}`] || 'First time'), often: !!OFTEN[`${k} ${b}`] && !(met && k === 'mug'), set(t) { b == null ? delete t.lines[k] : (t.lines[k] = b); } }); }
+  if (run.note !== tpl.note) d.push({ k: 'note', name: 'Delivery note', to: 'Replace', say: `replace with ${run.note}`, small: `“${run.note}”`, often: false, set(t) { t.note = run.note; } });
+  return d;
+}
+const picked = () => diffs().filter((d) => ticked.has(d.k));
+/* ---- the run ---- */
+function drawRun() {
+  $('page').innerHTML = `<div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Stock order for January</h1></div><p class="ui-pagehead__lead">Started from the template ${tpl.name}. What you change here stays in this order.</p></div>
+    <ul class="lines" id="lines"></ul><div class="do"><span class="ui-select"><select id="more" aria-label="Add a product"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="note">Delivery note</label><input class="ui-input" id="note" autocomplete="off" value="${esc(run.note)}"></div><div class="do"><button class="ui-btn ui-btn--primary" type="button" id="place">Place order</button></div>`;
+  $('note').oninput = () => { run.note = $('note').value.trim(); }; lines();
+  $('more').onchange = () => { const k = $('more').value; if (!k) return; run.lines[k] = 10; lines(); $('q-' + k).focus(); };
+  $('place').onclick = () => { if ($('place').getAttribute('aria-busy') === 'true') return; $('place').setAttribute('aria-busy', 'true'); setTimeout(() => { ticked = null; out = ''; view = 'ask'; drawEnd(true); }, 700); };
+}
+function lines() {
+  $('lines').innerHTML = Object.keys(NAMES).filter((k) => run.lines[k] != null).map((k) => `<li><span>${NAMES[k]}</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="q-${k}" data-k="${k}" type="number" min="1" max="999" value="${run.lines[k]}" aria-label="Quantity of ${NAMES[k]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${k}" aria-label="Remove ${NAMES[k]}">${ui.icon('x', 'sm')}</button></li>`).join('');
+  $('more').innerHTML = `<option value="">Add a product</option>` + Object.keys(NAMES).filter((k) => run.lines[k] == null).map((k) => `<option value="${k}">${NAMES[k]}</option>`).join('');
+}
+document.addEventListener('input', (e) => { const k = e.target.dataset?.k; if (k && +e.target.value > 0) run.lines[k] = +e.target.value; });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const k = b.dataset.rm, was = run.lines[k]; if (Object.keys(run.lines).length === 1) return ui.toast('An order needs at least one product'); delete run.lines[k]; lines(); $('more').focus(); ui.toast(`${NAMES[k]} removed`, { action: 'Undo', onAction() { run.lines[k] = was; lines(); } }); });
+/* ---- the end: the order is placed first, then the question, which nobody has to answer ---- */
+const buttons = () => { const c = picked().length; return naming ? '' : !may ? `<button class="ui-btn ui-btn--primary" type="button" data-do="suggest">${c ? `Suggest ${n(c, 'change')} to Emma` : 'Do not suggest anything'}</button><button class="ui-btn" type="button" data-do="name">Save as my own template</button>` : c ? `<button class="ui-btn ui-btn--primary" type="button" data-do="update">Update template with ${n(c, 'change')}</button><button class="ui-btn" type="button" data-do="keep">Keep it as it is</button><button class="ui-btn ui-btn--ghost" type="button" data-do="name">Save as a new template</button>` : `<button class="ui-btn ui-btn--primary" type="button" data-do="keep">Keep it as it is</button><button class="ui-btn ui-btn--ghost" type="button" data-do="name">Save as a new template</button>`; };
+function drawEnd(focus) {
+  const d = diffs(); ticked ??= new Set(d.filter((x) => x.often).map((x) => x.k));
+  const box = out ? `<div class="after" role="status">${ui.icon('check')}<p>${out}</p></div>` : !d.length ? `<p class="ui-muted">Nothing differed from ${tpl.name}, so the template stays as it is.</p>` : `<section class="ask" aria-labelledby="ask-t"><div><h2 id="ask-t">${may ? 'Change the template too?' : 'Should the template change too?'}</h2><p class="lead">${n(d.length, 'thing')} differed from ${tpl.name}. ${may ? 'Tick what next month’s order should start with.' : 'Only Emma Clarke can change it. Tick what she should take over.'}</p></div><ul class="diff">${d.map((x) => `<li><label><input class="ui-check" type="checkbox" value="${x.k}"${ticked.has(x.k) ? ' checked' : ''} aria-label="${esc(x.name)}: ${esc(x.say)}. ${esc(x.small)}"><span class="nm">${x.name}</span><span class="to">${x.to}</span><small>${esc(x.small)}</small></label></li>`).join('')}</ul><div id="act">${act()}</div></section>`;
+  $('page').innerHTML = `<div class="ok">${ui.icon('check-circle')}<div><h1 tabindex="-1">Order PO-1042 is placed</h1><p>${n(Object.keys(run.lines).length, 'product')} from Harbour Ceramics, for January. Placed today, 10:42 am.</p></div></div>${box}<div class="do"><button class="ui-btn ui-btn--ghost" type="button" data-do="again" style="margin-left:-12px">Start the next order from this template</button></div>`;
+  if (focus) { $('page').querySelector('h1').focus(); scrollTo(0, 0); ui.settle($('page')); }
+}
+const act = () => (naming ? `<form class="new" id="newf" novalidate><div class="ui-field"><label class="ui-label" for="nm">Name of the new template</label><input class="ui-input" id="nm" autocomplete="off" value="January stock order" aria-describedby="nm-h nm-e"><p class="ui-help" id="nm-h">Holds this order exactly as you placed it. ${tpl.name} does not change.</p><p class="ui-error" id="nm-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="do"><button class="ui-btn ui-btn--primary">Save new template</button><button class="ui-btn" type="button" data-do="noname">Back</button></div></form>` : `<div class="do">${buttons()}</div>`);
+document.addEventListener('change', (e) => { if (!e.target.closest('.diff')) return; e.target.checked ? ticked.add(e.target.value) : ticked.delete(e.target.value); if (!naming) $('act').innerHTML = act(); });
+const end = (text, undo) => { out = text + (undo ? ` <button class="ui-link" type="button" data-do="undo" style="border:0;background:none;padding:2px 4px;margin:-2px 0;font:inherit;cursor:pointer">Undo</button>` : ''); back = undo; naming = false; drawEnd(); $('page').querySelector('h1').focus({ preventScroll: true }); };
+let back = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  ({
+    update() { const was = structuredClone(tpl), p = picked(), left = diffs().length - p.length; for (const x of p) x.set(tpl); end(`${tpl.name} is updated with ${n(p.length, 'change')}.${left ? ` ${left === 1 ? 'One stays' : left + ' stay'} in this order only.` : ''}`, () => { tpl = was; }); },
+    keep() { end(`${tpl.name} stays as it is. Your changes are in this order only.`, () => {}); }, suggest() { const c = picked().length; end(c ? `${n(c, 'change')} suggested to Emma Clarke. You hear from her when she decides.` : `Nothing was suggested. ${tpl.name} stays as it is.`, () => {}); },
+    name() { naming = true; $('act').innerHTML = act(); $('nm').focus(); $('nm').select(); }, noname() { naming = false; $('act').innerHTML = act(); $('act').querySelector('[data-do="name"]').focus(); },
+    undo() { back(); out = ''; drawEnd(); $('ask-t')?.setAttribute('tabindex', '-1'); $('ask-t')?.focus(); }, again() { run = structuredClone(tpl); naming = false; drawRun(); $('page').querySelector('h1').focus(); scrollTo(0, 0); },
+  })[b.dataset.do]();
+});
+document.addEventListener('submit', (e) => { if (e.target.id !== 'newf') return; e.preventDefault(); const v = $('nm').value.trim(), why = !v ? 'Give the template a name' : v.toLowerCase() === tpl.name.toLowerCase() ? 'There is already a template with this name' : ''; $('nm-e').hidden = !why; $('nm-e').lastElementChild.textContent = why; if (why) { $('nm').setAttribute('aria-invalid', 'true'); return $('nm').focus(); } end(`${esc(v)} is saved as a new template. ${tpl.name} did not change.`, () => {}); });
+/* ---- states ---- */
+if (S === 'before-the-end') drawRun(); else { drawEnd(); if (S === 'updated') $('act').querySelector('[data-do="update"]').click(); if (S === 'new-template') $('act').querySelector('[data-do="name"]').click(); }
+});
+</script>
+</body>
+</html>

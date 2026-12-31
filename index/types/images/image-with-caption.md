@@ -3,7 +3,7 @@
 
 A line below or beside the picture explains it, and a quieter one names who made it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, help pages, reports, case studies and property pages
@@ -76,3 +76,4 @@ Always below the picture, full width. Three pictures of a group stay in one row 
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- Alternative to [Complex picture with a full text version](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/picture-with-full-text.md): A diagram, plan or chart with all it says in words or as a table, beside it or behind a button.

@@ -3,7 +3,7 @@
 
 One row per class, days across, times in the cells. Good for "when is yoga?".
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Swimming, language and music schools, clubs, and any regular week people know by name
@@ -73,3 +73,4 @@ Each class is a block: name, teacher and room, then a line for each day with its
 - [Weekly timetable grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/weekly-timetable-grid.md): Monday to Saturday side by side, morning to evening. Press a class for its details.
 - [Timetable with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/timetable-with-filters.md): All classes of the next seven days as a list. Narrow it by kind, teacher or time of day.
 - [Course cards with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-cards-with-filters.md) in Course catalogues: Cards with the next class and the price. Tick subject, level and time to narrow them.
+- Alternative to [Cinema showtimes under each film](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/times-under-each-film.md): Films one below the other. Under each, its times by cinema. Press a time to choose seats.

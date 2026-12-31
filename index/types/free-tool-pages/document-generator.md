@@ -3,7 +3,7 @@
 
 Fill in a form and watch the finished document beside it, then download it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, contracts, quotes, email signatures, QR codes, CVs, policies, name badges
@@ -79,3 +79,4 @@ Fill in and See invoice are two buttons on top that switch the view. A bar at th
 
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- Alternative to [QR code maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/qr-code-maker.md): Choose what the code opens, see it drawn as you type, and download it once it scans.

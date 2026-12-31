@@ -4,7 +4,7 @@
 Give a result at once, without an account, and show what more there is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: free tools, online tool, side product, free side product, converter page, file converter, one-job tool page, generator page, calculator page, engineering as marketing, lead magnet tool, website grader.
+7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: free tools, online tool, side product, free side product, converter page, file converter, one-job tool page, generator page, calculator page, engineering as marketing, lead magnet tool, website grader, QR code maker, QR code generator, QR code designer, QR code with logo, Wi-Fi QR code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,9 +12,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the answer is a number worked out from two to five others: **Calculator page with explanation** (`calculator-page`). The answer changes while people type, and the explanation below brings them from search.
 - If people bring one file and want a better one back: **Drop a file, get a file** (`file-converter`). Drop, look, download. Nothing to learn, and they see what was lost before they take it.
 - If people paste text, data or code and need it in another form: **Two-pane converter, input left, result right** (`two-pane-converter`). Both sides stay in view, so a mistake is seen where it is made.
-- If the result is a document or a design: invoice, contract, QR code, email signature: **Generator with live preview** (`document-generator`). The finished thing beside the form shows what each answer is for.
+- If the result is a document or a design: invoice, contract, email signature, certificate: **Generator with live preview** (`document-generator`). The finished thing beside the form shows what each answer is for.
 - If people come with a folder of files, not one: **Many files at once (batch converter)** (`batch-converter`). Each file has its own state, and one bad file does not stop the others.
 - If the answer is about the person or their firm, and others want to see it: **Result page to share** (`shareable-result`). The result has its own address and picture, so every share brings the next visitor.
+- If the result is a code to print or put up: link, Wi-Fi, contact: **QR code maker** (`qr-code-maker`). It asks for the kind first, draws the code while you type, and says before the download whether it will scan at the printed size.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Calculator page with explanation | Two to five numbers | A number, explained | While you type | Copy, or link with numbers | Very good | Nobody checks the formula |
 | Drop a file, get a file | One file | One file | A second or two | Download | Good, camera roll | Quality lost unseen |
+| QR code maker | A link, Wi-Fi or contact | A code as PNG or SVG | While you type | Download, no account | Code and download stay below | A pretty code nobody can scan |
 | Two-pane converter, input left, result right | Pasted text or data | The same in another form | While you type | Copy or download | Stacked, short panes | Bad line goes unnoticed |
 | Generator with live preview | A form of 8 to 15 fields | A finished document | While you type | Download PDF | Form and preview take turns | Leaving before it is done |
 | Many files at once (batch converter) | Up to 20 files | A file each, or one | File by file | Zip or one by one | Works, files are elsewhere | Waiting for a slow server |
@@ -39,22 +41,27 @@ The answer changes as you type; below it stands how it was worked out, with your
 Drop in one file, compare before and after, press Download. Best for: Compress, convert, crop, clean or unlock one file: photos, PDFs, sound, video. Avoid when: People bring ten files, or the work takes minutes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/file-converter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/file-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/file-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/file-converter.html)
 
-### 3. Two-pane converter, input left, result right (`two-pane-converter`)
+### 3. QR code maker (`qr-code-maker`)
+
+Choose what the code opens, see it drawn as you type, and download it once it scans. Best for: Menus, posters, guest Wi-Fi, business cards and labels. Avoid when: The address may change after printing: then use a short link that can be changed, and put that in the code.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/qr-code-maker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/qr-code-maker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/qr-code-maker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/qr-code-maker.html)
+
+### 4. Two-pane converter, input left, result right (`two-pane-converter`)
 
 Paste on the left and the converted result stands on the right as you type. Best for: Text, data and code: CSV to JSON, Markdown to HTML, format, clean up, translate, compare. Avoid when: The input is a file nobody can read, such as a photo or a PDF.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/two-pane-converter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/two-pane-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/two-pane-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/two-pane-converter.html)
 
-### 4. Generator with live preview (`document-generator`)
+### 5. Generator with live preview (`document-generator`)
 
 Fill in a form and watch the finished document beside it, then download it. Best for: Invoices, contracts, quotes, email signatures, QR codes, CVs, policies, name badges. Avoid when: Two fields are enough, or the result is only a number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/document-generator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/document-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/document-generator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/document-generator.html)
 
-### 5. Many files at once (batch converter) (`batch-converter`)
+### 6. Many files at once (batch converter) (`batch-converter`)
 
 Drop a pile of files; each has its own row, its own state and its own download. Best for: Folders of receipts, product photos, recordings or scans that all need the same thing. Avoid when: People nearly always bring one file, or each file needs its own settings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/batch-converter.html)
 
-### 6. Result page to share (`shareable-result`)
+### 7. Result page to share (`shareable-result`)
 
 Answer a few questions and get a big result with its own link and picture to send on. Best for: Scores, grades, tests, benchmarks and checks: website grader, readiness test, how do I compare. Avoid when: The answer is private, or nobody else would care.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/shareable-result.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/free-tool-pages/shareable-result.html)
