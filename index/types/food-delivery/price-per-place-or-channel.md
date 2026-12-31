@@ -3,7 +3,7 @@
 
 One base price per dish; each channel follows it with a rule, and exceptions stand out in bold.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants with two to five places or channels, such as own website, delivery apps and a second branch.

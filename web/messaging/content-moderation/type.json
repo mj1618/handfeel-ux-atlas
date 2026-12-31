@@ -3,7 +3,7 @@
   "name": "Reporting and moderating content",
   "section": "messaging",
   "job": "Say that a post is wrong, decide on it fairly, and tell both sides.",
-  "summary": "Report dialog, queue, approval first, automatic rules, case page, close a thread, ban, notice, standing, mute.",
+  "summary": "Report dialog, request from outside, queue, approval, rules, case page, close, ban, notice, standing, mute.",
   "usefulness": 52,
   "aka": [
     "report content",
@@ -39,7 +39,17 @@
     "account health",
     "violations",
     "suspension page",
-    "my strikes"
+    "my strikes",
+    "takedown request",
+    "content removal request",
+    "removal request form",
+    "DMCA form",
+    "copyright complaint form",
+    "report infringement",
+    "remove my personal information",
+    "right to be forgotten form",
+    "defamation complaint",
+    "legal request page"
   ],
   "tags": [
     "report",
@@ -52,7 +62,11 @@
     "comments",
     "rules",
     "automation",
-    "lock"
+    "lock",
+    "takedown",
+    "copyright",
+    "privacy",
+    "legal"
   ],
   "decide": [
     {
@@ -104,6 +118,11 @@
       "if": "Strikes add up and limits run for days",
       "use": "my-standing-and-strikes",
       "because": "People see how close they are, what works now, and the day each strike ends."
+    },
+    {
+      "if": "People without an account find their data, their work or a lie about them on your pages",
+      "use": "removal-request-from-outside",
+      "because": "The kind decides the questions, many addresses go in at once, and a number shows the answer."
     }
   ],
   "compare": {
@@ -184,6 +203,13 @@
         "None, dates run by themselves",
         "A wrong strike weighs more",
         "Very good: one column"
+      ],
+      "removal-request-from-outside": [
+        "Anybody, without an account",
+        "After somebody finds it",
+        "Minutes, with proof to read",
+        "False claims to silence others",
+        "Good: one column"
       ]
     }
   },
@@ -226,7 +252,8 @@
     "bulk-actions",
     "rule-builders",
     "status-trackers",
-    "settings-pages"
+    "settings-pages",
+    "privacy-choices"
   ],
   "sources": [
     {
@@ -330,6 +357,30 @@
       "url": "https://www.lilachbullock.com/discord-warning-system/",
       "publisher": "Lilach Bullock",
       "howUsed": "Five steps from all good to suspended, active and expired violations with their last day. A limit can end before the violation does. Open even while suspended.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Remove my private info from Google Search",
+      "url": "https://support.google.com/websearch/answer/9673730",
+      "publisher": "Google Search Help",
+      "howUsed": "Which private details count, and that only the addresses given are looked at.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Report content for legal reasons",
+      "url": "https://support.google.com/legal/answer/3110420",
+      "publisher": "Google Legal Help",
+      "howUsed": "Product first, then the reason, then the exact address and not the home page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Guide to submitting a DMCA takedown notice",
+      "url": "https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-takedown-notice",
+      "publisher": "GitHub Docs",
+      "howUsed": "What a copyright claim has to hold: the address, contact details and a statement.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1418,6 +1469,125 @@
       "apps": [
         "commerce",
         "content"
+      ]
+    },
+    {
+      "id": "removal-request-from-outside",
+      "name": "Request removal page, for people without an account",
+      "usefulness": 42,
+      "idea": "Say what is wrong, paste the addresses, and get a number that shows what was decided.",
+      "bestFor": "Any site with posts, pictures or reviews that search engines can find",
+      "avoidWhen": "Members report a post they are reading: the report dialog is one press",
+      "tradeoffs": {
+        "gains": [
+          "Works for people who never sign up",
+          "The right questions, so nobody has to write back",
+          "One request for many pages"
+        ],
+        "costs": [
+          "A person must read each one",
+          "Can be misused to silence true words",
+          "Rules differ by country: let a lawyer read the texts"
+        ]
+      },
+      "seenIn": [
+        "Google (reason first, then exact addresses)",
+        "GitHub (guide and form for copyright claims)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "“Ask us to remove something”, and that no account is needed",
+          "What is wrong with it: private details, copies my work, false about me, a picture of me",
+          "Where is it: a field for addresses, one on each line, and under it each page by its name",
+          "What do we need to know: two to four questions for this kind",
+          "Where do we answer: email, and what the writer gets to know",
+          "Send request",
+          "Beside it: what happens then with days, and a field for the number"
+        ],
+        "flow": [
+          "Choose what is wrong: the questions, the days and what the writer learns change",
+          "Paste one or many addresses",
+          "Read under the field what each one is, take off what is wrong",
+          "Answer, give an email, send",
+          "Get a number",
+          "Come back with the number: each page with Removed or Kept and the reason",
+          "Ask for a second look if one was kept"
+        ],
+        "behaviour": [
+          "Private: which details, whose. Copyright: the work, the original, full name, a statement to tick. False: the sentence, what is true, proof. Picture: who is in it, which one",
+          "Addresses are looked up 400 ms after typing. Ours show writer and thread, others say why not: another site, our front page, nothing here any more. The same page twice counts once",
+          "One good address is enough to send. The others are left out",
+          "Up to 50 addresses",
+          "Each page gets its own decision",
+          "Pictures of a person are hidden first and looked at after that",
+          "Answers stay when the kind is changed and changed back",
+          "The page says before sending whether the writer learns the name",
+          "Only a person decides. The second look is by somebody else",
+          "Number and email together open a request, on a real site. The demo takes the number alone"
+        ],
+        "states": [
+          "default: private details",
+          "nothing-chosen: only the first question",
+          "copyright: with the statement",
+          "false-claim: with proof",
+          "wrong-address: two found, two not",
+          "sent: the number",
+          "decided: one removed, one kept"
+        ],
+        "keyboard": [
+          "Arrow keys choose the kind",
+          "Tab leaves the address field, Enter makes a new line in it",
+          "Send with a mistake puts the focus on the first one"
+        ],
+        "phone": "One column. What happens then and the field for the number come after the form.",
+        "a11y": [
+          "The list under the addresses is announced when it changes",
+          "Every mistake has words under its field",
+          "No puzzle against robots: many people with a claim cannot solve it. Ask for the email to be confirmed instead"
+        ],
+        "copy": [
+          "“It shows my private details”, not “GDPR Art. 17”",
+          "“We do not tell the writer who asked.”",
+          "“Kept. We found no private details in it.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. Share from the browser fills in the address."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The answer with each page, decision and reason, and a link to ask again."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A postal address for people who cannot use the form."
+        }
+      ],
+      "alternatives": [
+        "report-dialog",
+        "removal-notice-and-appeal",
+        "privacy-choices",
+        "status-trackers"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "copyright",
+        "false-claim",
+        "wrong-address",
+        "sent",
+        "decided"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

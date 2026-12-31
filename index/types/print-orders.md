@@ -4,7 +4,7 @@
 Choose what to print and how many, hand over your file, and know it will come out right before you pay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: print shop website, online printing website, printing press website, web to print, print artwork upload, print file check, artwork check, low resolution warning, print proof, online print designer, done for you service, designer service, concierge design, studio service.
+6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: print shop website, online printing website, printing press website, web to print, print artwork upload, print file check, artwork check, low resolution warning, print proof, online print designer, done for you service, designer service, concierge design, studio service, photo book order.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose

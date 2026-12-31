@@ -3,7 +3,7 @@
 
 One vehicle: what needs doing on top, then service, papers and history, with place and driver beside.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with vans, utes or cars that somebody in the office looks after.
@@ -82,3 +82,4 @@ One column: needs, service, papers, history, then place and driver. Windows come
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Service and renewal reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/service-and-renewal-reminders.md): Everything due for all vehicles in one list, by date, with Book or Renew in each row.
 - Alternative to [Fuel consumption chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/fuel-consumption-chart.md): A line of litres per 100 km for one vehicle, with its usual band and a sentence that says what changed.
+- Alternative to [Drivers and their papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/drivers-and-papers.md): A row per driver: what they may drive, and when licence and health check end. Not allowed today is on top.

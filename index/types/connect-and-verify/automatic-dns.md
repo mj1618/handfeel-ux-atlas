@@ -3,7 +3,7 @@
 
 We find your domain host. You approve the changes there once, and nothing is copied.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers without technical knowledge whose domain is at a host that supports Domain Connect or a similar link.

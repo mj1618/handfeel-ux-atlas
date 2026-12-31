@@ -3,7 +3,7 @@
  "name": "Shipping zones and tax rates",
  "section": "settings",
  "job": "Set what delivery, tax or a fee costs in each place, and leave no place without a rate.",
- "summary": "Zones with rates, automatic tax, a rate table, start dates, a tester and a preview.",
+ "summary": "Zones with rates, automatic tax, a rate table, start dates, a tester, a preview, and city tax by night and age.",
  "usefulness": 62,
  "aka": [
   "shipping zones",
@@ -20,7 +20,14 @@
   "price rules by region",
   "fee settings",
   "shipping profiles",
-  "free shipping threshold"
+  "free shipping threshold",
+  "city tax",
+  "tourist tax",
+  "occupancy tax",
+  "lodging tax",
+  "tax per person per night",
+  "resort fee",
+  "bed tax"
  ],
  "tags": [
   "shipping",
@@ -62,6 +69,11 @@
    "if": "A price change could cost real money and there are orders to learn from",
    "use": "preview-on-past-orders",
    "because": "It shows the effect in dollars before any customer sees it."
+  },
+  {
+   "if": "A tax or fee counts nights and guests, as in hotels and holiday homes",
+   "use": "by-night-age-and-area",
+   "because": "Ages, a limit of nights and the area are rules of their own, and a sample stay proves them."
   }
  ],
  "compare": {
@@ -121,6 +133,14 @@
     "Medium: needs a moment",
     "Good, long page",
     "High: must recalculate orders"
+   ],
+   "by-night-age-and-area": [
+    "One guest, one night",
+    "Few areas, three price steps",
+    "Yes, in the sample stay",
+    "High: the sum explains it",
+    "Good, sample under the rules",
+    "Medium: ages, limits, rounding"
    ]
   }
  },
@@ -131,7 +151,8 @@
   "Alphabetical zones, or your own country first",
   "Extra conditions: number of items, size, product group",
   "The number of rates shown before “See all”",
-  "A currency for each zone"
+  "A currency for each zone",
+  "City tax: included in the price or as a line of its own, paid with the booking or at the desk"
  ],
  "pitfalls": [
   "Places that no zone covers are not mentioned. The shop finds out from an angry email. List them, with how many people tried.",
@@ -142,7 +163,8 @@
   "A rate that ends with nothing after it. Show the gap on the day somebody creates it, not on the day it begins.",
   "Moving a country to another zone without saying so. Name the zone it leaves.",
   "A list of 200 countries with no search and no grouping.",
-  "Tax advice in the wording. Show sales and rates, and leave “do I have to register?” to an accountant."
+  "Tax advice in the wording. Show sales and rates, and leave “do I have to register?” to an accountant.",
+  "A city tax shown only as a total. Guests ask at the desk, so show guests, nights and rate line by line."
  ],
  "usedIn": [
   "settings-pages",
@@ -274,6 +296,14 @@
    "publisher": "WordPress.org",
    "howUsed": "Saved test baskets are checked against the prices somebody expects. It uses typed baskets and no past orders, which is the gap that preview-on-past-orders fills.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Types of taxes and fees",
+   "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/6954075774619-Types-of-taxes-and-fees",
+   "publisher": "Cloudbeds",
+   "howUsed": "Per person and night, amounts for adults and children, a maximum number of nights, steps by room price for each guest.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -672,7 +702,12 @@
     "commerce",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "rates-zones/by-night-age-and-area",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/rates-zones/weight-by-zone-grid.html",
    "preview": "web/settings/rates-zones/previews/weight-by-zone-grid.jpg",
    "previewSize": [
@@ -806,6 +841,10 @@
     },
     {
      "ref": "company-defaults/currency-list",
+     "as": "alternative"
+    },
+    {
+     "ref": "rates-zones/by-night-age-and-area",
      "as": "alternative"
     }
    ],
@@ -945,6 +984,10 @@
     {
      "ref": "checkout-and-return-rules/extra-fees-by-rule",
      "as": "alternative"
+    },
+    {
+     "ref": "rates-zones/by-night-age-and-area",
+     "as": "alternative"
     }
    ],
    "path": "web/settings/rates-zones/try-one-case.html",
@@ -1082,6 +1125,131 @@
     765
    ],
    "previewPhone": "web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg"
+  },
+  {
+   "id": "by-night-age-and-area",
+   "name": "City tax by night, age and area",
+   "usefulness": 28,
+   "idea": "Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line.",
+   "bestFor": "Hotels, holiday homes, campsites and booking products with a city or tourist tax.",
+   "avoidWhen": "The tax is a plain percentage of the bill. An ordinary tax rate does that.",
+   "tradeoffs": {
+    "gains": [
+     "Rules read like the letter from the city",
+     "Every sum can be explained to a guest",
+     "A missing rate shows at once"
+    ],
+    "costs": [
+     "Only for stays",
+     "Every city has one more exception"
+    ]
+   },
+   "seenIn": [
+    "Cloudbeds"
+   ],
+   "spec": {
+    "anatomy": [
+     "Rate for one adult and one night: Same amount, By room price or Percent; a column for each area",
+     "Children and young people: free under one age, a part of the rate up to a second age",
+     "Long stays: stop after a number of nights",
+     "Never pay: business trips, guests with a disability",
+     "Beside it “Try a stay”: area, room price, nights, adults, ages of children, business trip",
+     "Its sum: a line for each group (guests × nights × rate), then what is free and why, then the total",
+     "Bar with Discard and Save after the first change"
+    ],
+    "flow": [
+     "Choose how the rate is set and type the amounts",
+     "Set the ages, the limit of nights and who never pays",
+     "Put a real booking into “Try a stay” and compare it with the city’s letter",
+     "Save. New bookings use it, older ones keep their tax"
+    ],
+    "behaviour": [
+     "The sample is worked out again at every key, also before saving",
+     "Price steps are “up to”, and the last one is “over”, so no price is left out. If one passes the next, the next moves up",
+     "The second age group starts where the first one ends",
+     "Percent is taken from one person’s part of the room price",
+     "Each line is rounded to the cent, then added",
+     "Nights after the limit are listed as free, so nobody thinks they were forgotten",
+     "A missing rate is named, “No rate for Old town over $200”, and stops saving",
+     "Business trip makes the whole booking free"
+    ],
+    "states": [
+     "default: by room price, two adults, two children, nine nights",
+     "same-amount: one rate for each area",
+     "percent: of the room price",
+     "short-stay: two adults, two nights",
+     "business-trip: nobody pays",
+     "rate-missing: one cell is empty",
+     "not-saved: changed, with the bar"
+    ],
+    "keyboard": [
+     "Tab: through the rates row by row",
+     "Arrow keys: up and down in the number of nights",
+     "Arrow keys: between the three ways to set the rate"
+    ],
+    "phone": "Rules first, the sample stay under them over the full width. The rate table keeps its two columns of areas.",
+    "a11y": [
+     "Each cell is named by area and room price",
+     "The total is read out when it changes",
+     "Free lines say “free”, not only in grey"
+    ],
+    "copy": [
+     "“Under 12 years: free”, not “Minor exemption”",
+     "“2 adults × 7 nights × $3.50”",
+     "“Nights 8 and 9: tax stops after 7 nights”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One column, sample stay below"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the desk: the sample as a calculator for a guest who asks"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The same lines on the bill"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“City tax for two adults, nine nights?” answers with sum and reason"
+    }
+   ],
+   "alternatives": [
+    "weight-by-zone-grid",
+    "try-one-case",
+    "from-a-date"
+   ],
+   "states": [
+    "default",
+    "same-amount",
+    "percent",
+    "short-stay",
+    "business-trip",
+    "rate-missing",
+    "not-saved"
+   ],
+   "height": 840,
+   "width": "container",
+   "apps": [
+    "booking",
+    "accounting"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/settings/rates-zones/by-night-age-and-area.html",
+   "preview": "web/settings/rates-zones/previews/by-night-age-and-area.jpg",
+   "previewSize": [
+    1024,
+    862
+   ],
+   "previewPhone": "web/settings/rates-zones/previews/by-night-age-and-area-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 One card per question. Open a card, write the answers and mark the right one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One quiz written by one person: staff checks, lessons, product knowledge.

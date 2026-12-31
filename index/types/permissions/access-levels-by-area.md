@@ -3,7 +3,7 @@
 
 Set None, View, Edit or Full for each area of the product.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium teams where access differs from person to person, and products with 5 to 12 clear areas.

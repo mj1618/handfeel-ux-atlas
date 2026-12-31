@@ -3,7 +3,7 @@
 
 Every few months, keep or remove access, with the odd cases listed first.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams above about 20 people, and firms that must prove who had access.
@@ -86,7 +86,7 @@ Reason and evidence stack under the name, with the buttons below across the widt
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - Alternative to [Temporary access](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
-- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
+- Alternative to [Copy access from a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/copy-access-from-a-colleague.md): Choose whose access to copy. See what differs, untick what is not needed, then give it.
 
 ## Tested by agents, not by people
 

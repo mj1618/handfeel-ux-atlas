@@ -3,7 +3,7 @@
 
 Write "if a post has this, then hold it", and see which past posts it would have caught.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, shops and comment sections with the same spam, insults or questions every week.

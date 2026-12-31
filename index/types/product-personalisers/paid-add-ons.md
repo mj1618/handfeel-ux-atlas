@@ -3,7 +3,7 @@
 
 Tick extras such as longer straps or wrapping. The button shows the new total.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parts, services, fitting, wrapping and warranties beside a finished product
@@ -76,3 +76,4 @@ Smaller picture, full-width rows, and Add to cart with the total in a bar that s
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
 - [Gift options with wrap and message](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-options.md) in Gifts, tips and other basket choices: One switch opens wrapping, a card with your words, and a parcel without prices.
 - [Required questions before the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/questions-before-cart.md): One question at a time. Each folds into its answer, and the button names what is missing.
+- Alternative to [Glasses with prescription lenses](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/glasses-with-your-measures.md): Type your prescription or take a photo of it. Lenses that do not suit it are crossed out, with the reason.

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group buying</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== The shop's frame, the same in every option ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: 32px; }
+.bar { display: flex; align-items: center; gap: 28px; height: 60px; padding-inline: 32px; border-bottom: 1px solid var(--line); }
+.bar__brand { color: var(--text); font-size: 18px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; padding-block: 8px; }
+a.ui-link { display: inline-block; padding-block: 2px; }
+.bar nav { display: flex; gap: 2px; } .bar nav a { padding: 8px 10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .bar nav a:hover { background: var(--wash-1); }
+.bar__basket { margin-left: auto; gap: 6px; } .bar__basket b:empty { display: none; }
+.lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .pic { width: 56px; height: 56px; border-radius: var(--r-md); }
+.sums { display: grid; gap: 6px; width: 100%; } .sums div { display: flex; justify-content: space-between; gap: 16px; } .sums .is-total { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; min-height: 24px; }
+.pic { display: block; background: var(--tile); overflow: hidden; } .art { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .bar { height: 56px; padding-inline: 16px 8px; } .bar nav { display: none; } button.ui-link { min-height: 36px; } }
+/* ==== Drawings, coloured from the theme. --ink stays dark and --paper light in every theme. ==== */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 92%, var(--bg))); --warm: color-mix(in oklab, var(--warn) 72%, var(--bad)); }
+:root { --tile: light-dark(color-mix(in oklab, var(--warm) 7%, var(--surface-2)), color-mix(in oklab, var(--ink) 24%, var(--paper))); --band: light-dark(color-mix(in oklab, var(--warm) 7%, var(--surface-2)), color-mix(in oklab, var(--text) 12%, var(--surface))); }
+:root { --navy: color-mix(in oklab, var(--c1) 48%, var(--ink)); --clay: color-mix(in oklab, var(--warm) 62%, color-mix(in oklab, var(--paper) 40%, var(--ink))); --olive: color-mix(in oklab, var(--good) 34%, color-mix(in oklab, var(--ink) 58%, var(--paper))); --sand: color-mix(in oklab, var(--warm) 26%, color-mix(in oklab, var(--paper) 84%, var(--ink))); --coal: color-mix(in oklab, var(--ink) 78%, var(--paper)); --sky: color-mix(in oklab, var(--c1) 42%, color-mix(in oklab, var(--paper) 76%, var(--ink))); }
+.art .b { fill: var(--b); } .art .d { fill: color-mix(in oklab, var(--b) 80%, var(--ink)); } .art .dd { fill: color-mix(in oklab, var(--b) 58%, var(--ink)); } .art .l { fill: color-mix(in oklab, var(--b) 86%, var(--paper)); }
+.art .m { fill: color-mix(in oklab, var(--ink) 34%, var(--paper)); } .art .p { fill: var(--paper); } .art .k { fill: var(--coal); } .art .sh { fill: color-mix(in oklab, var(--ink) 16%, var(--tile)); }
+.art .s { fill: none; stroke: color-mix(in oklab, var(--b) 62%, var(--paper)); stroke-width: 1; stroke-dasharray: 3 2; } .art .z { fill: none; stroke: color-mix(in oklab, var(--b) 50%, var(--ink)); stroke-width: 2.4; stroke-linecap: round; } .art .h { fill: none; stroke: color-mix(in oklab, var(--b) 58%, var(--ink)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; } .art .mm { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 5; stroke-linejoin: round; }
+/* ==== Products, the same in every option ==== */
+.shelf { padding-block: 32px 48px; } .shelf h2:focus { outline: none; }
+.shelf__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin-top: 16px; }
+.item { position: relative; display: grid; align-content: start; gap: 8px; min-width: 0; } .item .pic { position: relative; aspect-ratio: 5 / 4; border-radius: var(--r-lg); padding: 8px; } .item .ui-badge { position: absolute; left: 10px; top: 10px; }
+.item__name { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-variant-numeric: tabular-nums; } .cost b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .cost s { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 720px) { .shelf { padding-block: 24px 40px; } .shelf__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+/* This option */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; padding-block: 36px 48px; align-items: start; } .duo > * { min-width: 0; } .duo .pic { border-radius: var(--r-lg); padding: 24px; aspect-ratio: 1 / 1; max-height: 560px; width: 100%; } .deal { display: grid; gap: 20px; } .deal > * { min-width: 0; }
+.deal h1 { font-size: clamp(24px, 2.7vw, 34px); line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; } .deal h1:focus, .deal h2:focus { outline: none; } .deal h2 { font-size: var(--fs-16); line-height: 24px; } .soft { color: var(--text-muted); text-wrap: pretty; }
+.two-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two-ways .ui-btn { height: auto; min-height: 60px; display: grid; gap: 0; justify-items: center; white-space: normal; padding: 8px 12px; } .two-ways b { font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; } .two-ways span { font-weight: var(--fw-regular); }
+.teams { border-top: 1px solid var(--line-press); } .teams li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.seats { display: flex; flex-wrap: wrap; gap: 12px 20px; } .seats li { display: grid; justify-items: center; gap: 6px; width: 72px; text-align: center; font-size: var(--fs-13); line-height: 18px; } .seats .ui-avatar { width: 56px; height: 56px; font-size: 18px; } .seats .free { display: grid; place-items: center; width: 56px; height: 56px; border: 2px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+.lk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; } .money { display: flex; gap: 10px; align-items: flex-start; } .money svg { flex: none; color: var(--text-muted); } .money p { text-wrap: pretty; }
+.track { position: relative; height: 12px; margin-top: 8px; border-radius: 99px; background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--primary); } .track em { position: absolute; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid color-mix(in oklab, var(--text) 45%, var(--surface)); border-radius: 50%; background: var(--surface); color: transparent; } .track em:last-child { margin-left: -28px; } .track em.is-on { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.marks { position: relative; height: 44px; margin-top: 14px; } .marks li { position: absolute; white-space: nowrap; translate: -50% 0; text-align: center; font-size: var(--fs-13); line-height: 18px; } .marks b { display: block; font-size: var(--fs-16); line-height: 22px; } .marks li:last-child { translate: -100% 0; text-align: right; }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 16px 32px; } .duo .pic { aspect-ratio: 5 / 3; } }
+@media (max-width: 420px) { .seats { gap: 12px 8px; } .seats li { width: 68px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar__brand" href="#x">Halden</a><nav aria-label="Shop"><a href="#x">New</a><a href="#x">Backpacks</a><a href="#x">Travel</a><a href="#x">Work</a><a href="#x">Sale</a></nav><button class="ui-btn ui-btn--ghost bar__basket" id="basket-open" data-ui-dialog="basket"><i data-ui-icon="cart"></i><span>Basket</span><b class="ui-num" id="basket-n"></b></button></header>
+<main class="wrap"><section class="duo" aria-labelledby="dh"><span class="pic" id="shot"></span><div class="deal" id="deal"></div></section></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="res" aria-labelledby="rt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows"><div><dt>Carry-on case 38 L</dt><dd class="ui-num" id="rp"></dd></div><div><dt>Card</dt><dd>Ending 4471</dd></div><div><dt id="r1"></dt><dd id="r2"></dd></div></dl><p id="rw"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="rgo"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="basket"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot"></div></dialog>
+<script>
+/* ==== The shop, the same in every option ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const cash = (n) => ui.money(n).replace(/\.00$/, '');
+const svg = (box, inside, tint, label) => `<svg class="art" viewBox="${box}" style="--b:var(--${tint})" ${label ? `role="img" aria-label="${ui.escape(label)}"` : 'aria-hidden="true"'}>${inside}</svg>`;
+const BAGS = {
+  pack: '<ellipse class="sh" cx="100" cy="180" rx="62" ry="6"/><path class="h" d="M84 30c0-16 32-16 32 0"/><path class="d" d="M42 96h10v62H42c-4 0-6-3-6-8v-44c0-6 2-10 6-10zM148 96h10c4 0 6 4 6 10v44c0 5-2 8-6 8h-10z"/><path class="b" d="M48 74c0-34 20-48 52-48s52 14 52 48v88c0 11-6 17-17 17H65c-11 0-17-6-17-17z"/><path class="z" d="M58 80c2-26 16-38 42-38s40 12 42 38"/><path class="l" d="M60 108h80v48c0 8-4 12-12 12H72c-8 0-12-4-12-12z"/><path class="z" d="M62 118h76"/><path class="s" d="M64 124v32c0 6 2 8 8 8h56c6 0 8-2 8-8v-32"/><path class="m" d="M66 116h4v9h-4z"/><path class="p" d="M89 136h22v10H89z"/>',
+  case: '<ellipse class="sh" cx="100" cy="184" rx="56" ry="5"/><path class="mm" d="M84 44V14h32v30"/><path class="k" d="M64 172h12v10H64zM124 172h12v10h-12z"/><rect class="b" x="52" y="40" width="96" height="136" rx="13"/><path class="d" d="M66 42h4v132h-4zM81 41h4v134h-4zM98 41h4v134h-4zM115 41h4v134h-4zM130 42h4v132h-4z"/><path class="k" d="M84 40h32v5H84z"/><path class="m" d="M144 98h7v20h-7z"/><path class="p" d="M88 58h24v9H88z"/>',
+  weekender: '<ellipse class="sh" cx="100" cy="172" rx="86" ry="6"/><path class="h" d="M66 88V64c0-22 68-22 68 0v24"/><path class="b" d="M18 104c0-18 12-26 30-26h104c18 0 30 8 30 26l-4 54c-1 8-6 12-14 12H36c-8 0-13-4-14-12z"/><path class="dd" d="M20 138h160l-2 20c-1 8-6 12-14 12H36c-8 0-13-4-14-12z"/><path class="z" d="M36 90h128"/><path class="d" d="M58 90h15v48H58zM127 90h15v48h-15z"/><path class="s" d="M60 92v45M71 92v45M129 92v45M140 92v45"/><path class="m" d="M156 86h10v9h-10z"/><path class="p" d="M88 112h24v11H88z"/>',
+  tote: '<ellipse class="sh" cx="100" cy="180" rx="62" ry="5"/><path class="h" d="M74 78V42c0-24 52-24 52 0v36"/><path class="b" d="M38 70h124l-10 100c-1 6-4 9-10 9H58c-6 0-9-3-10-9z"/><path class="d" d="M38 70h124l-1 11H39z"/><path class="dd" d="M69 70h11v34H69zM120 70h11v34h-11z"/><path class="s" d="M71 72v30M78 72v30M122 72v30M129 72v30M48 164h104"/><path class="p" d="M88 126h24v11H88z"/>',
+  sleeve: '<ellipse class="sh" cx="100" cy="158" rx="78" ry="5"/><rect class="b" x="24" y="52" width="152" height="104" rx="11"/><path class="z" d="M34 66h132"/><path class="m" d="M146 62h15v7h-15z"/><rect class="s" x="32" y="76" width="136" height="72" rx="6"/><path class="p" d="M134 126h24v11h-24z"/>',
+  wash: '<ellipse class="sh" cx="100" cy="166" rx="66" ry="5"/><path class="h" d="M156 104c22 0 22 28 2 30"/><path class="b" d="M42 88c0-10 6-15 15-15h86c9 0 15 5 15 15v62c0 9-5 14-14 14H56c-9 0-14-5-14-14z"/><path class="d" d="M42 88c0-10 6-15 15-15h86c9 0 15 5 15 15v11H42z"/><path class="z" d="M48 99h104"/><path class="m" d="M54 95h13v8H54z"/><path class="p" d="M88 124h24v11H88z"/>',
+  cubes: '<ellipse class="sh" cx="100" cy="176" rx="70" ry="5"/><rect class="b" x="36" y="124" width="128" height="50" rx="8"/><rect class="l" x="46" y="80" width="108" height="43" rx="8"/><rect class="d" x="60" y="46" width="80" height="33" rx="7"/><path class="z" d="M44 136h112M54 91h92M67 56h66"/><path class="s" d="M46 144h108v22H46zM56 98h88v18H56z"/><path class="m" d="M140 132h11v7h-11zM132 87h11v7h-11zM120 53h10v6h-10z"/>',
+  sling: '<path class="h" d="M44 134C20 84 62 18 130 22c34 2 38 40 22 74"/><ellipse class="sh" cx="100" cy="176" rx="62" ry="5"/><path class="b" d="M36 124c0-20 18-32 44-32h48c24 0 38 12 38 32v16c0 21-14 34-38 34H78c-26 0-42-13-42-34z"/><path class="z" d="M50 114h102"/><path class="l" d="M58 126h84v14c0 15-9 23-24 23H84c-17 0-26-8-26-23z"/><path class="m" d="M136 109h13v8h-13z"/><path class="p" d="M88 140h24v10H88z"/>',
+  pouch: '<ellipse class="sh" cx="100" cy="158" rx="52" ry="5"/><rect class="b" x="50" y="82" width="100" height="74" rx="12"/><path class="z" d="M58 98h84"/><path class="m" d="M126 94h12v8h-12z"/><path class="s" d="M58 108h84v40H58z"/><path class="p" d="M88 122h24v10H88z"/>',
+};
+const P = { pack: ['Weekday backpack 22 L', 160, 'navy'], case: ['Carry-on case 38 L', 280, 'clay'], weekender: ['Weekender bag 45 L', 220, 'olive'], tote: ['Canvas tote', 70, 'sand'], sleeve: ['Laptop sleeve, 14 inch', 60, 'coal'], wash: ['Wash bag', 45, 'sky'], cubes: ['Packing cubes, set of 3', 55, 'sand'], sling: ['Sling bag 4 L', 85, 'clay'], pouch: ['Cable pouch', 35, 'olive'] };
+for (const k in P) P[k] = { id: k, name: P[k][0], price: P[k][1], tint: P[k][2] };
+const art = (id, label) => svg('0 0 200 200', BAGS[id], P[id].tint, label);
+/* The basket. A page can set shop.priceOf, shop.off and shop.changed. */
+const shop = { lines: {}, priceOf: (id) => P[id].price, off: () => null, changed() {},
+  count() { return Object.values(this.lines).reduce((a, n) => a + n, 0); },
+  sum() { return Object.entries(this.lines).reduce((a, [id, n]) => a + n * this.priceOf(id), 0); },
+  add(id, n = 1) { this.lines[id] = (this.lines[id] || 0) + n; if (this.lines[id] < 1) delete this.lines[id]; this.draw(); },
+  set(lines) { this.lines = { ...lines }; this.draw(); },
+  draw() {
+    const n = this.count(), off = this.off(), sum = this.sum();
+    $('#basket-n').textContent = n || ''; $('#basket-open').setAttribute('aria-label', n ? `Basket, ${n} ${n === 1 ? 'item' : 'items'}` : 'Basket, empty');
+    $('#basket-body').innerHTML = n ? `<ul class="lines">${Object.entries(this.lines).map(([id, q]) => `<li><span class="pic">${art(id)}</span><span class="ui-two ui-two--wrap"><span>${P[id].name}</span><small>${q} x ${cash(this.priceOf(id))}</small></span><span style="text-align:right"><b class="ui-num">${cash(q * this.priceOf(id))}</b><br><button class="ui-link ui-small" data-off="${id}" aria-label="Remove ${P[id].name}">Remove</button></span></li>`).join('')}</ul>` : '<div class="ui-empty"><i data-ui-art="box"></i><h3>Your basket is empty</h3><p>What you add shows up here.</p></div>';
+    $('#basket-foot').hidden = !n; $('#basket-foot').innerHTML = `<div class="sums">${off ? `<div><span>Items</span><span class="ui-num">${cash(sum)}</span></div><div><span>${off.name}</span><span class="ui-num">${off.words || `−${cash(off.amount)}`}</span></div>` : ''}<div class="is-total"><span>Total</span><span class="ui-num">${cash(sum - (off ? off.amount : 0))}</span></div></div>`;
+    ui.enhance($('#basket-body')); this.changed();
+  } };
+$('#basket-body').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const id = b.dataset.off, was = { ...shop.lines }; delete shop.lines[id]; shop.draw(); $('#basket [data-ui-close]').focus(); ui.toast(`${P[id].name} removed`, { action: 'Undo', onAction: () => shop.set(was) }); });
+/* The button itself says it happened. Presses in the next second are ignored, so a double press adds one. */
+function addWith(btn, id) {
+  if (btn.dataset.busy) return; btn.dataset.busy = 1; const old = btn.innerHTML; btn.innerHTML = `${ui.icon('check')}<span>Added</span>`; shop.add(id); ui.say(`${P[id].name} added. ${shop.count()} in your basket`);
+  setTimeout(() => { delete btn.dataset.busy; if (btn.isConnected) btn.innerHTML = old; }, 1300);
+}
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) { e.preventDefault(); ui.toast('This example only has this one section'); } const b = e.target.closest('[data-add]'); if (b) addWith(b, b.dataset.add); });
+const TRAVEL = { case: 224, weekender: 176, cubes: 44, wash: 36 };
+/* One product. now: the reduced price. badge: a short word in the corner. */
+const item = (id, { now, badge = '', note = '', off } = {}) => `<li class="item"><span class="pic">${art(id)}${badge ? `<span class="ui-badge">${badge}</span>` : ''}</span><h3 class="item__name" style="font-size:inherit">${P[id].name}</h3><p class="cost">${now ? `<b><span class="ui-sr">Now </span>${cash(now)}</b><s><span class="ui-sr">Before </span>${cash(P[id].price)}</s>` : `<b>${cash(P[id].price)}</b>`}</p>${note ? `<p class="ui-small ui-muted">${note}</p>` : ''}${off ? `<button class="ui-btn" disabled>${off}</button>` : `<button class="ui-btn" data-add="${id}" aria-label="Add ${P[id].name} to basket">Add to basket</button>`}</li>`;
+/* ==== This option ==== */
+const ALONE = 280, TEAM = 210, SIZE = 4, END = 'Wednesday 30 December, 6:00 pm', STEPS = [[25, 250], [50, 230], [100, 210]];
+$('#shot').innerHTML = art('case', 'Carry-on case'); shop.draw();
+const PEOPLE = { rosa: ['Rosa', 'RL', 2], tomas: ['Tomas', 'TB', 3], priya: ['Priya', 'PR', 5], ken: ['Ken', 'KM', 6], you: ['You', 'NM', 1] };
+const OPEN = [{ id: 'rosa', in: ['rosa', 'ken', 'priya'], left: '5 hours left' }, { id: 'tomas', in: ['tomas', 'priya'], left: 'Until tomorrow, 9:00 am' }, { id: 'ken', in: ['ken'], left: 'Until Wednesday, 2:00 pm' }];
+const face = (p) => `<span class="ui-avatar ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`, need = (n) => `${n} more ${n === 1 ? 'person' : 'people'}`;
+const money = (t) => `<div class="money">${ui.icon('card')}<p>${t}</p></div>`;
+let team = null, until = END, view = '', joined = 63, inAll = false, timer;
+function draw(focus) {
+  const d = $('#deal'); clearTimeout(timer);
+  if (view === 'all') { const now = STEPS.filter((s) => joined >= s[0]).pop(), next = STEPS.find((s) => joined < s[0]);
+    d.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 id="dh" tabindex="-1">Now ${cash(now[1])}. With ${next[0] - joined} more buyers, ${cash(next[1])} for everybody</h1><p class="soft">Carry-on case 38 L, ${cash(ALONE)} on its own. Ends Sunday 3 January, 8:00 pm.</p></div>
+      <div><div class="track" role="progressbar" aria-label="Buyers so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${joined}" aria-valuetext="${joined} buyers, ${cash(now[1])} each"><i style="width:${joined}%"></i>${STEPS.map((s) => `<em class="${joined >= s[0] ? 'is-on' : ''}" style="left:${s[0]}%">${ui.icon('check', 'sm')}</em>`).join('')}</div><ul class="marks">${STEPS.map((s) => `<li style="left:${s[0]}%"><b>${cash(s[1])}</b><span>${s[0]} buyers</span></li>`).join('')}</ul></div>
+      <p><b>${joined} people have joined</b>${inAll ? ', you are one of them' : ''}</p>
+      ${inAll ? `<div class="acts"><button class="ui-btn ui-btn--primary" data-ui-copy="https://halden.example/g/case">Copy the link to share</button><button class="ui-btn" data-do="leave-all">Leave</button></div>` : `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="all">Join for ${cash(now[1])} or less</button></div>`}
+      ${money(`We charge your card on Sunday, at the price reached by then. Never more than ${cash(now[1])}.`)}`; }
+  else if (!team) d.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 id="dh" tabindex="-1">${cash(TEAM)} each when ${SIZE} people buy together</h1><p class="soft">Carry-on case 38 L. Start a team and share the link, or join one that is open.</p></div>
+      <div class="two-ways"><button class="ui-btn" data-do="alone"><b>${cash(ALONE)}</b><span>Buy alone</span></button><button class="ui-btn ui-btn--primary" data-do="start"><b>${cash(TEAM)}</b><span>Start a team</span></button></div>
+      ${money('You pay only when the team is full. If it does not fill in time, you pay nothing.')}
+      <div class="ui-stack ui-stack--sm"><h2>Open teams</h2><ul class="teams">${OPEN.map((t) => `<li><span class="ui-avatars">${t.in.map(face).join('')}</span><span class="ui-two ui-two--wrap"><span>${need(SIZE - t.in.length)} needed</span><small>${PEOPLE[t.id][0]}’s team. ${t.left}</small></span><button class="ui-btn" data-do="join" data-id="${t.id}" aria-label="Join ${PEOPLE[t.id][0]}’s team, ${need(SIZE - t.in.length)} needed">Join</button></li>`).join('')}</ul></div>`;
+  else { const n = SIZE - team.length, lost = view === 'lost';
+    d.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 id="dh" tabindex="-1">${lost ? 'Your team did not fill, so you paid nothing' : n ? `${need(n)} and you all pay ${cash(TEAM)}` : `Your team is full. You paid ${cash(TEAM)}`}</h1><p class="soft">${lost ? `${team.length} of ${SIZE} joined by ${until}. The ${cash(TEAM)} held on your card is free again.` : n ? `Until ${until}. Carry-on case 38 L.` : `Carry-on case 38 L, ${cash(ALONE - TEAM)} less than alone. It arrives Tuesday 5 January, each to their own address.`}</p></div>
+      <ul class="seats" aria-label="Your team, ${team.length} of ${SIZE}">${team.map((p) => `<li>${face(p)}${PEOPLE[p][0]}</li>`).join('')}${Array.from({ length: n }, () => `<li><span class="free" aria-hidden="true">${ui.icon(lost ? 'minus' : 'plus')}</span>${lost ? 'Nobody' : 'Free'}</li>`).join('')}</ul>
+      ${lost ? `<div class="acts"><button class="ui-btn ui-btn--primary" data-do="back">Join an open team</button><button class="ui-btn" data-do="alone">Buy alone, ${cash(ALONE)}</button></div>` : n ? `<div class="ui-field"><label class="ui-label" for="url">Send this link to friends</label><div class="lk"><input class="ui-input" id="url" readonly value="halden.example/t/case-4821"><button class="ui-btn ui-btn--lg ui-btn--primary" id="copy" data-ui-copy="https://halden.example/t/case-4821">Copy link</button></div></div>${money(`${cash(TEAM)} is held on your card, not charged. If the team does not fill, it is released the same evening.`)}<div><button class="ui-btn ui-btn--ghost" data-do="leave" style="margin-left:-12px">Leave the team</button></div>` : `<div class="acts"><button class="ui-btn ui-btn--primary" data-do="order">See my order</button></div>`}`; }
+  ui.enhance(d); if (focus) { $('h1', d).focus({ preventScroll: true }); ui.settle(d); }
+}
+/* In this example friends turn up shortly after the link was copied */
+function comes() { clearTimeout(timer); timer = setTimeout(() => { if (!team || view || team.length >= SIZE) return; const who = ['tomas', 'priya', 'rosa', 'ken'].find((p) => !team.includes(p)); team.push(who); const n = SIZE - team.length; draw(!n); ui.toast(n ? `${PEOPLE[who][0]} joined. ${need(n)} needed` : `${PEOPLE[who][0]} joined. The team is full`, { kind: 'good', replace: true }); if (n) comes(); }, 2600); }
+let then; function ask(o) { $('#rt').textContent = o.title; $('#rp').textContent = o.price; $('#r1').textContent = o.k; $('#r2').textContent = o.v; $('#rw').textContent = o.say; $('#rgo').textContent = o.go; then = o.then; ui.open('res'); }
+$('#rgo').onclick = () => { ui.close('res'); setTimeout(() => then()); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (e.target.closest('#copy')) comes(); if (!b) return; const a = b.dataset.do;
+  if (a === 'alone') { shop.add('case'); ui.toast(`Carry-on case in your basket, ${cash(ALONE)}`, { action: 'Undo', onAction: () => shop.add('case', -1) }); }
+  if (a === 'start') ask({ title: 'Start a team', price: cash(TEAM), k: 'Open until', v: END, say: `We hold ${cash(TEAM)} on your card. It is charged when 4 people are in, and released if they are not.`, go: `Hold ${cash(TEAM)} and start`, then() { team = ['you']; until = END; view = ''; draw(1); } });
+  if (a === 'join') { const t = OPEN.find((x) => x.id === b.dataset.id), n = SIZE - t.in.length - 1; ask({ title: `Join ${PEOPLE[t.id][0]}’s team`, price: cash(TEAM), k: 'Still needed', v: n ? `${need(n)} after you` : 'Nobody, you are the last', say: n ? `We hold ${cash(TEAM)} on your card. It is charged when the team is full, and released if it is not.` : `You fill the team, so ${cash(TEAM)} is charged now.`, go: n ? `Hold ${cash(TEAM)} and join` : `Pay ${cash(TEAM)}`, then() { team = [...t.in, 'you']; until = t.left.replace(/^Until /, '').replace('5 hours left', 'today, 7:45 pm'); view = ''; draw(1); if (n) comes(); } }); }
+  if (a === 'leave') { const was = team; team = null; draw(1); ui.toast(`You left the team. The ${cash(TEAM)} is released`, { action: 'Undo', onAction() { team = was; draw(1); } }); }
+  if (a === 'back') { team = null; view = ''; draw(1); } if (a === 'order') ui.toast('The order opens here');
+  if (a === 'all') ask({ title: 'Join the group price', price: 'At most $230', k: 'Charged on', v: 'Sunday 3 January, 8:00 pm', say: 'If more people join, you pay less. You can leave until then.', go: 'Join', then() { inAll = true; joined++; draw(1); } });
+  if (a === 'leave-all') { inAll = false; joined--; draw(1); ui.toast('You left. Nothing was charged'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; team = null; view = ''; until = END; if (s === 'your-team') team = ['you', 'rosa']; if (s === 'full') team = ['you', 'rosa', 'tomas', 'priya']; if (s === 'not-filled') { team = ['you', 'rosa', 'tomas']; view = 'lost'; } if (s === 'price-for-all') { view = 'all'; } draw(); });
+</script>
+</body>
+</html>

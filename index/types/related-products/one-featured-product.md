@@ -3,7 +3,7 @@
 
 One product inside another page, with a large picture, its choices, price and buy button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A guide, a story or a home page that talks about one product: the reader can buy it on the spot.

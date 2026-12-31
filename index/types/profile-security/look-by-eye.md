@@ -3,7 +3,7 @@
 
 Choose theme, text size and row height from small pictures of the product.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that are open all day, on different screens and by people with different eyes.

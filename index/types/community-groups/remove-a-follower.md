@@ -3,7 +3,7 @@
 
 Remove in every row. The person is not told, and Undo stays in the row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public profiles, and any product where a follower can be a former customer or partner

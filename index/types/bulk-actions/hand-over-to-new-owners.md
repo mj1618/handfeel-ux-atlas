@@ -3,7 +3,7 @@
 
 Name who hands over and who takes over, and see how much work each new owner will have.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody leaves, is away for weeks or changes teams, and dozens of customers, orders or deals need a new person

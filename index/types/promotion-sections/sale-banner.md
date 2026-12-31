@@ -3,7 +3,7 @@
 
 One wide band says the offer in a sentence, with a picture and one button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One offer for a whole group of products: a season sale, a launch, a clearance.

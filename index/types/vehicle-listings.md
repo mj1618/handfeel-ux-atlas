@@ -4,7 +4,7 @@
 Judge a used car from a page and arrange to see it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: car listing, used cars, car marketplace, used car search, car for sale page, vehicle page, vehicle detail page, car dealer website, cars for sale, test drive booking, vehicles for sale, VDP, SRP.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: car listing, used cars, car marketplace, used car search, car for sale page, vehicle page, vehicle detail page, car dealer website, cars for sale, test drive booking, vehicles for sale, VDP, SRP, car history report, vehicle history report, VIN check, VIN report, odometer check, mileage check, previous owners, accident history, service history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has two to four favourites and cannot decide: **Compare cars side by side** (`compare-cars-side-by-side`). One line per fact, and the best figure in each line is marked.
 - If you need the page of one car: **Car page with test drive booking** (`car-page-with-test-drive`). Pictures on one side, price and free times on the other. The visit is booked without a call.
 - If people buy from far away, or do not trust used cars: **Car condition report** (`car-condition-report`). Each scratch is a number on the car, with a close picture and its size.
+- If buyers ask what happened to the car before: owners, crashes, real distance: **Car history report** (`car-history-report`). The past is one line. Gaps and a distance that went down stand out before anybody has to ask.
 - If most of your buyers borrow the money: **Search cars by monthly payment** (`search-cars-by-monthly-payment`). They know what they can pay a month, not which price that means.
 
 ## Compare
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Car list with price check | Price and verdict | Is this price fair? | 3 to 4 | Open a car, book there | Prices of similar cars |
 | Compare cars side by side | Two to four cars in columns | Which of these? | 2 to 4 | Button under each car | The same facts for all |
 | Car condition report | The verdict and numbered marks | What is wrong with it? | 1 | Button at the top | An inspection with pictures |
+| Car history report | The distance over the years | What happened to it before? | 1 | Button at the top | Records from registers and workshops |
 | Search cars by monthly payment | The amount a month | What can I afford? | 4 to 8 | Open a car, book there | Interest rate and rules |
 
 ## Options
@@ -54,7 +56,12 @@ Two to four cars in columns, one fact per line, and the best figure in each line
 Every scratch is a number on the car. Press one to see it close, with a ruler beside it. Best for: Sales at a distance, dealers with their own workshop, auctions. Avoid when: Nobody inspects the cars, or the report would only repeat the advert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-condition-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/car-condition-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/car-condition-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/car-condition-report.html)
 
-### 6. Search cars by monthly payment (`search-cars-by-monthly-payment`)
+### 6. Car history report (`car-history-report`)
+
+Owners, crashes, tests and distance on one line of years, with gaps and odd readings marked. Best for: Dealers and marketplaces that can look up records, and cars older than about three years. Avoid when: The car is nearly new, or there are no records in your country to look up.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-history-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/car-history-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/car-history-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/car-history-report.html)
+
+### 7. Search cars by monthly payment (`search-cars-by-monthly-payment`)
 
 Say what you can pay a month. You see the cars that fit, each with its own monthly amount. Best for: Dealers with finance, buyers who borrow, family cars and first cars. Avoid when: Most buyers pay at once, or you may not advertise credit.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/search-cars-by-monthly-payment.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/search-cars-by-monthly-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/previews/search-cars-by-monthly-payment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/vehicle-listings/search-cars-by-monthly-payment.html)
@@ -69,9 +76,10 @@ Say what you can pay a month. You see the cars that fit, each with its own month
 - A form that says "we will call you" where a time could be chosen.
 - Twenty filters open at once. Price, body, fuel and kilometres do most of the work.
 - Hiding faults. A buyer who finds the scratch at the yard goes home.
+- "Clean history" when nothing was found. Say that nothing is on record, and what a report cannot show.
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Garage, car dealer and car maker websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md), [Garage, car dealer and car maker websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=vehicle-listings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.json

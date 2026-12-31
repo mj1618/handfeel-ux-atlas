@@ -3,7 +3,7 @@
 
 A bar says that people in this country pay less, and one press puts the lower price everywhere.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses, software and downloads sold worldwide, where one price is too much for many countries.

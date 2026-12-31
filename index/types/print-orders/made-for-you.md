@@ -83,4 +83,4 @@ The message is an ordinary text message. The draft fills the width, and the box 
 
 - [Print proof to approve](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders/proof-to-approve.md): See the piece as it will be cut, tick what matters, and approve or ask for a change.
 - [Online print designer](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders/online-print-designer.md): Pick a template, type your words, drag them, and see at once if it will print well.
-- [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md): Compare offers for a one-off job, set the money aside, and pay when the work is done.
+- [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md): Find the right person for a one-off job, agree on price and work, and pay when it is done.

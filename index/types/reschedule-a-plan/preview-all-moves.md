@@ -3,7 +3,7 @@
 
 Say how many days, and see the old and the new date of every task before you press Move.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list with dates: a project that starts later, a copied plan, a week that fell out.
@@ -83,3 +83,4 @@ Each task becomes two lines: name, then old date left and new date right. Names 
 - [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - Alternative to [Gantt baseline: first plan behind the present one](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/first-plan-behind-the-new-one.md) in Gantt charts, roadmaps and goals: A thin old bar lies under each new one, and a list names the dates that moved and by how many days.
+- Alternative to [Try it on a copy of the plan (what-if)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/try-on-a-copy.md): Change a private copy as you like, see what differs from the real plan, then take it over or throw it away.

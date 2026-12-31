@@ -3,7 +3,7 @@
 
 Weeks or months of posts, one row per network; drag a post to another day.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and agencies that plan several networks together, weeks ahead.

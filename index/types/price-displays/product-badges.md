@@ -3,7 +3,7 @@
 
 One word on the picture: Sale, New, Bestseller or Sold out. Never two.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists and shop pages with more than about ten products
@@ -76,3 +76,4 @@ Same corner and size in a list with two columns. The text stays at 14 px.
 - [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
 - [New or Beta label](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges/new-or-beta-label.md) in Count badges, unread and new marks: A small word beside a feature: New, Beta, Updated.
 - [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md): Tell shoppers whether they can have it, and which day it arrives.
+- Alternative to [Lowest price of the last 30 days](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/lowest-price-in-30-days.md): Under the price stands the lowest one of the last 30 days, and the percent is counted from it.

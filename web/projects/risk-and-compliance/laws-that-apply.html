@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register of laws and duties: which apply, why, who looks after them and the proof</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+[hidden] { display: none !important; }
+.wide { max-width: 1180px; margin-inline: auto; width: 100%; }
+.lt td { vertical-align: top; padding-block: 10px; } .lt .ui-two { max-width: 340px; } .lt .ui-table__group td { padding-top: 20px; } .lt td p { margin: 0; }
+.why { color: var(--text-muted); }
+.duty { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 8px; } .duty h4 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+.new { display: grid; gap: 12px; border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: 16px; } .new blockquote { margin: 0; } .new del { color: var(--text-muted); } .new ins { text-decoration: none; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+.off summary { cursor: pointer; font-weight: var(--fw-strong); min-height: 32px; } .off li { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; } .off ul { list-style: none; margin: 8px 0 0; padding: 0; } .off li > span { flex: 1 1 240px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fact { display: grid; gap: 2px; }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } .lt .ui-two { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg wide">
+<header class="head"><div><h1 id="t"></h1><p id="s"></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-dialog="facts"><i data-ui-icon="building"></i>About the business</button><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a duty</button></div></header>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow lt"><thead><tr><th>Law or contract</th><th>Applies because</th><th>Looks after it</th><th>Proof</th><th>Look at it again</th></tr></thead><tbody id="b"></tbody></table></div>
+<details class="off" id="off"><summary id="offs"></summary><ul id="offl"></ul></details>
+<p class="ui-small ui-muted">Example data, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--lg" id="law"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ln"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="lb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="facts"><div class="ui-dialog__head"><h2 class="ui-dialog__title">About the business</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-muted">What is true here decides which laws are on the list.</p><div class="ui-choices" id="fl" role="group" aria-label="What is true for us"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><form id="af" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a duty</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="a1">Law or contract</label><input class="ui-input" id="a1" placeholder="Lease for the warehouse" autofocus><p class="ui-error" id="a1e" hidden><i data-ui-icon="alert sm"></i><span>Write which law or contract it comes from</span></p></div><div class="ui-field"><label class="ui-label" for="a2">What must we do?</label><textarea class="ui-textarea" id="a2" rows="2" placeholder="Have the sprinklers checked once a year"></textarea></div><div class="ui-field"><label class="ui-label" for="a3">It applies because</label><input class="ui-input" id="a3" placeholder="We rent the building"></div><div class="ui-field"><label class="ui-label" for="a4">Looks after it</label><span class="ui-select"><select id="a4"></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add duty</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const FACTS = [['staff', 'We employ people', 1], ['online', 'We sell online', 1], ['mail', 'We send newsletters', 1], ['cards', 'We take card payments', 1], ['pack', 'We import packed goods', 1], ['food', 'We sell food', 0], ['chem', 'We store dangerous goods', 0]].map(([id, n, on]) => ({ id, n, on: !!on }));
+const d = (n, how, file, when) => ({ n, how, file, when });
+let L = [
+{ id: 'priv', n: 'Privacy law', sum: 'Handle personal details with care', f: 'online', who: 'jw', next: '2027-03-01', changed: { on: '2027-03-01', was: 'Answer a request to delete details within a reasonable time.', now: 'Answer a request to delete details in writing, and say what was deleted.', duty: 1 }, duties: [d('Keep personal details only as long as we need them', 'Old customers are deleted every May', 'clean-up-may.pdf', '2026-05-20'), d('Answer when somebody asks to see or delete their details', 'Customer service uses a letter we have ready', 'answer-letter.docx', '2026-08-19'), d('Tell people when their details have leaked', 'Written plan, tried out once a year', 'data-leak-plan.pdf', '2026-08-19')] },
+{ id: 'pack', n: 'Packaging law', sum: 'Report how much packaging we bring in', f: 'pack', who: '', next: '2027-01-31', duties: [d('Report the weight of all packaging once a year', '', '', ''), d('Print the recycling sign on our own boxes', 'On all boxes since 2024', 'box-print.pdf', '2026-02-11')] },
+{ id: 'whs', n: 'Safety at work law', sum: 'Keep staff and visitors safe', f: 'staff', who: 'mo', next: '2027-04-12', duties: [d('Only licensed people drive forklifts', 'Licences are checked twice a year', '', ''), d('Write down every accident', 'Accident book at the packing bench', 'accident-book.xlsx', '2026-12-11'), d('Have the fire alarm checked', 'A licensed company comes in October', 'alarm-report-october.pdf', '2026-10-14')] },
+{ id: 'cons', n: 'Consumer law', sum: 'True prices, and refunds for faulty goods', f: 'online', who: 'am', next: '2027-06-30', duties: [d('Refund or replace what is faulty', 'Refund rule in the shop manual', 'refund-rule.pdf', '2026-10-12'), d('Show the full price with tax and fees', 'The shop adds tax to every price', 'price-check.png', '2026-11-03')] },
+{ id: 'spam', n: 'Law on marketing messages', sum: 'Ask first, and let people leave', f: 'mail', who: 'rl', next: '2027-05-15', duties: [d('Send newsletters only to people who said yes', 'A tick at the checkout, never set by us', 'sign-up-form.png', '2026-09-08'), d('Let people leave with one press', 'Link at the bottom of every newsletter', 'newsletter-november.pdf', '2026-11-20')] },
+{ id: 'empl', n: 'Employment law', sum: 'Fair pay, hours and leave', f: 'staff', who: 'pr', next: '2027-07-01', duties: [d('Give every person a payslip', 'Payroll sends them each fortnight', 'payslip-sample.pdf', '2026-12-18'), d('Keep records of hours and leave', 'Time sheets in payroll', 'time-sheets-2026.pdf', '2026-12-18')] },
+{ id: 'card', n: 'Contract with the card provider', sum: 'Never store card numbers', f: 'cards', who: 'jw', next: '2027-09-30', duties: [d('Card numbers go straight to the provider', 'We never see them', 'provider-certificate.pdf', '2026-09-30')] },
+{ id: 'food', n: 'Food safety law', sum: 'Store and label food safely', f: 'food', who: '', next: '', duties: [d('Write best-before dates on every pack', '', '', '')] },
+{ id: 'chem', n: 'Dangerous goods law', sum: 'Store paint, gas and acid apart', f: 'chem', who: '', next: '', duties: [d('Keep dangerous goods in a locked, aired room', '', '', '')] }];
+if (state === 'all-in-order') { L[0].changed = null; L[1].who = 'mo'; Object.assign(L[1].duties[0], { how: 'The importer sends us the weights', file: 'packaging-report.pdf', when: '2026-12-22' }); Object.assign(L[2].duties[0], { file: 'licences-2027.pdf', when: '2026-12-21' }); }
+let cur = null, mode = '';
+const fact = id => FACTS.find(f => f.id === id), applies = l => !l.out && (!l.f || fact(l.f).on), missing = l => l.duties.filter(x => !x.file).length;
+const needs = l => l.changed && !l.changed.done ? ['The law changes', 'warn'] : !l.who ? ['Nobody looks after it', 'bad'] : missing(l) ? ['Proof missing', 'warn'] : null;
+const because = l => l.f ? fact(l.f).n : l.because || 'Added by us';
+function row(l) { const x = needs(l), m = missing(l); return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" data-law="${l.id}" data-k="${l.id}">${h(l.n)}</button><small>${h(l.sum)}</small></span></td><td data-m="meta" class="why">${h(because(l))}</td><td data-m="status">${l.who ? `<span class="ui-row">${face(l.who)}<span>${PEOPLE[l.who][0]}</span></span>` : '<span class="ui-badge ui-badge--bad">Nobody yet</span>'}</td><td data-m="meta-end"><span class="${m ? 'ui-strong' : 'ui-muted'} num">${m ? `${m} of ${l.duties.length} missing` : l.duties.length === 1 ? 'There' : `All ${l.duties.length} there`}</span></td><td data-m="status-end">${l.changed && !l.changed.done ? `<span class="ui-badge ui-badge--warn">Changes ${day(l.changed.on)}</span>` : l.next ? `<span class="num ui-muted">${day(l.next)} ${l.next.slice(0, 4)}</span>` : ''}</td></tr>`; }
+function draw() {
+  const on = L.filter(applies), bad = on.filter(needs), ok = on.filter(l => !needs(l)).sort((a, b) => (a.next || '9').localeCompare(b.next || '9')), off = L.filter(l => !applies(l));
+  const said = [[bad.filter(l => needs(l)[0] === 'The law changes').length, 'changes'], [bad.filter(l => !l.who).length, l => l === 1 ? 'has nobody' : 'have nobody'], [on.filter(l => missing(l)).length, l => l === 1 ? 'lacks proof' : 'lack proof']].filter(x => x[0]).map(([n, w]) => `${n} ${typeof w === 'string' ? (n === 1 ? 'law changes' : 'laws change') : w(n)}`);
+  $('#t').textContent = `${on.length} laws and contracts apply to us`; $('#s').textContent = said.length ? cap(said.join(', ')) + '.' : 'Each has somebody who looks after it, and its proof.';
+  $('#b').innerHTML = (bad.length ? `<tr class="ui-table__group"><td colspan="5"><b>Needs you</b> ${bad.length}</td></tr>${bad.map(row).join('')}` : '') + (ok.length ? `<tr class="ui-table__group"><td colspan="5"><b>In order</b> ${ok.length}</td></tr>${ok.map(row).join('')}` : '');
+  $('#off').hidden = !off.length; $('#offs').textContent = `Does not apply to us (${off.length})`;
+  $('#offl').innerHTML = off.map(l => `<li><span><b>${h(l.n)}</b></span><span class="ui-muted">${h(l.out || `Not true for us: “${fact(l.f).n}”`)}</span><button class="ui-btn ui-btn--sm" data-back="${l.id}" data-k="b${l.id}">It does apply</button></li>`).join('');
+  $('#fl').innerHTML = FACTS.map(f => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-fact="${f.id}" data-k="f${f.id}" ${f.on ? 'checked' : ''}><span class="ui-choice__text"><span>${f.n}</span><span class="ui-small ui-muted">${L.filter(l => l.f === f.id).map(l => l.n).join(', ') || 'Brings in no law'}</span></span></label>`).join('');
+}
+function drawLaw() { const l = cur, c = l.changed; $('#ln').textContent = l.n;
+  const change = c && !c.done ? `<section class="new"><h3 class="h">From ${day(c.on)} the law says something else</h3><blockquote><del>${h(c.was)}</del><br><ins>${h(c.now)}</ins></blockquote>${mode ? `<form data-form="${mode}" class="ui-stack" novalidate>${mode === 'yes' ? `<div class="ui-field"><label class="ui-label" for="cw">What do we do differently?</label><textarea class="ui-textarea" id="cw" rows="2"></textarea><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Write what changes, so that somebody can do it</span></p></div><div class="pair"><div class="ui-field"><label class="ui-label" for="cp">Who does it?</label><span class="ui-select"><select id="cp">${options(l.who)}</select></span></div><div class="ui-field"><label class="ui-label" for="cb">Ready by</label><div class="ui-control" data-ui-date><input class="ui-input" id="cb" data-value="${add(c.on, -14)}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div>` : `<div class="ui-field"><label class="ui-label" for="cw">Why does nothing change for us?</label><textarea class="ui-textarea" id="cw" rows="2"></textarea><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Give the reason. The next person will ask</span></p></div>`}<div class="ui-row"><button class="ui-btn ui-btn--primary">${mode === 'yes' ? 'Save and tell them' : 'Save reason'}</button><button class="ui-btn" type="button" data-mode="">Cancel</button></div></form>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-mode="yes">We must change something</button><button class="ui-btn" data-mode="no">Nothing changes for us</button></div>`}</section>` : c ? `<p>${icon('check', 'sm')} ${h(c.done)}</p>` : '';
+  $('#lb').innerHTML = `${change}<div class="pair"><div class="ui-field"><label class="ui-label" for="lw">Looks after it</label><span class="ui-select"><select id="lw">${l.who ? '' : '<option value="">Nobody yet</option>'}${options(l.who)}</select></span></div><div class="ui-field"><label class="ui-label" for="lx">Look at it again</label><div class="ui-control" data-ui-date><input class="ui-input" id="lx" data-value="${l.next}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div>
+  <section><h3 class="h" style="padding-bottom:8px">What we must do</h3>${l.duties.map((x, i) => `<div class="duty"><h4>${h(x.n)}</h4><p class="ui-muted">${x.how ? `We do: ${h(x.how)}` : 'Not written down yet how we do it'}</p><div class="ui-row ui-row--wrap">${x.file ? `${icon('file', 'sm')}<span>${h(x.file)}</span><span class="ui-small ui-muted num">${day(x.when)}</span><button class="ui-btn ui-btn--sm" data-file="${i}" data-k="p${i}" aria-label="Replace proof: ${h(x.n)}">Replace</button>` : `<span class="ui-badge ui-badge--warn">Proof missing</span><button class="ui-btn ui-btn--sm" data-file="${i}" data-k="p${i}" aria-label="Add proof: ${h(x.n)}">Add proof</button>`}</div></div>`).join('')}</section>
+  <section class="ui-stack ui-stack--sm"><p><b>Applies because:</b> ${h(because(l))}</p>${mode === 'out' ? `<form data-form="out" class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="cw">Why does it not apply?</label><textarea class="ui-textarea" id="cw" rows="2"></textarea><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Give the reason. An auditor will ask</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Take it off the list</button><button class="ui-btn" type="button" data-mode="">Cancel</button></div></form>` : '<div><button class="ui-btn" data-mode="out">It does not apply to us</button></div>'}</section>`; }
+const openLaw = l => { cur = l; mode = ''; drawLaw(); ui.open('law'); };
+$('#b').addEventListener('click', e => { const b = e.target.closest('[data-law]'); if (b) openLaw(L.find(l => l.id === b.dataset.law)); });
+$('#offl').addEventListener('click', e => { const b = e.target.closest('[data-back]'); if (!b) return; const l = L.find(x => x.id === b.dataset.back), f = l.f && fact(l.f), old = [l.out, f && f.on]; l.out = ''; if (f) f.on = true; draw(); $(`[data-law="${l.id}"]`)?.focus(); ui.toast(`${l.n} is on the list${l.who ? '' : '. Nobody looks after it yet'}`, { action: 'Undo', onAction() { l.out = old[0]; if (f) f.on = old[1]; draw(); } }); });
+$('#fl').addEventListener('change', e => { const f = fact(e.target.dataset.fact); f.on = e.target.checked; const n = L.filter(l => l.f === f.id && !l.out).map(l => l.n); keep(draw); ui.say(`${n.join(', ')} ${f.on ? 'now on the list' : 'off the list'}`); });
+$('#lb').addEventListener('click', e => { const m = e.target.closest('[data-mode]'), f = e.target.closest('[data-file]'); if (m) { mode = m.dataset.mode; drawLaw(); (mode ? $('#cw') : $('#lb [data-mode]'))?.focus(); } if (f) { const x = cur.duties[f.dataset.file], old = { ...x }; inp.onchange = () => { if (!inp.files[0]) return; Object.assign(x, { file: inp.files[0].name, when: TODAY }); inp.value = ''; keep(drawLaw); draw(); ui.toast('Proof added', { action: 'Undo', onAction() { Object.assign(x, old); drawLaw(); draw(); } }); }; inp.click(); } });
+const inp = Object.assign(document.createElement('input'), { type: 'file' });
+$('#lb').addEventListener('change', e => { if (e.target.id === 'lw') { cur.who = e.target.value; draw(); if (cur.who) ui.toast(`${PEOPLE[cur.who][0]} looks after it now`); $('#lw option[value=""]')?.remove(); } });
+$('#lb').addEventListener('ui:change', e => { const i = $('input', e.target); if (i?.id === 'lx' && e.detail.value) { cur.next = e.detail.value; draw(); } });
+$('#lb').addEventListener('submit', e => { e.preventDefault(); const f = e.target.dataset.form, w = $('#cw').value.trim(), l = cur; if (!w) { $('.ui-error', e.target).hidden = false; $('#cw').setAttribute('aria-invalid', 'true'); return $('#cw').focus(); }
+  if (f === 'yes') { const by = $('#cb').closest('[data-ui-date]').uiValue; if (!by) return $('#cb').focus(); const p = $('#cp').value; l.changed.done = `${w} ${PEOPLE[p][0]}, by ${day(by)}.`; l.duties[l.changed.duty].n = l.changed.now.replace(/\.$/, ''); ui.toast(`${first(p)} has been told`); }
+  if (f === 'no') { l.changed.done = `Nothing changes for us: ${w}`; ui.toast('Reason saved with the law'); }
+  mode = ''; if (f === 'out') { l.out = w; ui.close('law'); ui.toast(`${l.n} is off the list`, { action: 'Undo', onAction() { l.out = ''; draw(); } }); } draw(); if (f !== 'out') { drawLaw(); $('#lw').focus(); } });
+$('#a4').innerHTML = options('ik');
+$('#af').addEventListener('submit', e => { e.preventDefault(); const n = $('#a1').value.trim(); $('#a1e').hidden = !!n; $('#a1').toggleAttribute('aria-invalid', !n); if (!n) { $('#a1').setAttribute('aria-invalid', 'true'); return $('#a1').focus(); } const l = { id: 'n' + L.length, n, sum: $('#a2').value.trim() || 'Duty not written yet', because: $('#a3').value.trim(), who: $('#a4').value, next: add(TODAY, 365), duties: [d($('#a2').value.trim() || 'Write down what we must do', '', '', '')] }; L.push(l); ui.close('add'); e.target.reset(); draw(); ui.toast(`${n} added. Proof is missing`); });
+draw(); if (state === 'law-changed') openLaw(L[0]); if (state === 'about-the-business') ui.open('facts'); if (state === 'does-not-apply') $('#off').open = true;
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The next free day for your car is the headline. Pick a day and how you get around meanwhile.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dealers whose visitors mostly own a car already and need a service

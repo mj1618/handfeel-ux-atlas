@@ -87,6 +87,7 @@ Pasting works, but few people have a table there. The result reads well: verdict
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
 - Alternative to [Data source picker with test and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-and-test-the-data.md): Pick an app, a file or a table, test the connection and look at the first rows before you build.
+- Alternative to [Spreadsheet add-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/work-from-a-spreadsheet.md) in Integrations, API keys and webhooks: Your figures inside people’s own workbook: formulas that refresh, and a side panel to send changes back.
 
 ## Tested by agents, not by people
 

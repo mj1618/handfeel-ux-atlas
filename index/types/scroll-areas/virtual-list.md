@@ -3,7 +3,7 @@
 
 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, logs, stock and other lists of thousands of rows that people move through freely

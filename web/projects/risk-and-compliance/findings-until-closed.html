@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit findings: gap, cause, owner and proof, until the auditor closes them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+[hidden] { display: none !important; }
+.wide { max-width: 1180px; margin-inline: auto; width: 100%; }
+.two { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.fl { display: grid; gap: var(--sp-5); } .fl ul { list-style: none; margin: 6px 0 0; padding: 0; } .fl li { border-top: 1px solid var(--line); }
+.f { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 10px 12px; cursor: pointer; } .f:hover { background: var(--wash-1); } .f[aria-current=true] { background: var(--wash-accent); } .f b { font-weight: var(--fw-medium); } .f small { font-size: var(--fs-13); color: var(--text-muted); } .f small.is-bad { color: var(--bad); }
+.det { display: grid; gap: var(--sp-5); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); } .det:focus { outline: 0; } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; text-wrap: balance; }
+.st { list-style: none; margin: 0; padding: 0; } .st > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding-bottom: 20px; position: relative; } .st > li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; border-left: 1px solid var(--line-press); }
+.st .m { width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--line-field); display: grid; place-items: center; font-size: var(--fs-13); background: var(--surface); position: relative; } .st .is-done .m { background: var(--surface-2); border-color: transparent; } .st .is-now .m { border: 2px solid var(--accent); font-weight: 600; }
+.st h3 { margin: 0; font-size: var(--fs-14); line-height: 28px; font-weight: var(--fw-medium); } .st .is-now h3 { font-weight: var(--fw-strong); } .st .is-next h3 { color: var(--text-muted); } .st .c { display: grid; gap: var(--sp-3); } .st .c:not(:empty) { padding-top: 2px; }
+.back { display: none; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two.is-det .fl, .two:not(.is-det) .det { display: none; } .back { display: inline-flex; justify-self: start; } .det { border: 0; padding: 0; } }
+@media (max-width: 480px) { .pair { grid-template-columns: minmax(0, 1fr); } #as { width: 100%; } #as button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg wide">
+<header class="head"><div><h1 id="t"></h1><p id="s"></p></div><span class="ui-segment" role="group" aria-label="Look at it as" id="as"><button aria-pressed="true" data-value="we">As the team</button><button aria-pressed="false" data-value="aud">As the auditor</button></span></header>
+<div class="two" id="two"><nav class="fl" id="fl" aria-label="Findings"></nav><section class="det" id="det" tabindex="-1" aria-label="Finding"></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+const AUD = 'Renate Vogel', STEP = ['Cause and plan', 'Put right and prove it', 'Auditor checks the proof', 'Closed'];
+/* step: 0 cause and plan, 1 put right, 2 with the auditor, 3 closed */
+let F = [
+{ no: 4, n: 'Forklift licence out of date', big: 1, gap: 'One of four forklift drivers worked for nine days with a licence that had run out.', rule: 'Only licensed people drive forklifts', who: 'mo', due: '2026-12-22', step: 1, cause: 'Nobody gets a message before a licence runs out.', plan: 'Renew the licence, and set a reminder 60 days ahead for every driver.', back: '' },
+{ no: 2, n: 'Details of old customers are still stored', big: 1, gap: '2,140 customers who left more than two years ago are still in the shop system, with address and phone number.', rule: 'We delete customers who left two years ago', who: 'jw', due: '2027-01-29', step: 1, cause: 'The yearly clean-up is started by hand, and the person who did it left in May.', plan: 'Delete them, and let the system do it every month.', back: 'The file shows that 2,140 were deleted. It does not show that it happens every month from now on.', backOn: '2026-12-21' },
+{ no: 6, n: 'New staff have no privacy training on record', big: 0, gap: 'Three people who started in autumn could not show that they had the training.', rule: 'New staff learn how to handle customer data', who: 'rl', due: '2027-02-12', step: 0, cause: '', plan: '' },
+{ no: 1, n: 'Refunds above $200 approved by one person', big: 1, gap: '4 of 25 refunds we looked at had only one name on them.', rule: 'Refunds above $200 need two people', who: 'am', due: '2027-01-08', step: 2, cause: 'The till let the same person ask and approve.', plan: 'The till now asks for a second sign-in.', file: 'till-second-sign-in.pdf', on: '2026-12-22' },
+{ no: 5, n: 'Visitors are not signed in at the back door', big: 0, gap: 'Two visitors stood in the warehouse without a badge.', rule: 'Every visitor signs in', who: 'mo', due: '2027-01-15', step: 2, cause: 'The book lies at the front door only.', plan: 'A second book and a sign at the back door.', file: 'back-door-photo.jpg', on: '2026-12-18' },
+{ no: 3, n: 'Passwords written on the packing bench', big: 0, gap: 'A note with the shared password was taped to the bench.', rule: 'Nobody shares a password', who: 'jw', due: '2026-12-11', step: 3, cause: 'One sign-in for the whole shift.', plan: 'Everybody has a sign-in of their own.', file: 'own-sign-ins.pdf', on: '2026-12-09', closed: '2026-12-10' },
+{ no: 7, n: 'Alarm report was missing', big: 0, gap: 'The report of the yearly check could not be found.', rule: 'The fire alarm is checked once a year', who: 'mo', due: '2026-12-04', step: 3, cause: 'It lay in an email inbox.', plan: 'Reports are kept with the rule.', file: 'alarm-report-october.pdf', on: '2026-11-30', closed: '2026-12-01' }];
+if (state === 'all-closed') F.forEach(f => { if (f.step < 3) Object.assign(f, { step: 3, cause: f.cause || 'It was not part of the first day.', plan: f.plan || 'Training on the first day.', file: f.file || 'proof.pdf', on: '2026-12-22', closed: '2026-12-23', back: '' }); });
+let as = ['auditor-checks'].includes(state) ? 'aud' : 'we', cur = F.find(f => f.no === ({ 'auditor-checks': 1, 'cause-and-plan': 6, 'sent-back': 2 }[state] || 4)), mode = '';
+const late = f => f.step < 2 && f.due < TODAY, two = $('#two');
+function list() { const g = [['With the team', F.filter(f => f.step < 2)], ['With the auditor', F.filter(f => f.step === 2)], ['Closed', F.filter(f => f.step === 3)]], open = F.filter(f => f.step < 3).length;
+  $('#t').textContent = open ? `${open} of ${F.length} findings are still open` : `All ${F.length} findings are closed`; const l = F.filter(late).length;
+  $('#s').textContent = `Audit of 9 to 11 November by ${AUD}.${l ? ` ${l} ${l === 1 ? 'is' : 'are'} late.` : ''}`;
+  if (as === 'aud') g.unshift(g.splice(1, 1)[0]);
+  $('#fl').innerHTML = g.filter(x => x[1].length).map(([n, l]) => `<section><h2 class="h">${n} <span class="ui-muted num">${l.length}</span></h2><ul>${l.sort((a, b) => a.due.localeCompare(b.due)).map(f => `<li><button class="f" data-f="${f.no}" data-k="f${f.no}" ${f === cur ? 'aria-current="true"' : ''}><b>${h(f.n)}</b><span class="ui-badge ${f.big ? 'ui-badge--outline' : 'ui-badge--plain'}">${f.big ? 'Major' : 'Minor'}</span><small class="${late(f) || (f.back && f.step === 1) ? 'is-bad' : ''}">${f.step === 3 ? `Closed ${day(f.closed)}` : f.step === 2 ? `Proof from ${first(f.who)}, ${day(f.on)}` : late(f) ? `${first(f.who)}, ${n1(gap(f.due, TODAY), 'day')} late` : f.back ? `${first(f.who)}, sent back` : `${first(f.who)}, by ${day(f.due)}`}</small></button></li>`).join('')}</ul></section>`).join('');
+}
+const err = t => `<p class="ui-error" hidden>${icon('alert', 'sm')}<span>${t}</span></p>`;
+const fileRow = f => `<div class="ui-row ui-row--wrap">${icon('file', 'sm')}<span>${h(f.file)}</span><span class="ui-small ui-muted num">${first(f.who)}, ${day(f.on)}</span></div>`;
+function body(f, i) {
+  if (i === 0) return f.step > 0 ? `<p><b>Cause:</b> ${h(f.cause)}</p><p><b>Plan:</b> ${h(f.plan)}</p>` : as === 'aud' ? `<p class="ui-muted">${PEOPLE[f.who][0]} writes the cause and the plan.</p>` : `<form class="ui-stack" data-form="plan" novalidate><div class="ui-field"><label class="ui-label" for="i1">Why did it happen?</label><textarea class="ui-textarea" id="i1" rows="2" aria-describedby="i1h"></textarea><p class="ui-help" id="i1h">The cause, not the gap again. Ask why until nobody has an answer.</p>${err('Write the cause. Otherwise it happens again')}</div><div class="ui-field"><label class="ui-label" for="i2">What do you change?</label><textarea class="ui-textarea" id="i2" rows="2"></textarea>${err('Write what you change')}</div><div class="pair"><div class="ui-field"><label class="ui-label" for="i3">Who does it?</label><span class="ui-select"><select id="i3">${options(f.who)}</select></span></div><div class="ui-field"><label class="ui-label" for="i4">Ready by</label><div class="ui-control" data-ui-date><input class="ui-input" id="i4" data-value="${f.due}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div><div><button class="ui-btn ui-btn--primary">Save the plan</button></div></form>`;
+  if (i === 1) { if (f.step < 1) return ''; if (f.step > 1) return fileRow(f);
+    const back = f.back ? `<div class="ui-alert ui-alert--bad">${icon('undo')}<div class="ui-alert__body"><p class="ui-alert__title">${first2(AUD)} sent it back on ${day(f.backOn)}</p><p>${h(f.back)}</p></div></div>` : '', more = f.ask ? `<p class="ui-muted">More time until ${day(f.ask)} asked for: ${h(f.askWhy)} Until ${first2(AUD)} agrees, ${day(f.due)} counts.</p>` : '';
+    if (as === 'aud') return `${back}<p class="${late(f) ? 'is-bad' : 'ui-muted'}">${PEOPLE[f.who][0]} ${late(f) ? `is ${n1(gap(f.due, TODAY), 'day')} late with the proof.` : `hands in the proof by ${day(f.due)}.`}</p>${f.ask ? `<p>${first(f.who)} asks for time until ${day(f.ask)}: ${h(f.askWhy)}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="time">Agree to ${day(f.ask)}</button><button class="ui-btn" data-do="notime">Keep ${day(f.due)}</button></div>` : ''}`;
+    return `${back}<p><b>${PEOPLE[f.who][0]}</b>, <span class="${late(f) ? 'is-bad' : ''}">by ${day(f.due)}${late(f) ? `, ${n1(gap(f.due, TODAY), 'day')} late` : ''}</span></p>${more}${mode === 'time' ? `<form class="ui-stack" data-form="time" novalidate><div class="pair"><div class="ui-field"><label class="ui-label" for="i5">New date</label><div class="ui-control" data-ui-date><input class="ui-input" id="i5" data-value="${add(f.due > TODAY ? f.due : TODAY, 14)}" data-min="${add(TODAY, 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div></div><div class="ui-field"><label class="ui-label" for="i6">Why does it take longer?</label><textarea class="ui-textarea" id="i6" rows="2"></textarea>${err('Give a reason. The auditor decides on it')}</div><div class="ui-row"><button class="ui-btn ui-btn--primary">Ask ${first2(AUD)}</button><button class="ui-btn" type="button" data-do="stop">Cancel</button></div></form>` : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="proof">${icon('upload')}Hand in proof</button>${f.ask ? '' : '<button class="ui-btn" data-do="ask">Ask for more time</button>'}</div>`}`; }
+  if (i === 2) { if (f.step < 2) return ''; if (f.step > 2) return `<p class="ui-muted">Enough for ${AUD}.</p>`;
+    if (as === 'we') return `<p>${AUD} has had it since ${day(f.on)}. Only she can close the finding.</p><div><button class="ui-btn" data-do="takeback">Take the proof back</button></div>`;
+    return mode === 'back' ? `<form class="ui-stack" data-form="back" novalidate><div class="ui-field"><label class="ui-label" for="i7">What is missing?</label><textarea class="ui-textarea" id="i7" rows="2"></textarea>${err('Say what is missing, so that they can add it')}</div><div class="ui-row"><button class="ui-btn ui-btn--primary">Send back to ${first(f.who)}</button><button class="ui-btn" type="button" data-do="stop">Cancel</button></div></form>` : `<p>Does this show that it cannot happen again?</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-do="close">Close the finding</button><button class="ui-btn" data-do="back">Send back</button></div>`; }
+  return f.step === 3 ? `<p>${AUD}, ${day(f.closed)}</p>${as === 'aud' ? '<div><button class="ui-btn" data-do="reopen">Open it again</button></div>' : ''}` : '';
+}
+const first2 = n => n.split(' ')[0];
+function det() { const f = cur; $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-do="list">${icon('arrow-left')}All findings</button><div class="ui-stack ui-stack--sm"><p class="ui-small ui-muted">Finding ${f.no} of ${F.length}, ${f.big ? 'major' : 'minor'}</p><h2>${h(f.n)}</h2><p>${h(f.gap)}</p><p class="ui-small ui-muted">Breaks the rule “${h(f.rule)}”</p></div><ol class="st">${STEP.map((s, i) => { const now = i === f.step && i < 3, done = i < f.step || f.step === 3; return `<li class="${done ? 'is-done' : now ? 'is-now' : 'is-next'}" ${now ? 'aria-current="step"' : ''}><span class="m">${done ? icon('check', 'sm') : i + 1}</span><div class="c"><h3>${s}</h3>${body(f, i)}</div></li>`; }).join('')}</ol>`; }
+function draw() { list(); det(); }
+const undo = (f, old) => ({ action: 'Undo', onAction() { Object.keys(f).forEach(k => delete f[k]); Object.assign(f, old); draw(); } });
+const inp = Object.assign(document.createElement('input'), { type: 'file' });
+$('#fl').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; cur = F.find(f => f.no === +b.dataset.f); mode = ''; two.classList.add('is-det'); keep(draw); if (matchMedia('(max-width: 860px)').matches) { $('#det').focus(); scrollTo(0, 0); } });
+$('#det').addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do, f = cur, old = { ...f }; if (!a) return;
+  if (a === 'list') { two.classList.remove('is-det'); $(`[data-f="${f.no}"]`).focus(); return; }
+  if (a === 'proof') { inp.onchange = () => { if (!inp.files[0]) return; Object.assign(f, { file: inp.files[0].name, on: TODAY, step: 2, ask: '' }); inp.value = ''; draw(); $('#det').focus(); ui.toast(`Handed in. ${first2(AUD)} has been told`, undo(f, old)); }; return inp.click(); }
+  if (a === 'ask') mode = 'time'; if (a === 'back') mode = 'back'; if (a === 'stop') mode = '';
+  if (a === 'close') { Object.assign(f, { step: 3, closed: TODAY, back: '' }); ui.toast(`Closed. ${first(f.who)} has been told`, undo(f, old)); }
+  if (a === 'takeback') { f.step = 1; ui.toast('The proof is with you again', undo(f, old)); }
+  if (a === 'reopen') { Object.assign(f, { step: 1, back: 'Opened again.', backOn: TODAY, due: add(TODAY, 30) }); ui.toast(`Open again, due ${day(f.due)}`, undo(f, old)); }
+  if (a === 'time') { f.due = f.ask; f.ask = ''; ui.toast(`New date: ${day(f.due)}`, undo(f, old)); } if (a === 'notime') { f.ask = ''; ui.toast(`${day(f.due)} stays. ${first(f.who)} has been told`, undo(f, old)); }
+  draw(); (mode ? $('#det textarea') : $('#det')).focus({ preventScroll: !mode }); });
+$('#det').addEventListener('submit', e => { e.preventDefault(); const t = e.target, f = cur, old = { ...f }, bad = $$('textarea', t).filter(x => { const no = !x.value.trim(); x.toggleAttribute('aria-invalid', no); if (no) x.setAttribute('aria-invalid', 'true'); $('.ui-error', x.parentElement).hidden = !no; return no; }); if (bad.length) return bad[0].focus();
+  const box = $('[data-ui-date]', t); if (box && !box.uiValue) return $('input', box).focus();
+  const k = t.dataset.form; if (k === 'plan') { Object.assign(f, { cause: $('#i1').value.trim(), plan: $('#i2').value.trim(), who: $('#i3').value, due: box.uiValue, step: 1 }); ui.toast(`Plan saved. ${first(f.who)} has until ${day(f.due)}`, undo(f, old)); }
+  if (k === 'time') { const w = $('#i6').value.trim(); Object.assign(f, { ask: box.uiValue, askWhy: /[.!?]$/.test(w) ? w : w + '.' }); ui.toast(`${first2(AUD)} has been asked`, undo(f, old)); }
+  if (k === 'back') { Object.assign(f, { step: 1, back: $('#i7').value.trim(), backOn: TODAY, due: f.due < add(TODAY, 14) ? add(TODAY, 14) : f.due }); ui.toast(`Back with ${first(f.who)} until ${day(f.due)}`, undo(f, old)); }
+  mode = ''; draw(); $('#det').focus(); });
+$('#as').addEventListener('ui:change', e => { as = e.detail.value; mode = ''; draw(); });
+$$('#as button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === as)); if (state !== 'default' && state !== 'all-closed') two.classList.add('is-det'); draw();
+</script>
+</body>
+</html>

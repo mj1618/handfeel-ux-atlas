@@ -4,7 +4,7 @@
 Look back on goals and work from both sides and agree what is next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: performance review, performance appraisal, appraisal form, annual review, half-year review, self-assessment, manager review, staff evaluation, 360 feedback, 1-on-1, rating calibration, review cycle, skills matrix, competency matrix, competency grid, training matrix, skill gap analysis, competence sign-off, promotion, change of role, job change, employee transfer, change of manager, pay rise.
+8 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: performance review, performance appraisal, appraisal form, annual review, half-year review, self-assessment, manager review, staff evaluation, 360 feedback, 1-on-1, rating calibration, review cycle, skills matrix, competency matrix, competency grid, training matrix, skill gap analysis, competence sign-off, promotion, change of role, job change, employee transfer, change of manager, pay rise, probation tracking, probation period, probation review, trial period, notice period tracker, probation end date, confirmation of employment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If ratings decide on pay, and several managers give them: **Rating calibration grid** (`rating-calibration-grid`). It shows a manager who rates higher or lower than the rest before anybody hears a rating.
 - If you need to know who can do what, and what stops when one person is away: **Skills matrix** (`skills-and-gaps`). The grid shows it at once, and each gap says who could learn the skill next.
 - If a review ends with a new role, manager or salary: **Promotion or change of role** (`new-role-and-pay`). Old and new stand side by side, the right people approve, and it starts by itself on the day.
+- If new people have a trial time, and the day to decide passes unnoticed: **Probation and notice dates** (`probation-end-dates`). It counts to the last day you can still decide, not only to the end.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One-on-one check-in | Employee and manager | Every one or two weeks | Both sides | A list of things to do | A few minutes to prepare | Good: a plain list |
 | 360-degree feedback | Colleagues, then both | Once a year | Five to eight colleagues | A report to talk about | Four minutes to answer | Good: chart under each line |
 | Skills matrix | Team leader, with the team | Two to four times a year | Each person, then the leader | Who learns what next | About a minute a person | Gaps first, grid scrolls sideways |
+| Probation and notice dates | Manager and HR | Once for each new person | The manager | Stays, more time or notice | About two minutes | Good: the line below the name |
 | Review progress tracker | HR | In the review weeks | Nobody, it only counts | Every review done | One press to remind | Good: rows become cards |
 | Promotion or change of role | Manager and HR | When something was agreed | Two to four approvers | A change on a day | About five minutes | Good: one change below another |
 | Rating calibration grid | Managers together, HR | Once, before the talks | All managers | Locked ratings | One meeting | One manager at a time |
@@ -51,17 +53,22 @@ Colleagues answer the same questions. A line shows how far their view is from yo
 People down, skills across, the level in each square, and beside it the gaps that need closing. Best for: Teams of 4 to 30 where work must go on when somebody is away: support, workshops, labs, shops, care. Avoid when: Everybody does the same job, or the levels would be used for pay. Then people stop being honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/skills-and-gaps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/skills-and-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/skills-and-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/skills-and-gaps.html)
 
-### 5. Review progress tracker (`review-progress-tracker`)
+### 5. Probation and notice dates (`probation-end-dates`)
+
+New people by the last day you can still decide, each with a line from start to end and one button. Best for: Any company with a trial time in its contracts, and HR who must not miss a date. Avoid when: There is no probation, or all kinds of papers run out. Then one list of all HR deadlines is better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/probation-end-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/probation-end-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/probation-end-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/probation-end-dates.html)
+
+### 6. Review progress tracker (`review-progress-tracker`)
 
 How many reviews are done, and who holds up the rest, with one button to remind them. Best for: HR, or an owner, in the weeks when all reviews are due. From about fifteen people on. Avoid when: A handful of reviews. The manager's own list of tasks is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/review-progress-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/review-progress-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/review-progress-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/review-progress-tracker.html)
 
-### 6. Promotion or change of role (`new-role-and-pay`)
+### 7. Promotion or change of role (`new-role-and-pay`)
 
 The new role, manager and pay stand beside the old ones, start on a day, and go out for approval. Best for: Promotions, moves to another team, new managers, other hours and raises in companies from about 20 people. Avoid when: Pay changes for everybody at once. That is a table of raises, not one form per person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/new-role-and-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/new-role-and-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/new-role-and-pay.html)
 
-### 7. Rating calibration grid (`rating-calibration-grid`)
+### 8. Rating calibration grid (`rating-calibration-grid`)
 
 Managers down, ratings across, names in the squares. See who rates higher than the rest. Best for: A meeting of managers before any rating is told, when ratings touch pay or promotion. Avoid when: One manager, no ratings, or fewer than about fifteen people. The spread then says nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/rating-calibration-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/rating-calibration-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/rating-calibration-grid.html)
@@ -78,6 +85,7 @@ Managers down, ratings across, names in the squares. See who rates higher than t
 - Reminding the employee when the manager is the one who is late.
 - Colouring people red. A low rating is a word, not an alarm.
 - Forcing a fixed share of people into each rating. Show the usual share and ask for reasons.
+- Showing only the day probation ends. By then the notice no longer fits in: show the last day to decide.
 
 ## Often used with it
 

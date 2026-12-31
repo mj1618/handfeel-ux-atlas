@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfinished drafts of colleagues</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 1120px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } h1, h2, p { margin: 0; } :is(h1, h2):focus { outline: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line); } .head > div:first-child { flex: 1 1 260px; min-width: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .by { display: flex; align-items: center; gap: 8px; color: var(--text-muted); } .by .ui-select { width: 190px; }
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 520px; } .list { list-style: none; margin: 0; padding: 0; border-right: 1px solid var(--line); }
+  .it { display: grid; gap: 2px; width: 100%; padding: 12px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); } .it[aria-current="true"] { background: var(--wash-accent); } .it b { font-weight: var(--fw-strong); } .it .ui-person { margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .d { display: flex; flex-direction: column; min-width: 0; } .d > .bd { padding: 20px 24px; display: grid; gap: 16px; align-content: start; flex: 1; } .d h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .d .ui-textarea { width: 100%; min-height: 196px; line-height: 22px; box-sizing: border-box; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1 1 220px; min-width: 0; } .foot .ui-btn--danger-quiet { margin-left: -8px; }
+  .read { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); } .read ins { text-decoration: none; background: color-mix(in oklab, var(--good) 18%, var(--surface)); } .read del { color: var(--text-muted); }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .gap { display: flex; gap: 8px; } .gap .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+  #back { display: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px; } .by { width: 100%; } .by .ui-select { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); min-height: 0; } .list { border-right: 0; } .it { padding: 12px 16px; } .d > .bd { padding: 16px; } .foot { position: sticky; bottom: 0; padding: 12px 16px; } .foot p { flex-basis: 100%; } .foot .ui-btn-group { flex: 1 1 auto; } .foot .ui-btn-group .ui-btn:first-child { flex: 1; } .is-one .list, .is-one .head, .card:not(.is-one) .d { display: none; } #back { display: inline-flex; justify-self: start; margin-left: -8px; } }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <header class="head"><div><h1 tabindex="-1">Unfinished drafts</h1><p class="ui-small ui-muted" id="n"></p></div><div class="by"><label for="by">Written by</label><span class="ui-select"><select id="by"></select></span></div></header>
+  <div class="two"><ul class="list" id="list" aria-label="Drafts"></ul><section class="d" id="d" aria-label="Draft"></section></div>
+</main>
+<div class="ui-menu" id="ways" popover></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, icon = ui.icon;
+const P = { tom: { n: 'Tom Ellery', a: 'TE', c: 4, w: 'On leave until Mon 4 January' }, ana: { n: 'Ana Duarte', a: 'AD', c: 3, w: 'Works today' }, joe: { n: 'Joel Barker', a: 'JB', c: 1, w: 'No longer works here' }, me: { n: 'Imogen Kaur', a: 'IK', c: 5, w: 'You' } };
+let D = [
+  { id: 1, by: 'tom', to: 'Bellbird Primary School', what: 'Reply about two broken chairs', age: '4 days', due: 'Promised for today', gap: 'The day the new chairs come is missing.', t: 'Hello Jo,\n\nI am sorry about the two chairs that arrived broken. New ones are put aside for you, and there is nothing to pay.\n\nThey come on ' },
+  { id: 2, by: 'ana', to: 'Harbour Legal', what: 'Quote for 12 desks', age: '2 days', due: '', gap: '', t: 'Hello Mr Lim,\n\nthank you for asking. Twelve desks come to $4,140, delivery included. We can bring them in the second week of January.\n\nKind regards\nAna Duarte' },
+  { id: 3, by: 'joe', to: 'Okafor and Daughters', what: 'Answer about a refund', age: '3 weeks', due: 'Customer has asked twice', gap: 'The amount is missing.', t: 'Hello Mrs Okafor,\n\nyour return has arrived. We pay back $' },
+  { id: 4, by: 'me', to: 'Pellrowe Studio', what: 'Opening hours in January', age: 'Today', due: '', gap: '', t: 'Hello Priya,\n\nwe are open again from Monday 4 January, 8 am to 6 pm.\n\nKind regards\nImogen Kaur' }
+].map((d) => ({ ...d, was: d.t })), by = 'others', cur = 1, typing = 0, may = true, seen = false, gone = false, clock;
+const list = () => D.filter((d) => !d.sent && (by === 'all' || (by === 'others' ? d.by !== 'me' : d.by === by))), first = (n) => n.split(' ')[0], one = () => D.find((d) => d.id === cur), changed = (d) => d.t !== d.was;
+/* Which words are new, which are gone */
+function marks(a, b) { a = a.split(/(\s+)/); b = b.split(/(\s+)/); const L = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1)); for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); let i = 0, j = 0, out = ''; while (i < a.length || j < b.length) { if (i < a.length && j < b.length && a[i] === b[j]) { out += esc(a[i]); i++; j++; } else if (j < b.length && (i >= a.length || L[i][j + 1] >= L[i + 1][j])) out += b[j] ? `<ins>${esc(b[j++])}</ins>` : (j++, ''); else out += a[i] ? `<del>${esc(a[i++])}</del>` : (i++, ''); } return out; }
+function drawList() {
+  const l = list(), all = D.filter((d) => !d.sent);
+  $('#n').textContent = l.length ? `${l.length} ${l.length === 1 ? 'was' : 'were'} started and never sent` : 'Nothing is waiting';
+  $('#by').innerHTML = [['others', 'All colleagues'], ['all', 'Everybody'], ['me', 'Me'], ...['tom', 'ana', 'joe'].map((k) => [k, P[k].n + (k === 'joe' ? ' (left)' : '')])].map(([v, t]) => `<option value="${v}" ${v === by ? 'selected' : ''}>${t}</option>`).join('');
+  $('#list').innerHTML = l.map((d) => `<li><button class="it" type="button" data-id="${d.id}" aria-current="${d.id === cur}"><b>${d.to}</b><span>${d.what}</span>${d.due ? `<span class="ui-small" style="color:var(--bad)">${d.due}</span>` : ''}<span class="ui-person"><span class="ui-avatar ui-avatar--xs ui-avatar--${P[d.by].c}">${P[d.by].a}</span><span>${P[d.by].n}, ${d.age === 'Today' ? 'today' : `${d.age} ago`}</span></span></button></li>`).join('');
+}
+function drawOne() {
+  const d = one(), box = $('#d'); if (!d) { box.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No drafts left behind</h3><p>${by === 'others' ? 'Everything your colleagues started has been sent.' : 'Nobody has started one here.'}</p></div>`; return; }
+  const p = P[d.by], mine = d.by === 'me', busy = typing === d.id;
+  if (d.sent) { box.innerHTML = `<div class="bd"><button class="ui-btn ui-btn--ghost" type="button" id="back">${icon('arrow-left')}Drafts</button><div><h2 tabindex="-1" id="t">${d.sent === 'review' ? 'Waiting for Grace Lin to read it' : `Sent to ${d.to}`}</h2><p class="ui-muted">${mine ? 'Written by you' : `By ${p.n}, finished by Imogen Kaur`}. ${mine ? '' : d.by === 'joe' ? 'Answers come to you.' : `${first(p.n)} gets a note about it. Answers go to both of you.`}</p></div><p class="read">${marks(d.was, d.t)}</p>${changed(d) ? '<p class="ui-small ui-muted">Green is what you added.</p>' : ''}</div><div class="foot" data-ui-foot><p class="ui-muted" id="st">${d.sent === 'review' ? 'Goes out when she says yes.' : gone ? 'It has gone out.' : 'You can stop it for 10 seconds.'}</p><button class="ui-btn" type="button" id="undo" ${gone && d.sent === 'sent' ? 'hidden' : ''}>${d.sent === 'review' ? 'Take it back' : 'Stop it'}</button><button class="ui-btn" type="button" id="next">Next draft</button></div>`; return; }
+  box.innerHTML = `<div class="bd"><button class="ui-btn ui-btn--ghost" type="button" id="back">${icon('arrow-left')}Drafts</button><div><h2 tabindex="-1" id="t">${d.what}</h2><p class="ui-muted">To ${d.to}</p></div>
+    <div class="who"><span class="ui-person"><span class="ui-avatar ui-avatar--${p.c}">${p.a}</span><span class="ui-two"><span>${mine ? 'You' : p.n}</span><small>${mine ? 'Started today' : `${busy ? 'Is writing right now' : p.w}`}</small></span></span>${mine ? '' : `<span class="ui-small ui-muted">${first(p.n)} stays the author. Your name stands beside it.</span>`}</div>
+    ${busy ? `<div class="ui-alert ui-alert--info">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">${p.n} has this open</p><p>You can read along. It is free when ${first(p.n)} closes it.</p></div><button class="ui-btn ui-btn--sm" type="button" id="ping">Ask ${first(p.n)}</button></div><p class="read">${esc(d.t)}</p>` : seen ? `<p class="read" id="txt">${marks(d.was, d.t)}</p>` : `<div class="ui-field"><label class="ui-label" for="tx">Message</label><textarea class="ui-textarea" id="tx">${esc(d.t)}</textarea></div>`}
+    ${d.gap && !busy && !changed(d) ? `<p class="gap" id="gap">${icon('alert', 'sm')}<span>${d.gap}</span></p>` : ''}
+    <p id="seeb" ${changed(d) && !busy && !mine ? '' : 'hidden'}><button class="ui-link" type="button" id="see">${seen ? 'Go on writing' : 'Show what I changed'}</button></p></div>
+    ${busy ? '' : `<div class="foot" data-ui-foot><p><button class="ui-btn ui-btn--danger-quiet ui-btn--ghost" type="button" id="del">Delete draft</button></p>${may ? `<span class="ui-btn-group" id="grp"><button class="ui-btn ui-btn--primary" type="button" id="send">Send</button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="grp" aria-label="Other ways to send">${icon('chevron-down', 'sm')}</button></span>` : '<button class="ui-btn ui-btn--primary" type="button" id="rev">Send for review</button>'}</div>`}`;
+}
+const draw = () => { drawList(); drawOne(); };
+const pick = (id, go) => { cur = id; seen = false; if (go) $('#card').classList.add('is-one'); draw(); };
+$('#ways').innerHTML = '<button class="ui-menu__item" type="button" data-w="now"><span>Send now</span></button><button class="ui-menu__item" type="button" data-w="review"><span>Send to Grace Lin for review</span></button>';
+function send(how) {
+  const d = one(); if (d.gap && !changed(d)) { ui.toast(d.gap, { kind: 'warn', action: 'Send it anyway', onAction: () => really(d, how) }); $('#tx')?.focus(); const x = $('#tx'); x?.setSelectionRange(x.value.length, x.value.length); return; } really(d, how); }
+/* After 10 seconds the message has left, and there is nothing to stop */
+function leave(d) { gone = false; clearTimeout(clock); if (d.sent !== 'sent') return; clock = setTimeout(() => { gone = true; if (one() !== d || !d.sent) return; const u = $('#undo'), f = document.activeElement === u; $('#st').textContent = 'It has gone out.'; u.hidden = true; if (f) $('#next').focus(); }, 10000); }
+function really(d, how) { d.sent = how; seen = false; leave(d); draw(); $('#t').focus({ preventScroll: true }); ui.settle($('#d .foot')); }
+$('#ways').addEventListener('click', (e) => { const w = e.target.closest('[data-w]')?.dataset.w; if (w) { ui.hide($('#ways')); send(w === 'now' ? 'sent' : 'review'); } });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; pick(+b.dataset.id, true); if (innerWidth < 860) $('#t').focus(); else $(`#list [data-id="${cur}"]`).focus(); });
+$('#by').addEventListener('change', (e) => { by = e.target.value; pick(list()[0]?.id || 0); $('#by').focus(); });
+$('#d').addEventListener('input', (e) => { if (e.target.id !== 'tx') return; const d = one(); d.t = e.target.value; const g = $('#gap'); if (g) g.hidden = changed(d); $('#seeb').hidden = !changed(d) || d.by === 'me'; });
+$('#d').addEventListener('click', (e) => { const id = e.target.closest('button')?.id, d = one(); if (id === 'back') { $('#card').classList.remove('is-one'); $(`#list [data-id="${cur}"]`)?.focus(); if (d?.sent) { cur = 0; draw(); $('h1').focus(); } }
+  if (id === 'send') send('sent'); if (id === 'rev') send('review'); if (id === 'see') { seen = !seen; drawOne(); $('#see').focus(); }
+  if (id === 'undo') { d.sent = ''; draw(); $('#t').focus(); } if (id === 'next') { const n = list()[0]; pick(n?.id || 0, !!n); if (!n) $('#card').classList.remove('is-one'); ($('#t') || $('h1')).focus(); }
+  if (id === 'ping') ui.toast(`${first(P[d.by].n)} has been asked to close it`);
+  if (id === 'del') { const i = D.indexOf(d); D.splice(i, 1); $('#card').classList.remove('is-one'); pick(list()[0]?.id || 0); $('h1').focus(); ui.toast(d.by === 'me' ? 'Draft deleted' : `Draft deleted. ${first(P[d.by].n)} is told.`, { action: 'Undo', ms: 10000, onAction() { D.splice(i, 0, d); pick(d.id, true); } }); } });
+const S = ui.state; if (S !== 'default') $('#card').classList.add('is-one');
+if (['completed', 'sent', 'in-review'].includes(S)) D[0].t += 'Wednesday 30 December, before noon.\n\nKind regards\nTom Ellery'; if (S === 'completed') seen = true; if (S === 'sent') D[0].sent = 'sent'; if (S === 'in-review') D[0].sent = 'review';
+if (S === 'open-elsewhere') { cur = 2; typing = 2; } if (S === 'only-for-review') may = false; if (S === 'author-has-left') { by = 'joe'; cur = 3; } if (S === 'nothing-left') { D = []; cur = 0; $('#card').classList.remove('is-one'); }
+if (one()?.sent) leave(one());
+draw();
+</script>
+</body>
+</html>

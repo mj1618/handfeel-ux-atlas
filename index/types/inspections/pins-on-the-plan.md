@@ -77,6 +77,7 @@ The plan stands on top, larger than the screen, and scrolls both ways. The list,
 
 - phone: Plan on top, list below; press the plan to add.
 - tablet: Made for it: plan and list side by side, marks with the pencil.
+- Equivalent to [Question to the designer (RFI)](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/question-with-cost-effect.md) in Work and change requests: Mark a place on the drawing, ask who must answer by when, and learn if cost or date change.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 Similar tools share one button. It shows the last one used; hold it to see the others.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drawing, marking and design tools with 10 to 40 tools and little room.
@@ -76,3 +76,4 @@ The strip lies at the bottom and the flyout opens upwards. The hint says that bu
 - [Tool palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Split button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
+- Alternative to [Hold a key for another tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/hold-a-key-for-another-tool.md): Hold E and the pen is an eraser. Let go and it is a pen again.

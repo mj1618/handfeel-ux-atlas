@@ -3,7 +3,7 @@
 
 The last few candidates in columns, the same points in rows, with proof under each score.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The meeting after the last interviews, with two to four people left.
@@ -82,3 +82,5 @@ By point: the point as a heading, then each person with name, scores and proof b
 - [Candidate profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-profile.md): The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/blind-interview-scorecards.md) in Hiring and performance reviews: Each interviewer scores alone; the others’ scores show only after yours is in.
+- Alternative to [Interview guide with questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/questions-for-the-interview.md): Open during the talk: one question in large type, what a good answer has, and room for notes.
+- Alternative to [Reference check form](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/reference-from-a-former-boss.md): A former boss opens a link and answers set questions. Two references stand side by side.

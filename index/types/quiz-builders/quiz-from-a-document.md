@@ -3,7 +3,7 @@
 
 Paste a text. Keep, edit or skip each suggested question, with its source marked beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Policies, manuals and lessons that are already written, and people who seldom write quizzes.
@@ -83,3 +83,4 @@ The document is left out. The whole source sentence stands under the answers wit
 - [Quiz builder with question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-cards.md): One card per question. Open a card, write the answers and mark the right one.
 - [Question bank with random draw](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-bank.md): All questions by topic. Say how many each person gets from each topic.
 - Alternative to [Flashcards from your notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/cards-from-notes.md): Cards with a front and a back: type them in rows, paste a list, or mark the answers in a text.
+- Alternative to [Worksheet maker with answer sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/worksheet-with-answer-sheet.md): Choose kind, level and number. A sheet of fresh tasks appears, and the answers print on their own page.

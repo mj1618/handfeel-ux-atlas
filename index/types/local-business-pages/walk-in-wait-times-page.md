@@ -3,7 +3,7 @@
 
 Shows the wait at each branch now, and lets you join the queue from home.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations

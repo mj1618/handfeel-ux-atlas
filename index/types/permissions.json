@@ -3,7 +3,7 @@
  "name": "Roles and permissions",
  "section": "settings",
  "job": "Decide who may see and do what, and check that it is right.",
- "summary": "Roles, levels, a matrix, granting in steps, record and channel rules, a checker, temporary access, reviews.",
+ "summary": "Roles, levels, a matrix, granting in steps, copying a colleague, record and channel rules, a checker, reviews.",
  "usefulness": 68,
  "aka": [
   "access control",
@@ -53,7 +53,14 @@
   "bulk permissions",
   "database rights",
   "grant privileges",
-  "share with many people"
+  "share with many people",
+  "copy user permissions",
+  "copy access",
+  "mirror access",
+  "clone user rights",
+  "same access as",
+  "compare access of two people",
+  "compare user permissions"
  ],
  "tags": [
   "roles",
@@ -67,7 +74,8 @@
   "record scope",
   "inherit",
   "deny",
-  "chmod"
+  "chmod",
+  "copy"
  ],
  "decide": [
   {
@@ -134,6 +142,11 @@
    "if": "Several people need the same rights on several things, once",
    "use": "things-people-rights",
    "because": "Three short lists and one sentence, instead of a cell for every pair."
+  },
+  {
+   "if": "A manager asks for “the same as Tom” for somebody new",
+   "use": "copy-access-from-a-colleague",
+   "because": "It shows what Tom really has, and leaves out what is risky or forgotten."
   }
  ],
  "compare": {
@@ -263,6 +276,15 @@
     "Only for what you ticked",
     "Very good, step by step",
     "Rights nobody remembers later"
+   ],
+   "copy-access-from-a-colleague": [
+    "One person, like another",
+    "Two people, then odd ones",
+    "High: two columns",
+    "Ticks and end dates",
+    "Only for these two",
+    "Good: ticks in one list",
+    "Copies too much"
    ]
   }
  },
@@ -297,7 +319,8 @@
   "Ending the access and leaving API keys, links and scheduled jobs that were made with it.",
   "Setting which records a role sees without showing the result for one real person. Nobody can tell from the words Own and Team what is left.",
   "Deny, allow and inherit without saying which rule wins. Write the result beside each rule.",
-  "Giving many rights at once without saying who had them already. People then take back too much."
+  "Giving many rights at once without saying who had them already. People then take back too much.",
+  "Copying a colleague’s access without a look. Rights from old projects spread from person to person."
  ],
  "usedIn": [
   "settings-pages",
@@ -320,7 +343,8 @@
   "error-pages",
   "file-managers",
   "community-groups",
-  "multi-step-forms"
+  "multi-step-forms",
+  "offboarding"
  ],
  "sources": [
   {
@@ -547,6 +571,14 @@
    "url": "https://www.pgadmin.org/docs/pgadmin4/latest/grant_wizard.html",
    "publisher": "pgAdmin",
    "howUsed": "Objects, then who and which rights, then a page that shows what will be done. Basis for the steps of things-people-rights.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Copy user permissions",
+   "url": "https://help.sharegate.com/en/articles/10236429-copy-user-permissions",
+   "publisher": "ShareGate",
+   "howUsed": "Copy permissions from one user to others across sites. Basis for choosing a source person; it does not show the difference first.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1240,7 +1272,7 @@
      "as": "alternative"
     },
     {
-     "ref": "admin-panels/log-in-as-user",
+     "ref": "permissions/copy-access-from-a-colleague",
      "as": "alternative"
     }
    ],
@@ -1488,7 +1520,12 @@
     "projects",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "permissions/copy-access-from-a-colleague",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/permissions/things-people-rights.html",
    "preview": "web/settings/permissions/previews/things-people-rights.jpg",
    "previewSize": [
@@ -1496,6 +1533,127 @@
     774
    ],
    "previewPhone": "web/settings/permissions/previews/things-people-rights-phone.jpg"
+  },
+  {
+   "id": "copy-access-from-a-colleague",
+   "name": "Copy access from a colleague",
+   "usefulness": 47,
+   "idea": "Choose whose access to copy. See what differs, untick what is not needed, then give it.",
+   "bestFor": "New people and job changes, when a manager says “the same as Tom”.",
+   "avoidWhen": "Everybody in the job has the same rights: give the role. The colleague is a manager or an owner.",
+   "tradeoffs": {
+    "gains": [
+     "Answers the request in the words people use",
+     "Risky and forgotten rights are not passed on by accident",
+     "Shows what the new person has and should lose",
+     "Finds old rights of the colleague on the way"
+    ],
+    "costs": [
+     "A copy only: later changes to the colleague do not follow",
+     "Needs data on when a right was last used",
+     "Right by right, so roles become less clear over time"
+    ]
+   },
+   "seenIn": [
+    "ShareGate"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two choices: Who needs access, and The same as, each with the person’s job below",
+     "Table with four columns: access, what the colleague has, a tick for what the new person gets, until when",
+     "Three groups: only the colleague has it; risky or not used lately; only the new person has it",
+     "Folded: what both have already",
+     "A bar at the bottom with the result in one sentence, and the button"
+    ],
+    "flow": [
+     "Choose both people: the differences appear",
+     "Ordinary rights are ticked, risky and forgotten ones are not",
+     "Tick a risky one only if the work needs it; it gets an end date of one month",
+     "Untick what the new person has from an old job",
+     "Read the sentence: “Hannah gets 6 of 9 rights, 1 with an end date, 3 left out, 1 taken away”",
+     "Give access: a page lists what is new, taken away and left out, with Undo"
+    ],
+    "behaviour": [
+     "Risky means: exports people, moves money, changes prices or gives rights to others",
+     "Not used lately means: no use for 6 months, or given for a time that is over. The reason stands under the right",
+     "Rows stay where they are when they are ticked",
+     "End dates: none, 2 weeks, a month, 3 months, shown as dates",
+     "Another job than the new person’s: a warning, with closer matches",
+     "Rights that you cannot give yourself are not in the list",
+     "It is a copy. Nothing stays linked, and the last page says so",
+     "The last page offers to take the unused rights from the colleague too"
+    ],
+    "states": [
+     "Default: Hannah and Tom, five ticked, four left out",
+     "End date: a risky right for a month, one right taken away",
+     "New person: somebody without any access yet",
+     "From a manager: the warning",
+     "No difference: nothing to give",
+     "Given: the result with Undo"
+    ],
+    "keyboard": [
+     "Tab: through choices, ticks and dates",
+     "Space: tick",
+     "After giving, the focus goes to the heading of the result"
+    ],
+    "phone": "Each right is a row with its tick in front; the colleague’s column goes away, because the groups say it.",
+    "a11y": [
+     "Each tick is named with person and right",
+     "The sentence at the bottom is a status and is read after each change",
+     "The reason for a risky right is part of its label"
+    ],
+    "copy": [
+     "“Tom has, Hannah does not”",
+     "“Stood in for Priya until June, never taken back”",
+     "“This was a copy. If Tom’s access changes later, Hannah’s stays as it is”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same rows; the sentence and the button stay above the thumb"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "“Give Hannah the same as Tom” answers with the sentence, the risky ones listed, and a link"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page"
+    }
+   ],
+   "alternatives": [
+    "ready-roles",
+    "things-people-rights",
+    "temporary-access",
+    "access-review"
+   ],
+   "states": [
+    "default",
+    "end-date",
+    "new-person",
+    "from-a-manager",
+    "no-difference",
+    "given"
+   ],
+   "height": 820,
+   "width": "container",
+   "apps": [
+    "any",
+    "hr"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/permissions/copy-access-from-a-colleague.html",
+   "preview": "web/settings/permissions/previews/copy-access-from-a-colleague.jpg",
+   "previewSize": [
+    1024,
+    838
+   ],
+   "previewPhone": "web/settings/permissions/previews/copy-access-from-a-colleague-phone.jpg"
   },
   {
    "id": "view-as-user",
@@ -2152,7 +2310,7 @@
      "as": "alternative"
     },
     {
-     "ref": "connected-app-access/company-app-access",
+     "ref": "permissions/copy-access-from-a-colleague",
      "as": "alternative"
     }
    ],

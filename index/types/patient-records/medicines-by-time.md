@@ -3,7 +3,7 @@
 
 Today in order: morning, evening, bedtime. Press Taken for each.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with several medicines, their carers, and nurses who hand them out

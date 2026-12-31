@@ -3,7 +3,7 @@
  "name": "Team members and invitations",
  "section": "settings",
  "job": "See who has access, let people in, and take access away cleanly.",
- "summary": "Members table, bulk, link and QR invites, join requests, groups, claimed company accounts, offboarding, family plans.",
+ "summary": "Members table, invites, join requests, groups, claimed accounts, offboarding, things without an owner, family plans.",
  "usefulness": 78,
  "aka": [
   "user management",
@@ -55,7 +55,14 @@
   "expiring invite link",
   "invite settings",
   "revoke invite links",
-  "claim a company domain"
+  "claim a company domain",
+  "orphaned records",
+  "ownerless groups",
+  "orphaned flows",
+  "orphaned automations",
+  "orphaned files",
+  "unowned items",
+  "reassign owner"
  ],
  "tags": [
   "roles",
@@ -109,6 +116,11 @@
    "if": "Members own customers, orders or connections, and one of them leaves",
    "use": "someone-is-leaving",
    "because": "A plain remove button ends the access but leaves the work in the old name."
+  },
+  {
+   "if": "People have left already, and groups, automations or files still carry their name",
+   "use": "things-without-an-owner",
+   "because": "It finds what was missed, says what will stop, and asks the member who uses it most to take over."
   },
   {
    "if": "Your customers are companies with their own staff directory",
@@ -193,6 +205,14 @@
     "Now or on a date",
     "Too long for a guest",
     "Good: one long page"
+   ],
+   "things-without-an-owner": [
+    "What people left behind",
+    "Finding owners afterwards",
+    "None, or everybody active asked",
+    "On their yes, or at once",
+    "Nobody says yes",
+    "Good: rows become cards"
    ],
    "approve-new-members": [
     "People who asked to join",
@@ -281,7 +301,9 @@
   "A remove button on a person who is in a group by rule: the rule puts them back.",
   "A family plan that does not say what the organiser can see. People then do not join.",
   "Taking over somebody’s own account without telling them first. Give them time, and a way to keep it private.",
-  "Withdrawing a link and leaving open whether the people who came through it stay."
+  "Withdrawing a link and leaving open whether the people who came through it stay.",
+  "Making somebody an owner without telling them. Ask, or send an email with the list.",
+  "Finding an automation without an owner only when it has stopped."
  ],
  "usedIn": [
   "settings-pages",
@@ -505,6 +527,30 @@
    "url": "https://docs.rocket.chat/docs/invites",
    "publisher": "Rocket.Chat",
    "howUsed": "A list of invites for admins where removing the entry withdraws the link",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage ownerless Microsoft 365 groups and teams",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/identity/ownerless-groups-teams",
+   "publisher": "Microsoft",
+   "howUsed": "The most active members are asked by email with yes and no, reminded weekly for a set number of weeks, and an admin assigns an owner when nobody accepts. Basis for things-without-an-owner.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage orphaned flows when owner leaves organization",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-automate/flow-management/manage-orphan-flow-when-owner-leaves-org",
+   "publisher": "Microsoft",
+   "howUsed": "Automations without a valid owner can fail because they use the connections of the person who left. Why things-without-an-owner lists those first.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to transfer a deleted team member's files",
+   "url": "https://help.dropbox.com/account-access/account-transfer",
+   "publisher": "Dropbox",
+   "howUsed": "Files of a deleted member go to one other member in one step, found under the removed members. Informed handing over several things at once in things-without-an-owner.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1187,7 +1233,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "team-members/things-without-an-owner",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/settings/team-members/user-groups.html",
    "preview": "web/settings/team-members/previews/user-groups.jpg",
@@ -2100,6 +2151,131 @@
     760
    ],
    "previewPhone": "web/settings/team-members/previews/directory-groups-phone.jpg"
+  },
+  {
+   "id": "things-without-an-owner",
+   "name": "Things without an owner",
+   "usefulness": 39,
+   "idea": "Groups, automations and files whose owner has left: ask who uses each most, hand over, or archive.",
+   "bestFor": "Teams of 20 and more, where people make their own groups, automations and shared files.",
+   "avoidWhen": "Everything belongs to the company and not to a person, or every leaver goes through the offboarding page.",
+   "tradeoffs": {
+    "gains": [
+     "What will stop working stands on top, before it stops",
+     "The suggestion is somebody who really uses it",
+     "All open cases are asked about in two presses"
+    ],
+    "costs": [
+     "You need to know who uses what, and when last",
+     "Members can say no, or not answer",
+     "Showing names and use can feel like being watched"
+    ]
+   },
+   "seenIn": [
+    "Microsoft 365",
+    "Power Automate",
+    "Dropbox"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, and one line: how many things, how many fail or stop soon, how many wait for an answer",
+     "Main button: \"Ask 7 active members\", for all that have a suggestion",
+     "All, Groups, Automations, Files, each with its number",
+     "One row for each thing: name, kind, who left and when",
+     "Last used, and under it in red or amber what fails or on which day it stops",
+     "Uses it most: the name and the reason, such as \"14 posts in December\"",
+     "One button with the suggestion: \"Ask Ben\", or Archive when nobody uses it. The rest is in a menu: Choose a new owner, Take over myself, Archive"
+    ],
+    "flow": [
+     "Open it from the members page, or from the message that something has lost its owner",
+     "Press \"Ask Ben\" in a row. The row stays and says since when and until when he is asked",
+     "Or press \"Ask 7 active members\", look through the list of who is asked about what, and send",
+     "Or tick several, press New owner, pick a person, and choose Ask first or Hand over now",
+     "The asked person sees what it is, who had it, and what an owner does. They press Take over or No, thanks",
+     "Yes: the thing leaves the list. No: the row says who said no and suggests the next person",
+     "Archive what nobody uses"
+    ],
+    "behaviour": [
+     "Order: what fails now, what stops soon with its day, then the most recently used",
+     "Something counts as without an owner when no owner has a working account. A second owner is enough to keep it off the list",
+     "The suggestion is the member with the most use in the last 30 days, without viewers and guests",
+     "Nobody has used it for 90 days: no suggestion, Archive is the button",
+     "A question goes out by email and in the product, again every week, four times at most. Then the row comes back to the admin",
+     "The first yes counts. Somebody who said no is not asked again about that thing",
+     "Hand over now works at once, and the new owner gets one email with the whole list",
+     "Archive hides the thing and keeps it. An automation is switched off first",
+     "Asking, handing over, taking over and archiving can be undone for 10 seconds",
+     "An automation that uses the sign-in of the old owner needs a new connection: the new owner is led there"
+    ],
+    "states": [
+     "Default: nine things, one fails, one stops on a date",
+     "Several ticked, with the bar for all of them",
+     "Choosing a new owner for two things",
+     "Asked: rows wait for an answer, one person said no",
+     "What the asked member sees",
+     "Nothing left: everything has an owner"
+    ],
+    "keyboard": [
+     "Tab: through the filter, tick box, suggestion and menu of each row",
+     "Space: tick a row. Shift and click ticks a range",
+     "Enter on the menu button, then arrow keys",
+     "After a change the focus is on the row that moved up"
+    ],
+    "phone": "Each row becomes a card: name, last used, who uses it most, then the suggestion over the full width with the menu beside it. The main button stands under the title.",
+    "a11y": [
+     "Every button names the person and the thing: \"Ask Ben Carter to take over Warehouse rota\"",
+     "Fails and stops are words, not only colour",
+     "The line with the numbers is read out after each change"
+    ],
+    "copy": [
+     "\"Kieran Shaw left on 9 Dec\", never \"orphaned\"",
+     "Say what happens and when: \"Stops on 8 Jan with his sign-in\"",
+     "Give the reason for a suggestion: \"Edited it 6 times in December\"",
+     "The question is one sentence: \"Will you look after Warehouse rota?\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notification \"Will you look after Warehouse rota?\" with Take over and No, thanks"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The question with two buttons. The page opens to confirm, so that a mail scanner cannot say yes"
+    }
+   ],
+   "alternatives": [
+    "someone-is-leaving",
+    "user-groups",
+    "report-library-pages/report-table-with-owners"
+   ],
+   "states": [
+    "default",
+    "selected",
+    "new-owner",
+    "asked",
+    "their-side",
+    "nothing-left"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "projects",
+    "content",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/team-members/things-without-an-owner.html",
+   "preview": "web/settings/team-members/previews/things-without-an-owner.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/settings/team-members/previews/things-without-an-owner-phone.jpg"
   },
   {
    "id": "claim-company-accounts",

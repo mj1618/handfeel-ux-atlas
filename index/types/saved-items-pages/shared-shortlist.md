@@ -3,7 +3,7 @@
 
 Several people say yes or no and comment on each item until one is chosen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Couples, families, teams and groups that choose one thing together
@@ -91,6 +91,7 @@ Small picture with name, price and facts beside it. Yes and No share the full wi
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shortlist-comparison-page.md): Saved things of one kind stand side by side, with the facts that decide in rows.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Ranked list by votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+- Alternative to [Private note on a saved listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/private-note.md): Write your own words on a home or car. Only you see them, in results, on the map and in your list.
 - Alternative to [Reserve a gift, buy it anywhere](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries/reserve-a-gift-buy-anywhere.md) in Gift registries: Put your name on a gift so nobody else buys it, then buy it in any shop.
 
 ## Tested by agents, not by people

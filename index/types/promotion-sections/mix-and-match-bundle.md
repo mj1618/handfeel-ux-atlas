@@ -3,7 +3,7 @@
 
 Fill three empty places with any products and pay one price for the set.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small things people combine: socks, coffee, skin care, plants, accessories.

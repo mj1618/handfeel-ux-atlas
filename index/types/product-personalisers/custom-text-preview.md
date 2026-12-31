@@ -3,7 +3,7 @@
 
 Type a name and see it on the product, in your letters and colour.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Engraving, embroidery and printing of a name in one fixed place

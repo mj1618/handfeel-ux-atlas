@@ -68,10 +68,10 @@ The two fields stand side by side. The drawing leaves out door and person. Sofas
 
 ## The same job elsewhere
 
-- phone: The camera measures the wall and shows the piece on it. See [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md) in Room planners and paint previews: Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
+- phone: The camera measures the wall and shows the piece on it. See [Live camera preview (AR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/live-camera-preview.md) in Room, garden and paint planners: Point your phone at the room: the sofa stands there at real size, or the wall takes a colour.
 - tablet: In the shop, with the measures the customer has brought.
 
 ## Also consider
 
 - [Furniture shop by room pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/furniture-room-pictures.md): One furnished room fills the page. Press a piece in it for price, colours and delivery.
-- [2D floor plan planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/floor-plan-planner.md) in Room planners and paint previews: Drag furniture on a measured plan of your room and see every gap in centimetres.
+- [2D floor plan planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/floor-plan-planner.md) in Room, garden and paint planners: Drag furniture on a measured plan of your room and see every gap in centimetres.

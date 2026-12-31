@@ -3,7 +3,7 @@
 
 The usual filters sit in a row above the list; each button shows what is chosen.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts

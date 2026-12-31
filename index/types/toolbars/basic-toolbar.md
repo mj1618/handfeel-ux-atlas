@@ -3,7 +3,7 @@
 
 One row of grouped tools above the content. All of them are always in sight.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to nine tools for a text field, a record or a list.

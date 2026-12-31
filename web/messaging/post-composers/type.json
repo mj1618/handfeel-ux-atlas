@@ -3,7 +3,7 @@
   "name": "Post and broadcast composers",
   "section": "messaging",
   "job": "Write once for many readers, see how it will look, and send it at the right time.",
-  "summary": "Post box, topics, topic labels, threads, cross-posts, joint posts, announcements, calendar, queue and texts.",
+  "summary": "Post box, topics, labels, threads, neighbours, cross-posts, joint posts, announcements, calendar, queue and texts.",
   "usefulness": 48,
   "aka": [
     "create post",
@@ -46,7 +46,18 @@
     "thread prefix",
     "topic label",
     "required tag",
-    "post category"
+    "post category",
+    "neighbourhood post",
+    "neighborhood post",
+    "neighbour alert",
+    "urgent alert",
+    "local community post",
+    "post to neighbours",
+    "lost and found post",
+    "ask neighbours for help",
+    "giveaway post",
+    "post with a radius",
+    "geo-targeted post"
   ],
   "tags": [
     "social media",
@@ -61,7 +72,11 @@
     "content warning",
     "collaboration",
     "label",
-    "flair"
+    "flair",
+    "neighbourhood",
+    "map",
+    "radius",
+    "alert"
   ],
   "decide": [
     {
@@ -123,6 +138,11 @@
       "if": "One board mixes a few kinds of posts, and readers want only some of them",
       "use": "label-from-the-group",
       "because": "One press while posting sorts the board for everybody."
+    },
+    {
+      "if": "It concerns people who live close by, whoever they follow",
+      "use": "post-to-people-nearby",
+      "because": "The kind sets how far it goes, how loud it is and when it ends, and a map shows the reach."
     }
   ],
   "compare": {
@@ -230,6 +250,14 @@
         "The label as it will stand",
         "Good, labels wrap",
         "Low"
+      ],
+      "post-to-people-nearby": [
+        "Everybody who lives close by",
+        "A kind: warning, lost, help, give",
+        "At once, until its end",
+        "The area and number of homes",
+        "Good, map under the form",
+        "Medium: addresses and a map"
       ]
     }
   },
@@ -283,7 +311,8 @@
     "help-centres",
     "feed-controls",
     "content-moderation",
-    "public-profile-pages"
+    "public-profile-pages",
+    "maps"
   ],
   "sources": [
     {
@@ -415,6 +444,22 @@
       "url": "https://meta.discourse.org/t/-/48260",
       "publisher": "Discourse",
       "howUsed": "Labels that belong to one board, some that only the team may give, and a board that asks for at least one.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Nextdoor releases Urgent Alerts for neighborhoods nationwide",
+      "url": "https://about.nextdoor.com/press-releases/product-news/nextdoor-releases-urgent-alerts-for-neighborhoods-nationwide",
+      "publisher": "Nextdoor",
+      "howUsed": "Urgent alerts go out at once by text and email, ordinary posts by email or in the digest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Nextdoor for Public Agencies training manual",
+      "url": "https://business.nextdoor.com/en-us/public-agency/resources/best-practices/nextdoor-for-public-agencies-training-manual",
+      "publisher": "Nextdoor",
+      "howUsed": "Kinds such as Crime and Safety or Lost and Found, and an audience chosen on a map or from a list.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1786,6 +1831,131 @@
         "commerce",
         "education",
         "hr"
+      ]
+    },
+    {
+      "id": "post-to-people-nearby",
+      "name": "Post to people nearby",
+      "usefulness": 39,
+      "idea": "Choose warning, lost, help or give away, then pull a circle on the map to say how far it goes.",
+      "bestFor": "Neighbourhood apps, housing blocks, towns, campuses",
+      "avoidWhen": "Readers follow the writer: then the post box is quicker",
+      "tradeoffs": {
+        "gains": [
+          "Reaches people who follow nobody",
+          "The noise fits the matter",
+          "Old posts end by themselves"
+        ],
+        "costs": [
+          "Loud kinds get misused, so they need a limit",
+          "Needs checked addresses",
+          "Can give away where somebody lives"
+        ]
+      },
+      "seenIn": [
+        "Nextdoor (urgent alerts, kinds of posts, areas on a map)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Four kinds as large buttons: Warning, Lost or found, Need help, Give away",
+          "Left: two short questions for this kind, a photo for lost and give away, when it ends",
+          "How loud it is, in one line with a bell",
+          "Send button with the number of homes: “Warn 600 homes”",
+          "Right: a map with your street in the middle and a circle with a handle",
+          "A slider under it with distance and homes",
+          "What neighbours see of your address"
+        ],
+        "flow": [
+          "Choose the kind: questions, circle, loudness and end change together",
+          "Write what it is",
+          "Pull the edge of the circle, or move the slider",
+          "Send",
+          "See how many it reached, who saw it, and the answers",
+          "Press “It is over” or “I have it back”: all who saw it get one quiet line"
+        ],
+        "behaviour": [
+          "Warning: 400 m, at most 1 km, rings on every phone, ends after 6 hours",
+          "Lost or found: 1.5 km, at most 3 km, on top of the feed without a sound, 14 days",
+          "Need help: 600 m, at most 1.5 km, rings only for those who offered to help, 3 days",
+          "Give away: 1 km, at most 3 km, silent, until it is gone",
+          "The map zooms so that the widest reach of this kind just fits",
+          "Steps of 50 m. Homes are counted from addresses and rounded to ten",
+          "Each kind keeps its own words and reach while you look at the others",
+          "Neighbours see the street, never the number",
+          "A warning shows the line about the emergency number",
+          "Take it back stays for six seconds. After that Change it and the end remain",
+          "On a real site: one loud post a day for each person"
+        ],
+        "states": [
+          "default: a warning, ready to send",
+          "nothing-chosen: only the four kinds",
+          "lost",
+          "need-help",
+          "give-away",
+          "nothing-written: the first question asks for words",
+          "sent: reached, seen, answers",
+          "over: ended, and people know"
+        ],
+        "keyboard": [
+          "Arrow keys choose the kind",
+          "Arrow keys on the slider: 50 m",
+          "Enter in a field sends"
+        ],
+        "phone": "Kinds two by two, the questions, then slider and map. The send button stays at the bottom.",
+        "a11y": [
+          "The slider does all that the circle does, and says distance and homes",
+          "The map says its reach in words",
+          "The number of homes is in the button, so it is heard before sending"
+        ],
+        "copy": [
+          "“Warn 600 homes”, not “Publish”",
+          "“Rings on every phone at once.”",
+          "“Neighbours see ‘Weston Street’, never your number.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same form. The place comes from the address on file, not from where the phone is."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A warning nearby: what, where, until when. Nothing to write."
+        },
+        {
+          "formFactor": "sign",
+          "ref": "",
+          "how": "A screen in the entrance hall shows warnings for the house."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Tell the neighbours the water is off until four”, read back with the number of homes."
+        }
+      ],
+      "alternatives": [
+        "create-post-box",
+        "announcement-with-read-receipts",
+        "listing-detail-pages",
+        "sliders-and-pads"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "lost",
+        "need-help",
+        "give-away",
+        "nothing-written",
+        "sent",
+        "over"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

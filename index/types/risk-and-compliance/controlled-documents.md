@@ -3,7 +3,7 @@
 
 Each procedure has one valid version, a date for its next review, and a list of who holds a copy.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Procedures, policies and work instructions that people must follow and an auditor may ask for.

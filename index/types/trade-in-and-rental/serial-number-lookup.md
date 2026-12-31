@@ -3,7 +3,7 @@
 
 Type or scan the serial number, and the exact model is filled in for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things with a number or a plate: laptops, cameras, phones, power tools, cars

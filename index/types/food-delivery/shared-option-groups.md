@@ -3,7 +3,7 @@
 
 Write "Choose a side" once, tick the dishes that use it, and change them all together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus where many dishes ask for a side, a sauce or a size, such as burgers, bowls, pizza and coffee.

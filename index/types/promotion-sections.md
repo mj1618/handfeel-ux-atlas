@@ -4,7 +4,7 @@
 Tell shoppers what is on offer, what it applies to and when it ends.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: sale banner, promo banner, promotional banner, offer section, deals section, discount banner, special offer, flash sale, promo grid, campaign section, announcement bar, coupon banner.
+9 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: sale banner, promo banner, promotional banner, offer section, deals section, discount banner, special offer, flash sale, promo grid, campaign section, announcement bar, coupon banner, group buying, team deal, group deal, team purchase, collective buying.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want larger baskets: **Spend and save progress bar** (`spend-and-save`). It says how much is missing and which products close the gap.
 - If you sell small things that people like to combine: **Mix and match bundle** (`mix-and-match-bundle`). Three empty places explain "any 3 for $120" without a rule to read.
 - If the offer really ends at one fixed moment, within a day: **Countdown timer** (`countdown-timer`). The clock tells a true deadline. If the offer comes back tomorrow, leave it out.
+- If the price depends on how many people buy: **Group buying: the price drops when more join** (`price-drops-when-more-join`). Shows who is missing and until when, and nobody pays if it does not fill.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Spend and save progress bar | What is missing to the reward | 2 to 3 steps | 250 px | Add more to the basket | People buy what they return |
 | Mix and match bundle | Three empty places to fill | One | Whole page | Choose three | Dearer than buying apart |
 | Countdown timer | Time left, then the price | One | 460 px | Decide now | Misleading if it restarts |
+| Group buying: the price drops when more join | Price alone and together | One | 500 px | Find others, wait | Team does not fill |
 
 ## Options
 
@@ -73,6 +75,11 @@ Fill three empty places with any products and pay one price for the set. Best fo
 Hours, minutes and seconds run down to the moment the offer really ends. Best for: One offer with one fixed end for everybody, on its last day. Avoid when: The offer is extended, repeated or starts anew for each visitor. That misleads people and breaks the law in many countries.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/countdown-timer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/countdown-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/countdown-timer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/countdown-timer.html)
 
+### 9. Group buying: the price drops when more join (`price-drops-when-more-join`)
+
+Buy alone, or pay less when four buy together. Start a team, share the link, or join one. Best for: Things friends buy alike: luggage, snacks, sports gear, courses, and wholesale orders shared by neighbours. Avoid when: The product is personal or urgent, or too few visitors come to fill a team.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/price-drops-when-more-join.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/price-drops-when-more-join.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/previews/price-drops-when-more-join-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/promotion-sections/price-drops-when-more-join.html)
+
 ## Pitfalls
 
 - A deadline that is not one. A clock that restarts, or a sale followed at once by the next, is misleading, and authorities act on it.
@@ -88,6 +95,6 @@ Hours, minutes and seconds run down to the moment the offer really ends. Best fo
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Shop home page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Advert slots and sponsored items](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Loyalty points, referrals and delivery pass](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Shop home page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Advert slots and sponsored items](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md), [Loyalty and membership cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=promotion-sections. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.json

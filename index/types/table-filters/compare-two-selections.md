@@ -3,7 +3,7 @@
 
 Set filters for A and for B, and read both side by side in one table and one chart.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports about groups: two regions, two industries, two kinds of customers, with a question about the difference

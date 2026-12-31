@@ -90,6 +90,7 @@ The same menu with rows of 44 px. In a native app it is a page of its own behind
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Account panel over any page](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/account-panel-over-the-page.md) in Profile and account security: Press your picture: profile, sign-in, team and billing open in a panel over the page you are on.
 - Alternative to [Account menu with recently viewed](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/what-you-looked-at-last.md): Press your picture for the last five records you opened, above settings and Sign out.
 
 ## Tested by agents, not by people

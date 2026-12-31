@@ -3,7 +3,7 @@
   "name": "Promotion and sale sections",
   "section": "storefront",
   "job": "Tell shoppers what is on offer, what it applies to and when it ends.",
-  "summary": "Sale banner, deal row, offer tiles, promo code, countdown, spend and save, bundle, announcement bar.",
+  "summary": "Sale banner, deal row, tiles, promo code, countdown, spend and save, bundle, group buying, announcement bar.",
   "usefulness": 61,
   "aka": [
     "sale banner",
@@ -17,7 +17,12 @@
     "promo grid",
     "campaign section",
     "announcement bar",
-    "coupon banner"
+    "coupon banner",
+    "group buying",
+    "team deal",
+    "group deal",
+    "team purchase",
+    "collective buying"
   ],
   "tags": [
     "sale",
@@ -68,6 +73,11 @@
       "if": "The offer really ends at one fixed moment, within a day",
       "use": "countdown-timer",
       "because": "The clock tells a true deadline. If the offer comes back tomorrow, leave it out."
+    },
+    {
+      "if": "The price depends on how many people buy",
+      "use": "price-drops-when-more-join",
+      "because": "Shows who is missing and until when, and nobody pays if it does not fill."
     }
   ],
   "compare": {
@@ -134,6 +144,13 @@
         "460 px",
         "Decide now",
         "Misleading if it restarts"
+      ],
+      "price-drops-when-more-join": [
+        "Price alone and together",
+        "One",
+        "500 px",
+        "Find others, wait",
+        "Team does not fill"
       ]
     }
   },
@@ -146,7 +163,8 @@
     "A free gift instead of money off, as the last step of the bar or for one product",
     "Prices for members or signed-in customers, with \"Sign in to see it\"",
     "A header image from the season, without a change in the structure",
-    "The same section on the home page, on a category page or in the empty basket"
+    "The same section on the home page, on a category page or in the empty basket",
+    "Teams of 2, 3 or 5, or a larger discount for the one who starts"
   ],
   "pitfalls": [
     "A deadline that is not one. A clock that restarts, or a sale followed at once by the next, is misleading, and authorities act on it.",
@@ -173,7 +191,9 @@
     "baskets",
     "related-products",
     "banners",
-    "heroes"
+    "heroes",
+    "share-dialogs",
+    "rewards-referrals"
   ],
   "sources": [
     {
@@ -262,6 +282,22 @@
       "publisher": "WooCommerce",
       "howUsed": "Customers put together their own set from a group of products. Basis for mix-and-match-bundle.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Group Buying for WooCommerce",
+      "url": "https://woocommerce.com/document/group-buying",
+      "publisher": "WooCommerce",
+      "howUsed": "Public and private groups, a number of sales to reach within some days, and what happens when it is missed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Tribuy, Group Buy for WooCommerce",
+      "url": "https://wordpress.org/plugins/tribuy-group-buy-for-woocommerce/",
+      "publisher": "WordPress plugin directory",
+      "howUsed": "Progress bar, end, group price beside the usual one, and automatic refunds when the goal is missed.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1082,6 +1118,113 @@
         "ended"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "price-drops-when-more-join",
+      "name": "Group buying: the price drops when more join",
+      "usefulness": 34,
+      "idea": "Buy alone, or pay less when four buy together. Start a team, share the link, or join one.",
+      "bestFor": "Things friends buy alike: luggage, snacks, sports gear, courses, and wholesale orders shared by neighbours",
+      "avoidWhen": "The product is personal or urgent, or too few visitors come to fill a team",
+      "tradeoffs": {
+        "gains": [
+          "Customers bring customers",
+          "Large discount only when it sells several",
+          "Everybody sees what is missing and until when"
+        ],
+        "costs": [
+          "Buyers wait and may get nothing",
+          "Money must be held and released"
+        ]
+      },
+      "seenIn": [
+        "Group Buying for WooCommerce",
+        "Tribuy"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Picture of the product",
+          "Headline with price and number: “$210 each when 4 people buy together”",
+          "Two buttons side by side: $280 Buy alone, $210 Start a team",
+          "One line about the money",
+          "Open teams: faces, how many are missing, whose team, until when, Join",
+          "In a team: the headline says what is missing, seats with faces and free places, the link, what is held, Leave the team"
+        ],
+        "flow": [
+          "Start a team or Join: a small dialog shows price, card and end, and what happens to the money. The button says “Hold $210 and start”",
+          "The team opens with the link to send",
+          "Each person who joins takes a seat and a message says how many are missing",
+          "Team full: all cards are charged, the headline says what you paid",
+          "Time over and not full: the hold is released, and you can join another team or buy alone"
+        ],
+        "behaviour": [
+          "The card is held, not charged, until the team is full. The last to join is told that it is charged now",
+          "Teams end 48 hours after the start. Teams with the fewest missing come first",
+          "You can leave until the team is full. Undo for a few seconds",
+          "Only first names and initials are shown to strangers",
+          "Only real teams. Never invent people or an end",
+          "Another form, state “price-for-all”: no teams, all buyers count together. A bar has steps (25 buyers $250, 50 buyers $230, 100 buyers $210) and a fixed end. Everybody pays the price reached at the end, never more than the price when they joined"
+        ],
+        "states": [
+          "Default: two prices and open teams",
+          "Your team: seats, link, end",
+          "Full: what you paid and when it arrives",
+          "Not filled: “so you paid nothing”, Join an open team, Buy alone",
+          "Price for all: bar with steps",
+          "No open teams: the list goes, Start a team stays"
+        ],
+        "keyboard": [
+          "Tab: Buy alone, Start a team, then Join for each team",
+          "Enter in the dialog: confirm",
+          "Escape: close without joining"
+        ],
+        "phone": "One column: picture, headline, both prices side by side, teams as rows. The dialog comes up from the bottom. The link opens the share sheet.",
+        "a11y": [
+          "Join buttons name the team and what is missing",
+          "Seats are a list called “Your team, 2 of 4”",
+          "Somebody joining is a status message",
+          "The bar has its price and count as text"
+        ],
+        "copy": [
+          "“1 more person needed”, not “75% complete”",
+          "“You pay only when the team is full. If it does not fill in time, you pay nothing.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The share sheet with the people you write to most"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“Tomas joined. 1 more needed”"
+        },
+        {
+          "formFactor": "message",
+          "ref": "",
+          "how": "The link shows product, price and what is missing as a card"
+        }
+      ],
+      "alternatives": [
+        "promotion-sections/spend-and-save",
+        "promotion-sections/countdown-timer",
+        "rewards-referrals"
+      ],
+      "states": [
+        "default",
+        "your-team",
+        "full",
+        "not-filled",
+        "price-for-all"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "commerce"

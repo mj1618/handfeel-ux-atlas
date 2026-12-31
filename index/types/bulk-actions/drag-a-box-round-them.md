@@ -3,7 +3,7 @@
 
 Drag a box or a free line round pictures to select them. Shift adds, Alt takes away.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos, files, shapes, seats and calendar slots: things that lie side by side and are chosen by eye

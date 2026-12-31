@@ -3,7 +3,7 @@
 
 People down, skills across, the level in each square, and beside it the gaps that need closing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 4 to 30 where work must go on when somebody is away: support, workshops, labs, shops, care.

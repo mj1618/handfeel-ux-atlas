@@ -3,7 +3,7 @@
 
 A bar shows how much more to spend for the next reward, with products that get you there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Free delivery limits and steps such as $20 off over $200.

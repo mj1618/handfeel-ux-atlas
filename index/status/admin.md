@@ -258,7 +258,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Clear cache `clear-cache` | component | 30 | built | `storage-and-backups` | 1 of 4 | Empty stored copies when something looks old |
 | Discreet mode `discreet-mode` | component | 30 | built | `visibility-settings` | 1 of 4 | Hide the app's name, icon or private figures from others nearby |
 | Access checker `effective-access` | screen | 30 | built | `permissions` | 2 of 3 | Can this person do this, and through which role |
-| Embedded account panel `embedded-account-panel` | section | 30 | mapped |  | 0 of 3 | Ready-made account, team or billing screens placed inside another product |
+| Embedded account panel `embedded-account-panel` | section | 30 | built | `profile-security` | 1 of 3 | Ready-made account, team or billing screens placed inside another product |
 | Referral and partner settings `referral-setup` | page | 30 | built | `rewards-referrals` | 1 of 4 | Set rewards for people who bring customers |
 | Bundle of changes released together `release-bundle` | screen | 30 | built | `setting-changes` | 1 of 2 | Collect edits to several linked settings or texts, test them as one, then put all live at once |
 | Simple and advanced mode `simple-advanced-mode` | element | 30 | built | `settings-pages` | 1 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
@@ -290,7 +290,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Safety check of what I share `sharing-safety-check` | flow | 27 | built | `data-leak-alerts` | 2 of 2 | See and quickly stop what people and apps get from me |
 | Vacation mode `vacation-mode` | component | 27 | built | `site-settings` | 1 of 4 | Hide my shop or goals while I am away |
 | Emergency banner control `emergency-banner-control` | screen | 26 | built | `site-settings` | 1 of 3 | Put an urgent notice on every page, safely |
-| Mobile network and SIM settings `mobile-network` | page | 26 | mapped |  | 0 of 2 | Plans, roaming and which SIM does what |
+| Mobile network and SIM settings `mobile-network` | page | 26 | built | `wifi-and-vpn` | 1 of 2 | Plans, roaming and which SIM does what |
 | Remote support session `remote-support` | screen | 26 | built | `remote-device-management` | 1 of 3 | See and steer someone's screen to help |
 | Subprocessor list `subprocessors` | page | 26 | built | `policy-pages` | 1 of 3 | Which other firms handle our customers' data |
 | Unlock settings button `unlock-settings-button` | component | 26 | reviewed | `extra-checks` | 1 of 1 | Unlocks protected controls after asking for a password |
@@ -316,14 +316,14 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Font manager `font-manager` | component | 23 | built | `font-pickers` | 1 of 1 | Folders of fonts to switch on and off |
 | Barcode settings `barcode-settings` | component | 22 | built | `printed-documents` | 1 of 2 | Form, size and contents of printed codes |
 | Committed spend tracker `commitment-tracker` | component | 22 | built | `usage-cost-reports` | 1 of 2 | How much of a yearly contract is used |
-| Turn an account into another kind `convert-account-kind` | flow | 22 | mapped |  | 0 of 3 | Personal to business, user to shared, child to adult: what changes and what is asked |
-| Give the same access as a colleague `copy-access-from-person` | component | 22 | mapped |  | 0 of 3 | Set up a person by copying somebody's rights, after seeing the difference |
+| Turn an account into another kind `convert-account-kind` | flow | 22 | built | `account-changes` | 1 of 3 | Personal to business, user to shared, child to adult: what changes and what is asked |
+| Give the same access as a colleague `copy-access-from-person` | component | 22 | built | `permissions` | 1 of 3 | Set up a person by copying somebody's rights, after seeing the difference |
 | Personal data marking `data-classification` | component | 22 | mapped |  | 0 of 3 | Mark which fields hold private data and who sees them |
 | Display settings `display-arrangement` | page | 22 | mapped |  | 0 of 2 | Resolution, brightness and how screens sit together |
-| Exception to a rule with an end date `exception-with-expiry` | flow | 22 | mapped |  | 0 of 3 | Accept a risk or allow a breach of policy for now: reason, who agreed, until when |
+| Exception to a rule with an end date `exception-with-expiry` | flow | 22 | built | `risk-and-compliance` | 1 of 3 | Accept a risk or allow a breach of policy for now: reason, who agreed, until when |
 | Hotspot settings `hotspot` | component | 22 | built | `wifi-and-vpn` | 1 of 2 | Share my connection with a name and password |
 | Lifetime offer `lifetime-offer` | component | 22 | built | `paywalls` | 1 of 1 | Pay once instead of every month |
-| Things without an owner `ownerless-records` | screen | 22 | mapped |  | 0 of 3 | Groups, automations and files whose owner has left: find each a new one |
+| Things without an owner `ownerless-records` | screen | 22 | built | `team-members` | 1 of 3 | Groups, automations and files whose owner has left: find each a new one |
 | Theme and accent settings of the system `personalisation-page` | page | 22 | reviewed | `profile-security` | 1 of 4 | Colours, icons and cursor of a device |
 | Policy text generator `policy-generator` | flow | 22 | mapped |  | 0 of 1 | Answer questions and get a privacy or terms text |
 | Publish an app in the marketplace `publish-app` | flow | 22 | built | `developer-apps` | 1 of 2 | Describe an add-on, send it for review and follow it |
@@ -332,18 +332,18 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Update rollout in waves `staged-rollout` | page | 22 | built | `experiments-rollouts` | 0 of 2 | Give an update to a few first and stop if it breaks |
 | Trial switch on a paywall `trial-switch-on-a-paywall` | component | 22 | built | `paywalls` | 1 of 1 | Turns the trial on and shows the price after |
 | Update history `update-history` | page | 22 | built | `releases` | 1 of 2 | Past updates, with a way back |
-| Ask for more time `ask-for-more-time` | flow | 21 | mapped |  | 0 of 1 | Child asks, parent answers |
+| Ask for more time `ask-for-more-time` | flow | 21 | built | `parental-controls` | 1 of 2 | Child asks, parent answers |
 | Add to voice assistant `assistant-shortcut-setup` | flow | 21 | mapped |  | 0 of 2 | Turn an action of the app into a phrase or phone shortcut |
 | Change the country of an account `change-account-country` | flow | 21 | mapped |  | 0 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
 | Hardware diagnostics `hardware-diagnostics` | page | 21 | mapped |  | 0 of 2 | Test the parts of a device one by one |
 | Network details and proxy `network-details` | screen | 21 | mapped |  | 0 of 2 | Address, name servers and proxy by hand |
 | Night light schedule `night-light` | component | 21 | mapped |  | 0 of 3 | Warmer or red screen at night |
-| Privacy usage timeline `privacy-timeline` | page | 21 | mapped |  | 0 of 0 | Which apps used camera, place or microphone, and when |
+| Privacy usage timeline `privacy-timeline` | page | 21 | built | `visibility-settings` | 1 of 1 | Which apps used camera, place or microphone, and when |
 | Security investigation `security-investigation` | screen | 21 | mapped |  | 0 of 0 | Linked signals with who, where and when |
 | Site security scan `site-malware` | page | 21 | mapped |  | 0 of 3 | Threats found on my website, and rules against attacks |
 | Tax exemption `tax-exemption` | flow | 21 | mapped |  | 0 of 2 | Show that our organisation pays no tax |
 | Who got which lead, and why `assignment-history` | screen | 20 | mapped |  | 0 of 0 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
-| Cookie scan results `cookie-scanner` | screen | 20 | mapped |  | 0 of 1 | Which cookies my site sets, by purpose |
+| Cookie scan results `cookie-scanner` | screen | 20 | built | `site-settings` | 1 of 2 | Which cookies my site sets, by purpose |
 | Default template for new files `default-template-for-new` | element | 20 | mapped |  | 0 of 3 | Choose the file that every new document starts from |
 | Device policy editor `device-policy` | page | 20 | mapped |  | 0 of 2 | Settings pushed to groups of devices |
 | Record of data processing `processing-register` | page | 20 | mapped |  | 0 of 2 | What personal data we hold, why and how long |
@@ -351,7 +351,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Screen magnifier `screen-magnifier` | component | 20 | mapped |  | 0 of 3 | Enlarge a part of the screen |
 | App details in the system `app-details-page` | page | 19 | mapped |  | 0 of 1 | Storage, rights, notices and stop for one app |
 | Mouse, touchpad and pen settings `pointer-settings` | page | 19 | mapped |  | 0 of 2 | Speed, scroll direction, gestures and pressure |
-| Quarantined mail review `quarantined-mail` | page | 19 | mapped |  | 0 of 2 | Look at held mails and let through or delete |
+| Quarantined mail review `quarantined-mail` | page | 19 | built | `mail-rules` | 1 of 3 | Look at held mails and let through or delete |
 | Screen capture block `screen-capture-block` | component | 19 | mapped |  | 0 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
 | Startup apps `startup-apps` | page | 19 | mapped |  | 0 of 1 | What opens by itself |
 | Plan that moves up by itself `auto-plan-upgrade` | component | 18 | mapped |  | 0 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |

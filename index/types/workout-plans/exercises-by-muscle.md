@@ -3,7 +3,7 @@
 
 Press a muscle on the body, say what equipment you have, and watch the movements that fit.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The library behind a workout builder, and training apps for people without a coach.
@@ -83,3 +83,4 @@ Map across the full width, select under it, then equipment and two cards in a ro
 - [Workout builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/workout-builder.md): Drag exercises into blocks, then type sets, reps and rest. The length adds up on top.
 - [Ready-made workout plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ready-made-plans.md): Pick a plan by days a week, choose your training days and a start date.
 - [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
+- Alternative to [Exercise page with film and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md): One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.

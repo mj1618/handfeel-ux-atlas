@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient list by rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+
+/* ---- this option ---- */
+.rules { display: grid; gap: var(--sp-2); }
+.rule { display: grid; grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr) 36px 128px; gap: var(--sp-2); align-items: center; }
+.rule .and { color: var(--text-muted); } .left { text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.under { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: center; padding-left: 52px; }
+.under .ui-select { width: auto; } .under label { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.sum { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line-press); }
+.big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.hand { width: 260px; max-width: 100%; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; } td .ui-btn { margin: -4px 0; }
+.out { margin: 0; padding: 0; list-style: none; } .out li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 6px 0; border-bottom: 1px solid var(--line); }
+.keep { display: grid; gap: var(--sp-5); } .foot { padding: 24px 16px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 760px) {
+  .rule { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .rule .and { grid-column: 1; } .rule .left { grid-column: 2 / -1; grid-row: 1; } .rule .f { grid-column: 1 / 3; } .rule .o { grid-column: 1; } .rule .v { grid-column: 2; } .rule .x { grid-column: 3; grid-row: 2; }
+  .under { padding-left: 0; }
+}
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } .hand { width: 100%; } .head .ui-row, .head .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="lead"></p></div><div class="ui-row" id="acts"></div></header>
+  <section class="rules" id="edit" aria-label="Rule"><div class="rules" id="rules"></div>
+    <div class="under"><button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus"></i>Add a rule</button><label id="anyl"><span>Must fit</span><span class="ui-select ui-select--sm"><select id="any"><option value="all">all of these</option><option value="any">at least one</option></select></span></label></div></section>
+  <div class="sum"><div><p class="big" id="n" role="status"></p><p class="quiet" id="of"></p></div>
+    <div class="ui-field hand"><label class="ui-label" for="who">Add somebody by hand</label><div class="ui-combo" data-ui-combo id="hand"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="who" placeholder="Name or birth year"></div><div class="ui-listbox" role="listbox" aria-label="Patients who are not on the list" id="others"></div></div></div></div>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow"><thead><tr><th>Patient</th><th>Illness</th><th id="col"></th><th>Doctor</th><th><span class="ui-sr">Leave out</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="none" hidden></div><div id="more" class="ui-row" style="justify-content:center"></div>
+  <section id="outs" hidden><h2 class="h2">Left out by hand</h2><ul class="out" id="outl"></ul></section>
+</main>
+<p class="foot">Example data, not medical advice.</p>
+<dialog class="ui-dialog ui-dialog--sheet" id="save"><button class="ui-sheet__grip" type="button"></button><form id="sf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save this list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body keep"><div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" maxlength="80" autofocus><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span>Give the list a name</span></p></div>
+    <div class="ui-choices" role="radiogroup" aria-label="Who is on it tomorrow"><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="live" checked><span class="ui-choice__text"><span>Keep it up to date</span><span class="ui-small ui-muted">Every night the rule runs again. People come and go.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="fixed"><span class="ui-choice__text"><span>Keep exactly these people</span><span class="ui-small ui-muted" id="fixn"></span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save list</button></div></form></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+const age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+const plural = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* name, born, illnesses, last blood sugar test, last blood pressure check, last visit, doctor */
+const DOC = ['Dr Amara Lindholm', 'Dr Peter Szabo', 'Dr Noor Haddad'], ILL = ['Diabetes', 'High blood pressure', 'Asthma', 'Heart failure'];
+const ALL = [
+  ['Margaret Wu', '1951-02-19', [0, 1], '2025-10-02', '2026-06-02', '2026-06-02', 0], ['Tobias Marchetti', '1959-09-14', [0], '2025-11-19', '2026-02-11', '2026-02-11', 1], ['Walter Okonkwo-Hale', '1948-05-03', [1, 0], '2026-09-14', '2026-09-14', '2026-09-14', 0],
+  ['Harriet Osei-Lindqvist', '1964-06-25', [1], '', '2026-06-21', '2026-06-21', 0], ['Christopher Vandenberg-Oyelowo', '1976-07-11', [0], '', '2025-08-30', '2026-12-21', 2], ['Margaret Wu', '1983-11-30', [], '', '', '2026-12-18', 1],
+  ['Ioannis Papadimitriou', '1939-08-22', [3, 0], '2026-11-27', '2026-11-27', '2026-11-27', 0], ['Dmitri Sorokin', '1967-04-27', [2], '', '2026-10-30', '2026-10-30', 2], ['Ellen Fairweather', '1945-12-30', [3], '2025-05-08', '2026-08-23', '2026-08-23', 1], ['Ruth Castellano', '1958-01-13', [0, 2], '2025-07-22', '2026-07-22', '2026-07-22', 0]
+].map(([name, born, ill, sugar, press, visit, doc]) => ({ name, born, ill, sugar, press, visit, doc }));
+/* the rest of the practice, made up by counting: always the same people */
+const F = ['Anna', 'Omar', 'Grace', 'Liam', 'Mei', 'Jonas', 'Priya', 'Samuel', 'Olga', 'Kwame', 'Lucia'], L = ['Adler', 'Bishop', 'Carrick', 'Dunmore', 'Eastwood', 'Fenwick', 'Garrity', 'Holloway', 'Ibarra', 'Jurgens', 'Kemp', 'Lowry', 'Moretti'], two = (n) => String(n).padStart(2, '0');
+for (let i = 0; i < 143; i++) { const back = (n) => D.iso(D.addDays(D.today(), -n)), old = i * 37 % 70, il = []; if (i % 9 === 4) il.push(0); if (i % 5 === 2) il.push(1); if (i % 11 === 3) il.push(2); if (i % 29 === 8) il.push(3);
+  ALL.push({ name: `${F[i % 11]} ${L[i % 13]}`, born: `${1938 + old}-${two(1 + i % 12)}-${two(1 + i * 5 % 28)}`, ill: il, sugar: il.includes(0) || i % 7 === 0 ? back(30 + i * 53 % 520) : '', press: i % 4 ? back(20 + i * 31 % 700) : '', visit: back(3 + i * 17 % 600), doc: i % 3 }); }
+ALL.forEach((p, id) => { p.id = id; });
+const SINCE = [['3', '3 months'], ['6', '6 months'], ['12', '1 year'], ['24', '2 years']], since = { ops: [['old', 'older than'], ['new', 'in the last']], vals: SINCE, start: '12' };
+const FIELD = {
+  ill: { n: 'Illness', ops: [['is', 'is'], ['not', 'is not']], vals: ILL.map((x, i) => [String(i), x]), start: '0', test: (p, o, v) => p.ill.includes(+v) === (o === 'is') },
+  sugar: { n: 'Last blood sugar test', ...since }, press: { n: 'Last blood pressure check', ...since }, visit: { n: 'Last visit', ...since },
+  age: { n: 'Age', ops: [['min', 'at least'], ['max', 'at most']], start: '65', test: (p, o, v) => v === '' || (o === 'min' ? age(p.born) >= +v : age(p.born) <= +v) },
+  doc: { n: 'Doctor', ops: [['is', 'is'], ['not', 'is not']], vals: DOC.map((x, i) => [String(i), x]), start: '0', test: (p, o, v) => (p.doc === +v) === (o === 'is') }
+};
+const fits = (p, r) => { const f = FIELD[r.f]; if (f.test) return f.test(p, r.o, r.v); const cut = D.iso(D.addMonths(D.today(), -r.v)); return (!p[r.f] || p[r.f] < cut) === (r.o === 'old'); };
+const span = (v) => SINCE.find((x) => x[0] === v)[1];
+const words = (r) => { const f = FIELD[r.f], v = f.vals?.find((x) => x[0] === r.v)?.[1]; return r.f === 'ill' ? (r.o === 'is' ? v : `no ${v.toLowerCase()}`) : r.f === 'age' ? `${r.o === 'min' ? 'aged' : 'aged up to'} ${r.v}${r.o === 'min' ? ' or older' : ''}` : r.f === 'doc' ? `${r.o === 'is' ? 'patient' : 'not a patient'} of ${v}` : `${r.o === 'old' ? 'no' : 'a'} ${{ sugar: 'blood sugar test', press: 'blood pressure check', visit: 'visit' }[r.f]} ${r.o === 'old' ? 'for more than' : 'in the last'} ${v}`; };
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+let rules, any, added, left, mode, name, live, shown;
+const sentence = () => rules.length ? cap(rules.map(words).join(any ? ', or ' : ', and ')) : 'Everybody in the practice';
+const byRule = (rs) => !rs.length ? [] : ALL.filter((p) => any ? rs.some((r) => fits(p, r)) : rs.every((r) => fits(p, r)));
+const people = () => { const hit = byRule(rules), h = hit.filter((p) => !left.has(p.id)); return [...ALL.filter((p) => added.has(p.id)), ...h.filter((p) => !added.has(p.id)).sort((a, b) => a[key()] < b[key()] ? -1 : a[key()] > b[key()] ? 1 : a.id - b.id)]; };
+const key = () => ['sugar', 'press', 'visit'].find((k) => rules.some((r) => r.f === k)) ?? 'visit';
+const opt = (l, v) => l.map(([k, w]) => `<option value="${k}"${k === v ? ' selected' : ''}>${w}</option>`).join('');
+function drawRules() {
+  $('rules').innerHTML = rules.map((r, i) => { const f = FIELD[r.f]; return `<div class="rule" data-i="${i}" role="group" aria-label="Rule ${i + 1}"><span class="and">${i ? (any ? 'or' : 'and') : 'Who'}</span><span class="ui-select f"><select data-k="f" aria-label="What to look at">${opt(Object.entries(FIELD).map(([k, x]) => [k, x.n]), r.f)}</select></span><span class="ui-select o"><select data-k="o" aria-label="How to compare">${opt(f.ops, r.o)}</select></span>${f.vals ? `<span class="ui-select v"><select data-k="v" aria-label="Value">${opt(f.vals, r.v)}</select></span>` : `<div class="ui-control v"><input class="ui-input ui-input--num" data-k="v" inputmode="numeric" maxlength="3" value="${r.v}" aria-label="Years"><span class="ui-control__affix">years</span></div>`}<button class="ui-btn ui-btn--ghost ui-btn--icon x" data-del="${i}" aria-label="Remove rule ${i + 1}">${ui.icon('x', 'sm')}</button><span class="left"></span></div>`; }).join('');
+  $('anyl').hidden = rules.length < 2; $('any').value = any ? 'any' : 'all';
+}
+function drawList() {
+  const l = people(), k = key(), ed = mode === 'edit';
+  document.querySelectorAll('.rule .left').forEach((e, i) => { e.textContent = any ? `${byRule([rules[i]]).length} fit` : i ? `${byRule(rules.slice(0, i + 1)).length} left` : `${byRule(rules.slice(0, 1)).length} of ${ALL.length}`; });
+  $('n').textContent = plural(l.length, 'patient', 'patients');
+  const h = [added.size && `${added.size} added by hand`, left.size && `${left.size} left out by hand`].filter(Boolean).join(', '); $('of').textContent = h || (ed ? 'Changes while you change the rule. Longest ago first' : live ? '2 are new since yesterday' : 'Nobody comes or goes by itself');
+  $('col').textContent = { sugar: 'Last blood sugar test', press: 'Last pressure check', visit: 'Last visit' }[k];
+  const same = (p) => ALL.some((o) => o !== p && o.name === p.name);
+  $('rows').innerHTML = l.slice(0, shown).map((p) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${esc(p.name)}</span><small>Born ${short(p.born)}, ${age(p.born)}${same(p) ? '. <b>Two people have this name</b>' : ''}</small></span></td><td data-m="meta">${p.ill.map((x) => ILL[x]).join(', ') || '<span class="ui-muted">None</span>'}</td><td data-m="status">${added.has(p.id) ? '<span class="ui-badge">Added by hand</span> ' : ''}${p[k] ? short(p[k]) : 'Never'}</td><td>${DOC[p.doc]}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-out="${p.id}" aria-label="Leave out ${esc(p.name)}, born ${short(p.born)}">Leave out</button></td></tr>`).join('');
+  $('tab').hidden = !l.length; $('none').hidden = !!l.length; $('more').innerHTML = l.length > shown ? `<button class="ui-btn" id="next">Show ${Math.min(25, l.length - shown)} more</button>` : '';
+  if (!l.length) $('none').innerHTML = `<div class="ui-empty">${rules.length ? '' : ui.art('people')}<h2 class="h2">${rules.length ? 'Nobody fits this rule' : 'Who should be on this list?'}</h2><p>${rules.length ? `The last rule takes away everybody. Without it there ${byRule(rules.slice(0, -1)).length === 1 ? 'is 1' : `are ${byRule(rules.slice(0, -1)).length}`}.` : 'Add a rule, such as an illness or a last test. Or add people one by one.'}</p>${rules.length > 1 ? '<div class="ui-empty__actions"><button class="ui-btn" id="last">Take the last rule off</button></div>' : ''}</div>`;
+  $('outs').hidden = !left.size; $('outl').innerHTML = ALL.filter((p) => left.has(p.id)).map((p) => `<li><span>${esc(p.name)} <span class="ui-muted">born ${short(p.born)}</span></span><button class="ui-btn ui-btn--sm" data-back="${p.id}" aria-label="Put ${esc(p.name)} back">Put back</button></li>`).join('');
+  const on = new Set(l.map((p) => p.id)); $('others').innerHTML = ALL.filter((p) => !on.has(p.id)).map((p) => `<div class="ui-option" role="option" data-value="${p.id}" data-label="${esc(p.name)}, ${p.born.slice(0, 4)}"><span class="ui-two"><span>${esc(p.name)}</span><small>Born ${short(p.born)}</small></span></div>`).join(''); $('hand').uiRefresh?.();
+}
+function drawHead() { const ed = mode === 'edit'; $('edit').hidden = !ed; $('h').textContent = name || 'New patient list';
+  $('lead').textContent = ed ? 'Say who belongs on it. The people stand below at once.' : `${sentence()}. ${live ? 'Checked again every night, last at 2:00 am today.' : 'These people stay as they are, saved today.'}`;
+  $('acts').innerHTML = ed ? '<button class="ui-btn ui-btn--primary" id="keep">Save list</button>' : `<button class="ui-btn" id="change">${ui.icon('edit', 'sm')}Change the rule</button><button class="ui-btn" id="print">${ui.icon('download', 'sm')}Export</button>`; }
+const all = () => { drawHead(); drawRules(); drawList(); };
+const snap = () => { const a = new Set(added), b = new Set(left), r = structuredClone(rules); return () => { added = a; left = b; rules = r; all(); }; };
+$('rules').addEventListener('change', (e) => { const i = +e.target.closest('.rule').dataset.i, k = e.target.dataset.k, r = rules[i]; if (k === 'f') { const f = FIELD[e.target.value]; rules[i] = { f: e.target.value, o: f.ops[0][0], v: f.start }; drawRules(); document.querySelector(`[data-i="${i}"] [data-k="f"]`).focus(); } else if (e.target.tagName === 'SELECT') r[k] = e.target.value; shown = 25; drawList(); });
+$('rules').addEventListener('input', (e) => { if (e.target.tagName !== 'INPUT') return; rules[+e.target.closest('.rule').dataset.i].v = e.target.value.replace(/\D/g, ''); drawList(); });
+$('any').addEventListener('change', () => { any = $('any').value === 'any'; drawRules(); drawList(); });
+$('hand').addEventListener('ui:change', (e) => { if (e.detail.value === '' || e.detail.value == null) return; const p = ALL[+e.detail.value]; if (!p) return; const undo = snap(); if (left.has(p.id)) left.delete(p.id); if (!byRule(rules).includes(p)) added.add(p.id); queueMicrotask(() => { $('hand').uiSet(''); drawList(); }); ui.toast(`${p.name} is on the list`, { action: 'Undo', onAction: undo }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'add') { const free = Object.keys(FIELD).find((k) => !rules.some((r) => r.f === k)) ?? 'ill', f = FIELD[free]; rules.push({ f: free, o: f.ops[0][0], v: f.start }); drawRules(); drawList(); document.querySelector('.rule:last-child [data-k="f"]').focus(); }
+  if (b.dataset.del || b.id === 'last') { rules.splice(b.id === 'last' ? rules.length - 1 : +b.dataset.del, 1); drawRules(); drawList(); $('add').focus(); }
+  if (b.dataset.out) { const p = ALL[+b.dataset.out], undo = snap(), at = [...document.querySelectorAll('[data-out]')].indexOf(b); if (added.has(p.id)) added.delete(p.id); if (byRule(rules).includes(p)) left.add(p.id); drawList(); const o = document.querySelectorAll('[data-out]'); (o[Math.min(at, o.length - 1)] ?? $('h')).focus(); ui.toast(`${p.name} is left out, also when the list updates`, { action: 'Undo', onAction: undo }); }
+  if (b.dataset.back) { left.delete(+b.dataset.back); drawList(); $('h').focus(); }
+  if (b.id === 'next') { const at = shown; shown += 25; drawList(); document.querySelectorAll('[data-out]')[at].focus(); }
+  if (b.id === 'keep') { $('name').value = name || sentence(); $('name-e').hidden = true; $('fixn').textContent = `The ${plural(people().length, 'person', 'people')} of today, for a letter or a study.`; ui.open('save', b); $('name').select(); }
+  if (b.id === 'change') { mode = 'edit'; all(); document.querySelector('.rule select')?.focus(); }
+  if (b.id === 'print') ui.toast(`${plural(people().length, 'patient', 'patients')} exported as a table`);
+});
+$('sf').addEventListener('submit', (e) => { e.preventDefault(); const v = $('name').value.trim(); $('name-e').hidden = !!v; $('name').toggleAttribute('aria-invalid', !v); if (!v) return $('name').focus(); name = v; live = document.querySelector('[name="k"]:checked').value === 'live'; mode = 'saved'; ui.close('save'); all(); queueMicrotask(() => $('h').focus()); scrollTo({ top: 0 }); });
+document.addEventListener('ui:state', () => { const s = ui.state; rules = [{ f: 'ill', o: 'is', v: '0' }, { f: 'sugar', o: 'old', v: '12' }]; any = false; added = new Set(); left = new Set(); mode = 'edit'; name = ''; live = true; shown = 25;
+  if (s === 'new') rules = []; if (s === 'nobody-fits') rules.push({ f: 'age', o: 'min', v: '96' }); if (s === 'by-hand') { added.add(3); left.add(1); } if (s === 'at-least-one') any = true; if (s === 'saved') { mode = 'saved'; name = 'Diabetes, test overdue'; added.add(3); }
+  all(); });
+</script>
+</body>
+</html>

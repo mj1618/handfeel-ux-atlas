@@ -80,7 +80,7 @@ Heading and button fill the first screen. Dates and papers follow, the buttons a
 
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them and make the offer
+- [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them, make the offer, and keep the good ones
 - Alternative to [My job applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/my-applications.md) in Job board and careers pages: Everything you applied for: what you must do now, where each stands, and by when you hear.
 - Alternative to [More time because of illness](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/more-time-because-of-illness.md): Pick the work, say what happened, and see the new date before you send.
 - Alternative to [Status of the application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/application-status.md) in Wholesale and trade accounts: The heading says when the answer comes, or the one thing you still have to send.

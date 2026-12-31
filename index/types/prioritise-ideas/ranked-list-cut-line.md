@@ -3,7 +3,7 @@
 
 Drag ideas into order. A line shows how far your weeks reach; what is below it waits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and owners who plan a month or a quarter and know roughly what each thing costs.
@@ -78,4 +78,5 @@ Rebuild it with the product's own components. Not tested yet.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - [Ranked choice poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md) in Polls and date polls: Press the choices in your order. If your first cannot win, your vote goes to your second.
 - Alternative to [User story map](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/user-story-map.md) in Release planning: Steps of a customer across, stories below them, and a line for each version. Drag a story over the line.
+- Alternative to [Tier list](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/tier-list.md): Drag ideas into a few rows from best to worst. Equals share a row, and the result is a picture.
 - Alternative to [Two at a time (pairwise comparison)](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/two-at-a-time.md): Two ideas, one question: which first? After about 15 answers the order is there.

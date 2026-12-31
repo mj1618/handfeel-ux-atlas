@@ -3,7 +3,7 @@
 
 Every scratch is a number on the car. Press one to see it close, with a ruler beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales at a distance, dealers with their own workshop, auctions.
@@ -77,3 +77,5 @@ The car edge to edge, sides as five equal buttons above, the list and the close 
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Car page with test drive booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-page-with-test-drive.md): Pictures of one car, and beside them the price and the free times to drive it.
 - [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries/main-picture-with-thumbnails.md) in Product picture galleries: One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Car history report](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-history-report.md): Owners, crashes, tests and distance on one line of years, with gaps and odd readings marked.
+- Alternative to [Condition photos at pick-up and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photos-before-and-after.md) in Trade-in and rental: The same sides are photographed at pick-up and return, and only what is new is asked about.

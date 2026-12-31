@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference check form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1000px; gap: var(--sp-6); } .views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .views .ui-segment { justify-self: start; }
+.f { max-width: 680px; display: grid; gap: var(--sp-8); } .f > * { min-width: 0; } .part { display: grid; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; } .part > legend { padding: 0; margin-bottom: var(--sp-3); }
+.rate { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 68px); align-items: center; } .rate > * { min-height: 48px; display: flex; align-items: center; border-top: 1px solid var(--line); line-height: 20px; } .rate .hd { border-top: 0; min-height: 28px; justify-content: center; text-align: center; font-size: var(--fs-13); color: var(--text-muted); } .rate label { justify-content: center; cursor: pointer; align-self: stretch; } .rate label:hover { background: var(--wash-1); } .rate label span { display: none; } .rate .rn { padding-right: 12px; } .rate .rn.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px; } .f .ui-textarea { min-height: 84px; field-sizing: content; }
+.verdict { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: pretty; }
+.r { display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-6); border-top: 1px solid var(--line); } .r > * { padding: 11px 0; min-width: 0; line-height: 20px; overflow-wrap: anywhere; } .r > :first-child { font-weight: var(--fw-medium); } .r--h { border-top: 0; border-bottom: 1px solid var(--line-press); } .r--h + .r { border-top: 0; } .r--h b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .r--h .quiet { display: block; } .apart { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); } .apart::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--warn); } .low { box-shadow: 0 0 0 1.5px var(--warn); border-radius: 4px; padding: 1px 6px; margin-left: -6px; } .nm { display: none; } .wait { color: var(--text-muted); }
+@media (max-width: 640px) { .rate { grid-template-columns: repeat(5, minmax(0, 1fr)); } .rate .hd { display: none; } .rate .rn { grid-column: 1 / -1; min-height: 0; padding: 12px 0 2px; font-weight: var(--fw-medium); } .rate label { border-top: 0; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 6px 0 10px; } .rate label span { display: block; font-size: var(--fs-12); line-height: 15px; text-align: center; color: var(--text-muted); }
+  .r { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3) 0; } .r > * { padding: 4px 0; } .r > :first-child { font-weight: var(--fw-strong); } .r--h > :first-child { display: none; } .nm { display: block; color: var(--text-muted); font-size: var(--fs-13); } .f .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="views"><span class="quiet">Look at it as</span><span class="ui-segment" role="group" aria-label="Look at it as" id="as"><button type="button" aria-pressed="true" data-value="boss">Renata, the former boss</button><button type="button" aria-pressed="false" data-value="us">Grace, who hires</button></span></div>
+  <div id="view"></div>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const COMPANY = 'Harrow Street Homewares', JOB = 'Customer support specialist';
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), DAY = (d) => D.DAYS[d.getDay()];
+const say = (s) => { const d = D.fromIso(s); return `${DAY(d).slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+const sayLong = (s) => { const d = D.fromIso(s); return `${DAY(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6, job: 'Head of support' }, tom: { name: 'Tom Abernathy', av: 2, job: 'Support specialist' }, aisha: { name: 'Aisha Bello', av: 3, job: 'Warehouse lead' }, luca: { name: 'Luca Ferrante', av: 1, job: 'Managing director' } };
+
+/* ---- this option ---- */
+const S = ui.state, POINTS = ['Stays calm with upset customers', 'Solves problems', 'Writes clearly', 'Comes on time'], WORDS = ['Rarely', 'Sometimes', 'Mostly', 'Always', 'Can’t say'];
+const BACK = ['Yes, at once', 'Yes, for other work', 'No', 'I would rather not say'];
+const DONE = { dates: 'yes', fix: '', rate: [3, 3, 1, 3], ex: 'A woman came with a broken lamp on 24 December. He gave her the one from the window.', know: 'Give him a list for paperwork. He forgets it when the shop is full.', back: 0 };
+const DEV = { name: 'Dev Malhotra', was: 'Area manager, his boss from 2018 to 2020', when: 'Answered 23 December', mail: 'Wrote from the company’s address', dates: 'yes', fix: '', rate: [3, 2, 3, 3], ex: 'Took all complaints calls in the week the till system was down.', know: 'He likes to be asked for his view early.', back: 0 };
+let as = /side-by-side|one-still/.test(S) ? 'us' : 'boss', a = { dates: '', fix: '', rate: [-1, -1, -1, -1], ex: '', know: '', back: -1 }, is = '', bad = false, reminded = false;
+if (S === 'side-by-side') { a = structuredClone(DONE); is = 'sent'; } if (S === 'sent') { a = structuredClone(DONE); is = 'sent'; } if (S === 'declined') is = 'no'; if (S === 'answers-missing') { a = { ...structuredClone(DONE), rate: [3, 3, -1, 3], back: -1 }; bad = true; }
+const miss = () => [a.dates ? '' : 'dates', ...a.rate.map((v, i) => v < 0 ? `r${i}` : ''), a.back < 0 ? 'back' : ''].filter(Boolean), err = (t) => `<p class="ui-error">${icon('alert', 'sm')}<span>${t}</span></p>`;
+const radio = (n, v, t, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${n}" value="${v}" ${on ? 'checked' : ''}><span>${t}</span></label>`;
+function form() {
+  const m = bad ? miss() : [];
+  return `<form class="f" id="f" novalidate><header><h1 class="h1" id="t" tabindex="-1">How was it to work with Samuel Adeyemi?</h1><p class="p ui-muted" style="margin-top:6px">He applied to ${COMPANY} for customer support and gave us your name. It takes about five minutes. Grace Nakamura and HR read your answers. If Samuel asks to see them, he can.</p></header>
+  ${m.length ? `<div class="ui-alert ui-alert--bad" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${count(m.length, 'answer')} missing</p><p>“Can’t say” and “I would rather not say” are answers too.</p></div></div>` : ''}
+  <fieldset class="part"><legend class="h2">He told us that you were his manager at Lindqvist Home from 2020 to 2024</legend><div class="ui-choices">${radio('dates', 'yes', 'That is right', a.dates === 'yes')}${radio('dates', 'no', 'Not quite', a.dates === 'no')}</div><div class="ui-field" id="fixbox" ${a.dates === 'no' ? '' : 'hidden'}><label class="ui-label" for="fix">What was different?</label><input class="ui-input" id="fix" data-t="fix" value="${esc(a.fix)}"></div>${m.includes('dates') ? err('Choose one of the two') : ''}</fieldset>
+  <fieldset class="part"><legend class="h2">How often was this true?</legend><div class="rate"><span class="hd"></span>${WORDS.map((w) => `<span class="hd" aria-hidden="true">${w}</span>`).join('')}${POINTS.map((p, i) => `<span class="rn ${m.includes(`r${i}`) ? 'is-bad' : ''}" id="rn${i}">${p}</span>${WORDS.map((w, v) => `<label><input class="ui-radio" type="radio" name="r${i}" value="${v}" aria-label="${p}: ${w}" ${a.rate[i] === v ? 'checked' : ''}><span aria-hidden="true">${w}</span></label>`).join('')}`).join('')}</div></fieldset>
+  <div class="ui-field"><label class="ui-label h2" for="ex">Tell us about one time with a difficult customer <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="ex" data-t="ex">${esc(a.ex)}</textarea></div>
+  <div class="ui-field"><label class="ui-label h2" for="know">What should his next manager know to help him do well? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="know" data-t="know">${esc(a.know)}</textarea></div>
+  <fieldset class="part"><legend class="h2">Would you take him back?</legend><div class="ui-choices">${BACK.map((t, i) => radio('back', i, t, a.back === i)).join('')}</div>${m.includes('back') ? err('Choose one of the four') : ''}</fieldset>
+  <div class="row2"><button class="ui-btn ui-btn--primary ui-btn--lg">Send to Grace</button><button class="ui-btn ui-btn--lg" type="button" data-a="no">I cannot answer this</button></div></form>`;
+}
+const end = () => `<div class="f"><div><h1 class="h1" id="t" tabindex="-1">${is === 'sent' ? 'Thank you, Renata. Grace has your answers' : 'That is all right. Thank you for saying so'}</h1><p class="p ui-muted" style="margin-top:6px">${is === 'sent' ? 'You can change them with the same link until 4 January. After that the link stops.' : 'Grace sees that you did not answer, and nothing else. We will not write again.'}</p></div><div><button class="ui-btn" data-a="open">${is === 'sent' ? 'Change my answers' : 'Answer after all'}</button></div></div>`;
+function us() {
+  const sent = is === 'sent', n = sent ? 2 : 1, far = (i) => sent && a.rate[i] < 4 && DEV.rate[i] < 4 && Math.abs(a.rate[i] - DEV.rate[i]) > 1, both = sent && a.back < 2, R = { name: 'Renata Kovac', was: 'Store manager, his boss from 2020 to 2024', when: sent ? 'Answered today' : is === 'no' ? 'Did not want to answer' : 'Asked 22 December, opened, not answered yet', mail: sent ? 'Wrote from a private address' : '' };
+  const diff = POINTS.filter((p, i) => far(i)), v = !sent ? `One reference is here, ${is === 'no' ? 'one did not want to answer' : 'one is still missing'}` : both ? `Both would take him back.${diff.length ? ` They see ${diff.length === 1 ? 'one point' : `${diff.length} points`} differently` : ''}` : 'Only one of them would take him back';
+  const cell = (who, h) => `<div role="cell"><span class="nm">${who.split(' ')[0]}</span>${h}</div>`, row = (t, x, y, apart = '') => `<div class="r" role="row"><div role="rowheader">${t}${apart}</div>${cell(DEV.name, x)}${cell(R.name, sent ? y : `<span class="wait">${is === 'no' ? 'No answer' : 'Not yet'}</span>`)}</div>`;
+  const hd = (o, b = '') => `<div role="columnheader"><b>${o.name}</b><span class="quiet">${o.was}</span><span class="quiet">${o.when}</span>${o.mail ? `<span class="quiet">${o.mail}</span>` : ''}${b}</div>`;
+  return `<div class="wrap" style="padding:0;max-width:none"><header class="head"><div><h1 class="h1" id="t" tabindex="-1">References for Samuel Adeyemi</h1><p class="quiet">${n} of 2 answered. Both got the same questions</p></div><div class="row2"><button class="ui-btn" data-a="third">Ask him for one more name</button></div></header><p class="verdict">${v}</p>
+  <div role="table" aria-label="Both references"><div class="r r--h" role="row"><div role="columnheader"><span class="ui-sr">Question</span></div>${hd(DEV)}${hd(R, sent ? '' : is === 'no' ? '' : reminded ? '<span class="ui-badge" style="margin-top:8px">Reminded today</span>' : '<button class="ui-btn ui-btn--sm" style="margin-top:8px" data-a="remind">Remind her</button>')}</div>
+  ${row('Would take him back', BACK[DEV.back], BACK[a.back])}${POINTS.map((p, i) => row(p, WORDS[DEV.rate[i]], `<span class="${far(i) && a.rate[i] < DEV.rate[i] ? 'low' : ''}">${WORDS[a.rate[i]]}</span>`, far(i) ? '<span class="apart">They differ</span>' : '')).join('')}${row('His dates', 'Right', a.dates === 'no' ? `Not quite. ${esc(a.fix)}` : 'Right')}${row('With a difficult customer', DEV.ex, esc(a.ex) || '<span class="wait">Left empty</span>')}${row('What to know', DEV.know, esc(a.know) || '<span class="wait">Left empty</span>')}</div></div>`;
+}
+function draw(focus) { $('view').innerHTML = as === 'us' ? us() : is ? end() : form(); for (const b of $('as').children) b.setAttribute('aria-pressed', b.dataset.value === as); if (focus) { $('t').focus({ preventScroll: true }); scrollTo(0, 0); } }
+$('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+$('view').addEventListener('input', (e) => { const k = e.target.dataset.t; if (k) a[k] = e.target.value; });
+$('view').addEventListener('change', (e) => { const t = e.target; if (t.type !== 'radio') return; if (t.name === 'dates') { a.dates = t.value; $('fixbox').hidden = t.value === 'yes'; } else if (t.name === 'back') a.back = +t.value; else { a.rate[+t.name[1]] = +t.value; $(`rn${t.name[1]}`).classList.remove('is-bad'); } t.closest('fieldset').querySelector('.ui-error')?.remove(); });
+$('view').addEventListener('submit', (e) => { e.preventDefault(); const m = miss(); bad = m.length > 0; if (bad) { draw(); $('view').querySelector(`[name="${m[0]}"]`).focus(); return; } is = 'sent'; draw(true); });
+$('view').addEventListener('click', (e) => { const x = e.target.closest('[data-a]')?.dataset.a; if (!x) return; if (x === 'no') { is = 'no'; draw(true); } if (x === 'open') { is = ''; bad = false; draw(true); } if (x === 'remind') { reminded = true; draw(true); ui.toast('Renata gets a short email with the same link', { kind: 'good' }); } if (x === 'third') ui.toast('Samuel is asked for one more name', { kind: 'good' }); });
+draw();
+</script>
+</body>
+</html>

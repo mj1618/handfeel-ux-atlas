@@ -3,7 +3,7 @@
 
 One idea, four sliders in plain words. Its place in the order moves while you drag.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners, clients and colleagues who score now and then, and scoring on a phone.

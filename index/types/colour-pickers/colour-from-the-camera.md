@@ -87,6 +87,6 @@ This is a phone job. The picture fills the width on top, the two colours and the
 
 ## Also consider
 
-- [Paint on your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-visualiser.md) in Room planners and paint previews: Take a photo of your room and press a wall. The wall takes the colour, the shadows stay.
+- [Paint on your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/photo-visualiser.md) in Room, garden and paint planners: Take a photo of your room and press a wall. The wall takes the colour, the shadows stay.
 - [Colours from your logo](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.

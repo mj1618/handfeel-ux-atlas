@@ -3,7 +3,7 @@
 
 Your result and certificate, two weak spots to practise, and one next course.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses with an end: evening classes, staff training, online courses with a certificate

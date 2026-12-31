@@ -3,7 +3,7 @@
 
 We send 1 cent with a code to your bank account, and you type the code here.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Direct debits, payouts and supplier payments, when the bank cannot be connected.

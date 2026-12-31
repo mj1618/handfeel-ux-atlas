@@ -3,7 +3,7 @@
   "name": "Filters",
   "section": "tables",
   "job": "Narrow a long list, and always see which filters are on.",
-  "summary": "Dropdown bar, search form, chips, sheet, sidebar, column heads, press a value, more like this, hidden counts, A and B.",
+  "summary": "Dropdowns, search form, chips, sheet, sidebar, column heads, want or leave out, press a value, hidden counts, A and B.",
   "usefulness": 90,
   "aka": [
     "filter bar",
@@ -75,13 +75,22 @@
     "only ones like this",
     "filter by example",
     "filter by this row",
-    "right-click filter"
+    "right-click filter",
+    "three-state filter",
+    "tri-state filter",
+    "include exclude filter",
+    "exclude tags",
+    "negative filter",
+    "tag filter",
+    "has tag, does not have tag",
+    "include and exclude tags"
   ],
   "tags": [
     "search",
     "table",
     "list",
-    "counts"
+    "counts",
+    "tags"
   ],
   "decide": [
     {
@@ -133,6 +142,11 @@
       "if": "People can say what they want but do not know the fields",
       "use": "ask-in-words",
       "because": "One line and Enter. The chips it makes must be read each time, because it can guess wrong."
+    },
+    {
+      "if": "Records carry many tags, and people know what they do not want as well as what they want",
+      "use": "want-or-leave-out",
+      "because": "Each tag has a box for want and a box for leave out, so both are set in one pass down the list."
     },
     {
       "if": "The list goes to others who must know at a glance what is in it, as in a report",
@@ -231,6 +245,14 @@
         "After a short wait",
         "Good, with dictation"
       ],
+      "want-or-leave-out": [
+        "1, wanted or left out",
+        "All tags with counts",
+        "Records with many tags",
+        "Yes, a box of its own",
+        "At once",
+        "Good, same boxes in a sheet"
+      ],
       "typed-query": [
         "Type, then Enter",
         "Fields, once focused",
@@ -312,7 +334,8 @@
     "Where Clear all sits, as long as it is next to what it clears",
     "Two date fields, a calendar or ready periods for days",
     "A \"Save as view\" button after the filters, see saved views",
-    "One button that switches all filters off for a look at the whole list, and on again"
+    "One button that switches all filters off for a look at the whole list, and on again",
+    "Two fields, \"Want\" and \"Leave out\", in place of the list when there are hundreds of tags"
   ],
   "pitfalls": [
     "A short list with no visible reason. Whatever the option, the filters that are on must be readable without opening anything",
@@ -330,7 +353,8 @@
     "Showing the empty state, or the old rows without a word, when filtering has failed",
     "Remembering filters from yesterday without saying so",
     "Reading every step to a screen reader. One count, after the last change",
-    "Old figures that stay on the page after the needed filter was cleared: they are read as the total"
+    "Old figures that stay on the page after the needed filter was cleared: they are read as the total",
+    "One box that goes from ticked to crossed with no word about it. People press to untick, and leave out what they wanted"
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -629,6 +653,30 @@
       "url": "https://support.google.com/mail/answer/6579?hl=en",
       "publisher": "Google",
       "howUsed": "One chosen message is the start of a filter: Filter messages like these.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Steam's search function just got a whole lot better",
+      "url": "https://www.pcgamer.com/steams-search-function-just-got-a-whole-lot-better/",
+      "publisher": "PC Gamer",
+      "howUsed": "Tags can be left out of a shop search as well as asked for.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Include/Exclude keywords filter",
+      "url": "https://developer.semrush.com/intergalactic/filter-group/filter-include-exclude/filter-include-exclude",
+      "publisher": "Semrush",
+      "howUsed": "Include and Exclude as two fields, with all or any for the wanted words only.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Negative filters",
+      "url": "https://emby.media/community/topic/99810-negative-filters/",
+      "publisher": "Emby Community",
+      "howUsed": "People ask for it: one press to include, a second to leave out, a third to clear.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -2063,6 +2111,118 @@
         "analytics",
         "crm",
         "commerce"
+      ]
+    },
+    {
+      "id": "want-or-leave-out",
+      "name": "Include and exclude tag filter",
+      "usefulness": 47,
+      "idea": "Each tag in one list has two boxes: want it, or leave it out. Neither box means ignore.",
+      "bestFor": "Contacts, products, recipes, games, issues: records with several tags each, where some tags rule a record out.",
+      "avoidWhen": "Each record has one value per field. Then ticking the wanted values already leaves the others out.",
+      "tradeoffs": {
+        "gains": [
+          "Wanted and unwanted in one pass, one press each",
+          "All three states can be read down the list",
+          "No \"is not\" to find in a menu"
+        ],
+        "costs": [
+          "Two columns of boxes are more to look at",
+          "Takes about 300 px beside the table",
+          "Over about 50 tags people have to search"
+        ]
+      },
+      "seenIn": [
+        "Steam search (tags asked for or left out)",
+        "Semrush (include and exclude keywords)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: a search line, the heads \"Want\", \"Leave out\" and \"Tag\", then one row for each tag: two boxes, name, count",
+          "Wanted: blue box with a tick, name in bold. Left out: black box with a minus, name struck through",
+          "Right, above the table: \"Want\" with its tags, \"Leave out\" with its tags, a cross on each, Clear all",
+          "With two wanted tags or more, \"all of\" or \"any of\" after the word Want",
+          "The table, with a column of tags. Wanted ones come first, in bold"
+        ],
+        "flow": [
+          "Tick \"Want\" at Key account: 117 companies",
+          "Tick \"Leave out\" at Do not call and Pays late: 96 companies",
+          "Press a ticked box again to ignore the tag",
+          "Or press the name: once wants it, again leaves it out, a third time ignores it",
+          "Or type: \"ref\" and Enter wants the tag, \"-ref\" and Enter leaves it out"
+        ],
+        "behaviour": [
+          "A company has to have every wanted tag, or one of them with \"any of\". One tag that is left out is enough to hide it, always",
+          "Ticking one box of a tag clears the other",
+          "The count is how many companies on the list have the tag, with the tag itself off: what wanting it leaves, and what leaving it out takes away",
+          "Tags are ordered by size in the whole collection. The order never changes",
+          "A tag with 0 cannot be pressed, unless it is on",
+          "While typing, a line says what Enter will do: \"Enter leaves out Trade fair 2026\"",
+          "Applies at once, and the address holds it: want=Key account&without=Pays late",
+          "\"any of\" goes back to \"all of\" when fewer than two are wanted"
+        ],
+        "states": [
+          "Wanted and left out together",
+          "Nothing chosen: every box empty",
+          "Only left out: everything but these",
+          "Any of three",
+          "Nothing fits: which tag to set back and what that brings, \"Do not need Beta tester, 3 companies\""
+        ],
+        "keyboard": [
+          "Tab: search line, then for each tag want, leave out, name",
+          "Space or Enter: press",
+          "In the search line: Enter for the first tag, with \"-\" in front to leave it out, Escape to empty it"
+        ],
+        "phone": "A button \"Tags: 3 on\" opens the same list as a sheet with rows 44 px high and \"Show 96 companies\". The sheet keeps its height while somebody types. The two groups stay above the list.",
+        "a11y": [
+          "Boxes are buttons with a full name and a pressed state: \"Leave out Pays late\"",
+          "The name says its state: \"Pays late, left out, 9\"",
+          "Never only by colour: tick, minus, bold and a line through",
+          "The new count is read out once, half a second after the last press"
+        ],
+        "copy": [
+          "\"Want\" and \"Leave out\", not \"Include\" and \"Exclude\" or plus and minus",
+          "\"Allow Pays late\" to set back a tag that was left out",
+          "\"No company fits these tags\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "table-filters/sheet-with-a-count",
+          "how": "The list becomes a sheet with the count on its button."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Key accounts, but not the ones who pay late.\""
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "One row of tags. OK once wants a tag, again leaves it out."
+        }
+      ],
+      "alternatives": [
+        "panel-at-the-side",
+        "add-a-filter",
+        "press-a-value",
+        "typed-query"
+      ],
+      "states": [
+        "both",
+        "none",
+        "only-left-out",
+        "any-of",
+        "no-match"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "crm",
+        "commerce",
+        "content"
       ]
     },
     {

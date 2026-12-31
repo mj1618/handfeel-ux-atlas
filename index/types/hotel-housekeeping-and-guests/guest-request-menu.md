@@ -83,4 +83,4 @@ Made for the phone: two tiles in a row, the window comes up from the bottom with
 ## Also consider
 
 - [Guest request queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-queue.md): Open requests with the minutes left, the most urgent first. Type a call in as one line.
-- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
+- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.

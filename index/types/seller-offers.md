@@ -4,7 +4,7 @@
 Compare who sells a product, find a brand, and agree something with a seller.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: other sellers, all buying options, more buying choices, seller offers, buy box, featured offer, compare sellers, marketplace offers, brand directory, brands A-Z, brand list, shop by brand, brand logo grid, message seller, ask the seller, item chat, chat with seller, meet up, pick-up arrangement.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: other sellers, all buying options, more buying choices, seller offers, buy box, featured offer, compare sellers, marketplace offers, brand directory, brands A-Z, brand list, shop by brand, brand logo grid, message seller, ask the seller, item chat, chat with seller, meet up, pick-up arrangement, escrow payment, money held, handover code, pickup code, local pickup handover, safe meeting place.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a few known brands bring most of the sales: **Brand logo grid** (`brand-logo-grid`). A logo is recognised faster than a name is read.
 - If buyers ask the same few things about each item: **Ask the seller with ready questions** (`ask-seller-ready-questions`). One press asks. What the listing already says is answered at once.
 - If private people agree a price and meet: **Chat with offer and meet-up** (`chat-with-offer-and-meet-up`). Price, place and time are cards to accept, so nobody searches the chat for what was agreed.
+- If strangers meet to hand over something and nobody wants cash: **Money held until the handover code** (`money-held-until-handover`). The money is there beforehand, and moves only after the buyer has looked.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Brand logo grid | Find a brand | Twelve logos | 10 to 60 brands | Fast for known logos | Good, two in a row | Low, logos need care |
 | All offers in a drawer | Compare sellers | List beside the product | 3 to 30 offers | Medium: opened first | Good, fills the screen | Medium |
 | Chat with offer and meet-up | Agree price and pick-up | The open offer | One item, one seller | Medium: two people | Made for it | High: states on both sides |
+| Money held until the handover code | Pay and hand over | What is held, and the code | One item, one seller | Fast: one press, six digits | Made for it | High: holding money, disputes |
 
 ## Options
 
@@ -66,6 +68,11 @@ The largest brands as logos, by department, with all others one press away. Best
 Price, place and time are cards to accept, inside the chat with the seller. Best for: Local second-hand sales between private people. Avoid when: Goods are posted at a fixed price. A buy button does it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/chat-with-offer-and-meet-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/previews/chat-with-offer-and-meet-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/previews/chat-with-offer-and-meet-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/chat-with-offer-and-meet-up.html)
 
+### 8. Money held until the handover code (`money-held-until-handover`)
+
+Pay first, and we hold it. At the meeting you look, then show a code that pays the seller. Best for: Marketplaces where private people hand things over in person. Avoid when: Cheap things among neighbours, where cash is easier, or anything that is posted.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/money-held-until-handover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/previews/money-held-until-handover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/previews/money-held-until-handover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/seller-offers/money-held-until-handover.html)
+
 ## Pitfalls
 
 - Sorting by price without delivery. The cheapest price is then often the dearest offer.
@@ -80,6 +87,6 @@ Price, place and time are cards to accept, inside the chat with the seller. Best
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Sale and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Sale and campaign pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages.md), [Price history and price advice](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-history-and-advice.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=seller-offers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers.json

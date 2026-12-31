@@ -86,5 +86,5 @@ One column: the steps first, the listing under them. The main button is full wid
 ## Also consider
 
 - [Find, claim or add your business](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/claim-or-add.md): Search whether you are listed already. Press “This is mine”, or add it, and prove it with a code.
-- [Joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, or take your account or settings along to another number or place.
+- [Changing, joining and moving accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes.md): Make two accounts one, change what kind an account is, or take it along to another number or place.
 - [Review suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/review-suggested-changes.md): Each change somebody suggested is a question, with yours and theirs side by side.

@@ -3,8 +3,8 @@
 
 Open my course, carry on where I stopped, see what is due and how far I am, and finish it well.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: course-home-pages/course-finished.
-7 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course page, course outline, syllabus page, LMS course page, class page, learning path, curriculum page, training course page, course dashboard, module list, course completion, course finished screen, course complete, certificate page, certificate of completion, completion.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: course-home-pages/course-finished, course-home-pages/reading-list-by-week.
+8 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course page, course outline, syllabus page, LMS course page, class page, learning path, curriculum page, training course page, course dashboard, module list, course completion, course finished screen, course complete, certificate page, certificate of completion, completion, reading list, course reading list, course reserves, set texts, reserve list, module reading list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the teacher writes every few days and plans change: **Class announcements stream** (`class-announcements-stream`). News and questions are read first. Without a teacher who writes, it is an empty page.
 - If skills build on each other and are practised in small bites: **Skill path with levels** (`skill-path-with-levels`). One open lesson at a time, a check at the end of each level, and extra practice after a miss.
 - If the course is over: **Course finished, what next** (`course-finished`). Carry on makes no sense any more: people want the result, the certificate and one next step.
+- If a course has set books, chapters or scans, and people must get hold of them: **Course reading list by week** (`reading-list-by-week`). Each reading has one button that gets it the quickest way, and says how many copies are left. Not tested yet.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Course finished, what next | Certificate and result | None: the course is over | Nothing, or what to redo | Two weak spots, one press | One next course | Result and buttons first |
 | Assignments and due dates page | What is due, by date | One, from the side | Best: open, with lessons needed | Lessons tab, then a long scroll | Lessons tab, then a long scroll | Clear, but a long page |
 | Class announcements stream | The latest message | One, from the side | At the side | Lessons tab, then a long scroll | Lessons tab, then a long scroll | Next step, due, then messages |
+| Course reading list by week | Readings by week, how to get each | None: it is about books | Not shown, only must read | Not here | Two weeks open, others one press | Get first, then weeks |
 | Skill path with levels | The path and its open stop | One, from the stop card | Side, and on the path | Three presses: level, stop, open | On the path, one scroll down | Card with button near the thumb |
 
 ## Options
@@ -61,7 +63,12 @@ Work to hand in, by date: late, due, marked. Each task lists the lessons it need
 The newest message from the teacher comes first, with its lessons and questions attached. Best for: School classes and groups with a teacher who writes every few days, and courses where plans change. Avoid when: Nobody posts, or the material has to stand on its own. In the test: Feels like a class with a teacher in it. The next step is beside the news, so it is not lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/class-announcements-stream.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/class-announcements-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/class-announcements-stream-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/class-announcements-stream.html)
 
-### 7. Skill path with levels (`skill-path-with-levels`)
+### 7. Course reading list by week (`reading-list-by-week`)
+
+What to read each week, must or extra, with one button to get each book, scan or page. Best for: Colleges and longer courses with set books, where people borrow, open a scan or queue for a copy. Avoid when: Everything to read is already inside the lessons, or there is one free handbook.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/reading-list-by-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/reading-list-by-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/reading-list-by-week.html)
+
+### 8. Skill path with levels (`skill-path-with-levels`)
 
 Lessons are stops on one path. Each opens the next, and a check opens the next level. Best for: Skills that build on each other and are practised a little every day: languages, music, maths, safety training. Avoid when: Adults with one question and little time, or topics that stand on their own. In the test: Good for the next small step: the way fills up and the next stop opens. Slow for looking something up.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/skill-path-with-levels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/skill-path-with-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/previews/skill-path-with-levels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-home-pages/skill-path-with-levels.html)
@@ -78,6 +85,7 @@ Lessons are stops on one path. Each opens the next, and a check opens the next l
 - A finished course still says "Carry on". Show the result, the certificate and how long the material stays open.
 - The side column falls below a long list on a phone, and below the fold on a laptop, and nobody sees how far they are. Put the count and the bar beside or under the course name.
 - Tasks locked behind lessons. Somebody who knows the topic then misses the date. Keep handing in open and name the lessons it needs.
+- A reading list that names books and leaves people to find them. Say how many copies are free, and give one button that gets it.
 
 ## Test results
 
@@ -109,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Read later and saved things](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Forum and community home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=course-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.json

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail server settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; text-wrap: pretty; } :is(h1, h2):focus { outline: 0; }
+  .ui-page { max-width: 880px; margin-inline: auto; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .head { display: grid; gap: var(--sp-2); }
+  .you { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-4); align-items: start; } .you > .ui-btn { margin-top: 26px; }
+  .srv { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-10); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .srv section { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; } .srv h2 { font-size: var(--fs-16); line-height: 24px; } .srv h2 + p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pl { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; }
+  .res { min-height: 44px; } .res > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; align-items: start; } .res .ui-icon { margin-top: 0; } .res .ok { color: var(--good); } .res .no { color: var(--bad); } .res small { grid-column: 2; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .res button { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .foot p { flex: 1 1 260px; }
+  #sheet .ui-textarea { width: 100%; min-height: 168px; box-sizing: border-box; font-family: var(--font-mono); font-size: var(--fs-13); }
+  .head + form .ui-link { min-height: 24px; }
+  .wait { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 700px) { .you, .srv { grid-template-columns: minmax(0, 1fr); } .you > .ui-btn { margin-top: 0; width: 100%; } .srv { gap: var(--sp-8); } .foot { position: sticky; bottom: 0; z-index: 3; margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); background: var(--surface); } .foot .ui-btn { flex: 1 1 100%; } .foot p { flex-basis: 100%; } .res:empty { min-height: 0; } #sheet .ui-textarea { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="head"><h1 tabindex="-1" id="h">Connect a mailbox</h1><p class="ui-muted">Bramble Books reads replies from it and sends invoices through it.</p></div>
+  <form id="f" class="ui-stack ui-stack--lg" novalidate>
+    <div class="you"><div class="ui-field"><label class="ui-label" for="mail">Email address</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as accounts@larkfieldsupplies.example</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="pw">Password of the mailbox</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div>
+      <button class="ui-btn ui-btn--lg" type="button" id="find">Find settings</button></div>
+    <div class="ui-stack ui-stack--sm"><div id="note" role="status"></div><p>Got a sheet from your provider? <button class="ui-link" type="button" data-ui-dialog="sheet" id="paste">Paste its text</button></p></div>
+    <div class="srv" id="srv">
+      <section id="s-in" aria-labelledby="t-in"><div><h2 id="t-in">Receiving</h2><p>Incoming mail server</p></div>
+        <div class="ui-field"><label class="ui-label" for="kind">Kind</label><span class="ui-select"><select id="kind"><option value="imap">IMAP: mail stays on the server</option><option value="pop">POP3: mail is taken off the server</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="in-h">Server</label><input class="ui-input" id="in-h" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="imap.larkfieldsupplies.example"></div>
+        <div class="pl"><div class="ui-field"><label class="ui-label" for="in-l">Lock</label><span class="ui-select"><select id="in-l"><option value="tls">SSL/TLS</option><option value="start">STARTTLS</option><option value="none">None</option></select></span></div><div class="ui-field"><label class="ui-label" for="in-p">Port</label><input class="ui-input" id="in-p" inputmode="numeric" maxlength="5" autocomplete="off"></div></div>
+        <div class="ui-field"><label class="ui-label" for="in-u">User name</label><input class="ui-input" id="in-u" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="res" id="r-in" role="status"></div></section>
+      <section id="s-out" aria-labelledby="t-out"><div><h2 id="t-out">Sending</h2><p>Outgoing mail server, SMTP</p></div>
+        <label class="ui-choice" style="min-height:62px;align-items:center"><input class="ui-check" type="checkbox" id="same" checked><span>Same user name and password as for receiving</span></label>
+        <div class="ui-field"><label class="ui-label" for="out-h">Server</label><input class="ui-input" id="out-h" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="smtp.larkfieldsupplies.example"></div>
+        <div class="pl"><div class="ui-field"><label class="ui-label" for="out-l">Lock</label><span class="ui-select"><select id="out-l"><option value="tls">SSL/TLS</option><option value="start">STARTTLS</option><option value="none">None</option></select></span></div><div class="ui-field"><label class="ui-label" for="out-p">Port</label><input class="ui-input" id="out-p" inputmode="numeric" maxlength="5" autocomplete="off"></div></div>
+        <div class="ui-field" id="ou" hidden><label class="ui-label" for="out-u">User name</label><input class="ui-input" id="out-u" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="ui-field" id="ow" hidden><label class="ui-label" for="out-w">Password</label><input class="ui-input" id="out-w" type="password" autocomplete="off"></div>
+        <div class="res" id="r-out" role="status"></div></section></div>
+    <div class="foot" id="foot" data-ui-foot><p class="ui-muted" id="sum"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Test both</button></div>
+  </form>
+</main>
+<dialog class="ui-dialog" id="sheet"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Paste what your provider sent</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="raw">Text with servers and ports</label><textarea class="ui-textarea" id="raw" spellcheck="false" aria-describedby="raw-e"></textarea><p class="ui-error" id="raw-e" hidden><i data-ui-icon="alert sm"></i><span>There is no server name in this text. Look for lines such as “Incoming server”.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use">Fill in</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), icon = ui.icon, h = ui.escape;
+/* The usual port for each kind of server and lock. A port somebody typed by hand is left alone. */
+const PORT = { imap: { tls: '993', start: '143', none: '143' }, pop: { tls: '995', start: '110', none: '110' }, smtp: { tls: '465', start: '587', none: '25' } }, USUAL = Object.values(PORT).flatMap((p) => Object.values(p));
+/* What the example provider really has. Everything else gives an error a real server would give. */
+const TRUE = { domain: 'larkfieldsupplies.example', imap: 'imap.larkfieldsupplies.example', smtp: 'smtp.larkfieldsupplies.example' };
+const LOCK = { tls: 'SSL/TLS', start: 'STARTTLS', none: 'None' }, res = { in: null, out: null }; let run = 0, done = false, full = false;
+const kindOf = (s) => s === 'in' ? $('kind').value : 'smtp', val = (id) => $(id).value.trim();
+const RES = (r) => !r ? '' : r.wait ? `<div><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Testing"></span><span>${r.wait}</span></div>` : `<div><span class="${r.ok ? 'ok' : 'no'}">${icon(r.ok ? 'check-circle' : 'x-circle')}</span><b>${h(r.t)}</b><small>${h(r.d)}</small>${r.fix ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${r.fix[0]}" data-v="${h(r.fix[2])}">${h(r.fix[1])}</button>` : ''}</div>`;
+function show() {
+  $('r-in').innerHTML = RES(res.in); $('r-out').innerHTML = RES(res.out); $('ou').hidden = $('ow').hidden = $('same').checked;
+  const a = res.in?.ok, b = res.out?.ok, wait = res.in?.wait || res.out?.wait, go = $('go'); done = !!(a && b);
+  go.textContent = done ? 'Connect mailbox' : a && res.out ? 'Test sending again' : b && res.in ? 'Test receiving again' : 'Test both'; wait ? go.setAttribute('aria-busy', 'true') : go.removeAttribute('aria-busy');
+  $('sum').textContent = wait ? '' : done ? 'Both ways work.' : a && res.out ? 'Receiving works. Sending does not yet.' : b && res.in ? 'Sending works. Receiving does not yet.' : res.in ? 'Neither way works yet.' : 'Nothing is saved before both ways work.';
+}
+const note = (kind, t, d, x = '') => { $('note').innerHTML = t ? `<div class="ui-alert ui-alert--${kind}">${icon(kind === 'good' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p>${d ? `<p>${d}</p>` : ''}</div>${x}</div>` : ''; };
+const put = (id, v) => { $(id).value = v; };
+function fill(o) { for (const [k, v] of Object.entries(o)) put(k, v); res.in = res.out = null; show(); }
+const FOUND = () => ({ kind: 'imap', 'in-h': TRUE.imap, 'in-l': 'tls', 'in-p': '993', 'in-u': val('mail'), 'out-h': TRUE.smtp, 'out-l': 'tls', 'out-p': '465' });
+function find() {
+  const m = val('mail'), ok = /^\S+@\S+\.\S+$/.test(m); $('mail-e').hidden = ok; ok ? $('mail').removeAttribute('aria-invalid') : $('mail').setAttribute('aria-invalid', 'true'); if (!ok) return $('mail').focus();
+  const me = ++run, dom = m.split('@')[1].toLowerCase(); $('find').setAttribute('aria-busy', 'true'); $('note').innerHTML = `<p class="wait ui-muted"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Looking"></span>Asking ${h(dom)} for its mail servers</p>`;
+  setTimeout(() => { if (me !== run) return; $('find').removeAttribute('aria-busy'); if (dom === TRUE.domain) { fill(FOUND()); note('good', `Found the settings of ${h(dom)}`, 'From the provider itself. Change them only if you were told to.'); } else missing(dom, m); }, 900);
+}
+function missing(dom, m) { fill({ 'in-h': '', 'out-h': '', 'in-l': 'tls', 'in-p': PORT[$('kind').value].tls, 'out-l': 'tls', 'out-p': '465', 'in-u': m }); note('info', `${h(dom)} does not say where its mail servers are`, 'Your provider lists them under “IMAP and SMTP” or “Set up a mail app”. Type them here, or paste the whole text below.'); }
+/* One test for each way. The answer says what was reached and what to change. */
+function probe(s) {
+  const k = kindOf(s), host = val(`${s}-h`).toLowerCase(), lock = val(`${s}-l`), port = val(`${s}-p`), real = k === 'smtp' ? TRUE.smtp : TRUE.imap;
+  if (!host) return { t: 'Server is missing', d: 'Write its name, such as ' + real };
+  if (host !== real && !(k === 'pop' && host === 'pop.' + TRUE.domain)) return { t: 'No server with this name', d: `Nothing answers at ${host}. Look for a typing mistake.`, fix: host.endsWith(TRUE.domain) ? [`${s}-h`, `Use ${real}`, real] : null };
+  if (port !== PORT[k][lock]) return { t: `No answer on port ${port || '(empty)'}`, d: `With ${LOCK[lock]} most servers use ${PORT[k][lock]}.`, fix: [`${s}-p`, `Use port ${PORT[k][lock]}`, PORT[k][lock]] };
+  if (lock === 'none') return { t: 'This server wants a lock', d: 'Without one, others in the same network could read your password.', fix: [`${s}-l`, 'Use SSL/TLS', 'tls'] };
+  const pw = s === 'out' && !$('same').checked ? val('out-w') : val('pw'), u = s === 'out' && !$('same').checked ? val('out-u') : val('in-u');
+  if (!pw || pw.length < 6 || !u.includes('@')) return { t: 'Reached, but the sign-in was refused', d: !u.includes('@') ? 'This server wants the whole email address as the user name.' : 'Check the password. Some providers want a separate one for apps.', fix: !u.includes('@') && val('mail') ? [s === 'out' && !$('same').checked ? 'out-u' : 'in-u', 'Use ' + val('mail'), val('mail')] : null };
+  return s === 'in' ? { ok: true, t: 'Receiving works', d: k === 'pop' ? 'Signed in. 214 messages are waiting.' : 'Signed in and found 6 folders. The newest message is from today, 9:12 am.' } : { ok: true, t: 'Sending works', d: `A test message to ${val('mail')} has arrived.` };
+}
+function test(which) { const me = ++run; which.forEach((s) => { res[s] = { wait: s === 'in' ? 'Signing in' : 'Sending a test message to you' }; }); show(); which.forEach((s, i) => setTimeout(() => { if (me !== run) return; res[s] = probe(s); show(); if (i === which.length - 1) { const f = document.querySelector('[data-fix]'); if (done) $('go').focus({ preventScroll: true }); else f?.scrollIntoView({ block: 'nearest' }); } }, 700 + i * 700)); }
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if ($('go').getAttribute('aria-busy')) return; if (done) { full = true; return connected(); } test(res.in?.ok ? ['out'] : res.out?.ok ? ['in'] : ['in', 'out']); });
+function connected() { $('f').hidden = true; $('h').textContent = `${val('mail')} is connected`; document.querySelector('.head p').textContent = 'New replies arrive here within a minute. Invoices leave from this address.'; let b = $('again'); if (!b) { b = document.createElement('div'); b.id = 'again'; b.className = 'ui-row ui-row--wrap'; b.innerHTML = '<button class="ui-btn" type="button" id="chg">Change the settings</button>'; document.querySelector('.head').after(b); $('chg').onclick = () => { b.remove(); full = false; $('f').hidden = false; $('h').textContent = 'Connect a mailbox'; $('mail').focus(); }; } $('h').focus(); ui.settle(b); }
+$('find').onclick = find;
+$('mail').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !val('in-h')) { e.preventDefault(); find(); } });
+$('f').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const id = b.dataset.fix, s = id.startsWith('out') ? 'out' : 'in'; put(id, b.dataset.v); if (id.endsWith('-l')) put(`${s}-p`, PORT[kindOf(s)][b.dataset.v]); $('go').focus(); test([s]); });
+$('f').addEventListener('change', (e) => { const id = e.target.id; if (id === 'kind') { if (USUAL.includes(val('in-p'))) put('in-p', PORT[val('kind')][val('in-l')]); if (val('in-h')) put('in-h', val('in-h').replace(/^(imap|pop)\./, val('kind') === 'pop' ? 'pop.' : 'imap.')); } if (/-l$/.test(id)) { const s = id.slice(0, -2); if (!val(`${s}-p`) || USUAL.includes(val(`${s}-p`))) put(`${s}-p`, PORT[kindOf(s)][val(id)]); } if (id === 'same') { if (!$('same').checked) put('out-u', val('in-u')); show(); if (!$('same').checked) $('out-u').focus(); } });
+/* A changed field makes its own result old, not the other one */
+$('f').addEventListener('input', (e) => { const id = e.target.id, both = id === 'pw' || id === 'mail', s = id.startsWith('out') || id === 'same' ? 'out' : 'in'; if (id === 'mail') { $('mail-e').hidden = true; $('mail').removeAttribute('aria-invalid'); } run++; $('find').removeAttribute('aria-busy'); if (both || (s === 'in' && id === 'in-u' && $('same').checked)) res.in = res.out = null; else res[s] = null; for (const x of ['in', 'out']) if (res[x]?.wait) res[x] = null; show(); });
+/* Reads a provider's sheet: a name after imap, pop or smtp, and the ports beside it */
+$('use').onclick = () => {
+  const t = $('raw').value, host = (re) => t.match(re)?.[0].toLowerCase(), i = host(/\b(imap|pop3?)[\w.-]*\.[a-z]{2,}/i), o = host(/\b(smtp|mail|out)[\w.-]*\.[a-z]{2,}/i); $('raw-e').hidden = !!(i || o); if (!i && !o) return $('raw').focus();
+  const near = (name) => t.slice(t.toLowerCase().indexOf(name)).match(/\b(993|995|143|110|465|587|25)\b/)?.[0], lockOf = (p) => ({ 993: 'tls', 995: 'tls', 465: 'tls', 587: 'start', 143: 'start', 110: 'start', 25: 'none' })[p] || 'tls', v = {};
+  if (i) { v.kind = i.startsWith('pop') ? 'pop' : 'imap'; const p = near(i) || PORT[v.kind].tls; Object.assign(v, { 'in-h': i, 'in-p': p, 'in-l': lockOf(p), 'in-u': val('mail') }); } if (o) { const p = near(o) || '465'; Object.assign(v, { 'out-h': o, 'out-p': p, 'out-l': lockOf(p) }); }
+  fill(v); ui.close('sheet'); note('good', i && o ? 'Filled in both servers from your text' : `Filled in the server for ${i ? 'receiving' : 'sending'}. The other one was not in the text`, 'Test them now.'); $('go').focus();
+};
+const S = ui.state; put('mail', 'accounts@larkfieldsupplies.example'); put('pw', 'example-pass'); if (S !== 'default') put('in-u', val('mail'));
+if (S === 'not-found') { put('mail', 'office@oldmillprint.example'); missing('oldmillprint.example', val('mail')); }
+else { fill(FOUND()); note('good', `Found the settings of ${TRUE.domain}`, 'From the provider itself. Change them only if you were told to.'); }
+if (S === 'typed-by-hand') { put('mail', 'accounts@larkfieldsupplies.example'); fill({ 'in-h': '', 'out-h': '', 'in-u': '' }); note(''); }
+if (S === 'sending-fails') { put('out-p', '25'); res.in = probe('in'); res.out = probe('out'); note(''); } if (S === 'wrong-password') { put('pw', 'old'); res.in = probe('in'); res.out = probe('out'); note(''); } if (S === 'both-work' || S === 'connected') { res.in = probe('in'); res.out = probe('out'); note(''); }
+show(); if (S === 'connected') connected();
+</script>
+</body>
+</html>

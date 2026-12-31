@@ -3,7 +3,7 @@
 
 The whole day as one bar. Drag along it to see what is on at any hour.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a personal planner or start page, for days with 3 to 10 fixed things.

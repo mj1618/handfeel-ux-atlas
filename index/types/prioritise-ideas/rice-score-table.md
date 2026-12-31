@@ -3,7 +3,7 @@
 
 Reach, effect, certainty and weeks per idea. The table works out a score and sorts itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product teams with long lists who have to explain an order, and who know some figures.

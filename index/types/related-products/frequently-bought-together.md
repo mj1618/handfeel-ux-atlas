@@ -3,7 +3,7 @@
 
 This product plus two or three others with tick boxes, one total and one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card.
@@ -88,6 +88,7 @@ One row per product: box, picture 84 px, words, price. The plus signs go. Total 
 - [Recommendation row](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
 - [Shop the look page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
 - Alternative to [Mix and match bundle](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/mix-and-match-bundle.md) in Promotion and sale sections: Fill three empty places with any products and pay one price for the set.
+- Alternative to [Goes well with: serve or wear it with](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/goes-well-with.md): Says what to eat or wear with it and why, in one sentence. A product to add stands beside it.
 
 ## Tested by agents, not by people
 

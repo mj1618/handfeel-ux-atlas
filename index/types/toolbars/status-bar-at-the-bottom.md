@@ -3,7 +3,7 @@
 
 A slim strip at the bottom says whether it is saved, how much there is, and how large you see it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, tables, maps and other windows where people work for a long time.

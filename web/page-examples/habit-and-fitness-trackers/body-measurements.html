@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body measurements on a figure</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+  h1, h2, p { margin: 0; } h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .cols { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); grid-template-areas: "fig say" "fig entry" "fig past"; grid-template-rows: auto auto 1fr; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .say { grid-area: say; } .say p { margin-top: 6px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+  .fig { grid-area: fig; display: grid; gap: var(--sp-4); }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); }
+  .body svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .skin { fill: var(--surface-2); stroke: var(--line-press); stroke-width: 1.2; }
+  .tape { fill: none; stroke: var(--line-field); stroke-width: 2; stroke-linecap: round; } .lead { stroke: var(--line-press); stroke-width: 1; }
+  .g { cursor: pointer; } .g rect { fill: transparent; } .g:hover .tape { stroke: var(--text); } .g.is-moved .tape { stroke: var(--text); stroke-width: 3; } .g.is-on .tape { stroke: var(--accent); stroke-width: 5; } .g.is-on .lead { stroke: var(--accent); }
+  .lab { position: relative; }
+  .pt { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: grid; gap: 0; min-height: 64px; align-content: center; padding: 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; }
+  .pt:hover { background: var(--wash-1); } .pt b { font-size: 16px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; } .pt small { font-size: 13px; color: var(--text-muted); } .pt.is-old b { font-weight: 400; color: var(--text-muted); } .pt small.mv { color: var(--text); font-weight: 500; }
+  .pt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .cmp { justify-self: center; } .cmp[hidden] { display: none; }
+  .entry { grid-area: entry; display: grid; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+  .entry .top { display: flex; align-items: center; gap: var(--sp-3); justify-content: space-between; } .entry p { font-size: 14px; line-height: 20px; }
+  .line { display: flex; gap: var(--sp-2); align-items: stretch; } .line .ui-control { flex: 1 1 140px; min-width: 0; } .line .ui-input { font-size: 22px; font-weight: 600; } .odd:empty { display: none; }
+  .past { grid-area: past; display: grid; gap: var(--sp-3); min-width: 0; } .past .ui-tablewrap { min-width: 0; } .past td, .past th { white-space: nowrap; } .past tr.is-cur td { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .past .ui-chart { margin: 0; }
+  @media (max-width: 960px) { .cols { gap: var(--sp-6); grid-template-columns: minmax(0, 420px) minmax(0, 1fr); } .body { grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); } }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } .say p { font-size: 14px; }
+    .cols { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "entry" "fig" "past"; grid-template-rows: none; gap: var(--sp-4); }
+    .entry { position: sticky; top: 0; z-index: 3; margin-inline: calc(-1 * var(--sp-4)); border-radius: 0; padding: var(--sp-3) var(--sp-4); gap: var(--sp-2); border-block: 1px solid var(--line); }
+    .fig, .past { width: 100%; max-width: 480px; margin-inline: auto; } .past { max-width: none; margin-top: var(--sp-4); }
+    .pt { padding: 4px 8px; }
+  }
+  @media (max-width: 640px) { .body { grid-template-columns: minmax(0, 1fr) 138px minmax(0, 1fr); } .line { flex-wrap: wrap; } .line .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="cols">
+  <header class="say"><h1 id="h" aria-live="polite"></h1><p id="sub"></p></header>
+  <form class="entry" id="entry" novalidate></form>
+  <section class="fig" aria-label="Where to measure"><div class="body"><div class="lab" id="left"></div><svg id="man" viewBox="0 0 200 446" aria-hidden="true"></svg><div class="lab" id="right"></div></div>
+    <span class="ui-segment cmp" role="group" aria-label="Compare with" id="cmp"><button type="button" aria-pressed="true" data-value="last">Since last time</button><button type="button" aria-pressed="false" data-value="start">Since the start</button></span></section>
+  <section class="past" id="past"><h2 id="ph"></h2><figure class="ui-chart" id="chart"></figure>
+    <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="All measurements"><table class="ui-table ui-table--compact" id="all"></table></div></section>
+</div></main>
+<script>
+{
+  const $ = s => document.querySelector(s), D = ui.date, T = D.today(), day = n => { const d = D.addDays(T, -n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}` }
+  /* y: height on the figure; x: the ends of the tape, from the middle; side: where its label stands; at: height of the label in percent */
+  const P = [
+    { id: 'chest', n: 'Chest', y: 116, x: [-32, 32], side: 'left', at: 15, how: 'Over the fullest part, under the arms. Breathe out.' },
+    { id: 'waist', n: 'Waist', y: 166, x: [-25, 25], side: 'left', at: 39, how: 'Between the lowest rib and the hip bone. Breathe out, do not pull in.' },
+    { id: 'hips', n: 'Hips', y: 214, x: [-34, 34], side: 'left', at: 63, how: 'Around the widest part, feet together.' },
+    { id: 'arm', n: 'Right arm', y: 128, x: [37, 51], side: 'right', at: 27, how: 'Halfway between shoulder and elbow, arm hanging loose.' },
+    { id: 'thigh', n: 'Right thigh', y: 264, x: [5, 35], side: 'right', at: 57, how: 'A hand’s width above the middle, weight on both feet.' },
+    { id: 'calf', n: 'Right calf', y: 345, x: [9, 28], side: 'right', at: 83, how: 'Around the thickest part, standing.' }]
+  const DAYS = [56, 42, 28, 14]
+  let log, kg, today, cur, cmp, unit = 'cm', sure
+  const one = v => (unit === 'in' ? v / 2.54 : v).toFixed(1), part = id => P.find(p => p.id === id), last = id => log[id].at(-1), ref = id => cmp === 'start' ? log[id][0] : last(id)
+  const change = id => { if (today[id] === undefined || !log[id].length) return null; const d = today[id] - ref(id); return Math.abs(d) < .25 ? 0 : d }
+  const words = d => d === null ? '' : d ? `${one(Math.abs(d))} ${d < 0 ? 'less' : 'more'}` : 'No change'
+  function seed() {
+    const s = ui.state, first = s === 'first'
+    log = first ? Object.fromEntries(P.map(p => [p.id, []])) : { chest: [96.5, 96, 95.5, 95.5], waist: [88.5, 87.5, 86.5, 85.5], hips: [102, 101.5, 101, 100.5], arm: [29.5, 29.5, 30, 30], thigh: [57.5, 57, 57, 56.5], calf: [37, 37, 37, 37] }
+    kg = first ? null : [74.4, 73.6, 73, 72.4, 72.3]
+    today = first ? {} : { waist: 84, hips: 100, arm: 30.5 }; if (s === 'done') today = { ...today, chest: 95.5, thigh: 56, calf: 37 }
+    cmp = 'last'; sure = false; cur = s === 'done' ? 'waist' : 'chest'; entry(); draw()
+  }
+  /* The figure: one half as points, smoothed and mirrored. */
+  const H = [[8, 50], [9, 66], [24, 73], [41, 82], [49, 106], [53, 150], [60, 198], [64, 222], [58, 234], [52, 220], [49, 196], [43, 152], [35, 112], [32, 128], [25, 166], [33, 206], [36, 240], [33, 282], [26, 318], [28, 346], [18, 402], [24, 428], [8, 431], [8, 402], [9, 346], [8, 318], [5, 264], [0, 232]]
+  const pts = [...H.map(([x, y]) => [100 + x, y]), ...H.slice(0, -1).reverse().map(([x, y]) => [100 - x, y])]
+  const skin = pts.map((p, i) => { if (!i) return `M${p}`; const a = pts[Math.max(0, i - 2)], b = pts[i - 1], n = pts[Math.min(pts.length - 1, i + 1)], k = .16; return `C${[b[0] + (p[0] - a[0]) * k, b[1] + (p[1] - a[1]) * k, p[0] - (n[0] - b[0]) * k, p[1] - (n[1] - b[1]) * k].map(v => v.toFixed(1))} ${p}` }).join('') + 'Z'
+  function figure() {
+    $('#man').innerHTML = `<path class="skin" d="${skin}"/><ellipse class="skin" cx="100" cy="30" rx="17" ry="22"/>` + P.map(p => {
+      const [a, b] = p.x.map(x => 100 + x), m = (a + b) / 2, l = p.side === 'left', c = change(p.id), ly = 446 * p.at / 100
+      return `<g class="g ${p.id === cur ? 'is-on' : ''} ${c ? 'is-moved' : ''}" data-p="${p.id}"><rect x="${a - 6}" y="${p.y - 14}" width="${b - a + 12}" height="28"/><path class="lead" fill="none" d="M${l ? a : b} ${p.y}L${l ? 22 : 178} ${ly}H${l ? 0 : 200}"/><path class="tape" d="M${a} ${p.y}Q${m} ${p.y + (b - a) * .16} ${b} ${p.y}"/></g>` }).join('')
+    for (const s of ['left', 'right']) { const box = $('#' + s); if (!box.children.length) box.innerHTML = P.filter(p => p.side === s).map(p => `<button type="button" class="pt" data-p="${p.id}" style="top:${p.at}%"></button>`).join('')
+      for (const b of box.children) { const p = part(b.dataset.p), t = today[p.id], has = t !== undefined, l = last(p.id), c = change(p.id)
+        b.classList.toggle('is-old', !has); b.setAttribute('aria-pressed', p.id === cur)
+        b.innerHTML = `<span>${p.n}</span><b>${has || l ? `${one(has ? t : l)} ${unit}` : 'Not yet'}</b><small class="${c ? 'mv' : ''}">${has ? words(c) || 'First time' : l ? day(14) : 'Measure'}</small>` } }
+  }
+  function draw() {
+    figure()
+    const ch = P.map(p => [p, change(p.id)]).filter(x => x[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])), n = Object.keys(today).length, since = day(cmp === 'start' ? 56 : 14)
+    if (!kg) { $('#h').textContent = n ? `${n} of ${P.length} measured` : 'Measure for the first time'; $('#sub').textContent = 'Press a part of the figure and type what the tape says. In two weeks you see what changed.' }
+    else { const w = kg[4] - (cmp === 'start' ? kg[0] : kg[3]), same = Math.abs(w) < .3; $('#h').textContent = ch.length ? `${ch[0][0].n} ${words(ch[0][1]).replace(' ', ` ${unit} `)}, weight ${same ? 'the same' : `${Math.abs(w).toFixed(1)} kg ${w < 0 ? 'less' : 'more'}`}` : 'Nothing has changed'
+      $('#sub').textContent = `Since ${since}. ${n === P.length ? 'All six parts are measured. Next time: 11 Jan.' : `${n} of ${P.length} parts measured today.`}` }
+    const p = part(cur), v = [...log[cur], ...(today[cur] !== undefined ? [today[cur]] : [])]; $('#past').hidden = !kg && !n
+    $('#cmp').hidden = !kg; const flat = v.every(x => x === v[0]) /* a flat line says less than a sentence */
+    $('#ph').textContent = v.length < 2 ? 'All measurements' : flat ? `${p.n}: ${one(v[0])} ${unit} every time` : p.n; $('#chart').hidden = v.length < 2 || flat
+    if (v.length > 1 && !flat) ui.chart($('#chart'), { type: 'line', format: 'number', zero: false, height: 160, labels: [...DAYS.map(day), 'Today'].slice(0, v.length), series: [{ name: `${p.n}, ${unit}`, values: v.map(x => +one(x)) }] })
+    const cols = kg ? DAYS : []
+    $('#all').innerHTML = `<thead><tr><th class="is-pin">In ${unit}</th>${cols.map(d => `<th class="is-num">${day(d)}</th>`).join('')}<th class="is-num">Today</th></tr></thead><tbody>${P.map(p => `<tr class="${p.id === cur ? 'is-cur' : ''}"><td class="is-pin">${p.n}</td>${log[p.id].map(x => `<td class="is-num">${one(x)}</td>`).join('')}<td class="is-num">${today[p.id] !== undefined ? `<b>${one(today[p.id])}</b>` : '<span class="ui-muted">Not yet</span>'}</td></tr>`).join('')}${kg ? `<tr><td class="is-pin">Weight, kg</td>${kg.map((x, i) => `<td class="is-num">${i === 4 ? `<b>${x.toFixed(1)}</b>` : x.toFixed(1)}</td>`).join('')}</tr>` : ''}</tbody>`
+  }
+  function entry(focus) {
+    const p = part(cur), l = last(cur), t = today[cur]; sure = false
+    $('#entry').innerHTML = `<div class="top"><h2><label for="v">${p.n}</label></h2><span class="ui-segment" role="group" aria-label="Unit" id="unit"><button type="button" aria-pressed="${unit === 'cm'}" data-value="cm">cm</button><button type="button" aria-pressed="${unit === 'in'}" data-value="in">in</button></span></div>
+      <p class="ui-muted" id="how">${p.how}</p><div class="line"><span class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="v" inputmode="decimal" autocomplete="off" aria-describedby="how odd" value="${t !== undefined ? one(t) : ''}"><span class="ui-control__affix">${unit}</span></span>
+      <button class="ui-btn ui-btn--primary ui-btn--xl" id="sv">${t !== undefined ? 'Change' : 'Save'}</button>${l && t === undefined ? `<button class="ui-btn ui-btn--xl" type="button" id="same">Still ${one(l)}</button>` : ''}</div><p class="odd" id="odd" role="status"></p>`
+    if (focus) $('#v').focus({ preventScroll: true })
+    if ($('#same')) $('#same').onclick = () => save(last(cur))
+    $('#v').oninput = () => { if (sure) { sure = false; $('#sv').textContent = 'Save' } $('#odd').textContent = '' }
+    $('#unit').addEventListener('ui:change', e => { unit = e.detail.value; entry(); draw(); $(`#unit [data-value=${unit}]`).focus() })
+  }
+  function save(v) {
+    const id = cur, before = today[id], p = part(id); today[id] = v; const next = P.find(p => today[p.id] === undefined); if (next && before === undefined) cur = next.id
+    entry(true); draw(); if (!next) $('#v').blur()
+    ui.toast(`${p.n} ${one(v)} ${unit} saved`, { action: 'Undo', onAction() { if (before === undefined) delete today[id]; else today[id] = before; cur = id; entry(true); draw() } })
+  }
+  $('#entry').onsubmit = e => { e.preventDefault(); const n = parseFloat($('#v').value.replace(',', '.')), v = Math.round((unit === 'in' ? n * 2.54 : n) * 100) / 100, l = last(cur)
+    if (!(v >= 10 && v <= 250)) { $('#odd').textContent = `Write a length such as ${one(l || 84.5)}`; $('#v').focus(); return }
+    if (l && Math.abs(v - l) > 6 && !sure) { sure = true; $('#odd').textContent = `That is ${one(Math.abs(v - l))} ${unit} ${v > l ? 'more' : 'less'} than last time. Is the tape straight?`; $('#sv').textContent = 'Yes, save it'; return }
+    save(v) }
+  const pick = e => { const q = e.target.closest('[data-p]'); if (q) { cur = q.dataset.p; entry(true); draw() } }
+  $('#man').onclick = $('#left').onclick = $('#right').onclick = pick
+  $('#cmp').addEventListener('ui:change', e => { cmp = e.detail.value; draw() })
+  document.addEventListener('ui:state', seed); seed()
+}
+</script>
+</body>
+</html>

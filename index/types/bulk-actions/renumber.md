@@ -3,7 +3,7 @@
 
 Give the first number and an order, and see the old number beside the new one before it happens.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drafts, parts, dives or pages whose numbers have gaps or stand twice.
@@ -82,3 +82,4 @@ The form first, then a row per invoice: new number at the right, "was INV-2234" 
 - [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Shift the times of many records](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/shift-the-times.md): Say how much earlier or later, or give the real time of one record, and all move by the same amount.

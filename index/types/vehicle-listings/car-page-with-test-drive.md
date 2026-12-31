@@ -3,7 +3,7 @@
 
 Pictures of one car, and beside them the price and the free times to drive it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page behind every card: one used car, one yard, a visit within days.

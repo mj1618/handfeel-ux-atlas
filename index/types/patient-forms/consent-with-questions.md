@@ -3,7 +3,7 @@
 
 One idea per page, then a question. What was not clear goes to the doctor.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research studies, operations and decisions with serious risks

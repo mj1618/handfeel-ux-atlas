@@ -3,7 +3,7 @@
 
 Search the catalogue, see which branch has it now and reserve it. Your loans stand beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public, school and company libraries, and tool or toy libraries with several branches

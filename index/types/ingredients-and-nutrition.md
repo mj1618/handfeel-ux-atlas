@@ -4,7 +4,7 @@
 See what is in a product, where it comes from and whether it is good for you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: nutrition facts, nutrition label, nutrition table, nutrient table, nutrition information, nutrition facts block, traffic light label, health score, product health score, ingredients list, materials section, materials and ingredients, sourcing, supply chain map, what it is made of, allergens, composition.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: nutrition facts, nutrition label, nutrition table, nutrient table, nutrition information, nutrition facts block, traffic light label, health score, product health score, ingredients list, materials section, materials and ingredients, sourcing, supply chain map, what it is made of, allergens, composition, ingredient checker, ingredients scanner, ingredient scanner, cosmetic checker, food scanner, allergy checker, allergen scanner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell food and need the figures the law asks for: **Nutrition facts table** (`nutrition-facts-table`). It is complete, everybody knows it, and it can be compared with any pack.
 - If people choose between similar foods in a hurry: **Traffic light label** (`traffic-light-label`). High, medium and low are understood without knowing what 9.6 g means.
 - If people ask what is in it and why, or have an allergy: **Ingredient list with reasons** (`ingredient-list-with-reasons`). Allergens come first, and each ingredient says what it is there for. It works for creams and fabrics too.
+- If people avoid something and stand in front of many products: **Ingredient check for what you avoid** (`check-for-what-you-avoid`). They say it once. Each list then gets yes, no or not sure, with the words that decided it.
 - If you want to help people pick the better product: **Health score with reasons** (`health-score-with-reasons`). One letter, the reasons for it, and what scores better.
 - If packs hold more than one meal, or people count what they eat: **Nutrition that changes with the portion** (`nutrition-by-portion`). The figures are for what is eaten, not for a serving nobody keeps to.
 - If where it comes from is a reason to buy: **Ingredient origin map** (`ingredient-origin-map`). Places on a map can be checked. “Local” cannot.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Nutrition facts table | How much of everything | Energy per serving | Slow: a table | The figures on the pack | No |
 | Ingredient list with reasons | What is in it and why | What it contains for allergies | A minute | Recipe with percentages | Yes: creams, fabrics, cleaners |
 | Traffic light label | Is it high in something | Red, amber and green | Seconds | Five figures per 100 g | No |
+| Ingredient check for what you avoid | Can I have this | Yes, no or not sure | Seconds | Any list, and word lists | Yes: creams, cleaners, make-up |
 | Health score with reasons | Is it a good choice | One large letter | Seconds, more on demand | Figures for the whole range | With another scale |
 | Nutrition that changes with the portion | What do I eat | The portion on the picture | Seconds, after one drag | Figures per 100 g | No |
 | Ingredient origin map | Where is it from | Share from one country | A minute | A place per ingredient | Yes: clothes, wood, coffee |
@@ -46,22 +48,27 @@ Every ingredient with its share, what it is there for and where it comes from. B
 Five tiles for energy, fat, sugar and salt, in red, amber or green, with the word. Best for: Food shops where people compare similar products, on the product page and in small on cards. Avoid when: The law of the country asks for another front label, or the product is oil, cheese or nuts and always red.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/traffic-light-label.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/traffic-light-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/traffic-light-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/traffic-light-label.html)
 
-### 4. Health score with reasons (`health-score-with-reasons`)
+### 4. Ingredient check for what you avoid (`check-for-what-you-avoid`)
+
+Say once what you avoid, then scan or paste any list and get yes, no or not sure, with the reason. Best for: Allergies, diets and skin care: shopping apps, food shops with many brands, recipe apps. Avoid when: You sell a few products of your own. Say plainly on each page what it contains.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/check-for-what-you-avoid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/check-for-what-you-avoid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/check-for-what-you-avoid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/check-for-what-you-avoid.html)
+
+### 5. Health score with reasons (`health-score-with-reasons`)
 
 One letter from A to E, what counts for and against it, and products that score better. Best for: Shops and apps with hundreds of similar foods and complete figures for all of them. Avoid when: You cannot defend the method in public, or your own brands get special treatment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/health-score-with-reasons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/health-score-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/health-score-with-reasons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/health-score-with-reasons.html)
 
-### 5. Nutrition that changes with the portion (`nutrition-by-portion`)
+### 6. Nutrition that changes with the portion (`nutrition-by-portion`)
 
 Drag the line across the tray to your portion, and every figure follows. Best for: Packs for more than one meal, bakery, snacks, recipes, meal plans and food diaries. Avoid when: One pack is one portion: a bar, a yoghurt, a can.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/nutrition-by-portion.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/nutrition-by-portion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/nutrition-by-portion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/nutrition-by-portion.html)
 
-### 6. Ingredient origin map (`ingredient-origin-map`)
+### 7. Ingredient origin map (`ingredient-origin-map`)
 
 A map with a pin for each ingredient, beside a list with shares and places. Best for: Food, coffee, chocolate, clothes and furniture sold with their origin. Avoid when: You know only the country of the factory, or most ingredients come from changing places.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-origin-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/ingredient-origin-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/ingredient-origin-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/ingredient-origin-map.html)
 
-### 7. Exploded view of the parts (`exploded-view-of-the-parts`)
+### 8. Exploded view of the parts (`exploded-view-of-the-parts`)
 
 The product taken apart into floating layers. Press one to read what it is made of. Best for: Shoes, mattresses, jackets, devices, packaging and layered food. Avoid when: The product is mixed, not built: a soup, a cream, a plain T-shirt.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/exploded-view-of-the-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/exploded-view-of-the-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/previews/exploded-view-of-the-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/ingredients-and-nutrition/exploded-view-of-the-parts.html)
@@ -76,9 +83,11 @@ The product taken apart into floating layers. Press one to read what it is made 
 - “Natural” and “clean” instead of what is in it.
 - Naming the country of the factory as the origin of the ingredients.
 - Hiding the full list as printed on the pack behind the friendly version.
+- Saying yes when a word could not be read or can mean two things. That is a not sure.
+- Marking cocoa butter as milk and buckwheat as wheat. People stop believing the check.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Recipe pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ingredients-and-nutrition. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.json

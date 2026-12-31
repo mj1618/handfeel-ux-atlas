@@ -4,7 +4,7 @@
   "section": "people-hr",
   "usefulness": 26,
   "job": "Set which jobs there are and what each is paid, and share out raises within the budget.",
-  "summary": "Departments and job titles, bands by level, salary parts, a review grid with live budget, and a merit matrix.",
+  "summary": "Departments and job titles, bands by level, salary parts, a review grid, a merit matrix, and one person’s pay history.",
   "aka": [
     "departments",
     "job titles",
@@ -28,7 +28,14 @@
     "merit matrix",
     "salary increase matrix",
     "raise planning",
-    "compa-ratio"
+    "compa-ratio",
+    "employment timeline",
+    "job history",
+    "pay history",
+    "salary history",
+    "compensation history",
+    "employment history",
+    "career history"
   ],
   "tags": [
     "hr",
@@ -39,7 +46,9 @@
     "levels",
     "departments",
     "budget",
-    "payroll"
+    "payroll",
+    "history",
+    "timeline"
   ],
   "decide": [
     {
@@ -66,6 +75,11 @@
       "if": "Payroll must know what a salary is made of",
       "use": "salary-structure",
       "because": "Each part says how it is worked out, and one example salary proves it."
+    },
+    {
+      "if": "You talk with one person about pay, or ask when the last raise was",
+      "use": "pay-and-jobs-over-time",
+      "because": "Each job, raise and move stands on one line, with its date and reason."
     }
   ],
   "compare": {
@@ -111,6 +125,13 @@
         "Parts and their rules",
         "What each part comes to",
         "Works, long"
+      ],
+      "pay-and-jobs-over-time": [
+        "HR, the manager, the person",
+        "Before a talk about pay",
+        "One entry: date, pay, reason",
+        "When the last raise was",
+        "Good: line above, list below"
       ]
     }
   },
@@ -134,7 +155,8 @@
     "Judging a raise only by rating. Somebody below the band may need more than somebody at its top.",
     "Parts of a salary that add up to more than the salary.",
     "Salaries on a screen that is shared in a meeting. Offer to hide the names.",
-    "Old figures shown as final. Say from which day they count."
+    "Old figures shown as final. Say from which day they count.",
+    "A new salary that overwrites the old one. Keep each change with its day, reason and who agreed."
   ],
   "usedIn": [],
   "goesWith": [
@@ -214,6 +236,30 @@
       "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
       "publisher": "Australian Taxation Office",
       "howUsed": "The 12% that a company pays into the retirement fund, used in the salary structure.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Employee lifecycle management",
+      "url": "https://docs.frappe.io/hr/employee-lifecycle-management",
+      "publisher": "Frappe HR",
+      "howUsed": "Promotions and transfers are records with a date that change role, team and pay. Basis for the kinds of change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Viewing Compensation History",
+      "url": "https://docs.oracle.com/cd/G33000_01/hcm92pbr52/eng/hcm/hhps/ViewingCompensationHistory-3e3da2.html",
+      "publisher": "Oracle PeopleSoft",
+      "howUsed": "Starting pay and every raise with action, reason and percent, and the months since the last one. It leaves out job moves; we show both.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Viewing Job History",
+      "url": "https://docs.oracle.com/cd/G20540_01/hcm92pbr51/eng/hcm/hpad/ViewingJobHistory-3e3308.html",
+      "publisher": "Oracle PeopleSoft",
+      "howUsed": "One row for each day something changed, with action and reason.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -712,6 +758,108 @@
         "band-changed"
       ],
       "height": 780,
+      "width": "container",
+      "apps": [
+        "hr"
+      ]
+    },
+    {
+      "id": "pay-and-jobs-over-time",
+      "name": "Job and pay history",
+      "usefulness": 27,
+      "idea": "One person’s pay as a line of steps, and below it each job, raise and move with date and reason.",
+      "bestFor": "The employee record in any HR app, and the minutes before a talk about pay.",
+      "avoidWhen": "You compare people with each other. Use the bands or the pay review grid.",
+      "tradeoffs": {
+        "gains": [
+          "Months since the last raise stand on top",
+          "A jump in pay is explained right there",
+          "Planned changes stand on the same line"
+        ],
+        "costs": [
+          "Only as good as the reasons people typed",
+          "Sensitive: needs rights for each viewer"
+        ]
+      },
+      "seenIn": [
+        "Frappe HR",
+        "Oracle PeopleSoft"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name, with Add a change",
+          "Three facts: last raise (months ago, date, percent), pay a year with the band, time in this job and in the company",
+          "Line of steps: years across, pay up, a filled dot for a new job, an open one for a raise, job titles above, a dotted line at today",
+          "What changed, with All, Pay, Jobs and moves",
+          "List, newest first: date, what, reason and who agreed, new pay with the difference"
+        ],
+        "flow": [
+          "Read how long ago the last raise was",
+          "Press a dot: its entry below is marked and scrolled to",
+          "Point at an entry: its dot is marked",
+          "Show only pay, or only jobs and moves",
+          "Add a change: kind, new value, day, reason"
+        ],
+        "behaviour": [
+          "A step stands exactly at its day; between two changes the line is level",
+          "A day in the future is drawn dashed and has the badge Planned",
+          "Pay is for a full week, so fewer hours do not look like a cut",
+          "Percent is worked out against the entry before",
+          "A dot that the filter hides switches the filter back to All",
+          "A reason is required",
+          "Without the right to see pay, line, amounts and raises are gone; jobs and moves stay",
+          "The person sees a planned change only from its day"
+        ],
+        "states": [
+          "Default: ten entries since 2020",
+          "One chosen",
+          "Raise planned",
+          "Just started: one entry, no raise yet",
+          "Pay hidden"
+        ],
+        "keyboard": [
+          "Tab: Add a change, the filter",
+          "Left and Right: between the three filters",
+          "The line needs no keys: the list holds everything it shows"
+        ],
+        "phone": "The three facts stand below each other, the line keeps every second year, amounts stay at the right of each entry.",
+        "a11y": [
+          "The line is hidden from screen readers, as the list says the same",
+          "Planned is a word, not only a dashed line",
+          "Dates are time elements"
+        ],
+        "copy": [
+          "“14 months ago”, with the date below",
+          "“Outside the review: he had an offer from another company”",
+          "“+$6,400, +7.8%”: always both"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; list first when the line is not needed"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The list with the three facts, for the talk"
+        }
+      ],
+      "alternatives": [
+        "salary-bands-by-level",
+        "performance-reviews/new-role-and-pay",
+        "pay-review-grid"
+      ],
+      "states": [
+        "default",
+        "one-chosen",
+        "raise-planned",
+        "just-started",
+        "pay-hidden"
+      ],
+      "height": 900,
       "width": "container",
       "apps": [
         "hr"

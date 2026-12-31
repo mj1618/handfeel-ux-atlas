@@ -3,7 +3,7 @@
 
 A link opens a wrapped present. Unwrap it, choose colour and size, or swap it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with real things that are given to people far away, and presents from companies.
@@ -83,3 +83,4 @@ One column: picture, words, then the choices. For swapping and the address the p
 - [Gift an experience](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/experience-voucher.md): Choose a dinner or a class instead of an amount; the receiver picks the date.
 - [Email, print or post a gift card](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/email-print-or-post.md): First choose how it arrives; each way shows its cost and whether it comes in time.
 - [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md): Let others buy from a list without doubles.
+- Alternative to [Group card with a collection](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/card-signed-by-everybody.md): Everybody signs one card by link and may chip in. On the day the receiver chooses the present.

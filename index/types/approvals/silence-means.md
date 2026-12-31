@@ -3,7 +3,7 @@
 
 The question says what happens, and when, if nobody answers in time.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording.
@@ -96,7 +96,7 @@ Box first, then the line with three points going down the page, then the cards b
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
-- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
+- Alternative to [Proposal from draft to decision (RFC)](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/proposal-from-draft-to-decision.md): A numbered draft is discussed and changed in the open. Then one person decides and writes why.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "Company vehicles and fuel",
   "section": "projects",
   "job": "Know where each company vehicle is, who drives it, what it uses and what it needs next.",
-  "summary": "Vehicle page, fuel log, fuel consumption chart, service and renewal reminders, and a fuel entry form.",
+  "summary": "Vehicle page, fuel log, fuel chart, service and renewal reminders, a fuel entry form, and drivers with their papers.",
   "usefulness": 26,
   "aka": [
     "fleet management",
@@ -23,14 +23,23 @@
     "registration renewal",
     "vehicle log",
     "odometer",
-    "van list"
+    "van list",
+    "drivers list",
+    "driver management",
+    "driver licence expiry",
+    "driver license tracking",
+    "driver compliance",
+    "driver qualification file",
+    "medical certificate expiry"
   ],
   "tags": [
     "vehicles",
     "fuel",
     "maintenance",
     "drivers",
-    "reminders"
+    "reminders",
+    "licence",
+    "compliance"
   ],
   "decide": [
     {
@@ -62,6 +71,11 @@
       "if": "Office and drivers both use it",
       "use": "fuel-log",
       "because": "Pair it with the fuel entry form: drivers type, the office checks only what is odd."
+    },
+    {
+      "if": "You must know who may drive today, and whose licence runs out",
+      "use": "drivers-and-papers",
+      "because": "One row per person; whoever may not drive stands on top, with the vehicle that needs somebody."
     }
   ],
   "compare": {
@@ -113,6 +127,14 @@
         "Save a fill",
         "Made for it",
         "Low"
+      ],
+      "drivers-and-papers": [
+        "Who may drive today?",
+        "Office",
+        "All drivers",
+        "Give the vehicle to somebody else",
+        "Good, rows become blocks",
+        "Low: a list and one form"
       ]
     }
   },
@@ -132,7 +154,8 @@
     "A service “at 120,000 km” without a date. Nobody knows when that is: work it out from what the vehicle drives.",
     "An old position shown as if it were now. Always say when it was last heard from.",
     "Following a driver after work. Agree what is recorded, and show drivers what is seen.",
-    "Six fields at the pump. Kilometres, litres and money are enough, the rest is known."
+    "Six fields at the pump. Kilometres, litres and money are enough, the rest is known.",
+    "A licence that is written down once and never looked at again. Keep the end date, and who saw the paper when."
   ],
   "usedIn": [
     "equipment-service-plans",
@@ -144,7 +167,8 @@
     "expense-logs",
     "asset-registers",
     "inspections",
-    "company-cards"
+    "company-cards",
+    "people-directories"
   ],
   "sources": [
     {
@@ -200,6 +224,22 @@
       "url": "https://www.traccar.org/forums/topic/fuel-consumption/",
       "publisher": "Traccar",
       "howUsed": "People ask where to see fuel use beside the position of a vehicle.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Contact Renewal Reminders",
+      "url": "https://help.fleetio.com/en_US/contact-renewal-reminders",
+      "publisher": "Fleetio",
+      "howUsed": "Licences and certificates of a person as reminders, due soon or overdue, closed by a new date. The person is not told by itself; we offer Remind.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Driver Licence Check",
+      "url": "https://www.webfleet.com/en_ie/webfleet/products/driver-licence-check",
+      "publisher": "Webfleet",
+      "howUsed": "One overview of how long licences are valid, when they were last checked, and coloured warnings before they run out.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -692,6 +732,110 @@
       ],
       "height": 620,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "drivers-and-papers",
+      "name": "Drivers and their papers",
+      "usefulness": 21,
+      "idea": "A row per driver: what they may drive, and when licence and health check end. Not allowed today is on top.",
+      "bestFor": "Whoever hands out vehicles in the morning: trades, deliveries, care, school buses.",
+      "avoidWhen": "Everybody drives their own car, or there are two drivers. A date in the calendar is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Says before the start who may not drive",
+          "The vehicle gets another driver in the same place",
+          "Reminds people 30 days ahead"
+        ],
+        "costs": [
+          "Somebody has to look at the real paper",
+          "Health data: keep only the date"
+        ]
+      },
+      "seenIn": [
+        "Fleetio",
+        "Webfleet"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "One sentence: who is not allowed out, and which vehicle needs a driver",
+          "All drivers, Papers to renew",
+          "Group Not allowed out today, with the reason",
+          "Group May drive",
+          "Row: name with what they may drive, vehicle today or Free, licence until, health check until, buttons"
+        ],
+        "flow": [
+          "Read the sentence on top",
+          "Press Give Van 7 to…: only people who are free and may drive it are offered",
+          "Remind: the person gets a text and sends a photo of the new paper",
+          "New date: choose the paper, type the end date, tick that you have seen it",
+          "The person moves to May drive by themselves"
+        ],
+        "behaviour": [
+          "A paper that has run out or is missing means not allowed, whatever else is right",
+          "Red when over, amber within 30 days, otherwise black",
+          "May drive is sorted by the paper that ends first",
+          "Buttons only where something is to do",
+          "An end date in the past is not taken",
+          "Remind works once a day",
+          "The health check shows only its date, never the result",
+          "Undo for ten seconds after each change"
+        ],
+        "states": [
+          "Default: one not allowed, two soon",
+          "Papers to renew",
+          "Nobody free: the vehicle can stay in the yard",
+          "New driver without papers",
+          "All in order",
+          "Empty"
+        ],
+        "keyboard": [
+          "Tab: from button to button",
+          "Enter on Give: opens the names, Up and Down choose",
+          "Escape: closes"
+        ],
+        "phone": "Each driver is a block: name and vehicle on top, both dates below, buttons in full width.",
+        "a11y": [
+          "Dates in colour also say “4 days ago” or “in 14 days”",
+          "Buttons carry the name of the driver",
+          "The focus stays on the same driver after a change"
+        ],
+        "copy": [
+          "“Not allowed out today”, not “non-compliant”",
+          "“Van 7, no driver”",
+          "“I have seen the paper itself”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Blocks with the same buttons, for the yard in the morning"
+        },
+        {
+          "formFactor": "sms",
+          "ref": "",
+          "how": "“Your licence runs out on 22 January. Reply with a photo of the new one”"
+        }
+      ],
+      "alternatives": [
+        "service-and-renewal-reminders",
+        "hr-screen/hr-deadline-list",
+        "vehicle-page"
+      ],
+      "states": [
+        "default",
+        "to-renew",
+        "nobody-free",
+        "new-driver",
+        "all-in-order",
+        "empty"
+      ],
+      "height": 760,
+      "width": "full",
       "apps": [
         "any"
       ]

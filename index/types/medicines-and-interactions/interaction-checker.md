@@ -3,7 +3,7 @@
 
 List everything you take. Every pair that clashes shows with a level and what to do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with several medicines, pharmacists at the counter, health sites.

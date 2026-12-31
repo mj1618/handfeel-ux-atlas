@@ -3,7 +3,7 @@
 
 See what is deleted and what stays, confirm, then have 30 days to come back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounts people opened by themselves, with personal data in them.
@@ -90,6 +90,7 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Download your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
 - Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
+- Alternative to [Account of someone who died](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-changes/account-of-someone-who-died.md) in Changing, joining and moving accounts: A relative reports the death once, adds papers, says what should happen, and follows it with one named person.
 
 ## Tested by agents, not by people
 

@@ -210,11 +210,11 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Link to a file or folder `file-link-shortcut` | element | 22 | built | `file-managers` | 1 of 1 | An entry that points elsewhere, with a way to its target and a sign when broken |
 | Formula error help `formula-check` | component | 22 | mapped |  | 0 of 3 | Says why a formula fails and shows where its values come from |
 | Import match and overlay rules `import-overlay-rules` | screen | 22 | mapped |  | 0 of 2 | How incoming records find their twin, and which fields may replace what is there |
-| Include and exclude tag filter `include-exclude-tag-filter` | component | 22 | mapped |  | 0 of 3 | Each tag can be wanted, unwanted or ignored in one list |
+| Include and exclude tag filter `include-exclude-tag-filter` | component | 22 | reviewed | `table-filters` | 2 of 3 | Each tag can be wanted, unwanted or ignored in one list |
 | Join two tables by a column `join-tables-dialog` | component | 22 | mapped |  | 0 of 6 | Match rows of two tables on a shared column and choose which columns come along |
 | Is it safe for me? `safe-or-not-lookup` | component | 22 | built | `checkers-calculators` | 1 of 5 | Look up a food, plant or product and get safe, limited or avoid, with the reason |
 | Show formulas `show-formulas` | element | 22 | mapped |  | 0 of 0 | Switch a sheet from results to the formulas behind them |
-| Spreadsheet add-in `spreadsheet-add-in` | component | 22 | mapped |  | 0 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
+| Spreadsheet add-in `spreadsheet-add-in` | component | 22 | built | `integrations` | 1 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
 | Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | built | `versions-suggestions` | 1 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
 | Ask for a record to be handed to you `ask-for-record-handover` | flow | 21 | mapped |  | 0 of 2 | You find a case somebody else owns and ask for it with a note; the owner hands it over or says no |
 | Invert selection `invert-selection` | element | 21 | mapped |  | 0 of 0 | Swap what is chosen and what is not |
@@ -222,8 +222,8 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Air, pollen and UV levels `air-and-sun` | component | 20 | mapped |  | 0 of 8 | Today's level in a word and colour, with advice by group and the days ahead |
 | Consolidate ranges `consolidate-ranges` | component | 20 | mapped |  | 0 of 0 | Sum tables of the same shape from several sheets into one |
 | Statistical analysis dialog `data-analysis-dialog` | component | 20 | mapped |  | 0 of 0 | Choose a test, the data and a place, and get a table of results |
-| Picture difference `image-diff` | component | 20 | mapped |  | 0 of 3 | Shows where two versions of a picture differ. Hides near the before and after slider |
-| Links to other workbooks `linked-workbook-links` | component | 20 | mapped |  | 0 of 2 | See which other files feed this sheet, then refresh, change or cut a link |
+| Picture difference `image-diff` | component | 20 | built | `software-testing` | 1 of 4 | Shows where two versions of a picture differ. Hides near the before and after slider |
+| Links to other workbooks `linked-workbook-links` | component | 20 | built | `linked-project-files` | 1 of 3 | See which other files feed this sheet, then refresh, change or cut a link |
 | Record over several lines `multi-line-record` | component | 20 | mapped |  | 1 of 2 | Each record takes two or three lines of a wide table |
 | Table at an earlier time `table-time-travel` | component | 20 | mapped |  | 0 of 3 | See all rows as they were on a chosen day. Hides near versions of one record |
 | Weather of several places `weather-places` | screen | 20 | mapped |  | 0 of 2 | Each saved place with now, high and low |

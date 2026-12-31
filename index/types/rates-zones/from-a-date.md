@@ -3,7 +3,7 @@
 
 Every rate is a line in time: plan the next one now, and old orders keep theirs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Tax, delivery prices, card fees and pay rates that change on a known day.
@@ -89,6 +89,7 @@ The list fills the screen; a press opens the rate with “All rates” to go bac
 - [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
 - Alternative to [Bulk edit branches](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
 - Alternative to [Currency list with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/currency-list.md) in Numbering, currency and unit settings: Each currency with its rate, a daily or fixed one, and what a $100.00 item costs in it.
+- Alternative to [City tax by night, age and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/by-night-age-and-area.md): Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line.
 
 ## Tested by agents, not by people
 

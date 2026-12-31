@@ -3,7 +3,7 @@
 
 Type your number plate and see fixed prices for your own car. Tick jobs and book a day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any garage that repairs all makes and has fixed prices for its usual jobs
@@ -84,6 +84,6 @@ Smaller picture, card in one column, the button under the plate at full width. T
 - [Car dealer website with workshop first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/dealer-workshop-first.md): The next free day for your car is the headline. Pick a day and how you get around meanwhile.
 - [Service area check first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/check-we-cover-you.md) in Websites for local trades: Type your suburb and read yes or no, what coming out costs and the next free times.
 - [Value my home first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/value-my-home-first.md) in Estate agent, new building and rental manager websites: One question, one field: type your address and see a price range from homes sold nearby.
+- Alternative to [Tyre shop website: by plate or by size](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/tyres-by-plate-or-size.md): Type your plate or the numbers on your tyre and compare what fits by grip, noise and price.
 - Alternative to [Car dealer website with value my car first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/value-my-car-first.md): Type your plate and kilometres and see what the dealer pays, or what a swap would cost.
 - Alternative to [Repair quote from photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/repair-quote-from-photos.md): Add three photos of the damage. The garage answers the same day with one or two prices.
-- Alternative to [Dog groomer price by breed](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/grooming-price-by-breed.md) in Garden centre and pet shop websites: Type the breed and see one price, how long it takes, and the next free times.

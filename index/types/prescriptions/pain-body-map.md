@@ -75,3 +75,4 @@ One body at a time, with Front and Back above. The slider stands under the pictu
 
 - [Symptom log with chips and strength](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/symptom-chips.md): Press what you feel, then say how strong; the last seven days stand beside it as dots.
 - [Faces scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/faces-scale.md) in Food, mood and health diaries: Five faces from awful to great with a word below each; press the one that fits.
+- Alternative to [Body measurements on a figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-measurements.md) in Habit and fitness trackers: Press waist, arm or hips on a figure, type what the tape says, and see what changed.

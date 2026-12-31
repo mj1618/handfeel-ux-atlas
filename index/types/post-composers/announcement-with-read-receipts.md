@@ -3,7 +3,7 @@
 
 Only a few can write, everybody reads, and you see who has not read it yet.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff, schools, clubs, tenants: a known group that has to know something.
@@ -91,3 +91,4 @@ The same column. The list of people fills the screen. Readers get a notification
 - [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Post to people nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-to-people-nearby.md): Choose warning, lost, help or give away, then pull a circle on the map to say how far it goes.

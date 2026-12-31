@@ -3,7 +3,7 @@
 
 Two ideas, one question: which first? After about 15 answers the order is there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who find everything important, customers in a survey, and choosing on a phone.
@@ -78,3 +78,4 @@ The cards stand below each other and fill the width, the two buttons below them 
 - [Ranked choice poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md) in Polls and date polls: Press the choices in your order. If your first cannot win, your vote goes to your second.
 - [Team votes decide the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/team-votes-grid.md): Everybody votes alone. The average places each idea, and you only talk about the gaps.
 - Alternative to [T-shirt sizing](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/t-shirt-sizes.md) in Release planning: One story at a time: is it an XS, S, M, L or XL? Each size shows something you built before.
+- Alternative to [Tier list](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/tier-list.md): Drag ideas into a few rows from best to worst. Equals share a row, and the result is a picture.

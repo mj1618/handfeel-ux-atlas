@@ -3,7 +3,7 @@
 
 A table with this product first and three similar ones beside it, line by line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans.

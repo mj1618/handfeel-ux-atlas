@@ -3,7 +3,7 @@
 
 Every ingredient with its share, what it is there for and where it comes from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, skin care, cleaning products and clothes, when people ask what is in it.
@@ -72,5 +72,6 @@ Name and share in one line, then the reason and the place under them.
 
 - [Ingredient origin map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-origin-map.md): A map with a pin for each ingredient, beside a list with shares and places.
 - [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/hide-what-i-cannot-eat.md) in Restaurant menus and dish options: Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
+- Alternative to [Ingredient check for what you avoid](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/check-for-what-you-avoid.md): Say once what you avoid, then scan or paste any list and get yes, no or not sure, with the reason.
 - Alternative to [Health score with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/health-score-with-reasons.md): One letter from A to E, what counts for and against it, and products that score better.
 - Alternative to [Exploded view of the parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/exploded-view-of-the-parts.md): The product taken apart into floating layers. Press one to read what it is made of.

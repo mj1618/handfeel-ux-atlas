@@ -3,7 +3,7 @@
 
 A map with a pin for each ingredient, beside a list with shares and places.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, coffee, chocolate, clothes and furniture sold with their origin.

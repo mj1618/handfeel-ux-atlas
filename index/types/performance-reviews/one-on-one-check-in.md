@@ -3,7 +3,7 @@
 
 A list both can add to. What you do not get to moves to the next talk by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Regular talks between a person and their manager, every one or two weeks. Works without any yearly review too.
@@ -78,3 +78,4 @@ One column, the lists first and the side below them. Finish check-in stands at t
 - [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md): Know what was decided and who does what by when, without listening to the meeting again.
 - [Performance review form](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/performance-review-form.md): Goal by goal: the result, what the employee said, and the manager's rating beside it.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
+- Alternative to [Probation and notice dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/probation-end-dates.md): New people by the last day you can still decide, each with a line from start to end and one button.

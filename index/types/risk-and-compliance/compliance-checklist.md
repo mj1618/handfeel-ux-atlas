@@ -3,7 +3,7 @@
 
 Every rule with pass, fail or needs proof; open one to add the proof or say what is wrong.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Getting ready for an audit, licences, privacy, payment and safety rules in a small or medium company.
@@ -82,3 +82,4 @@ Result, rule and proof stand under each other in one row. The four figures share
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - Alternative to [Go or no-go checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/go-no-go-checklist.md) in Release planning: Every check has an owner and a yes or no. The release button works when all say yes.
 - Alternative to [Audit readiness overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ready-for-the-audit.md): How far each set of rules is met, what falls due before the audit, and who holds the open points.
+- Alternative to [Register of laws and duties](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/laws-that-apply.md): Every law that applies to you: why it does, who looks after it, the proof, and what changes next.

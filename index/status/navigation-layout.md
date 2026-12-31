@@ -243,16 +243,16 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Open another program? `outside-app-prompt` | component | 22 | built | `in-between-pages` | 1 of 3 | The browser asks before a link starts a program |
 | Phone on the computer `phone-on-computer` | screen | 22 | mapped |  | 0 of 2 | Your phone's screen, notices and pages on a computer |
 | Shared home screen for a household `shared-hub` | screen | 22 | reviewed | `dashboards-on-home` | 0 of 0 | Widgets for everybody on a tablet or wall screen |
-| Page that moves one screen at a time `snap-page` | layout | 22 | mapped |  | 0 of 3 | Each scroll goes to the next full screen |
+| Page that moves one screen at a time `snap-page` | layout | 22 | built | `scroll-areas` | 1 of 3 | Each scroll goes to the next full screen |
 | Working year switcher `working-year` | component | 22 | built | `switchers` | 1 of 2 | Shows everything for one school, tax or booking year |
 | Section that moves sideways `sideways-section` (for show) | layout | 21 | mapped |  | 0 of 4 | Scrolling down moves a row to the side for a while |
 | App folder `app-folder` | component | 20 | mapped |  | 0 of 0 | Several apps in one tile that opens |
-| Web browser window `browser-screen` | screen | 20 | mapped |  | 0 of 3 | Pages, tabs, address and menu of a browser |
+| Web browser window `browser-screen` | screen | 20 | built | `standalone-web-apps` | 1 of 4 | Pages, tabs, address and menu of a browser |
 | Page minimap `page-minimap` | component | 20 | mapped |  | 0 of 3 | A small copy of the whole page to find and jump to a place |
 | Radial menu `radial-menu` | component | 20 | reviewed | `slow-time-radial-wheel` | 0 of 6 | Choices in a circle round the finger or pointer, picked by direction |
-| Reset the panel layout `reset-panel-layout` | element | 20 | mapped |  | 0 of 2 | Puts moved, closed or lost panels back in their standard places |
+| Reset the panel layout `reset-panel-layout` | element | 20 | built | `windows-and-panels` | 1 of 3 | Puts moved, closed or lost panels back in their standard places |
 | Spacer `spacer` | element | 20 | built | `dividers` | 1 of 2 | Adds a set empty space between parts |
-| Tab search `tab-search` | component | 20 | mapped |  | 0 of 2 | Finds one open page by name |
+| Tab search `tab-search` | component | 20 | built | `browser-tabs` | 1 of 3 | Finds one open page by name |
 | Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
 | App card in system search `app-card-in-search` | component | 18 | mapped |  | 0 of 2 | Shows a small live part of an app in the phone's own search |
 | Go by code `code-navigation` | component | 18 | mapped |  | 0 of 3 | Experts type a short code to open a screen |

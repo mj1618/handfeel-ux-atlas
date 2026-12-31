@@ -3,7 +3,7 @@
 
 Cars as a grid of pictures and prices. Tick filters at the side and the grid narrows at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dealers and marketplaces with 15 cars or more, where people start with a rough idea.

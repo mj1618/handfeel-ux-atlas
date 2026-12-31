@@ -4,7 +4,7 @@
 Pass open work to the next shift or a new contact person, so that nothing is forgotten.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: shift handover, handover note, shift report, pass-down log, shift log book, manager log, X report, customer handover, account handover, account handoff, sales to delivery handover, book of business transfer, new account manager introduction, pass-down note, read back, accepted with questions, shift log, control room logbook, logbook, reassign work, batch reassign, account handoff checklist, handover template.
+8 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: shift handover, handover note, shift report, pass-down log, shift log book, manager log, X report, customer handover, account handover, account handoff, sales to delivery handover, book of business transfer, new account manager introduction, pass-down note, read back, accepted with questions, shift log, control room logbook, logbook, reassign work, batch reassign, account handoff checklist, handover template, leave handover plan, parental leave cover, sabbatical handover, stand-in plan, return from leave, maternity cover, colleagues' drafts, finish someone's draft, drafts of the team, take over a draft.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If started jobs must go on under another name: **Pass on running jobs** (`pass-on-running-jobs`). Each job gets one person, and nobody gets too much by accident.
 - If an important customer gets a new contact: **Customer handover in steps** (`customer-handover-steps`). Brief, talk and first meeting come in that order, and the customer hears it from the person they know.
 - If many customers change hands, or the old and the new person work side by side for weeks: **Shared handover checklist** (`handover-checklist`). Both see what is their turn, and all dates hang on one day.
+- If somebody is away for months and comes back: **Cover for a long leave** (`cover-for-a-long-leave`). Each part has a stand-in and says whether it comes back afterwards.
+- If a colleague is away and something half written has to go out: **Unfinished drafts of colleagues** (`unfinished-drafts-of-colleagues`). Nobody has to hand it over, and the first writer stays the author.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Accept point by point | A few open points | Point by point, with questions | 5 minutes | No | High: one thing at a time |
 | Customer handover in steps | One customer and their open work | The customer has met them | Two weeks | The brief stays | High: one step at a time |
 | Shared handover checklist | One customer or a whole role | Tasks ticked by both | Weeks | The list stays | Medium: ten tasks at once |
+| Cover for a long leave | All work, for some months | Everybody agrees to one plan | Weeks before, weeks after | A list of what changed | High: before, away, back |
+| Unfinished drafts of colleagues | One half-written text | Nobody hands over, you take | A minute | What you added is marked | High: a list and a text |
 
 ## Options
 
@@ -59,6 +63,16 @@ Brief, talk, meet, switch: the customer changes hands only after all three have 
 Two columns of tasks, one for the old and one for the new contact, dated from the day of the switch. Best for: Handovers that repeat: account managers, projects from sales to delivery, a role that changes hands. Avoid when: It is about one shift, or there are only two or three things to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/handover-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/handover-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/handover-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/handover-checklist.html)
 
+### 7. Cover for a long leave (`cover-for-a-long-leave`)
+
+Say who takes which part while somebody is away for months, how much contact they want, and what comes back. Best for: Parental leave, sabbaticals, long illness: teams where one person holds many parts. Avoid when: A week of holiday. A short handover note does it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/cover-for-a-long-leave.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/cover-for-a-long-leave.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/cover-for-a-long-leave-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/cover-for-a-long-leave.html)
+
+### 8. Unfinished drafts of colleagues (`unfinished-drafts-of-colleagues`)
+
+Find what a colleague left half written, finish it and send it. They stay the author, your name stands beside it. Best for: Customer service, care, schools and clinics, where texts must go out even when the writer is away. Avoid when: Drafts are private thoughts. Then only show that one exists.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/unfinished-drafts-of-colleagues.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/unfinished-drafts-of-colleagues.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/previews/unfinished-drafts-of-colleagues-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/work-handovers/unfinished-drafts-of-colleagues.html)
+
 ## Pitfalls
 
 - "Handed over" shown as "taken over". Until the other person has pressed, it is still yours, and the screen must say so.
@@ -70,9 +84,11 @@ Two columns of tasks, one for the old and one for the new contact, dated from th
 - A customer who learns about the change from an automatic email. The person they know should tell them.
 - Moving the customer but not their quotes, complaints and calendar entries.
 - Changing or deleting what was written in a log. Cross it out and keep the old text.
+- A leave plan that ends on the last day before the leave. Plan the way back in the same place.
+- Finishing a colleague’s text under your own name, or under theirs without telling them.
 
 ## Often used with it
 
-[Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md)
+[Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=work-handovers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.json

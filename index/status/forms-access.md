@@ -219,8 +219,8 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Hide answers from reviewers `hide-answers-from-reviewers` | component | 23 | built | `form-responses` | 1 of 4 | Mark form answers as hidden, pick the roles that may see them, and say if a decision reveals them |
 | Recovery phrase backup `seed-phrase-backup` | flow | 23 | built | `account-recovery` | 1 of 5 | Write down secret words and prove it was done |
 | Administrator approval prompt `admin-elevation-prompt` | component | 22 | built | `setting-changes` | 1 of 4 | Ask an administrator to allow one change to the system |
-| Authenticator code list `authenticator-codes` | screen | 22 | mapped |  | 0 of 3 | Read the changing codes for many accounts |
-| Claim the account of someone who died `claim-account-after-death` | flow | 22 | mapped |  | 0 of 2 | A relative reports a death, proves the tie, and asks for the money or data in the account |
+| Authenticator code list `authenticator-codes` | screen | 22 | built | `password-vaults` | 1 of 3 | Read the changing codes for many accounts |
+| Claim the account of someone who died `claim-account-after-death` | flow | 22 | built | `account-changes` | 1 of 2 | A relative reports a death, proves the tie, and asks for the money or data in the account |
 | Digital identity wallet `digital-identity-wallet` | screen | 22 | built | `identity-checks` | 1 of 3 | Show only what is asked, by code |
 | Set a goal and reminder `goal-reminder-step` | flow | 22 | built | `first-run` | 1 of 3 | Choose how much and when, and be reminded |
 | Handwriting input `handwriting-input` | component | 22 | built | `on-screen-keyboards` | 1 of 2 | Write by hand and get typed text |

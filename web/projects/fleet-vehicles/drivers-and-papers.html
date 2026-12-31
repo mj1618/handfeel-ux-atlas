@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivers and their papers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.late { color: var(--bad); font-weight: 600; } .soon { color: var(--warn); font-weight: 600; } td .ui-btn { white-space: nowrap; } .nm { font-weight: 600; overflow-wrap: anywhere; } .foot { text-align: center; font-size: var(--fs-13); color: var(--text-muted); margin: 24px 0 0; }
+.ui-table td { vertical-align: middle; } .ph { display: none; } .act { display: inline-flex; gap: 8px; justify-content: flex-end; }
+.ui-table__group .why { font-weight: 400; color: var(--text-muted); }
+@media (max-width: 700px) { .ph { display: inline; color: var(--text-muted); } #list td .ui-two--line > * { display: inline; white-space: normal; } #list td .ui-two--line { display: block; } #list td .ui-two--line small::before { content: " "; } }
+@media (max-width: 640px) { #kind { width: 100%; } #kind button { flex: 1; }
+  #list :is(table, tbody) { display: block; } #list thead { display: none; }
+  #list tbody tr:not(.ui-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } #list tr:not(.ui-table__group) td { display: block; height: auto; padding: 0; border: 0; grid-column: 1 / -1; text-align: left; width: auto; } #list tr:not(.ui-table__group) td:first-child { grid-column: 1; } #list tr:not(.ui-table__group) td.to { grid-column: 2; grid-row: 1; text-align: right; } #list td.do .act { width: 100%; padding-top: 6px; } #list td.do .ui-btn { flex: 1; } #list td.do:empty { display: none; } #list tr.ui-table__group { display: block; } #list tr.ui-table__group td { display: block; height: auto; padding: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin:0 auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Drivers</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="kind"><button aria-pressed="true" data-value="all">All drivers</button><button aria-pressed="false" data-value="need">Papers to renew</button></span></div>
+  <div class="ui-tablewrap" id="list"></div>
+  <p class="foot">Classes, health checks and dates are examples, not legal advice.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="give" popover><div class="ui-menu__label" id="g-l"></div><div id="g-i"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="n-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="n-k">Paper</label><span class="ui-select"><select id="n-k"><option value="lic">Driver licence</option><option value="med">Health check</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="n-d">Good until</label><div class="ui-control" data-ui-date id="n-db"><input class="ui-input" id="n-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="n-s"><span class="ui-choice__text"><span>I have seen the paper itself</span><span class="ui-small ui-muted">Your name and today’s date are kept with it</span></span></label><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span id="n-et"></span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, TODAY = '2026-12-28';
+const sd = (iso) => { const d = D.fromIso(iso); return d.getDate() + ' ' + D.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' ? '' : ' ' + iso.slice(0, 4)); }, left = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const CAR = { v2: ['Van 2', 'FLT 118', 'van'], v4: ['Van 4', 'FLT 204', 'van'], v7: ['Van 7', 'FLT 331', 'van'], u1: ['Ute 1', 'FLT 052', 'ute'], u3: ['Ute 3', 'FLT 276', 'ute'] };
+/* name, phone, may drive, licence until, health check until, vehicle today */
+const START = () => [
+  ['Luca Ferraro', '0491 570 156', ['van', 'ute'], '2026-12-24', '2027-08-30', 'v7'], ['Siobhan Keane', '0491 570 157', ['ute'], '2028-05-12', '2027-01-11', 'u1'], ['Ravi Menon', '0491 570 158', ['van', 'ute'], '2029-02-03', '2027-09-14', 'v2'],
+  ['Dana Whitlock', '0491 570 159', ['van', 'ute'], '2027-01-22', '2027-11-02', 'v4'], ['Tomasz Zielinski', '0491 570 160', ['van', 'ute', 'trailer'], '2030-07-19', '2027-06-08', 'u3'], ['Beatriz Lindgren-Okonjo', '0491 570 161', ['van', 'ute'], '2028-10-01', '2027-04-27', ''], ['Hugo Santos', '0491 570 162', ['ute'], '2027-12-05', '2027-10-10', '']
+].map(([name, tel, may, lic, med, car], id) => ({ id, name, tel, may, lic, med, car, asked: '' }));
+const PAPER = { lic: 'licence', med: 'health check' }, NEED = 30; let P, kind = 'all', cur = null;
+const gone = (p) => ['lic', 'med'].filter((k) => !p[k] || left(p[k]) < 0), soon = (p) => ['lic', 'med'].filter((k) => p[k] && left(p[k]) >= 0 && left(p[k]) <= NEED), first = (p) => p.name.split(' ')[0];
+const may = (p) => { const n = p.may.filter((x) => x !== 'trailer').map((x) => x + 's'), s = n.join(' and ') + (p.may.includes('trailer') ? ', with trailer' : ''); return s[0].toUpperCase() + s.slice(1); };
+const why = (p) => gone(p).map((k) => p[k] ? `${PAPER[k]} ran out ${sd(p[k])}` : `no ${PAPER[k]} on file`).join(', ');
+const cell = (p, k) => { const n = p[k] ? left(p[k]) : -1, c = n < 0 ? 'late' : n <= NEED ? 'soon' : ''; return `<span class="ui-two ui-two--wrap ui-two--line"><span><span class="ph">${k === 'lic' ? 'Licence: ' : 'Health check: '}</span><span class="${c}">${p[k] ? sd(p[k]) : 'Missing'}</span></span>${c && p[k] ? `<small>${n < 0 ? `${-n} days ago` : n === 0 ? 'Today' : `in ${n} days`}</small>` : ''}</span>`; };
+const free = (v) => P.filter((p) => !gone(p).length && !p.car && p.may.includes(CAR[v][2]));
+function row(p) { const bad = gone(p).length, need = bad || soon(p).length; return `<tr data-id="${p.id}"><td><span class="ui-two ui-two--wrap"><span class="nm">${esc(p.name)}</span><small>${may(p)}</small></span></td><td class="to">${bad ? (p.car ? `<span class="late">${CAR[p.car][0]}, no driver</span>` : '<span class="ui-muted">None</span>') : p.car ? CAR[p.car][0] : '<span class="ui-muted">Free</span>'}</td><td>${cell(p, 'lic')}</td><td>${cell(p, 'med')}</td><td class="do is-num">${need ? `<span class="act">${bad && p.car ? `<button class="ui-btn ui-btn--primary" data-ui-menu="give" data-ui-align="end" data-give="${p.id}">Give ${CAR[p.car][0]} to…</button>` : `<button class="ui-btn" data-ask="${p.id}" aria-label="Remind ${esc(p.name)}"${p.asked ? ' disabled' : ''}>${p.asked ? 'Reminded today' : 'Remind'}</button>`}<button class="ui-btn" data-new="${p.id}" aria-label="New date for ${esc(p.name)}">New date</button></span>` : ''}</td></tr>`; }
+function draw() {
+  const no = P.filter((p) => gone(p).length), ok = P.filter((p) => !gone(p).length), next = (p) => [p.lic, p.med].sort()[0], sort = (a, b) => next(a) < next(b) ? -1 : 1, stand = no.filter((p) => p.car);
+  $('lead').textContent = !P.length ? '' : no.length ? `${no.length === 1 ? `${no[0].name} is` : `${no.length} people are`} not allowed out today${stand.length ? `, so ${stand.map((p) => CAR[p.car][0]).join(' and ')} needs a driver` : ''}.` : `All ${P.length} are allowed out today.`;
+  const l = kind === 'all' ? ok.sort(sort) : ok.filter((p) => soon(p).length).sort(sort), g = (t, w, a) => a.length ? `<tr class="ui-table__group"><td colspan="5"><b>${t}</b> <span class="why">${w}</span></td></tr>${a.map(row).join('')}` : '';
+  document.querySelector('.ui-toolbar').hidden = !P.length;
+  $('list').innerHTML = !P.length ? `<div class="ui-empty">${ui.art('people')}<h3>No drivers yet</h3><p>Add who drives your vehicles, with the end date of the licence. You are told 30 days before it runs out.</p></div>` : !no.length && !l.length ? `<div class="ui-empty"><h3>Nothing to renew</h3><p>The next paper runs out on ${sd(P.map(next).sort()[0])}.</p></div>` : `<table class="ui-table ui-table--roomy"><thead><tr><th>Driver</th><th>Today</th><th>Licence until</th><th>Health check until</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody>${g('Not allowed out today', no.length === 1 ? why(no[0]) : '', no)}${g('May drive', kind === 'all' ? '' : 'but a paper runs out within 30 days', l)}</tbody></table>`;
+}
+const keep = () => { const w = JSON.stringify(P); return () => { P = JSON.parse(w); draw(); }; }, by = (id) => P.find((p) => p.id === +id);
+const back = (id) => queueMicrotask(() => { (document.querySelector(`tr[data-id="${id}"] button:not([disabled])`) ?? $('h')).focus(); ui.settle($('list')); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.give) { cur = by(b.dataset.give); const v = cur.car, f = free(v); $('g-l').textContent = `${CAR[v][0]}, ${CAR[v][1]}`; $('g-i').innerHTML = f.map((p) => `<button class="ui-menu__item" data-to="${p.id}"><span class="ui-two"><span>${esc(p.name)}</span><small>Free today, papers in order</small></span></button>`).join('') + (f.length ? '' : '<p class="ui-small ui-muted" style="margin:4px 12px 8px">Nobody who may drive it is free today.</p>') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="none"><span>Leave it in the yard</span></button>'; setTimeout(() => $('g-i').querySelector('button').focus(), 40); }
+  if (b.dataset.to) { const u = keep(), v = cur.car, was = cur; cur.car = ''; let t = `${CAR[v][0]} stays in the yard today`; if (b.dataset.to !== 'none') { const p = by(b.dataset.to); p.car = v; t = `${p.name} drives ${CAR[v][0]} today. Both got a message`; } ui.hide($('give')); draw(); back(was.id); ui.toast(t, { action: 'Undo', ms: 10000, onAction: u }); }
+  if (b.dataset.ask) { const p = by(b.dataset.ask), k = (gone(p)[0] ?? soon(p)[0]); p.asked = TODAY; draw(); back(p.id); ui.toast(`${first(p)} got a text: send a photo of the new ${PAPER[k]}`); }
+  if (b.dataset.new) { cur = by(b.dataset.new); $('n-t').textContent = `New paper for ${cur.name}`; $('n-k').value = gone(cur)[0] ?? soon(cur)[0]; $('n-s').checked = false; $('n-e').hidden = true; ui.open('new', b); $('n-db').uiSet(''); }
+});
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('n-db').uiValue, k = $('n-k').value, m = !v ? ['n-d', 'Type the date on the paper'] : v <= TODAY ? ['n-d', 'That date is over. Is it the old paper?'] : !$('n-s').checked ? ['n-s', 'Look at the paper first, not only at a message about it'] : null; $('n-e').hidden = !m; if (m) { $('n-et').textContent = m[1]; return $(m[0]).focus(); }
+  const u = keep(), was = gone(cur).length; cur[k] = v; cur.asked = ''; ui.close('new'); draw(); back(cur.id); ui.toast(`${cur.name}: ${PAPER[k]} until ${sd(v)}${was && !gone(cur).length ? '. Allowed to drive again' : ''}`, { action: 'Undo', ms: 10000, onAction: u }); });
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; P = START(); kind = s === 'to-renew' ? 'need' : 'all'; [...$('kind').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); if (s === 'all-in-order') { P[0].lic = '2031-12-24'; P[1].med = '2028-01-11'; P[3].lic = '2032-01-22'; } if (s === 'new-driver') P.push({ id: 7, name: 'Callum Reid', tel: '', may: ['van'], lic: '', med: '', car: '', asked: '' }); if (s === 'nobody-free') P = P.filter((p) => p.id !== 5); if (s === 'empty') P = []; draw(); });
+</script>
+</body>
+</html>

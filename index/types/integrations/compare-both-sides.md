@@ -3,7 +3,7 @@
 
 Put both systems side by side and see which records are missing or different.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month.
@@ -90,7 +90,7 @@ The two columns stay side by side, because that is the point. Each record takes 
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
 - Alternative to [Link incoming items to your products](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/pair-items-that-arrive.md): Products from another system wait in a list. Link the likely match, make a new one, or skip it.
-- Alternative to [Conflict rule per field](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/rule-per-field.md) in Setting up a sync: For each field choose which system wins, between its two real values.
+- Alternative to [Spreadsheet add-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/work-from-a-spreadsheet.md): Your figures inside people’s own workbook: formulas that refresh, and a side panel to send changes back.
 
 ## Tested by agents, not by people
 

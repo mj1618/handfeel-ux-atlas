@@ -3,7 +3,7 @@
 
 Every job with its price in one list. Choose small, medium or large car, add jobs, book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small garages with fixed prices, and people who compare before they ring
@@ -81,5 +81,6 @@ The three cards stay side by side with the name under the picture. The time colu
 - [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md): Type your number plate and see fixed prices for your own car. Tick jobs and book a day.
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Tyre shop website: by plate or by size](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/tyres-by-plate-or-size.md): Type your plate or the numbers on your tyre and compare what fits by grip, noise and price.
 - Alternative to [Phone and appliance repair website](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/repair-website.md) in Repair bookings: The home page asks what needs fixing: device, brand, model, fault, then the price.
 - Alternative to [Dog groomer price list by size](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-and-pet-shops/grooming-prices-by-size.md) in Garden centre and pet shop websites: All prices in one table under four dogs. Press a price and the next free times appear.

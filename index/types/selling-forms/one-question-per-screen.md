@@ -3,7 +3,7 @@
 
 Six short questions, one at a time, then an overview before it goes up for sale.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sell once a year, small phones, and services for everybody.

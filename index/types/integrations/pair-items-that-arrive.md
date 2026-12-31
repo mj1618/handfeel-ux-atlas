@@ -3,7 +3,7 @@
 
 Products from another system wait in a list. Link the likely match, make a new one, or skip it.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, wholesalers and warehouses whose products also exist in a marketplace, a shop or a supplier’s system.

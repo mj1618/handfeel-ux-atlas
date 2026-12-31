@@ -3,7 +3,7 @@
 
 Four fixed parts: what the patient says, what you find, what you think, the plan.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics where colleagues read each other’s notes, and visits that are billed or audited
@@ -82,4 +82,4 @@ One column. Measurements two in a row. The banner takes three short lines, the f
 - [Live dictation](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
 - Alternative to [Animal patient record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/animal-patient-record.md) in Pet profiles and vet records: The vet’s view: animal and warnings on top, visits below, the owner attached at the side.
 - Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
-- Alternative to [Antenatal record timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/antenatal-record.md) in Prescriptions and treatment: Every visit and scan in order of weeks, what is planned below today, high values in red.
+- Alternative to [Daily care log with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/daily-care-round.md): Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.

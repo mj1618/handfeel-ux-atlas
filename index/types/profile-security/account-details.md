@@ -3,7 +3,7 @@
 
 Each detail is a row with an Edit button; the email changes only after a code.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time.
@@ -90,6 +90,7 @@ Label above the value, Edit at the right with a 44 px target. An open row takes 
 - [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 - Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
+- Alternative to [Account panel over any page](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/account-panel-over-the-page.md): Press your picture: profile, sign-in, team and billing open in a panel over the page you are on.
 
 ## Tested by agents, not by people
 

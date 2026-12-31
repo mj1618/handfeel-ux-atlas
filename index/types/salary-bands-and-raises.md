@@ -4,7 +4,7 @@
 Set which jobs there are and what each is paid, and share out raises within the budget.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: departments, job titles, designations, positions, job levels, job architecture, salary bands, pay bands, pay grades, salary ranges, salary structure, salary components, earnings and deductions, pay review, salary review, compensation review, compensation planning, compensation cycle, merit increase, merit matrix, salary increase matrix, raise planning, compa-ratio.
+6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: departments, job titles, designations, positions, job levels, job architecture, salary bands, pay bands, pay grades, salary ranges, salary structure, salary components, earnings and deductions, pay review, salary review, compensation review, compensation planning, compensation cycle, merit increase, merit matrix, salary increase matrix, raise planning, compa-ratio, employment timeline, job history, pay history, salary history, compensation history, employment history, career history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,11 +14,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If HR wants the same raise for the same situation, before managers start: **Merit matrix** (`merit-matrix`). Sixteen figures decide for everybody, and the cost of each is visible.
 - If you ask who is paid too little for the job, or make new bands: **Salary bands by level** (`salary-bands-by-level`). Bands and people stand on one scale, so whoever is outside is seen, not calculated.
 - If payroll must know what a salary is made of: **Salary structure** (`salary-structure`). Each part says how it is worked out, and one example salary proves it.
+- If you talk with one person about pay, or ask when the last raise was: **Job and pay history** (`pay-and-jobs-over-time`). Each job, raise and move stands on one line, with its date and reason.
 
 ## Compare
 
 | Option | Who uses it | How often | What you change | What you see at once | On a phone |
 |---|---|---|---|---|---|
+| Job and pay history | HR, the manager, the person | Before a talk about pay | One entry: date, pay, reason | When the last raise was | Good: line above, list below |
 | Departments and job titles | HR, office manager | When something changes | Names, levels, leads | Titles and people by department | Good: rows become cards |
 | Pay review grid with live budget | Every manager | Once or twice a year | One raise for each person | What is left of the budget | Good: one card a person |
 | Salary structure | Payroll, HR | Rarely | Parts and their rules | What each part comes to | Works, long |
@@ -27,27 +29,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Departments and job titles (`departments-and-job-titles`)
+### 1. Job and pay history (`pay-and-jobs-over-time`)
+
+One person’s pay as a line of steps, and below it each job, raise and move with date and reason. Best for: The employee record in any HR app, and the minutes before a talk about pay. Avoid when: You compare people with each other. Use the bands or the pay review grid.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-and-jobs-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-and-jobs-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/pay-and-jobs-over-time.html)
+
+### 2. Departments and job titles (`departments-and-job-titles`)
 
 One list: each department with its lead, and under it the job titles with level, pay and people. Best for: Every HR, payroll or hiring app. The first thing to set up, and rarely changed later. Avoid when: You want to see who reports to whom. Then use an org chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/departments-and-job-titles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/departments-and-job-titles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/departments-and-job-titles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/departments-and-job-titles.html)
 
-### 2. Pay review grid with live budget (`pay-review-grid`)
+### 3. Pay review grid with live budget (`pay-review-grid`)
 
 A row for each person: type the raise in percent or dollars and see what is left of the budget. Best for: Managers with 3 to 30 people, once or twice a year. Avoid when: Everybody gets the same percentage. Then one figure is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-review-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-review-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-review-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/pay-review-grid.html)
 
-### 3. Salary structure (`salary-structure`)
+### 4. Salary structure (`salary-structure`)
 
 A list of the parts of a salary and how each is worked out, tried on one example salary. Best for: Payroll set-up, and countries where a salary has allowances and contributions. Avoid when: Salaries are one figure with nothing beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-structure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-structure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-structure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/salary-structure.html)
 
-### 4. Merit matrix (`merit-matrix`)
+### 5. Merit matrix (`merit-matrix`)
 
 A table of rating against place in the pay band: one raise in each cell, with its cost. Best for: HR and finance, from about 30 people, before managers fill in their grids. Avoid when: Fewer than about 15 people. Most cells stay empty, so decide by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/merit-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/merit-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/merit-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/merit-matrix.html)
 
-### 5. Salary bands by level (`salary-bands-by-level`)
+### 6. Salary bands by level (`salary-bands-by-level`)
 
 A bar for each job level from lowest to highest pay, with a dot for every person. Best for: Checking fair pay, making or moving bands, and the talk with the owner about what it costs. Avoid when: You only need to look up one band. A line of text on the job title does that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-bands-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-bands-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-bands-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/salary-bands-by-level.html)
@@ -64,6 +71,7 @@ A bar for each job level from lowest to highest pay, with a dot for every person
 - Parts of a salary that add up to more than the salary.
 - Salaries on a screen that is shared in a meeting. Offer to hide the names.
 - Old figures shown as final. Say from which day they count.
+- A new salary that overwrites the old one. Keep each change with its day, reason and who agreed.
 
 ## Often used with it
 

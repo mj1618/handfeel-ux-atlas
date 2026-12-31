@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things without an owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+.page { max-width: 1136px; width: 100%; margin-inline: auto; }
+.tb { table-layout: fixed; } .tb .c-used { width: 236px; } .tb .c-who { width: 256px; } .tb .c-act { width: 176px; } .tb td { height: 64px; } .tb td.c-act { text-align: right; padding-right: 0; }
+.tb .ui-two > span:first-child { font-weight: var(--fw-medium); } .tb .c-used .ui-two > span:first-child, .tb .c-who .ui-two > span:first-child { font-weight: var(--fw-regular); }
+.tb small.bad { color: var(--bad); } .tb small.warn { color: var(--warn); } .acts { display: inline-flex; gap: 4px; justify-content: flex-end; } .lab { display: none; }
+.tb thead th { height: 44px; }
+@media (min-width: 720px) { .list { position: relative; } .list #bulk { position: absolute; inset: 0 0 auto; z-index: 2; margin: 0; min-height: 40px; } }
+.pairs { border-top: 1px solid var(--line); margin-top: 12px; } .pairs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); } .pairs li span:last-child { color: var(--text-muted); }
+.them { max-width: 600px; margin-inline: auto; width: 100%; padding-top: 56px; display: grid; gap: 24px; } .them h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; outline: 0; } .them .acts { gap: 8px; justify-content: flex-start; flex-wrap: wrap; }
+@container ui-table (max-width: 860px) { .tb .c-used { width: 150px; } .tb .c-who { width: 200px; } .tb .c-act { width: 170px; } }
+@container ui-table (max-width: 640px) {
+  .tb tbody tr:not([hidden]) { display: grid !important; grid-template-columns: 32px minmax(0, 1fr) !important; gap: 4px 8px !important; padding: 14px 0 !important; } .tb tbody td[data-m] { width: auto !important; height: auto; padding: 0 !important; text-align: left; grid-column: 2 !important; grid-row: auto !important; } .tb tbody td[data-m="check"] { grid-column: 1 !important; grid-row: 1 !important; } .tb tbody td[data-m="title"] { grid-row: 1 !important; }
+  .tb tbody .ui-two { display: grid !important; } .lab { display: inline; } .acts { display: flex; margin-top: 6px; } .acts .ui-btn { min-height: 44px; } .acts .ui-btn:first-child { flex: 1; }
+}
+@media (max-width: 640px) { .cnt { display: none; } #seg { width: 100%; } #seg button { flex: 1 1 auto; min-height: 40px; padding-inline: 6px; } .ui-pagehead__actions:has(#askall:not([hidden])) { flex: 1 1 100%; grid-column: 1 / -1; order: 5; } #askall { width: 100%; } .them { padding-top: 16px; } .them .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="list">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#m">Members</a></li><li aria-current="page">Without an owner</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:0">Things without an owner</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="askall" data-ui-dialog="d-ask"></button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-toolbar" id="tools"><span class="ui-segment" role="group" aria-label="Show" id="seg"></span></div>
+  <div class="list"><div class="ui-bulk" id="bulk" hidden data-ui-cover><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="b-give">New owner</button><button class="ui-btn ui-btn--sm" id="b-arch">Archive</button></div>
+  <div id="box"></div></div>
+</main>
+<main class="ui-page" id="them" hidden></main>
+
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-ask" aria-labelledby="a-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Each gets one email with Take over and No, thanks. They are reminded every week, four times at most.</p><ul class="pairs" id="pairs"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send" id="a-go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-give" aria-labelledby="g-t"><form id="gf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="who">New owner</label><span class="ui-select"><select id="who" autofocus></select></span></div><fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend>How</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="ask" checked><span class="ui-choice__text"><span>Ask first</span><span class="ui-small ui-muted">It changes hands when they say yes</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="now"><span class="ui-choice__text"><span>Hand over now</span><span class="ui-small ui-muted">They get an email with the list</span></span></label></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="g-go"></button></div></form></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. Isobel Tan is signed in. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const TEAM = ['Alexandra Konstantinopoulos-Whitfield', 'Amira Haddad', 'Ben Carter', 'Chloe Nguyen', 'Daniel Kim', 'Dylan Foster', 'Elena Petrova', 'Fatima Siddiqui', 'Grace Whitlock', 'Hannah Brooks', 'Jack Sullivan', 'Luca Moretti', 'Marcus Webb', 'Mei Nakamura', 'Noah Lindqvist', 'Priya Raghunathan'];
+/* Order: what is broken, what will break, then the most recently used. "who" is the list of members who use it, the busiest first. */
+const ALL = [
+  { id: 'stock', n: 'Low stock email to buyers', k: 'Automation', was: 'Rosa Delgado', left: -44, used: '13 Dec', risk: ['bad', 'Fails since then: no sign-in'], who: [['Mei Nakamura', 'Opened it 9 times in December'], ['Elena Petrova', 'Opened it twice in December']] },
+  { id: 'screen', n: 'New orders to the warehouse screen', k: 'Automation', was: 'Kieran Shaw', left: -19, used: 'Today, 9:12 am', risk: ['warn', 'Stops on 8 Jan with his sign-in'], who: [['Dylan Foster', 'Changed it on 3 Dec'], ['Ben Carter', 'Looks at it every day']] },
+  { id: 'rota', n: 'Warehouse rota', k: 'Group', size: 8, was: 'Kieran Shaw', left: -19, used: 'Today', who: [['Ben Carter', '14 posts in December'], ['Noah Lindqvist', '9 posts in December'], ['Jack Sullivan', '2 posts in December']] },
+  { id: 'service', n: 'Customer service', k: 'Group', size: 5, was: 'Rosa Delgado', left: -44, used: 'Yesterday', who: [['Alexandra Konstantinopoulos-Whitfield', '31 posts in December'], ['Fatima Siddiqui', '22 posts in December']] },
+  { id: 'prices', n: 'Price list 2027.xlsx', k: 'File', was: 'Rosa Delgado', left: -44, used: '22 Dec', who: [['Grace Whitlock', 'Edited it 6 times in December'], ['Luca Moretti', 'Edited it on 4 Dec']] },
+  { id: 'board', n: 'Weekly sales to the board', k: 'Automation', was: 'Nadia Farouk', left: -148, used: '21 Dec', who: [['Priya Raghunathan', 'Answered it 3 times'], ['Marcus Webb', 'Gets it every week']] },
+  { id: 'returns', n: 'Returns checklist', k: 'File', was: 'Kieran Shaw', left: -19, used: '19 Dec', who: [['Hannah Brooks', 'Opened it 11 times in December'], ['Fatima Siddiqui', 'Opened it 4 times in December']] },
+  { id: 'rates', n: 'Courier rates, old.pdf', k: 'File', was: 'Nadia Farouk', left: -148, used: '3 Mar', who: [] },
+  { id: 'fair', n: 'Summer fair 2025', k: 'Group', size: 6, was: 'Nadia Farouk', left: -148, used: '11 Sep 2025', who: [] }];
+const KIND = { all: 'All', Group: 'Groups', Automation: 'Automations', File: 'Files' };
+let L, show, cur, chosen, seen;
+const get = (id) => L.find((t) => t.id === id), first = (n) => n.split(' ')[0], things = (n) => `${n} ${n === 1 ? 'thing' : 'things'}`, next = (t) => t.who.find(([n]) => !(t.no ?? []).includes(n));
+const open = () => L.filter((t) => !t.asked && next(t)), last = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+
+function row(t) {
+  const n = next(t), no = t.no?.at(-1), name = esc(t.n);
+  const who = t.asked ? `<span>Asked ${esc(t.asked)}</span><small>Waiting since today, asks until ${day(28)}</small>` : no ? `<span>${esc(first(no))} said no</span><small>${n ? `Next: ${esc(n[0])}` : 'Nobody else uses it'}</small>` : n ? `<span>${esc(n[0])}</span><small>${n[1]}</small>` : '<span class="ui-muted">Nobody</span><small>Not opened by anybody since</small>';
+  const act = t.asked ? `<button class="ui-btn ui-btn--sm" data-a="back" aria-label="Withdraw the question about ${name}">Withdraw</button>` : n ? `<button class="ui-btn ui-btn--sm" data-a="ask" aria-label="Ask ${esc(n[0])} to take over ${name}">Ask ${esc(first(n[0]))}</button>` : `<button class="ui-btn ui-btn--sm" data-a="arch" aria-label="Archive ${name}">Archive</button>`;
+  return `<tr data-id="${t.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${name}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${name}</span><small>${t.k}${t.size ? ` of ${t.size}` : ''}, ${esc(t.was)} left on ${day(t.left)}</small></span></td>
+<td class="c-used" data-m="meta"><span class="ui-two ui-two--wrap"><span><span class="lab">Last used: </span>${t.used}</span>${t.risk ? `<small class="${t.risk[0]}">${t.risk[1]}</small>` : ''}</span></td><td class="c-who" data-m="status"><span class="ui-two ui-two--wrap">${who}</span></td><td class="c-act" data-m="end"><span class="acts">${act}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${name}">${ui.icon('more')}</button></span></td></tr>`;
+}
+function draw(focus) {
+  $('list').hidden = false; $('them').hidden = true; $('bulk').hidden = true;
+  if (show !== 'all' && !L.some((t) => t.k === show)) show = 'all';
+  const o = open(), stop = L.filter((t) => t.risk).length, wait = L.filter((t) => t.asked).length, l = L.filter((t) => show === 'all' || t.k === show);
+  const people = new Set(o.map((t) => next(t)[0])).size;
+  $('askall').hidden = o.length < 2; $('askall').textContent = `Ask ${people} active members`;
+  $('lead').textContent = !L.length ? 'Groups, automations and files whose owner has left show up here.' : `${things(L.length)} ${L.length === 1 ? 'belongs' : 'belong'} to people who have left.${stop ? ` ${stop} ${stop === 1 ? 'fails or stops' : 'fail or stop'} soon.` : ''}${wait ? ` ${wait} ${wait === 1 ? 'waits' : 'wait'} for an answer.` : ''}`;
+  $('tools').hidden = !L.length; $('seg').innerHTML = Object.entries(KIND).map(([k, n]) => { const c = L.filter((t) => k === 'all' || t.k === k).length; return `<button data-value="${k}" aria-pressed="${show === k}"${c ? '' : ' disabled'}>${n}<span class="cnt"> ${c}</span></button>`; }).join('');
+  $('box').innerHTML = l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb" data-ui-select="bulk"><caption class="ui-sr">Things without an owner</caption><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Thing</th><th class="c-used">Last used</th><th class="c-who">Uses it most</th><th class="c-act"><span class="ui-sr">Actions</span></th></tr></thead><tbody>${l.map(row).join('')}</tbody></table></div>` : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Everything has an owner</h3><p>When somebody leaves and something of theirs stays behind, it is listed here the same day.</p></div>';
+  if (focus) (typeof focus === 'string' && document.querySelector(`[data-id="${focus}"] .acts button`) || $('h')).focus();
+}
+/* Every change goes through here: it keeps the state before, for Undo, and puts the focus on the row that is there now. */
+function change(ids, what, fn) {
+  const was = structuredClone(L), l = L.filter((t) => show === 'all' || t.k === show), i = l.findIndex((t) => t.id === ids.at(-1)), after = l.slice(i + 1).concat(l.slice(0, i).reverse()).find((t) => !ids.includes(t.id));
+  fn(); draw(get(ids[0])?.id ?? after?.id ?? true);
+  ui.toast(what, { action: 'Undo', ms: 10000, onAction() { L = was; draw(ids[0]); } });
+}
+const label = (ids) => ids.length === 1 ? get(ids[0]).n : things(ids.length), gone = (ids) => { L = L.filter((t) => !ids.includes(t.id)); };
+const ask = (ids, name) => change(ids, name ? `Asked ${first(name)} about ${label(ids)}` : `Asked ${last(ids.map((id) => first(next(get(id))[0])))}`, () => ids.forEach((id) => { const t = get(id); t.asked = name || next(t)[0]; }));
+const arch = (ids) => { const off = ids.some((id) => get(id).k === 'Automation'); change(ids, `${label(ids)} archived${off ? ', automations are switched off' : ''}`, () => gone(ids)); };
+function give(ids, by) {
+  chosen = ids; const use = [...new Set(ids.flatMap((id) => get(id).who.filter(([n]) => !(get(id).no ?? []).includes(n)).map(([n]) => n)))], o = (n, t = n) => `<option value="${esc(n)}">${esc(t)}</option>`;
+  $('g-t').textContent = `New owner for ${label(ids)}`; $('who').innerHTML = `${use.length ? `<optgroup label="${ids.length === 1 ? 'Use it' : 'Use one of them'}">${use.map((n) => o(n)).join('')}</optgroup>` : ''}<optgroup label="Everybody else">${o('Isobel Tan', 'Isobel Tan (you)')}${TEAM.filter((n) => !use.includes(n)).map((n) => o(n)).join('')}</optgroup>`;
+  document.querySelector('[name=how][value=ask]').checked = true; words(); ui.open('d-give', by);
+}
+function words() { const n = $('who').value, me = n === 'Isobel Tan'; document.querySelector('#gf fieldset').hidden = me; $('g-go').textContent = me ? 'Take over myself' : document.querySelector('[name=how]:checked').value === 'ask' ? `Ask ${first(n)}` : `Hand over to ${first(n)}`; }
+$('gf').addEventListener('change', words);
+$('gf').onsubmit = (e) => { e.preventDefault(); const n = $('who').value, now = n === 'Isobel Tan' || document.querySelector('[name=how]:checked').value === 'now', ids = chosen; ui.close('d-give'); setTimeout(() => now ? change(ids, `${label(ids)} ${ids.length === 1 ? 'belongs' : 'belong'} to ${n === 'Isobel Tan' ? 'you' : first(n)} now`, () => gone(ids)) : ask(ids, n)); };
+$('d-ask').addEventListener('ui:open', () => { const o = open(); $('a-t').textContent = `Ask about ${things(o.length)}?`; $('a-go').textContent = `Send ${new Set(o.map((t) => next(t)[0])).size} emails`; $('pairs').innerHTML = o.map((t) => `<li><span>${esc(t.n)}</span><span>${esc(next(t)[0])}</span></li>`).join(''); });
+$('d-ask').addEventListener('close', () => { if ($('d-ask').returnValue === 'send') { const ids = open().map((t) => t.id); change(ids, `${things(ids.length)}: the emails are on their way`, () => ids.forEach((id) => { const t = get(id); t.asked = next(t)[0]; })); } $('d-ask').returnValue = ''; });
+$('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); $('seg').querySelector(`[data-value="${show}"]`).focus(); });
+$('box').addEventListener('click', (e) => { const b = e.target.closest('button'), id = b?.closest('[data-id]')?.dataset.id; if (!id) return; const a = b.dataset.a; cur = id;
+  if (a === 'ask') ask([id]); if (a === 'arch') arch([id]); if (a === 'back') change([id], 'Question withdrawn', () => { delete get(id).asked; }); });
+$('box').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (!b) return; const t = get(b.closest('[data-id]').dataset.id), it = (a, i, n, c = '') => `<button class="ui-menu__item${c}" data-do="${a}">${ui.icon(i)}<span>${n}</span></button>`; cur = t.id;
+  $('more').innerHTML = `<div class="ui-menu__label">${esc(t.n)}</div>${t.asked ? it('see', 'mail', `See what ${esc(first(t.asked))} got`) : ''}${it('give', 'user-plus', t.asked ? 'Ask somebody else' : 'Choose a new owner')}${it('me', 'user', 'Take over myself')}<div class="ui-menu__sep"></div>${it('arch', 'archive', t.k === 'Automation' ? 'Switch off and archive' : 'Archive')}`; }, true);
+$('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do, id = cur; if (!d) return; ui.hide($('more')); if (d === 'give') give([id]); if (d === 'me') change([id], `${get(id).n} belongs to you now`, () => gone([id])); if (d === 'arch') arch([id]); if (d === 'see') { seen = id; them(); } });
+const ticked = () => [...document.querySelectorAll('.tb tbody .ui-check:checked')].map((c) => c.closest('tr').dataset.id);
+$('b-give').onclick = () => give(ticked(), $('b-give')); $('b-arch').onclick = () => arch(ticked());
+
+/* What the asked member sees, from the email or the notification */
+function them(done) {
+  const t = get(seen), what = t?.k === 'Group' ? ['Let people in and out of the group', 'Change its name and who can post'] : t?.k === 'File' ? ['Say who may open or change it', 'Keep it up to date, or archive it'] : ['Get the message when it fails', 'Change it, or switch it off'];
+  $('list').hidden = true; $('them').hidden = false;
+  $('them').innerHTML = done ? `<div class="them"><h1 tabindex="-1">${done}</h1><div class="acts"><button class="ui-btn" data-t="list">See the list again</button></div></div>` : `<div class="them"><span class="ui-person"><span class="ui-avatar ui-avatar--3" aria-hidden="true">IT</span><span class="ui-two"><span>Isobel Tan asks ${esc(first(t.asked))}</span><small>Today, 2:41 pm</small></span></span><h1 tabindex="-1">Will you look after ${esc(t.n)}?</h1><p>${esc(t.was)} has left, and you use it most. As its owner you can:</p><ul style="display:grid;gap:8px">${what.map((w) => `<li class="ui-row" style="align-items:flex-start">${ui.icon('check', 'sm')}<span>${w}</span></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-t="yes">Take over</button><button class="ui-btn ui-btn--lg" data-t="no">No, thanks</button></div><p class="ui-small ui-muted">Without an answer you are reminded once a week, until ${day(28)}.</p></div>`;
+  scrollTo(0, 0); if (ui.state !== 'their-side' || done) $('them').querySelector('h1').focus({ preventScroll: true });
+}
+$('them').addEventListener('click', (e) => { const a = e.target.closest('[data-t]')?.dataset.t, t = get(seen); if (a) ui.toast.clear(); if (a === 'list') return draw(t?.id ?? true);
+  if (a === 'yes') { gone([seen]); them(`${esc(t.n)} is yours now`); } if (a === 'no') { (t.no ??= []).push(t.asked); delete t.asked; const n = next(t); them(`Thanks for the answer. ${n ? 'Isobel can ask somebody else.' : 'Isobel decides what happens to it.'}`); } });
+
+document.addEventListener('ui:state', () => { const s = ui.state; L = structuredClone(ALL); show = 'all'; if (s === 'nothing-left') L = []; if (s === 'asked') { L.forEach((t) => { if (next(t)) t.asked = next(t)[0]; }); const r = get('rota'); r.no = ['Ben Carter']; delete r.asked; L = L.filter((t) => t.id !== 'returns'); }
+  if (s === 'their-side') { seen = 'rota'; get(seen).asked = 'Ben Carter'; return them(); } draw();
+  const ready = (f) => document.readyState === 'complete' ? setTimeout(f) : addEventListener('load', () => setTimeout(f), { once: true });
+  if (s === 'selected') ready(() => ['prices', 'returns', 'rates'].forEach((id) => document.querySelector(`[data-id="${id}"] .ui-check`).click()));
+  if (s === 'new-owner') ready(() => give(['prices', 'returns'])); });
+</script>
+</body>
+</html>

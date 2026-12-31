@@ -3,7 +3,7 @@
 
 Copy an address into your AI assistant; choose here what it may look up and change.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose customers already use an AI assistant and want to ask it about their orders, projects or books

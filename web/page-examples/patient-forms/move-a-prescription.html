@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move a prescription to this pharmacy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}h1:focus{outline:0}
+.wrap{max-width:1000px;margin:0 auto;padding:var(--sp-8) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-6)}.wrap>*{min-width:0}
+h1{font-size:var(--fs-24);line-height:1.25;letter-spacing:-.015em}h2{font-size:var(--fs-16);line-height:24px;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--sp-6) var(--sp-12);align-items:start}.cols>*{min-width:0}
+.ex{max-width:1000px;margin:0 auto;padding:0 var(--sp-8) var(--sp-8)}
+#way:empty{display:none}
+form section{display:grid;gap:var(--sp-3);padding:var(--sp-5) 0;border-top:1px solid var(--line)}
+.old{display:flex;gap:var(--sp-3);align-items:center;justify-content:space-between}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.meds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);align-items:center;padding:var(--sp-3) 0;border-top:1px solid var(--line)}.meds li:first-child{border-top:0;padding-top:0}.meds small{display:block;font-size:13px;line-height:18px;color:var(--text-muted)}
+.add{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.typed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:var(--sp-3);align-items:start}.typed .ui-btn{margin-top:26px}
+.scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-5);padding:var(--sp-4);border-radius:var(--r-lg);background:var(--surface-2);align-items:start}.scan>*{min-width:0}.scan svg{display:block;width:100%;border-radius:var(--r-md)}
+.lb{fill:var(--surface);stroke:var(--line-press)}.scan text{fill:var(--text);font-size:11px;font-family:var(--font-ui)}.scan .b{font-weight:600;font-size:13px}.scan .m{fill:var(--text-muted)}.mk{fill:color-mix(in oklab,var(--warn) 22%,var(--surface));stroke:var(--warn)}
+.aside ol{margin:var(--sp-3) 0 0;padding-left:20px;display:grid;gap:var(--sp-3);line-height:1.5}.aside{padding-top:var(--sp-5)}.aside p{margin-top:var(--sp-4)}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4)}
+.send{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);align-items:center;padding-top:var(--sp-5);border-top:1px solid var(--line)}
+.done{max-width:680px;display:grid;gap:var(--sp-6)}.done ul li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-4);align-items:center;padding:var(--sp-3) 0;border-top:1px solid var(--line)}.done ul li small{display:block;font-size:13px;line-height:18px;color:var(--text-muted)}
+@media(max-width:860px){.ex{padding:0 var(--sp-4) var(--sp-8)}.wrap{padding:var(--sp-5) var(--sp-4) var(--sp-12)}.cols{grid-template-columns:minmax(0,1fr)}.aside{border-top:1px solid var(--line)}}
+@media(max-width:640px){.ways,.scan,.half{grid-template-columns:minmax(0,1fr)}.typed{grid-template-columns:minmax(0,1fr)}.typed .ui-btn{margin-top:0}.scan svg{max-width:300px}.send .ui-btn{flex:1 1 100%}.add .ui-btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+  <header><h1 tabindex="-1">Move your prescriptions to Elm Street Pharmacy</h1><p class="ui-muted" style="margin-top:4px">We ask your old pharmacy for you. You do not have to call them.</p></header>
+  <div class="cols"><form id="f" novalidate>
+    <section><h2 id="ol">Where are they now?</h2><div id="oldp"><div class="ui-field"><label class="ui-label" for="old">Your old pharmacy</label><div class="ui-combo" data-ui-combo data-ui-create="Use “{}”" id="oldb"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="old" placeholder="Name or suburb"></div><div class="ui-listbox" role="listbox" aria-label="Pharmacies"></div></div><p class="ui-error" id="olde" hidden><i data-ui-icon="alert sm"></i><span>Choose your old pharmacy, so we know whom to ask</span></p></div></div></section>
+    <section><h2>What shall we move?</h2><div class="ways" role="radiogroup" aria-label="What to move"><label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="all"><span class="ui-choice__text"><b>Everything they have for me</b><span class="ui-small ui-muted">No numbers needed</span></span></label><label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="some" checked><span class="ui-choice__text"><b>Only some medicines</b><span class="ui-small ui-muted">Photo of the label, or its number</span></span></label></div>
+      <div id="some" class="ui-stack"><ul class="meds" id="meds"></ul><div id="way"></div><div class="add" id="add"><label class="ui-btn" id="pl"><i data-ui-icon="image"></i>Photo of a label<input class="ui-sr" type="file" accept="image/*" capture="environment" id="pf"></label><button class="ui-btn" type="button" id="ty">Type the number</button><button class="ui-btn ui-btn--ghost" type="button" id="sm">Try a sample photo</button></div><p class="ui-error" id="mede" hidden><i data-ui-icon="alert sm"></i><span>Add at least one medicine, or choose everything</span></p></div></section>
+    <section><h2>Who are you?</h2><p class="ui-small ui-muted">As it stands on your old label, so they can find you.</p><div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autocomplete="name" value="Rosalind Achterberg"></div><div class="half"><div class="ui-field"><label class="ui-label" for="bd">Date of birth</label><input class="ui-input" id="bd" autocomplete="bday" value="14 Mar 1959"></div><div class="ui-field"><label class="ui-label" for="tel">Mobile, for news about the move</label><input class="ui-input" id="tel" type="tel" autocomplete="tel" value="0491 570 156"></div></div></section>
+    <section><h2 id="lq">How long will what you have at home last?</h2><span class="ui-segment" role="group" aria-labelledby="lq" id="left" style="justify-self:start"><button type="button" data-value="few" aria-pressed="false">Under 3 days</button><button type="button" data-value="week" aria-pressed="true">About a week</button><button type="button" data-value="more" aria-pressed="false">Longer</button></span><div class="ui-alert ui-alert--warn" id="urg" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>A move can take 2 working days. Get your next pack at your old pharmacy, or call us now: 03 5550 0142.</p></div></div></section>
+    <div class="send" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="ui-small ui-muted">By sending you allow us to ask for these records.</p></div></form>
+    <aside class="aside"><h2>What happens next</h2><ol><li>We ask your old pharmacy today.</li><li>They send us your prescriptions, usually in 1 to 2 working days.</li><li>You get a message for each one: moved, or why not.</li></ol><p class="ui-small ui-muted">Until then do not order at both. Some strong medicines cannot be moved. For those your doctor writes a new prescription.</p></aside></div>
+</main>
+<p class="ui-small ui-muted ex">Example data, not medical advice.</p>
+<script>
+{
+const $=s=>document.querySelector(s),E=ui.escape,OLD=[['riv','Riverside Pharmacy','210 Bridge Road, Richmond','03 5550 0117'],['sta','Station Pharmacy','4 Railway Place, Fitzroy North','03 5550 0163'],['sta2','Station Street Chemist','88 Station Street, Carlton','03 5550 0129'],['hill','Hillview Pharmacy','15 Hill Street, Kew','03 5550 0188']]
+let old='',meds=[],what='some',msg
+$('#oldb .ui-listbox').innerHTML=OLD.map(o=>`<div class="ui-option" role="option" data-value="${o[0]}" data-label="${o[1]}" ${o[0]==='riv'&&ui.state!=='empty'?'aria-selected="true"':''}><span class="ui-two"><span>${o[1]}</span><small>${o[2]}, ${o[3]}</small></span></div>`).join('')
+if(ui.state!=='empty'){old='Riverside Pharmacy';meds=[{n:'Perindopril 5 mg',r:'4417 820'}]}
+const oldName=()=>old||'your old pharmacy'
+function draw(){$('#some').hidden=what==='all';$('#meds').innerHTML=meds.map((m,i)=>`<li><span><b>${E(m.n||'Medicine')}</b><small>Prescription ${E(m.r)}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" aria-label="Remove ${E(m.n||m.r)}"><i data-ui-icon="x sm"></i></button></li>`).join('');$('#meds').hidden=!meds.length
+ const n=meds.length;$('#go').textContent=what==='all'?`Ask ${old||'them'} for everything`:n?`Ask ${old||'them'} for ${n} ${n===1?'medicine':'medicines'}`:`Ask ${old||'them'}`}
+const put=m=>{if(meds.some(x=>x.r.replace(/\s/g,'')===m.r.replace(/\s/g,''))){ui.toast(`Prescription ${m.r} is already on the list`,{kind:'warn'});return false}meds.push(m);$('#mede').hidden=true;close();draw();ui.toast(`${m.n||m.r} added`);return true}
+const close=()=>{$('#way').innerHTML='';$('#add').hidden=false}
+/* The label, drawn. The doubtful digit is marked on the picture and in the field. */
+const label=`<svg viewBox="0 0 260 150" role="img" aria-label="Photo of the label"><rect class="lb" x=".5" y=".5" width="259" height="149" rx="6"/><text class="b" x="14" y="24">Riverside Pharmacy</text><text class="m" x="14" y="40">210 Bridge Road. 03 5550 0117</text><text class="b" x="14" y="66">Metformin 500 mg</text><text x="14" y="82">1 tablet 2 times a day, with food</text><text x="14" y="98">Rosalind Achterberg</text><rect class="mk" x="82.5" y="116" width="10" height="18" rx="3"/><text x="14" y="129">Prescr. no.</text><text class="b" x="74" y="130" textLength="58" lengthAdjust="spacing">4483 071</text><text class="m" x="150" y="130">2 repeats left</text></svg>`
+function photo(ms=900){$('#add').hidden=true;$('#way').innerHTML=`<p role="status" class="ui-row"><span class="ui-spinner" role="img" aria-label="Reading"></span>Reading the label</p>`;setTimeout(()=>{$('#way').innerHTML=`<div class="scan"><div>${label}</div><div class="ui-stack"><p><b>Is this right?</b><br><span class="ui-small ui-muted">The second digit is hard to read: 4 or 9?</span></p><div class="ui-field"><label class="ui-label" for="pn">Prescription number</label><input class="ui-input" id="pn" inputmode="numeric" value="4483 071"></div><div class="ui-field"><label class="ui-label" for="pm">Medicine</label><input class="ui-input" id="pm" value="Metformin 500 mg"></div><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="pok">Yes, add it</button><button class="ui-btn ui-btn--ghost" type="button" id="pno">Cancel</button></div></div></div>`;$('#pno').onclick=()=>{close();$('#sm').focus()};$('#pok').onclick=()=>{if($('#pn').value.trim())put({n:$('#pm').value.trim(),r:$('#pn').value.trim()})&&$('#sm').focus()};if(ms)$('#pn').focus();if(!old){old='Riverside Pharmacy';$('#oldb').uiSet('riv');$('#olde').hidden=true;draw()}},ms)}
+$('#pf').onchange=()=>{if($('#pf').files.length)photo();$('#pf').value=''};$('#sm').onclick=()=>photo()
+$('#ty').onclick=()=>{$('#add').hidden=true;$('#way').innerHTML=`<div class="typed"><div class="ui-field"><label class="ui-label" for="tn">Number on the label</label><input class="ui-input" id="tn" inputmode="numeric" placeholder="4417 820" aria-describedby="tne"><p class="ui-error" id="tne" hidden></p></div><div class="ui-field"><label class="ui-label" for="tm">Medicine <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="tm" placeholder="Metformin 500 mg"></div><div class="ui-row"><button class="ui-btn ui-btn--lg" type="button" id="tok">Add</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" id="tno">Cancel</button></div></div>`;$('#tn').focus();$('#tno').onclick=()=>{close();$('#ty').focus()}
+ $('#tok').onclick=()=>{const v=$('#tn').value.replace(/\D/g,'');if(v.length!==7){$('#tne').innerHTML=`${ui.icon('alert','sm')}<span>The number has 7 digits, often after “No.”</span>`;$('#tne').hidden=false;$('#tn').setAttribute('aria-invalid','true');$('#tn').focus();return}if(put({n:$('#tm').value.trim(),r:`${v.slice(0,4)} ${v.slice(4)}`}))$('#ty').focus()}}
+$('#way').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();($('#tok')||$('#pok'))?.click()}})
+$('#meds').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const i=+b.dataset.x,[m]=meds.splice(i,1);draw();$('#ty').focus();ui.toast(`${m.n||m.r} removed`,{action:'Undo',onAction(){meds.splice(i,0,m);draw()}})})
+$('#oldb').addEventListener('ui:change',e=>{const c=e.detail.chosen?.[0];old=c?c.label:'';if(old)$('#olde').hidden=true;draw()})
+$('#f').addEventListener('change',e=>{if(e.target.name==='w'){what=e.target.value;$('#mede').hidden=true;draw()}})
+$('#left').addEventListener('ui:change',e=>$('#urg').hidden=e.detail.value!=='few')
+$('#f').onsubmit=e=>{e.preventDefault();const noOld=!old,noMed=what==='some'&&!meds.length;$('#olde').hidden=!noOld;$('#mede').hidden=!noMed;if(noOld)return $('#old').focus();if(noMed)return $('#ty').focus();const bad=['nm','bd','tel'].find(i=>!$('#'+i).value.trim());if(bad){$('#'+bad).setAttribute('aria-invalid','true');return $('#'+bad).focus()}sent(false)}
+/* ---- after sending ---- */
+function sent(came){const L=what==='all'&&!came?null:came?[{n:'Perindopril 5 mg',s:'Moved. 3 repeats left',ok:1},{n:'Metformin 500 mg',s:'Moved. No repeats left, so we asked Dr Nwosu for a new one',ok:1},{n:'Zopiclone 3.75 mg',s:'Cannot be moved between pharmacies. Your doctor writes a new prescription',no:1}]:meds.map(m=>({n:m.n||`Prescription ${m.r}`,s:`Prescription ${m.r}`}))
+ $('#main').innerHTML=`<div class="done"><header><h1 tabindex="-1">${came?'2 of 3 medicines have moved':`We have asked ${E(oldName())}`}</h1><p class="ui-muted" style="margin-top:4px">${came?'Order them here from now on. Riverside Pharmacy has closed them on its side.':'Usually done by Wed 30 Dec. We send a message to 0491 570 156.'}</p></header>
+ <ol class="ui-steps"><li class="is-done">Asked</li><li ${came?'class="is-done"':'aria-current="step"'}>They send them</li><li ${came?'aria-current="step"':''}>Ready to order here</li></ol>
+ <ul>${L?L.map(m=>`<li><span><b>${E(m.n)}</b><small>${E(m.s)}</small></span>${m.no?'<button class="ui-btn" id="doc">Ask my doctor</button>':`<span class="ui-status ${m.ok?'ui-status--done':''}">${m.ok?'Moved':'Asked'}</span>`}</li>`).join(''):'<li><span><b>Everything they have for you</b><small>We show the list here when it arrives, and you choose what to keep</small></span><span class="ui-status">Asked</span></li>'}</ul>
+ <div class="ui-row ui-row--wrap">${came?'<button class="ui-btn ui-btn--primary" id="ord">Order these 2</button>':'<button class="ui-btn" id="stop">Stop the move</button>'}</div>${came?'':'<p class="ui-small ui-muted">Need a medicine before then? Get it at your old pharmacy. Your prescriptions stay there until the move is done.</p>'}</div>`
+ $('h1').focus({preventScroll:true});scrollTo(0,0)
+ if($('#stop'))$('#stop').onclick=()=>{location.search=''};if($('#ord'))$('#ord').onclick=()=>ui.toast('Opens the repeat order with both ticked');if($('#doc'))$('#doc').onclick=()=>{const b=$('#doc');b.className='ui-btn ui-btn--done';b.innerHTML=`${ui.icon('check')}Doctor asked`;b.setAttribute('aria-disabled','true')}}
+draw();if(ui.state==='label-read')photo(0);if(ui.state==='sent'){meds.push({n:'Metformin 500 mg',r:'4483 071'});sent(false)}if(ui.state==='moved')sent(true)
+}
+</script>
+</body>
+</html>

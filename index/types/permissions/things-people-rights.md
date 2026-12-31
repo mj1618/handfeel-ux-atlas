@@ -3,7 +3,7 @@
 
 Tick the things, the people and the rights. One sentence says what will change before you give it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many things for many people at once: a new project, a new team, files for an audit.
@@ -87,3 +87,4 @@ The same steps, one column. The step in front keeps its name, the others are lin
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Temporary access](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
+- Alternative to [Copy access from a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/copy-access-from-a-colleague.md): Choose whose access to copy. See what differs, untick what is not needed, then give it.

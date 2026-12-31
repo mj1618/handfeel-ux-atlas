@@ -79,4 +79,5 @@ A sheet from the bottom. The list fills it, with one line about the marked funct
 
 - [Formula autocomplete with argument help](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/formula-autocomplete.md): Type = and a letter: functions are offered, then each part is explained as you fill it in.
 - [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.
+- Alternative to [Spreadsheet add-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/work-from-a-spreadsheet.md) in Integrations, API keys and webhooks: Your figures inside people’s own workbook: formulas that refresh, and a side panel to send changes back.
 - Alternative to [Pick cells to fill a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/pick-cells-for-a-field.md): The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.

@@ -3,7 +3,7 @@
 
 Fill in pay and first day on the left; the letter on the right changes as you type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The hiring lead or HR who writes one offer at a time and needs it right.

@@ -259,14 +259,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Site search terms report `site-search-terms-report` | page | 22 | built | `collection-editors` | 1 of 3 | What people looked for, and what gave nothing |
 | SWOT grid `swot-grid` | component | 22 | built | `affinity-maps` | 1 of 2 | Strengths, weaknesses, chances and threats in four boxes |
 | Tornado chart `tornado-chart` | component | 22 | built | `budgets-forecasts` | 1 of 1 | Which assumption moves the result most, largest on top |
-| Audience overlap diagram `audience-overlap-diagram` | screen | 21 | mapped |  | 0 of 0 | Shared people between groups |
-| Cron job monitor `cron-job-monitor` | screen | 21 | mapped |  | 1 of 1 | Did each nightly job run, and in time |
+| Audience overlap diagram `audience-overlap-diagram` | screen | 21 | built | `relationship-charts` | 1 of 1 | Shared people between groups |
+| Cron job monitor `cron-job-monitor` | screen | 21 | built | `alert-watch` | 1 of 1 | Did each nightly job run, and in time |
 | Cycle diagram `cycle-diagram` | component | 21 | mapped |  | 0 of 4 | Steps that go round |
 | Feature adoption report `feature-adoption-report` | component | 21 | mapped |  | 0 of 3 | How many people use each feature, and how often |
 | Market map `market-map` | component | 21 | mapped |  | 0 of 3 | Boxes sized by company value, coloured by change |
 | Performance against a benchmark `performance-against-a-benchmark` | component | 21 | mapped |  | 0 of 3 | Your result against an index, by period |
 | Trend recorder `trend-recorder` | component | 21 | reviewed | `trend-charts-on-panel` | 0 of 2 | Many live values on one time axis, with lines you add |
-| Animated infographic `animated-infographic` | component | 20 | mapped |  | 0 of 0 | Facts shown as drawings that build up |
+| Animated infographic `animated-infographic` | component | 20 | built | `article-pages` | 1 of 1 | Facts shown as drawings that build up |
 | Break-even chart `break-even-chart` | component | 20 | mapped |  | 0 of 2 | When income passes cost |
 | Broken axis `broken-axis` | element | 20 | mapped |  | 0 of 3 | Keeps small bars readable beside a giant one |
 | Budget explorer `budget-explorer` | screen | 20 | mapped |  | 0 of 3 | Where public or company money goes, down to each line |
@@ -278,38 +278,38 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Driver scorecard `driver-scorecard` | component | 20 | mapped |  | 0 of 3 | A driver's score with braking, speed and phone use |
 | Endpoint performance table `endpoint-performance-table` | screen | 20 | mapped |  | 0 of 2 | Speed, errors and calls per page or endpoint |
 | Error budget `error-budget` | component | 20 | mapped |  | 0 of 4 | Trouble still allowed before the promise is broken |
-| Exchange rate chart `exchange-rate-chart` | component | 20 | mapped |  | 0 of 2 | Rate over time with high, low and today |
+| Exchange rate chart `exchange-rate-chart` | component | 20 | built | `send-money` | 1 of 3 | Rate over time with high, low and today |
 | Family tree `family-tree` | component | 20 | mapped |  | 0 of 5 | Generations and how people relate |
 | Goods and waste report `goods-and-waste-report` | page | 20 | mapped |  | 0 of 2 | What was thrown away or lost, and why |
-| Harvey balls `harvey-balls` | element | 20 | mapped |  | 0 of 5 | Part-filled circles as rough scores in a table |
+| Harvey balls `harvey-balls` | element | 20 | built | `small-marks` | 1 of 6 | Part-filled circles as rough scores in a table |
 | Hotel key figures `hotel-key-figures` | component | 20 | mapped |  | 0 of 3 | Rate, fill and income per room against last year |
-| Lasso selection on a chart `lasso-selection-on-a-chart` | element | 20 | mapped |  | 0 of 3 | Draw round points to pick them |
+| Lasso selection on a chart `lasso-selection-on-a-chart` | element | 20 | built | `chart-legends-tooltips` | 1 of 4 | Draw round points to pick them |
 | Live values on a drawing `live-values-on-a-drawing` | component | 20 | reviewed | `dashboards-on-panel` | 0 of 3 | Numbers and states placed on a picture of the site or machine |
-| Loan overpayment simulator `loan-overpayment-simulator` | component | 20 | mapped |  | 0 of 1 | What paying more each month saves in time and cost |
+| Loan overpayment simulator `loan-overpayment-simulator` | component | 20 | built | `loans-and-credit-scores` | 1 of 2 | What paying more each month saves in time and cost |
 | Local area profile `local-area-profile` | page | 20 | mapped |  | 0 of 2 | Key figures of one place against others |
 | Log volume histogram `log-volume-histogram` | component | 20 | reviewed | `log-explorers` `log-histogram-time-hop` | 1 of 2 | Bars of log counts above the list of logs |
-| Mood calendar `mood-calendar` | component | 20 | mapped |  | 0 of 2 | Each day coloured by mood |
+| Mood calendar `mood-calendar` | component | 20 | built | `health-diaries` | 1 of 3 | Each day coloured by mood |
 | Packed bubble chart `packed-bubble-chart` | component | 20 | mapped |  | 0 of 2 | Loose circles sized by value |
 | Pension projection `pension-projection` | component | 20 | mapped |  | 0 of 2 | Income at each age against what is needed |
-| Population pyramid `population-pyramid` | component | 20 | mapped |  | 0 of 3 | Age bands of two groups back to back |
+| Population pyramid `population-pyramid` | component | 20 | built | `relationship-charts` | 1 of 4 | Age bands of two groups back to back |
 | Pyramid diagram `pyramid-diagram` | component | 20 | mapped |  | 0 of 2 | Levels stacked from base to top |
 | Rain in the next hour `rain-in-the-next-hour` | component | 20 | mapped |  | 0 of 2 | Minutes until rain starts or stops |
 | RFM grid `rfm-grid` | component | 20 | mapped |  | 0 of 2 | Customers in boxes by how recent, often and much they buy |
-| Risk score scale `risk-score-scale` | component | 20 | mapped |  | 0 of 2 | Puts a score on a low to high line, with what it means |
+| Risk score scale `risk-score-scale` | component | 20 | built | `start-investing` | 1 of 3 | Puts a score on a low to high line, with what it means |
 | Run chart `run-chart` | component | 20 | mapped |  | 0 of 1 | A measure in time order around its median |
 | Sample size calculator `sample-size-calculator` | component | 20 | mapped |  | 0 of 2 | How many people a test needs and how long it takes |
-| Series search `series-search` | element | 20 | mapped |  | 0 of 2 | Find one line among many |
+| Series search `series-search` | element | 20 | built | `trend-charts` | 1 of 3 | Find one line among many |
 | Statistics release page `statistics-release-page` | page | 20 | mapped |  | 0 of 2 | Main findings, charts and data for an official release |
-| Table relations editor `table-relations-editor` | screen | 20 | mapped |  | 0 of 2 | Say how tables join before you report on them |
-| Trusted report mark `trusted-report-mark` | element | 20 | mapped |  | 1 of 1 | Shows that a figure or report was checked, and by whom |
+| Table relations editor `table-relations-editor` | screen | 20 | built | `database-schema` | 1 of 3 | Say how tables join before you report on them |
+| Trusted report mark `trusted-report-mark` | element | 20 | built | `content-freshness` | 1 of 1 | Shows that a figure or report was checked, and by whom |
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | mapped |  | 0 of 1 | New, returning, revived and lost users per period |
 | Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
 | Consent statistics `consent-statistics` | screen | 19 | mapped |  | 0 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
-| Density plot `density-plot` | component | 19 | mapped |  | 0 of 2 | Smooth curve of how values are spread |
+| Density plot `density-plot` | component | 19 | built | `pattern-charts` | 1 of 3 | Smooth curve of how values are spread |
 | Home energy balance `home-energy-balance` | screen | 19 | mapped |  | 0 of 2 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
 | Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |
-| Learning curve `learning-curve` | component | 19 | mapped |  | 0 of 2 | A model's error by training step |
-| Live visitor map `live-visitor-map` | component | 19 | mapped |  | 0 of 5 | Where people are right now on a map or globe |
+| Learning curve `learning-curve` | component | 19 | reviewed | `trend-charts` | 1 of 3 | A model's error by training step |
+| Live visitor map `live-visitor-map` | component | 19 | built | `live-charts` | 1 of 6 | Where people are right now on a map or globe |
 | Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | mapped |  | 0 of 3 | Many possible futures, and in how many the money lasts |
 | Multi-chart grid `multi-chart-grid` | layout | 19 | mapped |  | 0 of 2 | Several charts side by side that share symbol or period |
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | mapped |  | 0 of 2 | Measured values as lines under a film, with one marker moving through both |

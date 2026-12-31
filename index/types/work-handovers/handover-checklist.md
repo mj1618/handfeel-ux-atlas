@@ -3,7 +3,7 @@
 
 Two columns of tasks, one for the old and one for the new contact, dated from the day of the switch.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Handovers that repeat: account managers, projects from sales to delivery, a role that changes hands.
@@ -78,3 +78,4 @@ One person at a time, with a switch on top that shows how many are open: "Imogen
 
 - [Customer handover in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/customer-handover-steps.md): Brief, talk, meet, switch: the customer changes hands only after all three have met.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Cover for a long leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/cover-for-a-long-leave.md): Say who takes which part while somebody is away for months, how much contact they want, and what comes back.

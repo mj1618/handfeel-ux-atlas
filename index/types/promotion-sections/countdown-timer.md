@@ -3,7 +3,7 @@
 
 Hours, minutes and seconds run down to the moment the offer really ends.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One offer with one fixed end for everybody, on its last day.
@@ -78,3 +78,4 @@ Text first, three boxes across the page, button across the page, picture below.
 - [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
 - [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/deal-product-row.md): A row of reduced products, each with old price, new price and an Add button.
 - Alternative to [Countdown to the start of a sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/countdown-to-the-start.md) in Sale and campaign pages: Counts down to the first minute. See the prices now, mark what you want, be reminded.
+- Alternative to [Group buying: the price drops when more join](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/price-drops-when-more-join.md): Buy alone, or pay less when four buy together. Start a team, share the link, or join one.

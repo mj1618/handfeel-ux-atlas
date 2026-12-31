@@ -3,7 +3,7 @@
  "name": "Connecting and verifying domains, banks and email",
  "section": "settings",
  "job": "Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.",
- "summary": "DNS records, OAuth, email and phone codes, a number to send from, micro-deposit, SSO, help from a colleague.",
+ "summary": "DNS records, OAuth, email and phone codes, mail servers, a number to send from, micro-deposit, SSO, a colleague’s help.",
  "usefulness": 60,
  "aka": [
   "domain setup",
@@ -45,7 +45,15 @@
   "sending number",
   "virtual number",
   "bring your own provider",
-  "BYO carrier"
+  "BYO carrier",
+  "mail server settings",
+  "IMAP and SMTP settings",
+  "incoming mail server",
+  "outgoing mail server",
+  "manual mail account setup",
+  "custom SMTP",
+  "mail autodiscover",
+  "POP3 settings"
  ],
  "tags": [
   "verification",
@@ -106,6 +114,11 @@
    "if": "Your product sends texts or takes calls for the customer",
    "use": "get-a-sending-number",
    "because": "They get a number that works in a minute, or keep their provider, and a test proves it."
+  },
+  {
+   "if": "A mailbox has no sign-in page to share, only servers and a password",
+   "use": "mail-server-settings",
+   "because": "Settings are found from the address, and each way is tested by itself."
   }
  ],
  "compare": {
@@ -189,6 +202,14 @@
     "The number cannot send texts",
     "New numbers, or listed providers",
     "High: a phone company behind it"
+   ],
+   "mail-server-settings": [
+    "A mailbox, by signing in to it",
+    "Checks or types servers, tests",
+    "1 minute found, 10 by hand",
+    "A wrong port or password",
+    "Every mail provider with IMAP",
+    "Medium: clear answers to failed tests"
    ]
   }
  },
@@ -202,7 +223,8 @@
   "A choice between ways at the start, with how long each takes",
   "Single sign-on: a list of known providers first, each with its own pictures and names for the same values",
   "Bring the number you have: ask for the last bill and say the day it moves",
-  "A name instead of a number as the sender. Nobody can answer it, so say so"
+  "A name instead of a number as the sender. Nobody can answer it, so say so",
+  "Mail server settings: only the sending half, for products that never read mail"
  ],
  "pitfalls": [
   "Saying only “not verified”. Show what was found next to what is expected, and mark the part that differs.",
@@ -216,7 +238,8 @@
   "Checking once and never again. Records get deleted when somebody tidies up. Look daily and say what broke.",
   "Requiring single sign-on for everybody without a test, or without one owner who can still use a password. One wrong value then locks out the whole company.",
   "Selling a number that cannot text to somebody who wants to text. Ask first what it must do.",
-  "A bought number that rings nowhere. Ask who answers on the same page."
+  "A bought number that rings nowhere. Ask who answers on the same page.",
+  "One “Connection failed” for receiving and sending together. Test each way and say how far it got: name, port, lock or password."
  ],
  "usedIn": [
   "settings-pages",
@@ -440,6 +463,46 @@
    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223546",
    "publisher": "HighLevel",
    "howUsed": "Own numbers beside a connected provider, and why most customers want it without one",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "RFC 8314: Cleartext considered obsolete, TLS for email submission and access",
+   "url": "https://www.rfc-editor.org/rfc/rfc8314.txt",
+   "publisher": "IETF",
+   "howUsed": "Ports 993, 995, 465 and 587 and which lock belongs to them.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add an email account to your iPhone or iPad",
+   "url": "https://support.apple.com/en-us/102619",
+   "publisher": "Apple",
+   "howUsed": "Set up from address and password alone, or by hand with incoming and outgoing servers.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "RFC 9051: IMAP version 4rev2",
+   "url": "https://www.rfc-editor.org/rfc/rfc9051.txt",
+   "publisher": "IETF",
+   "howUsed": "Port 143 beside port 993 for IMAP.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "RFC 1939: Post Office Protocol version 3",
+   "url": "https://www.rfc-editor.org/rfc/rfc1939.txt",
+   "publisher": "IETF",
+   "howUsed": "Port 110 for POP3 without a lock.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "RFC 5321: Simple Mail Transfer Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc5321.txt",
+   "publisher": "IETF",
+   "howUsed": "Port 25 between mail servers.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1544,6 +1607,134 @@
     494
    ],
    "previewPhone": "web/settings/connect-and-verify/previews/get-a-sending-number-phone.jpg"
+  },
+  {
+   "id": "mail-server-settings",
+   "name": "Mail server settings (IMAP and SMTP)",
+   "usefulness": 36,
+   "idea": "Server, port and lock are found from the address or typed by hand; receiving and sending are tested apart.",
+   "bestFor": "Help desks, CRMs, invoicing and mail apps whose customers have their own mail provider.",
+   "avoidWhen": "The provider offers a sign-in page. Use OAuth and never see the password.",
+   "tradeoffs": {
+    "gains": [
+     "Works with every provider",
+     "Most people only press Test",
+     "A failed test names the field to change"
+    ],
+    "costs": [
+     "You keep a mailbox password",
+     "People do not know what a port is"
+    ]
+   },
+   "seenIn": [
+    "Apple Mail on iPhone and iPad"
+   ],
+   "spec": {
+    "anatomy": [
+     "Email address, password of the mailbox, “Find settings”",
+     "A notice: found, or where to look for them",
+     "“Got a sheet from your provider? Paste its text”",
+     "Receiving: kind (IMAP or POP3), server, lock, port, user name, result of its test",
+     "Sending: “Same user name and password as for receiving”, server, lock, port, result of its test",
+     "Bottom: what works so far, and “Test both”, which becomes “Test sending again” or “Connect mailbox”"
+    ],
+    "flow": [
+     "Type address and password, press “Find settings”",
+     "Settings appear in the fields; or type them, or paste the sheet",
+     "Press “Test both”. Each half answers by itself",
+     "Press the offered correction, such as “Use port 465”; that half is tested again at once",
+     "When both work, the button says “Connect mailbox”"
+    ],
+    "behaviour": [
+     "Looking takes a second or two and never blocks the fields",
+     "Changing the lock changes the port to its usual one, unless somebody typed another port",
+     "IMAP: 993 with SSL/TLS, 143 with STARTTLS. POP3: 995 and 110. SMTP: 465 and 587",
+     "The user name is the whole address until somebody changes it",
+     "The test for sending mails the person themselves",
+     "Results are told in this order: no such server, no answer on the port, lock refused, sign-in refused, works",
+     "A changed field makes only the result of its own half old",
+     "What already works is not tested again",
+     "Pasted text: the name that starts with imap or pop is for receiving, smtp, mail or out for sending; the ports beside them decide the lock",
+     "Nothing is saved before both ways work"
+    ],
+    "states": [
+     "default: settings found, not tested",
+     "typed-by-hand: empty servers with examples",
+     "not-found: the provider does not say",
+     "sending-fails: receiving works, wrong port for sending",
+     "wrong-password: reached, sign-in refused",
+     "both-work: ready to connect",
+     "connected: the result page"
+    ],
+    "keyboard": [
+     "Enter in any field: test",
+     "Tab: receiving from top to bottom, then sending"
+    ],
+    "phone": "One column: address, receiving, sending. The test button stays at the bottom, each result stands under its own half.",
+    "a11y": [
+     "Both results are status messages that are read out",
+     "Server fields have no spelling help and no capitals",
+     "Each correction is a button with the new value in its name"
+    ],
+    "copy": [
+     "“Receiving” and “Sending” first, “Incoming mail server” and “SMTP” under them, because sheets use those words",
+     "“Lock”, with the values SSL/TLS and STARTTLS",
+     "“Reached, but the sign-in was refused”, not “Authentication error 535”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One column, with the found settings folded away until something fails"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A small window that opens when a mail account is added"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A test command that prints each step for one server"
+    },
+    {
+     "formFactor": "printer",
+     "ref": "",
+     "how": "Scan to email needs the sending half only"
+    }
+   ],
+   "alternatives": [
+    "let-them-do-it",
+    "email-code",
+    "copy-and-check"
+   ],
+   "states": [
+    "default",
+    "typed-by-hand",
+    "not-found",
+    "sending-fails",
+    "wrong-password",
+    "both-work",
+    "connected"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "support",
+    "crm",
+    "accounting",
+    "any"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/settings/connect-and-verify/mail-server-settings.html",
+   "preview": "web/settings/connect-and-verify/previews/mail-server-settings.jpg",
+   "previewSize": [
+    864,
+    822
+   ],
+   "previewPhone": "web/settings/connect-and-verify/previews/mail-server-settings-phone.jpg"
   },
   {
    "id": "small-deposit-proof",

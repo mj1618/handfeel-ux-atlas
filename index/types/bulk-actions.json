@@ -3,7 +3,7 @@
  "name": "Bulk actions",
  "section": "tables",
  "job": "Change many records at once, without changing the wrong ones.",
- "summary": "Action bar, edit form, exceptions, pasted lists, rules, runs, a tray, handover, box selection, converting, renumbering.",
+ "summary": "Action bar, edit form, exceptions, pasted lists, rules, runs, tray, handover, box, converting, renumbering, time shift.",
  "usefulness": 79,
  "aka": [
   "batch actions",
@@ -74,7 +74,16 @@
   "fill gaps in numbering",
   "sequential numbering",
   "number series",
-  "auto number rows"
+  "auto number rows",
+  "time offset",
+  "time shift",
+  "clock correction",
+  "shift timestamps",
+  "adjust capture time",
+  "photo time shift",
+  "time adjust",
+  "fix camera clock",
+  "move times by an amount"
  ],
  "tags": [
   "selection",
@@ -85,7 +94,9 @@
   "owner",
   "drag",
   "convert",
-  "numbering"
+  "numbering",
+  "time",
+  "clock"
  ],
  "decide": [
   {
@@ -162,6 +173,11 @@
    "if": "Records in a series have gaps or the same number twice",
    "use": "renumber",
    "because": "One first number and an order put them right, and old and new stand side by side first."
+  },
+  {
+   "if": "A clock was wrong, so many records have a wrong time by the same amount",
+   "because": "Give the real time of one record. The rest move by the same amount and keep their gaps.",
+   "use": "shift-the-times"
   }
  ],
  "compare": {
@@ -285,6 +301,14 @@
     "Left out, with the reason",
     "Good: one column",
     "Medium: skipping, history"
+   ],
+   "shift-the-times": [
+    "All, or ticked rows",
+    "A clock that was wrong",
+    "Old and new time",
+    "Stops, if later than now",
+    "Good: one column",
+    "Low: one sum, history"
    ]
   }
  },
@@ -296,7 +320,8 @@
   "The edit form as a page, a drawer or a dialog",
   "Labels as checkboxes with a dash, or as a field with Add and Remove",
   "Asking first above 50 records, or above another number",
-  "In a table of chosen rows: save each edit at once, or keep them until one Save for all"
+  "In a table of chosen rows: save each edit at once, or keep them until one Save for all",
+  "The amount for a time shift taken from a photo of a clock, or from the time in the file name"
  ],
  "pitfalls": [
   "Select all ticks 50 rows, and people believe it was all 230. Say the number, and offer the rest as a second press.",
@@ -309,7 +334,8 @@
   "One failure stops the whole run, or the result says \"Done\" when two did not go through",
   "The button says \"Apply\" instead of what happens to how many",
   "A pasted list says \"37 selected\" and keeps quiet about the three numbers it did not find",
-  "A record changes its kind and loses fields without a word. Name the field, how many records have it, and offer the note as a place for it."
+  "A record changes its kind and loses fields without a word. Name the field, how many records have it, and offer the note as a place for it.",
+  "A time shift that writes the same time into every record. Each keeps its own and moves by the amount."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -332,7 +358,9 @@
   "offboarding",
   "card-grids",
   "file-managers",
-  "number-fields"
+  "number-fields",
+  "date-time-fields",
+  "media-library-pages"
  ],
  "sources": [
   {
@@ -572,6 +600,22 @@
    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series",
    "publisher": "Microsoft",
    "howUsed": "A first and last number per series, and whether gaps are allowed.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Time adjust",
+   "url": "https://docs.digikam.org/en/post_processing/time_adjust.html",
+   "publisher": "digiKam",
+   "howUsed": "Add or subtract an amount, take the time from the file name, or work out the difference from a photo of a clock.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to change capture time by 4.5 hours",
+   "url": "https://community.adobe.com/t5/lightroom-classic-discussions/how-to-change-capture-time-by-4-5-hours-india/m-p/14235336",
+   "publisher": "Adobe community",
+   "howUsed": "Giving one photo its right time shifts all chosen photos by the same amount, and people do not expect that until they read it.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1008,6 +1052,10 @@
    "linkedFrom": [
     {
      "ref": "bulk-actions/collect-across-pages",
+     "as": "alternative"
+    },
+    {
+     "ref": "bulk-actions/shift-the-times",
      "as": "alternative"
     },
     {
@@ -2379,6 +2427,127 @@
    "previewPhone": "web/tables/bulk-actions/previews/turn-into-another-kind-phone.jpg"
   },
   {
+   "origin": "sourced",
+   "id": "shift-the-times",
+   "name": "Shift the times of many records",
+   "usefulness": 35,
+   "idea": "Say how much earlier or later, or give the real time of one record, and all move by the same amount.",
+   "bestFor": "Tills, cameras, sensors and time clocks that ran wrong or stood in another time zone.",
+   "avoidWhen": "The records need the same date, or each its own. Use the bulk edit form or a small table.",
+   "tradeoffs": {
+    "gains": [
+     "The gaps between the records stay right",
+     "Nobody has to work out the difference",
+     "Old and new side by side before it happens"
+    ],
+    "costs": [
+     "Helps only if the clock was wrong by the same amount all the time",
+     "Moving over midnight changes the figures of two days"
+    ]
+   },
+   "seenIn": [
+    "Lightroom Classic: edit capture time for many photos",
+    "digiKam: add, subtract, or the difference from a photo of a clock",
+    "Subsurface: shift the times of chosen dives"
+   ],
+   "spec": {
+    "anatomy": [
+     "Which ones: all, or only the ticked ones",
+     "How: By an amount, or Match one order",
+     "By an amount: Earlier or Later, days, hours, minutes",
+     "Match one: the record, what the clock wrote, its real day and time, and the sentence \"The till was 1 h 5 min slow\"",
+     "Table: old time struck through, new time in bold, marked if it falls on another day",
+     "Foot that stays: what else changes, \"Shift 9 orders\""
+    ],
+    "flow": [
+     "Choose all, or tick some",
+     "Type the amount, or give the real time of one record",
+     "Read old and new in the table",
+     "Press \"Shift 9 orders\"",
+     "See the result, with Undo"
+    ],
+    "behaviour": [
+     "The table follows at every key",
+     "Every record moves by the same number of minutes, so the order and the gaps stay",
+     "Match one: the amount is the real time minus the written one. It can go either way",
+     "Choosing another record keeps the amount that was found and shows that record’s real time",
+     "A time that lands on another day is marked, and the foot says that the figures of both days change",
+     "No record may land later than now: those are named and the button waits",
+     "Times can be typed as 10:17, 1017 or 10:17 am",
+     "All move together or none does",
+     "The time that was written first stays in the history of each record"
+    ],
+    "states": [
+     "By an amount: nine orders 1 h 5 min later, one over midnight",
+     "Match one order",
+     "Only ticked ones",
+     "Too late: five would be later than now",
+     "Done: old and new, Undo"
+    ],
+    "keyboard": [
+     "Tab: down the form, then the ticks, then the button",
+     "Arrow keys: Earlier or Later",
+     "Space: ticks a row",
+     "Enter in a number or a time: shifts"
+    ],
+    "phone": "The form first, then a row per order: new time at the right, \"was 27 Dec, 9:12 am\" below it. The button stays at the bottom edge.",
+    "a11y": [
+     "The amount and the number of records are read out after each change",
+     "The arrow has the word \"becomes\" in the table head",
+     "After it is done the focus is on the new title"
+    ],
+    "copy": [
+     "\"9 orders, each 1 h 5 min later\"",
+     "\"The till was 1 h 5 min slow\", not \"offset +01:05\"",
+     "\"5 orders would be later than now, 28 Dec, 2:40 pm.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column."
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "\"The till was an hour slow yesterday\" answers with old and new, and asks once."
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Photos: choose them, then Adjust date and time, with one picture as the example."
+    }
+   ],
+   "alternatives": [
+    "change-many-at-once",
+    "renumber",
+    "chosen-rows-in-their-own-table"
+   ],
+   "states": [
+    "default",
+    "match-one",
+    "only-ticked",
+    "too-late",
+    "done"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "accounting",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/bulk-actions/shift-the-times.html",
+   "preview": "web/tables/bulk-actions/previews/shift-the-times.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/tables/bulk-actions/previews/shift-the-times-phone.jpg"
+  },
+  {
    "id": "renumber",
    "name": "Renumber records",
    "usefulness": 33,
@@ -2486,7 +2655,12 @@
     "accounting",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bulk-actions/shift-the-times",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/bulk-actions/renumber.html",
    "preview": "web/tables/bulk-actions/previews/renumber.jpg",
    "previewSize": [

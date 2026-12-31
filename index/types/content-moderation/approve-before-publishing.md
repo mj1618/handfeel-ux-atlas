@@ -3,7 +3,7 @@
 
 Posts wait, seen only by their writer and the team, until somebody publishes them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First posts, links from new members, children, health, reviews, shop questions.

@@ -81,5 +81,5 @@ One column, same order. Send at full width at the end. Department opens the list
 ## Also consider
 
 - [On-call doctor by department](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/on-call-doctor-directory.md): One row per department with the doctor on call now. Call, and try the next one if nobody answers.
-- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
+- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.
 - [Consult inbox for the doctor on call](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-inbox.md): Requests by deadline, each with its question on top, a time to come, and the note to write.

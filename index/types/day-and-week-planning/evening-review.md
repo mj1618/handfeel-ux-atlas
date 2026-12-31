@@ -3,7 +3,7 @@
 
 Tick what got done, move the rest, and share the summary it writes for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who work from home or in teams that tell each other in the evening what happened.
@@ -75,3 +75,4 @@ One column: finished, not finished, summary. The button is full width below the 
 
 - [Weekly review in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/weekly-review.md): One left-over task at a time: this week, later, done or drop. Then a day for each.
 - [Done, next, stuck form](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/done-next-stuck-form.md) in Team check-ins: Three short questions due by a set hour; what you finished is already ticked.
+- Alternative to [What I got done](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/what-i-got-done.md): Finished tasks as bars by day or week. Below, the list, and a text ready to copy into a report.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksheet maker: tasks to print, with the answers on their own page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { background: var(--surface-2); }
+.w { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100vh; }
+.set { background: var(--surface); border-right: 1px solid var(--line); padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; }
+.set h1, .set p { margin: 0; }
+.kinds { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; } .kinds legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+.kinds .ui-choice { min-height: 28px; align-items: center; }
+.set .ui-segment { width: 100%; } .set .ui-segment button { flex: 1; }
+.set .ui-stepper { justify-self: start; }
+.out { padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; width: 100%; max-width: 760px; margin-inline: auto; }
+.acts { display: flex; gap: var(--sp-2); }
+.pap { width: 100%; max-width: 760px; margin-inline: auto; min-height: 720px; padding: 40px 48px; box-sizing: border-box; overflow-wrap: anywhere; }
+.pap h2 { margin: 0; font-size: 24px; line-height: 32px; }
+.pap__top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+.who { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 28px; } .who span { flex: 1 1 180px; display: flex; gap: 8px; align-items: end; } .who span::after { content: ""; flex: 1; border-bottom: 1px solid var(--line-field); }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 40px; }
+.tasks li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 40px; font-size: 18px; line-height: 26px; }
+.tasks .no { color: var(--text-muted); font-size: 14px; text-align: right; } .tasks.is-room li { align-items: start; padding-bottom: 72px; } .tasks.is-text { grid-template-columns: minmax(0, 1fr); gap: 10px; } .tasks.is-text li { font-size: 16px; }
+.tasks .ui-btn { color: var(--text-muted); }
+.gap { display: inline-block; min-width: 72px; border-bottom: 1.5px solid var(--text); } .is-text .gap { min-width: 130px; }
+.words { border: 1px solid var(--line-field); border-radius: var(--r-md); padding: 10px 14px; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.tasks b { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) {
+  .w { grid-template-columns: minmax(0, 1fr); } .set { border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; } .out { padding: 16px 16px 96px; }
+  .pap { padding: 24px 18px; min-height: 0; } html { --bar-bottom: 72px; }
+  .kinds { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .kinds .ui-choice { min-height: 40px; align-items: center; }
+  .acts { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .acts .ui-btn { flex: 1; }
+}
+@media print { body { background: none; } .w { display: block; } .set, .bar, .tasks .ui-btn { display: none !important; } .out { padding: 0; } .pap, .pap[hidden] { display: block !important; max-width: none; padding: 0; min-height: 0; border: 0; box-shadow: none; } .pap[data-skip] { display: none !important; } #pa { break-before: page; } .tasks { grid-template-columns: 1fr 1fr; } .tasks li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main class="w">
+<section class="set" aria-label="What goes on the sheet">
+  <h1 class="ui-title">Make a worksheet</h1>
+  <fieldset class="kinds" id="kinds"><legend>Kind of task</legend></fieldset>
+  <div class="ui-field" id="lv"><span class="ui-label" id="lvl">Level</span><span class="ui-segment" role="group" aria-labelledby="lvl" id="level"><button aria-pressed="false" data-value="0">Easy</button><button aria-pressed="true" data-value="1">Medium</button><button aria-pressed="false" data-value="2">Hard</button></span><p class="ui-help" id="lvh"></p></div>
+  <div class="ui-field" id="tx" hidden><label class="ui-label" for="txt">Your text</label><textarea class="ui-textarea" id="txt" rows="9" aria-describedby="txh"></textarea><p class="ui-help" id="txh">Each sentence loses one word.</p></div>
+  <div class="ui-field"><label class="ui-label" for="n">Number of tasks</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="60" value="20" aria-describedby="few"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-help" id="few" role="status"></p></div>
+  <label class="ui-choice" id="rl"><input class="ui-check" type="checkbox" id="room"><span>Leave room for working out</span></label>
+  <label class="ui-choice" id="wl" hidden><input class="ui-check" type="checkbox" id="box" checked><span>Show the missing words in a box</span></label>
+  <div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input" id="ti"></div>
+</section>
+<section class="out" aria-label="The sheet">
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Page" id="view"><button aria-pressed="true" data-value="tasks">Tasks</button><button aria-pressed="false" data-value="answers">Answers</button></span>
+    <div class="acts" data-ui-foot><button class="ui-btn" id="fresh"><i data-ui-icon="refresh"></i>New tasks</button><button class="ui-btn ui-btn--primary" id="print" data-ui-menu="pm"><i data-ui-icon="printer"></i>Print</button></div></div>
+  <article class="ui-paper pap" id="pt" aria-label="Tasks"></article>
+  <article class="ui-paper pap" id="pa" aria-label="Answers" hidden></article>
+</section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pm" popover><button class="ui-menu__item" data-p="both"><span>Tasks and answers</span><span class="ui-menu__end">Answers apart</span></button><button class="ui-menu__item" data-p="pt"><span>Tasks only</span></button><button class="ui-menu__item" data-p="pa"><span>Answers only</span></button></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, S = ui.state;
+const KINDS = { times: ['Times tables', ['Tables of 2, 5 and 10', 'Tables of 3 to 9', 'Tables of 11 to 19']], add: ['Plus and minus', ['Up to 20', 'Up to 200', 'Up to 1,000']], div: ['Division', ['By 2, 5 and 10', 'By 3 to 9', 'By 11 to 19']], pct: ['Percentages', ['10% and 50%', '5% steps up to 30%', 'Any percentage']], text: ['Gaps in my own text'] };
+$('#kinds').insertAdjacentHTML('beforeend', Object.entries(KINDS).map(([k, v]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="${k}"><span>${v[0]}</span></label>`).join(''));
+const TEXT = 'We only collect what we need to deliver an order. Before we answer a request, we check who is asking. Details that went to the wrong person are reported on the same day. Customer lists stay in the shop system. Old customers are deleted after two years. Nobody sends personal details to a private address. The privacy officer decides whether a customer has to be told. Printed orders go into the locked bin.';
+let seed = 4182; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+const span = (a, b, st = 1) => Array.from({ length: Math.floor((b - a) / st) + 1 }, (_, i) => a + i * st), num = x => x.toLocaleString('en-AU');
+/* every task that exists for a kind and level: [question, answer] */
+function pool() {
+  const { kind, level: l } = X, out = [];
+  if (kind === 'times' || kind === 'div') for (const a of [[2, 5, 10], span(3, 9), span(11, 19)][l]) for (const b of span(2, l ? 12 : 10)) out.push(kind === 'times' ? [`${a} × ${b}`, num(a * b)] : [`${a * b} ÷ ${a}`, num(b)]);
+  if (kind === 'add') for (const a of [span(8, 19), span(47, 198, 5), span(215, 989, 27)][l]) for (const b of [span(2, 9), span(13, 46, 4), span(104, 214, 13)][l]) out.push(rnd() < .5 ? [`${a} − ${b}`, num(a - b)] : [`${a} + ${b}`, num(a + b)]);
+  if (kind === 'pct') for (const p of [[10, 50], [5, 15, 20, 25, 30], [8, 12, 35, 45, 65, 85]][l]) for (const a of [span(20, 200, 10), span(20, 200, 20), span(25, 400, 25)][l]) out.push([`${p}% of $${a}`, ui.money(p * a / 100).replace('.00', '')]);
+  return out;
+}
+const DULL = new Set('about above after again before their there these those which would where while other should could every'.split(' '));
+const sentences = () => ($('#txt').value.match(/[^.!?\n]+[.!?]?/g) || []).map(s => s.trim()).filter(s => words(s).length);
+const words = s => [...s.matchAll(/[\p{L}\d’'-]+/gu)].filter(m => (m[0].length > 4 || /^\d+$/.test(m[0])) && !DULL.has(m[0].toLowerCase()) && m.index > 0).map(m => [m.index, m[0]]);
+let X = { kind: 'times', level: 1, items: [], no: 4182, view: 'tasks' }, all = [], used = new Set();
+const want = () => Math.max(1, Math.min(60, parseInt($('#n').value, 10) || 1));
+function take() { const free = all.filter(t => !used.has(t[0])); if (!free.length) return null; const t = free[Math.floor(rnd() * free.length)]; used.add(t[0]); return t; }
+function gapOf(s, not) { const w = words(s), c = w.filter(x => x[0] !== not); const [i, t] = (c.length ? c : w)[Math.floor(rnd() * (c.length || w.length))]; return { s, i, t }; }
+/* keep what is there, and only add or drop at the end */
+function fill(anew) {
+  if (X.kind === 'text') { const l = sentences(), old = X.items; X.items = l.slice(0, want()).map((s, k) => !anew && old[k]?.s === s ? old[k] : gapOf(s, old[k]?.s === s ? old[k].i : -1)); X.max = l.length; }
+  else { if (anew) { X.items = []; used.clear(); all = pool(); } X.max = all.length; while (X.items.length > want()) used.delete(X.items.pop()[0]); while (X.items.length < want()) { const t = take(); if (!t) break; X.items.push(t); } }
+}
+const line = (t, ans) => t.s ? `${esc(t.s.slice(0, t.i))}${ans ? `<b>${esc(t.t)}</b>` : '<span class="gap"><span class="ui-sr">gap</span></span>'}${esc(t.s.slice(t.i + t.t.length))}` : `<span class="ui-num">${t[0]} = ${ans ? `<b>${t[1]}</b>` : '<span class="gap"></span>'}</span>`;
+function draw() {
+  const a = document.activeElement?.dataset?.swap, text = X.kind === 'text', title = $('#ti').value.trim() || 'Worksheet', cls = `tasks ${text ? 'is-text' : ''}`;
+  const box = text && $('#box').checked && X.items.length ? `<p class="words" aria-label="Missing words">${X.items.map(t => t.t.toLowerCase()).sort().map(w => `<span>${esc(w)}</span>`).join('')}</p>` : '';
+  const empty = '<p>Type or paste a few sentences on the left. They turn into tasks here.</p>';
+  $('#pt').innerHTML = `<div class="pap__top"><h2>${esc(title)}</h2><span class="ui-num">Sheet ${X.no}</span></div><div class="who"><span>Name</span><span>Date</span></div>${box}${X.items.length ? `<ol class="${cls} ${$('#room').checked && !text ? 'is-room' : ''}">${X.items.map((t, i) => `<li><span class="no ui-num">${i + 1}.</span><span>${line(t)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-swap="${i}" aria-label="Swap task ${i + 1}">${icon('refresh', 'sm')}</button></li>`).join('')}</ol>` : empty}`;
+  $('#pa').innerHTML = `<div class="pap__top"><h2>Answers: ${esc(title)}</h2><span class="ui-num">Sheet ${X.no}</span></div><p style="margin:8px 0 24px">Belongs to the sheet with the number ${X.no}.</p>${X.items.length ? `<ol class="${cls}">${X.items.map((t, i) => `<li><span class="no ui-num">${i + 1}.</span><span>${line(t, 1)}</span></li>`).join('')}</ol>` : empty}`;
+  $('#pt').hidden = X.view !== 'tasks'; $('#pa').hidden = X.view === 'tasks';
+  $('#lv').hidden = $('#rl').hidden = text; $('#tx').hidden = $('#wl').hidden = !text; if (!text) $('#lvh').textContent = KINDS[X.kind][1][X.level];
+  const few = X.items.length < want(), f = few ? text ? X.max ? `Your text has ${X.max} ${X.max === 1 ? 'sentence' : 'sentences'}, so there ${X.max === 1 ? 'is 1 task' : `are ${X.max} tasks`}.` : '' : `Only ${X.max} different tasks exist at this level.${X.level < 2 ? ' Choose a harder one for more.' : ''}` : ''; if ($('#few').textContent !== f) $('#few').textContent = f;
+  $('#fresh').disabled = $('#print').disabled = !X.items.length;
+  if (a) $(`[data-swap="${a}"]`)?.focus({ preventScroll: true });
+}
+const snap = () => { const o = { items: [...X.items], no: X.no, used: new Set(used) }; return () => { X.items = o.items; X.no = o.no; used = o.used; draw(); }; };
+function newNo() { X.no = 1000 + (X.no * 37 + 611) % 9000; }
+$('#kinds').addEventListener('change', e => { const was = KINDS[X.kind][0]; X.kind = e.target.value; if ([was, 'Privacy basics', ''].includes($('#ti').value.trim())) $('#ti').value = X.kind === 'text' ? 'Privacy basics' : KINDS[X.kind][0]; newNo(); fill(true); draw(); });
+$('#level').addEventListener('ui:change', e => { X.level = +e.detail.value; newNo(); fill(true); draw(); });
+$('#view').addEventListener('ui:change', e => { X.view = e.detail.value; draw(); });
+$('#n').addEventListener('input', () => { if ($('#n').value) { fill(); draw(); } }); $('#n').addEventListener('blur', () => { $('#n').value = want(); });
+$('#txt').addEventListener('input', () => { fill(); draw(); }); $('#ti').addEventListener('input', draw); $('#room').onchange = $('#box').onchange = draw;
+$('#fresh').onclick = () => { const back = snap(); newNo(); fill(true); draw(); ui.toast(`${X.items.length} new tasks. This is sheet ${X.no}`, { action: 'Undo', onAction: back }); };
+$('#pt').addEventListener('click', e => { const b = e.target.closest('[data-swap]'); if (!b) return; const i = +b.dataset.swap, t = X.items[i];
+  if (t.s) { if (words(t.s).length < 2) return ui.toast('This sentence has no other long word to leave out'); X.items[i] = gapOf(t.s, t.i); }
+  else { const nu = take(); if (!nu) return ui.toast('Every task of this level is on the sheet already'); used.delete(t[0]); X.items[i] = nu; }
+  if (X.out) { X.out = 0; newNo(); } draw(); ui.say(`Task ${i + 1} swapped`); });
+$('#pm').addEventListener('click', e => { const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return; ui.hide($('#pm')); $('#pt').toggleAttribute('data-skip', p === 'pa'); $('#pa').toggleAttribute('data-skip', p === 'pt'); X.out = 1; setTimeout(() => window.print(), 60); });
+if (S === 'from-my-text') { X.kind = 'text'; $('#n').value = 8; } if (S === 'answers') X.view = 'answers'; if (S === 'not-enough') { X.level = 0; $('#n').value = 40; $$('#level button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0)); } if (S === 'room-to-work') { $('#room').checked = true; $('#n').value = 8; X.kind = 'pct'; }
+if (S === 'no-text') X.kind = 'text'; else $('#txt').value = TEXT;
+$(`[name=kind][value=${X.kind}]`).checked = true; $('#ti').value = X.kind === 'text' ? 'Privacy basics' : KINDS[X.kind][0];
+if (X.view === 'answers') $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'answers'));
+fill(true); draw();
+</script>
+</body>
+</html>

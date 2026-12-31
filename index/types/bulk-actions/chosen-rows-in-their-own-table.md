@@ -3,7 +3,7 @@
 
 Tick rows, open just those in a small table, and edit each one. The full table changes too.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Eight to fifty records that each need their own values: prices, stock, owners, notes, dates
@@ -86,4 +86,5 @@ The bar stands at the bottom with the one button. Each order becomes a card with
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md): Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Selection tray across searches (basket)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/collect-across-pages.md): What you tick gathers in a panel beside the list and stays there through every search and page.
+- Alternative to [Shift the times of many records](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/shift-the-times.md): Say how much earlier or later, or give the real time of one record, and all move by the same amount.
 - Alternative to [Selection tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/selection-tray.md) in Personal photo libraries: Chosen photos wait in a strip at the bottom, in order, while you look further.

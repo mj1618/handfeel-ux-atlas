@@ -4,7 +4,7 @@
 Prove that a domain, bank account, phone number or email address is yours, or get a new number, and get it working.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: domain setup, domain verification, DNS records, custom domain, sending domain, SPF and DKIM, bank connection, bank feed, link bank account, open banking consent, OAuth consent, sender verification, verify email address, verify ownership, micro-deposits, penny test, Domain Connect, link account, verify phone number, phone verification, SMS verification, OTP verification, text message code, confirm mobile number, voice call code, SSO setup, SAML setup, OIDC setup, configure single sign-on, identity provider setup, enforce SSO, buy a phone number, phone number settings, text message gateway settings, SMS gateway, sender ID, sending number, virtual number, bring your own provider, BYO carrier.
+10 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: domain setup, domain verification, DNS records, custom domain, sending domain, SPF and DKIM, bank connection, bank feed, link bank account, open banking consent, OAuth consent, sender verification, verify email address, verify ownership, micro-deposits, penny test, Domain Connect, link account, verify phone number, phone verification, SMS verification, OTP verification, text message code, confirm mobile number, voice call code, SSO setup, SAML setup, OIDC setup, configure single sign-on, identity provider setup, enforce SSO, buy a phone number, phone number settings, text message gateway settings, SMS gateway, sender ID, sending number, virtual number, bring your own provider, BYO carrier, mail server settings, IMAP and SMTP settings, incoming mail server, outgoing mail server, manual mail account setup, custom SMTP, mail autodiscover, POP3 settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a company wants its staff to sign in with their work account: **Single sign-on setup** (`single-sign-on-setup`). A test with the admin’s own account comes before anybody else notices, so nobody is locked out.
 - If the bank cannot be connected, and money will leave the account: **Micro-deposit verification** (`small-deposit-proof`). It works with any account number. It takes up to two working days.
 - If your product sends texts or takes calls for the customer: **Get a number for texts and calls** (`get-a-sending-number`). They get a number that works in a minute, or keep their provider, and a test proves it.
+- If a mailbox has no sign-in page to share, only servers and a password: **Mail server settings (IMAP and SMTP)** (`mail-server-settings`). Settings are found from the address, and each way is tested by itself.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Single sign-on setup | A sign-in provider | Swaps values, tests, switches on | 15 to 30 minutes | Email sent in another field | SAML and OIDC providers | High: test and way back |
 | Send setup steps to a colleague | Whatever the steps prove | Types a colleague’s email | Hours to days | It lies in somebody’s inbox | Anybody with email | Medium: a page without sign-in |
 | Get a number for texts and calls | Nothing: the number is new | Picks a number, sends a test | About 2 minutes | The number cannot send texts | New numbers, or listed providers | High: a phone company behind it |
+| Mail server settings (IMAP and SMTP) | A mailbox, by signing in to it | Checks or types servers, tests | 1 minute found, 10 by hand | A wrong port or password | Every mail provider with IMAP | Medium: clear answers to failed tests |
 | Micro-deposit verification | A bank account number | Reads a code off the statement | 1 to 2 working days | People forget to come back | Every bank account | Medium, plus a payment provider |
 
 ## Options
@@ -75,7 +77,12 @@ Send a link that shows only these steps. You both see which ones are done. Best 
 Pick a free number by area and digits, or connect your own provider, then send yourself a test. Best for: CRM, booking, help desk and shop products that text or call for their customers. Avoid when: You only need to know that a number belongs to somebody. Verify it with a code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/get-a-sending-number.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/get-a-sending-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/get-a-sending-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/get-a-sending-number.html)
 
-### 9. Micro-deposit verification (`small-deposit-proof`)
+### 9. Mail server settings (IMAP and SMTP) (`mail-server-settings`)
+
+Server, port and lock are found from the address or typed by hand; receiving and sending are tested apart. Best for: Help desks, CRMs, invoicing and mail apps whose customers have their own mail provider. Avoid when: The provider offers a sign-in page. Use OAuth and never see the password.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/mail-server-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/mail-server-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/mail-server-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/mail-server-settings.html)
+
+### 10. Micro-deposit verification (`small-deposit-proof`)
 
 We send 1 cent with a code to your bank account, and you type the code here. Best for: Direct debits, payouts and supplier payments, when the bank cannot be connected. Avoid when: The account is needed today, or the bank can be connected by signing in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/small-deposit-proof.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/small-deposit-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/previews/small-deposit-proof-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/connect-and-verify/small-deposit-proof.html)
@@ -94,6 +101,7 @@ We send 1 cent with a code to your bank account, and you type the code here. Bes
 - Requiring single sign-on for everybody without a test, or without one owner who can still use a password. One wrong value then locks out the whole company.
 - Selling a number that cannot text to somebody who wants to text. Ask first what it must do.
 - A bought number that rings nowhere. Ask who answers on the same page.
+- One “Connection failed” for receiving and sending together. Test each way and say how far it got: name, port, lock or password.
 
 ## Often used with it
 

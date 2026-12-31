@@ -3,7 +3,7 @@
 
 Drag the ruler or type today’s weight; a smoothed line shows where it is going.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any single body figure over months: weight, waist, blood pressure at home.
@@ -79,4 +79,4 @@ Entry fills the width on top, then the headline and chart, then the last entries
 - [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md): Note something about yourself every day, and see what it shows.
 - Alternative to [Growth chart with percentiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/growth-chart.md) in Baby trackers and growth charts: The child's weight, length or head as a line between the usual curves, with one plain sentence.
 - Alternative to [Blood pressure log with a keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/keypad-log.md) in Health readings taken at home: Tap upper, lower and pulse on large keys; the box jumps on, then your average updates.
-- Alternative to [One measure, from day to year](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-measure-day-to-year.md): One measure fills the page. Day, week, month or year, with your usual band behind it.
+- Alternative to [Weekly injection tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/weekly-injection.md) in Medicines and interaction warnings: Log a weekly injection and see dose step, place on the body, side effects and weight together.

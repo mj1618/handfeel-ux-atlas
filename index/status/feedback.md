@@ -173,7 +173,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Forced update screen `forced-update` | screen | 23 | built | `error-pages` | 1 of 4 | The app must be updated before going on |
 | System requirements check `requirements-check` | component | 22 | reviewed | `status-pages` `device-permission-prompts` | 2 of 3 | Tests whether this device and line are good enough |
 | Turn your device `rotate-device` | screen | 22 | built | `error-pages` | 1 of 3 | Asks to turn the phone or make the window larger |
-| Battery level `battery-level` | element | 21 | mapped |  | 0 of 0 | Charge left, and a saver mode |
+| Battery level `battery-level` | element | 21 | built | `small-marks` | 1 of 1 | Charge left, and a saver mode |
 | Timed out page `timed-out-page` | page | 21 | mapped |  | 0 of 3 | The visit has ended; says what was kept |
 | Buffering indicator `buffering` | element | 20 | mapped |  | 0 of 3 | Film or sound waits for data |
 | Emergency alert to the public `emergency-alert-to-the-public` | screen | 20 | mapped |  | 0 of 0 | Who, how, words, map area |

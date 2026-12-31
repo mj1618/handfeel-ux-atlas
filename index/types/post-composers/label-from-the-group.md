@@ -3,7 +3,7 @@
 
 Pick one of the board’s own labels before you post. It stands on the post, and a press on it filters.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities and staff boards where three to ten kinds of posts share one page.
@@ -85,3 +85,4 @@ Form first, board below, one column. Labels wrap and are 44 px high; after posti
 - [New topic form with similar topics](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/start-a-topic.md): As you type the title, topics like it appear with their answers. The form asks what each board needs.
 - [Create post box above a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
 - [Feed with topic chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/topic-chips.md) in Feed pages: A row of topics on top; press one and the feed shows only that.
+- Alternative to [Choose your label in this group (user flair)](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/choose-your-flair.md) in Groups and followers: Pick a label or write your own. It stands beside your name on every post in this group.

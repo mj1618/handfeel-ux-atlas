@@ -3,7 +3,7 @@
 
 Pick a free number by area and digits, or connect your own provider, then send yourself a test.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, booking, help desk and shop products that text or call for their customers.

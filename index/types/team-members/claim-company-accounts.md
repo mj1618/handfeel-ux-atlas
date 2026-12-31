@@ -3,7 +3,7 @@
 
 Find accounts staff made alone with their work address, and let each one join or move away.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that spread from person to person before the company buys them: files, notes, design, chat.

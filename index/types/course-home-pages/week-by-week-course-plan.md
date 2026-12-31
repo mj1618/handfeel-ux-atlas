@@ -3,7 +3,7 @@
 
 Pick a week and see what to do before class, in class and after. It opens on this week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes that move together and meet on fixed days, online or in a room.
@@ -87,7 +87,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders/drip-schedule.md) in Course builders: Each section opens at once, on a date, after some days, or after the one before it.
 - Alternative to [Class announcements stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/class-announcements-stream.md): The newest message from the teacher comes first, with its lessons and questions attached.
-- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
+- Alternative to [Course reading list by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md): What to read each week, must or extra, with one button to get each book, scan or page.
 
 ## Tested by agents, not by people
 

@@ -3,8 +3,8 @@
 
 Let someone keep their own details, look and sign-in right and safe.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: profile-security/find-a-lost-device.
-7 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: account page, account settings, user profile, edit profile, my account, personal info, security settings, active sessions, signed-in devices, theme picker, dark mode setting, language settings, delete account, close account, find my device, find my phone, lost mode, device locator, remote wipe, remote lock.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: profile-security/account-panel-over-the-page, profile-security/find-a-lost-device.
+8 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: account page, account settings, user profile, edit profile, my account, personal info, security settings, active sessions, signed-in devices, theme picker, dark mode setting, language settings, delete account, close account, find my device, find my phone, lost mode, device locator, remote wipe, remote lock, embedded account panel, account panel, account component, user button, account modal, manage account window, embeddable account management, hosted settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look at the product for hours a day: **Appearance settings with previews** (`look-by-eye`). Theme, text size and row height are chosen by looking, not by reading names.
 - If people signed up by themselves: **Delete account flow** (`leaving`). Many privacy laws ask for deletion on request, and 30 days to return saves regret.
 - If your app runs on phones, tablets or trackers that people lose: **Find my device (map, ring, lock, wipe)** (`find-a-lost-device`). It shows where the thing is, and lets it ring, lock and ask for a call before anything is wiped.
+- If people change one thing and want to go on, or several products share one account: **Account panel over any page** (`account-panel-over-the-page`). It opens over the work, and one ready part serves every product.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Active sessions list | Every signed-in device | One press per device | At once | None; password for a new password | Sign in again there | Two-line rows, same buttons |
 | Appearance settings with previews | Theme, text, rows, formats | Pick a picture | At once, saved by itself | None | Undo beside Saved | Pictures beside names |
 | Delete account flow | Ending the account | Read, confirm, wait | Closed now, deleted in 30 days | Password | Sign in within 30 days | One column, full-width buttons |
+| Account panel over any page | Profile, sign-in, team and billing | In a panel over your work | On Save, per row | Code for email, password for password | Undo after saving | Fills the screen, list first |
 | Find my device (map, ring, lock, wipe) | One lost device | Ring, lock, then wipe | At once, or when online | Password if not used recently | Unlock it; wiping is final | Map above, actions below |
 
 ## Options
@@ -61,7 +63,12 @@ Choose theme, text size and row height from small pictures of the product. Best 
 See what is deleted and what stays, confirm, then have 30 days to come back. Best for: Accounts people opened by themselves, with personal data in them. Avoid when: The company owns the account. Then an admin removes the person, and their work is handed over. In the test: Straight about what goes, what stays and until when. Nothing begs you to remain.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/leaving-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/leaving.html)
 
-### 7. Find my device (map, ring, lock, wipe) (`find-a-lost-device`)
+### 7. Account panel over any page (`account-panel-over-the-page`)
+
+Press your picture: profile, sign-in, team and billing open in a panel over the page you are on. Best for: Products with a small account area, and companies whose products share one sign-in. Avoid when: There are more than about six parts, or long tables. Give those a settings area.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/account-panel-over-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/account-panel-over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/account-panel-over-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/account-panel-over-the-page.html)
+
+### 8. Find my device (map, ring, lock, wipe) (`find-a-lost-device`)
 
 See the lost device on a map, then make it ring, lock it with a message, or wipe it. Best for: Phone makers, company device management, trackers, vehicles, tools and tills that move about. Avoid when: You only have a website. You can sign a browser out, not find it: use the list of signed-in devices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/find-a-lost-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/find-a-lost-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/previews/find-a-lost-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/profile-security/find-a-lost-device.html)
@@ -83,6 +90,7 @@ See the lost device on a map, then make it ring, lock it with a message, or wipe
 - The delete page only says “this cannot be undone”. List what goes and what stays, and offer a copy first.
 - Visibility settings on another page than the field. Put “who can see your phone” beside the phone.
 - Offering to wipe a lost device first. After that it can no longer be found: put ring and lock before it, and say so in the question.
+- An account panel that closes with a half-typed field, or that loses what was typed on the page behind it.
 
 ## Test results
 
@@ -113,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-dark-switches.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/read-only-forms.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=profile-security. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.json

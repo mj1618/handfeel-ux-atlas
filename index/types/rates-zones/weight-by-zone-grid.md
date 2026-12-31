@@ -3,7 +3,7 @@
 
 Weights down the side, zones across the top; type prices or paste them from a spreadsheet.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Parcel prices by weight, carrier rate cards, and any fee that depends on two things.
@@ -89,6 +89,7 @@ A select chooses the zone and the table becomes one column of prices beside the 
 - [Zones with rates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- Alternative to [City tax by night, age and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/by-night-age-and-area.md): Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line.
 
 ## Tested by agents, not by people
 

@@ -3,8 +3,8 @@
 
 See who has access, let people in, and take access away cleanly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/scan-the-code-beside-you, team-members/all-invite-links, team-members/family-group, team-members/claim-company-accounts.
-13 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group, QR code invite, scan to join, invite in person, join by QR code, domain capture, domain control, claim accounts, managed users, account takeover by the company, invite link manager, manage invite links, revoke invite link, expiring invite link, invite settings, revoke invite links, claim a company domain.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: team-members/pending-invites, team-members/user-groups, team-members/approve-new-members, team-members/scan-the-code-beside-you, team-members/all-invite-links, team-members/family-group, team-members/things-without-an-owner, team-members/claim-company-accounts.
+14 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: user management, manage users, invite members, invite teammates, team settings, seats, members table, staff accounts, users and permissions, offboarding, SCIM, access management, add user, remove user, invite people, team management, pending invites, resend invitation, revoke invitation, invitation status, approve members, join requests, access requests, member approval, user groups, teams, group permissions, dynamic groups, family plan, family account, family sharing, household, shared subscription, family group, QR code invite, scan to join, invite in person, join by QR code, domain capture, domain control, claim accounts, managed users, account takeover by the company, invite link manager, manage invite links, revoke invite link, expiring invite link, invite settings, revoke invite links, claim a company domain, orphaned records, ownerless groups, orphaned flows, orphaned automations, orphaned files, unowned items, reassign owner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you do not have the addresses, or the group is large and open: **Invite link and domain join** (`link-or-domain`). People let themselves in, so a wrongly typed address does not matter. Give the lowest role and set an end.
 - If people can ask to come in, and somebody has to check them first: **Approve new members** (`approve-new-members`). Who they are, how they came and what seat they cost stand beside Accept and Decline.
 - If members own customers, orders or connections, and one of them leaves: **Offboard a member** (`someone-is-leaving`). A plain remove button ends the access but leaves the work in the old name.
+- If people have left already, and groups, automations or files still carry their name: **Things without an owner** (`things-without-an-owner`). It finds what was missed, says what will stop, and asks the member who uses it most to take over.
 - If your customers are companies with their own staff directory: **Directory groups mapped to roles** (`directory-groups`). Joining, changing role and leaving then follow the directory, with nothing to forget.
 - If one person pays for a household, and up to about ten people share the plan: **Family plan members** (`family-group`). Places, shared space and privacy are what a family asks about. Roles are not.
 - If the new person stands next to you, and has a phone: **Invite with a QR code on the screen** (`scan-the-code-beside-you`). No address is typed, and you both see at once that it worked.
@@ -39,6 +40,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | All invite links | Every link that was made | Knowing who came by which link | One link, or all | At once, with undo | People stay when a link goes | Good: rows become cards |
 | Family plan members | Places in a household | Sharing one plan at home | One by one, up to six | When they accept; removing has undo | Fear that the payer sees everything | Best: made for a phone |
 | Directory groups mapped to roles | Groups, not single persons | Large companies | Hundreds | After Apply, then by itself | One change reaches many | For checking, not set-up |
+| Things without an owner | What people left behind | Finding owners afterwards | None, or everybody active asked | On their yes, or at once | Nobody says yes | Good: rows become cards |
 | Claim accounts with your email domain | Accounts made outside your team | Bringing scattered accounts together | Everybody at your domain | When they answer, or time ends | People feel taken over | Good: one long page |
 
 ## Options
@@ -103,7 +105,12 @@ The places of a shared plan as rows: who is in, who is invited, and which are st
 Give each company directory group a role. People come, change and go with the group. Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory. Avoid when: Small teams, or customers without a staff directory. In the test: Sober and safe: nothing happens until you have read how many people it touches.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/directory-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/directory-groups.html)
 
-### 13. Claim accounts with your email domain (`claim-company-accounts`)
+### 13. Things without an owner (`things-without-an-owner`)
+
+Groups, automations and files whose owner has left: ask who uses each most, hand over, or archive. Best for: Teams of 20 and more, where people make their own groups, automations and shared files. Avoid when: Everything belongs to the company and not to a person, or every leaver goes through the offboarding page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/things-without-an-owner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/things-without-an-owner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/things-without-an-owner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/things-without-an-owner.html)
+
+### 14. Claim accounts with your email domain (`claim-company-accounts`)
 
 Find accounts staff made alone with their work address, and let each one join or move away. Best for: Products that spread from person to person before the company buys them: files, notes, design, chat. Avoid when: Accounts cannot exist outside a team, or the domain belongs to several companies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/claim-company-accounts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/claim-company-accounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/previews/claim-company-accounts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/team-members/claim-company-accounts.html)
@@ -129,6 +136,8 @@ Find accounts staff made alone with their work address, and let each one join or
 - A family plan that does not say what the organiser can see. People then do not join.
 - Taking over somebody’s own account without telling them first. Give them time, and a way to keep it private.
 - Withdrawing a link and leaving open whether the people who came through it stay.
+- Making somebody an owner without telling them. Ask, or send an email with the list.
+- Finding an automation without an owner only when it has stopped.
 
 ## Test results
 

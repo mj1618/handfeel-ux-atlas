@@ -88,4 +88,4 @@ Rows turn into cards: name and version, licence at the right, brought in by, age
 - [Vulnerabilities list](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/vulnerability-list.md): A table of weak spots, worst first, each with the version that fixes it.
 - [Fixes grouped by update](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/fixes-by-update.md): Tick updates and see how many weak spots they fix together.
 - [Container image scan by layer](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/container-image-scan.md): The layers of an image with their weak spots, base image apart from what you added.
-- [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md): Keep track of what could go wrong and which rules must be met, with who does what about it.
+- [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md): Keep track of what could go wrong, which rules and laws must be met, and who does what about it.

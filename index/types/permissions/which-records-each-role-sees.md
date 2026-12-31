@@ -3,7 +3,7 @@
 
 Set None, Own, Team or All for each kind of record, and see the list one person is left with.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, sales, help desk and clinic software where everybody uses the same pages but not the same records.

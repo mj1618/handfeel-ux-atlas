@@ -3,7 +3,7 @@
 
 A small panel under the sign-in field offers the saved logins and fills in both fields.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Browser add-ons, phones, and any product that signs people in to other sites.
@@ -75,6 +75,7 @@ The panel is a strip at the bottom of the screen, above the keyboard. The card t
 - phone: The system shows the login above the keyboard and asks for a face or finger. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/sign-in-on-phone/)
 - tablet: As on the phone, with the panel at the field. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/sign-in-on-tablet/)
 - tv: No typing: a code on the screen, confirmed on the phone where the login is saved.
+- Equivalent to [Authenticator: list of changing sign-in codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/changing-sign-in-codes.md): One row per account with a code that lives 30 seconds. Press the row to copy it.
 
 ## Also consider
 

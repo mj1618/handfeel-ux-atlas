@@ -3,7 +3,7 @@
  "name": "Integrations, API keys and webhooks",
  "section": "settings",
  "job": "Connect other systems, see that they work, and repair them when they do not.",
- "summary": "Directory, status, repair, settings, item links, databases, email, data map, AI assistants, keys, webhooks.",
+ "summary": "Directory, status, repair, settings, item links, databases, email, spreadsheet, AI assistants, keys, webhooks.",
  "usefulness": 67,
  "aka": [
   "app directory",
@@ -73,7 +73,15 @@
   "SKU matching",
   "match products",
   "package import",
-  "item matching"
+  "item matching",
+  "spreadsheet add-in",
+  "Excel add-in",
+  "Google Sheets add-on",
+  "worksheet functions",
+  "custom functions",
+  "spreadsheet plug-in",
+  "live link to a workbook",
+  "work from a spreadsheet"
  ],
  "tags": [
   "settings",
@@ -84,7 +92,8 @@
   "errors",
   "developers",
   "payments",
-  "channels"
+  "channels",
+  "spreadsheet"
  ],
  "decide": [
   {
@@ -176,6 +185,11 @@
    "if": "Products arrive from another system and you have to say which of yours they are",
    "use": "pair-items-that-arrive",
    "because": "Sure matches go in one press, and only the doubtful ones need a look."
+  },
+  {
+   "if": "Customers copy your figures into their own workbook every week",
+   "use": "work-from-a-spreadsheet",
+   "because": "The formulas stay in their sheet, refresh, and changes can go back."
   }
  ],
  "compare": {
@@ -331,6 +345,14 @@
     "No, only unlinked items",
     "Here, per item",
     "Medium: matching and pack sizes"
+   ],
+   "work-from-a-spreadsheet": [
+    "Can I use it in Excel?",
+    "A cell and its formula",
+    "Office staff, analysts",
+    "No, but says how old",
+    "In the cell or side panel",
+    "High: one per spreadsheet program"
    ]
   }
  },
@@ -374,7 +396,8 @@
   "A connection that quietly runs on one person’s sign-in, and stops on their last day.",
   "Collecting wishes for apps without ever answering. Say planned, or not planned and why.",
   "Pausing or renaming a source without saying which reports live on it.",
-  "Linking by a similar name without asking. A pack of 10 is not a single one, and the stock is wrong the same day."
+  "Linking by a similar name without asking. A pack of 10 is not a single one, and the stock is wrong the same day.",
+  "Figures in a workbook without the time they come from. Old ones look like new ones."
  ],
  "usedIn": [
   "settings-pages",
@@ -407,7 +430,8 @@
   "app-authorisation",
   "connected-app-access",
   "report-builders",
-  "feedback-forms"
+  "feedback-forms",
+  "spreadsheet-parts"
  ],
  "sources": [
   {
@@ -728,6 +752,22 @@
    "url": "https://support.sellbrite.com/en/articles/3367178-step-4-link-listings-to-sellbrite-products",
    "publisher": "Sellbrite",
    "howUsed": "Equal codes link by themselves, the rest is linked by hand, and new products are made only with care.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create custom functions in Excel",
+   "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/excel/custom-functions-overview",
+   "publisher": "Microsoft",
+   "howUsed": "An add-in adds functions that are used like SUM(). Basis for the formulas.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Import, edit & sync Salesforce data with Google Sheets",
+   "url": "https://support.google.com/docs/answer/9073952",
+   "publisher": "Google",
+   "howUsed": "Side panel to import, refresh by hand or on a schedule, and update records from the sheet. Basis for the panel and sending back.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -2834,6 +2874,123 @@
    "height": 760,
    "width": "full",
    "apps": [
+    "analytics",
+    "any"
+   ]
+  },
+  {
+   "id": "work-from-a-spreadsheet",
+   "name": "Spreadsheet add-in",
+   "usefulness": 38,
+   "idea": "Your figures inside people’s own workbook: formulas that refresh, and a side panel to send changes back.",
+   "bestFor": "Accounting, stock, planning and research tools whose customers calculate in a spreadsheet anyway.",
+   "avoidWhen": "People need the figures once: a download is enough. Many people change the same records at the same time.",
+   "tradeoffs": {
+    "gains": [
+     "People keep their own sheet, layout and sums",
+     "Figures refresh instead of being pasted every week",
+     "Nobody has to know the formula, the panel writes it",
+     "Changes wait in a list before they go out"
+    ],
+    "costs": [
+     "Works only where the add-in is installed and signed in",
+     "Old figures look like new ones unless their time is shown",
+     "Has to be kept working in each spreadsheet program"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Excel add-ins",
+    "Data connector for Salesforce in Google Sheets"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The person’s own sheet with a formula line above it",
+     "Cells from the product have a small corner; prices that were changed and not sent are tinted",
+     "Side panel, 360 px: time of the figures with Refresh, then three tabs: Get data, Send back, Workbooks",
+     "Get data: what the chosen cell is in words, a search, and hits with their present value",
+     "Send back: each change as “from 24.00 to 26.00”",
+     "Workbooks: ready sheets to put in"
+    ],
+    "flow": [
+     "Choose an empty cell, search “stock candle”, press the hit: the formula stands in the cell",
+     "Or type it: =SHOP.SALES(\"Fitzroy\",\"2026-12\")",
+     "Refresh: the figures change, and the cells that changed are tinted",
+     "Type a new price over a price cell: the formula stays and the change waits under Send back",
+     "Send: each change is taken or refused with its reason",
+     "Workbooks: one press fills the sheet with formulas that are ready"
+    ],
+    "behaviour": [
+     "Nothing goes to the product before Send is pressed",
+     "Only prices can be changed here. Any other cell that is typed over leaves the product and says so, with Undo",
+     "Somebody else changed the price meanwhile: it says who and when, and offers “Send 32.00 anyway”",
+     "A price below the cost is refused; the cell keeps it and the reason stands beside it",
+     "A wrong formula shows #N/A or #NAME? in the cell and the reason in the panel: “There is no shop called Fitzroi”",
+     "Signed out: the last figures stay, with their time; no refresh and no sending",
+     "Filling in a ready workbook can be undone",
+     "The panel can be closed; formulas go on working"
+    ],
+    "states": [
+     "Default: a cell from the product and what it is",
+     "Send changes: two prices wait",
+     "One refused: a colleague changed the price",
+     "Ready workbooks: an empty sheet",
+     "Formula error: the reason in words",
+     "Signed out: yesterday’s figures"
+    ],
+    "keyboard": [
+     "Arrow keys: from cell to cell",
+     "Enter or F2: edit; typing starts a new value",
+     "Enter: save and go down, Tab: save and go right, Escape: leave it as it was",
+     "Delete: empty the cell"
+    ],
+    "phone": "The sheet scrolls in the upper part, the panel stands below it. Most phones allow no add-ins, so the sheet then only shows the last figures.",
+    "a11y": [
+     "The sheet is a grid with one cell in the tab order",
+     "What a cell is stands as text in the panel and is read out",
+     "Refused changes have words, not only colour"
+    ],
+    "copy": [
+     "“Figures from 9:02 am. 7 changed”",
+     "“Send 2 changes to the shop. Customers see the new prices at once”",
+     "Function names are plain words: SALES, STOCK, COST, PRICE"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The workbook opens with the last figures; refresh and sending wait for the computer"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Sheet with the panel over its right half"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Installed add-in with its own button in the program’s bar"
+    }
+   ],
+   "alternatives": [
+    "compare-both-sides",
+    "imports-exports/scheduled-export",
+    "report-builders/rebuild-from-a-spreadsheet",
+    "spreadsheet-parts/insert-function"
+   ],
+   "states": [
+    "default",
+    "send-changes",
+    "one-refused",
+    "ready-workbooks",
+    "formula-error",
+    "signed-out"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "accounting",
     "analytics",
     "any"
    ]

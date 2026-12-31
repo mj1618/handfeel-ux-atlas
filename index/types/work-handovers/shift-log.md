@@ -3,7 +3,7 @@
 
 Write things down as they happen. Whatever you flag is the handover at the end.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, control rooms, shops, security, warehouses: many small events, looked up later.

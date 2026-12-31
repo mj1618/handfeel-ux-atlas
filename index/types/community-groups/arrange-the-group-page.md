@@ -3,7 +3,7 @@
 
 Choose picture, colour, side blocks and rules on the left; the group page changes on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups whose organisers are not designers, on a platform where every group page has the same frame

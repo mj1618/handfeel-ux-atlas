@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a plan on a copy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; margin-bottom: 20px; } .head > div:first-child { flex: 1 1 320px; min-width: 0; } .name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+#moved { margin-bottom: 16px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 24px; height: 12px; border-radius: 3px; background: var(--primary); } .key i.g { background: none; border: 1px dashed var(--text-muted); box-sizing: border-box; }
+.t { margin: 0; padding: 0; list-style: none; }
+.r { display: grid; grid-template-columns: 212px minmax(0, 1fr) 176px; align-items: center; gap: 0 16px; min-height: 40px; border-bottom: 1px solid var(--line); }
+.r--h { min-height: 28px; color: var(--text-muted); font-size: var(--fs-12); } .r--h .track span { position: absolute; top: 5px; padding-left: 4px; white-space: nowrap; }
+.nm { justify-self: start; max-width: 100%; min-height: 32px; margin-left: -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .nm:hover, .nm[aria-expanded="true"] { background: var(--wash-2); }
+.track { position: relative; align-self: stretch; min-height: 28px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 9)); }
+.track :is(.b, .g) { position: absolute; top: 50%; height: 20px; margin-top: -10px; box-sizing: border-box; border-radius: 4px; } .b { min-width: 6px; background: var(--line-field); touch-action: pan-y; } .can .b { cursor: grab; } .can .b::before { content: ""; position: absolute; inset: -10px -6px; } .b.is-new { background: var(--primary); } .b.is-out { display: none; }
+.track .g { border: 1px dashed var(--text-muted); } .is-drag .b { cursor: grabbing; }
+.d { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .d b { color: var(--accent); font-weight: var(--fw-strong); }
+.bad { grid-column: 1 / -1; display: flex; gap: 6px; margin: 0; padding-bottom: 6px; color: var(--bad); font-size: var(--fs-13); line-height: 18px; } .bad .ui-icon { flex: none; margin-top: 1px; }
+.ed { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 0 14px; } .st { display: flex; align-items: center; gap: 4px; } .st b { min-width: 82px; text-align: center; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .st > span { color: var(--text-muted); margin-right: 4px; } .ed .ui-select { width: 130px; }
+.two { width: 100%; border-collapse: collapse; } .two th, .two td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .two thead th { color: var(--text-muted); font-size: var(--fs-13); } .two td { font-variant-numeric: tabular-nums; color: var(--text-muted); } .two tbody th { width: 34%; } .two .ch td:last-child { color: var(--accent); font-weight: var(--fw-strong); } .two .ch td, .two .ch th { background: var(--wash-accent); } .two .ch th { padding-left: 12px; } .two th:first-child { padding-left: 12px; } .two tfoot :is(th, td) { font-weight: var(--fw-strong); color: var(--text); border-bottom: 0; }
+.take { margin: 0; padding: 0; list-style: none; } .take label { align-items: flex-start; width: 100%; padding: 10px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; }
+  .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot p { flex-basis: 100%; }
+  .r { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0 8px; } .r .track { grid-column: 1 / -1; grid-row: 2; } .r--h { padding: 0; } .r--h > :not(.track) { display: none; } .r--h .track { grid-row: 1; } .r--h .track span:nth-child(even) { display: none; } .nm { min-height: 40px; } .d { max-width: 150px; text-align: right; }
+  .st { flex: 1 1 100%; } .st > span { width: 52px; } .ed .ui-select { flex: 1 1 140px; } .two td, .two th { font-size: var(--fs-13); padding-right: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><div><div class="name"><h1 id="h" tabindex="-1"></h1><span class="ui-badge ui-badge--accent" id="badge">Copy</span></div><p class="lead" id="lead"></p></div>
+    <button class="ui-btn" data-ui-menu="plans" data-ui-align="end" id="which">Plans<i data-ui-icon="chevron-down sm"></i></button>
+    <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="time">Timeline</button><button aria-pressed="false" data-value="two">Side by side</button></span></div>
+  <div class="ui-alert ui-alert--info" id="moved" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The real plan has changed since you made this copy</p><p>Sam moved “Product photos” to Wed 13 Jan.</p></div><button class="ui-btn ui-btn--sm" id="bring">Bring it into my copy</button></div>
+  <div id="time"><ul class="key" id="key"><li><i></i>Different in this copy</li><li><i class="g"></i>Where it is in the real plan</li></ul>
+    <div class="r r--h" aria-hidden="true"><span>Task</span><div class="track" id="weeks"></div><span>Difference</span></div><ul class="t" id="t"></ul></div>
+  <div id="two" hidden><table class="two"><thead><tr><th>Task</th><th>Real plan</th><th>This copy</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><button class="ui-btn" id="drop">Throw away</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<div class="ui-menu" id="plans" popover></div>
+<dialog class="ui-dialog" id="take"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Take over into the real plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ul class="take" id="list"></ul><p id="warn" class="ui-small" style="margin:12px 0 0" aria-live="polite"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="yes"></button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = t => add(t.s, t.len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const later = k => `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}`;
+const TASKS = [
+  { id: 'home', name: 'Home page design', who: 'Priya', s: '2027-01-04', len: 5, after: [] },
+  { id: 'prod', name: 'Product page design', who: 'Priya', s: '2027-01-11', len: 4, after: ['home'] },
+  { id: 'photo', name: 'Product photos', who: 'Sam', s: '2027-01-11', len: 6, after: [] },
+  { id: 'words', name: 'Product texts', who: 'Ella', s: '2027-01-11', len: 8, after: [] },
+  { id: 'ok', name: 'Client approves the design', who: 'Rosa', s: '2027-01-18', len: 1, after: ['prod'] },
+  { id: 'bhome', name: 'Build the home page', who: 'Tom', s: '2027-01-19', len: 4, after: ['ok'] },
+  { id: 'bprod', name: 'Build the product pages', who: 'Noor', s: '2027-01-19', len: 7, after: ['ok'] },
+  { id: 'pay', name: 'Card payments', who: 'Tom', s: '2027-01-27', len: 4, after: ['bhome'] },
+  { id: 'load', name: 'Load 240 products', who: 'Ella', s: '2027-02-01', len: 5, after: ['bprod', 'photo', 'words'] },
+  { id: 'test', name: 'Test orders', who: 'Sam', s: '2027-02-09', len: 4, after: ['pay', 'load'] },
+  { id: 'train', name: 'Staff training', who: 'Imogen', s: '2027-02-17', len: 1, after: ['test'], fixed: 'The room is booked for Wed 17 Feb.' },
+  { id: 'launch', name: 'Launch of the online shop', who: 'Everybody', s: '2027-02-26', len: 1, after: ['train'], fixed: 'Fri 26 Feb is promised to the client.' }
+];
+const byId = Object.fromEntries(TASKS.map(t => [t.id, { ...t, s0: t.s }])), PEOPLE = ['Priya', 'Sam', 'Ella', 'Rosa', 'Tom', 'Noor', 'Imogen', 'Everybody'];
+const clone = p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, { ...v }]));
+let real = Object.fromEntries(TASKS.map(t => [t.id, { s: day(t.s), len: t.len, who: t.who, out: false }]));
+let copies = [], cur = 'real', open = '', view = 'time', count = 1, news = false;
+const copy = () => copies.find(c => c.id === cur), plan = () => copy()?.plan || real;
+const newCopy = name => { const c = { id: 'c' + count++, name, plan: clone(real) }; copies.push(c); return c; };
+/* Only what waits for a task is pushed later. Booked and promised days never move by themselves. */
+function push(p) { for (const t of TASKS) { if (t.fixed || p[t.id].out) continue; for (const d of t.after) if (!p[d].out && last(p[d]) >= p[t.id].s) p[t.id].s = add(last(p[d]), 1); } }
+function diff(id, p = plan()) {
+  const a = real[id], b = p[id], out = []; if (news && id === 'photo' && b.s === day(byId.photo.s0)) return []; // moved by somebody else, not by you
+  if (b.out !== a.out) return [b.out ? 'left out' : 'back in'];
+  if (b.s !== a.s) out.push(later(between(a.s, b.s))); if (b.len !== a.len) out.push(`${many(Math.abs(b.len - a.len), 'day')} ${b.len > a.len ? 'longer' : 'shorter'}`); if (b.who !== a.who) out.push(`${b.who}, not ${a.who}`); return out;
+}
+const diffs = () => TASKS.filter(t => diff(t.id).length);
+function trouble(t, p = plan()) {
+  const b = p[t.id]; if (b.out) return ''; if (b.s < day('2026-12-28')) return 'This is in the past.';
+  for (const d of t.after) if (!p[d].out && last(p[d]) >= b.s) return `“${byId[d].name}” is not done until ${text(last(p[d]))}.`;
+  return t.fixed && b.s !== day(t.s) ? t.fixed : '';
+}
+const D0 = day('2027-01-04'), N = 63, pos = (el, b) => { el.style.left = `${(b.s - D0) / N * 100}%`; el.style.width = `${(last(b) + 1 - b.s) / N * 100}%`; };
+$('#weeks').innerHTML = Array.from({ length: 9 }, (_, i) => `<span style="left:${i / 9 * 100}%">${text(D0 + i * 7).slice(4)}</span>`).join('');
+/* Rows are made once; only their words and places change, so a drag and the focus are never lost. */
+$('#t').innerHTML = TASKS.map(t => `<li class="r" data-id="${t.id}"><button class="nm" type="button" aria-expanded="false">${t.name}</button><div class="track"><div class="g"></div><div class="b"></div></div><span class="d"></span><p class="bad" hidden></p><div class="ed" hidden></div></li>`).join('');
+function edit(t) {
+  const b = plan()[t.id], st = (what, val, n) => `<div class="st" role="group" aria-label="${what}"><span>${what}</span><button class="ui-btn ui-btn--icon ui-btn--sm" data-k="${n}-" aria-label="${n === 's' ? 'One day earlier' : 'One day shorter'}">${ui.icon('minus', 'sm')}</button><b>${val}</b><button class="ui-btn ui-btn--icon ui-btn--sm" data-k="${n}+" aria-label="${n === 's' ? 'One day later' : 'One day longer'}">${ui.icon('plus', 'sm')}</button></div>`;
+  return (b.out ? '' : `${st('Starts', text(b.s), 's')}${st('Takes', many(b.len, 'day'), 'l')}<span class="ui-select ui-select--sm"><select data-k="who" aria-label="Who">${PEOPLE.map(n => `<option ${n === b.who ? 'selected' : ''}>${n}</option>`).join('')}</select></span>`)
+    + `<button class="ui-btn ui-btn--sm" data-k="out">${b.out ? 'Put it back in' : 'Leave out'}</button>${diff(t.id).length ? '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-k="as">As in the real plan</button>' : ''}`;
+}
+function show() {
+  const c = copy(), p = plan(), n = diffs().length; let bad = 0;
+  $('#h').textContent = c ? c.name : 'Online shop, real plan'; $('#badge').hidden = !c; $('#key').hidden = !n;
+  $('#lead').textContent = c ? 'Only you see this copy. The real plan stays as it is.' : 'This is the plan everybody works by.'; $('#moved').hidden = !(c && news);
+  $('#time').hidden = view !== 'time'; $('#two').hidden = view === 'time'; $('#t').classList.toggle('can', !!c);
+  for (const li of $$('#t > li')) {
+    const t = byId[li.dataset.id], b = p[t.id], df = diff(t.id), w = trouble(t), is = !!c && open === t.id, bar = li.querySelector('.b'), g = li.querySelector('.g');
+    pos(bar, b); pos(g, real[t.id]); bar.classList.toggle('is-new', !!df.length); bar.classList.toggle('is-out', b.out); g.hidden = !(b.out || b.s !== real[t.id].s || b.len !== real[t.id].len);
+    li.querySelector('.d').innerHTML = df.length ? `<b>${esc(df.join(', '))}</b>` : `${text(b.s)}, ${b.who}`;
+    const y = li.querySelector('.bad'); y.hidden = !w; y.innerHTML = w ? `${ui.icon('alert', 'sm')}<span>${esc(w)}</span>` : ''; if (w) bad++;
+    li.querySelector('.nm').setAttribute('aria-expanded', is); const e = li.querySelector('.ed'); e.hidden = !is;
+    if (is) { const k = e.contains(document.activeElement) && document.activeElement.dataset.k; e.innerHTML = edit(t); if (k) (e.querySelector(`[data-k="${k}"]`) || li.querySelector('.nm')).focus({ preventScroll: true }); }
+  }
+  const cell = b => b.out ? 'Left out' : `${text(b.s)}${b.len > 1 ? ` to ${text(last(b))}` : ''}<br>${b.who}`;
+  $('#tb').innerHTML = TASKS.map(t => `<tr class="${diff(t.id).length ? 'ch' : ''}"><th scope="row">${t.name}</th><td>${cell(real[t.id])}</td><td>${diff(t.id).length ? cell(p[t.id]) : 'the same'}</td></tr>`).join('');
+  const clash = q => TASKS.filter(t => trouble(t, q)).length; $('#tf').innerHTML = `<tr><th scope="row">Clashes</th><td>${clash(real) || 'None'}</td><td>${clash(p) || 'None'}</td></tr>`;
+  const L = p.launch, k = between(real.launch.s, L.s);
+  $('#sum').innerHTML = c ? `Launch on <b>${text(L.s)}</b>, ${k ? `${later(k)} than in the real plan` : 'as in the real plan'}.${bad ? ` <span style="color:var(--bad)">${many(bad, 'clash', 'clashes')}</span>` : ''}` : `Launch on <b>${text(L.s)}</b>.`;
+  $('#drop').hidden = !c; const go = $('#go'); go.textContent = c ? n ? `Take over ${many(n, 'change')}` : 'Take over' : 'Try changes on a copy'; go.toggleAttribute('disabled', !!c && !n);
+  $('#plans').innerHTML = `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!c}" data-p="real">${ui.icon('check')}<span>Real plan</span></button>${copies.map(x => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === c}" data-p="${x.id}">${ui.icon('check')}<span>${esc(x.name)}</span><span class="ui-menu__end">copy</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-p="new">${ui.icon('plus')}<span>New copy of the real plan</span></button>`;
+}
+function start() { const c = newCopy(`Copy ${count}`); cur = c.id; open = 'home'; show(); $('#h').focus({ preventScroll: true }); }
+$('#plans').addEventListener('click', e => { const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return; ui.hide($('#plans')); if (p === 'new') return start(); cur = p; open = ''; show(); });
+$('#view').addEventListener('ui:change', e => { view = e.detail.value; show(); });
+const step = (id, ds, dl) => { const b = plan()[id]; if (ds) b.s = add(b.s, ds); if (dl) b.len = Math.min(30, Math.max(1, b.len + dl)); push(plan()); show(); };
+$('#t').addEventListener('click', e => {
+  const id = e.target.closest('li')?.dataset.id, k = e.target.closest('button')?.dataset.k; if (!id) return;
+  if (e.target.closest('.nm')) { if (!copy()) return ui.toast('Make a copy first, then change it', { action: 'Make a copy', onAction: start }); open = open === id ? '' : id; return show(); }
+  if (!k) return; if (k === 's-' || k === 's+') return step(id, k === 's+' ? 1 : -1); if (k === 'l-' || k === 'l+') return step(id, 0, k === 'l+' ? 1 : -1);
+  if (k === 'out') plan()[id].out = !plan()[id].out; if (k === 'as') { plan()[id] = { ...real[id] }; } push(plan()); show();
+});
+$('#t').addEventListener('change', e => { if (e.target.dataset.k === 'who') { plan()[e.target.closest('li').dataset.id].who = e.target.value; show(); } });
+$('#t').addEventListener('keydown', e => { if (!e.target.matches('.nm') || !copy() || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); const k = e.key === 'ArrowRight' ? 1 : -1, id = e.target.closest('li').dataset.id; e.shiftKey ? step(id, 0, k) : step(id, k); ui.say(`${byId[id].name}: ${text(plan()[id].s)}, ${many(plan()[id].len, 'day')}`); });
+let drag;
+$('#t').addEventListener('pointerdown', e => { if (!e.target.matches('.b') || !copy() || e.button) return; const li = e.target.closest('li'); drag = { x: e.clientX, id: li.dataset.id, was: clone(plan()), w: li.querySelector('.track').clientWidth, li }; e.target.setPointerCapture(e.pointerId); li.classList.add('is-drag'); });
+$('#t').addEventListener('pointermove', e => { if (!drag) return; const k = Math.round((e.clientX - drag.x) / drag.w * N); copy().plan = clone(drag.was); const b = plan()[drag.id]; let s = b.s + k; while (!isWork(s)) s += k < 0 ? -1 : 1; b.s = s; push(plan()); show(); });
+const end = e => { if (!drag) return; drag.li.classList.remove('is-drag'); if (e.type === 'pointercancel') { copy().plan = drag.was; show(); } drag = null; };
+$('#t').addEventListener('pointerup', end); $('#t').addEventListener('pointercancel', end);
+$('#bring').onclick = () => { news = false; const p = plan().photo; p.s = real.photo.s; push(plan()); show(); $('#h').focus(); ui.toast('“Product photos” now starts on Wed 13 Jan here too'); };
+$('#drop').onclick = () => { const c = copy(), i = copies.indexOf(c); copies.splice(i, 1); cur = 'real'; open = ''; show(); $('#h').focus(); ui.toast(`“${c.name}” is thrown away`, { action: 'Undo', ms: 10000, onAction() { copies.splice(i, 0, c); cur = c.id; show(); } }); };
+const ticked = () => $$('#list input:checked').map(i => i.value);
+function warn() { const q = clone(real); ticked().forEach(id => q[id] = { ...plan()[id] }); const bad = TASKS.map(t => [t, trouble(t, q)]).filter(x => x[1]); $('#warn').innerHTML = bad.length ? `<span style="color:var(--bad)">${bad.map(([t, w]) => `${t.name}: ${esc(w)}`).join('<br>')}</span>` : 'No clashes in the real plan afterwards.'; const n = ticked().length; $('#yes').textContent = `Take over ${many(n, 'change')}`; $('#yes').toggleAttribute('disabled', !n); }
+$('#go').onclick = () => { if (!copy()) return start(); $('#list').innerHTML = diffs().map(t => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" checked value="${t.id}"><span class="ui-choice__text"><span>${t.name}</span><span class="ui-small ui-muted">${esc(diff(t.id).join(', '))}${plan()[t.id].out ? '' : `, from ${text(plan()[t.id].s)}`}</span></span></label></li>`).join(''); warn(); ui.open('take', $('#go')); };
+$('#list').addEventListener('change', warn);
+$('#yes').onclick = () => { const c = copy(), was = clone(real), ids = ticked(), i = copies.indexOf(c), whole = ids.length === diffs().length; ids.forEach(id => real[id] = { ...c.plan[id] }); if (whole) copies.splice(i, 1); cur = 'real'; open = ''; ui.close('take'); show(); $('#h').focus(); ui.settle($('.foot')); ui.toast(`${many(ids.length, 'change')} taken over. The people on these tasks are told.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { real = was; if (whole) copies.splice(i, 0, c); cur = c.id; show(); } }); };
+/* The start: one copy with a few things tried */
+{ const c = newCopy('Launch a week earlier'), p = c.plan; p.bprod.len = 5; Object.assign(p.load, { s: day('2027-01-27'), who: 'Sam' }); p.test.s = day('2027-02-03'); p.launch.s = day('2027-02-19'); cur = c.id; const d = newCopy('Without the photos'); d.plan.photo.out = true; }
+if (ui.state === 'side-by-side') { view = 'two'; queueMicrotask(() => $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'two'))); }
+if (ui.state === 'change-a-task') open = 'bprod';
+if (ui.state === 'fresh-copy') { copies = []; count = 1; cur = newCopy('Copy 1').id; open = 'home'; }
+if (ui.state === 'real-plan-moved') { news = true; real.photo.s = day('2027-01-13'); }
+if (ui.state === 'real-plan') cur = 'real';
+show();
+if (ui.state === 'take-over') addEventListener('load', () => $('#go').click());
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Type one order and see what it costs, which rule decided, and why the others did not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with several zones, limits and taxes, and support staff who are asked why delivery cost that much.
@@ -89,6 +89,7 @@ One column: the form, then the answer, then the reasons. “Start from an order�
 - [View as another user](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
 - Alternative to [Order limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/order-limits.md) in Checkout and return rules: Set the least and most per order and per product, and try them in a basket beside it.
 - Alternative to [Extra fees by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/extra-fees-by-rule.md) in Checkout and return rules: List each fee, when it applies and on which channel, and see it as its own line on a test order.
+- Alternative to [City tax by night, age and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/by-night-age-and-area.md): Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line.
 
 ## Tested by agents, not by people
 

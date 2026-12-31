@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift the times of many orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; } .two { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: start; } .two > * { min-width: 0; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .form { display: grid; gap: 24px; position: sticky; top: 24px; } .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; } .lg { display: block; margin-bottom: 6px; font-weight: var(--fw-medium); } .way { display: grid; gap: 20px; }
+  .amount { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .amount .ui-input { font-variant-numeric: tabular-nums; } .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .says { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .so { margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .so b { font-weight: var(--fw-strong); }
+  .t { font-variant-numeric: tabular-nums; } td.t { white-space: nowrap; } .old { color: var(--text-muted); } .is-new .old { text-decoration: line-through; } .is-new .new { font-weight: var(--fw-strong); } .is-out td { color: var(--text-muted); } .arrow { width: 24px; color: var(--text-muted); } .flag { margin-left: 8px; font-size: var(--fs-13); font-weight: var(--fw-regular); white-space: nowrap; } .flag.day { color: var(--warn); } .flag.bad { color: var(--bad); }
+  .tophead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; } .tophead p { margin: 0; }
+  .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--bg); } .go p { margin: 0; flex: 1; min-width: 0; } .go p.bad { color: var(--bad); } main.ui-page { padding-bottom: 0; }
+  .done { max-width: 760px; padding-bottom: 48px; } .hist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .hist li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .hist li > :first-child { min-width: 0; } .hist li > :last-child { text-align: right; white-space: nowrap; } .hist b { font-weight: var(--fw-strong); } .hist small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .form { position: static; } }
+  @media (max-width: 640px) { .go { flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .go .ui-btn { flex: 1 1 100%; } .go p { flex-basis: 100%; } .rows .arrow, .rows .hide { display: none; } .rows td[data-m='end'], .rows td[data-m='meta-end'] { text-align: right; justify-self: end; } .old::before { content: 'was '; } .is-out .old { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Orders from Till 2</a></li><li aria-current="page">Shift the times</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Shift the times</h1></div></header>
+  <div id="work"><div class="two">
+    <form class="form" id="form" novalidate>
+      <div><span class="lg" id="wl">Which ones</span><span class="ui-segment" role="group" aria-labelledby="wl" id="which"><button type="button" data-value="all" aria-pressed="true">All 9</button><button type="button" data-value="some" aria-pressed="false">Only ticked</button></span></div>
+      <div><span class="lg" id="hl">How</span><span class="ui-segment" role="group" aria-labelledby="hl" id="how"><button type="button" data-value="by" aria-pressed="true">By an amount</button><button type="button" data-value="match" aria-pressed="false">Match one order</button></span></div>
+      <div class="way" id="byway">
+        <span class="ui-segment" role="group" aria-label="Direction" id="dir"><button type="button" data-value="-1" aria-pressed="false">Earlier</button><button type="button" data-value="1" aria-pressed="true">Later</button></span>
+        <div class="amount" id="amount"><div class="ui-field"><label class="ui-label" for="d">Days</label><input class="ui-input ui-input--num" id="d" inputmode="numeric" autocomplete="off" value="0"></div><div class="ui-field"><label class="ui-label" for="hh">Hours</label><input class="ui-input ui-input--num" id="hh" inputmode="numeric" autocomplete="off" value="1"></div><div class="ui-field"><label class="ui-label" for="mm">Minutes</label><input class="ui-input ui-input--num" id="mm" inputmode="numeric" autocomplete="off" value="5"></div></div>
+      </div>
+      <div class="way" id="matchway" hidden>
+        <div class="ui-field"><label class="ui-label" for="one">An order whose real time you know</label><span class="ui-select"><select id="one"></select></span><p class="says" id="says"></p></div>
+        <div class="pair"><div class="ui-field"><label class="ui-label" for="rd">Real day</label><div class="ui-control" data-ui-date id="rdbox"><input class="ui-input" id="rd" data-value="2026-12-27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="rt">Real time</label><input class="ui-input" id="rt" autocomplete="off" value="10:17 am"></div></div>
+        <p class="so" id="so" aria-live="polite"></p>
+      </div>
+      <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    </form>
+    <section aria-labelledby="ph"><div class="tophead"><h2 id="ph">What changes</h2><p class="ui-small ui-muted" id="sum" role="status"></p></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow rows"><thead><tr><th scope="col" class="is-check" id="ckh"><input class="ui-check" type="checkbox" id="every" aria-label="Tick all"></th><th scope="col">Order</th><th scope="col">Now</th><th class="arrow"><span class="ui-sr">becomes</span></th><th scope="col">New</th><th scope="col">Customer</th><th scope="col" class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  </div><div class="go" data-ui-foot><p class="ui-small ui-muted" id="note"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div></div>
+  <div class="done ui-stack ui-stack--lg" id="done" hidden></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { fromIso, MONTHS, DAYS, addDays, iso } = ui.date, count = (n) => `${n} order${n === 1 ? '' : 's'}`;
+/* Times are minutes since midnight on 27 December. The till ran 1 h 5 min slow. It is 2:40 pm on the 28th. */
+const DAY0 = fromIso('2026-12-27'), NOW = 1440 + 14 * 60 + 40;
+const dayOf = (m) => addDays(DAY0, Math.floor(m / 1440)), dayText = (m) => { const d = dayOf(m); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`; };
+const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, full = (m) => `${dayText(m)}, ${clock(m)}`;
+const readTime = (s) => { const m = /^\s*(\d{1,2})(?:[:. ]?(\d{2}))?\s*(a|p)?\.?m?\.?\s*$/i.exec(s); if (!m) return null; let h = +m[1]; const n = +(m[2] || 0), p = (m[3] || '').toLowerCase(); if (h > 23 || n > 59 || (p && (h > 12 || !h))) return null; if (p === 'p' && h < 12) h += 12; if (p === 'a' && h === 12) h = 0; return h * 60 + n; };
+const words = (n) => { n = Math.abs(n); const d = Math.floor(n / 1440), h = Math.floor(n / 60) % 24, m = n % 60; return [d && `${d} day${d > 1 ? 's' : ''}`, h && `${h} h`, m && `${m} min`].filter(Boolean).join(' '); }, moved = (n) => `${words(n)} ${n < 0 ? 'earlier' : 'later'}`;
+const DATA = () => [['4171', 'Harbour Cafe', 552, 214.5], ['4172', 'Northside Dental', 600, 95.2], ['4173', 'Green Street Bakery', 667, 126.4], ['4174', 'City Gym', 725, 38], ['4175', 'St Mary’s Primary School Parents and Friends Association', 851, 301.6], ['4176', 'Lake Road Medical Centre', 934, 388], ['4177', 'Brightside Childcare', 1022, 178], ['4178', 'Riverside Property Management', 1206, 612.75], ['4179', 'Harbour Cafe', 1388, 84.9]].map(([no, who, at, total]) => ({ no, who, at, total, on: false }));
+let D = DATA(), which = 'all', how = 'by', dir = 1, one = '4171', undo = null;
+const num = (id, max) => { const v = $(id).value.trim(); return v === '' ? 0 : /^\d+$/.test(v) && +v <= max ? +v : null; };
+/* the amount in minutes, or what is wrong with it */
+function amount() {
+  if (how === 'by') { const d = num('d', 9999), h = num('hh', 999), m = num('mm', 9999); if (d === null || h === null || m === null) return { bad: 'Use whole numbers, such as 1 hour and 5 minutes.', at: d === null ? 'd' : h === null ? 'hh' : 'mm' }; return { n: dir * (d * 1440 + h * 60 + m) }; }
+  const t = readTime($('rt').value), day = $('rdbox').uiValue; if (t === null) return { bad: 'Write the time like 10:17 am or 14:30.', at: 'rt' }; if (!day) return { bad: 'Choose the real day.' };
+  return { n: Math.round((fromIso(day) - DAY0) / 864e5) * 1440 + t - D.find((x) => x.no === one).at };
+}
+function draw() {
+  const some = which === 'some', a = amount(), n = a.n || 0, go = D.filter((x) => !some || x.on), late = n ? go.filter((x) => x.at + n > NOW) : [], f = document.activeElement?.dataset?.no;
+  for (const [id, v] of [['which', which], ['how', how], ['dir', String(dir)]]) [...$(id).children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  $('byway').hidden = how !== 'by'; $('matchway').hidden = how !== 'match'; $('ckh').hidden = !some; const on = D.filter((x) => x.on).length; $('every').checked = on === D.length; $('every').indeterminate = on > 0 && on < D.length;
+  $('says').textContent = `The till wrote ${full(D.find((x) => x.no === one).at)}.`; $('so').innerHTML = a.bad ? 'Type the real time to see how far it is.' : n ? `The till was <b>${words(n)} ${n > 0 ? 'slow' : 'fast'}</b>. ${some ? 'The ticked ones move' : `All ${D.length} move`} by that.` : 'That is the time it has now.';
+  $('err').hidden = !a.bad; $('err').lastElementChild.textContent = a.bad || ''; for (const id of ['d', 'hh', 'mm', 'rt']) a.at === id ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+  $('rows').innerHTML = D.map((x) => { const go = (!some || x.on) && n, to = x.at + n, bad = go && to > NOW, other = go && dayText(to) !== dayText(x.at); return `<tr class="${go ? 'is-new' : 'is-out'}">${some ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-no="${x.no}" aria-label="Order ${x.no}, ${esc(x.who)}"${x.on ? ' checked' : ''}></td>` : ''}<td class="t" data-m="meta">#${x.no}</td><td class="t" data-m="meta-end"><span class="old">${full(x.at)}</span></td><td class="arrow" aria-hidden="true">${go ? ui.icon('arrow-right', 'sm') : ''}</td><td class="t new" data-m="end">${go ? full(to) : `<span class="ui-sr">stays </span>${full(x.at)}`}${bad ? '<span class="flag bad">not yet</span>' : other ? '<span class="flag day">other day</span>' : ''}</td><td data-m="title">${esc(x.who)}</td><td class="is-num hide">${ui.money(x.total)}</td></tr>`; }).join('');
+  if (f) document.querySelector(`[data-no="${f}"]`)?.focus();
+  const cross = go.filter((x) => n && dayText(x.at + n) !== dayText(x.at)).length;
+  $('sum').textContent = a.bad || !n ? 'Nothing yet' : !go.length ? 'Tick the ones to shift' : `${count(go.length)}, each ${moved(n)}`;
+  $('note').classList.toggle('bad', !!late.length); $('note').textContent = late.length ? `${count(late.length)} would be later than now, 28 Dec, 2:40 pm. Use a smaller amount.` : cross && cross < go.length ? `${count(cross)} move${cross === 1 ? 's' : ''} to another day, so the takings of both days change.` : 'The gaps between the orders stay the same.';
+  const ok = !a.bad && n && go.length && !late.length; $('go').textContent = n && go.length && !a.bad ? `Shift ${count(go.length)}` : 'Shift the times'; $('go').disabled = !ok;
+}
+function finish() {
+  if ($('go').disabled) return; const { n } = amount(), go = D.filter((x) => which === 'all' || x.on); undo = go.map((x) => [x, x.at]); go.forEach((x) => (x.at += n));
+  $('work').hidden = true; $('done').hidden = false; $('h').textContent = `${count(go.length)} moved ${moved(n)}`;
+  $('done').innerHTML = `<div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="#orders">See the orders</a><button class="ui-btn" type="button" id="undo">Undo</button></div><p class="ui-muted">The time the till wrote stays in the history of each order.</p><ul class="hist">${undo.map(([x, was]) => `<li><span>${esc(x.who)}<small>#${x.no}</small></span><span class="t"><b>${full(x.at)}</b><small>was ${full(was)}</small></span></li>`).join('')}</ul>`; $('h').focus(); scrollTo(0, 0);
+}
+function back() { undo.forEach(([x, was]) => (x.at = was)); $('work').hidden = false; $('done').hidden = true; $('h').textContent = 'Shift the times'; draw(); $('go').focus(); ui.say('The old times are back'); }
+$('which').addEventListener('ui:change', (e) => { which = e.detail.value; draw(); }); $('dir').addEventListener('ui:change', (e) => { dir = +e.detail.value; draw(); });
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+for (const id of ['d', 'hh', 'mm', 'rt']) $(id).addEventListener('input', draw); $('rt').addEventListener('change', () => { const t = readTime($('rt').value); if (t !== null) ui.write($('rt'), clock(t)); });
+$('rdbox').addEventListener('ui:change', () => draw());
+$('one').innerHTML = D.map((x) => `<option value="${x.no}">#${x.no}, ${esc(x.who)}</option>`).join('');
+$('one').addEventListener('change', () => { const a = amount(); one = $('one').value; if (!a.bad) { const to = D.find((x) => x.no === one).at + a.n; ui.write($('rt'), clock(to)); $('rdbox').uiSet(iso(dayOf(to))); } draw(); });
+$('rows').addEventListener('change', (e) => { const x = D.find((y) => y.no === e.target.dataset.no); if (x) { x.on = e.target.checked; draw(); } }); $('every').addEventListener('change', () => { D.forEach((x) => (x.on = $('every').checked)); draw(); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); finish(); }); $('form').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('#d, #hh, #mm, #rt')) { e.preventDefault(); draw(); finish(); } }); $('go').addEventListener('click', finish);
+document.addEventListener('click', (e) => { if (e.target.closest('#undo')) back(); if (e.target.closest('a[href="#orders"]')) { e.preventDefault(); ui.toast('This opens the list of orders'); } });
+function start() { const s = ui.state; D = DATA(); which = s === 'only-ticked' ? 'some' : 'all'; how = s === 'match-one' ? 'match' : 'by'; dir = 1; one = '4171'; $('one').value = one; $('d').value = s === 'too-late' ? '1' : '0'; $('hh').value = '1'; $('mm').value = '5'; $('rt').value = '10:17 am'; if (s === 'only-ticked') [2, 3, 4].forEach((i) => (D[i].on = true)); $('work').hidden = false; $('done').hidden = true; $('h').textContent = 'Shift the times'; draw(); if (s === 'done') finish(); }
+document.addEventListener('ui:state', start); addEventListener('load', () => { if (how === 'match') draw(); });
+</script>
+</body>
+</html>

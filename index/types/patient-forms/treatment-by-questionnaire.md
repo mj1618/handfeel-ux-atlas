@@ -3,7 +3,7 @@
 
 Health questions, delivery, then a prescriber says yes, asks more, or refuses with a reason.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online pharmacies and clinics that treat a few well-known problems without a visit.

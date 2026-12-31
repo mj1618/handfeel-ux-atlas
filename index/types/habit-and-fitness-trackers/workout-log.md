@@ -3,7 +3,7 @@
 
 Each set has weight and repeats from last time filled in; tick it when done.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who train with weights, know their exercises and want to see last time.
@@ -79,4 +79,5 @@ Same table with 44 px fields. The rest bar keeps time and buttons and drops the 
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md): The current set fills the screen; one big button, then the rest counts down.
 - [Food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-diary.md) in Food, mood and health diaries: Calories left stand at the top; each meal lists its foods and has its own Add food.
 - Alternative to [Summary after each session](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/session-summary.md) in Year in review: Right after you finish: the main figure, one thing worth knowing, how it felt, and Save.
+- Alternative to [Exercise page with film and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md) in Workout plans and challenges: One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.
 - Alternative to [Exercise plan builder for home](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/exercise-prescription.md): Press pictures to add exercises, set the amounts, and send the plan to the patient.

@@ -3,7 +3,7 @@
  "name": "Patient lists",
  "section": "people-hr",
  "job": "See who is here, who is worst and what is due",
- "summary": "Patient list, ward list, whom to call back, flags as badges, pop-up or strip, results with range bar or arrow.",
+ "summary": "Patient list, ward list, recall list, list by your own rule, flags as badges, pop-up or strip, results with range bar.",
  "usefulness": 37,
  "aka": [
   "patient list",
@@ -28,7 +28,15 @@
   "hygiene recall",
   "patient recall",
   "callback list",
-  "overdue patients"
+  "overdue patients",
+  "patient list builder",
+  "patient cohort builder",
+  "cohort list",
+  "population query",
+  "patient group",
+  "patient registry",
+  "smart patient list",
+  "saved patient search"
  ],
  "tags": [
   "health",
@@ -41,7 +49,9 @@
   "alerts",
   "recall",
   "reminders",
-  "phone calls"
+  "phone calls",
+  "cohort",
+  "rules"
  ],
  "decide": [
   {
@@ -83,6 +93,11 @@
    "if": "Somebody calls or texts the people who are due and have no visit",
    "use": "due-but-not-booked",
    "because": "It keeps who was tried, when and what they said, and takes them off the list for a week."
+  },
+  {
+   "if": "You need a group no ready list has, such as diabetes and no test for a year",
+   "use": "list-by-rule",
+   "because": "You set the rule yourself, see the number change, and it keeps itself up to date."
   }
  ],
  "compare": {
@@ -149,6 +164,13 @@
     "The person who is latest",
     "Nobody: they come back",
     "A whole page"
+   ],
+   "list-by-rule": [
+    "Who fits my rule?",
+    "Practice managers, doctors, studies",
+    "How many people fit",
+    "People with gaps in the record",
+    "A whole page"
    ]
   }
  },
@@ -172,7 +194,8 @@
   "One normal range for everybody. It depends on age, sex and laboratory.",
   "Bars whose scale starts at zero: the normal range becomes a thin line.",
   "All medical limits here are examples. Take yours from your laboratory and clinicians.",
-  "Calling somebody who was called yesterday by a colleague. Write down each try, and hide the person for some days."
+  "Calling somebody who was called yesterday by a colleague. Write down each try, and hide the person for some days.",
+  "A rule that finds nobody and does not say why. Show after each rule how many people are left."
  ],
  "usedIn": [
   "health-screen",
@@ -189,7 +212,8 @@
   "slot-pickers",
   "call-centre",
   "filling-appointment-gaps",
-  "reminders"
+  "reminders",
+  "rule-builders"
  ],
  "sources": [
   {
@@ -309,6 +333,22 @@
    "url": "https://help.dentally.com/en/articles/11874989-getting-started-with-recalls-in-dentally",
    "publisher": "Dentally",
    "howUsed": "Messages that go out by themselves to people without a visit.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "EHR Generate Patient List",
+   "url": "https://www.opendental.com/manual243/ehrpatientlistgenerate.html",
+   "publisher": "Open Dental",
+   "howUsed": "Criteria are added one by one: age, problem, medication, lab result. The rule is not saved, which we do better.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cohort Builder",
+   "url": "https://guide.openmrs.org/using-data/cohort-builder/",
+   "publisher": "OpenMRS",
+   "howUsed": "Searches are combined; a saved definition runs again, a saved cohort never changes. Basis for the two ways to save.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -540,7 +580,7 @@
      "as": "alternative"
     },
     {
-     "ref": "medical-billing/batch-eligibility-check",
+     "ref": "patient-lists/list-by-rule",
      "as": "alternative"
     }
    ],
@@ -1124,7 +1164,12 @@
     "health",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "patient-lists/list-by-rule",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/patient-lists/due-but-not-booked.html",
    "preview": "web/people-hr/patient-lists/previews/due-but-not-booked.jpg",
    "previewSize": [
@@ -1228,6 +1273,120 @@
     760
    ],
    "previewPhone": "web/people-hr/patient-lists/previews/alert-side-strip-phone.jpg"
+  },
+  {
+   "id": "list-by-rule",
+   "name": "Patient list by rule",
+   "usefulness": 30,
+   "idea": "Say who belongs on the list, such as diabetes and no test for a year. The people stand below at once.",
+   "bestFor": "Practices and clinics that write to, call or study a group: illness, age, last test, doctor.",
+   "avoidWhen": "Everybody needs the same few lists. Offer those ready made, such as the recall list.",
+   "tradeoffs": {
+    "gains": [
+     "Answers questions nobody planned for",
+     "The number after each rule shows which one takes people away",
+     "Stays right by itself, with exceptions by hand"
+    ],
+    "costs": [
+     "Only finds what was written down in the record",
+     "Somebody has to think in rules"
+    ]
+   },
+   "seenIn": [
+    "Open Dental",
+    "OpenMRS"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, then Save list",
+     "Rules, one row each: what to look at, how to compare, value, remove, and at the end how many are left after it",
+     "Add a rule, and Must fit: all of these or at least one",
+     "The number of patients, large, with how many were added or left out by hand",
+     "Add somebody by hand: a search by name or birth year",
+     "Table: patient with birth date, illnesses, the date the rule asks about, doctor, Leave out",
+     "Left out by hand: names with Put back"
+    ],
+    "flow": [
+     "Choose what to look at, such as Illness, and the value",
+     "The number and the people change with every choice",
+     "Leave out who does not belong, add who is missing",
+     "Save list: give it a name, and choose Keep it up to date or Keep exactly these people",
+     "The saved list shows the rule as one sentence, with Change the rule"
+    ],
+    "behaviour": [
+     "Fields: illness, last blood sugar test, last blood pressure check, last visit, age, doctor",
+     "Changing the field sets a sensible comparison and value, never an empty one",
+     "Never counts as older than any time",
+     "With “all”, each rule shows how many are left after it; with “at least one”, how many fit it alone",
+     "Added people stand on top with a badge. The others follow, longest ago first",
+     "Who is left out stays out when the list updates; who was added stays on it",
+     "25 people at a time, then Show more",
+     "The offered name is the rule as a sentence"
+    ],
+    "states": [
+     "Default: two rules, 9 patients",
+     "New: no rule yet",
+     "Nobody fits: says how many there would be without the last rule",
+     "By hand: one added, one left out",
+     "At least one: rules joined with or",
+     "Saved: the rule as a sentence, new since yesterday"
+    ],
+    "keyboard": [
+     "Tab: through field, comparison, value and remove of each rule",
+     "Up and Down in the search: choose a person, Enter adds",
+     "Enter in the save dialog: saves"
+    ],
+    "phone": "Each rule is a block: field on one line, comparison and value below. The number follows, then people as blocks.",
+    "a11y": [
+     "The number is a status and is read out when it changes",
+     "Each rule is a named group",
+     "Leave out carries name and birth date"
+    ],
+    "copy": [
+     "“Older than 1 year”, never “lt 365d”",
+     "“1 added by hand, 1 left out by hand”",
+     "“Keep exactly these people”, not “static list”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Rules as blocks, or only the saved lists with their number"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page; rules stay above the people"
+    }
+   ],
+   "alternatives": [
+    "patient-table",
+    "due-but-not-booked",
+    "rule-builders/condition-rows"
+   ],
+   "states": [
+    "default",
+    "new",
+    "nobody-fits",
+    "by-hand",
+    "at-least-one",
+    "saved"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/patient-lists/list-by-rule.html",
+   "preview": "web/people-hr/patient-lists/previews/list-by-rule.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/people-hr/patient-lists/previews/list-by-rule-phone.jpg"
   }
  ],
  "created": "2026-12-31",

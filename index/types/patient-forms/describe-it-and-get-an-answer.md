@@ -3,7 +3,7 @@
 
 Check for danger signs, describe the problem with photos, and get an answer in writing by a set hour.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that settle rashes, coughs, questions and results without a visit

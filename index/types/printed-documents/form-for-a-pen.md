@@ -74,6 +74,7 @@ The settings on top, the whole page below them, Print at the bottom edge. Fillin
 
 - phone: The code leads to the same questions as a normal form with large fields.
 - desktop: A PDF with fields to type in, printed only for the signature.
+- Equivalent to [Worksheet maker with answer sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/worksheet-with-answer-sheet.md) in Quiz builders and training lists: Choose kind, level and number. A sheet of fresh tasks appears, and the answers print on their own page.
 
 ## Also consider
 

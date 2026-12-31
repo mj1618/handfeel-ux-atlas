@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course home page: Course reading list by week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-4); height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .bar__end { margin-left: auto; }
+  .pg { gap: var(--sp-6); padding-top: var(--sp-6); }
+  .pg p, .pg h1, .pg h2, .pg h3, .pg ul { margin: 0; }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+  .hd > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .two > * { min-width: 0; }
+  .wk { border-top: 1px solid var(--line); }
+  .wk > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) 0; cursor: pointer; list-style: none; }
+  .wk > summary::-webkit-details-marker { display: none; }
+  .wk > summary .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); }
+  .wk[open] > summary .ui-icon { rotate: 90deg; }
+  .wk h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .wk summary > span { flex: 1; min-width: 0; } .wk summary small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .wk summary > em { font-style: normal; font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+  .wk ul, .your ul { list-style: none; padding: 0; } .wk ul { padding: 0 0 var(--sp-4) 28px; }
+  .it { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-3) 0; }
+  .it + .it { border-top: 1px solid var(--line); }
+  .it__t { min-width: 0; display: grid; gap: 2px; } .it__t b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .it__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .it__t .av { color: var(--text); } .it__t .av--no { color: var(--warn); }
+  .it.is-read b { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .it__do { display: flex; gap: var(--sp-1); justify-content: flex-end; }
+  .it__do .ui-btn:first-child { min-width: 132px; }
+  .wk .in { padding-left: 28px; }
+  .must { font-weight: var(--fw-medium); color: var(--text); }
+  .side { display: grid; gap: var(--sp-6); } .side section { display: grid; gap: var(--sp-2); justify-items: start; }
+  .side section + section { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+  .side h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .your ul { width: 100%; } .your li { padding: var(--sp-2) 0; } .your li + li { border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .bar { padding: 0 var(--sp-4); } .two { grid-template-columns: minmax(0, 1fr); } .side { order: -1; } .side .your:not(.has) { display: none; } }
+  @media (max-width: 640px) {
+    .wk ul, .wk .in { padding-left: 0; } .it { grid-template-columns: auto minmax(0, 1fr); } .it__do { grid-column: 2; justify-content: flex-start; margin-top: var(--sp-2); }
+    .tools .ui-segment { flex: 1 1 100%; } .tools .ui-segment button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span>Northgate College</span><span class="bar__end"><span class="ui-avatar ui-avatar--5" role="img" aria-label="Signed in as Nadia Rahman">NR</span></span></header>
+<main class="ui-page ui-page--wide pg">
+  <header class="hd"><div><h1>Reading list</h1><p class="ui-muted" id="sub"></p></div>
+    <button class="ui-btn" data-ui-menu="courses" data-ui-align="end">Another course<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-menu" id="courses" popover aria-label="Course"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Course or teacher" aria-label="Find a course or teacher"></label><div role="menu" aria-label="Courses" id="clist"></div><p class="ui-menu__none" hidden>No course or teacher by that name</p></div>
+  <div class="two" id="two"><div class="ui-stack">
+      <div class="ui-row ui-row--wrap tools"><span class="ui-segment" role="group" aria-label="Order" id="by"><button aria-pressed="true" data-value="week">By week</button><button aria-pressed="false" data-value="book">By book</button></span><span class="ui-segment" role="group" aria-label="Show" id="only"><button aria-pressed="true" data-value="all">Everything</button><button aria-pressed="false" data-value="must">Must read</button></span></div>
+      <div id="list"></div></div>
+    <aside class="side" id="side" aria-label="Books to get"></aside></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No reading list yet</h3><p id="nonep"></p><div class="ui-empty__actions"><button class="ui-btn" id="tell">Tell me when it is there</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="get" aria-labelledby="gett"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gett"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="getb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="getgo"></button></div></dialog>
+<script>
+{
+  const $ = s => document.querySelector(s), E = ui.escape, D = ui.date, T = D.today(), on = n => D.addDays(T, n), short = d => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`
+  const dm = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`
+  /* e: e-book [free, copies], p: printed [free, copies], keep: how long, back: days until the next one, wait: people before you */
+  const B = {
+    wr: { t: 'Bookkeeping for Small Business', by: 'Whitcombe and Rao, 4th edition, 2024', e: [1, 3], p: [3, 6], keep: 7, back: 2, wait: 2, shelf: '657.2 WHI' },
+    pa: { t: 'Plain Accounts', by: 'Marchetti, 2021', p: [0, 2], keep: 21, back: 2, wait: 1, shelf: '657 MAR' },
+    rh: { t: 'The Receipts Handbook', by: 'Lindqvist and Achebe, 2019', scan: 18 },
+    pe: { t: 'What counts as proof of an expense', by: 'Small Business Advice, web page', web: 1 },
+    ca: { t: 'Cash Comes First', by: 'Okonjo, 2022', e: [2, 2], keep: 7 },
+    pr: { t: 'Payroll Step by Step', by: 'Duarte, 2025', e: [4, 5], p: [2, 4], keep: 7, back: 3, wait: 0, shelf: '658.32 DUA' } }
+  const W = ['', 'First steps', 'Accounts', 'Writing invoices', 'Getting paid', 'Entering bills', 'Paying bills and expenses', 'Matching the bank', 'Closing the month', 'Reading reports', 'Year end']
+  const S = [0, -35, -28, -21, -14, 0, 7, 14, 21, 28, 35] // first day of each week, from today
+  const I = [ // week, book, part, minutes, must read
+    [1, 'wr', 'Chapter 1, pages 1 to 14', 30, 1], [2, 'wr', 'Chapter 2, pages 15 to 33', 40, 1], [2, 'pa', 'Pages 8 to 21', 25, 0], [3, 'wr', 'Chapter 3, pages 34 to 49', 35, 1], [4, 'wr', 'Chapter 4, pages 50 to 60', 25, 1],
+    [5, 'wr', 'Chapter 5, pages 61 to 78', 40, 1], [5, 'rh', 'Chapter 2, pages 19 to 36', 35, 1], [5, 'pe', 'Whole page', 8, 0], [5, 'pa', 'Pages 44 to 57', 25, 0],
+    [6, 'wr', 'Chapter 6, pages 79 to 92', 35, 1], [6, 'pa', 'Pages 58 to 66', 15, 0], [7, 'wr', 'Chapter 7, pages 93 to 110', 40, 1], [8, 'wr', 'Chapter 8, pages 111 to 124', 30, 1], [9, 'ca', 'Chapters 1 and 2, pages 1 to 38', 60, 1], [9, 'pa', 'Pages 90 to 104', 25, 0], [10, 'wr', 'Chapter 10, pages 141 to 160', 45, 1]]
+  const C = {
+    book: { n: 'Bookkeeping basics', who: 'Tom Whitfield', when: 'Tuesday evening', items: I, now: 5, week: w => [W[w], S[w]], main: 'wr' },
+    pay: { n: 'Payroll for beginners', who: 'Ines Duarte', when: 'Thursday morning', now: 1, items: [[1, 'pr', 'Chapter 1, pages 1 to 20', 35, 1], [1, 'pe', 'Whole page', 8, 0], [2, 'pr', 'Chapter 2, pages 21 to 44', 45, 1]], week: w => [['', 'What a payslip says', 'Hours and leave'][w], (w - 1) * 7], main: 'pr' },
+    law: { n: 'Business law in plain words', who: 'Priya Nandakumar', when: 'starts Mon 1 Feb', items: [] } }
+  let c = ui.state === 'empty' ? 'law' : 'book', by = 'week', only = 'all', mine = {}, open = null, getting
+  const read = new Set(['book0', 'book1', 'book3', 'book4', 'book6'])
+  if (ui.state === 'none-free') { B.wr.e[0] = 0; B.wr.p[0] = 0 }
+  if (ui.state === 'borrowed') mine = { wr: { due: 2 }, pa: { hold: 3 } }
+  const key = i => c + C[c].items.indexOf(i)
+  /* The quickest way to the pages comes first: open it now, else fetch it, else wait. */
+  function ways(b) {
+    const x = B[b], m = mine[b], w = []
+    if (x.web) return [{ say: 'Free to read on the web', go: 'Open the page', to: 'Opens the web page' }]
+    if (x.scan) return [{ say: `Scan of this chapter, ${x.scan} pages. Always free`, go: 'Open the scan', to: `Opens the scan, ${x.scan} pages` }]
+    if (m && m.due !== undefined) w.push({ say: `You have it until ${short(on(m.due))}`, go: 'Keep it longer', act: 'renew' })
+    if (m && m.hold !== undefined) w.push({ say: m.wait ? `You are number ${m.wait} in the queue, ready about ${short(on(m.hold))}` : `Put aside for you at the desk until ${short(on(m.hold))}`, go: 'Cancel', act: 'drop' })
+    if (x.e && x.e[0]) w.push({ say: `Online, ${x.e[0]} of ${x.e[1]} copies free`, go: 'Read online', to: 'Opens the book at this chapter. Your copy goes back when you close it' })
+    if (!m && x.p) w.push(x.p[0] ? { say: `Library, ${x.p[0]} of ${x.p[1]} copies free. Keep it ${x.keep} days`, go: 'Get the book', act: 'get' } : { say: `Library, all ${x.p[1]} lent. Next one back ${short(on(x.back))}`, no: 1, go: 'Join the queue', act: 'get' })
+    if (x.e && !x.e[0]) w.push({ say: `Online, all ${x.e[1]} copies in use. Free about 6 pm`, no: 1, go: 'Tell me', to: 'We send you a message when a copy is free' })
+    return w
+  }
+  const btn = (w, b, cls = '') => `<button class="ui-btn ${cls}" data-b="${b}" ${w.act ? `data-act="${w.act}"` : `data-to="${E(w.to)}"`} aria-label="${E(w.go)}: ${E(B[b].t)}">${w.go}</button>`
+  function row(i, k, book) {
+    const x = B[i[1]], id = key(i), w = ways(i[1]), r = read.has(id), must = `<span class="${i[4] ? 'must' : ''}">${i[4] ? 'Must read' : 'Extra'}</span>`
+    return `<li class="it ${r ? 'is-read' : ''}"><input class="ui-check ui-check--lg" type="checkbox" data-read="${id}" ${r ? 'checked' : ''} aria-label="Read: ${E(x.t)}, ${E(i[2])}">
+      <span class="it__t"><b>${E(book ? i[2] : x.t)}</b><small>${book ? `Week ${i[0]}, ${E(C[c].week(i[0])[0])}. ` : `${E(i[2])}. `}${must}, about ${i[3]} min</small>${book ? '' : `<small class="av ${w[0].no ? 'av--no' : ''}">${E(w[0].say)}</small>`}</span>
+      ${book ? '' : `<span class="it__do">${btn(w[0], i[1])}${w[1] ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${i[1]}" data-ui-menu="more" data-ui-align="end" aria-label="Other ways to get ${E(x.t)}"><i data-ui-icon="more"></i></button>` : ''}</span>`}</li>`
+  }
+  function draw() {
+    const k = C[c], none = !k.items.length, L = k.items.filter(i => only === 'all' || i[4])
+    $('#sub').textContent = `${k.n}, ${k.when} with ${k.who}`; $('#two').hidden = none; $('#none').hidden = !none
+    if (none) { $('#nonep').textContent = `${k.who} has not published it. The course ${k.when}, and lists are usually there two weeks before.`; return }
+    const was = open || new Set(by === 'week' ? [k.now, k.now + 1].map(String) : [k.main]); open = was
+    const groups = by === 'week' ? [...new Set(k.items.map(i => i[0]))].map(w => { const [n, s] = k.week(w), l = L.filter(i => i[0] === w), left = l.filter(i => i[4] && !read.has(key(i))).length
+      return { id: String(w), h: `Week ${w}: ${n}`, past: w < k.now, p: `${dm(on(s))} to ${dm(on(s + 6))}${w === k.now ? ', this week' : ''}`, e: left ? `${left} must read` : w <= k.now ? 'All read' : 'Extra only', l } })
+      : [...new Set(k.items.map(i => i[1]))].map(b => { const l = L.filter(i => i[1] === b); return { id: b, h: B[b].t, p: B[b].by, e: `${l.length} ${l.length === 1 ? 'reading' : 'readings'}`, l, b } }).filter(g => g.l.length)
+    const html = g => `<details class="wk" data-g="${g.id}" ${was.has(g.id) ? 'open' : ''}><summary>${ui.icon('chevron-right', 'sm')}<span><h2>${E(g.h)}</h2><small>${E(g.p)}</small></span><em>${g.e}</em></summary>${g.b ? `<ul><li class="it" style="grid-template-columns:minmax(0,1fr) auto"><span class="it__t"><small class="av ${ways(g.b)[0].no ? 'av--no' : ''}">${E(ways(g.b)[0].say)}</small></span><span>${btn(ways(g.b)[0], g.b)}</span></li>` : '<ul>'}${g.l.map(i => row(i, 0, g.b)).join('') || '<li class="ui-small ui-muted" style="padding:var(--sp-2) 0">Nothing you must read.</li>'}</ul></details>`
+    /* Past weeks share one line, so this week stands on top. */
+    const past = groups.filter(g => g.past), left = past.filter(g => /must/.test(g.e)).length
+    $('#list').innerHTML = (past.length ? `<details class="wk" data-g="past" ${was.has('past') ? 'open' : ''}><summary>${ui.icon('chevron-right', 'sm')}<span><h2>Weeks 1 to ${past.length}</h2></span><em>${left ? `${left} with something to read` : 'All read'}</em></summary><div class="in">${past.map(html).join('')}</div></details>` : '') + groups.filter(g => !g.past).map(html).join('')
+    side()
+  }
+  function side() {
+    const k = C[c], b = k.main, x = B[b], n = new Set(k.items.filter(i => i[1] === b).map(i => i[0])).size, all = new Set(k.items.map(i => i[0])).size, w = ways(b).find(w => w.act), ids = Object.keys(mine)
+    const first = mine[b] ? '' : `<section><h2>Get this one first</h2><p><b>${E(x.t)}</b><br><span class="ui-small ui-muted">${E(x.by)}</span></p><p class="ui-small">You need it in ${n} of ${all} weeks. ${E(w.say)}. Shelf ${x.shelf}.</p>${btn(w, b, 'ui-btn--primary')}</section>`
+    $('#side').innerHTML = `${first}<section class="your ${ids.length ? 'has' : ''}"><h2>Your books</h2>${ids.length ? `<ul>${ids.map(i => { const w = ways(i)[0]; return `<li><b>${E(B[i].t)}</b><br><span class="ui-small ui-muted">${E(w.say)}</span><br><button class="ui-btn ui-btn--link" data-b="${i}" data-act="${w.act}">${w.go}</button></li>` }).join('')}</ul>` : '<p class="ui-small ui-muted">Nothing borrowed or put aside.</p>'}</section>`
+  }
+  document.addEventListener('click', e => {
+    const q = e.target.closest('[data-to],[data-act],[data-more]'); if (!q) return; const b = q.dataset.b
+    if (q.dataset.more) { fill(q.dataset.more); return }
+    if (q.closest('.ui-menu')) ui.hide($('#more'))
+    if (q.dataset.to) return ui.toast(q.dataset.to)
+    if (q.dataset.act === 'get') return ask(b, q)
+    const was = { ...mine[b] }
+    if (q.dataset.act === 'renew') { if (B[b].wait) return ui.toast(`Somebody is waiting for it. Please bring it back by ${short(on(mine[b].due))}`, { kind: 'warn' }); mine[b].due += B[b].keep; ui.toast(`Yours until ${short(on(mine[b].due))}`) }
+    else { delete mine[b]; if (!was.wait) B[b].p[0]++; ui.toast('Cancelled', { action: 'Undo', onAction() { mine[b] = was; if (!was.wait) B[b].p[0]--; draw() } }) }
+    draw()
+  })
+  /* The menu is filled before it opens. */
+  const menu = document.createElement('div'); menu.className = 'ui-menu ui-menu--sheet'; menu.id = 'more'; menu.popover = 'auto'; document.body.append(menu)
+  const fill = b => { menu.innerHTML = `<div class="ui-menu__label">Other ways</div>` + ways(b).slice(1).map(w => `<button class="ui-menu__item" data-b="${b}" ${w.act ? `data-act="${w.act}"` : `data-to="${E(w.to)}"`}><span class="ui-two ui-two--wrap"><span>${w.go}</span><small>${E(w.say)}</small></span></button>`).join('') }
+  document.addEventListener('pointerdown', e => { const q = e.target.closest('[data-more]'); if (q) fill(q.dataset.more) }); document.addEventListener('focusin', e => { const q = e.target.closest('[data-more]'); if (q) fill(q.dataset.more) })
+  function ask(b, by) {
+    const x = B[b], f = x.p[0]; getting = b
+    $('#gett').textContent = f ? 'Get the book' : 'Join the queue'; $('#getgo').textContent = f ? 'Put it aside for me' : 'Join the queue'
+    $('#getb').innerHTML = `<p style="margin:0"><b>${E(x.t)}</b><br><span class="ui-muted">${E(x.by)}</span></p><dl class="ui-dl ui-dl--start">${f ? `<dt>Ready</dt><dd>Today from 2 pm, at the library desk</dd><dt>We keep it</dt><dd>Until ${short(on(3))}</dd>` : `<dt>Before you</dt><dd>${x.wait ? `${x.wait} ${x.wait === 1 ? 'person' : 'people'}` : 'Nobody'}</dd><dt>Yours about</dt><dd>${short(on(x.back + x.wait * x.keep))}</dd>`}<dt>You may keep it</dt><dd>${x.keep} days. Longer if nobody waits</dd></dl>${f ? `<p class="ui-small ui-muted" style="margin:0">Or take it off the shelf yourself: ${x.shelf}.</p>` : x.e && x.e[0] ? '<p class="ui-small ui-muted" style="margin:0">You can read it online until then.</p>' : ''}`
+    ui.open('get', by)
+  }
+  $('#get').addEventListener('close', () => { if ($('#get').returnValue !== 'yes') return; const b = getting, x = B[b], f = x.p[0]; if (f) { x.p[0]--; mine[b] = { hold: 3 } } else mine[b] = { hold: x.back + x.wait * x.keep, wait: x.wait + 1 }; draw(); setTimeout(() => { if (document.activeElement === document.body) $(`#side [data-b="${b}"]`)?.focus() }); ui.toast(f ? 'Put aside. Bring your student card to the desk' : 'You are in the queue. We write when it is ready') })
+  $('#list').addEventListener('change', e => { const r = e.target.dataset.read; if (!r) return; read[e.target.checked ? 'add' : 'delete'](r); draw(); $(`[data-read="${r}"]`)?.focus() })
+  $('#list').addEventListener('toggle', e => { const g = e.target.dataset.g; if (g) open[e.target.open ? 'add' : 'delete'](g) }, true)
+  $('#by').addEventListener('ui:change', e => { by = e.detail.value; open = null; draw() }); $('#only').addEventListener('ui:change', e => { only = e.detail.value; draw() })
+  $('#tell').onclick = () => { $('#tell').textContent = 'We will tell you'; $('#tell').className = 'ui-btn ui-btn--done'; $('#tell').setAttribute('aria-disabled', 'true') }
+  const courses = () => { $('#clist').innerHTML = Object.entries(C).map(([id, k]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${id === c}" data-c="${id}">${ui.icon('check')}<span class="ui-two"><span>${E(k.n)}</span><small>${E(k.who)}, ${k.when}</small></span></button>`).join('') }
+  $('#clist').addEventListener('click', e => { const q = e.target.closest('[data-c]'); if (!q) return; ui.hide($('#courses')); c = q.dataset.c; open = null; courses(); draw() })
+  courses(); draw()
+}
+</script>
+</body>
+</html>

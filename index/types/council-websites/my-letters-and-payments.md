@@ -3,7 +3,7 @@
 
 After sign-in: what you must do and by when, your applications, letters, payments and details.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax and benefit offices, licensing bodies: anywhere people have something open for weeks

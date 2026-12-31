@@ -3,7 +3,7 @@
  "name": "Patient records and visit notes",
  "section": "page-examples",
  "job": "See the right patient, what is dangerous for them, and write down the visit.",
- "summary": "Visit note, patient banner, care team, medicines, medicine chart, checks due, patient search and questionnaires.",
+ "summary": "Visit note, patient banner, care team, medicines, medicine chart, daily care, checks due, search and questionnaires.",
  "usefulness": 49,
  "aka": [
   "clinical note",
@@ -54,7 +54,15 @@
   "health maintenance",
   "standards of care prompt",
   "clinical reminder",
-  "preventive care due"
+  "preventive care due",
+  "care home daily log",
+  "resident daily care log",
+  "resident care notes",
+  "daily care notes",
+  "ADL charting",
+  "activities of daily living",
+  "care round",
+  "fluid and food chart"
  ],
  "tags": [
   "health",
@@ -64,7 +72,9 @@
   "medicine",
   "score",
   "ward",
-  "barcode"
+  "barcode",
+  "care home",
+  "carer"
  ],
  "decide": [
   {
@@ -126,6 +136,11 @@
    "if": "Screening, vaccines or yearly checks get forgotten in the visit",
    "use": "screening-due-now",
    "because": "It says what is due and why, and takes a no with a reason. Not tested yet."
+  },
+  {
+   "if": "Carers note the same daily things for many residents, on their feet",
+   "use": "daily-care-round",
+   "because": "One press on a picture is a full entry, and what is missing stands beside each name. Not tested yet."
   }
  ],
  "compare": {
@@ -233,6 +248,14 @@
     "Missed checks",
     "Good, buttons under each line",
     "High: rules need an owner"
+   ],
+   "daily-care-round": [
+    "Carers in homes and wards",
+    "What was done for whom today?",
+    "Very fast: one press each",
+    "Gaps nobody notices",
+    "Good, four pictures per row",
+    "Medium: pictures, offline"
    ]
   }
  },
@@ -244,7 +267,8 @@
   "Face match or a wristband scan as another way into the same check page",
   "Any validated questionnaire in place of the back one: PHQ-9, GAD-7, pain and function scores. Use its exact words and score bands",
   "Dose times as clock times or as parts of the day",
-  "A second nurse’s signature on the medicine chart for insulin and other high-risk medicines"
+  "A second nurse’s signature on the medicine chart for insulin and other high-risk medicines",
+  "Topics by time of day: lunch and dinner follow breakfast, with the same pictures"
  ],
  "pitfalls": [
   "Showing “no allergies” when nobody asked. “None known”, “not asked” and a list are three different things.",
@@ -256,7 +280,8 @@
   "A dangerous answer in a questionnaire that waits for the visit. Act on it at once.",
   "Losing the patient’s name when the page scrolls.",
   "Deleting stopped medicines. People need to know what was tried and why it ended.",
-  "An empty box in a medicine chart that says nothing. Not given needs a reason, and not signed must stand out."
+  "An empty box in a medicine chart that says nothing. Not given needs a reason, and not signed must stand out.",
+  "A button that marks the whole round as usual. It fills in care nobody gave, and hides the gap."
  ],
  "usedIn": [
   "health-screen",
@@ -273,7 +298,9 @@
   "inline-messages",
   "description-lists",
   "on-call-schedules",
-  "vaccinations-allergies"
+  "vaccinations-allergies",
+  "work-handovers",
+  "visit-check-in"
  ],
  "sources": [
   {
@@ -443,6 +470,22 @@
    "howUsed": "How often eyes, kidneys, feet, cholesterol and long-term blood sugar are checked with diabetes.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "PCS Care, mobile care delivery app",
+   "url": "https://personcentredsoftware.com/solutions/care/app",
+   "publisher": "Person Centred Software",
+   "howUsed": "Care noted with icons on a handheld at the bedside, and what homes say about it. Basis for daily-care-round.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mobile digital daily care notes in a residential home (PDF)",
+   "url": "https://openaccess.city.ac.uk/id/eprint/19943/1/IJHCI2017v3.02.pdf",
+   "publisher": "City, University of London",
+   "howUsed": "Half a year on one ward: carers write in a second language, have up to five residents each and hand over between shifts. Used for the short words and the list of residents.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -560,7 +603,7 @@
      "as": "alternative"
     },
     {
-     "ref": "prescriptions/antenatal-record",
+     "ref": "patient-records/daily-care-round",
      "as": "alternative"
     }
    ],
@@ -1760,6 +1803,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "patient-records/daily-care-round",
+     "as": "alternative"
+    },
+    {
      "ref": "medicines-and-interactions/set-the-times",
      "as": "alternative"
     }
@@ -1897,6 +1944,124 @@
     760
    ],
    "previewPhone": "web/page-examples/patient-records/previews/medicines-by-time-phone.jpg"
+  },
+  {
+   "id": "daily-care-round",
+   "name": "Daily care log with pictures",
+   "usefulness": 33,
+   "idea": "Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.",
+   "bestFor": "Care homes, home care and hospital wards, where carers stand, wear gloves or read little of the language.",
+   "avoidWhen": "Something happened that needs telling: a fall, a wound, a talk with the family. That is a note.",
+   "tradeoffs": {
+    "gains": [
+     "One press is a full entry with time and name",
+     "What nobody noted shows on every resident and in the total",
+     "The same pictures work for one person or for a whole round"
+    ],
+    "costs": [
+     "Four choices leave out what was special",
+     "Fast pressing invites entries for things nobody did"
+    ]
+   },
+   "seenIn": [
+    "PCS Care"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: floor, day and time, \"5 not noted, for 3 residents\", and a switch By resident or By round",
+     "Left: residents by room, each with \"All noted\" or how many are missing",
+     "Name of the resident with room, how to help them, and allergies in red",
+     "A line per topic: night, washing, breakfast, drinks, mood. Name, time and who at the left, four large pictures with a word at the right",
+     "Foot: what is still open, and \"Next: room 14\""
+    ],
+    "flow": [
+     "Press a picture: it is filled, with the time and your name",
+     "Press \"Next\": the next resident with a gap opens",
+     "By round: choose Breakfast, and go down the rooms with the same four pictures for everybody",
+     "\"Time or note\" changes when it happened or adds a sentence",
+     "\"Refused\" offers \"Tell the nurse\" below the line"
+    ],
+    "behaviour": [
+     "A topic turns into \"Not noted, by 9:30 am\" when its hour has passed. Before that it only says \"By noon\"",
+     "Another picture replaces the first one; the same picture again takes the entry away. Both have Undo",
+     "Drinks add up: every press adds a glass, the line shows the total and the last time, and \"Take back last\" removes one",
+     "The next resident is the next room with a gap; when there is none, the next room",
+     "Residents who are away stay in the list and have no gaps",
+     "There is no \"all as usual\" button: it would fill in what nobody saw",
+     "Tabs in By round show how many are missing; the rooms stay in walking order",
+     "Without a connection it goes on, keeps the entries on the tablet and says how many"
+    ],
+    "states": [
+     "Default: 10:20 am, some gaps",
+     "by-round: one topic for all residents",
+     "offline: entries kept on the tablet",
+     "done: morning round complete"
+    ],
+    "keyboard": [
+     "Tab goes from picture to picture, Enter or Space presses",
+     "Left and right change the topic in By round"
+    ],
+    "phone": "The list becomes a button with room and gaps that opens a sheet. Topic above, four pictures below it, and Next stays at the bottom.",
+    "a11y": [
+     "Every picture has its word, and the row says whose it is",
+     "Chosen pictures are pressed buttons",
+     "After Next the name of the resident has the focus and is read out",
+     "A gap is written, not only coloured"
+    ],
+    "copy": [
+     "\"Not noted\", never \"Missed\": it may have been done",
+     "\"Ate half\", \"At the basin\", \"Woke often\": words a carer says",
+     "\"Refused\" is an answer like the others, not an error"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The tablet on the trolley, same layout"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Phone in the pocket, four pictures in a row"
+    },
+    {
+     "formFactor": "wall panel",
+     "ref": "",
+     "how": "Screen at the door of the room, with only this resident"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Otto ate half his breakfast\", shown as the picture to confirm"
+    }
+   ],
+   "alternatives": [
+    "sectioned-visit-note",
+    "sign-each-dose",
+    "work-handovers/shift-handover-note",
+    "visit-check-in/home-care-visit"
+   ],
+   "states": [
+    "default",
+    "by-round",
+    "offline",
+    "done"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/patient-records/daily-care-round.html",
+   "preview": "web/page-examples/patient-records/previews/daily-care-round.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/page-examples/patient-records/previews/daily-care-round-phone.jpg"
   }
  ],
  "created": "2026-12-29",

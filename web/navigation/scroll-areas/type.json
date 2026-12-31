@@ -3,7 +3,7 @@
   "name": "Scroll areas, sticky parts and back to top",
   "section": "navigation",
   "job": "Move through more than fits on the screen without losing your place.",
-  "summary": "Scroll box, sideways, newest line, sticky parts, back to top, virtual list, scroll hint, reading line, bar with marks.",
+  "summary": "Scroll box, sideways, one screen at a time, newest line, sticky parts, back to top, virtual list, hint, marks.",
   "usefulness": 66,
   "aka": [
     "scroll area",
@@ -69,7 +69,19 @@
     "topic timeline",
     "jump to post",
     "find in page marks",
-    "search hits on scrollbar"
+    "search hits on scrollbar",
+    "scroll snapping",
+    "scroll snap",
+    "full-page scroll",
+    "fullpage scroll",
+    "one page scroll",
+    "scroll-snap sections",
+    "panel scroll",
+    "snap page",
+    "horizontal scroll page",
+    "horizontal scrolling",
+    "fullscreen sections",
+    "scrolljacking"
   ],
   "tags": [
     "scroll",
@@ -77,7 +89,10 @@
     "overflow",
     "progress",
     "long pages",
-    "performance"
+    "performance",
+    "scroll snap",
+    "fullscreen",
+    "story"
   ],
   "decide": [
     {
@@ -124,6 +139,11 @@
       "if": "People look for certain places in something long: matches, changes, comments, a date",
       "use": "marks-along-the-bar",
       "because": "The marks show where they are before anybody scrolls, and one press goes there."
+    },
+    {
+      "if": "You tell a short story of three to seven screens, each with one thing to say",
+      "use": "one-screen-at-a-time",
+      "because": "Every screen gets the whole window, and the dots say how many are left."
     }
   ],
   "compare": {
@@ -197,6 +217,13 @@
         "Matches, changes, first unread",
         "Fair: 44 px wide bar",
         "Too many kinds of marks"
+      ],
+      "one-screen-at-a-time": [
+        "The page, a screen at once",
+        "Dots, and the next one’s name",
+        "Dots and Next",
+        "Good: made for swiping",
+        "People feel held back"
       ]
     }
   },
@@ -247,7 +274,9 @@
     "dialogs",
     "phone-main-actions",
     "navbars",
-    "log-explorers"
+    "log-explorers",
+    "carousels",
+    "heroes"
   ],
   "sources": [
     {
@@ -423,6 +452,30 @@
       "url": "https://meta.discourse.org/t/timeline-scroll-unpredictable-in-topics-with-images/114697",
       "publisher": "Discourse Meta",
       "howUsed": "What goes wrong with a rail of post numbers when heights are not known.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Basic concepts of scroll snap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap/Basic_concepts",
+      "publisher": "MDN",
+      "howUsed": "Mandatory and proximity, and what goes wrong when a part is higher than the window.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scrolljacking 101",
+      "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+      "publisher": "Nielsen Norman Group",
+      "howUsed": "What people struggled with when a page changed the pace or direction of scrolling.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fullscreen Scroll",
+      "url": "https://github.com/codrops/FullscreenScroll",
+      "publisher": "Codrops",
+      "howUsed": "A slideshow that moves by whole screens as people scroll.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1449,6 +1502,125 @@
       ],
       "height": 640,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "one-screen-at-a-time",
+      "name": "One screen at a time (scroll snapping)",
+      "usefulness": 43,
+      "idea": "Each scroll goes to the next full screen, down or sideways, with dots that show how many.",
+      "bestFor": "A year in review, a product story, a short introduction",
+      "avoidWhen": "People read, compare or search: then every stop is in the wrong place",
+      "tradeoffs": {
+        "gains": [
+          "One thought at a time, with the whole window",
+          "Everybody sees where a part begins",
+          "Dots jump to any screen"
+        ],
+        "costs": [
+          "Slower than free scrolling",
+          "Long text and small windows break it",
+          "Finding something again is hard"
+        ]
+      },
+      "seenIn": [
+        "Codrops Fullscreen Scroll demo",
+        "Sites with product stories, as studied by Nielsen Norman Group"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Three to seven screens, each as high as the window, each with one large figure or line, one sentence and one picture",
+          "Dots at the right edge, the present one longer. The name shows on hover and focus",
+          "A button at the bottom with the name of the next screen and an arrow",
+          "Sideways: arrows left and right, dots at the bottom",
+          "“Show as one page” in the top corner",
+          "The last screen holds the one thing to do"
+        ],
+        "flow": [
+          "Scroll, swipe or press: the next screen comes and stops",
+          "Press a dot to jump",
+          "On the last screen press the button",
+          "Or press Show as one page and scroll freely"
+        ],
+        "behaviour": [
+          "Done with the browser’s own scroll snapping: mandatory, start of each screen, always stop. The wheel is not caught and the speed is not changed",
+          "One notch of a mouse wheel is less than half a screen and would fall back. When the wheel rests for 140 ms on the same screen, go on to the next one",
+          "One flick moves one screen, however hard",
+          "A screen higher than the window scrolls freely inside and only stops at its start. Better: make it shorter",
+          "The height is that of the window without the browser bars (svh)",
+          "A change of window size keeps the present screen",
+          "Next is gone on the last screen",
+          "Show as one page keeps the place",
+          "Reduced motion: it jumps without gliding",
+          "More than seven screens: use a normal page with a table of contents"
+        ],
+        "states": [
+          "default: the first screen",
+          "second-screen",
+          "sideways: arrows and dots below",
+          "last-screen: the thing to do",
+          "one-is-longer: a list higher than the window",
+          "as-one-page: free scrolling"
+        ],
+        "keyboard": [
+          "Down, Page Down, Space: next screen. Up, Page Up, Shift and Space: back",
+          "Sideways: left and right",
+          "Home and End: first and last",
+          "Inside a longer screen the keys scroll it first"
+        ],
+        "phone": "Swipe up or sideways. Text over the picture, dots with 40 px to press, and the Next button above the browser bar.",
+        "a11y": [
+          "Each screen is a named region: “Orders, 2 of 5”",
+          "The dots are buttons in a navigation, the present one is marked",
+          "A new screen is announced when a key or button brought it",
+          "All screens are in the page, so search in the browser and screen readers find them"
+        ],
+        "copy": [
+          "The Next button names what comes: “Most ordered”, not “Scroll”",
+          "“Show as one page”, not “Disable effects”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Stories: tap or swipe to the next screen, short lines on top instead of dots."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Right and left on the remote, one screen at a time."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Pages that turn with the crown, dots beside it."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, sideways in landscape."
+        }
+      ],
+      "alternatives": [
+        "carousels",
+        "sideways-scroll-area",
+        "wayfinding/dots-at-the-side",
+        "more-below-hint"
+      ],
+      "states": [
+        "default",
+        "second-screen",
+        "sideways",
+        "last-screen",
+        "one-is-longer",
+        "as-one-page"
+      ],
+      "height": 720,
+      "width": "full",
       "apps": [
         "any"
       ]

@@ -3,7 +3,7 @@
 
 Type a skill; matching people are listed on the left, with the words marked in the CV beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Filling a new job from earlier applicants, and any list of CVs somebody has to skim.
@@ -76,3 +76,4 @@ The list first. A CV opens over it with a back arrow, and returns to the same ro
 - [Candidate profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-profile.md): The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 - [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- Alternative to [Talent pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/keep-for-a-later-job.md): Good people you could not take, with the reason and a date to write. A new job names who fits.

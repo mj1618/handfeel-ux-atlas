@@ -3,7 +3,7 @@
 
 The week as a picture: breakfast, lunch and dinner as bars, and hours without a menu in between.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, hotels and canteens with two to six menus on different days and hours.

@@ -3,7 +3,7 @@
 
 Countries are grouped into zones, each with its prices; places in no zone are listed last.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Delivery prices of a shop that sends to a few regions, with one to four rates in each.

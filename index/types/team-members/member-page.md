@@ -3,7 +3,7 @@
 
 Open one person, set what they may do in each location, then save.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.

@@ -3,7 +3,7 @@
 
 A small table of prices by quantity; your step is marked, the next one is named.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office supplies, packaging, print, parts, wholesale, licences by the seat

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover for a long leave</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 1120px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 12px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head h1:focus { outline: 0; } .head p, .foot p { margin: 0; }
+  .ui-tabs { margin-inline: 24px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .foot p { flex: 1 1 260px; min-width: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 304px; } h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0; }
+  .work { list-style: none; margin: 0; padding: 0; } .work > li { display: grid; grid-template-columns: minmax(0, 1fr) 180px 170px; gap: 6px 16px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); } .work > li:last-child { border-bottom: 0; } .work p { margin: 2px 0 0; } .work .hd { padding-block: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .side { border-left: 1px solid var(--line); padding: 20px 24px; display: grid; gap: 24px; align-content: start; } .side h2 { margin-bottom: 10px; } .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .line { display: flex; justify-content: space-between; gap: 8px; }
+  .talks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .hours { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .hours i { display: block; height: 100%; background: var(--line-field); float: left; } .hours .is-new { background: var(--primary); }
+  .work .ui-btn--ghost { justify-self: end; }
+  .miss { color: var(--bad); } .log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); } .log p { margin: 2px 0 0; }
+  .add { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 16px 24px; border-bottom: 1px solid var(--line); } .add .ui-field { flex: 1 1 260px; }
+  .got { display: flex; align-items: center; gap: 6px; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 8px; } .ui-tabs { margin-inline: 16px; } .foot { position: sticky; bottom: 0; padding: 12px 16px; border-radius: 0; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1 1 100%; } .two { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px; } .work > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px 16px; } .work > li > div:first-child { grid-column: 1 / -1; } .work .hd { display: none; } .work .one { grid-column: 1 / -1; } .log li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; } .log time { grid-column: 1 / -1; } .add { padding: 12px 16px; } .add .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="head"><div><h1 tabindex="-1" id="h">Cover for Imogen’s leave</h1><p class="ui-small ui-muted">Parental leave, Mon 1 March to Fri 27 August 2027</p></div><button class="ui-btn" type="button" id="all" data-ui-menu="allm">One person takes all<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Leave" id="tabs"><button class="ui-tab" role="tab" aria-controls="v" data-value="plan">Before</button><button class="ui-tab" role="tab" aria-controls="v" data-value="away">While away</button><button class="ui-tab" role="tab" aria-controls="v" data-value="back">Coming back</button></div>
+  <div id="v"></div>
+  <footer class="foot" id="foot" data-ui-foot></footer>
+</main>
+<div class="ui-menu ui-menu--sheet" id="allm" popover></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, icon = ui.icon;
+const CREW = [{ id: 'mo', n: 'Malik Osei', has: 32 }, { id: 'ad', n: 'Ana Duarte', has: 26 }, { id: 'te', n: 'Tom Ellery', has: 34 }], WEEK = 38;
+const work = [
+  { id: 'big', what: 'Bellbird Primary School and Harbour Legal', d: 'The two largest customers, a call every month', h: 6, to: 'mo', back: 'back', note: 'Bellbird has a new contact, Jo Duffy. The price list for 2027 is agreed.' },
+  { id: 'ret', what: 'Returns and complaints', d: 'About 20 a week', h: 8, to: 'ad', back: 'back', note: 'The courier picks up on Tuesdays now, not Mondays.' },
+  { id: 'ros', what: 'Roster of the early shift', d: 'Due on the 20th of each month', h: 3, to: 'te', back: 'stay', note: 'September is done.' },
+  { id: 'rep', what: 'Monthly service report', d: 'Goes to Grace Lin', h: 2, to: '', back: 'back', note: '' },
+  { id: 'web', what: 'New help pages', d: '14 of 30 written', h: 4, to: 'wait', back: 'back', note: '' }
+];
+const talks = [{ t: 'The news and the dates', d: '14 Dec', ok: true }, { t: 'Who takes what', d: '18 Jan', ok: false }, { t: 'The final plan', d: '15 Feb', ok: false }];
+const CONTACT = [['none', 'No contact', 'Nobody writes or calls'], ['news', 'Only good news and invitations', 'Never work'], ['call', 'One short call a month', 'Imogen calls, on a day she picks']];
+let view = 'plan', contact = 'news', agreed = false, tried = false, log = [{ d: '19 May', t: 'Bellbird Primary School has a new contact, Jo Duffy', by: 'Malik Osei' }, { d: '3 May', t: 'Returns: the courier now picks up on Tuesdays', by: 'Ana Duarte' }, { d: '12 March', t: 'New phone system. Your old number still works', by: 'Grace Lin' }];
+const who = (id) => CREW.find((c) => c.id === id), first = (n) => n.split(' ')[0], hours = (id) => work.filter((w) => w.to === id).reduce((a, w) => a + w.h, 0), none = () => work.filter((w) => !w.to).length;
+const keep = (html) => { const a = document.activeElement, k = $('#v').contains(a) && a.dataset.k; $('#v').innerHTML = html; if (k) $(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+const load = () => `<section><h2>Hours a week with this plan</h2><ul>${CREW.map((c) => { const h = hours(c.id), t = c.has + h; return `<li><span class="line"><span>${c.n}</span><span class="ui-num ${t > WEEK ? 'miss' : ''}">${t} of ${WEEK}</span></span><span class="hours" aria-hidden="true"><i style="width:${c.has / 48 * 100}%"></i><i class="is-new" style="width:${h / 48 * 100}%"></i></span></li>`; }).join('')}</ul></section>`;
+const V = {
+  plan: () => `<div class="two"><ul class="work"><li class="hd" aria-hidden="true"><span>Work</span><span>While away</span><span>Afterwards</span></li>${work.map((w) => `<li data-id="${w.id}"><div><h2>${w.what}</h2><p class="ui-small ui-muted">${w.d}, ${w.h} hours a week</p></div>
+      <span class="ui-select ${w.to === 'wait' ? 'one' : ''}"><select data-k="to-${w.id}" aria-label="Who does it while away: ${w.what}" ${tried && !w.to ? 'aria-invalid="true"' : ''}><option value="" ${w.to ? '' : 'selected'}>Who takes it?</option>${CREW.map((c) => `<option value="${c.id}" ${c.id === w.to ? 'selected' : ''}>${c.n}</option>`).join('')}<option value="wait" ${w.to === 'wait' ? 'selected' : ''}>Waits until August</option></select></span>
+      ${w.to === 'wait' ? '' : `<span class="ui-select"><select data-k="bk-${w.id}" aria-label="Afterwards: ${w.what}"><option value="back" ${w.back === 'back' ? 'selected' : ''}>Back to Imogen</option><option value="stay" ${w.back === 'stay' ? 'selected' : ''}>Stays there</option></select></span>`}</li>`).join('')}</ul>
+    <aside class="side">${load()}
+      <section><h2 id="ct">Contact Imogen wants</h2><div class="ui-choices" role="radiogroup" aria-labelledby="ct">${CONTACT.map(([v, t, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="ct" value="${v}" data-k="ct-${v}" ${contact === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('')}</div></section>
+      <section><h2>Three talks with Grace Lin</h2><ul class="talks">${talks.map((t, i) => `<li><input class="ui-check" type="checkbox" id="tk${i}" data-k="tk-${i}" ${t.ok ? 'checked' : ''}><label for="tk${i}">${t.t}</label><span class="ui-small ui-muted">${t.d}</span></li>`).join('')}</ul></section></aside></div>`,
+  away: () => `<form class="add" id="add"><div class="ui-field"><label class="ui-label" for="nw">Worth knowing when she is back</label><input class="ui-input" id="nw" autocomplete="off" placeholder="Bellbird has a new contact"></div><button class="ui-btn ui-btn--lg">Keep for August</button></form>
+    <div class="two"><ul class="log" aria-label="Kept for August">${log.map((l) => `<li><time class="ui-muted">${l.d}</time><div><span>${esc(l.t)}</span><p class="ui-small ui-muted">${l.by}</p></div></li>`).join('') || '<li><span></span><span class="ui-muted">Nothing kept yet.</span></li>'}</ul>
+    <aside class="side"><section><h2>Who to ask now</h2><ul>${work.filter((w) => who(w.to)).map((w) => `<li><span>${w.what}</span><br><span class="ui-muted">${who(w.to).n}</span></li>`).join('')}</ul></section><section><h2>Contact with Imogen</h2><p style="margin:0">${CONTACT.find((c) => c[0] === contact)[1]}. ${CONTACT.find((c) => c[0] === contact)[2]}.</p></section></aside></div>`,
+  back: () => `<div class="two"><ul class="work">${work.map((w) => { const p = who(w.to); return `<li data-id="${w.id}" style="align-items:start"><div><h2>${w.what}</h2><p>${w.note ? esc(w.note) : w.to === 'wait' ? 'Waited for you: 14 of 30 written.' : 'Nothing special.'}</p></div>${w.back === 'stay' && !w.got ? `<span class="ui-muted">Stays with ${first(p.n)}</span><button class="ui-btn ui-btn--ghost" type="button" data-k="un-${w.id}">Take it back after all</button>` : w.got ? `<span class="got">${icon('check', 'sm')}Yours again</span><button class="ui-btn ui-btn--ghost" type="button" data-k="un-${w.id}" aria-label="Not yet: ${w.what}">Not yet</button>` : `<span class="ui-muted">${p ? `With ${p.n}` : 'Waiting'}</span><button class="ui-btn" type="button" data-k="got-${w.id}" aria-label="Take back: ${w.what}">Take back</button>`}</li>`; }).join('')}</ul>
+    <aside class="side"><section><h2>Hours a week for the start</h2><ul><li class="line"><span>30 Aug to 10 Sept</span><span class="ui-num">20</span></li><li class="line"><span>13 to 24 Sept</span><span class="ui-num">30</span></li><li class="line"><span>From 27 Sept</span><span class="ui-num">${WEEK}</span></li></ul></section><section><h2>While you were away</h2><ul>${log.map((l) => `<li>${esc(l.t)}<br><span class="ui-small ui-muted">${l.d}, ${l.by}</span></li>`).join('')}</ul></section></aside></div>`
+};
+function foot() {
+  const n = none(), got = work.filter((w) => w.got).length, all = work.filter((w) => w.back === 'back' || w.got).length;
+  $('#foot').innerHTML = view === 'plan' ? agreed ? `<p>${icon('check', 'sm')} Agreed by Imogen, Grace, Malik, Ana and Tom. Starts on 1 March.</p><button class="ui-btn" type="button" id="open">Change the plan</button>` : `<p class="${tried && n ? 'miss' : 'ui-muted'}" id="left">${n ? `${n} ${n === 1 ? 'part has' : 'parts have'} nobody yet` : 'Every part has somebody.'}</p><button class="ui-btn ui-btn--primary" type="button" id="ask">Ask everybody to agree</button>`
+    : view === 'away' ? '<p class="ui-muted">Imogen does not get these. She finds them on her first morning back.</p>' : `<p class="ui-muted">${got === all ? 'Everything that was to come back is with Imogen.' : `Back so far: ${got} of ${all}. One or two a week is enough.`}</p>${got < all ? '<button class="ui-btn" type="button" id="rest">Take all back</button>' : ''}`;
+}
+function draw() { keep(V[view]()); foot(); $('#all').hidden = view !== 'plan'; }
+const changed = () => { agreed = false; draw(); };
+$('#allm').innerHTML = CREW.map((c) => `<button class="ui-menu__item" type="button" data-all="${c.id}"><span>${c.n}</span><span class="ui-menu__end">${c.has} hours now</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-all="share"><span>Spread over all three</span></button>';
+$('#allm').addEventListener('click', (e) => { const to = e.target.closest('[data-all]')?.dataset.all; if (!to) return; const was = work.map((w) => w.to), live = work.filter((w) => w.to !== 'wait'); if (to === 'share') { live.forEach((w) => { w.to = ''; }); live.sort((a, b) => b.h - a.h).forEach((w) => { w.to = CREW.slice().sort((a, b) => a.has + hours(a.id) - b.has - hours(b.id))[0].id; }); } else live.forEach((w) => { w.to = to; }); changed(); ui.toast(to === 'share' ? 'Spread by how many hours each has' : `${who(to).n} takes all of it`, { action: 'Undo', onAction() { work.forEach((w, i) => { w.to = was[i]; }); draw(); } }); });
+$('#tabs').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('#v').addEventListener('change', (e) => { const [k, id] = (e.target.dataset.k || '').split('-'), w = work.find((x) => x.id === id); if (k === 'to') { w.to = e.target.value; changed(); } if (k === 'bk') { w.back = e.target.value; changed(); } if (k === 'ct') { contact = id; changed(); } if (k === 'tk') talks[id].ok = e.target.checked; });
+$('#v').addEventListener('click', (e) => { const [k, id] = (e.target.closest('button')?.dataset.k || '').split('-'), w = work.find((x) => x.id === id); if (!w) return; if (k === 'got') w.got = true; if (k === 'un') { if (w.got) w.got = false; else { w.back = 'back'; w.got = true; } } draw(); $(`li[data-id="${id}"] button`)?.focus({ preventScroll: true }); ui.say(w.got ? `${w.what} is yours again` : `${w.what} stays for now`); });
+$('#v').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#nw'), t = i.value.trim(); if (!t) return i.focus(); log.unshift({ d: 'Today', t, by: 'Malik Osei' }); draw(); $('#nw').focus(); ui.say('Kept for August'); });
+$('#foot').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'ask') { const m = work.find((w) => !w.to); if (m) { tried = true; draw(); const s = $(`[data-k="to-${m.id}"]`); s.focus(); s.scrollIntoView({ block: 'center' }); return ui.say($('#left').textContent); } agreed = true; talks.forEach((t) => { t.ok = true; }); draw(); $('#open').focus(); ui.settle($('#foot')); } if (id === 'open') { agreed = false; draw(); $('#h').focus(); } if (id === 'rest') { const was = work.map((w) => w.got); work.forEach((w) => { if (w.back === 'back') w.got = true; }); draw(); $('#h').focus(); ui.toast('All parts are with Imogen again', { action: 'Undo', onAction() { work.forEach((w, i) => { w.got = was[i]; }); draw(); } }); } });
+const S = ui.state; if (S === 'nobody-for-one') tried = true; if (S === 'one-stand-in') work.forEach((w) => { w.to = 'mo'; }); if (S !== 'default' && S !== 'nobody-for-one' && S !== 'one-stand-in') { work[3].to = 'ad'; } if (S === 'agreed') { agreed = true; talks.forEach((t) => { t.ok = true; }); }
+if (S === 'while-away') view = 'away'; if (S === 'coming-back' || S === 'all-back') { view = 'back'; work[1].got = true; } if (S === 'all-back') work.forEach((w) => { w.got = w.back === 'back'; });
+document.querySelector(`[data-value="${view}"]`).setAttribute('aria-selected', 'true');
+draw();
+</script>
+</body>
+</html>

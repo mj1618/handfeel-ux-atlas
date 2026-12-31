@@ -3,7 +3,7 @@
 
 One car per row, and beside each price how far it is below or above similar cars.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces with many sellers, where the same model has many prices.

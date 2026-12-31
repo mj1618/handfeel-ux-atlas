@@ -3,7 +3,7 @@
 
 A row for each person: type the raise in percent or dollars and see what is left of the budget.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers with 3 to 30 people, once or twice a year.
@@ -81,3 +81,4 @@ Each person is a card: name and rating, dot and pay now, two fields side by side
 - [Merit matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/merit-matrix.md): A table of rating against place in the pay band: one raise in each cell, with its cost.
 - [Rating calibration grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md) in Performance reviews: Managers down, ratings across, names in the squares. See who rates higher than the rest.
 - [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md) in Performance reviews: The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
+- Alternative to [Job and pay history](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md): One person’s pay as a line of steps, and below it each job, raise and move with date and reason.

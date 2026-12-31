@@ -71,3 +71,4 @@ Rows keep their order, buttons stand under the text. The Deliver later choices c
 
 - [Book page with wait time and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/book-page-with-wait-time.md): Every format with how long it takes, then where to collect it and from when.
 - [My account with a public body](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/my-letters-and-payments.md) in Council and government websites: After sign-in: what you must do and by when, your applications, letters, payments and details.
+- Alternative to [Course reading list by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md) in Course home pages: What to read each week, must or extra, with one button to get each book, scan or page.

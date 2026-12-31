@@ -3,7 +3,7 @@
 
 Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. With only yes and no, people wait for the last detail, or say yes in a comment that nothing checks. Here the approver sets limits and the product watches them. Closest: answers such as “up to 10%” in Power Automate, “approve with changes” in Filestage, automatic merging in GitHub. A search on 28 December 2026 found no business approval with conditions that complete it. It fails if conditions cannot be checked, or if they are added out of habit.

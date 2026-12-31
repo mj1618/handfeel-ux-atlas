@@ -4,7 +4,7 @@
 Look over your day, clear up your open lists once a week, and keep a personal aim in view.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: day timeline, visual day, day scrubber, day planner, time wheel, 24-hour clock planner, review mode, weekly planning, weekly review, GTD review, daily shutdown, evening shutdown, end of day summary, daily goal, goal ring, reading goal, milestones, personal goals, weekday goals.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: day timeline, visual day, day scrubber, day planner, time wheel, 24-hour clock planner, review mode, weekly planning, weekly review, GTD review, daily shutdown, evening shutdown, end of day summary, daily goal, goal ring, reading goal, milestones, personal goals, weekday goals, completed tasks report, productivity stats, finished work, weekly report, accomplishments, brag document, karma, my finished work.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work never seems to end, or the team wants to know what happened: **Evening review** (`evening-review`). It closes the day and writes the summary from the ticks.
 - If the aim is a little of something every day: **Daily goal ring** (`daily-goal-ring`). A ring shows the rest, and the goal can bend to the day.
 - If the aim has an end date and several parts: **Steps to a goal** (`steps-to-a-goal`). Only the next step asks for attention.
+- If somebody asks what you did this week, or you prepare a talk with your manager: **What I got done** (`what-i-got-done`). Finished tasks are already there by day, and the text to send is written.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Day bar | What now, when free? | Many times a day | 2 seconds | What is on now | Task moves to another gap | Medium: drag, gaps |
 | Daily goal ring | Did I do enough today? | Daily | 2 seconds | How full the ring is | Lower goal, past stays | Low |
 | Weekly review in steps | What of all this matters? | Weekly | 5 to 10 minutes | One task | It asks: this week or drop | High: free time per day |
+| What I got done | What did I do this week? | Weekly, or before a talk | 1 minute | Bars of finished tasks | Leaves open tasks out | Low |
 | Evening review | What did I get done? | Every evening | 2 minutes | What was finished | Goes to tomorrow by itself | Medium: draft, sharing |
 | Steps to a goal | What is my next step? | Every week or so | 10 seconds | The next step | Move, split, skip or pause | Medium: moving dates |
 | Lists by last looked at | What have I forgotten? | Weekly, any number | 1 minute per project | The longest ignored project | Stays on top until looked at | Low |
@@ -46,22 +48,27 @@ A ring fills up to today’s goal. Change the goal for today, every day or each 
 One left-over task at a time: this week, later, done or drop. Then a day for each. Best for: People whose list grows faster than it empties, once a week for ten minutes. Avoid when: The list is short, or all work comes from a shared board that is planned by the team.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/weekly-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/weekly-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/weekly-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/weekly-review.html)
 
-### 4. Evening review (`evening-review`)
+### 4. What I got done (`what-i-got-done`)
+
+Finished tasks as bars by day or week. Below, the list, and a text ready to copy into a report. Best for: Weekly reports, talks with a manager, bills by effort, and people who feel they got nothing done. Avoid when: Work is not ticked off anywhere. Then a short form in the evening gives better answers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/what-i-got-done.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/what-i-got-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/what-i-got-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/what-i-got-done.html)
+
+### 5. Evening review (`evening-review`)
 
 Tick what got done, move the rest, and share the summary it writes for you. Best for: People who work from home or in teams that tell each other in the evening what happened. Avoid when: Nobody reads the summary, or the team already has a check-in form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/evening-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/evening-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/evening-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/evening-review.html)
 
-### 5. Steps to a goal (`steps-to-a-goal`)
+### 6. Steps to a goal (`steps-to-a-goal`)
 
 A goal as a line of steps. The next one stands on top, with a way to make it easier. Best for: One larger aim with an end: an exam, a move, a first marathon, a website of your own. Avoid when: The aim is a habit without an end, or several people share the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/steps-to-a-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/steps-to-a-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/steps-to-a-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/steps-to-a-goal.html)
 
-### 6. Lists by last looked at (`review-list`)
+### 7. Lists by last looked at (`review-list`)
 
 The project you ignored longest is on top. Look, press Reviewed, and it comes back later. Best for: People with 10 to 60 projects or lists, some of which go quiet for weeks. Avoid when: There are only a few lists, or tasks matter more than projects.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/review-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/review-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/review-list.html)
 
-### 7. Clock ring (`clock-ring`)
+### 8. Clock ring (`clock-ring`)
 
 The day drawn on a clock face: blocks where they fall, the hand at now. Best for: A widget, watch or wall display, and people who feel time better on a clock than on a list. Avoid when: The day has many short or overlapping things, or is longer than 12 hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/clock-ring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/clock-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/previews/clock-ring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/day-and-week-planning/clock-ring.html)
@@ -75,9 +82,10 @@ The day drawn on a clock face: blocks where they fall, the hand at now. Best for
 - Sharing a summary without asking. The person presses the button each time.
 - A bar whose headline changes height while it is dragged, so it slips away under the finger.
 - Overwriting a summary somebody has edited, because a tick changed.
+- Turning finished tasks into points for others to compare. People then tick off small things: keep it private.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=day-and-week-planning. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.json

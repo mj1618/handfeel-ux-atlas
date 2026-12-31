@@ -38,17 +38,18 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, imports-exports, share-dialogs
 - web-desktops (browser desktop; taskbar): windows-and-panels, standalone-web-apps, launchers
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
+- workout-plans (workout routine builder; programme designer): calendar-parts, trees-reordering, meal-planners
 - game-results (level complete; victory screen): game-setup-screens, badges-and-streaks
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
-- workout-tracking (Start, follow and finish a workout; run tracker): workout-plans, maps, year-in-review, social-posts
+- workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
 - browser-warning-pages (Connection error and unsafe site warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 
 ## Settings
 
 - settings-pages (preferences; configuration page): launchers, saving-changes, team-members, permissions, checkboxes-switches, search-boxes, display-density, first-run
-- profile-security (account page; personal info): extra-checks, avatars, saving-changes, maps, confirmations
+- profile-security (account page; personal info): extra-checks, avatars, saving-changes, maps, switchers, team-members, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, seller-onboarding, confirmations
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, terms-consent, offboarding, team-members, footers, confirmations
@@ -83,7 +84,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - contact-pages (get in touch; find us): form-validation, text-fields, maps, calls-to-action, footers
 - services-pages (what we do; service cards): enquiry-forms, proof-sections, heroes, calls-to-action, feature-sections, plan-pickers, footers
 - videos-in-pages (video section; floating player): heroes, calls-to-action, images, dialogs
-- local-business-pages (Small business website; opening hours): navbars, maps, heroes, proof-sections, footers
+- local-business-pages (Small business website; opening hours): navbars, maps, heroes, proof-sections, location-sharing, footers
 - case-study-pages (customer story; customers page): proof-sections, calls-to-action, comparisons, plan-pickers
 - free-tool-pages (side product; converter page): checkers-calculators, calls-to-action, share-dialogs, footers
 - solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
@@ -111,7 +112,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - call-set-up (join meeting; green room): device-permission-prompts, event-editors
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
-- community-groups (group page; connections list): post-composers, avatars, first-run
+- community-groups (group page; connections list): post-composers, avatars, first-run, badges-and-streaks
 - call-recordings (recent calls; callback list): meeting-notes, media-players, search-boxes
 - meeting-controls (Waiting room, people, screen sharing and webinar controls; lobby): polls, meeting-notes, emoji-icon-pickers
 - add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
@@ -127,7 +128,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 - project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
-- habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields, sliders-and-pads
+- habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields, sliders-and-pads, height-weight-age-fields
 - risk-and-compliance (heat map of risks; likelihood and impact): inspections, change-history, security-settings, asset-registers, versions-suggestions, printed-documents, reminders, digests
 - fleet-vehicles (Company vehicles and fuel; vehicle page): maps, expense-logs, asset-registers, inspections, company-cards
 
@@ -149,7 +150,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - video-pages (watch page; player page): comments, search-boxes, polls
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, design-editors, colour-pickers, share-dialogs
-- course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles, printed-documents, share-dialogs
+- course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles, printed-documents, library-catalogues, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls
 - presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, drawing-tools, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
@@ -201,14 +202,14 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - buying-choices (Subscribe, offer, bid, name a price and ask on a product; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders
 - selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
-- gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms, product-option-pickers
+- gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms, product-option-pickers, gift-registries
 - digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, photo-libraries, long-jobs, sync-presence
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
 - app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts, software-catalogues, ratings
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
 - recipe-pages (cooking page; cook mode): number-fields, tabs
-- vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
-- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff
+- vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps, timelines
+- trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 - member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
 
@@ -238,7 +239,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - staff-booking-lists (Bookings list for staff; appointment requests): team-schedulers, calendars, working-hours, data-tables, table-filters, transactional-emails, confirmations
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
 - availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, travel-search-forms, flight-and-ride-status
-- patient-forms (Patient registration and requests; new patient form): patient-records, queues-check-in, signature-fields, multi-step-forms
+- patient-forms (Patient registration and requests; new patient form): patient-records, queues-check-in, signature-fields, multi-step-forms, camera-capture
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
 - calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, share-dialogs
@@ -278,5 +279,5 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - candidate-pages (Candidates and job offers; applicant profile): signature-requests, signature-fields, event-editors, comments
 - prescriptions (e-prescribing; eRx): vaccinations-allergies, health-diaries, signature-fields, timelines, comboboxes, number-fields, reminders, triage-queues
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, table-filters, sales-targets
-- medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): vaccinations-allergies, comboboxes, repeat-rules, reminders, dialogs
+- medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): vaccinations-allergies, comboboxes, repeat-rules, reminders, health-diaries, trend-charts, store-finders, dialogs
 - hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, patient-records, vital-signs, rosters, status-labels

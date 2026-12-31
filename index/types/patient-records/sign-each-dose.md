@@ -3,7 +3,7 @@
 
 A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospital wards, care homes and home nursing, where several people give medicines to one person
@@ -90,4 +90,5 @@ Opens on Due now: one medicine per row with Not given and Give, then doses not s
 
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md): Today in order: morning, evening, bedtime. Press Taken for each.
 - [Medication list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medication-list.md): One row per medicine: dose, how to take it, why, since when and from whom.
+- Alternative to [Daily care log with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/daily-care-round.md): Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.
 - Alternative to [Set the times for a medicine](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/set-the-times.md) in Medicines and interaction warnings: Pick one of four kinds of plan. The next doses stand beside it with day and hour.

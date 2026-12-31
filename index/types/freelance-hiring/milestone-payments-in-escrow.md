@@ -3,7 +3,7 @@
 
 Money is set aside for each step, and you release it when that step is done.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work of more than a week that can be handed over in parts.
@@ -83,3 +83,4 @@ The box comes first with a full-width button. Three amounts in one row. Status s
 - [Escrow with an inspection period](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/escrow-with-inspection-period.md): One thing arrives, you have a few days to check it, then the seller is paid.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Money held until the handover code](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/money-held-until-handover.md) in Other sellers and brands: Pay first, and we hold it. At the meeting you look, then show a code that pays the seller.

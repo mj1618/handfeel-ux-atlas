@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly injection tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:var(--sp-8) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-6)}.wrap>*{min-width:0}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.015em}h2{font-size:var(--fs-16);line-height:24px;font-weight:600}
+.hd{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);align-items:center}.hd>div:first-child{flex:1 1 340px;min-width:0}.hd p{margin-top:4px;color:var(--text-muted);line-height:1.5;max-width:66ch}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
+.plan li{display:grid;gap:2px;padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);align-content:start}.plan b{font-size:16px;font-weight:600}.plan small{font-size:13px;line-height:18px;color:var(--text-muted)}
+.plan li[aria-current]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.plan .past b{font-weight:400}
+.pips{display:flex;gap:4px;margin-top:6px}.pips i{flex:1;max-width:28px;height:6px;border-radius:3px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-press)}.pips i.on{background:var(--text-muted);box-shadow:none}.pips i.now{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:var(--sp-8) var(--sp-10);align-items:start}.cols>*{min-width:0}
+.view{display:grid;gap:var(--sp-3)}
+.plot{position:relative;touch-action:pan-y;border-radius:var(--r-md)}.plot svg{display:block;width:100%;overflow:visible}.plot text{font-size:12px;fill:var(--text-muted)}.plot .t{fill:var(--text);font-size:13px;font-weight:500}
+.gr{stroke:var(--line)}.lv{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}.lv.ah{stroke-dasharray:4 5}.ar{fill:color-mix(in oklab,var(--accent) 10%,var(--surface))}.sh{stroke:var(--text-muted);stroke-width:1.5}.fe{fill:var(--text-muted)}.we{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.wd{fill:var(--text)}.cur{stroke:var(--text);stroke-width:1}.now{stroke:var(--line-press);stroke-dasharray:2 3}
+.read{min-height:40px;margin-bottom:var(--sp-2);font-size:14px;line-height:20px}.read b{font-weight:600}
+.site{display:grid;gap:var(--sp-3)}.man{position:relative;width:190px;margin:0 auto}.man svg{display:block;width:100%}.man path,.man ellipse{fill:var(--surface-2);stroke:var(--line-press)}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--text)}
+.spot span{display:grid;place-items:center;width:34px;height:26px;border-radius:13px;border:1px solid var(--line-press);background:var(--surface);font-variant-numeric:tabular-nums}
+.spot.is-next span{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+label.spot{cursor:pointer}label.spot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}label.spot:has(:checked) span{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}label.spot:has(:focus-visible) span{outline:2px solid var(--accent);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}.cal>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 6px;min-width:0}.cal .dh{font-size:12px;color:var(--text-muted)}.cal .d{min-height:62px;font-size:12px;line-height:16px;display:grid;align-content:start;gap:1px}.cal .d>span{color:var(--text-muted);font-size:13px}.cal .d b{font-weight:600;font-size:13px;color:var(--text)}.cal .d.is-t>span{color:var(--text);font-weight:600}.cal .d.is-shot{background:var(--wash-accent)}.cal .d.is-plan b{font-weight:400;color:var(--text-muted)}.cal .ls{display:none}
+.mon{display:flex;align-items:center;gap:var(--sp-2)}.mon h2{flex:1}
+.fs{border:0;padding:0;margin:0;min-width:0}.fs legend{font-weight:500;padding:0;margin-bottom:var(--sp-2)}.logc{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:var(--sp-5);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media(max-width:860px){.wrap{padding:var(--sp-5) var(--sp-4) var(--sp-12);gap:var(--sp-5)}h1{font-size:24px}.cols{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.plan li:not([aria-current],.nx){display:none}.site{border-top:1px solid var(--line);padding-top:var(--sp-5)}}
+@media(max-width:640px){.hd .ui-row{width:100%}.hd .ui-btn{flex:1 1 auto}.logc{grid-template-columns:minmax(0,1fr)}.cal .d{min-height:56px;padding:3px}.cal .d b{font-size:12px}.cal .dh{padding:3px}.cal .ln{display:none}.cal .ls{display:block}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hd"><div><h1 id="h" tabindex="-1"></h1><p id="sub" role="status"></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-ui-dialog="feel" id="fb">Add how you feel</button><button class="ui-btn ui-btn--lg" id="go" data-ui-dialog="log">Log injection</button></div></header>
+  <ol class="plan" id="plan" aria-label="Dose plan" style="margin:0;padding:0;list-style:none"></ol>
+  <div class="cols">
+    <section class="view" aria-label="Over time"><div class="ui-spread"><h2 id="vh">Dose, side effects and weight</h2><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="curve">Curve</button><button aria-pressed="false" data-value="cal">Calendar</button></span></div>
+      <div id="curve"><p class="read" id="read"></p><div class="plot" id="plot" role="slider" tabindex="0" aria-label="Day"></div><p class="ui-small ui-muted" style="margin-top:var(--sp-3)">The curve is an estimate: half of a dose has gone after about 7 days. It is not a blood test.</p></div>
+      <div id="cal" hidden></div></section>
+    <section class="site"><h2>Where the last ones went</h2><div class="man" id="man"></div><p class="ui-small" id="siten"></p></section>
+  </div>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="log" aria-labelledby="logt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="logt">Log injection</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="logc"><div class="ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="dose">Dose</label><span class="ui-select"><select id="dose"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="when">Day</label><div class="ui-control" data-ui-date id="whenb"><input class="ui-input" id="when" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p id="place" class="ui-small" role="status"></p><div class="ui-alert ui-alert--warn" id="odd" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="oddt"></p></div></div></div>
+    <fieldset class="fs"><legend>Where</legend><div class="man" id="man2"></div></fieldset></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save injection</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="feel" aria-labelledby="feelt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="feelt">How do you feel today?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><fieldset class="fs"><legend>What</legend><div class="chips" id="kinds"></div></fieldset><fieldset class="fs"><legend>How strong</legend><span class="ui-segment" role="group" aria-label="How strong" id="lvl"><button type="button" aria-pressed="true" data-value="1">A little</button><button type="button" aria-pressed="false" data-value="2">Clearly</button><button type="button" aria-pressed="false" data-value="3">Very</button></span></fieldset>
+    <div class="ui-field"><label class="ui-label" for="kg">Weight <span class="ui-label__hint">Optional</span></label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="kg" inputmode="decimal"><span class="ui-control__affix">kg</span></div></div><p class="ui-error" id="fe" hidden></p>
+    <p class="ui-small ui-muted">Strong stomach pain that does not go away: call your doctor now, do not only write it here.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="fsave">Save</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),D=ui.date,T=D.today(),st=ui.state,on=n=>D.addDays(T,n),mon=d=>D.MONTHS[d.getMonth()].slice(0,3),dm=n=>`${on(n).getDate()} ${mon(on(n))}`,wd=n=>`${D.DAYS[on(n).getDay()].slice(0,3)} ${dm(n)}`
+/* Five steps of four weeks. START is the day of the first injection, counted from today. */
+const PLAN=[.25,.5,1,1.7,2.4],START=st==='missed'?-74:-70,planned=i=>PLAN[Math.min(4,Math.floor(i/4))],dueDay=i=>START+7*i
+const SITE={al:['Left arm',152,22],ar:['Right arm',48,22],bl:['Belly, left',118,36],br:['Belly, right',82,36],tl:['Left thigh',122,60],tr:['Right thigh',78,60]}
+const shots=['br','bl','tr','tl','br','bl','tr','tl','br','bl'].map((s,i)=>({n:dueDay(i),mg:planned(i),s})),feel=[[2,'Nausea',1],[29,'Nausea',3],[30,'Nausea',2],[37,'Tired',1],[57,'Nausea',3],[58,'Nausea',2],[60,'Tired',2]].map(([d,k,l])=>({n:START+d,k,l})),kg=[86.2,85.9,85.6,85.1,84.9,84.1,83.5,83,82.6,82.1].map((v,i)=>({n:dueDay(i),v}))
+if(st==='logged')shots.push({n:0,mg:1,s:'tr'})
+const KE=Math.LN2/7,KA=1.2,level=(t,S)=>S.reduce((a,s)=>{const d=t-s.n;return d<0?a:a+s.mg*KA/(KA-KE)*(Math.exp(-KE*d)-Math.exp(-KA*d))},0)
+const ago=s=>{const l=shots.filter(x=>x.s===s).at(-1);return l?-l.n:null},next=()=>Object.keys(SITE).slice(2).sort((a,b)=>(ago(b)??999)-(ago(a)??999))[0]
+const H=[[8,50],[9,66],[24,73],[41,82],[49,106],[53,150],[60,198],[64,222],[58,234],[52,220],[49,196],[43,152],[35,112],[32,128],[25,166],[33,206],[36,240],[33,282],[26,318],[28,346],[18,402],[24,428],[8,431],[8,402],[9,346],[8,318],[5,264],[0,232]],pts=[...H.map(([x,y])=>[100+x,y]),...H.slice(0,-1).reverse().map(([x,y])=>[100-x,y])]
+const skin=pts.map((p,i)=>{if(!i)return`M${p}`;const a=pts[Math.max(0,i-2)],b=pts[i-1],n=pts[Math.min(pts.length-1,i+1)],k=.16;return`C${[b[0]+(p[0]-a[0])*k,b[1]+(p[1]-a[1])*k,p[0]-(n[0]-b[0])*k,p[1]-(n[1]-b[1])*k].map(v=>v.toFixed(1))} ${p}`}).join('')+'Z'
+const weeks=d=>d<4?'Now':`${Math.round(d/7)} wk`
+function body(pick,cur){return`<svg viewBox="20 56 160 262" aria-hidden="true"><path d="${skin}"/></svg>`+Object.entries(SITE).map(([k,[n,x,y]])=>{const a=ago(k),pos=`style="left:${(x-20)/160*100}%;top:${y}%"`,t=a===null?'New':weeks(a);return pick?`<label class="spot" ${pos}><input type="radio" name="s" value="${k}" ${k===cur?'checked':''} aria-label="${n}, ${a===null?'not used yet':`last used ${wd(-a)}`}"><span>${t}</span></label>`:`<span class="spot ${k===cur?'is-next':''}" ${pos} role="img" aria-label="${n}: ${a===null?'not used yet':`last used ${wd(-a)}`}${k===cur?', suggested next':''}"><span>${t}</span></span>`}).join('')}
+/* ---- what is due ---- */
+const count=()=>shots.length,done=()=>count()>10
+function head(){const i=count(),d=dueDay(i),l=shots.at(-1),missed=st==='missed'&&!done(),nx=dueDay(done()?11:10)
+ $('#h').textContent=missed?'Thursday’s injection was missed':done()?'Done for this week':'Injection due today'
+ $('#sub').textContent=missed?`Your next one is ${wd(dueDay(11))}, in ${dueDay(11)} days. With more than 2 days to go, take the missed one as soon as you can, then go on as planned.`:done()?`${l.mg} mg, ${SITE[l.s][0].toLowerCase()}. Next: ${wd(dueDay(11))}, ${planned(11)} mg.`:`Semaglutide ${planned(i)} mg, every ${D.DAYS[on(d).getDay()]}. Last one ${wd(l.n)}, ${SITE[l.s][0].toLowerCase()}.`
+ $('#go').textContent=done()?'Log another':'Log injection';$('#go').classList.toggle('ui-btn--primary',!done())
+ const cur=Math.min(4,Math.floor(Math.min(10,i)/4))
+ $('#plan').innerHTML=PLAN.map((mg,k)=>{const a=dueDay(k*4),z=dueDay(k*4+3);return`<li ${k===cur?'aria-current="step"':''} class="${k<cur?'past':k===cur+1?'nx':''}"><b>${mg} mg</b><small>${k===4?`From ${dm(a)}, to stay on`:k===cur+1?`From ${dm(a)}, if your doctor agrees`:`${dm(a)} to ${dm(z)}`}</small>${k<=cur?`<span class="pips" role="img" aria-label="${Math.min(4,Math.max(0,i-k*4))} of 4 injections taken">${[0,1,2,3].map(j=>`<i class="${k*4+j<i?'on':k*4+j===i?'now':''}"></i>`).join('')}</span>`:''}</li>`}).join('')
+ const s=next();$('#man').innerHTML=body(false,s);$('#siten').innerHTML=`<b>Next: ${SITE[s][0].toLowerCase()}.</b> It has rested the longest${ago(s)?`, since ${dm(-ago(s))}`:''}. The figure faces you, so your right is on its left.`}
+/* ---- three lanes on one time line ---- */
+let at=START+58,geo
+function plot(){const box=$('#plot'),w=box.clientWidth;if(!w)return;const small=w<520,a=small?-49:START-2,z=small?16:21,L=36,R=8,h=356,x=n=>L+(w-L-R)*(n-a)/(z-a),ahead=[...shots];for(let i=Math.max(count(),10);dueDay(i)<=z;i++)ahead.push({n:Math.max(0,dueDay(i)),mg:planned(i)})
+ let peak=0;for(let n=a;n<=z;n+=.5)peak=Math.max(peak,level(n,ahead));const top=Math.max(2,Math.ceil(peak)),y=v=>150-122*v/top,path=(f,t,S)=>{let s='';for(let n=f;n<=t;n+=.25)s+=`${s?'L':'M'}${x(n).toFixed(1)} ${y(level(n,S)).toFixed(1)}`;return s},W=kg.filter(k=>k.n>=a),lo=Math.floor(Math.min(...W.map(k=>k.v))),hi=Math.ceil(Math.max(...W.map(k=>k.v))),yw=v=>332-62*(v-lo)/(hi-lo||1);geo={x,a,z,w,L,R}
+ let g='';for(let v=0;v<=top;v++)g+=`<line class="gr" x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`
+ g+=`<text class="t" x="0" y="14">In the body, about, mg</text><path class="ar" d="${path(Math.max(a,START),0,shots)}L${x(0)} ${y(0)}L${x(Math.max(a,START))} ${y(0)}Z"/><path class="lv" d="${path(Math.max(a,START),0,shots)}"/><path class="lv ah" d="${path(0,z,ahead)}"/>`
+ let pm=0;for(const s of ahead.filter(s=>s.n>=a)){g+=`<line class="sh" x1="${x(s.n)}" x2="${x(s.n)}" y1="${y(0)}" y2="${y(0)+(s.s?9:5)}"/>`;if(s.mg!==pm)g+=`<text x="${x(s.n)}" y="${y(0)+22}" text-anchor="middle">${s.mg}${small?'':' mg'}</text>`;pm=s.mg}
+ g+=`<text class="t" x="0" y="198">Side effects</text><line class="gr" x1="${L}" x2="${w-R}" y1="222" y2="222"/>`+feel.filter(f=>f.n>=a).map(f=>`<circle class="fe" cx="${x(f.n)}" cy="222" r="${2+f.l*2}"/>`).join('')
+ g+=`<text class="t" x="0" y="256">Weight, kg</text>`+[lo,hi].map(v=>`<line class="gr" x1="${L}" x2="${w-R}" y1="${yw(v)}" y2="${yw(v)}"/><text x="${L-6}" y="${yw(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path class="we" d="M${W.map(k=>`${x(k.n).toFixed(1)} ${yw(k.v).toFixed(1)}`).join('L')}"/><circle class="wd" r="3" cx="${x(W.at(-1).n)}" cy="${yw(W.at(-1).v)}"/><line class="now" x1="${x(0)}" x2="${x(0)}" y1="22" y2="332"/>`
+ for(let n=a+3;n<=z-3;n++)if(on(n).getDate()===1||(small&&on(n).getDate()===15))g+=`<text x="${x(n)}" y="352" text-anchor="middle">${dm(n)}</text>`
+ box.innerHTML=`<svg height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${g}<line class="cur" y1="22" y2="332"/></svg>`;move(Math.min(z,Math.max(a,at)))}
+function move(n){at=n;const c=$('#plot .cur');c.setAttribute('x1',geo.x(n));c.setAttribute('x2',geo.x(n));const S=[...shots];for(let i=Math.max(count(),10);dueDay(i)<=n;i++)S.push({n:Math.max(0,dueDay(i)),mg:planned(i)});const s=S.find(s=>s.n===n),f=feel.filter(f=>f.n===n),k=[...kg].reverse().find(k=>k.n<=n),t=`about ${level(n,S).toFixed(1)} mg in the body${s?`, ${s.mg} mg ${n>0||!s.s?'planned':'injected'}`:''}${f.length?`, ${f.map(f=>`${f.k.toLowerCase()} (${['','a little','clearly','very'][f.l]})`).join(', ')}`:''}${n<=0&&k?`, ${k.v.toFixed(1)} kg`:''}`
+ $('#read').innerHTML=`<b>${n?wd(n):'Today'}</b>: ${t}`;const p=$('#plot');p.setAttribute('aria-valuemin',geo.a);p.setAttribute('aria-valuemax',geo.z);p.setAttribute('aria-valuenow',n);p.setAttribute('aria-valuetext',`${n?wd(n):'Today'}, ${t}`)}
+const toDay=e=>{const r=$('#plot').getBoundingClientRect();move(Math.round(Math.min(geo.z,Math.max(geo.a,geo.a+(e.clientX-r.left-geo.L)/(geo.w-geo.L-geo.R)*(geo.z-geo.a)))))}
+$('#plot').addEventListener('pointermove',toDay);$('#plot').addEventListener('pointerdown',toDay)
+$('#plot').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-7,PageUp:7}[e.key];if(e.key==='Home'||e.key==='End'){e.preventDefault();move(e.key==='Home'?geo.a:geo.z)}if(d){e.preventDefault();move(Math.min(geo.z,Math.max(geo.a,at+d)))}})
+/* ---- calendar ---- */
+let m0=0
+function cal(){const f=new Date(T.getFullYear(),T.getMonth()+m0,1),lead=(f.getDay()+6)%7,len=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),base=Math.round((f-T)/864e5);let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dh">${d}</div>`).join('')+'<div class="d"></div>'.repeat(lead)
+ for(let i=0;i<len;i++){const n=base+i,s=shots.find(s=>s.n===n),p=!s&&n>=0&&(n-START)%7===0,q=Math.round((n-START)/7),fe=feel.filter(f=>f.n===n),miss=st==='missed'&&!done()&&n===-4
+  c+=`<div class="d ${n===0?'is-t':''} ${s?'is-shot':p?'is-plan':''}"><span>${n===0?`${i+1}, today`:i+1}</span>${s?`<b>${s.mg} mg</b><span class="ln">${SITE[s.s][0]}</span>`:p?`<b>${planned(q)} mg</b><span class="ln">planned</span>`:''}${miss?'<b style="color:var(--warn)">Missed</b>':''}${fe.map(f=>`<span class="ln">${f.k}, ${['','a little','clearly','very'][f.l]}</span><span class="ls">${f.k}</span>`).join('')}</div>`}
+ c+='<div class="d"></div>'.repeat((7-(lead+len)%7)%7)
+ $('#cal').innerHTML=`<div class="mon" style="margin-bottom:var(--sp-2)"><h2>${D.MONTHS[f.getMonth()]} ${f.getFullYear()}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-m="-1" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-m="1" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div><div class="cal">${c}</div>`}
+$('#cal').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const d=+b.dataset.m;m0=Math.max(-2,Math.min(2,m0+d));cal();$(`#cal [data-m="${d}"]`).focus()})
+const show=v=>{$('#curve').hidden=v!=='curve';$('#cal').hidden=v!=='cal';v==='cal'?cal():plot()}
+$('#view').addEventListener('ui:change',e=>show(e.detail.value))
+const all=()=>{head();if(!$('#cal').hidden)cal();else plot()}
+/* ---- log one ---- */
+let sure
+const place=()=>{const k=$('[name=s]:checked').value,a=ago(k);$('#place').innerHTML=`<b>${SITE[k][0]}</b>. ${k===next()?'Rested the longest.':a===null?'Not used yet.':a<14?`Used ${wd(-a)}. Another place would be better.`:`Last used ${wd(-a)}.`}`},calm=()=>{sure=false;$('#odd').hidden=true;$('#save').textContent='Save injection'}
+$('#log').addEventListener('ui:open',()=>{const mg=planned(count());$('#dose').innerHTML=PLAN.map(d=>`<option value="${d}" ${d===mg?'selected':''}>${d} mg${d===mg?', your plan':''}</option>`).join('');$('#man2').innerHTML=body(true,next());$('#whenb').uiSet('2026-12-28');place();calm()})
+$('#man2').addEventListener('change',place);$('#dose').onchange=calm;$('#whenb').addEventListener('ui:change',calm)
+$('#save').onclick=()=>{const v=$('#whenb').uiValue;if(!v){$('#when').focus();return}const n=Math.round((D.fromIso(v)-T)/864e5),mg=+$('#dose').value,l=shots.at(-1),why=n-l.n<5?`Your last injection was ${n===l.n?'on the same day':`only ${n-l.n} days before`}. Did you take another one?`:mg!==planned(count())?`Your plan says ${planned(count())} mg. Did your doctor change it?`:''
+ if(why&&!sure){sure=true;$('#oddt').textContent=why;$('#odd').hidden=false;$('#save').textContent='Yes, save it';return}
+ const s={n,mg,s:$('[name=s]:checked').value};shots.push(s);ui.close('log');all();$('#h').focus();ui.toast('Injection saved',{action:'Undo',ms:10000,onAction(){shots.splice(shots.indexOf(s),1);all()}})}
+/* ---- how you feel ---- */
+$('#kinds').innerHTML=['Nausea','Tired','Constipation','Headache','Feeling well'].map(k=>`<button type="button" class="ui-btn ui-btn--toggle" data-ui-press aria-pressed="false" data-k="${k}">${k}</button>`).join('')
+$('#fsave').onclick=()=>{const k=[...document.querySelectorAll('#kinds [aria-pressed=true]')].map(b=>b.dataset.k),t=$('#kg').value.trim(),v=parseFloat(t.replace(',','.')),l=+$('#lvl [aria-pressed=true]').dataset.value,bad=t&&!(v>=30&&v<=300),none=!k.length&&!t;$('#fe').hidden=!(bad||none);if(bad||none){$('#fe').innerHTML=`${ui.icon('alert','sm')}<span>${bad?'Write a weight such as 81.6':'Press what you feel, or write your weight'}</span>`;(bad?$('#kg'):$('#kinds button')).focus();return}
+ k.forEach(k=>{if(k!=='Feeling well')feel.push({n:0,k,l})});if(t)kg.push({n:0,v});at=0;ui.close('feel');all();document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#kg').value='';ui.toast('Saved for today')}
+head();if(st==='calendar'){show('cal');$('#view [data-value=cal]').setAttribute('aria-pressed','true');$('#view [data-value=curve]').setAttribute('aria-pressed','false')}
+new ResizeObserver(()=>{if(!$('#curve').hidden)plot()}).observe($('#plot'))
+}
+</script>
+</body>
+</html>

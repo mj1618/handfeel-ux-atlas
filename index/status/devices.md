@@ -466,7 +466,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Cardless withdrawal `cardless-withdrawal` | flow | 21 | mapped |  | 0 of 3 | Phone or code replaces the card |
 | Cast portrait card `cast-portrait-card` | element | 21 | mapped |  | 0 of 0 | Round portrait or initials for cast lists |
 | Cast receiver idle screen `cast-receiver-idle-screen` | screen | 21 | mapped |  | 0 of 0 | Shows device name while waiting for a phone |
-| Command blocks `command-blocks` | component | 21 | mapped |  | 0 of 2 | Each command and result as a card |
+| Command blocks `command-blocks` | component | 21 | built | `browser-ide` | 1 of 3 | Each command and result as a card |
 | Data field layout editor `data-field-layout-editor` | screen | 21 | mapped |  | 0 of 0 | Pick how many fields and which value goes where |
 | Digital camera shooting screen `digital-camera-shooting-screen` | screen | 21 | mapped |  | 0 of 2 | Shutter, aperture, level, histogram |
 | Door codes by person `door-codes-by-person` | screen | 21 | mapped |  | 0 of 3 | Who has a code to which lock, when each code works and when it ends |
@@ -482,14 +482,14 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | LED status language `led-status-language` | component | 21 | mapped |  | 0 of 4 | Colour and rhythm mean state |
 | Live sports hub on TV `live-sports-hub-on-tv` | screen | 21 | mapped |  | 0 of 0 | Games on now, soon and finished, with where to watch |
 | Login by badge at panel `login-by-badge-at-panel` | component | 21 | reviewed | `sign-in-on-panel` | 0 of 0 | Tap badge to unlock rights, auto sign-out |
-| Manual page `manual-page` | page | 21 | mapped |  | 0 of 0 | Long reference with search and sections |
+| Manual page `manual-page` | page | 21 | reviewed | `docs-pages` | 1 of 1 | Long reference with search and sections |
 | Media source switcher `media-source-switcher` | component | 21 | mapped |  | 0 of 3 | Swap radio, phone and app audio |
 | Messages over a paused game `messages-over-a-paused-game` | component | 21 | reviewed | `mail-inbox-on-console` | 0 of 0 | Ready answers on the D-pad or a held voice note |
 | Multi-window layout `multi-window-layout` | layout | 21 | mapped |  | 0 of 3 | Main window with others angled beside it |
 | Museum exhibit kiosk `museum-exhibit-kiosk` | page | 21 | mapped |  | 0 of 0 | Explore an object, several people at once |
 | Output for people and for scripts `output-for-people-and-for-scripts` | component | 21 | mapped |  | 0 of 0 | Colour and tables on a screen, plain lines or JSON in a pipe |
 | Paged list on paper-like screens `paged-list-on-paper-like-screens` | component | 21 | reviewed | `stacked-lists-on-eink` | 0 of 0 | Whole pages, no scrolling, day tabs at the edge |
-| Passport scan guide `passport-scan-guide` | component | 21 | mapped |  | 0 of 0 | Picture of how to lay the document, then result |
+| Passport scan guide `passport-scan-guide` | component | 21 | built | `camera-capture` | 1 of 1 | Picture of how to lay the document, then result |
 | Picture mode settings `picture-mode-settings` | screen | 21 | mapped |  | 0 of 2 | Presets and sliders with the picture kept visible |
 | Plant overview display `plant-overview-display` | page | 21 | reviewed | `dashboards-on-panel` | 0 of 3 | Whole site health on one calm grey screen |
 | Printer home screen `printer-home-screen` | screen | 21 | mapped |  | 0 of 2 | Copy, scan, print, plus state |
@@ -498,7 +498,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Remote touch surface gestures `remote-touch-surface-gestures` | component | 21 | mapped |  | 0 of 0 | Swipe to move focus, ring to scrub |
 | Remove from device with undo `remove-from-device-with-undo` | component | 21 | reviewed | `confirmations-on-eink` | 0 of 0 | Take a book off the reader and put it back until the page turns |
 | Resume navigation prompt `resume-navigation-prompt` | component | 21 | mapped |  | 0 of 0 | Offers to restart an unfinished trip |
-| Scan as you shop handset `scan-as-you-shop-handset` | screen | 21 | mapped |  | 0 of 0 | Handheld list with running total |
+| Scan as you shop handset `scan-as-you-shop-handset` | screen | 21 | built | `baskets` | 1 of 1 | Handheld list with running total |
 | Shop floor terminal `shop-floor-terminal` | screen | 21 | reviewed | `kanban-on-panel` | 0 of 3 | Current job, start, stop, count, scrap |
 | Sliding panel set `sliding-panel-set` | layout | 21 | mapped |  | 0 of 0 | Lists slide left as you go deeper, parent stays visible |
 | Surround view camera `surround-view-camera` | screen | 21 | mapped |  | 0 of 0 | Car seen from above with camera switches |
@@ -529,7 +529,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Mail in terminal `mail-in-terminal` | page | 20 | reviewed | `mail-inbox-on-terminal` | 0 of 0 | List, message, reply in editor |
 | Open with this app `open-with-this-app` | flow | 20 | mapped |  | 0 of 0 | A file opens in the installed web app |
 | Pane focus border `pane-focus-border` | element | 20 | mapped |  | 0 of 0 | Active pane has brighter border |
-| Parcel locker drop-off `parcel-locker-drop-off` | flow | 20 | mapped |  | 0 of 0 | Size, label, door, close, receipt |
+| Parcel locker drop-off `parcel-locker-drop-off` | flow | 20 | built | `sending-parcels` | 1 of 1 | Size, label, door, close, receipt |
 | Permit then operate `permit-then-operate` | flow | 20 | reviewed | `confirmations-on-panel` | 0 of 0 | Choose device, then command, in two acts |
 | Phone key entry in a call `phone-key-entry-in-a-call` | component | 20 | mapped |  | 0 of 0 | Enter an account number or date with the phone keys, ended by hash |
 | Phone trip sent to the car `phone-trip-sent-to-car` | flow | 20 | mapped |  | 0 of 2 | Plan, start or change a trip on the phone and the car screen follows it |
@@ -553,10 +553,10 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Air quality monitor `air-quality-monitor` | screen | 19 | mapped |  | 0 of 0 | One word and colour for the air, with what is wrong and what to do |
 | Appliance status in an app `appliance-status-in-an-app` | screen | 19 | mapped |  | 0 of 2 | Program, time left, start later |
 | AR step by step work guide `ar-step-by-step-work-guide` | flow | 19 | mapped |  | 0 of 0 | Arrows on the machine, next by voice |
-| Auto-start workout prompt `auto-start-workout-prompt` | component | 19 | mapped |  | 0 of 0 | Asks to record an activity it has already noticed |
+| Auto-start workout prompt `auto-start-workout-prompt` | component | 19 | built | `workout-tracking` | 1 of 1 | Asks to record an activity it has already noticed |
 | Automatic parking flow `automatic-parking-flow` | flow | 19 | mapped |  | 0 of 0 | Find a space, confirm, watch progress and take over |
 | Bag drop machine `bag-drop-machine` | flow | 19 | mapped |  | 0 of 0 | Place bag, weight, scan, receipt |
-| Call screening by assistant `call-screening-by-assistant` | screen | 19 | mapped |  | 0 of 0 | The assistant asks who calls and you read along, then answer or not |
+| Call screening by assistant `call-screening-by-assistant` | screen | 19 | built | `call-screens` | 1 of 1 | The assistant asks who calls and you read along, then answer or not |
 | Cluster browser in terminal `cluster-browser-in-terminal` | page | 19 | mapped |  | 0 of 0 | Type kind, list, describe, logs |
 | Cluster view modes `cluster-view-modes` | component | 19 | mapped |  | 0 of 0 | Swap what fills the middle of the driver display |
 | Container manager in terminal `container-manager-in-terminal` | page | 19 | mapped |  | 0 of 0 | List, logs, shell, restart by keys |
@@ -573,18 +573,18 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Guest and valet mode `guest-and-valet-mode` | screen | 19 | mapped |  | 0 of 0 | Hides personal data and limits speed for others |
 | Haptic turn guidance `haptic-turn-guidance` | component | 19 | mapped |  | 0 of 0 | Different taps for left, right and arrived |
 | Hold position message `hold-position-message` | component | 19 | mapped |  | 0 of 0 | Tells place and wait time |
-| Machine state banner `machine-state-banner` | component | 19 | mapped |  | 0 of 0 | Large word and colour with since when |
+| Machine state banner `machine-state-banner` | component | 19 | built | `equipment-status` | 1 of 1 | Large word and colour with since when |
 | Many processes in one window `many-processes-in-one-window` | screen | 19 | mapped |  | 0 of 0 | Several running commands with a list, a log each and restart keys |
 | Order list at a machine `order-list-at-a-machine` | component | 19 | reviewed | `stacked-lists-on-panel` | 0 of 0 | Turn a knob to an order, press, and check it beside the list |
 | Page turn zones `page-turn-zones` | component | 19 | mapped |  | 0 of 3 | Invisible areas for next, back and menu |
 | Process mimic `process-mimic` | screen | 19 | mapped |  | 0 of 6 | Drawing of tanks, pipes and valves with live values |
 | Production counter `production-counter` | component | 19 | mapped |  | 0 of 0 | Planned, made, behind, scrap |
 | Reserved train choice `reserved-train-choice` | flow | 19 | mapped |  | 0 of 2 | Date, time, train, seat |
-| Return a parcel at a kiosk `return-a-parcel-at-a-kiosk` | flow | 19 | mapped |  | 0 of 0 | Scan the return code, print the label, drop it in |
-| Shortcut cheat sheet `shortcut-cheat-sheet` | screen | 19 | mapped |  | 0 of 0 | Common commands with examples |
+| Return a parcel at a kiosk `return-a-parcel-at-a-kiosk` | flow | 19 | built | `sending-parcels` | 1 of 1 | Scan the return code, print the label, drop it in |
+| Shortcut cheat sheet `shortcut-cheat-sheet` | screen | 19 | reviewed | `popovers-tooltips` | 1 of 1 | Common commands with examples |
 | Single button device patterns `single-button-device-patterns` | component | 19 | mapped |  | 0 of 0 | One key and a light do everything |
 | Smart glasses card `smart-glasses-card` | component | 19 | mapped |  | 0 of 0 | Tiny text card in a corner that fades |
-| Spoken bulletin `spoken-bulletin` | flow | 19 | mapped |  | 0 of 0 | News, weather and the day in one go, with skip and stop |
+| Spoken bulletin `spoken-bulletin` | flow | 19 | built | `digests` | 1 of 1 | News, weather and the day in one go, with skip and stop |
 | Terminal gauge `terminal-gauge` | element | 19 | mapped |  | 0 of 0 | Fill with percent in text |
 | Tractor guidance screen `tractor-guidance-screen` | screen | 19 | mapped |  | 0 of 0 | Field from behind the tractor with line and offset |
 | Tyre pressure view `tyre-pressure-view` | screen | 19 | mapped |  | 0 of 0 | Car from above with a value at each wheel |

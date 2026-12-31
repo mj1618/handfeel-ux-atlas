@@ -3,7 +3,7 @@
 
 Saved things sort themselves by need; pick one of each and see the total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Wish lists keep rivals and real needs in one heap: five saved chairs look like five things to buy, and no page says what the room will cost. Here each need holds its rivals, asks for one pick and adds up the picks, with the cheapest of what is still open. Closest thing found: part lists for computers, with one slot per part and a total, but without rivals waiting in the slot. It fails if the automatic sorting is wrong too often, or if people do not think in needs. Then it is only an accordion.

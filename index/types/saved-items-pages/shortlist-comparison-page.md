@@ -3,7 +3,7 @@
 
 Saved things of one kind stand side by side, with the facts that decide in rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probation and notice dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 64px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  section { margin-top: var(--sp-8); } section > .quiet { margin-top: 2px; }
+  .ppl { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line-press); }
+  .ppl li { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1.6fr) 132px; gap: var(--sp-2) var(--sp-6); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ppl b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ppl small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .ppl .late { color: var(--bad); } .ppl .soon { color: var(--warn); } .act { text-align: right; }
+  /* the trial time as a line: what is over, today, the last day to decide, the end */
+  .tr { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); margin: 4px 5px 8px; } .tr i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--text-muted); } .tr u { position: absolute; top: -4px; height: 16px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .ends { display: flex; justify-content: space-between; gap: 12px; }
+  .say { display: grid; gap: var(--sp-5); } .notes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); line-height: 20px; } .notes span { color: var(--text-muted); }
+  .then { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); line-height: 21px; }
+  .foot { margin: var(--sp-10) 0 0; text-align: center; }
+  @media (max-width: 760px) { .ppl li { grid-template-columns: minmax(0, 1fr) auto; } .ppl .line { grid-column: 1 / -1; grid-row: 2; } .ppl .act { grid-column: 1 / -1; } .ppl .act .ui-btn { width: 100%; } .ppl .when { text-align: right; } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 64px; } .h1 { font-size: 22px; line-height: 29px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" tabindex="-1" id="h">Probation and notice dates</h1><p class="lead" id="lead"></p></header>
+  <div id="view"></div>
+  <p class="quiet foot">Six months of probation and 14 days of notice are the rules of an invented company, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dec"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body say"><div><h3 class="h2">From the check-ins</h3><ul class="notes" id="d-n"></ul></div>
+    <div class="ui-choices" role="radiogroup" aria-label="Decision"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="keep"><span id="w-keep"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="more"><span>Needs more time</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="end"><span>Ends here</span></label></div>
+    <div class="ui-field" id="until" hidden><label class="ui-label" for="u">New end of probation</label><div class="ui-control" data-ui-date id="ud"><input class="ui-input" id="u"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field" id="why" hidden><label class="ui-label" for="y" id="y-l"></label><textarea class="ui-textarea" id="y" rows="2"></textarea><p class="ui-error" id="y-e" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence. HR needs it for the letter.</span></p></div>
+    <p class="then" id="then" role="status"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="go" type="submit">Save decision</button></div></form></dialog>
+<div class="ui-popover ui-popover--sheet" id="todo" popover><h3 class="h2" id="t-h"></h3><div class="ui-choices" id="t-l" style="margin-top:12px"></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, NOW = '2026-12-28', NOTICE = 14;
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${iso.slice(0, 4) === '2026' || iso < '2027-07' ? '' : ' ' + iso.slice(0, 4)}`; };
+const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), first = (p) => p.name.split(' ')[0];
+/* name, role, manager, first day, last day of probation, notes from the check-ins */
+const NEW = () => [
+  ['Amira Solano', 'Support agent', 'Grace Nakamura', '2026-07-13', '2027-01-12', [['Oct', 'Knows the product, answers are friendly and right'], ['Dec', 'Handles phone and chat alone. Goal of 40 cases a day reached']]],
+  ['Jonas Weber', 'Warehouse planner', 'Omar Haddad', '2026-07-27', '2027-01-26', [['Oct', 'Plans are late, agreed on a weekly look together'], ['Dec', 'Better, but two of five weeks were still late']]],
+  ['Mei-Ling Alvarado-Konstantinidis', 'Customer success manager', 'Hannah Lindqvist', '2026-09-01', '2027-02-28', [['Nov', 'Three customers taken over, all renewed']]],
+  ['Theo Lambert', 'Accountant', 'Liam Doyle', '2026-10-05', '2027-04-04', []],
+  ['Nadia Aziz', 'Support agent', 'Grace Nakamura', '2026-12-14', '2027-06-13', []]
+].map(([name, role, boss, from, end, notes], id) => ({ id, name, role, boss, from, end, notes, res: '' }));
+const GO = () => [
+  { id: 'a', name: 'Callum Reid', role: 'Support team lead', told: '2026-12-11', end: '2027-01-08', open: '3 days of leave left', todo: [['Hand over his 6 customers', 1], ['Give back laptop and badge', 0], ['Last pay with 3 days of leave', 0], ['Reference letter', 1]] },
+  { id: 'b', name: 'Yara Benedetti', role: 'Designer', told: '2026-12-01', end: '2027-01-31', open: 'No leave left', todo: [['Find somebody new', 1], ['Hand over open designs', 0], ['Give back laptop and badge', 0], ['Reference letter', 0]] }
+];
+let P, G, cur = null;
+const by = (p) => plus(p.end, -NOTICE), left = (p) => gap(NOW, by(p));
+const when = (n) => n < 0 ? (n === -1 ? '1 day late' : `${-n} days late`) : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
+const line = (a, z, mark, t1, t2) => { const w = gap(a, z), at = (x) => Math.max(0, Math.min(100, gap(a, x) / w * 100)); return `<div class="line"><div class="tr" aria-hidden="true"><i style="width:${at(NOW)}%"></i>${mark ? `<u style="left:${at(mark)}%"></u>` : ''}</div><div class="ends"><small>${t1}</small><small>${t2}</small></div></div>`; };
+const row = (p) => { const n = left(p), c = n < 0 ? 'late' : n <= 7 ? 'soon' : '';
+  return `<li><div><b>${esc(p.name)}</b><small>${p.role}. ${p.boss} decides</small></div><div class="when"><b class="${c}">${when(n)}</b><small>by ${day(by(p))}</small></div>${line(p.from, p.end, by(p), `Started ${day(p.from)}`, `${p.more ? 'Extended to' : 'Ends'} ${day(p.end)}`)}<div class="act"><button class="ui-btn" data-d="${p.id}" aria-label="Decide about ${esc(p.name)}">Decide</button></div></li>`; };
+const leave = (g) => { const d = g.todo.filter((x) => x[1]).length; return `<li><div><b>${esc(g.name)}</b><small>${g.role}</small></div><div class="when"><b>${when(gap(NOW, g.end))}</b><small>last day ${day(g.end)}</small></div>${line(g.told, g.end, '', `Notice ${day(g.told)}`, g.open)}<div class="act"><button class="ui-btn" data-g="${g.id}" data-ui-popover="todo" data-ui-align="end" aria-label="What is left to do for ${esc(g.name)}">${d} of ${g.todo.length} done</button></div></li>`; };
+function draw() {
+  const o = P.filter((p) => !p.res).sort((a, b) => by(a) < by(b) ? -1 : 1), now = o.filter((p) => left(p) <= 30), later = o.filter((p) => left(p) > 30), done = P.filter((p) => p.res);
+  $('lead').textContent = now.length ? `${left(now[0]) < 0 ? `The last day to decide about ${first(now[0])} was ${day(by(now[0]))}` : `Next: decide about ${first(now[0])} by ${day(by(now[0]))}`}.` : o.length ? 'Nothing to decide in the next 30 days.' : 'Nobody is on probation.';
+  const sec = (t, s, l) => l ? `<section><h2 class="h2">${t}</h2><p class="quiet">${s}</p><ul class="ppl">${l}</ul></section>` : '';
+  $('view').innerHTML = (o.length ? sec('Decide in the next 30 days', 'Any later, and the 14 days of notice run past the end of the probation.', now.map(row).join('')) + sec('Later', 'The first check-in comes after three months.', later.map(row).join('')) : `<div class="ui-empty">${ui.art('people')}<h2 class="h2">No new people</h2><p>Whoever starts with a probation in the contract stands here from the first day.</p></div>`)
+    + sec('Leaving', 'People who gave notice, or were given it.', G.map(leave).join('')) + sec('Decided', 'The letters are with HR.', done.map((p) => `<li><div><b>${esc(p.name)}</b><small>${p.role}</small></div><div class="when"><span class="ui-status ui-status--done">${p.res}</span></div><div class="line"><small>Decided today by ${p.boss}</small></div><div></div></li>`).join(''));
+}
+const pick = () => document.querySelector('[name="w"]:checked')?.value;
+function look() { const w = pick(), p = cur; $('until').hidden = w !== 'more'; $('why').hidden = !w || w === 'keep'; $('y-l').textContent = w === 'more' ? `What has to change until then?` : 'Reason'; $('y-e').hidden = true; $('go').textContent = { keep: `Confirm ${first(p)}`, more: 'Extend', end: 'Give notice' }[w] ?? 'Save decision'; $('go').disabled = !w; $('go').classList.toggle('ui-btn--danger', w === 'end'); $('go').classList.toggle('ui-btn--primary', w !== 'end');
+  const u = $('ud').uiValue, last = plus(NOW, NOTICE); $('then').textContent = !w ? (left(p) < 0 ? `The day to decide was ${day(by(p))}. Notice given today ends on ${day(last)}, after the probation. Ask HR first.` : `Without a decision the probation is passed on ${day(p.end)}.`) : w === 'keep' ? `${first(p)} gets a letter today. The normal notice of the contract counts from now on.` : w === 'more' ? (u ? `Then you decide by ${day(plus(u, -NOTICE))}. ${first(p)} has to sign the change.` : 'Choose a day.') : `The last day is ${day(last)}, 14 days from today.${last > p.end ? ' That is after the probation: HR has to check it.' : ''}`; }
+function decide(id, btn) { cur = P.find((p) => p.id === id); $('d-t').textContent = `Does ${cur.name} stay?`; $('w-keep').textContent = `Stays. Probation passed`; $('d-n').innerHTML = cur.notes.map(([m, t]) => `<li><span>${m}:</span> ${esc(t)}</li>`).join('') || '<li><span>No check-in yet. Talk first.</span></li>'; document.querySelectorAll('[name="w"]').forEach((r) => { r.checked = false; }); $('y').value = ''; $('u').dataset.min = plus(cur.end, 1); $('ud').uiSet?.(D.iso(D.addMonths(D.fromIso(cur.end), 3))); look(); ui.open('dec', btn); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'), g = e.target.closest('[data-g]'); if (b) decide(+b.dataset.d, b);
+  if (g) { cur = G.find((x) => x.id === g.dataset.g); $('t-h').textContent = `Before ${cur.name} leaves`; $('t-l').innerHTML = cur.todo.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${i}"${t[1] ? ' checked' : ''}><span>${t[0]}</span></label>`).join(''); } });
+$('t-l').addEventListener('change', (e) => { cur.todo[+e.target.dataset.t][1] = e.target.checked ? 1 : 0; document.querySelector(`[data-g="${cur.id}"]`).textContent = `${cur.todo.filter((x) => x[1]).length} of ${cur.todo.length} done`; });
+$('f').addEventListener('change', look); $('ud').addEventListener('ui:change', look);
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const w = pick(), p = cur, u = $('ud').uiValue; if (!w) return; if (w === 'more' && !u) return $('u').focus(); if (w !== 'keep' && !$('y').value.trim()) { $('y-e').hidden = false; $('y').setAttribute('aria-invalid', 'true'); return $('y').focus(); } $('y').removeAttribute('aria-invalid');
+  const a = structuredClone(P), g = structuredClone(G); if (w === 'keep') p.res = 'Stays'; if (w === 'more') { p.end = u; p.more = true; } if (w === 'end') { P = P.filter((x) => x !== p); G.unshift({ id: 'n' + p.id, name: p.name, role: p.role, told: NOW, end: plus(NOW, NOTICE), open: 'Leave not worked out yet', todo: [['Tell the team', 0], ['Give back laptop and badge', 0], ['Last pay', 0]] }); }
+  ui.close('dec'); draw(); queueMicrotask(() => { $('h').focus(); ui.settle($('view')); }); ui.toast({ keep: `${p.name} stays. HR sends the letter at 5 pm`, more: `Probation of ${p.name} goes on until ${day(p.end)}`, end: `${p.name} leaves on ${day(plus(NOW, NOTICE))}. The letter goes out at 5 pm` }[w], { action: 'Undo', ms: 10000, onAction() { P = a; G = g; draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; P = NEW(); G = GO(); if (s === 'too-late') { P[0].from = '2026-07-06'; P[0].end = '2027-01-05'; } if (s === 'extended') { P[1].end = '2027-04-26'; P[1].more = true; P[0].res = 'Stays'; } if (s === 'nobody-new') { P = []; G = []; } draw(); if (s === 'deciding') setTimeout(() => { decide(1, document.querySelector('[data-d="1"]')); document.querySelector('[value="more"][name="w"]').click(); }, 80); });
+</script>
+</body>
+</html>

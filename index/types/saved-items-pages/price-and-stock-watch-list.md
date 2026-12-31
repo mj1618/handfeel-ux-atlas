@@ -3,7 +3,7 @@
 
 Shows what each thing cost when saved and costs now, and tells you at your price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices and stock that move: travel, used goods, electronics, tickets, large furniture

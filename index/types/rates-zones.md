@@ -3,8 +3,8 @@
 
 Set what delivery, tax or a fee costs in each place, and leave no place without a rate.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: shipping zones, shipping rates, delivery rates, delivery settings, tax rates, tax settings, VAT rates, GST settings, sales tax, table rate shipping, rate card, price rules by region, fee settings, shipping profiles, free shipping threshold.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: rates-zones/by-night-age-and-area.
+7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: shipping zones, shipping rates, delivery rates, delivery settings, tax rates, tax settings, VAT rates, GST settings, sales tax, table rate shipping, rate card, price rules by region, fee settings, shipping profiles, free shipping threshold, city tax, tourist tax, occupancy tax, lodging tax, tax per person per night, resort fee, bed tax.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If rates change on a known day and old orders must keep theirs: **Effective-dated rates** (`from-a-date`). The next rate is set early, and a gap between two rates shows.
 - If several rules can fit one order and people ask why it cost that: **Rate tester** (`try-one-case`). It names the rule that won and why the others did not, and lets you correct it there. Add it to any option above.
 - If a price change could cost real money and there are orders to learn from: **Rate change preview on past orders** (`preview-on-past-orders`). It shows the effect in dollars before any customer sees it.
+- If a tax or fee counts nights and guests, as in hotels and holiday homes: **City tax by night, age and area** (`by-night-age-and-area`). Ages, a limit of nights and the area are rules of their own, and a sample stay proves them.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Effective-dated rates | One rate over time | About 30, one by one | Shows missing dates, not places | Medium: dates need thought | Good, list then detail | Medium: date rules |
 | Rate tester | One order | Any, one answer | For the place you type | High | Good, short form | Medium: reasons, corrections in place |
 | Rate change preview on past orders | A price you may change | One price at a time | No | Medium: needs a moment | Good, long page | High: must recalculate orders |
+| City tax by night, age and area | One guest, one night | Few areas, three price steps | Yes, in the sample stay | High: the sum explains it | Good, sample under the rules | Medium: ages, limits, rounding |
 
 ## Options
 
@@ -59,6 +61,11 @@ Type one order and see what it costs, which rule decided, and why the others did
 New idea, not seen in a product yet. Type a new price and see what last month's orders would have paid, before anyone else does. Best for: Raising delivery prices or moving the free delivery limit in a shop with 50 or more orders a month. Avoid when: The shop is new, or the rate is set by law: there is nothing to learn or to decide. In the test: The figure in dollars changes how you see a price: $13.50 looks small until it says what it would have brought in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/preview-on-past-orders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/preview-on-past-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/preview-on-past-orders.html)
 
+### 7. City tax by night, age and area (`by-night-age-and-area`)
+
+Rates by area and room price, children free, a limit of nights; a sample stay adds it up line by line. Best for: Hotels, holiday homes, campsites and booking products with a city or tourist tax. Avoid when: The tax is a plain percentage of the bill. An ordinary tax rate does that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/by-night-age-and-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/by-night-age-and-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/previews/by-night-age-and-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/rates-zones/by-night-age-and-area.html)
+
 ## Pitfalls
 
 - Places that no zone covers are not mentioned. The shop finds out from an angry email. List them, with how many people tried.
@@ -70,6 +77,7 @@ New idea, not seen in a product yet. Type a new price and see what last month's 
 - Moving a country to another zone without saying so. Name the zone it leaves.
 - A list of 200 countries with no search and no grouping.
 - Tax advice in the wording. Show sales and rates, and leave “do I have to register?” to an accountant.
+- A city tax shown only as a total. Guests ask at the desk, so show guests, nights and rate line by line.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 A line of litres per 100 km for one vehicle, with its usual band and a sentence that says what changed.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finding vehicles that slowly or suddenly use more, and since when.

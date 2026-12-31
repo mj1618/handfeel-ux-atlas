@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made to measure, one measure at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+main { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .side { display: grid; gap: 22px; } .side > * { min-width: 0; }
+.stage { display: grid; place-items: center; padding: 20px; border-radius: var(--r-lg); background: oklch(.955 .006 85); } .stage > svg { display: block; width: min(100%, 460px); height: auto; } .price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; } .pk { position: relative; display: grid; align-content: center; justify-items: center; min-width: 64px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .pk input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pk:hover { background: var(--wash-1); } .pk:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .pk:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pk.ink { min-width: 44px; padding: 6px 12px 6px 10px; display: flex; gap: 8px; align-items: center; } .ink i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-field); }
+legend { margin-bottom: 8px; } .added { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .stage > svg { width: min(100%, 250px); } .stage { padding: 12px; } } @media (max-width: 640px) { .buy { width: 100%; } }
+/* This option */
+.side { gap: 20px; } .ways { justify-self: start; } .ways button { white-space: normal; }
+.qs > li { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 12px; } .qs > li:last-child { border-bottom: 1px solid var(--line); } .qs > .now { padding: 16px 0 20px; } .hd { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 2px 10px; align-items: center; min-height: 32px; } .hd h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .hd h2:focus { outline: 0; } .now .hd h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hd .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .hd svg { color: var(--accent); } .later h2 { color: var(--text-muted); }
+.now p.how { padding-left: 34px; text-wrap: pretty; } .now .in { padding-left: 34px; display: grid; gap: 12px; justify-items: start; } .in .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .in .ui-control { width: 140px; } .fix { display: flex; flex-wrap: wrap; gap: 8px; }
+.stage > svg { width: min(100%, 400px); } .tape { fill: none; stroke: oklch(.55 .2 28); stroke-width: 5; stroke-linecap: round; } .tape-d { fill: none; stroke: oklch(.98 .02 90); stroke-width: 5; stroke-dasharray: 1.5 9; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .slots .pk { min-width: 0; padding: 6px 4px; text-align: center; }
+@media (max-width: 640px) { .stage > svg { width: min(100%, 230px); } .now p.how, .now .in { padding-left: 0; } .ways { width: 100%; } }
+</style>
+</head>
+<body>
+<main><div class="two">
+  <div class="stage" id="stage"></div>
+  <form class="side" id="f" novalidate>
+    <div class="t"><h1 class="big">Made-to-measure shirt</h1><p class="price">$120</p></div>
+    <span class="ui-segment ways" role="group" aria-label="How do you want to measure?"><button type="button" aria-pressed="true" data-value="body">Measure me</button><button type="button" aria-pressed="false" data-value="shirt">Measure a shirt</button><button type="button" aria-pressed="false" data-value="shop">Book a fitting</button></span>
+    <div id="work" class="g"></div>
+    <div class="g" id="buy" style="justify-items:start"><button class="ui-btn ui-btn--primary ui-btn--lg buy" id="go"></button><p class="q" id="promise">If your first shirt does not fit, we alter or remake it free.</p></div>
+    <div class="added" id="added" hidden></div>
+    <p class="q">Example sizes and limits.</p>
+  </form>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+/* Each measure: name, where the tape goes, the usual range in cm, the tape on the picture */
+const M = {
+  body: [['neck', 'Neck', 'Around the neck where a collar sits. Keep one finger under the tape.', 33, 50, 'M181 108Q200 121 219 108'],
+    ['chest', 'Chest', 'Around the fullest part, under the arms and over the shoulder blades. Arms down, breathe out.', 80, 140, 'M128 204Q200 224 272 204'],
+    ['waist', 'Waist', 'Around the belly at its fullest, about at the navel. Do not pull in.', 65, 140, 'M133 292Q200 310 267 292'],
+    ['sleeve', 'Sleeve', 'From the end of the shoulder down to the wrist bone. Let the arm hang.', 54, 74, 'M287 150Q304 204 310 262L316 366'],
+    ['length', 'Length', 'Down the back, from the bump at the neck to where the shirt should end. Ask somebody to help.', 64, 92, 'M200 112V410']],
+  shirt: [['neck', 'Collar', 'Open and flat, from the middle of the button to the far end of the buttonhole.', 34, 51, 'M162 66Q200 92 238 66'],
+    ['chest', 'Chest, across', 'Button it up and lay it flat. From seam to seam, just under the arms.', 44, 78, 'M118 206H282'],
+    ['waist', 'Waist, across', 'From side to side where the shirt is narrowest.', 40, 78, 'M121 300H279'],
+    ['sleeve', 'Sleeve', 'From the shoulder seam to the end of the cuff.', 56, 76, 'M290 94L352 306'],
+    ['length', 'Length', 'Down the back, from the seam under the collar to the hem.', 64, 92, 'M200 88V420']] };
+const BODY = '<path d="M182 88V110Q180 120 150 128Q118 136 108 160Q100 200 94 250Q90 290 84 330L80 372Q78 392 88 394Q98 394 100 376L112 320Q122 270 128 222Q134 260 132 290Q126 330 126 372V452H274V372Q274 330 268 290Q266 260 272 222Q278 270 288 320L300 376Q302 394 312 394Q322 392 320 372L316 330Q310 290 306 250Q300 200 292 160Q282 136 250 128Q220 120 218 110V88z" fill="oklch(.86 .025 70)" stroke="oklch(.6 .03 70)" stroke-width="2" stroke-linejoin="round"/><ellipse cx="200" cy="54" rx="31" ry="40" fill="oklch(.86 .025 70)" stroke="oklch(.6 .03 70)" stroke-width="2"/>';
+const HAIR = b => `<path d="${b ? 'M168 56Q166 10 200 10Q234 10 232 56Q230 78 218 84Q200 90 182 84Q170 78 168 56z' : 'M168 50Q166 10 200 10Q234 10 232 50Q226 32 200 32Q174 32 168 50z'}" fill="oklch(.45 .03 60)"/>`;
+const SHIRT = '<path d="M160 66L110 92L28 300L70 318L118 206L121 300L116 424H284L279 300L282 206L330 318L372 300L290 92L240 66Q200 96 160 66z" fill="oklch(.9 .03 240)" stroke="oklch(.6 .05 245)" stroke-width="2" stroke-linejoin="round"/><path d="M118 206L112 100M282 206L288 100M200 90V424M40 296L74 310M360 296L326 310" fill="none" stroke="oklch(.68 .05 245)" stroke-width="1.5"/><path d="M160 66Q200 94 240 66L232 52Q200 70 168 52z" fill="oklch(.95 .015 240)" stroke="oklch(.6 .05 245)" stroke-width="2" stroke-linejoin="round"/>' + [130, 180, 230, 280, 330, 380].map(y => `<circle cx="207" cy="${y}" r="3" fill="oklch(.55 .05 245)"/>`).join('');
+let way = 'body', open = 1, unit = 'cm', warn = null, slot = ''; const got = { body: {}, shirt: {} }, draft = {}; let sure = {};
+const list = () => M[way], cur = () => list()[open], show = cm => unit === 'cm' ? `${+cm.toFixed(1)} cm` : `${+(cm / 2.54).toFixed(2)} in`, done = i => got[way][list()[i][0]] !== undefined, first = () => list().findIndex((m, i) => !done(i));
+function pic() { const m = way === 'shop' ? null : cur() , back = way === 'body' && m?.[0] === 'length'; $('stage').innerHTML = `<svg viewBox="0 0 400 460" role="img" aria-label="${m ? `Where the tape goes: ${m[1]}. ${m[2]}` : way === 'shirt' ? 'A shirt laid flat' : 'A person, seen from the front'}">${way === 'shirt' ? SHIRT : BODY + HAIR(back)}${m ? `<path class="tape" d="${m[5]}"/><path class="tape-d" d="${m[5]}"/>` : ''}</svg>`; }
+const fieldHtml = m => { const v = got[way][m[0]], t = draft[way + m[0]] ?? (v === undefined ? '' : unit === 'cm' ? +v.toFixed(1) : +(v / 2.54).toFixed(2)); return `<p class="how">${m[2]}</p><div class="in"><div class="row"><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="n" inputmode="decimal" autocomplete="off" aria-label="${m[1]} in ${unit === 'cm' ? 'centimetres' : 'inches'}" value="${esc(String(t))}" aria-describedby="w"><span class="ui-control__affix">${unit}</span></div><button class="ui-btn ui-btn--ghost" type="button" id="unit">Use ${unit === 'cm' ? 'inches' : 'centimetres'}</button></div><div id="w" class="g" role="status"></div></div>`; };
+function draw(focus) {
+  $('added').hidden = true; $('buy').hidden = false; pic();
+  if (way === 'shop') { shop(); } else {
+    $('work').innerHTML = `<ol class="qs">${list().map((m, i) => { const now = i === open, d = done(i); return `<li class="${now ? 'now' : d ? 'ok' : 'later'}"><div class="hd">${d && !now ? ui.icon('check') : `<span class="n">${i + 1}</span>`}<h2 tabindex="-1">${m[1]}</h2>${d && !now ? `<b class="ui-num">${show(got[way][m[0]])}</b><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-open="${i}" aria-label="Change ${m[1].toLowerCase()}">Change</button>` : now ? `<span class="q">${i + 1} of ${list().length}</span>` : ''}</div>${now ? fieldHtml(m) : ''}</li>`; }).join('')}</ol>`;
+    ask(); label();
+  }
+  if (focus) document.querySelector(focus)?.focus();
+}
+function label() { const all = way !== 'shop' && first() < 0; const t = way === 'shop' ? (slot ? `Book ${slot}` : 'Choose a time') : open >= 0 ? (list().every((m, i) => i === open || done(i)) ? 'Finish' : 'Next measure') : all ? 'Add to cart, $120' : `Measure the ${list()[first()][1].toLowerCase()}`; if ($('go').textContent !== t) $('go').textContent = t; $('promise').textContent = way === 'shop' ? 'Free, about 20 minutes. We measure you and you choose the cloth there.' : 'If your first shirt does not fit, we alter or remake it free.'; }
+const num = () => { const t = $('n').value.trim().replace(',', '.'); return /^\d{1,3}(\.\d{1,2})?$/.test(t) && +t ? (unit === 'cm' ? +t : t * 2.54) : null; };
+/* Questions, never refusals: whoever is sure goes on */
+function odd(m, v) {
+  if (v < m[3] || v > m[4]) { const inch = v * 2.54; if (unit === 'cm' && inch >= m[3] && inch <= m[4]) return { t: `${v} cm is very small. Did you read inches?`, use: +inch.toFixed(1) }; return { t: `Unusual: ${m[1].toLowerCase()} is mostly ${show(m[3])} to ${show(m[4])}. Is the tape where the picture shows it?` }; }
+  const c = got[way].chest; if (m[0] === 'waist' && c && v > c * 1.15) return { t: `That is ${show(v - c)} more than your chest. Is one of the two wrong?` };
+}
+function ask() { const w = $('w'); if (!w) return; $('n').setAttribute('aria-invalid', !!warn); w.innerHTML = !warn ? '' : `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${warn.t}</span></p>${warn.ok === false ? '' : `<div class="fix">${warn.use ? `<button class="ui-btn ui-btn--sm" type="button" id="use">Yes, that is ${show(warn.use)}</button>` : ''}<button class="ui-btn ui-btn--sm" type="button" id="sure">No, ${esc($('n').value)} ${unit} is right</button></div>`}`; if (warn && !warn.use && $('sure')) $('sure').textContent = `Yes, ${$('n').value} ${unit} is right`; }
+function keep(v) { const m = cur(); got[way][m[0]] = v; delete draft[way + m[0]]; warn = null; open = first(); draw(open < 0 ? '' : '#n'); ui.settle($('work')); if (open < 0) { $('go').focus(); ui.say('All measured'); } else ui.say(`${cur()[1]}. ${cur()[2]}`); }
+function next() { const v = num(); if (v === null) { warn = { t: 'Type what the tape shows, such as ' + (unit === 'cm' ? Math.round((cur()[3] + cur()[4]) / 2) : Math.round((cur()[3] + cur()[4]) / 5.08)), ok: false }; ask(); return $('n').focus(); } const o = odd(cur(), v); if (o) { warn = o; ask(); ui.say(o.t); return $('n').focus(); } keep(v); }
+const TIMES = ['Mon 4 Jan, 12:30 pm', 'Tue 5 Jan, 9:00 am', 'Tue 5 Jan, 5:30 pm', 'Wed 6 Jan, 1:00 pm', 'Thu 7 Jan, 6:00 pm', 'Sat 9 Jan, 10:30 am'];
+function shop() { $('work').innerHTML = `<div class="ui-field"><label class="ui-label" for="where">Shop</label><span class="ui-select"><select id="where"><option>Collins Street, 1.2 km</option><option>Smith Street, 3.4 km</option><option>Chapel Street, 6.0 km</option></select></span></div><fieldset><legend class="ui-label">Next free times</legend><div class="slots">${TIMES.map(t => { const [d, h] = t.split(', '); return `<label class="pk"><input type="radio" name="slot" value="${t}"${t === slot ? ' checked' : ''}><b>${d}</b><span>${h}</span></label>`; }).join('')}</div></fieldset>`; label(); }
+$('work').addEventListener('change', e => { if (e.target.name === 'slot') { slot = e.target.value; label(); } });
+$('work').addEventListener('input', e => { if (e.target.id !== 'n') return; draft[way + cur()[0]] = e.target.value; if (warn) { warn = null; ask(); } });
+$('work').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) { open = +b.dataset.open; warn = null; draw('#n'); } if (b.id === 'unit') { const v = num(); unit = unit === 'cm' ? 'in' : 'cm'; if (v !== null) draft[way + cur()[0]] = String(unit === 'cm' ? +v.toFixed(1) : +(v / 2.54).toFixed(2)); warn = null; draw('#unit'); } if (b.id === 'use') keep(warn.use); if (b.id === 'sure') keep(num()); });
+document.querySelector('.ways').addEventListener('ui:change', e => { way = e.detail.value; warn = null; if (way !== 'shop') open = first(); draw(); });
+function end() { $('buy').hidden = true; $('added').hidden = false; const s = way === 'shop'; $('added').innerHTML = `<h2 class="h" tabindex="-1">${s ? `Booked: ${slot}` : 'In your cart: made-to-measure shirt, $120'}</h2><p class="q">${s ? `${$('where').value.split(',')[0]}. Wear a shirt you like. We send a reminder the day before.` : `${list().map(m => `${m[1]} ${show(got[way][m[0]])}`).join('. ')}. Kept in your account for the next shirt.`}</p><div class="acts"><button class="ui-btn ${s ? '' : 'ui-btn--primary'}" type="button" id="a1">${s ? 'Add to calendar' : 'View cart'}</button><button class="ui-btn" type="button" id="a2">${s ? 'Change the time' : 'Change a measure'}</button></div>`; $('added').querySelector('h2').focus(); ui.settle($('added')); $('a1').onclick = () => ui.toast(s ? 'Calendar file saved' : 'The cart opens here'); $('a2').onclick = () => draw(s ? '[name=slot]:checked' : '[data-open]'); }
+$('f').onsubmit = e => { e.preventDefault(); if (!$('added').hidden) return; if (way === 'shop') { if (slot) return end(); document.querySelector('[name=slot]').focus(); return ui.say('Choose a time'); } if (open >= 0) return next(); open = first(); if (open >= 0) return draw('#n'); end(); };
+const S = ui.state, ALL = { neck: 40, chest: 104, waist: 92, sleeve: 64, length: 78 }, seg = v => document.querySelectorAll('.ways button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+got.body.neck = 40; if (S === 'unusual') { got.body.chest = 104; open = 2; draft.bodywaist = '36'; warn = odd(M.body[2], 36); } if (S === 'from-a-shirt') { way = 'shirt'; got.shirt.neck = 41; seg('shirt'); } if (S === 'fitting') { way = 'shop'; seg('shop'); } if (S === 'all-measured' || S === 'added') { Object.assign(got.body, ALL); open = -1; } draw(); if (S === 'added') end();
+</script>
+</body>
+</html>

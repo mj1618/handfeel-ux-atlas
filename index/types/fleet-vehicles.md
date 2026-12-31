@@ -4,7 +4,7 @@
 Know where each company vehicle is, who drives it, what it uses and what it needs next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fleet management, vehicle page, vehicle profile, asset detail, fuel log, fuel and service log, fuel card transactions, fill-up, fuel history, mileage per litre, fuel economy, L/100 km, MPG, service reminders, registration renewal, vehicle log, odometer, van list.
+6 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: fleet management, vehicle page, vehicle profile, asset detail, fuel log, fuel and service log, fuel card transactions, fill-up, fuel history, mileage per litre, fuel economy, L/100 km, MPG, service reminders, registration renewal, vehicle log, odometer, van list, drivers list, driver management, driver licence expiry, driver license tracking, driver compliance, driver qualification file, medical certificate expiry.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If services and registrations are forgotten: **Service and renewal reminders** (`service-and-renewal-reminders`). Kilometres become dates, so everything due stands in one order.
 - If drivers write down fuel themselves: **Fuel entry form** (`fuel-entry-form`). A wrong reading is caught at the pump, where the right one can still be seen.
 - If office and drivers both use it: **Fuel log** (`fuel-log`). Pair it with the fuel entry form: drivers type, the office checks only what is odd.
+- If you must know who may drive today, and whose licence runs out: **Drivers and their papers** (`drivers-and-papers`). One row per person; whoever may not drive stands on top, with the vehicle that needs somebody.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Service and renewal reminders | What is due next? | Office | All vehicles, months ahead | Book or renew | Good, one button per card | Low: a list and two forms |
 | Fuel entry form | What did I just fill? | Driver | One fill | Save a fill | Made for it | Low |
 | Fuel consumption chart | Does it use more than before? | Fleet manager | One vehicle over months | Tell the workshop | Good, drag along the line | Medium: own chart |
+| Drivers and their papers | Who may drive today? | Office | All drivers | Give the vehicle to somebody else | Good, rows become blocks | Low: a list and one form |
 
 ## Options
 
@@ -53,6 +55,11 @@ The driver types kilometres, litres and money at the pump, and is told at once i
 A line of litres per 100 km for one vehicle, with its usual band and a sentence that says what changed. Best for: Finding vehicles that slowly or suddenly use more, and since when. Avoid when: Fewer than five fills per vehicle, or readings nobody checks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/fuel-consumption-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/previews/fuel-consumption-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/previews/fuel-consumption-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/fuel-consumption-chart.html)
 
+### 6. Drivers and their papers (`drivers-and-papers`)
+
+A row per driver: what they may drive, and when licence and health check end. Not allowed today is on top. Best for: Whoever hands out vehicles in the morning: trades, deliveries, care, school buses. Avoid when: Everybody drives their own car, or there are two drivers. A date in the calendar is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/drivers-and-papers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/previews/drivers-and-papers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/previews/drivers-and-papers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/fleet-vehicles/drivers-and-papers.html)
+
 ## Pitfalls
 
 - Working out consumption after a tank that was not filled up. Add its litres to the next full one.
@@ -62,9 +69,10 @@ A line of litres per 100 km for one vehicle, with its usual band and a sentence 
 - An old position shown as if it were now. Always say when it was last heard from.
 - Following a driver after work. Agree what is recorded, and show drivers what is seen.
 - Six fields at the pump. Kilometres, litres and money are enough, the rest is known.
+- A licence that is written down once and never looked at again. Keep the end date, and who saw the paper when.
 
 ## Often used with it
 
-[Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Mileage, petty cash and transaction rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
+[Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Mileage, petty cash and transaction rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Company cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=fleet-vehicles. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles.json

@@ -3,7 +3,7 @@
 
 Choose a group, set what its members may do, and see who is in by hand or by a rule.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about 20 people and more, where whole departments share the same access.
@@ -90,3 +90,4 @@ First the list of groups, then the group as its own page with "Groups" on top to
 - [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
 - [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
 - [Predefined roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
+- Alternative to [Things without an owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/things-without-an-owner.md): Groups, automations and files whose owner has left: ask who uses each most, hand over, or archive.

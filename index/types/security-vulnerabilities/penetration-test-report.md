@@ -76,7 +76,7 @@ The list is the first screen. A finding fills the next one, with All findings at
 ## Also consider
 
 - [Vulnerabilities list](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/vulnerability-list.md): A table of weak spots, worst first, each with the version that fixes it.
-- [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md): Keep track of what could go wrong and which rules must be met, with who does what about it.
+- [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md): Keep track of what could go wrong, which rules and laws must be met, and who does what about it.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - [Code review pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md): Read a change to the code, talk about it and decide if it goes in.
 - Alternative to [Weak lines in your own code (SAST results)](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities/weak-lines-in-your-code.md): The line you wrote, how unsafe input gets there in steps, and a fix to take over.

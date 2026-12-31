@@ -3,7 +3,7 @@
 
 One page per medicine: how much to take is on top, who must not take it comes next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Health sites, pharmacies and clinic portals where people arrive from a search with one question.
@@ -79,3 +79,4 @@ One column in the same order. The four facts stand two by two.
 - [Health topic page](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/health-topic-page.md) in Health topic pages: One page: symptoms, when to get help, treatment, how long it takes and causes, in that order.
 - [Drug interaction checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-checker.md): List everything you take. Every pair that clashes shows with a level and what to do.
 - [Medication list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medication-list.md) in Patient records and visit notes: One row per medicine: dose, how to take it, why, since when and from whom.
+- Alternative to [Medicine price and stock by pharmacy](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/price-and-stock-by-pharmacy.md): Name, strength and pack; then each pharmacy with price and stock, brand and no-brand side by side.

@@ -3,7 +3,7 @@
 
 Type your plate and kilometres and see what the dealer pays, or what a swap would cost.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dealers who need cars to sell, and people who change cars every few years

@@ -3,7 +3,7 @@
 
 Add three photos of the damage. The garage answers the same day with one or two prices.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dents, scratches, paint and glass, where no two jobs cost the same

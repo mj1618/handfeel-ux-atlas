@@ -3,7 +3,7 @@
 
 A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter.

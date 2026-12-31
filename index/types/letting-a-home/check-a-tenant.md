@@ -79,5 +79,5 @@ Buttons under the headline, then each check as a block: name and result on one l
 
 ## Also consider
 
-- [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them and make the offer
+- [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them, make the offer, and keep the good ones
 - [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md): Fill in the terms on the left and watch the sentences of the lease change on the right.

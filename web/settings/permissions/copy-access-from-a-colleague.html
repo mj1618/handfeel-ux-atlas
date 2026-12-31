@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy access from a colleague: see the difference, untick what is not needed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { background: var(--surface); }
+p, h1, h2 { margin: 0; }
+.w { max-width: 1040px; margin-inline: auto; padding: 28px 32px 0; display: grid; gap: var(--sp-5); overflow-wrap: anywhere; }
+.top { display: grid; gap: var(--sp-4); } .top h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 720px; }
+.t { width: 100%; border-collapse: collapse; } .t th { text-align: left; font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); padding: 8px; border-bottom: 1px solid var(--line-press); } .t td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; } .t .a, .t thead .a { width: 120px; text-align: center; } .t .u { width: 176px; }
+.t tbody th { padding: 22px 8px 8px; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); border-bottom: 1px solid var(--line); } .t tbody th small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+.r { display: grid; gap: 2px; } .r small { font-size: var(--fs-13); color: var(--text-muted); } .r small.warn { color: var(--warn); } .t .hit { display: inline-grid; place-items: center; min-width: 44px; min-height: 32px; cursor: pointer; } .no { color: var(--text-muted); }
+.same summary { cursor: pointer; font-weight: var(--fw-strong); min-height: 32px; } .same p { color: var(--text-muted); padding: 0 0 8px; }
+.foot { position: sticky; bottom: 0; z-index: 3; background: var(--surface); border-top: 1px solid var(--line-press); padding: 16px 0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; } .foot p { flex: 1 1 320px; }
+.done { display: grid; gap: var(--sp-5); max-width: 640px; padding-bottom: 40px; } .done ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; } .done h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); outline: 0; } .done h2 { font-size: var(--fs-14); line-height: 24px; }
+html { --bar-bottom: 84px; }
+@media (max-width: 640px) { .w { padding: 20px 16px 0; } .top h1 { font-size: 22px; line-height: 28px; } .who { grid-template-columns: minmax(0, 1fr); gap: 12px; } .t, .t tbody, .t tr { display: block; } .t thead { display: none; } .t tbody th { display: block; padding: 20px 0 8px; } .t tr.x { display: grid; grid-template-columns: 44px minmax(0, 1fr); border-bottom: 1px solid var(--line); padding: 8px 0; align-items: center; } .t tr.x td { border: 0; padding: 4px 0; width: auto; text-align: left; } .t tr.x td.p1 { display: none; } .t tr.x td.p2 { grid-column: 1; grid-row: 1; } .t tr.x td.r1 { grid-column: 2; grid-row: 1; padding-left: 8px; } .t tr.x td.u { grid-column: 2; padding-left: 8px; } .t tr.x td.u:empty, .t tr.x td.u:has(.none) { display: none; } .foot .ui-btn { flex: 1; } html { --bar-bottom: 132px; } }
+</style>
+</head>
+<body>
+<main class="w" id="w">
+<header class="top"><h1>Give the same access as a colleague</h1><div class="who"><div class="ui-field"><label class="ui-label" for="to">Who needs access?</label><span class="ui-select"><select id="to" aria-describedby="toh"></select></span><p class="ui-help" id="toh"></p></div><div class="ui-field"><label class="ui-label" for="from">The same as</label><span class="ui-select"><select id="from" aria-describedby="frh"></select></span><p class="ui-help" id="frh"></p></div></div></header>
+<div id="alert" hidden class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="altx"></p></div></div>
+<table class="t" id="t"><thead><tr><th scope="col">Access</th><th scope="col" class="a" id="h1"></th><th scope="col" class="a" id="h2"></th><th scope="col" class="u">Until</th></tr></thead></table>
+<p id="nodiff" hidden></p>
+<details class="same" id="same"><summary></summary><p></p></details>
+<div class="foot" data-ui-foot><p id="say" role="status"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<main class="w" id="d" hidden><section class="done" id="dn"></section></main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, S = ui.state, NOW = ui.date.today(), text = d => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const R = { orders: 'See orders', neworder: 'Create orders', cust: 'See customers', stock: 'See products and stock', quotes: 'Create quotes', disc: 'Give discounts up to 15%', own: 'Change their own customers', reports: 'See sales reports', trade: 'Shared mailbox “Trade orders”', refund: 'Give refunds up to $200', inbox: 'Shared mailbox “Customer service”', export: 'Export the customer list', price: 'Change prices', refbig: 'Approve refunds over $200', contracts: 'Folder “Supplier contracts”', staff: 'Invite and remove people', bank: 'Change bank details' };
+const RISK = { export: 'All 8,400 customers in one file', price: 'Customers see a new price at once', refbig: 'Approves money that goes out', staff: 'Decides who gets in', bank: 'Decides where money goes' };
+/* rights of each person; a note says where an odd one came from, old = not used for months */
+const base = ['orders', 'neworder', 'cust', 'stock'], sales = ['quotes', 'disc', 'own', 'reports', 'trade'];
+const P = { hannah: ['Hannah Brooks', 'Sales from 4 January, now Customer service', 'Sales', [...base, 'refund', 'inbox']], zoe: ['Zoe Campbell', 'Sales, new', 'Sales', []], tom: ['Tom Abara', 'Sales, here for 6 years', 'Sales', [...base, ...sales, 'export', 'price', 'refbig', 'contracts'], { price: 'Given for the sale in March, never taken back', refbig: 'Stood in for Priya until June, never taken back', contracts: 'Not opened for 14 months' }], luca: ['Luca Moretti', 'Sales, here for 1 year', 'Sales', [...base, ...sales]], priya: ['Priya Raghunathan', 'Manager', 'Manager', [...base, ...sales, 'refund', 'export', 'price', 'refbig', 'staff']], fatima: ['Fatima Siddiqui', 'Customer service', 'Customer service', [...base, 'refund', 'inbox']] };
+const first = k => P[k][0].split(' ')[0], isOdd = (k, r) => !!(RISK[r] || P[k][4]?.[r]), MINE = Object.keys(R).filter(r => r !== 'bank');
+let to = S === 'new-person' ? 'zoe' : 'hannah', from = { 'from-a-manager': 'priya', 'no-difference': 'fatima' }[S] || 'tom', tick = {}, until = {}, given = null;
+const has = (k, r) => P[k][3].includes(r), more = () => P[from][3].filter(r => !has(to, r)), only = () => P[to][3].filter(r => !has(from, r)), both = () => P[to][3].filter(r => has(from, r));
+const ENDS = [['', 'No end'], [14, 'For 2 weeks'], [30, 'For a month'], [90, 'For 3 months']];
+function fresh() { tick = {}; until = {}; more().forEach(r => { tick[r] = !isOdd(from, r); until[r] = isOdd(from, r) ? '30' : ''; }); only().forEach(r => { tick[r] = true; }); }
+const row = (r, kind) => { const old = P[from][4]?.[r], note = kind === 'only' ? `From ${first(to)}’s work now` : [old, RISK[r]].filter(Boolean).join('. '); return `<tr class="x"><td class="r1"><label class="r" for="k-${r}"><span>${esc(R[r])}</span>${note ? `<small class="${kind === 'odd' ? 'warn' : ''}">${esc(note)}</small>` : ''}</label></td><td class="a p1">${has(from, r) ? `${ui.icon('check')}<span class="ui-sr">Yes</span>` : '<span class="no">No</span>'}</td><td class="a p2"><label class="hit"><input class="ui-check" type="checkbox" id="k-${r}" data-r="${r}" ${tick[r] ? 'checked' : ''}><span class="ui-sr">${esc(first(to))}: ${esc(R[r])}</span></label></td><td class="u">${kind === 'ok' && tick[r] ? '<span class="no none">No end</span>' : kind === 'odd' && tick[r] ? `<span class="ui-select ui-select--sm"><select data-u="${r}" aria-label="Until when: ${esc(R[r])}">${ENDS.map(([v, t]) => `<option value="${v}" ${String(v) === until[r] ? 'selected' : ''}>${v ? `${text(ui.date.addDays(NOW, v)).replace(/ (\w{3})\w*/, ' $1')}` : t}</option>`).join('')}</select></span>` : ''}</td></tr>`; };
+function draw() { const k = document.activeElement?.id, m = more(), odd = m.filter(r => isOdd(from, r)), ok = m.filter(r => !isOdd(from, r)), o = only(), b = both();
+  const opt = (list, pick) => list.map(x => `<option value="${x}" ${x === pick ? 'selected' : ''}>${P[x][0]}</option>`).join(''); $('#to').innerHTML = opt(['hannah', 'zoe'], to); $('#from').innerHTML = opt(['tom', 'luca', 'priya', 'fatima'], from); $('#toh').textContent = P[to][1]; $('#frh').textContent = P[from][1];
+  const other = P[from][2] !== P[to][2]; $('#alert').hidden = !other; $('#altx').textContent = `${P[from][0]} has another job (${P[from][2]}). ${first(to)} works in ${P[to][2]}. Luca or Tom is the closer match.`;
+  $('#h1').textContent = `${first(from)} has`; $('#h2').textContent = `${first(to)} gets`; $$('#t tbody').forEach(t => t.remove());
+  const g = (t, sub, l, kind) => l.length ? `<tbody><tr><th colspan="4" scope="rowgroup">${t} <small>${sub}</small></th></tr>${l.map(r => row(r, kind)).join('')}</tbody>` : '';
+  $('#t').insertAdjacentHTML('beforeend', g(`${first(from)} has, ${first(to)} does not`, '', ok, 'ok') + g('Risky, or not used lately', 'Not ticked. Tick only what the work needs.', odd, 'odd') + g(`Only ${first(to)} has`, 'Untick to take it away.', o, 'only'));
+  $('#t').hidden = !m.length && !o.length; $('#nodiff').hidden = !$('#t').hidden; $('#nodiff').textContent = `${first(to)} has everything that ${first(from)} has. There is nothing to give.`; $('#same').hidden = !b.length; $('#same summary').textContent = `Both have already (${b.length})`; $('#same p').textContent = b.map(r => R[r]).join(', '); foot(); if (k) document.getElementById(k)?.focus({ preventScroll: true }); }
+const sum = () => { const m = more(), give = m.filter(r => tick[r]), left = m.filter(r => !tick[r]), away = only().filter(r => !tick[r]), end = give.filter(r => until[r]); return { m, give, left, away, end }; }, n = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
+function foot() { const { m, give, left, away, end } = sum(), bits = [give.length ? `<b>${first(to)} gets ${give.length} of ${n(m.length, 'right')}</b>` : `<b>${first(to)} gets nothing new</b>`, end.length ? `${end.length} with an end date` : '', left.length ? `${left.length} left out` : '', away.length ? `${away.length} taken away` : ''].filter(Boolean); $('#say').innerHTML = bits.join(', ') + '.'; $('#go').textContent = away.length && !give.length ? 'Take away' : away.length ? 'Change access' : `Give ${first(to)} access`; $('#go').disabled = !give.length && !away.length; }
+$('#to').onchange = e => { to = e.target.value; fresh(); draw(); }; $('#from').onchange = e => { from = e.target.value; fresh(); draw(); };
+$('#t').addEventListener('change', e => { const r = e.target.dataset.r, u = e.target.dataset.u; if (r) { tick[r] = e.target.checked; draw(); } if (u) { until[u] = e.target.value; foot(); } });
+$('#go').onclick = () => { const s = sum(), list = l => `<ul>${l.map(r => `<li>${esc(R[r])}${until[r] && tick[r] ? `, until ${text(ui.date.addDays(NOW, +until[r]))}` : ''}</li>`).join('')}</ul>`; given = [[...P[to][3]], [...P[from][3]]]; P[to][3] = [...P[to][3].filter(r => !s.away.includes(r)), ...s.give];
+  $('#dn').innerHTML = `<h1 tabindex="-1">${esc(P[to][0])} is ready to work</h1>${s.give.length ? `<div><h2>New</h2>${list(s.give)}</div>` : ''}${s.away.length ? `<div><h2>Taken away</h2>${list(s.away)}</div>` : ''}${s.left.length ? `<div><h2>${first(from)} has it, ${first(to)} does not</h2>${list(s.left)}</div>` : ''}<p class="ui-muted">This was a copy. If ${first(from)}’s access changes later, ${first(to)}’s stays as it is.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-b="undo">Undo</button>${s.left.some(r => P[from][4]?.[r]) ? `<button class="ui-btn" data-b="clean">Take the unused rights from ${first(from)} too</button>` : ''}</div>`; $('#w').hidden = true; $('#d').hidden = false; scrollTo(0, 0); $('#dn h1').focus(); };
+$('#dn').addEventListener('click', e => { const b = e.target.closest('[data-b]')?.dataset.b; if (b === 'undo') { [P[to][3], P[from][3]] = given; $('#d').hidden = true; $('#w').hidden = false; draw(); $('#go').focus(); ui.toast('Undone. Nothing has changed'); } if (b === 'clean') { const o = Object.keys(P[from][4]).filter(r => !tick[r]), was = [...P[from][3]]; P[from][3] = was.filter(r => !o.includes(r)); const x = e.target.closest('button'); x.setAttribute('aria-disabled', 'true'); x.disabled = true; $('#dn h1').focus(); ui.toast(`${o.length} old rights taken from ${first(from)}`, { action: 'Undo', onAction() { P[from][3] = was; x.disabled = false; x.removeAttribute('aria-disabled'); } }); } });
+fresh(); if (S === 'end-date') { tick.export = true; until.export = '30'; tick.refund = false; } draw(); if (S === 'given') $('#go').click();
+</script>
+</body>
+</html>

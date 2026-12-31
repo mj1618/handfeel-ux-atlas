@@ -461,18 +461,18 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Security firm website `security-firm-website` | page | 24 | reviewed | `landing-pages` | 1 of 2 | Whole site: guards, alarms, quote |
 | Tag cloud `tag-cloud` | component | 24 | built | `pattern-charts` | 1 of 7 | Words sized by how often they are used |
 | Diversity and inclusion page `diversity-page` | page | 23 | reviewed | `about-pages` | 1 of 2 | How a firm includes people, with figures |
-| Funeral home website `funeral-home-website` | page | 23 | mapped |  | 0 of 3 | Whole site: help now, services, costs, notices |
+| Funeral home website `funeral-home-website` | page | 23 | built | `local-business-pages` | 1 of 3 | Whole site: help now, services, costs, notices |
 | Hostel website `hostel-website` | page | 23 | built | `hostel-and-student-housing-websites` | 2 of 2 | Whole site: beds, kitchen, events, booking |
 | Page preloader `page-preloader` (for show) | screen | 23 | mapped |  | 0 of 8 | Covers a site once while it loads, as an opening |
 | Student housing website `student-housing-website` | page | 23 | built | `hostel-and-student-housing-websites` | 3 of 3 | Rooms, prices, place, applying |
 | Full-screen slideshow with titles `titles-slideshow` (for show) | section | 23 | mapped |  | 0 of 3 | Large pictures and titles that change together |
-| Tyre shop website `tyre-shop-website` | page | 23 | mapped |  | 0 of 1 | Find tyres by car, then a fitting time |
+| Tyre shop website `tyre-shop-website` | page | 23 | built | `garage-and-car-dealer-websites` | 1 of 1 | Find tyres by car, then a fitting time |
 | Trade union and professional body website `union-website` | page | 23 | built | `school-and-club-websites` | 1 of 2 | Whole site: joining, benefits, member area |
 | Whitepaper section `whitepaper-section` | section | 23 | built | `download-pages` | 1 of 2 | A paper behind a product or coin, with download and contents |
 | Agency identifier `agency-identifier` | component | 22 | built | `footers` | 1 of 3 | Names the parent body and required links of a public site |
 | Branch closing page `branch-closure-notice` | page | 22 | built | `closed-or-not-eligible-pages` | 1 of 3 | Says a branch is closing, when and why, and where to go instead |
 | Commission page `commission-page` | page | 22 | built | `services-pages` | 1 of 2 | What an artist makes to order, prices, free places, rules |
-| Request removal page `content-removal-page` | page | 22 | mapped |  | 0 of 1 | Ask to take down content or personal data |
+| Request removal page `content-removal-page` | page | 22 | built | `content-moderation` | 1 of 1 | Ask to take down content or personal data |
 | Driver download finder `driver-download-finder` | page | 22 | built | `download-pages` | 1 of 4 | Find the right driver or firmware for a product by model, serial number and system |
 | Fashion and lifestyle blog `fashion-blog` | page | 22 | reviewed | `product-listings` | 1 of 2 | Whole site: looks, shop links, posts |
 | Fund fact sheet `fund-fact-sheet` | page | 22 | built | `investor-pages` | 1 of 2 | Holdings, cost, risk and results of one fund |
@@ -490,23 +490,23 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Why this ad `why-this-ad` | component | 22 | built | `advert-slots` | 2 of 2 | Explains an ad, and lets people hide or report it |
 | Boat hire and marina website `boat-hire-website` | page | 21 | mapped |  | 0 of 2 | Whole site: boats, dates, berths |
 | Golf club website `golf-club-website` | page | 21 | mapped |  | 0 of 2 | Whole site: course, tee times, rates, events |
-| Hand-drawn arrow note `hand-drawn-note` | element | 21 | mapped |  | 0 of 2 | A drawn arrow with a few words points at a thing |
+| Hand-drawn arrow note `hand-drawn-note` | element | 21 | built | `empty-states` | 1 of 3 | A drawn arrow with a few words points at a thing |
 | Police and fire service website `military-police-fire-website` | page | 21 | mapped |  | 0 of 2 | Report, news, advice, jobs |
 | Notary website `notary-website` | page | 21 | mapped |  | 0 of 2 | Whole site: acts, papers to bring, costs, date |
 | Tree and pool service website `tree-pool-service-website` | page | 21 | mapped |  | 1 of 2 | Whole site: visits, plans, quote |
-| Report wrongdoing page `whistleblower-page` | page | 21 | mapped |  | 0 of 1 | A safe way to report without a name and follow it up |
+| Report wrongdoing page `whistleblower-page` | page | 21 | built | `claims-and-incidents` | 1 of 2 | A safe way to report without a name and follow it up |
 | Alumni page `alumni-page` | page | 20 | mapped |  | 0 of 2 | Former students: stories, events, keeping in touch |
 | Franchise page `franchise-page` | page | 20 | mapped |  | 0 of 2 | Costs, support and steps to open a branch under a brand |
 | Children's party and entertainer website `kids-party-website` | page | 20 | mapped |  | 0 of 2 | Whole site: shows, packages, date enquiry |
 | Mobile app shell for a site `mobile-app-shell-for-a-site` | page | 20 | mapped |  | 0 of 0 | A shop or site as an own app |
 | Now page `now-page` | page | 20 | mapped |  | 0 of 1 | What a person is busy with at this moment |
 | Outdoor and fishing guide website `outdoor-guide-website` | page | 20 | mapped |  | 0 of 2 | Whole site: trips, seasons, gear, booking |
-| Placeholder content while building `placeholder-content-while-building` | component | 20 | mapped |  | 0 of 0 | Stands in for a part not made yet |
+| Placeholder content while building `placeholder-content-while-building` | component | 20 | reviewed | `text-editors` | 1 of 1 | Stands in for a part not made yet |
 | Stream schedule `stream-schedule` | section | 20 | mapped |  | 0 of 0 | When somebody goes live |
 | Ad with several cards `swipe-ad` | component | 20 | mapped |  | 0 of 2 | One ad with several pictures to swipe through |
-| Theme or template preview frame `theme-or-template-preview-frame` | component | 20 | mapped |  | 0 of 0 | Shows a site design with a device switch |
+| Theme or template preview frame `theme-or-template-preview-frame` | component | 20 | built | `draft-previews` | 1 of 1 | Shows a site design with a device switch |
 | Translation agency website `translation-agency-website` | page | 20 | mapped |  | 0 of 1 | Whole site: languages, papers, price by file |
-| Waste and recycling website `waste-recycling-website` | page | 20 | mapped |  | 0 of 2 | Collection days, what goes where, skip hire |
+| Waste and recycling website `waste-recycling-website` | page | 20 | built | `council-websites` | 1 of 3 | Collection days, what goes where, skip hire |
 | Advent calendar `advent-calendar` | page | 19 | mapped |  | 0 of 2 | One door opens each day |
 | Riding school and stable website `equestrian-website` | page | 19 | mapped |  | 0 of 2 | Whole site: lessons, stables, horses, events |
 | Esports team website `esports-website` | page | 19 | mapped |  | 0 of 2 | Whole site: teams, matches, streams, merch |

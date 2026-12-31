@@ -3,7 +3,7 @@
 
 Up to three small extras under a line in the basket, each added with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price.

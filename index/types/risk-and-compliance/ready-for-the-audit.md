@@ -3,7 +3,7 @@
 
 How far each set of rules is met, what falls due before the audit, and who holds the open points.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who answers for the audit, and the manager who asks “Are we ready?” every week.
@@ -82,3 +82,4 @@ Rule sets become short rows, then the dates, then the people. The date stands ab
 - [Compliance checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/compliance-checklist.md): Every rule with pass, fail or needs proof; open one to add the proof or say what is wrong.
 - [Evidence renewals](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/proof-by-expiry.md): All proof in the order it runs out; add the new file and it moves to its next date.
 - [Controls mapped to standards](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controls-to-standards.md): What you do down the side, standards across; one proof counts for every standard in its row.
+- Alternative to [Audit findings until closed](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/findings-until-closed.md): Each gap goes from cause and plan to proof, and only the auditor can close it.

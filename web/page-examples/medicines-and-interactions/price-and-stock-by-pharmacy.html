@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine price and stock by pharmacy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:1000px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-6)}.wrap>*{min-width:0}
+.ask{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto minmax(0,1fr);gap:var(--sp-4);align-items:end}.ask .ui-segment{display:flex;justify-self:start}.ask .ui-field{min-width:0}.ask .lab{display:block;font-size:14px;line-height:20px;font-weight:500;margin-bottom:6px}.ask .ui-segment button{white-space:nowrap;min-height:30px}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--sp-4);align-content:start;padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-lg)}.pick h2{font-size:16px;line-height:22px;font-weight:600}.pick strong{grid-row:span 2;font-size:28px;line-height:44px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pick p{font-size:14px;line-height:20px;color:var(--text-muted)}.pick .why{grid-column:1/-1;margin-top:var(--sp-2);color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-5);align-items:center}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-top:1px solid var(--line)}
+.rw.hd{border-top:0;align-items:end;font-size:13px;line-height:18px;color:var(--text-muted)}.rw.hd b{display:block;color:var(--text);font-weight:600;font-size:14px}.rw.hd>span+span{padding-left:var(--sp-3)}
+.ph{min-width:0}.ph b{font-weight:600}.ph small{display:block;font-size:13px;line-height:18px;color:var(--text-muted)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--sp-2);width:100%;min-height:56px;padding:6px var(--sp-3);border:1px solid var(--line-press);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}.pc:hover{background:var(--wash-1)}
+.pc b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.pc small{grid-column:1;font-size:13px;line-height:18px;color:var(--text-muted)}.pc small.in{color:var(--text)}.pc small.few{color:var(--warn)}.pc .ui-icon{grid-row:1/3;grid-column:2;color:var(--text-muted)}.pc .nm{display:none}
+.pc.is-held{border-color:var(--accent);background:var(--wash-accent)}.pc.is-out{border-color:transparent;background:var(--surface-2)}.pc.is-out b{font-weight:400;color:var(--text-muted)}
+@media(max-width:860px){.wrap{padding:var(--sp-4) var(--sp-4) var(--sp-12);gap:var(--sp-5)}h1{font-size:24px}.ask{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ask>.w{grid-column:1/-1}.ask .str .ui-segment{width:100%}.ask .str button{flex:1}}
+@media(max-width:640px){.ask{gap:var(--sp-3)}.ask>.str{grid-column:1/-1}.top{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.pick{padding:var(--sp-3) var(--sp-4)}.rw.hd{display:none}.rw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2);padding:var(--sp-3) 0}.ph{grid-column:1/-1}.pc .nm{display:block;grid-column:1/-1;font-size:13px;line-height:18px;color:var(--text-muted)}.pc .ui-icon{grid-row:2/4}.tools .ui-segment{flex:1 1 100%}.tools .ui-segment button{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="ask" id="ask" role="search">
+    <div class="ui-field w"><label class="ui-label" for="med">Medicine</label><div class="ui-combo" data-ui-combo id="medb"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="med" placeholder="Name on the pack or active substance"></div><div class="ui-listbox" role="listbox" aria-label="Medicines"></div></div></div>
+    <div class="str"><span class="lab" id="sl">Strength</span><span class="ui-segment" role="group" aria-labelledby="sl" id="str"></span></div>
+    <div class="ui-field"><label class="ui-label" for="pack">Pack</label><span class="ui-select"><select id="pack"><option value="30">30 tablets</option><option value="90">90 tablets</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="near">Near</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="near" value="Fitzroy 3065" autocomplete="postal-code"></div></div>
+  </form>
+  <div id="res" style="display:grid;gap:var(--sp-5);min-width:0"><h1 id="h"></h1><div class="top" id="top"></div>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Sort by" id="sort"><button aria-pressed="true" data-value="near">Nearest</button><button aria-pressed="false" data-value="price">Cheapest</button></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="now"><span>In stock today</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="open"><span>Open now</span></label></div>
+    <div><div class="rw hd" id="cols"></div><ul id="list"></ul><p class="ui-muted" id="zero" hidden style="padding:var(--sp-5) 0">No pharmacy near you fits. <button class="ui-btn ui-btn--link" id="clr">Show all</button></p></div>
+    <p class="ui-small ui-muted">Prices and stock from the pharmacies, 10:20 am. Stock changes, so hold it before you go.</p></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3 id="noneh"></h3><p>Check the spelling on the pack, or try one of these.</p><div class="ui-empty__actions" id="sug"></div></div>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="hold" aria-labelledby="hh"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="hb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="hy"></button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),E=ui.escape,M=ui.money
+/* brand: invented name; sub: active substance. f: price of each strength against the usual one. */
+const MED={ator:{brand:'Lipavane',sub:'Atorvastatin',str:{'10 mg':.7,'20 mg':.85,'40 mg':1,'80 mg':1.3},def:'40 mg',b:1,g:1},amlo:{brand:'Nordipal',sub:'Amlodipine',str:{'5 mg':1},def:'5 mg',b:.8,g:.75},metf:{brand:'Glymetra',sub:'Metformin',str:{'500 mg':1},def:'500 mg',b:.6,g:.7}}
+/* price of the brand and of the plain one, and how many are there; 0 = comes tomorrow, null = does not sell it */
+const PH=[{id:'elm',n:'Elm Street Pharmacy',km:.4,o:'Open until 6 pm',open:1,b:[24.9,12],g:[9.5,40]},{id:'weir',n:'Weir Street Chemist',km:.9,o:'Open until 8 pm',open:1,b:[22.4,2],g:[8.9,0]},{id:'day',n:'Fitzroy Day and Night Pharmacy',km:1.3,o:'Always open',open:1,b:[28.5,8],g:[12.9,15]},{id:'stat',n:'Station Pharmacy',km:2.1,o:'Closed, opens Tue 8 am',open:0,b:[23.9,0],g:[7.9,22]},{id:'carl',n:'Carlton Discount Chemist',km:3.4,o:'Open until 9 pm',open:1,b:[19.9,5],g:[6.9,60]},{id:'net',n:'Northside Online Pharmacy',km:null,o:'By post, Wed 30 Dec, plus $6.95',open:1,b:[18.9,30],g:[5.9,90]}]
+if(ui.state==='out')PH.forEach(p=>{p.b[1]=0;if(p.id!=='net')p.g[1]=0;else p.g=p.b=null})
+let med='ator',ask='b',str='40 mg',sort='near',held={},cur
+const m=()=>MED[med],name=k=>k==='b'?m().brand:m().sub,price=(p,k)=>p[k]&&Math.round(p[k][0]*m()[k]*m().str[str]*($('#pack').value==='90'?2.7:1)*20)/20,has=(p,k)=>p[k]&&p[k][1]>0,ks=()=>ask==='b'?['b','g']:['g','b'],post=p=>p.km===null?6.95:0
+const best=k=>PH.filter(p=>has(p,k)&&p.km!==null).sort((a,b)=>price(a,k)-price(b,k))[0],stock=(p,k)=>!p[k]?'Not sold here':held[p.id+k+str]?(has(p,k)?'Held for you':'Ordered for you'):p[k][1]===0?'Tomorrow from 10 am':p[k][1]<5?`Only ${p[k][1]} left`:p.km===null?'In stock':'In stock today'
+function draw(){
+ const [a,z]=ks(),A=best(a),Z=best(z),pk=`${$('#pack').value} tablets`
+ $('#h').textContent=`${name(a)} ${str}, ${pk}`
+ const card=(k,p,o)=>`<section class="pick"><h2>${name(k)}${k==='g'?', no brand':', brand'}</h2>${p?`<strong>${M(price(p,k))}</strong><p>Cheapest in stock near you: ${p.n}, ${p.km} km</p>`:`<strong>None</strong><p>Not in stock near you today. Tomorrow from 10 am.</p>`}${k==='g'&&p&&o?`<p class="why"><b>${M(price(o,'b')-price(p,k))} less.</b> Same active substance, ${m().sub.toLowerCase()} ${str}. Ask the pharmacist if you may swap.</p>`:k==='b'&&ask==='g'?`<p class="why">Same active substance, ${m().sub.toLowerCase()} ${str}.</p>`:''}</section>`
+ $('#top').innerHTML=card(a,A,best('b'))+card(z,Z,best('b'))
+ $('#cols').innerHTML=`<span>Pharmacy</span>`+[a,z].map(k=>`<span><b>${name(k)}</b>${k==='g'?'No brand, same substance':'Brand'}</span>`).join('')
+ const low=p=>Math.min(...[a,z].filter(k=>has(p,k)).map(k=>price(p,k)+post(p)),9999)
+ const L=PH.filter(p=>(!$('#now').checked||(p.km!==null&&(has(p,a)||has(p,z))))&&(!$('#open').checked||p.open)).sort((x,y)=>sort==='price'?low(x)-low(y):(x.km??999)-(y.km??999))
+ $('#list').innerHTML=L.map(p=>`<li class="rw"><div class="ph"><b>${p.n}</b><small>${p.km===null?p.o:`${p.km} km. ${p.o}`}</small></div>${[a,z].map(k=>{const s=stock(p,k),h=held[p.id+k+str];return p[k]?`<button class="pc ${h?'is-held':''}" data-p="${p.id}" data-k="${k}" aria-label="${name(k)} at ${p.n}, ${M(price(p,k))}, ${s}"><span class="nm">${name(k)}</span><b>${M(price(p,k))}</b><small class="${/Only/.test(s)?'few':has(p,k)?'in':''}">${s}</small>${ui.icon(h?'check':'chevron-right','sm')}</button>`:`<div class="pc is-out" style="cursor:default"><span class="nm">${name(k)}</span><b>${s}</b></div>`}).join('')}</li>`).join('')
+ $('#zero').hidden=L.length>0;$('#cols').hidden=!L.length}
+function strengths(){const k=Object.keys(m().str);if(!k.includes(str))str=m().def;$('#str').innerHTML=k.map(s=>`<button type="button" data-value="${s}" aria-pressed="${s===str}">${s}</button>`).join('')}
+const none=t=>{$('#none').hidden=!t;$('#res').hidden=!!t;if(t){$('#noneh').textContent=`No medicine called “${t}”`;$('#sug').innerHTML=Object.entries(MED).map(([id,x])=>`<button class="ui-btn" type="button" data-s="${id}">${x.sub}</button>`).join('')}}
+const choose=v=>{[med,ask]=v.split('-');strengths();none('');draw()}
+$('#medb .ui-listbox').innerHTML=Object.entries(MED).map(([id,x])=>`<div class="ui-option" role="option" data-value="${id}-b" data-label="${x.brand}" ${id==='ator'&&ui.state!=='no-match'?'aria-selected="true"':''}><span class="ui-two"><span>${x.brand}</span><small>Brand, ${x.sub.toLowerCase()}</small></span></div><div class="ui-option" role="option" data-value="${id}-g" data-label="${x.sub}"><span class="ui-two"><span>${x.sub}</span><small>Active substance, no brand</small></span></div>`).join('')
+$('#medb').addEventListener('ui:change',e=>{if(e.detail.value)choose(e.detail.value)})
+$('#ask').addEventListener('submit',e=>{e.preventDefault();const t=$('#med').value.trim(),k=Object.keys(MED).find(k=>[MED[k].brand,MED[k].sub].some(n=>n.toLowerCase()===t.toLowerCase()));if(t&&!k)none(t);else if(k)choose(`${k}-${MED[k].brand.toLowerCase()===t.toLowerCase()?'b':'g'}`)})
+$('#med').addEventListener('keydown',e=>{const t=$('#med').value.trim();if(e.key==='Enter'&&t&&!Object.values(MED).some(x=>ui.matches(`${x.brand} ${x.sub}`,t))){e.preventDefault();e.stopPropagation();none(t)}},true)
+$('#sug').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(!s)return;$('#medb').uiSet(s.dataset.s+'-g');choose(s.dataset.s+'-g');$('#h').tabIndex=-1;$('#h').focus()})
+$('#str').addEventListener('ui:change',e=>{str=e.detail.value;draw()});$('#pack').onchange=draw;$('#now').onchange=$('#open').onchange=draw
+$('#sort').addEventListener('ui:change',e=>{sort=e.detail.value;draw()});$('#clr').onclick=()=>{$('#now').checked=$('#open').checked=false;draw();$('#now').focus()}
+$('#near').onchange=()=>ui.toast('This demo only knows pharmacies near Fitzroy 3065')
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PH.find(x=>x.id===b.dataset.p),k=b.dataset.k,key=p.id+k+str;cur={p,k,key}
+ if(held[key]){delete held[key];draw();$(`[data-p="${p.id}"][data-k="${k}"]`).focus();return ui.toast('No longer held',{action:'Undo',onAction(){held[key]=1;draw()}})}
+ const inn=has(p,k),mail=p.km===null;$('#hh').textContent=mail?'Order by post':inn?'Hold it for me':'Order it in';$('#hy').textContent=mail?`Order for ${M(price(p,k)+6.95)}`:inn?'Hold until 6 pm tomorrow':'Order for tomorrow'
+ $('#hb').innerHTML=`<p><b>${name(k)} ${str}</b>, ${$('#pack').value} tablets</p><dl class="ui-dl ui-dl--start"><dt>Where</dt><dd>${E(p.n)}${mail?'':`, ${p.km} km`}</dd><dt>Price</dt><dd>${M(price(p,k))}${mail?' and $6.95 for the post':', pay when you pick it up'}</dd><dt>Ready</dt><dd>${mail?'With you Wed 30 Dec':inn?(p.open?'In about 15 minutes':'Tue 29 Dec, 8 am'):'Tue 29 Dec, 10 am. We send a message'}</dd></dl><p class="ui-small ui-muted">${mail?'We ask for a photo of your prescription next.':'Bring your prescription and photo ID.'}${k==='g'?' If it names a brand, the pharmacist checks that you may swap.':''}</p>`
+ ui.open('hold',b)})
+$('#hold').addEventListener('close',()=>{if($('#hold').returnValue!=='yes')return;held[cur.key]=1;draw();ui.toast(has(cur.p,cur.k)?cur.p.km===null?'Ordered. The parcel comes Wed 30 Dec':`Held at ${cur.p.n} until 6 pm tomorrow`:`Ordered at ${cur.p.n}`)})
+strengths();draw();if(ui.state==='no-match'){$('#med').value='Atorvastin';none('Atorvastin')}
+}
+</script>
+</body>
+</html>

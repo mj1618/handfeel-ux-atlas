@@ -4,12 +4,13 @@
 Set the training for the coming weeks, for one person or a group, and see who keeps to it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: workout builder, workout routine builder, workout planner, workout programme builder, workout program builder, programme designer, exercise plan, coach planner, training plan, workout calendar, season plan, annual training plan, periodisation, periodization, fitness challenge, wellness challenge, 30-day challenge, step contest, step challenge, leaderboard, exercise library, exercise finder, exercise database, muscle map, body map, exercises by muscle, exercise video grid.
+10 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: workout builder, workout routine builder, workout planner, workout programme builder, workout program builder, programme designer, exercise plan, coach planner, training plan, workout calendar, season plan, annual training plan, periodisation, periodization, fitness challenge, wellness challenge, 30-day challenge, step contest, step challenge, leaderboard, exercise library, exercise finder, exercise database, muscle map, body map, exercises by muscle, exercise video grid, exercise detail page, exercise page, exercise instructions, exercise demo video, how-to video loop, form check, exercise history, personal records.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If a coach writes the exercises of one workout: **Workout builder** (`workout-builder`). Drag to order, type sets, reps and rest, and see how long it takes.
+- If somebody stands in front of the bar and asks how it goes, and how much last time: **Exercise page with film and history** (`how-to-do-an-exercise`). The film, the usual mistakes and the own last sets are on one page.
 - If the workouts exist and must be spread over the weeks: **Training calendar with week cards** (`training-calendar`). Four weeks at once. Drag a workout to another day, copy a week.
 - If people train without a coach: **Ready-made workout plans** (`ready-made-plans`). They choose by days a week and only set the start and the days.
 - If a coach writes many similar plans: **AI draft of a workout plan** (`ai-draft-plan`). A sentence gives a draft to check, and every exercise can be swapped.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Who uses it | Covers | Main action | Who sees it | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Exercise finder with a body map | Anybody | One exercise at a time | Press a muscle | Whoever searches | Good: map, then pictures | High: map, films, tags |
+| Exercise page with film and history | Anybody, in the gym | One exercise | Watch, read last sets | Only you | Good: film, two tabs | High: films, own history |
 | Workout builder | Coach, keen members | One workout | Drag exercises | Coach, then member | Good, with menus | High: dragging, library |
 | Ready-made workout plans | Member | Four to nine weeks | Choose, set days | Member | Good: list, then plan | Low |
 | Training calendar with week cards | Coach | Four weeks | Drag to a day | Coach and member | Good: week by week | High: dragging, dates |
@@ -40,42 +42,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Press a muscle on the body, say what equipment you have, and watch the movements that fit. Best for: The library behind a workout builder, and training apps for people without a coach. Avoid when: Coaches who know every name: a search box in the builder is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/exercises-by-muscle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/exercises-by-muscle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/exercises-by-muscle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/exercises-by-muscle.html)
 
-### 2. Workout builder (`workout-builder`)
+### 2. Exercise page with film and history (`how-to-do-an-exercise`)
+
+One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets. Best for: Training apps and gyms, opened from a plan, a library or in the middle of a workout. Avoid when: Coaches who only put names in order: the builder is enough for them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/how-to-do-an-exercise.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/how-to-do-an-exercise-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/how-to-do-an-exercise.html)
+
+### 3. Workout builder (`workout-builder`)
 
 Drag exercises into blocks, then type sets, reps and rest. The length adds up on top. Best for: Coaches and members who write their own workouts. Avoid when: People do not know which exercises to choose.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/workout-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/workout-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/workout-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/workout-builder.html)
 
-### 3. Ready-made workout plans (`ready-made-plans`)
+### 4. Ready-made workout plans (`ready-made-plans`)
 
 Pick a plan by days a week, choose your training days and a start date. Best for: Members without a coach, and people new to training. Avoid when: A coach fits every exercise to the person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ready-made-plans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/ready-made-plans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/ready-made-plans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/ready-made-plans.html)
 
-### 4. Training calendar with week cards (`training-calendar`)
+### 5. Training calendar with week cards (`training-calendar`)
 
 Four weeks of workout cards. Drag one to another day, or copy a whole week. Best for: Coaches who plan the month of one member. Avoid when: The plan is the same every week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/training-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/training-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/training-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/training-calendar.html)
 
-### 5. Group challenge with ranking (`group-challenge`)
+### 6. Group challenge with ranking (`group-challenge`)
 
 A month of moving 30 minutes a day. See your place, log today, cheer the others. Best for: Gyms, offices and friends, 5 to 50 people. Avoid when: People do not want to be compared.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/group-challenge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/group-challenge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/group-challenge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/group-challenge.html)
 
-### 6. 30-day challenge (`thirty-day-challenge`)
+### 7. 30-day challenge (`thirty-day-challenge`)
 
 One small task a day and one button. Thirty circles fill, and three days may be missed. Best for: Starting a habit alone. Avoid when: The training changes with the person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/thirty-day-challenge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/thirty-day-challenge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/thirty-day-challenge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/thirty-day-challenge.html)
 
-### 7. AI draft of a workout plan (`ai-draft-plan`)
+### 8. AI draft of a workout plan (`ai-draft-plan`)
 
 Describe the person in a sentence. Check the draft, swap exercises, then send it. Best for: Coaches who write many plans and know what a good one looks like. Avoid when: Nobody with training knowledge checks it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ai-draft-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/ai-draft-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/ai-draft-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/ai-draft-plan.html)
 
-### 8. Team step race (`team-step-race`)
+### 9. Team step race (`team-step-race`)
 
 Teams race along a track by steps per person. Phones count, nobody has to log. Best for: Companies, schools and clubs with teams of different size. Avoid when: Many people have no phone or watch that counts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/team-step-race.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/team-step-race.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/team-step-race-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/team-step-race.html)
 
-### 9. Season plan with phases (`season-plan`)
+### 10. Season plan with phases (`season-plan`)
 
 A bar for each week up to the race, coloured by phase. Drag a border to make a phase longer. Best for: Running, cycling, rowing and team sports with a fixed date. Avoid when: There is no date to work towards.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/season-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/season-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/season-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/season-plan.html)
@@ -94,6 +101,7 @@ A bar for each week up to the race, coloured by phase. Drag a border to make a p
 - Muscle names in Latin. People say “back of the thigh”.
 - A body map as the only way in. Small muscles are hard to hit, and it needs a list beside it.
 - Twenty films that all move at once. Move only the one somebody points at.
+- An exercise page that shows only how to do it right. People ask what they do wrong.
 
 ## Often used with it
 

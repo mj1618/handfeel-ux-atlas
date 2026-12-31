@@ -3,7 +3,7 @@
 
 Add text and pictures, then drag and size them inside the print area.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: T-shirts, bags, mugs and posters with people’s own pictures

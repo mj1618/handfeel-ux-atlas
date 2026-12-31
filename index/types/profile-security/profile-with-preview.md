@@ -3,7 +3,7 @@
 
 Edit your photo and details, and see the card that others see change beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where teammates, customers or members see each other: teams, help desks, marketplaces, communities.

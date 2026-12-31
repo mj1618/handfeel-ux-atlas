@@ -3,7 +3,7 @@
 
 Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales tax, VAT and GST in shops, invoicing and subscriptions that sell in more than one country.

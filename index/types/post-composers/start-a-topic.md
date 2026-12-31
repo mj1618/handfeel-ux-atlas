@@ -3,7 +3,7 @@
 
 As you type the title, topics like it appear with their answers. The form asks what each board needs.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer communities, forums, question pages and help desks, where the same things get asked again and again.

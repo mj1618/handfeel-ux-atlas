@@ -3,7 +3,7 @@
 
 Outsiders see what the group is and a short form. Organisers read the answers and let people in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups for trade customers, parents of a class, members of a plan, or people with the same illness

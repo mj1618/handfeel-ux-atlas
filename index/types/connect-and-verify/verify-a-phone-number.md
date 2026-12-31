@@ -3,7 +3,7 @@
 
 We text, call or message a 6-digit code to your number, and you type it here.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Numbers for alerts, deliveries and call-backs, a second step at sign-in, and marketplaces where people phone each other.

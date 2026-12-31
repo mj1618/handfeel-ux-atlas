@@ -3,7 +3,7 @@
 
 Say what the post shows before it goes out, and see the cover readers will meet.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place where people post photos or stories in public: communities, networks, galleries, news.

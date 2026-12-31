@@ -3,7 +3,7 @@
 
 The page stays empty until one needed filter, such as owner or city, has a value.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, dashboards and very large lists where the total of everything is slow, or simply wrong to read

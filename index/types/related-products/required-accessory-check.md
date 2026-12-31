@@ -3,7 +3,7 @@
 
 Lists what the product cannot run without; for each, add one that fits or say you have it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base.
@@ -94,6 +94,7 @@ Low picture on top, then the needs one below the other. Result, total and button
 - [Product configurator](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 - [Basket add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
 - Alternative to [Shop by what you own](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/shop-by-what-you-own.md) in Product lists and shop filters: Say once which lamp, car or printer you have. Every list then shows what fits it.
+- Alternative to [Goes well with: serve or wear it with](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/goes-well-with.md): Says what to eat or wear with it and why, in one sentence. A product to add stands beside it.
 
 ## Tested by agents, not by people
 

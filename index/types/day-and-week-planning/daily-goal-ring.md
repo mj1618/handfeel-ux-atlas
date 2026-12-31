@@ -3,7 +3,7 @@
 
 A ring fills up to today’s goal. Change the goal for today, every day or each weekday.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One thing a person wants to do a little of every day: focus time, reading, learning, moving.
@@ -79,3 +79,4 @@ Ring at 72% of the width. The dialog is a sheet from the bottom with seven rows 
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md) in Habit and fitness trackers: Three goals are three rings that close during the day; press one to see its hours.
 - [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
 - [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md) in Badges, ranks and streaks: Pick how many days a week; a ring fills up and whole weeks count in a row.
+- Alternative to [What I got done](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/what-i-got-done.md): Finished tasks as bars by day or week. Below, the list, and a text ready to copy into a report.

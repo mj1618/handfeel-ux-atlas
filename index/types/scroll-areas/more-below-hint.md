@@ -3,7 +3,7 @@
 
 An arrow, or the next part peeking in, says that the page goes on. It leaves once you scroll.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First screens that look finished: a full-height opening, a confirmation, a large picture
@@ -77,3 +77,4 @@ The same button, 44 px high, above the browser bar. The next part usually peeks 
 - [Scroll box (scroll area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/scroll-box.md): A box scrolls by itself; a shadow at its edge says there is more.
 - [Horizontal scroll area](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/sideways-scroll-area.md): Wide content moves left and right inside its frame, the page stays still.
 - [Side dot navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/dots-at-the-side.md) in Breadcrumbs and page contents: One dot for each part at the edge of a long page; point at it for its name, press to jump.
+- Alternative to [One screen at a time (scroll snapping)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/one-screen-at-a-time.md): Each scroll goes to the next full screen, down or sideways, with dots that show how many.

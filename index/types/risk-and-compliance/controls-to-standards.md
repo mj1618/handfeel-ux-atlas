@@ -3,7 +3,7 @@
 
 What you do down the side, standards across; one proof counts for every standard in its row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software companies and others who have to meet two or more standards, such as ISO 27001 and SOC 2.
@@ -74,3 +74,4 @@ One standard at a time, chosen from a list on top. Each row shows what you do, t
 - [Evidence renewals](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/proof-by-expiry.md): All proof in the order it runs out; add the new file and it moves to its next date.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Audit readiness overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ready-for-the-audit.md): How far each set of rules is met, what falls due before the audit, and who holds the open points.
+- Alternative to [Register of laws and duties](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/laws-that-apply.md): Every law that applies to you: why it does, who looks after it, the proof, and what changes next.

@@ -4,7 +4,7 @@
 Note what you did for your body today and see whether you are getting closer to your goal.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-14 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer, readiness score, recovery score, training readiness, body battery, health metric detail, heart rate history, health measure page, screen time report, digital wellbeing report, app usage list, app time limit.
+15 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: fitness tracker, health tracker, daily habits, streaks, hydration tracker, weight tracker, workout log, home exercise plan, sleep summary, sleep report, sleep stages, sleep tracker, hypnogram, breathing exercise, breathing guide, paced breathing, box breathing, breathing circle, meditation timer, readiness score, recovery score, training readiness, body battery, health metric detail, heart rate history, health measure page, screen time report, digital wellbeing report, app usage list, app time limit, body measurements log, body measurements tracker, body measures tracking, waist and hip tracker, tape measure log, progress check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people train and ask every morning whether to go hard or rest: **Ready to train, or rest today** (`ready-to-train`). It gives one piece of advice, shows what led to it, and changes the planned session.
 - If somebody wants to follow one measure, from a single hour to a whole year: **One measure, from day to year** (`one-measure-day-to-year`). The same page zooms from day to year, with the usual band behind the figures.
 - If people want to know where their phone time goes, and to cap one app: **Screen time, with a limit per app** (`screen-time-report`). The limit is set on the bar of the app, and it says how often it would have stopped them.
+- If the scale stands still, but people want to see whether their body changes: **Body measurements on a figure** (`body-measurements`). A figure shows the change part by part, and the weight stands in the same sentence. Not tested yet.
 
 ## Compare
 
@@ -42,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One measure, from day to year | Nothing, or one value | 3 presses | What is usual for you | Not needed | Medium: four time spans |
 | Ready to train, or rest today | Nothing, or how you feel | 1 press | Hard, easy or rest today | Good | High: device data, a model |
 | Screen time, with a limit per app | Nothing, or a limit | 2 presses | Which apps take the time | Not needed | High: needs system access |
+| Body measurements on a figure | Six figures from a tape | About 3 minutes | Which part changed | Fair, tape in hand | Medium: drawn figure |
 
 ## Options
 
@@ -115,6 +117,11 @@ One piece of advice for today, a score on a dial, and the reasons for it below. 
 Time on the phone per day and app, with a limit you set on the bar itself. Best for: Phone systems, browsers and family apps that can see which app is open. Avoid when: You only know the time in your own app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/screen-time-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/screen-time-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/screen-time-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/screen-time-report.html)
 
+### 15. Body measurements on a figure (`body-measurements`)
+
+Press waist, arm or hips on a figure, type what the tape says, and see what changed. Best for: People who train or change how they eat, and measure every week or two. Trainers with clients. Avoid when: One figure is enough, or people have an eating disorder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/body-measurements.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-measurements.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/previews/body-measurements-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/habit-and-fitness-trackers/body-measurements.html)
+
 ## Pitfalls
 
 - A streak that falls to zero after one missed day. Show days out of the last 30, and let people skip on purpose.
@@ -129,9 +136,10 @@ Time on the phone per day and app, with a limit you set on the bar itself. Best 
 - An exercise plan with ten exercises. Three to five get done.
 - A low score in red for a short night. Say what was different and leave it there.
 - A readiness score without its reasons. People follow it blindly or stop believing it.
+- Green for less and red for more. A thicker arm may be the goal: write "0.5 more" and leave the verdict out.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Sliders and pads that show the effect](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Height, weight and age fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Sliders and pads that show the effect](https://mj1618.github.io/handfeel-ux-atlas/index/types/sliders-and-pads.md), [Height, weight and age fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Year in review](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=habit-and-fitness-trackers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.json

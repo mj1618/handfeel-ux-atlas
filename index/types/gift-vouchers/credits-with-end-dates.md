@@ -3,7 +3,7 @@
 
 Refunds, gifts and benefits are separate pots with their own end date. What ends first is spent first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and employers that give credit for several reasons, with different dates and uses.

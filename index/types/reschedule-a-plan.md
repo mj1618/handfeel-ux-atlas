@@ -4,7 +4,7 @@
 Move or fill many dates at once, and see what changes before you accept it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: reschedule plan, move many dates at once, shift dates, bulk reschedule, shift dependent tasks, cascade dates, auto schedule, automatic planning, auto-assign, schedule optimiser, resource levelling, what-if plan.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: reschedule plan, move many dates at once, shift dates, bulk reschedule, shift dependent tasks, cascade dates, auto schedule, automatic planning, auto-assign, schedule optimiser, resource levelling, what-if plan, scenario planning, what-if planning, sandbox plan, plan scenarios, compare plans, draft plan, copy of the plan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a list of tasks has no dates or people yet: **Automatic plan as a draft with reasons** (`draft-with-reasons`). The computer does the first draft, and each reason can be checked.
 - If the plan stands, and some extra tasks need a place: **Fill only the gaps** (`fill-only-the-gaps`). Nothing that was agreed before moves.
 - If somebody falls ill, and a few things must not move: **Lock tasks and replan the rest** (`lock-and-replan`). Locks say what is fixed; the rest finds a new place at once.
+- If you want to try many changes for days before anybody hears of them: **Try it on a copy of the plan (what-if)** (`try-on-a-copy`). A copy takes every change, even forbidden ones, and the real plan never moves.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Automatic plan as a draft with reasons | Corrections, one by one | Who and when | Everything in the draft | Skills, lengths, days off | Works well |
 | Fill only the gaps | Which suggestions to take | Which gap | Nothing already planned | Skills, lengths, days off | Tasks first, then people |
 | Compare ways to catch up | Which result | Dates behind each way | Everything not begun | Links, costs, spare people | Works well |
+| Try it on a copy of the plan (what-if) | Everything, on a copy | Only what must be pushed later | Everything, even promised dates | Links help, dates are enough | Bars under names, step buttons |
 | Lock tasks and replan the rest | What must stay | Where the rest goes | Everything without a lock | A full plan with people | Long list by person |
 
 ## Options
@@ -54,7 +56,12 @@ Open tasks are offered free places between what is planned. Nothing already plan
 Two or three ways out of a delay side by side, each with its date, its cost and what you give up. Best for: A delay that threatens a promised date, decided by a lead or a client. Avoid when: Small delays that spare days can take, or when there is only one way out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/compare-catch-up-plans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/compare-catch-up-plans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/compare-catch-up-plans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/compare-catch-up-plans.html)
 
-### 6. Lock tasks and replan the rest (`lock-and-replan`)
+### 6. Try it on a copy of the plan (what-if) (`try-on-a-copy`)
+
+Change a private copy as you like, see what differs from the real plan, then take it over or throw it away. Best for: Project leads who weigh changes for hours or days before they tell the team. Avoid when: One quick move. A preview of that move is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/try-on-a-copy.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/try-on-a-copy.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/try-on-a-copy-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/try-on-a-copy.html)
+
+### 7. Lock tasks and replan the rest (`lock-and-replan`)
 
 Put a lock on what must stay, press Replan, and see which other tasks would move where. Best for: Plans that break: somebody is ill, a delivery is late, a rush job comes in. Avoid when: Most tasks are fixed. Then there is nothing left to plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/lock-and-replan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/lock-and-replan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/previews/lock-and-replan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/reschedule-a-plan/lock-and-replan.html)
@@ -70,9 +77,10 @@ Put a lock on what must stay, press Replan, and see which other tasks would move
 - Undo that brings back one task instead of the whole move.
 - Telling people about a draft. Send news only when the plan is accepted.
 - Dragging as the only way to move a date.
+- A copy that goes out of date without a word. Say when the real plan has moved, and offer to bring it in.
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=reschedule-a-plan. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.json

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters: want, leave out or ignore</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page around the filters: the same in every option of this type */
+  .ui-main { min-height: 100dvh; }
+  .count { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 32px; }
+  .count h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  :is(#count, #title):focus { outline: 0; }
+  .count h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-14); margin-left: 2px; }
+  .count .sort { display: none; margin-left: auto; width: 150px; } #note:empty { display: none; }
+  .results { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
+  .bar { height: 2px; margin-bottom: -10px; } .bar > .ui-progress { height: 2px; }
+  .ui-tablewrap[aria-busy="true"] tbody :is(th, td, span) { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .list th[scope="row"] { font-weight: var(--fw-medium); max-width: 0; width: 26%; }
+  .list th[scope="row"] > span { display: block; }
+  .list .no { color: var(--text-muted); }
+  .list .narrow { display: none; }
+  .list td { white-space: nowrap; } .list .city { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .list .ui-status--done { color: inherit; } .list .ui-status--stopped { color: var(--text-muted); }
+  .late { margin-left: 4px; color: var(--bad-text, var(--text)); font-size: var(--fs-12); }
+  .none-yet { color: var(--text-muted); }
+  .more { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @container ui-table (max-width: 1000px) { .list .is-extra { display: none; } }
+  @container ui-table (max-width: 800px) { .list .is-mid { display: none; } }
+  @container ui-table (max-width: 640px) {
+    .list .wide { display: none; } .list .narrow { display: inline; }
+    .list tbody tr { padding-inline: 0; } .list th[scope="row"] { width: auto; max-width: none; } .list .city { max-width: none; }
+    .list [data-m="status"] { color: var(--text-muted); margin-top: 2px !important; } .list [data-m="status-end"] { margin-top: 2px !important; }
+    .list tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; } .list tbody tr > :is([data-m="end"], [data-m="meta-end"], [data-m="status-end"]) { padding-left: 12px; }
+  }
+  .none { padding-block: 40px; border-top: 1px solid var(--line-press); } .none.ui-empty { grid-template-columns: minmax(0, 1fr); } .none .ui-empty__actions { flex-wrap: wrap; justify-content: center; max-width: 100%; } .none .ui-btn { max-width: 100%; height: auto; min-height: var(--_h); padding-block: 5px; flex-wrap: wrap; column-gap: 6px; row-gap: 0; white-space: normal; } .none .ui-btn .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
+
+  /* this option: one list, two boxes for each tag */
+  .split { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 36px; align-items: start; min-width: 0; } .panel { min-width: 0; display: grid; gap: 10px; }
+  @media (min-width: 861px) { .split > .panel { position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; scrollbar-width: thin; padding: 2px 6px 16px 2px; margin: -2px -6px 0 -2px; } }
+  .tags { margin: 0; padding: 0; list-style: none; } .tags li, .cap { display: grid; grid-template-columns: 44px 60px minmax(0, 1fr); align-items: center; } .cap { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); padding-bottom: 4px; border-bottom: 1px solid var(--line); } .cap span:nth-child(-n+2) { text-align: center; } .cap span:last-child { padding-left: 6px; display: flex; justify-content: space-between; }
+  .b { display: grid; place-items: center; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-sm); } .b i { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--line-field); border-radius: 5px; background: var(--surface); color: transparent; } .b .ui-icon { width: 14px; height: 14px; } .b:hover i { background: var(--wash-2); }
+  .b[aria-pressed="true"] i { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .b.out[aria-pressed="true"] i { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .nm { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; } .nm:hover { background: var(--wash-1); } .nm > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .nm .n { color: var(--text-muted); font-size: var(--fs-13); } .is-want .nm > span:first-child { font-weight: var(--fw-strong); } .is-out .nm > span:first-child { text-decoration: line-through; }
+  .is-zero .nm { color: var(--text-muted); } .is-zero .b { cursor: default; } .is-zero .b i { border-color: var(--line); background: var(--surface-2); } .nothing { margin: 8px 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .on { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 36px; } .on > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; } .on > [hidden] { display: none; } .on .out .t { text-decoration: line-through; } .ui-token { max-width: 100%; } .on .ui-select { width: 92px; } .on .hint { color: var(--text-muted); }
+  .list .tg { white-space: normal; color: var(--text-muted); min-width: 200px; } .list .tg b { color: var(--text); font-weight: var(--fw-strong); } #sheet > .ui-dialog__head { padding-bottom: 4px; } .side { display: grid; gap: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .phone-only { display: none; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 12px; } .split > .panel { display: none; } .phone-only { display: inline-flex; justify-self: start; } .tags li, .cap { grid-template-columns: 48px 64px minmax(0, 1fr); } .b, .nm { min-height: 44px; } .b i { width: 24px; height: 24px; } .on .ui-token button { min-width: 32px; } }
+  @media (max-width: 640px) { #sheet[open] { display: flex; flex-direction: column; } #sheet > * { flex: none; } #sheet > .ui-dialog__body { flex: 0 1 auto; min-height: 0; overflow-y: auto; } .list .tg { min-width: 0; } .on:has(> .hint:not([hidden])) { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page ui-page--wide">
+    <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Companies</h1></div></div>
+    <button class="ui-btn phone-only" id="open" data-ui-dialog="sheet"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-filter"/></svg><span>Tags</span></button>
+    <div class="split" id="split">
+      <section class="panel" id="panel" aria-label="Filter by tag">
+        <div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="text" id="find" placeholder="Find a tag, or -tag to leave out" aria-label="Find a tag. Enter wants the first one, with a minus in front it is left out" autocomplete="off"></div>
+        <div><div class="cap" aria-hidden="true"><span>Want</span><span>Leave out</span><span>Tag</span></div><ul class="tags" id="tags"></ul><p class="nothing" id="nothing" hidden></p></div>
+      </section>
+      <div class="side">
+        <div class="on" id="on" role="group" aria-label="Tags that are on"><span class="hint" id="hint">Showing every tag</span><span id="w" hidden><span>Want</span><span class="ui-select ui-select--sm" id="m-w"><select id="m" aria-label="How many of the wanted tags"><option value="all">all of</option><option value="any">any of</option></select></span></span><span id="x" class="out" hidden><span>Leave out</span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear" hidden>Clear all</button></div>
+        <section class="results" id="results" aria-label="Results"></section>
+      </div>
+    </div>
+    <dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Filter by tag"><button class="ui-sheet__grip"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Tags</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="ui-dialog__body" id="inside"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" id="clear-2">Clear all</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-close id="see"></button></div></dialog>
+  </div>
+</main>
+<script>
+(() => {
+  /* ================================================================ the companies: made up from one seed, so every option has the same 1,900 */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, D = ui.date;
+  let seed = 20261228;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (list) => list[Math.floor(rnd() * list.length)], between = (a, b) => a + rnd() * (b - a);
+  const weighted = (pairs) => { let r = rnd() * pairs.reduce((s, p) => s + p[1], 0); for (const [v, w] of pairs) if ((r -= w) < 0) return v; return pairs[0][0]; };
+  // industry: share, usual share of large companies, name endings
+  const KINDS = {
+    'Software': [16, 1.1, 'Software Systems Digital Labs'], 'Retail': [14, .9, 'Stores Supplies Outlet'], 'Construction': [12, 1, 'Builders Construction Roofing'], 'Food and drink': [11, .8, 'Foods Bakery Kitchens'],
+    'Health': [10, 1.2, 'Clinic Dental Care'], 'Logistics': [8, 1.3, 'Freight Couriers Transport'], 'Education': [7, 1.3, 'College Training Tutors'], 'Finance': [6, 1, 'Finance Accountants Insurance'], 'Hospitality': [5, .9, 'Hotels Catering Events'],
+    'Media': [4, .6, 'Media Studio Films'], 'Legal': [3, .7, 'Law Solicitors'], 'Charity': [3, .7, 'Trust Foundation'], 'Energy': [1, 1.5, 'Energy Power'],
+  };
+  const TOWNS = `London 51.51 -0.13|Birmingham 52.48 -1.90|Manchester 53.48 -2.24|Leeds 53.80 -1.55|Glasgow 55.86 -4.25|Bristol 51.45 -2.59|Liverpool 53.41 -2.98|Sheffield 53.38 -1.47|Edinburgh 55.95 -3.19|Cardiff 51.48 -3.18|Nottingham 52.95 -1.15|Leicester 52.64 -1.13|Newcastle 54.98 -1.61|Belfast 54.60 -5.93|York 53.96 -1.08|Brighton 50.82 -0.14|Reading 51.45 -0.97|Cambridge 52.21 0.12|Oxford 51.75 -1.26|Bradford 53.80 -1.75|Milton Keynes 52.04 -0.76|Norwich 52.63 1.30|Southampton 50.91 -1.40|Portsmouth 50.82 -1.09|Plymouth 50.38 -4.14|Exeter 50.72 -3.53|Derby 52.92 -1.48|Coventry 52.41 -1.51|Hull 53.74 -0.33|Stoke-on-Trent 53.00 -2.18|Wolverhampton 52.59 -2.13|Swansea 51.62 -3.94|Aberdeen 57.15 -2.09|Dundee 56.46 -2.97|Sunderland 54.91 -1.38|Preston 53.76 -2.70|Swindon 51.56 -1.78|Luton 51.88 -0.42|Bath 51.38 -2.36|Harrogate 53.99 -1.54|Wakefield 53.68 -1.50|Huddersfield 53.65 -1.78|Halifax 53.72 -1.86|Doncaster 53.52 -1.13|Rotherham 53.43 -1.36|Barnsley 53.55 -1.48|Chesterfield 53.24 -1.42|Lincoln 53.23 -0.54|Bolton 53.58 -2.43|Stockport 53.41 -2.16|Oldham 53.54 -2.12|Rochdale 53.61 -2.16|Warrington 53.39 -2.60|Wigan 53.54 -2.63|Chester 53.19 -2.89|Blackpool 53.82 -3.05|Blackburn 53.75 -2.48|Burnley 53.79 -2.24|Lancaster 54.05 -2.80|Carlisle 54.89 -2.94|Durham 54.78 -1.58|Middlesbrough 54.57 -1.24|Darlington 54.53 -1.55|Gateshead 54.96 -1.60|Northampton 52.24 -0.90|Bedford 52.14 -0.47|Peterborough 52.57 -0.24|Ipswich 52.06 1.16|Colchester 51.90 0.90|Chelmsford 51.74 0.47|Southend 51.54 0.71|Basildon 51.58 0.49|Watford 51.66 -0.40|St Albans 51.75 -0.34|Stevenage 51.90 -0.20|Harlow 51.77 0.10|Slough 51.51 -0.60|Windsor 51.48 -0.61|Guildford 51.24 -0.57|Woking 51.32 -0.56|Crawley 51.11 -0.19|Croydon 51.37 -0.10|Maidstone 51.27 0.52|Canterbury 51.28 1.08|Dover 51.13 1.31|Ashford 51.15 0.87|Hastings 50.85 0.57|Eastbourne 50.77 0.28|Worthing 50.81 -0.37|Chichester 50.84 -0.78|Basingstoke 51.27 -1.09|Winchester 51.06 -1.31|Salisbury 51.07 -1.79|Bournemouth 50.72 -1.88|Poole 50.72 -1.98|Weymouth 50.61 -2.45|Taunton 51.02 -3.10|Torquay 50.46 -3.53|Truro 50.26 -5.05|Falmouth 50.15 -5.07|Gloucester 51.86 -2.24|Cheltenham 51.90 -2.07|Worcester 52.19 -2.22|Hereford 52.06 -2.72|Shrewsbury 52.71 -2.75|Telford 52.68 -2.45|Stafford 52.81 -2.12|Walsall 52.59 -1.98|Dudley 52.51 -2.09|Solihull 52.41 -1.78|Warwick 52.28 -1.58|Rugby 52.37 -1.26|Banbury 52.06 -1.34|Loughborough 52.77 -1.21|Mansfield 53.14 -1.20|Newark 53.08 -0.81|Grantham 52.91 -0.64|Boston 52.98 -0.02|Scunthorpe 53.59 -0.65|Grimsby 53.57 -0.08|Scarborough 54.28 -0.40|Whitby 54.49 -0.61|Beverley 53.84 -0.43|Selby 53.78 -1.07|Ripon 54.14 -1.52|Skipton 53.96 -2.02|Keighley 53.87 -1.91|Kendal 54.33 -2.75|Penrith 54.66 -2.75|Barrow 54.11 -3.23|Whitehaven 54.55 -3.59|Hexham 54.97 -2.10|Berwick 55.77 -2.00|Hartlepool 54.69 -1.21|Newport 51.58 -3.00|Wrexham 53.05 -3.00|Bangor 53.23 -4.13|Aberystwyth 52.42 -4.08|Carmarthen 51.86 -4.31|Llandudno 53.32 -3.83|Barry 51.40 -3.28|Merthyr Tydfil 51.75 -3.38|Bridgend 51.50 -3.58|Llanelli 51.68 -4.16|Paisley 55.85 -4.42|Hamilton 55.78 -4.04|Kilmarnock 55.61 -4.50|Ayr 55.46 -4.63|Stirling 56.12 -3.94|Falkirk 56.00 -3.78|Livingston 55.88 -3.52|Dunfermline 56.07 -3.45|Perth 56.40 -3.43|Inverness 57.48 -4.22|Elgin 57.65 -3.32|Fort William 56.82 -5.11|Oban 56.41 -5.47|Dumfries 55.07 -3.61|Lisburn 54.51 -6.04|Derry 54.99 -7.32|Newry 54.18 -6.34|Armagh 54.35 -6.65|Omagh 54.60 -7.30|Ballymena 54.86 -6.28|Kettering 52.40 -0.73|Corby 52.49 -0.70|Wellingborough 52.30 -0.69|King's Lynn 52.75 0.40|Great Yarmouth 52.61 1.73|Lowestoft 52.48 1.75|Bury St Edmunds 52.25 0.71|Newmarket 52.24 0.41|Ely 52.40 0.26|Huntingdon 52.33 -0.18|Aylesbury 51.82 -0.81|High Wycombe 51.63 -0.75|Maidenhead 51.52 -0.72|Newbury 51.40 -1.32|Andover 51.21 -1.48|Farnborough 51.29 -0.76|Horsham 51.06 -0.33|Redhill 51.24 -0.17|Tunbridge Wells 51.13 0.26|Sevenoaks 51.27 0.19|Gillingham 51.39 0.55|Margate 51.39 1.39|Yeovil 50.94 -2.63|Barnstaple 51.08 -4.06|Bude 50.83 -4.54|Penzance 50.12 -5.54|Stroud 51.75 -2.22|Cirencester 51.72 -1.97|Weston-super-Mare 51.35 -2.98|Kidderminster 52.39 -2.25|Redditch 52.31 -1.94|Burton upon Trent 52.81 -1.64|Crewe 53.10 -2.44|Macclesfield 53.26 -2.13|Buxton 53.26 -1.91|Southport 53.65 -3.01`.split('|').map((x) => x.match(/^(.+) (\S+) (\S+)$/).slice(1)), CITIES = TOWNS.map((t) => t[0]);
+  const WHERE = Object.fromEntries(TOWNS.map(([n, lat, long]) => [n, [long * 65.6, lat * 111.2]])); // kilometres, flat enough for this
+  const near = (a, b) => Math.hypot(WHERE[a][0] - WHERE[b][0], WHERE[a][1] - WHERE[b][1]) <= 40;
+  const N1 = 'Northfield Brightwater Oakley Harper Kingsway Ashdown Greenway Summit Parkside Riverside Whitehall Beacon Meadow Fairview Hillside Redwood Lakeside Bluebell Station Orchard Westgate Highfield Millbrook Silver Bridge Garden Corner Anchor Castle Elm'.split(' ');
+  const COMPANIES = Array.from({ length: 1900 }, (_, i) => {
+    const industry = weighted(Object.entries(KINDS).map(([k, v]) => [k, v[0]])), [, size, ends] = KINDS[industry];
+    const employees = Math.max(1, Math.round(Math.exp(between(.4, 6.3) * (.82 + .1 * size) + between(-.5, .3)))), status = weighted([['Customer', 44], ['Lead', 28], ['Trial', 12], ['Lost', 16]]);
+    const plan = status === 'Trial' ? 'Team' : employees > 240 && rnd() < .6 ? 'Enterprise' : employees > 60 && rnd() < .7 ? 'Business' : weighted([['Free', 3], ['Basic', 4], ['Team', 4], ['Business', 1]]);
+    const raw = employees ** .86 * 150 * between(.6, 1.7), step = raw < 2000 ? 50 : raw < 20000 ? 250 : 1000, late = rnd();
+    const call = status === 'Lost' || late > (status === 'Customer' ? .55 : .85) ? '' : D.iso(D.addDays(D.today(), late < .09 ? -1 - Math.floor(rnd() * 12) : Math.floor(rnd() ** 1.7 * 60)));
+    return { no: 1101 + i, name: `${pick(N1)} ${pick(ends.split(' '))}`, industry, employees, founded: Math.round(2025 - rnd() ** 1.8 * 75), value: Math.max(150, Math.round(raw / step) * step), city: CITIES[Math.floor(rnd() ** 2.6 * CITIES.length * .999)], status, call, plan,
+      source: weighted([['Website', 5], ['Referral', 4], ['Event', 2], ['Advert', 2], ['Partner', 1]]), payment: status === 'Customer' ? pick(['Card', 'Direct debit', 'Invoice']) : 'None', seats: Math.max(1, Math.round(employees * between(.2, .9))), contract: status === 'Customer' ? weighted([['Signed', 9], ['Missing', 1]]) : status === 'Trial' ? 'Sent' : 'Missing', owner: pick(['Anna', 'Ben', 'Chloe', 'Daniel']) };
+  });
+  COMPANIES[1893].name = 'Northfield and District Community Health and Care Partnership'; COMPANIES[1893].industry = 'Health';
+
+  /* ================================================================ tags: several for each company, from a seed of their own */
+  seed = 77;
+  const TAGS = { 'Newsletter': () => .42, 'Trade fair 2026': () => .17, 'Came by referral': () => .15, 'Key account': (c) => c.value > 20000 ? .8 : c.value > 6000 ? .12 : 0, 'Asked for a demo': (c) => c.status === 'Lead' ? .4 : .05, 'Haggles over price': () => .12, 'Pays late': (c) => c.status === 'Customer' ? .22 : 0, 'Renews in spring': (c) => c.status === 'Customer' ? .22 : 0, 'Needs training': (c) => c.status === 'Customer' ? .16 : .02, 'Do not call': () => .08, 'Still on the old system': (c) => c.founded < 2005 ? .16 : .02, 'Several offices': (c) => c.employees > 100 ? .4 : .01, 'Charity rate': (c) => /Charity|Education/.test(c.industry) ? .5 : 0, 'Reseller': () => .04, 'Went to a competitor': (c) => c.status === 'Lost' ? .22 : 0, 'Beta tester': () => .02 };
+  for (const c of COMPANIES) c.tags = Object.keys(TAGS).filter((t) => rnd() < TAGS[t](c));
+  const whole = (n) => n.toLocaleString('en-GB'), many = (n) => `${n ? whole(n) : 'No'} ${n === 1 ? 'company' : 'companies'}`, total = (t) => COMPANIES.filter((c) => c.tags.includes(t)).length;
+  const ORDER = Object.keys(TAGS).sort((a, b) => total(b) - total(a));
+
+  /* ================================================================ what is on: a tag is in WANT, in OUT, or in neither */
+  let S = {}, any = false, order = ['no', -1], shown = 40, list = [], sayTimer; const of = (k, s = S) => Object.keys(s).filter((t) => s[t] === k);
+  const pass = (c, s) => { const w = of('want', s); return !of('out', s).some((t) => c.tags.includes(t)) && (!w.length || (any ? w.some((t) => c.tags.includes(t)) : w.every((t) => c.tags.includes(t)))); };
+  const without = (t) => { const s = { ...S }; delete s[t]; return s; }, found = (s = S) => COMPANIES.filter((c) => pass(c, s));
+  /* The number at a tag: how many of the companies on the list have it, as if the tag itself were off. So it is what wanting it would leave and what leaving it out would take away. */
+  const count = (t) => { let s = without(t); if (any && S[t] !== 'out') s = Object.fromEntries(of('out', s).map((x) => [x, 'out'])); return found(s).filter((c) => c.tags.includes(t)).length; };
+  const hash = () => [of('want').length && `want=${of('want').map(encodeURIComponent)}`, of('out').length && `without=${of('out').map(encodeURIComponent)}`, any && of('want').length > 1 && 'match=any'].filter(Boolean).join('&');
+  const read = (h) => { const q = Object.fromEntries(h.replace(/^#/, '').split('&').map((p) => p.split('='))); any = q.match === 'any'; S = {}; for (const [k, v] of [['want', q.want], ['out', q.without]]) (v || '').split(',').map(decodeURIComponent).filter((t) => t in TAGS).forEach((t) => { S[t] = k; }); };
+
+  /* ================================================================ the list of companies */
+  const MARK = { Lead: '', Trial: 'ui-status--part', Customer: 'ui-status--done', Lost: 'ui-status--stopped' }, now = D.iso(D.today()), results = $('#results');
+  const COLS = [['name', 'Company', ''], ['status', 'Status', ''], ['', 'Tags', ''], ['value', 'Yearly value', 'is-num'], ['call', 'Next call', 'is-mid']];
+  const tagText = (c) => { const w = c.tags.filter((t) => S[t] === 'want'), all = [...w, ...c.tags.filter((t) => S[t] !== 'want')]; return all.length ? all.slice(0, Math.max(3, w.length)).map((t) => S[t] === 'want' ? `<b>${t}</b>` : t).join(', ') + (all.length > Math.max(3, w.length) ? ` +${all.length - Math.max(3, w.length)}` : '') : '<span class="none-yet">No tags</span>'; };
+  const row = (b) => `<tr><th scope="row" data-m="title"><span class="ui-truncate" title="${esc(b.name)}">${esc(b.name)}</span></th><td data-m="meta-end"><span class="ui-status ${MARK[b.status]}">${b.status}</span></td><td class="tg" data-m="meta">${tagText(b)}</td><td class="is-num" data-m="end">£${whole(b.value)}</td><td class="is-mid">${b.call ? `${D.text(D.fromIso(b.call), false)}${b.call < now ? ' <span class="late">overdue</span>' : ''}` : '<span class="none-yet">No call</span>'}</td></tr>`;
+  results.innerHTML = `<div class="count"><h2 id="count" tabindex="-1"></h2></div><div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow list"><caption class="ui-sr">Companies</caption><thead><tr></tr></thead><tbody></tbody></table></div><div class="more" id="more"></div><div class="ui-empty none" id="none" hidden></div>`;
+  const drawHead = () => { $('thead tr', results).innerHTML = COLS.map(([k, n, c]) => k ? `<th scope="col" class="${c}" aria-sort="${order[0] === k ? (order[1] > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${n}${icon('arrow-down')}</button></th>` : `<th scope="col">${n}</th>`).join(''); };
+  function drawList() {
+    const [k, dir] = order, key = k === 'call' ? (b) => b.call || (dir > 0 ? '9' : '0') : (b) => b[k]; list = found().sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || a.no - b.no; }); const n = list.length;
+    $('#count').innerHTML = `${many(n)}${n && n < COMPANIES.length ? ` <span>of ${whole(COMPANIES.length)}</span>` : ''}`; $('tbody', results).innerHTML = list.slice(0, shown).map(row).join(''); $('#wrap').hidden = !n; $('#none').hidden = !!n;
+    $('#more').hidden = n <= shown; $('#more').innerHTML = `<span>${Math.min(shown, n)} of ${whole(n)}</span><button class="ui-btn">Show 40 more</button>`; $('#more button').onclick = () => { shown += 40; drawList(); };
+    if (n) return; const help = Object.keys(S).map((t) => [t, found(without(t)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $('#none').innerHTML = `${icon('filter')}<h3>No company fits these tags</h3><p>${help.length ? 'Set one back and you will see:' : 'No single tag is to blame. Start again with all of them off.'}</p><div class="ui-empty__actions">${help.map(([t, m]) => `<button class="ui-btn" data-back="${t}"><span>${S[t] === 'want' ? 'Do not need' : 'Allow'} ${t}</span><span class="ui-num">${many(m)}</span></button>`).join('')}<button class="ui-btn ui-btn--ghost" data-back="">Clear all</button></div>`; }
+  results.addEventListener('click', (e) => { const s = e.target.closest('[data-sort]'), b = e.target.closest('[data-back]'); if (s) { const k = s.dataset.sort; order = [k, order[0] === k ? -order[1] : 1]; drawHead(); drawList(); $(`[data-sort="${k}"]`).focus(); } if (b) { b.dataset.back ? set(b.dataset.back, '') : clear(); $('#count').focus({ focusVisible: false }); } });
+
+  /* ================================================================ this option */
+  $('#tags').innerHTML = ORDER.map((t) => `<li data-t="${t}"><button class="b want" data-k="want" aria-label="Want ${t}">${`<i>${icon('check', 'sm')}</i>`}</button><button class="b out" data-k="out" aria-label="Leave out ${t}"><i>${icon('minus', 'sm')}</i></button><button class="nm" data-k="next"><span>${t}</span><span class="ui-sr"></span><span class="n ui-num"></span></button></li>`).join('');
+  function set(t, k) { if (k) S[t] = k; else delete S[t]; apply(); } const clear = () => { S = {}; any = false; apply(); };
+  const token = (t, k) => `<span class="ui-token" data-on="${t}"><span class="t">${t}</span><button type="button" aria-label="${k === 'want' ? 'No longer want' : 'No longer leave out'} ${t}">${icon('x', 'sm')}</button></span>`;
+  function apply(quiet) {
+    shown = 40; const w = of('want'), o = of('out'), n = w.length + o.length; if (w.length < 2) any = false;
+    for (const li of $$('#tags li')) { const t = li.dataset.t, k = S[t] || '', c = count(t), zero = !c && !k; li.className = `${k && `is-${k}`}${zero ? ' is-zero' : ''}`; for (const b of $$('.b', li)) { b.setAttribute('aria-pressed', String(b.dataset.k === k)); b.disabled = zero; } $('.nm', li).disabled = zero; $('.nm .ui-sr', li).textContent = k === 'want' ? ', wanted' : k === 'out' ? ', left out' : ''; $('.nm .n', li).textContent = whole(c); }
+    $$('.on [data-on]').forEach((x) => x.remove()); $('#w').insertAdjacentHTML('beforeend', w.map((t) => token(t, 'want')).join('')); $('#x').insertAdjacentHTML('beforeend', o.map((t) => token(t, 'out')).join('')); $('#w').hidden = !w.length; $('#x').hidden = !o.length; $('#m-w').hidden = w.length < 2; $('#m').value = any ? 'any' : 'all'; $('#clear').hidden = !n; $('#hint').hidden = !!n;
+    history.replaceState(null, '', hash() ? `#${hash()}` : location.pathname + location.search); drawList(); $('#open span').textContent = n ? `Tags: ${n} on` : 'Tags'; $('#see').textContent = list.length ? `Show ${many(list.length)}` : 'No company fits'; $('#clear-2').disabled = !n;
+    clearTimeout(sayTimer); if (!quiet) sayTimer = setTimeout(() => ui.say(many(list.length)), 500); }
+  $('#tags').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const t = b.closest('li').dataset.t, k = b.dataset.k; set(t, k === 'next' ? { want: 'out', out: '' }[S[t]] ?? 'want' : S[t] === k ? '' : k); };
+  $('#on').onclick = (e) => { const x = e.target.closest('[data-on] button'); if (!x) return; const all = $$('.on [data-on]'), i = all.indexOf(x.parentElement); set(x.parentElement.dataset.on, ''); const l = $$('.on [data-on] button'); (l[i] || l[i - 1] || $('#count')).focus({ focusVisible: false }); };
+  $('#m').onchange = (e) => { any = e.target.value === 'any'; apply(); }; $('#clear').onclick = () => { clear(); $('#count').focus({ focusVisible: false }); }; $('#clear-2').onclick = clear;
+  /* The search line: letters shorten the list, Enter wants the first tag, "-" in front leaves it out. */
+  const find = $('#find'), words = () => find.value.trim().replace(/^[-−–]\s*/, ''), minus = () => /^\s*[-−–]/.test(find.value);
+  const narrow = () => { let n = 0, first = ''; const host = $('#inside'); if (host.contains(find)) host.style.minHeight = words() ? `${Math.max(host.offsetHeight, parseFloat(host.style.minHeight) || 0)}px` : ''; for (const li of $$('#tags li')) { li.hidden = !ui.matches(li.dataset.t, words()); n += !li.hidden; if (!li.hidden && !first && !li.classList.contains('is-zero')) first = li.dataset.t; } $('#nothing').hidden = !words(); $('#nothing').textContent = !n ? `No tag called “${words()}”` : first ? `Enter ${minus() ? 'leaves out' : 'wants'} ${first}` : 'No company on the list has it'; };
+  find.oninput = narrow; find.onkeydown = (e) => { if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); ui.write(find, ''); narrow(); } if (e.key !== 'Enter' || !words()) return; $('#inside').style.minHeight = ''; e.preventDefault(); const li = $$('#tags li').find((x) => !x.hidden && !x.classList.contains('is-zero')); if (!li) return; const k = minus() ? 'out' : 'want'; set(li.dataset.t, k); ui.say(`${li.dataset.t}, ${k === 'want' ? 'wanted' : 'left out'}`); ui.write(find, ''); narrow(); };
+  const panel = $('#panel'), room = matchMedia('(min-width: 861px)'), settle = () => { if (room.matches) { ui.close('sheet'); $('#split').prepend(panel); } else $('#inside').append(panel); }; room.addEventListener('change', settle); settle();
+  addEventListener('hashchange', () => { read(location.hash); apply(true); });
+  const PRESET = { both: 'want=Key account&without=Do not call,Pays late', none: '', 'only-left-out': 'without=Went to a competitor,Do not call', 'any-of': 'want=Key account,Several offices,Reseller&without=Pays late&match=any', 'no-match': 'want=Beta tester,Charity rate,Reseller&without=Newsletter' };
+  document.addEventListener('ui:state', () => { read(location.hash || (PRESET[ui.state] ?? PRESET.both)); drawHead(); apply(true); });
+})();
+</script>
+</body>
+</html>

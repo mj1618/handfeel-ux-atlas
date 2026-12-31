@@ -3,7 +3,7 @@
 
 All your adverts with views, saves and questions, and one next step for each.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces where people sell several things at once and forget about them.
@@ -83,3 +83,4 @@ The figures stand below the name, the step is a button as wide as the screen. Pa
 - [Pay to promote a listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/pay-to-be-seen-more.md): Choose days and budget, see how many more people to expect, and later what it really brought.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
 - [Sell an item form](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- Alternative to [Relist automatically when an advert ends](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/put-up-again-by-itself.md): One switch puts an unsold advert up again, with every date, price and charge shown beforehand.

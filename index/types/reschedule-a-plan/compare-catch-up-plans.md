@@ -3,7 +3,7 @@
 
 Two or three ways out of a delay side by side, each with its date, its cost and what you give up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A delay that threatens a promised date, decided by a lead or a client.
@@ -79,3 +79,4 @@ Cards stand below each other, each about a quarter of the screen. The button sta
 - [Move linked tasks only](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/only-linked-tasks.md): Move one bar; the tasks that wait for it follow, spare days are used up, the rest stays.
 - [Cost and date side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/cost-and-date-side-by-side.md) in Work and change requests: Price and date without the change on the left, with it on the right. Then agree or decline.
 - [Swap for planned work](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/swap-for-planned-work.md) in Work and change requests: The date stays. Tick planned work that can wait until the new wish fits in.
+- Alternative to [Try it on a copy of the plan (what-if)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reschedule-a-plan/try-on-a-copy.md): Change a private copy as you like, see what differs from the real plan, then take it over or throw it away.

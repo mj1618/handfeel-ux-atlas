@@ -3,7 +3,7 @@
 
 The day drawn on a clock face: blocks where they fall, the hand at now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A widget, watch or wall display, and people who feel time better on a clock than on a list.

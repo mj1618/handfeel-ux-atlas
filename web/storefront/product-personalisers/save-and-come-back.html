@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save a design and come back to it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+main { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .side { display: grid; gap: 22px; } .side > * { min-width: 0; }
+.stage { display: grid; place-items: center; padding: 20px; border-radius: var(--r-lg); background: oklch(.955 .006 85); } .stage > svg { display: block; width: min(100%, 460px); height: auto; } .price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; } .pk { position: relative; display: grid; align-content: center; justify-items: center; min-width: 64px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .pk input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pk:hover { background: var(--wash-1); } .pk:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .pk:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pk.ink { min-width: 44px; padding: 6px 12px 6px 10px; display: flex; gap: 8px; align-items: center; } .ink i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-field); }
+legend { margin-bottom: 8px; } .added { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .stage > svg { width: min(100%, 250px); } .stage { padding: 12px; } } @media (max-width: 640px) { .buy { width: 100%; } }
+/* This option */
+.side { gap: 20px; } .saved { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .saved > * { min-width: 0; } .code { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; } .code b { font: 600 34px/40px var(--font-mono); letter-spacing: .06em; }
+.lk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .hd3 { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.my { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 24px 20px; } .my li { display: grid; gap: 8px; align-content: start; } .my .th { display: grid; place-items: center; padding: 12px; border: 0; border-radius: var(--r-lg); background: oklch(.955 .006 85); cursor: pointer; } .my .th svg { width: 70%; height: auto; } .my .th:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 20px; } .openf { display: grid; grid-template-columns: minmax(0, 220px) auto; gap: 8px; justify-content: start; margin-bottom: 28px; } .openf .ui-error, .openf .ui-label { grid-column: 1 / -1; }
+.pk:has(:disabled) { cursor: default; color: var(--text-muted); text-decoration: line-through; background: none; }
+@media (max-width: 640px) { .stage > svg { width: min(100%, 190px); } }
+</style>
+</head>
+<body>
+<main><div id="edit"><div class="top"><button class="ui-btn ui-btn--ghost" type="button" id="tomy" style="margin-left:-12px"><i data-ui-icon="folder sm"></i>My designs <span class="ui-count" id="cnt"></span></button></div><div class="two">
+  <div class="stage" id="stage"></div>
+  <form class="side" id="f" novalidate>
+    <div class="t"><h1 class="big" tabindex="-1">Tote bag with your name</h1><p class="price" id="price"></p></div>
+    <div id="news" role="status"></div>
+    <div class="ui-field"><label class="ui-label" for="txt">Your text</label><input class="ui-input" id="txt" maxlength="14" autocomplete="off" spellcheck="false"></div>
+    <fieldset><legend class="ui-label">Letters</legend><div class="pickers" id="fonts"></div></fieldset>
+    <fieldset><legend class="ui-label">Print colour</legend><div class="pickers" id="inks"></div></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to cart</button><button class="ui-btn ui-btn--lg" type="button" id="save"><i data-ui-icon="bookmark sm"></i><span>Save for later</span></button></div>
+    <section class="saved" id="saved" hidden aria-labelledby="sh"></section>
+  </form>
+</div></div>
+<div id="my" hidden><div class="top"><h1 class="big" tabindex="-1" id="myh">My designs</h1><button class="ui-btn" type="button" id="new">New design</button></div>
+  <form class="openf" id="of" novalidate><label class="ui-label" for="cd">Open a design by its code</label><input class="ui-input" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P 4M2" aria-describedby="cd-e"><button class="ui-btn ui-btn--lg">Open</button><p class="ui-error" id="cd-e" hidden></p></form>
+  <ul class="my" id="list"></ul></div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, money = n => '$' + (n % 1 ? n.toFixed(2) : n);
+const INK = { black: ['Black', 'oklch(.24 .01 60)'], blue: ['Blue', 'oklch(.42 .11 255)'], red: ['Red', 'oklch(.5 .17 28)'], green: ['Green', 'oklch(.42 .08 155)'] };
+const FONT = { serif: ['Classic', '600 1px Georgia, "Times New Roman", serif'], sans: ['Plain', '700 1px "Helvetica Neue", Arial, sans-serif'], script: ['Handwritten', '500 1px "Snell Roundhand", "Segoe Script", "Comic Sans MS", cursive'], mono: ['Typewriter', '600 1px "Courier New", Courier, monospace'] };
+const fontCss = (k, size) => FONT[k][1].replace('1px', size + 'px');
+// The bag, drawn. The print area is 180 by 160 units, 26 by 23 cm on the real one.
+const bag = (art = '', o = {}) => `<svg viewBox="0 ${o.long ? -70 : 0} 400 ${o.long ? 530 : 460}" role="img" aria-label="${esc(o.label || 'Canvas tote bag')}"><g fill="none" stroke-linecap="round"><path d="M138 190C132 ${o.long ? '-90 268 -90' : '10 268 10'} 262 190" stroke="oklch(.74 .035 80)" stroke-width="17"/><path d="M130 200C124 ${o.long ? '-70 276 -70' : '34 276 34'} 270 200" stroke="oklch(.86 .035 83)" stroke-width="17"/></g><path d="M66 150H334L350 428Q351 442 336 442H64Q49 442 50 428Z" fill="oklch(.925 .03 85)" stroke="oklch(.76 .04 80)" stroke-width="1.5"/><path d="M65 168H335" stroke="oklch(.76 .04 80)" stroke-dasharray="5 4"/><g fill="oklch(.86 .035 83)"><path d="M121 150h17v54h-17zM262 150h17v54h-17z"/></g>${o.zip ? '<path d="M70 158H330" stroke="oklch(.45 .02 80)" stroke-width="6" stroke-dasharray="3 2"/><rect x="318" y="155" width="8" height="24" rx="3" fill="oklch(.6 .03 80)"/>' : ''}${art}${o.pocket ? '<g><path d="M126 330H274V424H126z" fill="oklch(.9 .035 83)" stroke="oklch(.7 .04 80)" stroke-dasharray="5 4"/><path d="M126 342H274" stroke="oklch(.7 .04 80)"/></g>' : ''}</svg>`;
+// Makes text as large as the space allows, never larger than max
+function fit(el, w, max) { el.style.fontSize = max + 'px'; const b = el.getComputedTextLength(); if (b > w) el.style.fontSize = max * w / b + 'px'; }
+const picks = (name, map, on, draw, cls = '', off = []) => Object.entries(map).map(([k, v]) => `<label class="pk ${cls}"><input type="radio" name="${name}" value="${k}"${k === on ? ' checked' : ''}${off.includes(k) ? ' disabled' : ''}>${draw(k, v)}</label>`).join('');
+/* Codes leave out letters and digits that sound or look alike when read aloud: 0 O 1 I L 5 S 8 B */
+const ABC = '234679ACDEFGHJKMNPRTWXYZ', PRICE = 46, GONE = ['green'];
+let made = 0; const newCode = () => { const n = [719, 5023, 88211][made++ % 3] * 7919; return Array.from({ length: 6 }, (_, i) => ABC[Math.floor(n / 24 ** i) % 24]).join(''); }, nice = c => c.slice(0, 3) + ' ' + c.slice(3);
+const D = { K7P4M2: { text: 'Matilda', font: 'serif', ink: 'blue', price: 46, on: 'today' }, W3H9TA: { text: 'Theodore', font: 'mono', ink: 'green', price: 44, on: '2 November' }, F6R2XD: { text: 'Imogen', font: 'script', ink: 'red', price: 46, on: '19 December' } };
+let cur = { text: 'Matilda', font: 'serif', ink: 'blue' }, code = '', back = '', swapped = '';
+const same = () => code && ['text', 'font', 'ink'].every(k => D[code][k] === cur[k]);
+const art = (d, id = '') => bag(`<text ${id ? `id="${id}"` : ''} x="200" y="300" text-anchor="middle" dominant-baseline="central" style='font:${fontCss(d.font, 60)};fill:${INK[d.ink][1]}'>${esc(d.text)}</text>`, { label: `Tote bag printed with ${d.text || 'nothing'}` });
+const fits = root => root.querySelectorAll('svg text').forEach(t => fit(t, 178, 64));
+function draw(fields) {
+  if (fields) { $('txt').value = cur.text; $('fonts').innerHTML = picks('font', FONT, cur.font, (k, v) => `<span style='font:${fontCss(k, 16)};line-height:22px'>${v[0]}</span>`); $('inks').innerHTML = picks('ink', INK, cur.ink, (k, v) => `<i style="background:${v[1]}"></i><span>${v[0]}</span>`, 'ink', GONE); }
+  $('stage').innerHTML = art(cur); fits($('stage')); $('price').textContent = money(PRICE); $('cnt').textContent = Object.keys(D).length;
+  const s = same(); $('save').hidden = s; $('save').lastElementChild.textContent = code ? 'Save changes' : 'Save for later'; $('saved').hidden = !s; if (s && $('saved').dataset.c !== code) panel(); if (!s) $('saved').dataset.c = '';
+  $('news').innerHTML = !back ? '' : `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Two things changed since ${back}</p><p>Green is no longer printed, so we show blue. The price went from ${money(D[code].price)} to ${money(PRICE)}.</p></div></div>`;
+}
+function panel() { $('saved').dataset.c = code; const url = `halden.example/d/${code}`; $('saved').innerHTML = `<div class="hd3"><div class="t"><h2 class="h" id="sh" tabindex="-1">Saved for later</h2><p class="q">It is in My designs, for one year after you last opened it.</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="mm" aria-label="More for this design">${ui.icon('more')}</button></div><div class="ui-field"><label class="ui-label" for="url">Link, for you or a friend</label><div class="lk"><input class="ui-input" id="url" readonly value="${url}"><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="https://${url}">Copy</button></div></div><div class="code"><span>Code to read out in the shop<br><span class="q">Staff type it in and see this bag</span></span><b aria-label="${[...code].join(' ')}">${nice(code)}</b></div><div class="ui-menu" id="mm" popover><button class="ui-menu__item" type="button" id="asnew">${ui.icon('copy')}<span>Make a copy to change</span></button><button class="ui-menu__item ui-menu__item--danger" type="button" id="del">${ui.icon('trash')}<span>Delete this design</span></button></div>`;
+  $('asnew').onclick = () => { ui.hide($('mm')); code = ''; back = ''; draw(); $('txt').focus(); ui.toast('A copy. The saved one stays as it is'); }; $('del').onclick = () => { ui.hide($('mm')); const c = code, d = D[c]; delete D[c]; code = ''; draw(); $('save').focus(); ui.toast('Design deleted. Its link and code stop working', { action: 'Undo', onAction() { D[c] = d; code = c; draw(); } }); }; }
+$('save').onclick = () => { if (!cur.text.trim()) { $('txt').focus(); return ui.toast('Type the text first'); } const upd = !!code; if (!code) code = newCode(); D[code] = { ...cur, price: PRICE, on: 'today' }; back = ''; draw(); $('sh').focus({ preventScroll: true }); $('saved').scrollIntoView({ block: 'nearest' }); ui.settle($('saved')); ui.say(upd ? 'Changes saved. Link and code stay the same' : `Saved. Code ${[...code].join(' ')}`); if (upd) ui.toast('Changes saved. Link and code stay the same'); };
+$('txt').oninput = e => { cur.text = e.target.value; draw(); }; $('f').addEventListener('change', e => { if (['font', 'ink'].includes(e.target.name)) { cur[e.target.name] = e.target.value; draw(); } });
+$('f').onsubmit = e => { e.preventDefault(); if (!cur.text.trim()) return $('txt').focus(); ui.toast(`In your cart: “${cur.text.trim()}”, ${money(PRICE)}`, { kind: 'good' }); };
+function openOne(c) { code = c; const d = D[c]; cur = { text: d.text, font: d.font, ink: d.ink }; back = ''; if (GONE.includes(d.ink)) { cur.ink = 'blue'; back = d.on; } page('edit'); draw(true); $('f').querySelector('h1').focus(); }
+function page(p) { $('edit').hidden = p !== 'edit'; $('my').hidden = p !== 'my'; if (p === 'my') { $('list').innerHTML = Object.entries(D).map(([c, d]) => { const ch = GONE.includes(d.ink); return `<li><button class="th" type="button" data-c="${c}" aria-label="Open ${esc(d.text)}">${art(d)}</button><div><b>${esc(d.text)}</b><p class="q">Saved ${d.on}. Code ${nice(c)}</p><p class="ui-small">${ch ? `<span class="ui-badge ui-badge--warn">Changed</span> Green is no longer printed` : money(PRICE)}</p></div></li>`; }).join(''); fits($('list')); $('cd').value = ''; bad(''); } scrollTo(0, 0); }
+const bad = t => { $('cd-e').hidden = !t; $('cd-e').textContent = t; $('cd').setAttribute('aria-invalid', !!t); };
+$('tomy').onclick = () => { page('my'); $('myh').focus(); }; $('new').onclick = () => { code = ''; back = ''; cur = { text: '', font: 'serif', ink: 'blue' }; page('edit'); draw(true); $('txt').focus(); }; $('list').onclick = e => { const b = e.target.closest('[data-c]'); if (b) openOne(b.dataset.c); };
+const look = t => { const c = t.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (D[c]) return openOne(c); bad(c.length !== 6 ? 'A code has 6 letters and digits' : `No design with ${nice(c)}. Codes never contain O, I, L, S, B or 0, 1, 5, 8`); $('cd').focus(); };
+$('of').onsubmit = e => { e.preventDefault(); look($('cd').value); }; $('cd').oninput = () => bad('');
+const S = ui.state; if (S === 'not-saved') delete D.K7P4M2; else code = 'K7P4M2'; if (S === 'changed') cur.ink = 'red'; if (S === 'coming-back') openOne('W3H9TA'); else if (S === 'my-designs' || S === 'wrong-code') { draw(true); page('my'); if (S === 'wrong-code') { $('cd').value = 'K7P 4N2'; bad('No design with K7P 4N2. Codes never contain O, I, L, S, B or 0, 1, 5, 8'); } } else draw(true);
+</script>
+</body>
+</html>

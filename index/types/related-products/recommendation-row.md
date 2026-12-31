@@ -3,7 +3,7 @@
 
 A row of product cards under the page, with a heading that says why they are there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way.

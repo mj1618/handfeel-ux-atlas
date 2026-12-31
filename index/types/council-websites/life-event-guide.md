@@ -3,7 +3,7 @@
 
 Say what happened and when. You get the steps in order, each with its last day.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving, birth, death, losing a job: many offices, one person
@@ -75,4 +75,5 @@ Events scroll sideways, the last day stands under the name of the step.
 - [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Funeral home website, what to do first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/when-somebody-has-died.md) in Small business website pages: A number answered day and night, three first steps by where they died, plain costs and notices.
 - Alternative to [Recovery help by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/recovery-help-by-topic.md) in Emergency and public works pages: After the emergency: eight needs, and for each the help there is, for whom and until when.

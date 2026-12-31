@@ -3,7 +3,7 @@
 
 Choose days and budget, see how many more people to expect, and later what it really brought.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces with enough visitors that a paid place makes a real difference.
@@ -83,3 +83,4 @@ The packs stand below each other with the price at the right. The advert and the
 - [My adverts and how they do](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/my-adverts.md): All your adverts with views, saves and questions, and one next step for each.
 - [Sponsored item in a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sponsored-item-in-a-feed.md) in Advert slots and sponsored items: A paid item in the same row as the others, with Sponsored before its title.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- Alternative to [Relist automatically when an advert ends](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/put-up-again-by-itself.md): One switch puts an unsold advert up again, with every date, price and charge shown beforehand.

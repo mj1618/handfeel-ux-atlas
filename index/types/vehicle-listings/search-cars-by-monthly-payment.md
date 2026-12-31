@@ -3,7 +3,7 @@
 
 Say what you can pay a month. You see the cars that fit, each with its own monthly amount.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dealers with finance, buyers who borrow, family cars and first cars.

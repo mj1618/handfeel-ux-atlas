@@ -3,7 +3,7 @@
 
 Pictures for pizza, burgers and noodles on top, then the places that are open now.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Delivery apps and city marketplaces with 20 places or more, for people who are hungry and undecided.

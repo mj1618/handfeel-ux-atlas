@@ -3,7 +3,7 @@
  "name": "Profile and account security",
  "section": "settings",
  "job": "Let someone keep their own details, look and sign-in right and safe.",
- "summary": "Edit yourself, change your email, manage sign-in and devices, find a lost one, choose a look, or delete the account.",
+ "summary": "Edit yourself, an account panel over any page, sign-in and devices, find a lost one, choose a look, or delete it.",
  "usefulness": 75,
  "aka": [
   "account page",
@@ -25,7 +25,15 @@
   "lost mode",
   "device locator",
   "remote wipe",
-  "remote lock"
+  "remote lock",
+  "embedded account panel",
+  "account panel",
+  "account component",
+  "user button",
+  "account modal",
+  "manage account window",
+  "embeddable account management",
+  "hosted settings"
  ],
  "tags": [
   "avatar upload",
@@ -78,6 +86,11 @@
    "if": "Your app runs on phones, tablets or trackers that people lose",
    "use": "find-a-lost-device",
    "because": "It shows where the thing is, and lets it ring, lock and ask for a call before anything is wiped."
+  },
+  {
+   "if": "People change one thing and want to go on, or several products share one account",
+   "use": "account-panel-over-the-page",
+   "because": "It opens over the work, and one ready part serves every product."
   }
  ],
  "compare": {
@@ -145,6 +158,14 @@
     "Password if not used recently",
     "Unlock it; wiping is final",
     "Map above, actions below"
+   ],
+   "account-panel-over-the-page": [
+    "Profile, sign-in, team and billing",
+    "In a panel over your work",
+    "On Save, per row",
+    "Code for email, password for password",
+    "Undo after saving",
+    "Fills the screen, list first"
    ]
   }
  },
@@ -157,7 +178,8 @@
   "More themes, high contrast, or a colour of your own",
   "A map or a flag beside a device",
   "A small score such as “2 of 3 done” on top of security",
-  "Backup codes with download or print beside Copy"
+  "Backup codes with download or print beside Copy",
+  "The panel from the side instead of the middle"
  ],
  "pitfalls": [
   "The sign-in email changes at once. A typing mistake locks the person out, and a thief can take the account. Keep the old address until the new one is confirmed, and tell the old one.",
@@ -174,7 +196,8 @@
   "A wrong language cannot be undone by somebody who cannot read it. Write Undo in the old language and keep it in view.",
   "The delete page only says “this cannot be undone”. List what goes and what stays, and offer a copy first.",
   "Visibility settings on another page than the field. Put “who can see your phone” beside the phone.",
-  "Offering to wipe a lost device first. After that it can no longer be found: put ring and lock before it, and say so in the question."
+  "Offering to wipe a lost device first. After that it can no longer be found: put ring and lock before it, and say so in the question.",
+  "An account panel that closes with a half-typed field, or that loses what was typed on the page behind it."
  ],
  "usedIn": [
   "settings-pages/menu-and-page",
@@ -191,7 +214,9 @@
   "saving-changes",
   "confirmations",
   "public-profile-pages",
-  "maps"
+  "maps",
+  "switchers",
+  "team-members"
  ],
  "sources": [
   {
@@ -311,6 +336,30 @@
    "url": "https://support.apple.com/en-us/101593",
    "publisher": "Apple",
    "howUsed": "Lost Mode locks with the passcode, stops payment cards and shows a message and number; erasing is the last step and waits until the device is online.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "UserButton component",
+   "url": "https://clerk.com/docs/nextjs/reference/components/user/user-button",
+   "publisher": "Clerk",
+   "howUsed": "Menu from the picture that opens the account as a window over the page, or as a page of its own.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Supported Connect embedded components",
+   "url": "https://docs.stripe.com/connect/supported-embedded-components",
+   "publisher": "Stripe",
+   "howUsed": "Ready account and payment parts placed inside other products, with that product’s look.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "User Profile Widget",
+   "url": "https://workos.com/docs/widgets/user-profile",
+   "publisher": "WorkOS",
+   "howUsed": "Profile part to place in a product: name, picture, email with a code.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -436,6 +485,10 @@
     },
     {
      "ref": "setup-checklists/profile-completeness",
+     "as": "alternative"
+    },
+    {
+     "ref": "profile-security/account-panel-over-the-page",
      "as": "alternative"
     }
    ],
@@ -1132,6 +1185,10 @@
     {
      "ref": "storage-and-backups/delete-workspace-data",
      "as": "alternative"
+    },
+    {
+     "ref": "account-changes/account-of-someone-who-died",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -1142,6 +1199,133 @@
     566
    ],
    "previewPhone": "web/settings/profile-security/previews/leaving-phone.jpg"
+  },
+  {
+   "id": "account-panel-over-the-page",
+   "name": "Account panel over any page",
+   "usefulness": 46,
+   "idea": "Press your picture: profile, sign-in, team and billing open in a panel over the page you are on.",
+   "bestFor": "Products with a small account area, and companies whose products share one sign-in.",
+   "avoidWhen": "There are more than about six parts, or long tables. Give those a settings area.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody leaves their work to change a phone number",
+     "Built once, used in every product",
+     "The look follows the product with a few values"
+    ],
+    "costs": [
+     "Little room for long lists",
+     "Links need a page as well"
+    ]
+   },
+   "seenIn": [
+    "Clerk (user button and profile)",
+    "WorkOS (widgets)",
+    "Stripe (embedded components)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Your picture at the top right of every page",
+     "Small menu from it: name and email, Manage account, the company with its number of people, Sign out",
+     "Panel, 880 by 540 px, over the darkened page: parts on the left (Profile, Sign-in, Team, Billing), the open part on the right with its title and a cross",
+     "Each detail is a row with its own button and is edited in place",
+     "At the foot of the parts: “Open as a page”"
+    ],
+    "flow": [
+     "Press the picture, then “Manage account”, or the company to land on Team",
+     "Choose a part; the panel keeps its size",
+     "Press Edit, change, Save. The row closes, Undo stands in a message",
+     "Close with the cross, Escape or a press beside the panel",
+     "The page behind is exactly as it was, typed words included"
+    ],
+    "behaviour": [
+     "The panel opens on Profile; the company line opens it on Team",
+     "One row is open at a time",
+     "Escape closes an open row first, then the panel",
+     "Saving never closes the panel",
+     "Without the right, Billing stays in the list and says who to ask",
+     "“Open as a page” shows the same part with its own address, for links in emails",
+     "The product gives four values: main colour, text on it, roundness, typeface. All else is the same everywhere"
+    ],
+    "states": [
+     "default: the panel on Profile",
+     "menu: the small menu",
+     "page-behind: nothing open",
+     "edit: the name is being changed",
+     "signin, team, billing: the other parts",
+     "member: billing without the right to see it",
+     "another-product: the same panel in another look",
+     "as-a-page: without the page behind"
+    ],
+    "keyboard": [
+     "Enter on the picture: menu, arrow keys inside",
+     "Tab: from the title through the open part and back to the list of parts",
+     "Escape: row, then panel; the focus goes back to the picture"
+    ],
+    "phone": "The panel fills the screen. First a list of the four parts, then one part with an arrow back. The cross stays at the top right.",
+    "a11y": [
+     "A dialog with the name “Account”; the focus stays inside",
+     "The open part is marked with aria-current",
+     "The picture has a name: “Olivia Bennett, account”"
+    ],
+    "copy": [
+     "“Manage account”, not “User settings”",
+     "Say who can help: “Only owners see billing. Ask David Chen or Grace Kim.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The whole screen: a list of parts, then one part"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "A sheet in the middle, as on a desktop"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "An account window that several apps of one maker share"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Name and picture only; the rest by a code on the phone"
+    }
+   ],
+   "alternatives": [
+    "account-details",
+    "settings-pages/in-a-window",
+    "switchers/your-menu"
+   ],
+   "states": [
+    "default",
+    "menu",
+    "page-behind",
+    "edit",
+    "signin",
+    "team",
+    "billing",
+    "member",
+    "another-product",
+    "as-a-page"
+   ],
+   "height": 660,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "origin": "sourced",
+   "linkedFrom": [],
+   "path": "web/settings/profile-security/account-panel-over-the-page.html",
+   "preview": "web/settings/profile-security/previews/account-panel-over-the-page.jpg",
+   "previewSize": [
+    1200,
+    660
+   ],
+   "previewPhone": "web/settings/profile-security/previews/account-panel-over-the-page-phone.jpg"
   },
   {
    "id": "find-a-lost-device",

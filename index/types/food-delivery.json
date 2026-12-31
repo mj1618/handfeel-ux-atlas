@@ -3,7 +3,7 @@
  "name": "Food delivery and menu editing",
  "section": "storefront",
  "job": "Choose a place and a dish and see when it comes, or keep the menu behind it right.",
- "summary": "Four food delivery home pages, four restaurant menu editors, and a way to slow or pause orders.",
+ "summary": "Food delivery home pages, leftover bags to pick up, restaurant menu editors, and a way to slow or pause orders.",
  "usefulness": 37,
  "aka": [
   "food delivery home",
@@ -32,7 +32,13 @@
   "kitchen pause",
   "order pacing",
   "snooze restaurant",
-  "extra prep time"
+  "extra prep time",
+  "surprise bag",
+  "leftover food app",
+  "food rescue app",
+  "food waste app",
+  "surprise bag pickup",
+  "unsold food offers"
  ],
  "tags": [
   "restaurant",
@@ -43,7 +49,9 @@
   "ordering",
   "hospitality",
   "busy",
-  "pause"
+  "pause",
+  "leftovers",
+  "pick up"
  ],
  "decide": [
   {
@@ -90,6 +98,11 @@
    "if": "Restaurant: the kitchen cannot keep up tonight",
    "use": "pause-or-slow-orders",
    "because": "More minutes, fewer dishes or a pause, and each ends at its time."
+  },
+  {
+   "if": "Customers: shops sell what is left over, to be picked up before they close",
+   "because": "The pick-up time decides, so the list is sorted by it and says how many are left.",
+   "use": "leftover-bags-by-pick-up-time"
   }
  ],
  "compare": {
@@ -173,6 +186,14 @@
     "Changes that should stay",
     "Very good, one column",
     "Medium: must end by itself"
+   ],
+   "leftover-bags-by-pick-up-time": [
+    "Customers who can walk by",
+    "What can be picked up now",
+    "A cheap meal on the way",
+    "Allergies and fussy eaters",
+    "Made for it, slide at counter",
+    "Medium: stock that ends tonight"
    ]
   }
  },
@@ -198,7 +219,8 @@
   "The same option typed into each dish. One changed price then has to be found 14 times.",
   "Changing a shared group without saying which dishes change.",
   "Hours that leave a gap: the place is open and the menu is empty.",
-  "Working in the live menu by accident. Sold out counts at once; everything else waits for Publish."
+  "Working in the live menu by accident. Sold out counts at once; everything else waits for Publish.",
+  "A leftover bag without its pick-up time in the list. People buy it and cannot come."
  ],
  "usedIn": [
   "restaurant-page-designs"
@@ -211,7 +233,9 @@
   "address-fields",
   "working-hours",
   "point-of-sale",
-  "status-pages"
+  "status-pages",
+  "pickup-dropoff",
+  "map-search-pages"
  ],
  "sources": [
   {
@@ -328,6 +352,14 @@
    "product": "Uber Eats",
    "publisher": "Uber",
    "howUsed": "A shop is paused by itself after orders nobody accepted. Basis for the state paused by itself.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Too Good To Go app: how it works",
+   "url": "https://thekrazycouponlady.com/tips/money/too-good-to-go-app",
+   "publisher": "The Krazy Coupon Lady",
+   "howUsed": "Shops near you with a surprise bag each, found by place and distance, and a pick-up time that belongs to the bag.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -785,7 +817,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "food-delivery/leftover-bags-by-pick-up-time",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/food-delivery/search-dish-or-place.html",
    "preview": "web/storefront/food-delivery/previews/search-dish-or-place.jpg",
    "previewSize": [
@@ -1199,7 +1236,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "food-delivery/leftover-bags-by-pick-up-time",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/food-delivery/offers-first.html",
    "preview": "web/storefront/food-delivery/previews/offers-first.jpg",
    "previewSize": [
@@ -1314,6 +1356,126 @@
     860
    ],
    "previewPhone": "web/storefront/food-delivery/previews/price-per-place-or-channel-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "leftover-bags-by-pick-up-time",
+   "name": "Surprise bags of leftover food, by pick-up time",
+   "usefulness": 26,
+   "idea": "Choose when you can come, reserve a bag of leftovers, and slide at the counter when you have it.",
+   "bestFor": "Bakeries, cafes, sushi bars and supermarkets with food left at closing time, and people who pass by.",
+   "avoidWhen": "People need to know what they get, or the food has to be delivered. Then use offers with a fixed dish.",
+   "tradeoffs": {
+    "gains": [
+     "Food is sold that would be thrown away",
+     "One tap to decide: time, place, price",
+     "The slide shows both sides that the bag is gone"
+    ],
+    "costs": [
+     "Nobody knows what is in it, so allergies need a word at the counter",
+     "Few bags and short times: many people find nothing"
+    ]
+   },
+   "seenIn": [
+    "Too Good To Go: surprise bags from shops near you, each with its pick-up time"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title and one line that says what a surprise bag is",
+     "Times as buttons with the number of bags: Any time, Now, 8 to 9 pm, After 9 pm, Tomorrow",
+     "List in groups by pick-up time. Row: a paper bag with the kind of food looking out, shop, pick-up time, kind and distance; at the right price, worth, how many are left",
+     "Map beside it, where each pin shows the time and not the price",
+     "Bag: picture, price, pick-up time, address with minutes on foot, what is often in it, the allergy line, number of bags, \"Reserve 1 bag, $8.00\"",
+     "Ticket: pick-up time, address, code, bags, the slide, the way there, Cancel"
+    ],
+    "flow": [
+     "Choose when you can come",
+     "Press a bag and read time, place and what is often in it",
+     "Choose one to three bags and reserve: it is paid now",
+     "The ticket opens. The slide is grey until the pick-up time begins",
+     "At the counter: say the code, take the bag, slide to the end",
+     "The ticket changes to \"Handed over at 6:20 pm\""
+    ],
+    "behaviour": [
+     "Groups follow the clock. Inside a group: what ends first, then what is nearest",
+     "Bags whose time is over leave the list. Bags that are all gone stay grey at the end of their group, so people see that the shop takes part",
+     "Under three left, the number is in the warning colour",
+     "At most three bags per person, or fewer if fewer are left",
+     "The slide counts from 92% of the way. Let go earlier and it goes back. A press on the track does nothing",
+     "It works once and only within the pick-up time",
+     "Cancel is free until two hours before the time begins; the button says until when",
+     "Pointing at a row marks its pin on the map"
+    ],
+    "states": [
+     "Default: all times",
+     "Bag open",
+     "Reserved: too early to slide, can be cancelled",
+     "At the counter: the slide is ready",
+     "Handed over: time, worth, and \"Something was wrong\"",
+     "None left at this time: tell me when there is one, or show any time"
+    ],
+    "keyboard": [
+     "Tab: times, bags, pins",
+     "Enter: opens a bag",
+     "Right arrow on the slide: a fifth of the way each, the fifth one hands it over",
+     "Home on the slide: back to the start",
+     "Escape: closes the bag"
+    ],
+    "phone": "The times are one row that scrolls sideways. List and Map take turns. The bag is a sheet from below, and the slide is as wide as the screen.",
+    "a11y": [
+     "The slide is a slider with a name and a value, and works with arrow keys",
+     "The list is announced when the time changes",
+     "\"All gone\" is said in words, not only by grey"
+    ],
+    "copy": [
+     "\"Now, until 7 pm\", not \"18:00 to 19:00\" while it runs",
+     "\"worth $18\" beside the price, never a struck-through price: nobody sold this bag before",
+     "\"Slide when you have the bag\", so that nobody slides at home"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "This is where it lives: list, ticket and slide on one screen."
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The code and the time, with a tap when the bag is handed over."
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A slip at the till with the codes of tonight, for shops without a tablet."
+    }
+   ],
+   "alternatives": [
+    "offers-first",
+    "pickup-dropoff",
+    "search-dish-or-place"
+   ],
+   "states": [
+    "default",
+    "bag-open",
+    "reserved",
+    "at-the-counter",
+    "handed-over",
+    "none-left"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/food-delivery/leftover-bags-by-pick-up-time.html",
+   "preview": "web/storefront/food-delivery/previews/leftover-bags-by-pick-up-time.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/storefront/food-delivery/previews/leftover-bags-by-pick-up-time-phone.jpg"
   }
  ],
  "linkedFrom": [

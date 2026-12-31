@@ -3,7 +3,7 @@
 
 Type a new price and see what last month's orders would have paid, before anyone else does.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Rate settings let you change a price and test one basket, not see what the change is worth. This runs the new price over real past orders first. Closest: Stripe Radar runs a new fraud rule over past payments, and a WooCommerce tester checks typed baskets. We found no shipping settings that use past orders. It fails with few orders, and when people read it as a forecast: a higher price also changes who orders.

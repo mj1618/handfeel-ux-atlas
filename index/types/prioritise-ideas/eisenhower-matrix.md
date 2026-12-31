@@ -3,7 +3,7 @@
 
 Four boxes that say what to do with a task: do now, plan, hand over or drop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person with too many tasks: a manager, an owner, a planner for the week.

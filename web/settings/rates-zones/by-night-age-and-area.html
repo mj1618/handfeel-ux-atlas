@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City tax by night and age</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, p { margin: 0; text-wrap: pretty; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 24px 48px; align-items: start; } .rules { display: grid; min-width: 0; }
+.rule { display: grid; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); } .rule:first-child { border-top: 1px solid var(--line-press); } .rule h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rule .ui-segment { justify-self: start; }
+.g { width: 100%; border-collapse: collapse; } .g :is(th, td) { padding: 4px 12px 4px 0; text-align: left; font-weight: var(--fw-regular); } .g thead th { color: var(--text-muted); font-size: var(--fs-13); padding-bottom: 6px; } .g .ui-control, .age .ui-control { width: 100%; max-width: 120px; } .g tbody th { width: 40%; } .g .bd { display: flex; align-items: center; gap: 8px; } .g .bd .ui-control { max-width: 96px; }
+.age { list-style: none; margin: 0; padding: 0; } .age li { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 4px 0; } .age .bd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .age .bd .ui-input { width: 60px; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; } .line .ui-stepper { width: 124px; }
+.try { position: sticky; top: 24px; display: grid; gap: 16px; padding: 20px; background: var(--surface-2); border-radius: var(--r-lg); min-width: 0; } .try h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .in { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .in .ui-stepper { width: 100%; } .kid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-column: 1 / -1; } .kid:empty { display: none; } .kid .ui-select { width: 76px; }
+.sum { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .sum li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 8px 0; border-bottom: 1px solid var(--line); } .sum small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sum .free { color: var(--text-muted); } .tot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: var(--fw-strong); } .tot b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+.end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .try { position: static; order: 2; } }
+@media (max-width: 640px) { .g :is(th, td) { padding-right: 8px; } .g .bd { gap: 6px; white-space: nowrap; } .g tbody th { width: 36%; } .age li { grid-template-columns: minmax(0, 1fr) 128px; } .try { margin-inline: -16px; border-radius: 0; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#tax">Taxes</a></li><li aria-current="page">City tax</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>City tax</h1></div><p class="ui-pagehead__lead">Each guest pays for each night. The rate depends on the area, the price of the room and the age.</p></header>
+  <div class="two"><form class="rules" id="f" data-ui-dirty="bar">
+      <section class="rule"><h2>Rate for one adult and one night</h2><span class="ui-segment" role="group" aria-label="How the rate is set" id="mode"><button type="button" aria-pressed="false" data-value="flat">Same amount</button><button type="button" aria-pressed="true" data-value="tier">By room price</button><button type="button" aria-pressed="false" data-value="pct">Percent</button></span><table class="g" id="g"></table></section>
+      <section class="rule"><h2>Children and young people</h2><ul class="age"><li><span class="bd">Under <input class="ui-input ui-input--sm ui-input--num" id="a1" inputmode="numeric" value="12" aria-label="Free under this age, in years"> years</span><span>Free</span></li><li><span class="bd" id="a2l"></span><span class="ui-control"><input class="ui-input ui-input--num" id="half" inputmode="numeric" value="50" aria-label="Percent of the rate for young people"><span class="ui-control__affix">%</span></span></li></ul><p class="ui-error" id="age-e" hidden><i data-ui-icon="alert sm"></i><span>The second age has to be higher than the first</span></p></section>
+      <section class="rule"><h2>Long stays</h2><div class="line"><label class="ui-choice"><input class="ui-check" type="checkbox" id="cap" checked><span>Stop after</span></label><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One night fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="max" type="number" min="1" max="60" value="7" aria-label="Nights with tax"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One night more"><i data-ui-icon="plus sm"></i></button></span><span>nights in a row</span></div></section>
+      <section class="rule"><h2>Never pay</h2><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="biz" checked><span class="ui-choice__text"><span>Business trips</span><span class="ui-small ui-muted">With a letter from the employer</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="dis" checked><span>Guests with a disability, and one person with them</span></label></div></section>
+      <div class="ui-savebar" id="bar" hidden><p>Bookings made before keep their tax</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+    </form>
+    <aside class="try" aria-labelledby="th"><h2 id="th">Try a stay</h2><div class="in"><div class="ui-field"><label class="ui-label" for="area">Area</label><span class="ui-select"><select id="area"></select></span></div><div class="ui-field"><label class="ui-label" for="price">Room, one night</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" value="180"></div></div>
+        <div class="ui-field"><label class="ui-label" for="nights">Nights</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One night fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="nights" type="number" min="1" max="90" value="9"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One night more"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="adults">Adults</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One adult fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="adults" type="number" min="1" max="12" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One adult more"><i data-ui-icon="plus sm"></i></button></div></div>
+        <div class="kid" id="kids"></div><label class="ui-choice" style="grid-column:1/-1"><input class="ui-check" type="checkbox" id="trip"><span>Business trip</span></label></div>
+      <ul class="sum" id="sum"></ul><div class="tot"><span>City tax</span><b id="tot" aria-live="polite"></b></div></aside></div>
+  <p class="end">Invented rates and rules, not those of a real city.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), many = (n, a) => `${n} ${n === 1 ? a : a === 'child' ? 'children' : a + 's'}`, num = (t) => parseFloat(String(t).replace(/[^\d.]/g, ''));
+const AREAS = ['Old town', 'Rest of the city'];
+const START = { mode: 'tier', to: [100, 200], tier: [[2, 1], [3.5, 2], [6, 4]], flat: [3, 2], pct: [5, 3], a1: 12, a2: 18, half: 50, cap: true, max: 7, biz: true, dis: true };
+let R = structuredClone(START), saved = structuredClone(START), kids = [10, 14];
+const cell = (id, v, label, end) => `<span class="ui-control">${end ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input ui-input--num" data-r="${id}" inputmode="decimal" value="${v == null ? '' : end ? v : v.toFixed(2)}" aria-label="${label}" ${v == null ? 'aria-invalid="true"' : ''}>${end ? `<span class="ui-control__affix">${end}</span>` : ''}</span>`;
+function grid() {
+  const head = `<thead><tr><th scope="col">${R.mode === 'tier' ? 'Room for one night' : 'Every room'}</th>${AREAS.map((a) => `<th scope="col">${a}</th>`).join('')}</tr></thead>`;
+  const rows = R.mode === 'tier' ? R.tier.map((r, i) => `<tr><th scope="row">${i < 2 ? `<span class="bd">Up to ${`<span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-r="to-${i}" inputmode="numeric" value="${R.to[i]}" aria-label="Room price up to, step ${i + 1}"></span>`}</span>` : `Over $${R.to[1]}`}</th>${r.map((v, j) => `<td>${cell(`tier-${i}-${j}`, v, `${AREAS[j]}, ${i < 2 ? `up to $${R.to[i]}` : `over $${R.to[1]}`}`)}</td>`).join('')}</tr>`).join('') : `<tr><th scope="row">${R.mode === 'pct' ? 'Of the room price for each person' : 'For each night'}</th>${R[R.mode].map((v, j) => `<td>${cell(`${R.mode}-${j}`, v, AREAS[j], R.mode === 'pct' ? '%' : '')}</td>`).join('')}</tr>`;
+  $('g').innerHTML = `${head}<tbody>${rows}</tbody>`;
+}
+const step = (p) => p <= R.to[0] ? 0 : p <= R.to[1] ? 1 : 2, m = (n) => ui.money(n);
+/* One line for each group of guests, then what was left out and why */
+function sum() {
+  const a = +$('area').value || 0, price = num($('price').value) || 0, n = Math.max(1, +$('nights').value || 1), adults = Math.max(1, +$('adults').value || 1), heads = adults + kids.length, taxed = R.cap ? Math.min(n, R.max) : n, i = step(price);
+  const rate = R.mode === 'tier' ? R.tier[i][a] : R.mode === 'flat' ? R.flat[a] : R.pct[a] == null ? null : Math.round(price / heads * R.pct[a]) / 100, out = [], li = (t, s, v, f) => out.push(`<li ${f ? 'class="free"' : ''}><span>${t}</span><span class="ui-num">${v}</span>${s ? `<small>${s}</small>` : ''}</li>`); let total = 0;
+  if ($('trip').checked && R.biz) { $('sum').innerHTML = ''; li('Business trip', 'Nobody in this booking pays', 'free', 1); $('sum').innerHTML = out.join(''); $('tot').textContent = m(0); return; }
+  if (rate == null) { $('sum').innerHTML = `<li><span style="color:var(--bad)">No rate for ${AREAS[a]}${R.mode === 'tier' ? ` ${i < 2 ? `up to $${R.to[i]}` : `over $${R.to[1]}`}` : ''}</span></li>`; $('tot').textContent = '–'; return; }
+  const why = R.mode === 'tier' ? `Room ${i === 0 ? `up to $${R.to[0]}` : i === 1 ? `over $${R.to[0]}, up to $${R.to[1]}` : `over $${R.to[1]}`}` : R.mode === 'pct' ? `${R.pct[a]}% of ${m(price / heads)}, one person’s part of the room` : AREAS[a];
+  const add = (k, who, r, s) => { const v = Math.round(k * taxed * r * 100) / 100; total += v; li(`${who} × ${many(taxed, 'night')} × ${m(r)}`, s, m(v)); };
+  add(adults, many(adults, 'adult'), rate, why);
+  const free = kids.filter((k) => k < R.a1), half = kids.filter((k) => k >= R.a1 && k < R.a2), old = kids.filter((k) => k >= R.a2);
+  if (half.length) add(half.length, `${many(half.length, 'child')}, ${half.join(' and ')} years`, Math.round(rate * R.half) / 100, `${R.half}% of ${m(rate)}`); if (old.length) add(old.length, `${many(old.length, 'child')}, ${old.join(' and ')} years`, rate, 'Pays like an adult');
+  if (free.length) li(`${many(free.length, 'child')}, ${free.join(' and ')} years`, `Under ${R.a1}`, 'free', 1); if (n > taxed) li(n - taxed === 1 ? `Night ${n}` : `Nights ${taxed + 1} ${n - taxed === 2 ? 'and' : 'to'} ${n}`, `Tax stops after ${many(R.max, 'night')}`, 'free', 1);
+  $('sum').innerHTML = out.join(''); $('tot').textContent = m(total);
+}
+function ages() { $('a2l').innerHTML = `<span><span id="from">${R.a1}</span> to under</span> <input class="ui-input ui-input--sm ui-input--num" id="a2" inputmode="numeric" value="${R.a2}" aria-label="Young people up to this age, in years"> years`; }
+function drawKids(focus) { $('kids').innerHTML = `<span class="ui-label">Children</span>${kids.map((k, i) => `<span class="ui-select ui-select--sm"><select data-kid="${i}" aria-label="Age of child ${i + 1}">${Array.from({ length: 18 }, (_, y) => `<option ${y === k ? 'selected' : ''}>${y}</option>`).join('')}<option value="off">none</option></select></span>`).join('')}<button class="ui-btn ui-btn--sm" type="button" id="kid" ${kids.length > 5 ? 'hidden' : ''}>${ui.icon('plus', 'sm')}Child</button>`; if (focus) (document.querySelector(`[data-kid="${focus}"]`) || $('kid')).focus(); }
+function all() { grid(); ages(); $('a1').value = R.a1; $('half').value = R.half; $('cap').checked = R.cap; $('max').value = R.max; $('max').disabled = !R.cap; $('biz').checked = R.biz; $('dis').checked = R.dis; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === R.mode)); sum(); }
+const dirty = () => { $('bar').hidden = JSON.stringify(R) === JSON.stringify(saved); };
+$('area').innerHTML = AREAS.map((a, i) => `<option value="${i}">${a}</option>`).join('');
+$('mode').addEventListener('ui:change', (e) => { R.mode = e.detail.value; grid(); sum(); dirty(); });
+$('f').addEventListener('input', (e) => {
+  const t = e.target, v = num(t.value), ok = Number.isFinite(v); if (t.dataset.r) { const [k, i, j] = t.dataset.r.split('-'); if (k === 'to') { if (ok) R.to[i] = v; } else if (k === 'tier') R.tier[i][j] = ok ? v : null; else R[k][i] = ok ? v : null; if (ok) t.removeAttribute('aria-invalid'); }
+  if (t.id === 'a1' && ok) { R.a1 = v; $('from').textContent = v; } if (t.id === 'a2' && ok) R.a2 = v; if (t.id === 'half' && ok) R.half = Math.min(100, v); if (t.id === 'max') R.max = Math.max(1, +t.value || 1); if (t.id === 'cap') { R.cap = t.checked; $('max').disabled = !t.checked; } if (t.id === 'biz') R.biz = t.checked; if (t.id === 'dis') R.dis = t.checked; $('age-e').hidden = R.a2 > R.a1; sum(); dirty();
+});
+$('f').addEventListener('change', (e) => { const t = e.target; if (!t.dataset.r) return; const v = num(t.value); if (!Number.isFinite(v)) return t.setAttribute('aria-invalid', 'true'); if (t.dataset.r.startsWith('to')) { if (R.to[1] <= R.to[0]) { R.to[t.dataset.r === 'to-0' ? 1 : 0] = t.dataset.r === 'to-0' ? R.to[0] + 100 : Math.max(1, R.to[1] - 50); ui.toast('The next step was moved, so that no price is left out'); } const k = t.dataset.r; setTimeout(() => { const a = document.activeElement?.dataset?.r; grid(); if (a) document.querySelector(`[data-r="${a}"]`).focus(); sum(); dirty(); }, 250); } else if (!t.dataset.r.startsWith('pct')) ui.write(t, v.toFixed(2)); });
+document.querySelector('.try').addEventListener('input', (e) => { if (e.target.dataset.kid) return; sum(); });
+document.querySelector('.try').addEventListener('change', (e) => { const i = e.target.dataset.kid; if (i == null) return sum(); if (e.target.value === 'off') kids.splice(i, 1); else kids[i] = +e.target.value; drawKids(i); sum(); });
+$('kids').addEventListener('click', (e) => { if (!e.target.closest('#kid')) return; kids.push(8); drawKids(String(kids.length - 1)); sum(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const bad = document.querySelector('#f [aria-invalid="true"]') || (R.a2 <= R.a1 && $('a2')); if (bad) { bad.focus(); setTimeout(dirty); return ui.toast('Something is missing in the rates', { kind: 'bad' }); } const was = saved; saved = structuredClone(R); dirty(); document.querySelector('.ui-pagehead h1').tabIndex = -1; document.querySelector('.ui-pagehead h1').focus(); ui.toast('City tax saved for new bookings', { action: 'Undo', onAction() { R = structuredClone(was); saved = was; all(); dirty(); } }); });
+$('undo').onclick = () => { R = structuredClone(saved); all(); dirty(); $('a1').focus(); };
+const S = ui.state; if (S === 'percent') R.mode = saved.mode = 'pct'; if (S === 'same-amount') R.mode = saved.mode = 'flat'; if (S === 'business-trip') $('trip').checked = true; if (S === 'rate-missing') { R.tier[2][0] = null; $('price').value = '240'; } if (S === 'short-stay') { $('nights').value = 2; kids = []; $('price').value = '90'; } if (S === 'not-saved') R.max = 5;
+drawKids(); all(); addEventListener('load', () => setTimeout(dirty, 50));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 A short list of open points with times. One hands it over, the other takes over by name.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, service desks, hotels, workshops: any team where one shift follows another.
@@ -81,4 +81,5 @@ One column. Time and Done stand above each point, the main button takes the full
 - [Accept point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/accept-point-by-point.md): The next person sees one point at a time and takes it over, or asks a question first.
 - [Shift log book](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/shift-log.md): Write things down as they happen. Whatever you flag is the handover at the end.
 - [SBAR handover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/sbar-handover-form.md) in Vital signs and shift handover: Four fixed parts: situation, background, assessment, recommendation. The next nurse says it back.
+- Alternative to [Daily care log with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/daily-care-round.md) in Patient records and visit notes: Large pictures for night, washing, meals, drinks and mood: one press each, and gaps are marked.
 - Alternative to [Pass on running jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-handovers/pass-on-running-jobs.md): Your started jobs in a list. Choose who goes on with each one, and see how much they have.

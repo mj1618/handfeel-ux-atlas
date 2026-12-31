@@ -3,7 +3,7 @@
 
 Three easy questions become your hello post, then you meet members with the same answers.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups where people help each other: trades, courses, neighbours, customers of one product
@@ -91,3 +91,4 @@ One column. The preview stands below the buttons. After sending, the button is u
 - [Mutual followers first](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/mutual-followers-first.md): On somebody’s profile, the followers you know stand on top, each with how you know them.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md): Write once for many readers, see how it will look, and send it at the right time.
+- Alternative to [Choose your label in this group (user flair)](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/choose-your-flair.md): Pick a label or write your own. It stands beside your name on every post in this group.

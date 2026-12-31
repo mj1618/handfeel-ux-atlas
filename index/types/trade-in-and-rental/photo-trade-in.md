@@ -3,7 +3,7 @@
 
 Take four guided photos; the marks are found and a price range appears.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things whose worth lies in their condition: cameras, watches, furniture, cards, clothes, cars
@@ -78,3 +78,4 @@ Two frames in a row, buttons over the full width. The camera of the phone opens 
 - [Trade-in estimator with condition questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/condition-questions.md): Pick your model, answer two plain questions, and the price is there.
 - [Trade-in by serial number](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/serial-number-lookup.md): Type or scan the serial number, and the exact model is filled in for you.
 - [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/photo-first-listing.md) in Selling something: Take a photo. Title, category, text and price are written for you to check.
+- Alternative to [Condition photos at pick-up and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/photos-before-and-after.md): The same sides are photographed at pick-up and return, and only what is new is asked about.

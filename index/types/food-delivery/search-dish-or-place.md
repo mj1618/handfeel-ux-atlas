@@ -3,7 +3,7 @@
 
 Type "pad thai" and see it from every place, with price, time and an Add button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cities with many places, and people who know what they feel like eating.
@@ -77,3 +77,4 @@ The keyboard does not open by itself, so the suggestions can be seen. Rows keep 
 - [Food delivery home with cuisine icons](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/cuisine-icons-and-places.md): Pictures for pizza, burgers and noodles on top, then the places that are open now.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Surprise bags of leftover food, by pick-up time](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/leftover-bags-by-pick-up-time.md): Choose when you can come, reserve a bag of leftovers, and slide at the counter when you have it.

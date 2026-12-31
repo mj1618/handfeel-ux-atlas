@@ -4,7 +4,7 @@
 Take a long list of ideas or tasks and agree which ones come first.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: prioritisation, prioritization, priority matrix, impact effort matrix, value effort grid, 2x2 matrix, two by two, Eisenhower matrix, urgent important matrix, stakeholder map, power interest grid, RICE score, ICE score, scoring model, pairwise comparison, pairwise choice, this or that, stack ranking, rank order, cut line, roadmap planning, feature voting.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: prioritisation, prioritization, priority matrix, impact effort matrix, value effort grid, 2x2 matrix, two by two, Eisenhower matrix, urgent important matrix, stakeholder map, power interest grid, RICE score, ICE score, scoring model, pairwise comparison, pairwise choice, this or that, stack ranking, rank order, cut line, roadmap planning, feature voting, tier list, tier list maker, tier maker, tier ranking, S to F ranking, rank items in rows, S A B C D tiers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people cannot say what matters most, or like everything: **Two at a time (pairwise comparison)** (`two-at-a-time`). Choosing between two is easy, and the order comes out by itself.
 - If the people who score are not used to scoring: **Score one idea with sliders** (`score-with-sliders`). One idea at a time, in words, and the place in the order moves while they drag.
 - If loud voices decide, or the team is not in one room: **Team votes decide the place** (`team-votes-grid`). Everybody votes alone first, and only the ideas they disagree on need a meeting.
+- If a rough order is enough, and several things are equally good: **Tier list** (`tier-list`). A few rows from best to worst, without a fight over place 4 or 5, and a picture to share.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Impact and effort grid (2 by 2) | Place dots by two measures | 5 to 20 ideas | Yes, by position | Very good in a meeting | Fair: numbers without names | Medium |
 | RICE score table | Fill in four figures | 10 to 200 ideas | Yes, in figures | Good, each fills in a part | Fair: long cards | Medium |
 | Urgent and important (Eisenhower matrix) | Sort into four boxes | 5 to 25 tasks | Yes, by the box | Made for one person | Very good | Low |
+| Tier list | Drag into rows, best on top | 10 to 50 ideas | No, only the row | Good in a meeting | Good: press, choose the row | Low |
 | Two at a time (pairwise comparison) | Choose one of two | 6 to 15 ideas | No, only the result | Very good, each alone | Best of all | Medium: choosing the next pair |
 | Score one idea with sliders | Answer four questions | 5 to 20 ideas | Yes, in words | One after another | Good | Low |
 | Team votes decide the place | Vote alone, talk about gaps | 5 to 15 ideas | Yes, with who said what | Best of all | Good | High: votes from many people |
@@ -51,17 +53,22 @@ Reach, effect, certainty and weeks per idea. The table works out a score and sor
 Four boxes that say what to do with a task: do now, plan, hand over or drop. Best for: One person with too many tasks: a manager, an owner, a planner for the week. Avoid when: A team compares ideas for a product: nothing there is urgent, so all land in one box.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/eisenhower-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/eisenhower-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/eisenhower-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/eisenhower-matrix.html)
 
-### 5. Two at a time (pairwise comparison) (`two-at-a-time`)
+### 5. Tier list (`tier-list`)
+
+Drag ideas into a few rows from best to worst. Equals share a row, and the result is a picture. Best for: A first sorting of 10 to 50 things: ideas, suppliers, tools, designs, applicants for a prize. Avoid when: You must know what comes first, second and third, or what fits into the time. Use the ranked list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/tier-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/tier-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/tier-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/tier-list.html)
+
+### 6. Two at a time (pairwise comparison) (`two-at-a-time`)
 
 Two ideas, one question: which first? After about 15 answers the order is there. Best for: People who find everything important, customers in a survey, and choosing on a phone. Avoid when: There are more than about 15 ideas for one person: the questions get too many.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/two-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/two-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/two-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/two-at-a-time.html)
 
-### 6. Score one idea with sliders (`score-with-sliders`)
+### 7. Score one idea with sliders (`score-with-sliders`)
 
 One idea, four sliders in plain words. Its place in the order moves while you drag. Best for: Owners, clients and colleagues who score now and then, and scoring on a phone. Avoid when: Somebody fills in many ideas with known figures: a table is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/score-with-sliders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/score-with-sliders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/score-with-sliders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/score-with-sliders.html)
 
-### 7. Team votes decide the place (`team-votes-grid`)
+### 8. Team votes decide the place (`team-votes-grid`)
 
 Everybody votes alone. The average places each idea, and you only talk about the gaps. Best for: Teams of 3 to 12 people with different views, above all when they are not in one room. Avoid when: One person decides anyway: asking for votes then costs trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/team-votes-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/team-votes-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/previews/team-votes-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/prioritise-ideas/team-votes-grid.html)
@@ -78,6 +85,7 @@ Everybody votes alone. The average places each idea, and you only talk about the
 - Dragging as the only way. Offer arrow keys and "To the top".
 - Forgetting what was decided last time. Keep the date and the reason with the order.
 - Ideas without a figure that sink to the bottom unseen. Say what is missing.
+- A tier list where everything lands in the top row. Agree what a row means, or how many fit in it.
 
 ## Often used with it
 

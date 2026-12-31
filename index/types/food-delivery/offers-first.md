@@ -3,7 +3,7 @@
 
 A list of offers, each worked out for the same meal: what you pay, delivered.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Campaigns, students and families, and evenings on which the price decides.
@@ -73,3 +73,4 @@ The price goes under the offer. The kinds stay on one line.
 
 - [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
 - [Food delivery home with cuisine icons](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/cuisine-icons-and-places.md): Pictures for pizza, burgers and noodles on top, then the places that are open now.
+- Alternative to [Surprise bags of leftover food, by pick-up time](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/leftover-bags-by-pick-up-time.md): Choose when you can come, reserve a bag of leftovers, and slide at the counter when you have it.

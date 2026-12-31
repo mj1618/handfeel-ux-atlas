@@ -3,7 +3,7 @@
 
 A list of offers: price, days and the start of the message. Open one to hire.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clients with 3 to 60 offers for one job.
@@ -81,3 +81,4 @@ Rows without faces: name and rating at the left, price and star at the right, me
 - [Service packages page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/service-packages-seller-page.md) in Seller pages in a marketplace: Two or three services as cards with price and days, and one request form.
 - [Compare supplier quotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/compare-supplier-quotes.md) in Working with suppliers: Suppliers in columns, items in rows. Take one supplier, or the best price per item.
 - Alternative to [Jobs near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/jobs-near-me.md): New jobs by distance, on a list and a map. See what fits, then answer for a few credits.
+- Alternative to [Find creators by their audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/find-creators-by-audience.md): Filter people by who follows them, send one brief to several, and approve each post first.

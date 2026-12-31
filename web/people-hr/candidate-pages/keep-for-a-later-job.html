@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent pool</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1160px; gap: var(--sp-6); } .fit { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-3); } .fit__h { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: start; } .fit__h > div { flex: 1 1 260px; min-width: 0; } .fit .big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: pretty; }
+.fits { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 var(--sp-6); } .fits .ui-choice { padding: 8px 0; align-items: start; } .fits small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .open { appearance: none; border: 0; background: none; padding: 2px 0; min-height: 24px; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; cursor: pointer; } .open:hover { text-decoration: underline; text-underline-offset: 3px; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; } #tb td { line-height: 20px; } @media (min-width: 900px) { #tb td { vertical-align: top; padding-block: 12px; } } #tb .pl { display: none; } #tb small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } #tb td:nth-child(2) { max-width: 270px; } .due { font-weight: var(--fw-medium); color: var(--warn); } .day { white-space: nowrap; }
+.dl { margin: 0; display: grid; gap: var(--sp-4); } .dl dt { font-size: var(--fs-13); color: var(--text-muted); } .dl dd { margin: 0; line-height: 21px; }
+@media (max-width: 640px) { .fit { padding: var(--sp-4); } .fit__h .ui-btn { width: 100%; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } #tb td:nth-child(2) { max-width: none; } #tb .pl { display: block; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1">Talent pool</h1><p class="quiet">Good people we could not take last time, kept with their permission.</p></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Keep somebody</button></header>
+  <section class="fit" id="fit" aria-label="A new job" hidden></section>
+  <div id="pool"><div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"></span></div><div class="ui-tablewrap" style="margin-top:12px"><table class="ui-table ui-table--reflow"><thead><tr><th>Person</th><th>Why not last time</th><th>Good for</th><th>Write again</th><th>May be kept until</th></tr></thead><tbody id="tb"></tbody></table></div><p class="quiet" id="none" style="padding:16px 0" hidden></p></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>Nobody kept yet</h3><p>When you say no to somebody good, keep them here. The next job that fits brings them back.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add2">Keep somebody</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="one-x">Take out</button><button class="ui-btn ui-btn--primary" id="one-w"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="keep" aria-labelledby="keep-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="keep-t">Keep somebody for later</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body form" id="kf" novalidate><div class="ui-field"><label class="ui-label" for="k-w">Who</label><span class="ui-select"><select id="k-w" autofocus><option value="ingrid">Ingrid Solberg, Customer support specialist</option><option value="noah">Noah Fitzgerald, Shop assistant</option></select></span></div><div class="ui-field"><label class="ui-label" for="k-y">Why not this time</label><input class="ui-input" id="k-y" placeholder="Wanted more pay than we planned"><p class="ui-error" id="k-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words. In a year nobody remembers.</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="k-g">Good for</label><div class="ui-combo" data-ui-combo data-ui-multi data-ui-create id="k-gc"><div class="ui-control"><input class="ui-input" id="k-g" placeholder="Add a word"></div><div class="ui-listbox" role="listbox" aria-label="Good for"><div class="ui-option" role="option" aria-selected="true"><span>Support</span></div><div class="ui-option" role="option"><span>Returns</span></div><div class="ui-option" role="option"><span>Weekends</span></div><div class="ui-option" role="option"><span>Training</span></div></div></div></div>
+  <div class="ui-field"><label class="ui-label" for="k-d">Write again</label><div class="ui-control" data-ui-date id="k-dc"><input class="ui-input" id="k-d" data-value="2027-03-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="quiet">An email asks for permission to keep the CV for a year. Until the answer is yes, no job is offered.</p></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="keep-go">Keep and ask</button></div></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const COMPANY = 'Harrow Street Homewares', JOB = 'Customer support specialist';
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), DAY = (d) => D.DAYS[d.getDay()];
+const say = (s) => { const d = D.fromIso(s); return `${DAY(d).slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+const sayLong = (s) => { const d = D.fromIso(s); return `${DAY(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6, job: 'Head of support' }, tom: { name: 'Tom Abernathy', av: 2, job: 'Support specialist' }, aisha: { name: 'Aisha Bello', av: 3, job: 'Warehouse lead' }, luca: { name: 'Luca Ferrante', av: 1, job: 'Managing director' } };
+
+/* ---- this option ---- */
+const S = ui.state, NEW = { n: 'Returns and support, weekends', words: ['Support', 'Returns', 'Weekends'] };
+/* till: how long the person agreed to be kept. Empty: asked, no answer yet */
+let L = [
+  { id: 'ben', n: 'Ben Kowalczyk', av: 1, up: 'Third for Customer support specialist', why: 'We had one job, and two had more phone work behind them.', good: ['Returns', 'Weekends', 'Support'], next: '2026-12-28', till: '2027-11-30', note: 'Grace would take him at once for returns.', last: 'Told no on 21 December, by phone' },
+  { id: 'chloe', n: 'Chloe Nguyen', av: 3, up: 'Second for Customer support specialist', why: 'Asked for $78,000, and we had planned up to $74,000.', good: ['Support', 'Help articles'], next: '2027-02-01', till: '2027-12-22', note: 'Her password guide was the best test email of all.', last: 'Told no on 22 December, by phone' },
+  { id: 'maria', n: 'Maria-Fernanda Echeverría de la Torre', av: 6, up: 'Interviewed for Customer support specialist', why: 'Could not work in the mornings.', good: ['Support', 'Weekends', 'Spanish'], next: '2027-01-11', till: '2027-01-14', note: 'Handles complaints alone at night.', last: 'Wrote back on 3 September: “Yes, please ask again”' },
+  { id: 'priya', n: 'Priya Raghunathan', av: 5, up: 'Interviewed for Customer support specialist', why: 'Slow without a script. A year of practice would do it.', good: ['Support', 'Returns'], next: '2027-06-01', till: '2027-12-22', note: 'Let every caller finish.', last: 'Told no on 22 December, by email' },
+  { id: 'oliver', n: 'Oliver Brandt', av: 1, up: 'Interviewed for Customer support specialist', why: 'Everybody liked him, but he has never worked with orders.', good: ['Training'], next: '2027-09-01', till: '2027-12-22', note: 'Think of him when we need somebody who trains new staff.', last: 'Told no on 22 December, by email' },
+  { id: 'marcus', n: 'Marcus Whitfield', av: 2, up: 'Second for Delivery driver', why: 'The job was withdrawn.', good: ['Deliveries', 'Weekends'], next: '2027-03-01', till: '', note: 'Knows every courier in Ballarat.', last: 'Asked for permission on 21 December' }];
+const MORE = { ingrid: { n: 'Ingrid Solberg', av: 5, up: 'Interviewed for Customer support specialist' }, noah: { n: 'Noah Fitzgerald', av: 2, up: 'Second for Shop assistant' } };
+let show = S === 'permission-ends' ? 'ends' : 'all', job = !/no-new-job|nobody-yet/.test(S), out = new Set(), sent = null, cur = ''; if (S === 'nobody-yet') L = []; if (S === 'invited') sent = ['ben', 'maria', 'priya'];
+const first = (x) => x.n.split(' ')[0], hits = (x) => NEW.words.filter((w) => x.good.includes(w)), fit = () => L.filter((x) => x.till && hits(x).length > 1).sort((a, b) => hits(b).length - hits(a).length), soon = (x) => x.till && x.till < '2027-01-28', due = (x) => x.next <= TODAY, d = (s) => { const t = D.fromIso(s); return `${t.getDate()} ${MON(t)} ${t.getFullYear()}`; };
+function jobbox() {
+  const f = fit(), go = f.filter((x) => !out.has(x.id)); $('fit').hidden = !job || !L.length || (!f.length && !sent); if ($('fit').hidden) return;
+  $('fit').innerHTML = sent ? `<div class="fit__h"><div><p class="big">${list(L.filter((x) => sent.includes(x.id)).map(first))} ${sent.length === 1 ? 'was' : 'were'} asked first</p><p class="quiet">They can say yes to ${NEW.n} until 4 January. Then it goes public.</p></div><button class="ui-btn" data-a="undo">Take it back</button></div>`
+    : `<div class="fit__h"><div><p class="quiet">New job, opened today: ${NEW.n}</p><p class="big">${f.length === 1 ? '1 person' : `${f.length} people`} from the pool ${f.length === 1 ? 'fits' : 'fit'}</p></div><button class="ui-btn ui-btn--primary" data-a="ask" ${go.length ? '' : 'aria-disabled="true"'}>${go.length ? `Ask ${go.length === 1 ? first(go[0]) : go.length < f.length ? `these ${go.length}` : `all ${go.length}`} first` : 'Ask first'}</button></div><div class="fits">${f.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-f="${x.id}" ${out.has(x.id) ? '' : 'checked'}><span>${esc(x.n)}<small>${hits(x).join(', ')}</small></span></label>`).join('')}</div>`;
+}
+function draw() {
+  $('empty').hidden = L.length > 0; $('pool').hidden = !L.length; $('add').hidden = !L.length; const n = { all: L.length, due: L.filter(due).length, ends: L.filter(soon).length };
+  $('seg').innerHTML = [['all', 'Everybody'], ['due', 'Write now'], ['ends', 'Permission ends']].map(([k, t]) => `<button type="button" aria-pressed="${k === show}" data-value="${k}">${t} ${n[k]}</button>`).join('');
+  const r = L.filter((x) => show === 'all' || (show === 'due' ? due(x) : soon(x))).sort((a, b) => a.next < b.next ? -1 : 1);
+  $('tb').innerHTML = r.map((x) => `<tr><td data-m="title"><button class="open" data-o="${x.id}">${esc(x.n)}</button><small>${esc(x.up)}</small></td><td data-m="meta">${esc(x.why)}</td><td data-m="status">${esc(x.good.join(', '))}</td><td data-m="end"><small class="pl">Write again</small><span class="day ${due(x) ? 'due' : ''}">${x.next === TODAY ? 'Today' : d(x.next)}</span></td><td data-m="status-end">${x.till ? `<small class="pl">Kept until</small><span class="day ${soon(x) ? 'due' : ''}">${d(x.till)}</span>${soon(x) ? '<small>Ends soon</small>' : ''}` : 'Asked, no answer yet'}</td></tr>`).join('');
+  $('none').hidden = r.length > 0; $('none').textContent = show === 'due' ? 'Nobody to write to today.' : 'No permission ends in the next month.'; jobbox();
+}
+function one(id, by) { const x = L.find((y) => y.id === id); cur = id; $('one-t').textContent = x.n; $('one-b').innerHTML = `<dl class="dl"><div><dt>Last time</dt><dd>${esc(x.up)}</dd></div><div><dt>Why not</dt><dd>${esc(x.why)}</dd></div><div><dt>Good for</dt><dd>${esc(x.good.join(', '))}</dd></div><div><dt>What we remember</dt><dd>${esc(x.note)}</dd></div><div><dt>Last contact</dt><dd>${esc(x.last)}</dd></div><div><dt>May be kept until</dt><dd>${x.till ? `${d(x.till)}. Then the CV is deleted by itself` : 'No answer yet. Without a yes the CV is deleted on 20 January'}</dd></div></dl><div class="ui-field" style="margin-top:20px"><label class="ui-label" for="nx">Write again</label><div class="ui-control" data-ui-date id="nxc"><input class="ui-input" id="nx" data-value="${x.next}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`; $('one-w').textContent = soon(x) || !x.till ? 'Ask for permission again' : `Write to ${first(x)}`; ui.open('one', by); }
+$('tb').onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) one(b.dataset.o, b); };
+$('one-b').addEventListener('ui:change', (e) => { if (e.detail.bad || !e.detail.value) return; L.find((x) => x.id === cur).next = e.detail.value; draw(); });
+$('one-w').onclick = () => { const x = L.find((y) => y.id === cur), a = soon(x) || !x.till, was = [x.last, x.next]; x.last = a ? 'Asked for permission today' : 'Written to today'; if (!a && due(x)) x.next = D.iso(D.addMonths(D.today(), 3)); ui.close('one'); draw(); ui.toast(a ? `${first(x)} gets the question today` : `Written to ${first(x)}. Next time ${d(x.next)}`, { action: 'Undo', onAction() { [x.last, x.next] = was; draw(); } }); };
+$('one-x').onclick = () => { const x = L.find((y) => y.id === cur), was = [...L]; ui.close('one'); L = L.filter((y) => y !== x); draw(); $('h').focus(); ui.toast(`${first(x)} is out of the pool`, { ms: 10000, action: 'Undo', onAction() { L = was; draw(); } }); };
+$('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); $('seg').querySelector(`[data-value="${show}"]`).focus(); });
+$('fit').addEventListener('change', (e) => { const k = e.target.dataset.f; if (!k) return; e.target.checked ? out.delete(k) : out.add(k); jobbox(); $('fit').querySelector(`[data-f="${k}"]`).focus(); });
+$('fit').addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a || a.getAttribute('aria-disabled')) return; sent = a.dataset.a === 'ask' ? fit().filter((x) => !out.has(x.id)).map((x) => x.id) : null; jobbox(); ui.settle($('fit')); $('h').focus({ preventScroll: true }); ui.say(sent ? 'Asked' : 'Taken back'); });
+const keep = (e) => { $('kf').reset(); $('k-e').hidden = true; $('k-y').removeAttribute('aria-invalid'); ui.open('keep', e?.currentTarget); }; $('add').onclick = $('add2').onclick = keep;
+const save = () => { const w = $('k-w').value, y = $('k-y').value.trim(), next = $('k-dc').uiValue; $('k-e').hidden = !!y; y ? $('k-y').removeAttribute('aria-invalid') : $('k-y').setAttribute('aria-invalid', 'true'); if (!y) return $('k-y').focus(); if (!next) return $('k-d').focus(); const good = [].concat($('k-gc').uiValue || []).filter(Boolean), was = [...L]; L = L.filter((x) => x.id !== w); L.push({ id: w, ...MORE[w], why: y, good: good.length ? good : ['Support'], next, till: '', note: 'Nothing written yet', last: 'Asked for permission today' }); show = 'all'; ui.close('keep'); draw(); ui.toast(`${first(MORE[w])} is kept, and gets the question today`, { action: 'Undo', onAction() { L = was; draw(); } }); };
+$('keep-go').onclick = save; $('kf').onsubmit = (e) => { e.preventDefault(); save(); };
+draw(); addEventListener('load', () => setTimeout(() => { if (S === 'keep-somebody') ui.open('keep', $('add')); if (S === 'person-open') one('ben', $('tb').querySelector('[data-o="ben"]')); }, 50));
+</script>
+</body>
+</html>

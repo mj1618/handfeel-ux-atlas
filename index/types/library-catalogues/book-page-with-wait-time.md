@@ -77,3 +77,4 @@ Small cover beside the title, then one column. The button is as wide as the scre
 
 - [Library catalogue search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/catalogue-search-with-filters.md): Search by title, author or subject; each row says if the book is on the shelf.
 - [My loans and reservations](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/loans-and-reservations.md): What is due, what is ready and what you wait for, with Renew and Deliver later.
+- Alternative to [Course reading list by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md) in Course home pages: What to read each week, must or extra, with one button to get each book, scan or page.

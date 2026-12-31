@@ -75,6 +75,7 @@ The checker sticks to the top with the cut-out, the text runs below it, and the 
 - tablet: Page and text side by side. The pen strikes out a word and writes the right one.
 - desktop: Two windows that scroll together, all checking from the keyboard.
 - voice: It reads the line aloud and spells the doubtful word.
+- Equivalent to [Move a prescription to this pharmacy](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/move-a-prescription.md) in Patient registration and requests: Name your old pharmacy, send a photo of the label or its number, and the new one asks for you.
 
 ## Also consider
 

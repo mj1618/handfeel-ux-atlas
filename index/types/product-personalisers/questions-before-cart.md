@@ -3,7 +3,7 @@
 
 One question at a time. Each folds into its answer, and the button names what is missing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made to order: sizes, name and number, choices without a sensible default
@@ -78,3 +78,5 @@ Small product picture on top. Questions fill the width. The button is full width
 
 - [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
 - [Paid add-ons with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/paid-add-ons.md): Tick extras such as longer straps or wrapping. The button shows the new total.
+- Alternative to [Made to measure, one measure at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/made-to-my-measures.md): A picture shows where the tape goes. Type one measure, then the next. Odd numbers are questioned.
+- Alternative to [Glasses with prescription lenses](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/glasses-with-your-measures.md): Type your prescription or take a photo of it. Lenses that do not suit it are crossed out, with the reason.

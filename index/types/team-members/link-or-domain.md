@@ -3,7 +3,7 @@
 
 Share one link, or let anybody with your company email join, within limits you set.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, communities and whole companies, where you do not know every address.

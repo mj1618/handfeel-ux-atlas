@@ -3,7 +3,7 @@
 
 Four short questions. After sending you see who reads it and by when you get an answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any team that gets work from others: design, IT, facilities, marketing, an agency.

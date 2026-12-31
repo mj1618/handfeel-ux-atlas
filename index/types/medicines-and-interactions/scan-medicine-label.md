@@ -3,7 +3,7 @@
 
 Hold the box to the camera. Name, strength and plan are filled in, and unclear print is asked about.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, older people with many boxes, and carers who set up a list for somebody else.
@@ -79,3 +79,4 @@ The camera fills the width, the button is right below. After reading, the pictur
 - [Add a medicine by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/add-a-medicine.md): Type three letters, pick the name, press the strength. Time and amount are already filled in.
 - [Scan text into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/scan-text-into-field.md) in Camera scanners: A scan button in the field opens the camera there; press Insert to take what it reads.
 - [Barcode-first till](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/barcode-first-till.md) in Point of sale and till screens: Scan items one after another; the newest shows large on top and the list fills the screen.
+- Alternative to [Move a prescription to this pharmacy](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/move-a-prescription.md) in Patient registration and requests: Name your old pharmacy, send a photo of the label or its number, and the new one asks for you.

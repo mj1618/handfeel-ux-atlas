@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-18">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I got done</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wg{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
+.wg h1{font-size:var(--fs-24);line-height:1.25;outline:0;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:24px}
+.nav p{margin:0;font-size:var(--fs-16);line-height:24px;font-weight:600}.nav p span{display:block;font-size:var(--fs-13);line-height:19px;font-weight:400;color:var(--text-muted)}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,1.4vw,16px);margin-top:16px;border-bottom:1px solid var(--line-press)}
+.bars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;height:172px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:var(--r-md) var(--r-md) 0 0}
+.bars button:hover{background:var(--wash-1)}.bars i{display:block;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--accent) 38%,var(--surface));min-height:0;transition:height var(--dur-2) var(--ease-out)}
+.bars [aria-pressed=true] i,.bars.none i{background:var(--accent)}.bars b{font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,1.4vw,16px);margin-top:6px;text-align:center;font-size:var(--fs-13);color:var(--text-muted)}.lab .is{color:var(--text);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);margin-top:32px;align-items:start}
+.two h2{font-size:var(--fs-16);line-height:24px;margin:0}.two .hd{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:36px;margin-bottom:4px}
+.gr{margin:16px 0 0;font-size:var(--fs-13);font-weight:600;color:var(--text-muted)}
+.it{padding:8px 0;border-bottom:1px solid var(--line)}.it .ui-choice{align-items:flex-start}.it small{display:block;font-size:var(--fs-13);color:var(--text-muted)}
+#txt{min-height:300px;line-height:1.5}.send{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.send .ui-btn--primary{margin-left:auto}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bars button{height:132px}.send .ui-btn--primary{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="wg">
+  <div class="top"><h1 id="h" tabindex="-1">What I got done</h1><span class="ui-segment" role="group" aria-label="Bars by" id="by"><button aria-pressed="true" data-value="day">By day</button><button aria-pressed="false" data-value="week">By week</button></span></div>
+  <div class="nav"><p><b id="sum" role="status"></b><span id="cmp"></span></p><span class="ui-btn-group" id="move"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="now">This week</button><button class="ui-btn ui-btn--icon" id="next" aria-label="Later"><i data-ui-icon="chevron-right"></i></button></span></div>
+  <div class="bars" id="bars" role="group" aria-label="Finished tasks"></div><div class="lab" id="lab" aria-hidden="true"></div>
+  <div class="two" id="two"><section><div class="hd"><h2 id="lt"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="whole" hidden>Show the whole week</button></div><div id="list"></div></section>
+    <section><div class="hd"><h2><label for="txt">To copy</label></h2><span class="ui-select ui-select--sm"><select id="ord" aria-label="Order of the text"><option value="p">By project</option><option value="d">By day</option></select></span></div><textarea class="ui-textarea" id="txt" spellcheck="false"></textarea><p class="ui-help" id="hand" hidden>You changed the text, so it no longer follows the list. <button class="ui-link" id="again" type="button">Write it again</button></p><div class="send"><span class="ui-small ui-muted">Only you see this page</span><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy">Copy text</button></div></section></div>
+  <div id="none" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=ui.escape,D=ui.date,NOW='2026-12-18';
+const plus=(iso,n)=>D.iso(D.addDays(D.fromIso(iso),n)),mon=iso=>plus(iso,-((D.fromIso(iso).getDay()+6)%7)),sd=iso=>{const d=D.fromIso(iso);return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0,3)}`},wd=iso=>D.DAYS[D.fromIso(iso).getDay()],pl=n=>`${n} ${n===1?'task':'tasks'}`;
+/* day, task, project, what came of it */
+const REAL=[['2026-12-14','Weekly plan','Studio'],['2026-12-14','Quote for Bellbird Primary School','Bellbird Primary School','$4,290, accepted on Thursday'],['2026-12-14','Answered 9 customer mails','Studio'],['2026-12-15','Call with Okafor and Daughters','Okafor and Daughters'],['2026-12-15','First sketch of the shop sign','Okafor and Daughters'],['2026-12-16','Website text checked with Malik','New website'],['2026-12-16','Prices moved to the new website','New website','86 products'],['2026-12-16','Photos for the start page chosen','New website'],['2026-12-16','Freight costs compared','Studio','$38 less for each delivery'],['2026-12-16','Second sketch of the shop sign','Okafor and Daughters'],['2026-12-17','Invoice sent to Lantern Café','Lantern Café','$1,180'],['2026-12-17','Order form tested on three phones','New website'],['2026-12-18','Contact page finished','New website'],['2026-12-18','Shop sign approved by the customer','Okafor and Daughters']];
+const FILL=['Weekly plan|Studio','Invoices sent|Studio','Menu cards corrected|Lantern Café','Old photos sorted|New website','Call about the summer order|Bellbird Primary School','Page about us written|New website','Offer for shop windows|Okafor and Daughters','Tax papers handed over|Studio','Paper ordered|Studio','Menu printed and delivered|Lantern Café','Search on the website repaired|New website','Class photos cut to size|Bellbird Primary School','New price list written|Studio','Colours for the sign chosen|Okafor and Daughters','Newsletter sent to 412 people|New website','Holiday hours put on the website|New website'],PER=[3,2,4,0,2,3,3,1,4,2,2,3,2,4,1,3,3,2,4,3,1,2,3,0,2,3,4,2,1,3,4,2,3,2,1];
+const T0=[...REAL];{let d='2026-12-11',n=0,k=0;while(d>'2026-10-25'){if(![0,6].includes(D.fromIso(d).getDay())){for(let i=0;i<PER[n%PER.length];i++){const [t,p]=FILL[k++%FILL.length].split('|');T0.push([d,t,p])}n++}d=plus(d,-1)}}
+let T,by,wk,day,off,hand;
+const inWeek=(w=wk)=>T.filter(t=>mon(t[0])===w),shownT=()=>inWeek().filter(t=>!day||t[0]===day).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+const span=w=>`${sd(w).replace(w.slice(5,7)===plus(w,6).slice(5,7)?/ .*/:/$^/,'')} to ${sd(plus(w,6))}`;
+function text(){const l=shownT().filter(t=>!off.has(t)),o=$('ord').value==='p'?1:0,g=new Map;l.forEach(t=>{const k=o?t[2]:wd(t[0]);g.set(k,[...(g.get(k)||[]),t])});const h=day?`${wd(day)} ${sd(day)}`:`Week of ${span(wk)}`;return l.length?`${h}\n\n`+[...g].sort((a,b)=>o?b[1].length-a[1].length:0).map(([k,a])=>`${k}\n${a.map(t=>`• ${t[1]}${t[3]?` (${t[3]})`:''}`).join('\n')}`).join('\n\n'):''}
+const write=()=>{if(!hand)$('txt').value=text();$('hand').hidden=!hand};
+function draw(){
+  const D7=by==='day',keys=D7?Array.from({length:7},(_,i)=>plus(wk,i)):Array.from({length:8},(_,i)=>plus(mon(NOW),(i-7)*7)),n=keys.map(k=>D7?T.filter(t=>t[0]===k).length:inWeek(k).length),max=Math.max(4,...n),me=inWeek().length,was=inWeek(plus(wk,-7)).length,cur=mon(NOW)===wk;
+  $('sum').textContent=`${pl(me)} finished`;$('cmp').textContent=`${span(wk)}${was?`. ${was} the week before`:''}`;
+  $('bars').innerHTML=keys.map((k,i)=>{const on=D7?day===k:k===wk;return `<button aria-pressed="${on}" data-k="${k}" aria-label="${D7?`${wd(k)} ${sd(k)}`:`Week of ${span(k)}`}, ${pl(n[i])}"><b>${n[i]||(k>NOW?'':'0')}</b><i style="height:${n[i]/max*(innerWidth<761?100:138)}px"></i></button>`}).join('');$('bars').classList.toggle('none',D7&&!day);
+  $('lab').innerHTML=keys.map(k=>`<span class="${k===NOW||!D7&&k===mon(NOW)?'is':''}">${D7?(k===NOW?'Today':wd(k).slice(0,3)):sd(k)}</span>`).join('');
+  $('next').disabled=cur;$('now').disabled=cur;$('prev').disabled=!T.some(t=>t[0]<wk);
+  const l=shownT(),g=new Map;l.forEach(t=>g.set(t[0],[...(g.get(t[0])||[]),t]));$('two').hidden=!me;$('none').hidden=!!me;$('whole').hidden=!day;
+  $('lt').textContent=day?`${wd(day)} ${sd(day)}`:'Finished';
+  $('list').innerHTML=[...g].reverse().map(([d,a])=>`${day?'':`<h3 class="gr">${d===NOW?'Today':`${wd(d)} ${sd(d)}`}</h3>`}${a.map(t=>`<div class="it"><label class="ui-choice"><input class="ui-check" type="checkbox" data-n="${T.indexOf(t)}" ${off.has(t)?'':'checked'}><span class="ui-choice__text"><span>${esc(t[1])}</span><small>${esc(t[2])}${t[3]?`. ${esc(t[3])}`:''}</small></span></label></div>`).join('')}`).join('')||'<p class="ui-muted">Nothing ticked off on this day.</p>';
+  if(!me)$('none').innerHTML=`<div class="ui-empty">${ui.art('calendar')}<h2 class="ui-title">Nothing ticked off ${cur?'yet this week':'in this week'}</h2><p>Every task you tick off in your lists turns up here by itself, with its day.</p>${was?'<div class="ui-empty__actions"><button class="ui-btn" id="back">See the week before</button></div>':''}</div>`;
+  write()}
+const go=w=>{wk=w;day='';hand=false;draw()};
+$('by').addEventListener('ui:change',e=>{by=e.detail.value;day='';draw()});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;hand=false;if(by==='week')go(k);else{day=day===k?'':k;draw()}document.querySelector(`[data-k="${k}"]`).focus()});
+$('bars').addEventListener('keydown',e=>{const s={ArrowRight:'nextElementSibling',ArrowLeft:'previousElementSibling'}[e.key];if(!s)return;const n=e.target.closest('button')[s];if(n){e.preventDefault();n.focus()}});
+$('prev').onclick=()=>go(plus(wk,-7));$('next').onclick=()=>go(plus(wk,7));$('now').onclick=()=>{go(mon(NOW));$('prev').focus()};$('whole').onclick=()=>{day='';hand=false;draw();$('h').focus()};
+$('none').addEventListener('click',e=>{if(e.target.closest('#back'))go(plus(wk,-7))});
+$('list').addEventListener('change',e=>{const t=T[e.target.dataset.n];e.target.checked?off.delete(t):off.add(t);write()});
+$('ord').onchange=()=>{hand=false;write()};
+$('txt').addEventListener('input',()=>{hand=$('txt').value!==text();$('hand').hidden=!hand});
+$('again').onclick=()=>{const old=$('txt').value;hand=false;$('hand').hidden=true;ui.write($('txt'),text());$('txt').focus();ui.toast('Written from your list',{action:'Undo',onAction(){$('txt').value=old;hand=true;$('hand').hidden=false}})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value)}catch{$('txt').select();document.execCommand('copy')}const n=$('txt').value.split('\n').filter(x=>x.startsWith('•')).length;ui.toast(`Copied, ${pl(n)}`,{kind:'good'})};
+document.addEventListener('ui:state',()=>{const s=ui.state;T=[...T0];by='day';wk=mon(NOW);day='';off=new Set;hand=false;$('ord').value='p';if(s==='one-day')day='2026-12-16';if(s==='by-week')by='week';if(s==='nothing-yet')T=T.filter(t=>t[0]<wk);if(s==='some-left-out')[0,2,8].forEach(i=>off.add(T[i]));
+  [...$('by').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===by));draw();if(s==='text-changed'){$('txt').value='Hi Malik, short version of my week:\n\n'+$('txt').value;hand=true;$('hand').hidden=false}});
+</script>
+</body>
+</html>

@@ -416,31 +416,31 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Trip cost calculator `trip-cost` | component | 24 | reviewed | `checkers-calculators` | 1 of 2 | Fuel, tolls and fares for a journey |
 | Try before you buy `try-before-you-buy` | flow | 24 | built | `buying-choices` | 1 of 5 | Lets people get goods at home, keep some, and pay only for those |
 | Venue finder `venue-finder` | page | 24 | reviewed | `map-search-pages` | 1 of 2 | Find a hall by people, date and price |
-| Group card and gift collection `group-card` | flow | 23 | mapped |  | 0 of 4 | One starts a card, all sign and chip in by link, then the receiver chooses the gift |
+| Group card and gift collection `group-card` | flow | 23 | built | `gift-vouchers` | 1 of 4 | One starts a card, all sign and chip in by link, then the receiver chooses the gift |
 | Customs details of a product `product-customs-details` | component | 23 | built | `customs-declarations` | 2 of 3 | Keeps country of origin and goods code with a product, ready for customs forms |
 | Seating plan editor `seating-plan-editor` | screen | 23 | built | `venue-hire` | 2 of 5 | Draw a hall and give rows numbers and prices |
 | Queue and crowd time `airport-wait-time` | component | 22 | built | `place-facts-and-photos` | 1 of 3 | How long security or a ride takes, now and later |
-| Relist by itself `auto-relist` | component | 22 | mapped |  | 0 of 2 | An ad that ends is put up again as new, charged again, until switched off |
-| Vehicle handover photos `car-pickup-photos` | flow | 22 | mapped |  | 0 of 3 | Take pictures of all sides before and after renting |
+| Relist by itself `auto-relist` | component | 22 | built | `selling-forms` | 1 of 2 | An ad that ends is put up again as new, charged again, until switched off |
+| Vehicle handover photos `car-pickup-photos` | flow | 22 | built | `trade-in-and-rental` | 1 of 3 | Take pictures of all sides before and after renting |
 | Change a ride under way `change-a-ride-under-way` | flow | 22 | built | `ride-booking` | 1 of 3 | New destination or way to pay while already in the car, with the new price before you confirm |
-| Goes with note `drink-pairing` | component | 22 | mapped |  | 0 of 3 | What to eat, drink or wear with this |
+| Goes with note `drink-pairing` | component | 22 | built | `related-products` | 1 of 3 | What to eat, drink or wear with this |
 | Refund or move a cancelled event `event-refund` | flow | 22 | built | `returns-refunds` | 1 of 2 | Give money back or a new date to all who bought |
 | Hold a fare `fare-hold` | component | 22 | built | `fare-choices` | 1 of 3 | Keep a price for some hours or days before paying, free or for a fee |
-| Food rescue offers `food-rescue` | screen | 22 | mapped |  | 0 of 3 | Buy or collect what would be thrown away |
+| Food rescue offers `food-rescue` | screen | 22 | built | `food-delivery` | 1 of 3 | Buy or collect what would be thrown away |
 | Fuel price map `fuel-prices` | screen | 22 | built | `parking-and-charging` | 1 of 2 | Cheapest fuel near you |
-| Group buying `group-buying` | component | 22 | mapped |  | 0 of 5 | The price drops when enough people join |
+| Group buying `group-buying` | component | 22 | built | `promotion-sections` | 1 of 5 | The price drops when enough people join |
 | Import duty and tax estimator `import-duty-estimator` | component | 22 | built | `customs-declarations` | 1 of 2 | Goods, value and country give the likely customs charges before anything is sent |
-| Ingredient checker `ingredient-checker` | component | 22 | mapped |  | 0 of 3 | Scan or paste a list and see what is in it and what to avoid |
-| Made to measure order `made-to-measure` | flow | 22 | mapped |  | 0 of 3 | Give body or window measures and have it made |
+| Ingredient checker `ingredient-checker` | component | 22 | built | `ingredients-and-nutrition` | 1 of 3 | Scan or paste a list and see what is in it and what to avoid |
+| Made to measure order `made-to-measure` | flow | 22 | built | `product-personalisers` | 1 of 3 | Give body or window measures and have it made |
 | Clearance price planner `markdown-planner` | screen | 22 | built | `expiring-and-blocked-stock` | 1 of 3 | When and how far to lower what does not sell |
-| Meet and hand over `meetup-handover` | flow | 22 | mapped |  | 0 of 3 | Agree a safe place, pay and confirm the thing changed hands |
-| Pharmacy search `online-pharmacy` | page | 22 | mapped |  | 0 of 3 | Find a medicine, its price and where it is in stock |
-| Photo book order `photo-book-order` | flow | 22 | mapped |  | 0 of 3 | Turn photos into a printed book, prints or a card |
+| Meet and hand over `meetup-handover` | flow | 22 | built | `seller-offers` | 1 of 3 | Agree a safe place, pay and confirm the thing changed hands |
+| Pharmacy search `online-pharmacy` | page | 22 | built | `medicines-and-interactions` | 1 of 3 | Find a medicine, its price and where it is in stock |
+| Photo book order `photo-book-order` | flow | 22 | built | `logo-and-card-makers` | 1 of 3 | Turn photos into a printed book, prints or a card |
 | Pizza builder `pizza-builder` | component | 22 | reviewed | `half-and-half-pizza-builder` | 0 of 2 | Choose toppings for each half and see it |
-| Lowest earlier price note `prior-price-note` | element | 22 | mapped |  | 0 of 3 | Beside a reduced price, the lowest price of the last 30 days, as the law asks in the EU |
+| Lowest earlier price note `prior-price-note` | element | 22 | built | `price-displays` | 1 of 3 | Beside a reduced price, the lowest price of the last 30 days, as the law asks in the EU |
 | Repricing rules and price watch `repricing-rules` | screen | 22 | built | `price-lists` | 1 of 3 | Follow other sellers' prices within limits |
 | Room service and guest requests `room-service` | flow | 22 | built | `hotel-housekeeping-and-guests` | 1 of 3 | Order food, towels or help from a hotel room |
-| Save and share a design `save-design` | component | 22 | mapped |  | 0 of 3 | Keep a built product and come back or send it |
+| Save and share a design `save-design` | component | 22 | built | `product-personalisers` | 1 of 3 | Keep a built product and come back or send it |
 | Travel credit and vouchers `travel-credit` | component | 22 | built | `gift-vouchers` | 1 of 3 | Money kept after a cancelled trip and until when |
 | Travel with a pet request `travel-with-pet-request` | flow | 22 | built | `traveller-details` | 1 of 3 | Ask for a place for an animal: kind, weight, carrier and papers |
 | View from seat preview `view-from-seat` | component | 22 | built | `seat-maps` | 1 of 3 | What you see of the stage or field from there |
@@ -450,11 +450,11 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Award chart `award-chart` | section | 20 | mapped |  | 0 of 3 | Table of what a reward costs in points by distance, zone or class |
 | Barcode maker `barcode-generator` | component | 20 | reviewed | `printed-documents` | 1 of 2 | Give products codes and print them |
 | Barcode price comparison `barcode-price-compare` | flow | 20 | mapped |  | 0 of 2 | Scan a thing in a shop and see prices elsewhere |
-| Campsite pitch map `campsite-map` | component | 20 | mapped |  | 1 of 2 | Choose a pitch on a map by size and power |
+| Campsite pitch map `campsite-map` | component | 20 | built | `holiday-rental-websites` | 2 of 3 | Choose a pitch on a map by size and power |
 | Cooking time by weight `cooking-time-by-weight` | component | 20 | mapped |  | 0 of 3 | Oven or water time and inside heat from the kind, weight and wish for rare or done |
 | What may be sent to a country `country-sending-rules` | page | 20 | mapped |  | 0 of 2 | Pick a country and see banned goods, size limits and papers for a parcel there |
 | Cruise and cabin choice `cruise-cabin` | flow | 20 | mapped |  | 0 of 3 | Pick ship, deck and cabin |
-| Font or asset licence chooser `font-or-asset-licence-chooser` | component | 20 | mapped |  | 0 of 0 | Uses and sizes set the price |
+| Font or asset licence chooser `font-or-asset-licence-chooser` | component | 20 | built | `digital-downloads` | 1 of 1 | Uses and sizes set the price |
 | Borrow or lend request `lend-or-share` | flow | 20 | mapped |  | 0 of 3 | Ask for a thing for some days, with deposit and handover |
 | Book with points `points-booking` | flow | 20 | mapped |  | 0 of 3 | Pay for travel or stays with points |
 | Prepaid dinner ticket `prepaid-dining` | flow | 20 | mapped |  | 0 of 2 | Buy a seat at a set menu, paid ahead |
@@ -467,7 +467,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Sponsor a child or animal `sponsor-someone` | flow | 20 | mapped |  | 0 of 3 | Monthly support for one person, animal or place with letters back |
 | Weigh at the till `till-scale` | component | 20 | mapped |  | 0 of 3 | Price by weight from a scale |
 | Train carriage position `train-formation` | component | 20 | mapped |  | 0 of 2 | Where to stand for your seat, bikes or a quiet car |
-| Virtual currency shop `virtual-currency` | screen | 20 | mapped |  | 0 of 3 | Buy packs of coins or credits used inside an app |
+| Virtual currency shop `virtual-currency` | screen | 20 | built | `skill-trees-and-game-shops` | 1 of 4 | Buy packs of coins or credits used inside an app |
 | Cancel a shipping label `void-shipping-label` | component | 20 | mapped |  | 0 of 4 | Label made but not used: cancel in time and get the money back |
 | Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | mapped |  | 0 of 3 | Keep pictures of your clothes and put outfits together |
 | Which stock leaves first `which-stock-leaves-first` | component | 20 | mapped |  | 0 of 4 | Choose per product the rule that picks outgoing stock: earliest expiry, oldest, newest or fewest stops |

@@ -80,5 +80,5 @@ Guests first, the store below. Rows turn into blocks. Compare comes up from the 
 ## Also consider
 
 - [Guest request queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-queue.md): Open requests with the minutes left, the most urgent first. Type a call in as one line.
-- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
+- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.
 - [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md): Know what the business owns, where it is, who has it and what it is worth.

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1000px; margin-inline: auto; gap: 20px; } .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; } .head p { margin: 2px 0 0; } h1:focus { outline: 0; }
+.board { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .tier { display: grid; grid-template-columns: 112px minmax(0, 1fr); } .tier + .tier { border-top: 1px solid var(--line-press); }
+.lab { display: grid; place-content: center; justify-items: center; gap: 2px; padding: 8px; border: 0; border-right: 1px solid var(--line-press); background: color-mix(in oklab, var(--accent) var(--t), var(--surface)); color: var(--text); font: inherit; cursor: pointer; text-align: center; min-width: 0; } .lab b { font-size: 24px; line-height: 28px; font-weight: 600; } .lab span { font-size: 13px; line-height: 17px; overflow-wrap: anywhere; } .lab.deep { color: var(--on-accent); } .lab:hover span { text-decoration: underline; }
+.zone { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 72px; padding: 12px; } .zone.over { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.chip { display: inline-flex; align-items: center; min-height: 44px; max-width: 220px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float, var(--surface)); color: var(--text); font: inherit; line-height: 18px; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow-wrap: anywhere; } .chip:hover { background: var(--wash-1); } .chip.ghost { opacity: 1; border-style: dashed; color: transparent; background: none; } .fly { position: fixed; z-index: 50; margin: 0; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; }
+.tray h2 { margin: 0; font-size: 16px; line-height: 24px; } .tray .zone { margin-top: 8px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .tray .zone p { margin: auto; color: var(--text-muted); text-align: center; } .new { display: flex; gap: 8px; max-width: 420px; } .new .ui-input { flex: 1; min-width: 0; }
+#pic { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); } .chip.lift { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .tier { grid-template-columns: 72px minmax(0, 1fr); } .lab { padding: 6px 4px; } .lab span { font-size: 12px; line-height: 15px; } .zone { padding: 8px; min-height: 60px; } .head .ui-btn { width: 100%; } .new { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title" id="h" tabindex="-1">Ideas for the booking app</h1><p class="ui-muted">Drag each idea into a row. Ideas in the same row are equal.</p></div><button class="ui-btn ui-btn--primary" id="share"><i data-ui-icon="image"></i>Share as picture</button></header>
+  <div class="board" id="board"></div>
+  <section class="tray" aria-labelledby="th"><h2 id="th"></h2><div class="zone" data-z="tray" id="tray"></div></section>
+  <form class="new" id="new"><input class="ui-input" id="what" placeholder="Add an idea" aria-label="Add an idea" maxlength="80"><button class="ui-btn ui-btn--lg">Add</button></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover><div class="ui-menu__label" id="to-l"></div><div id="to-i"></div></div>
+<div class="ui-popover" id="row" popover><div class="ui-field"><label class="ui-label" for="rn">Name of row <span id="rk"></span></label><input class="ui-input" id="rn" maxlength="24"></div><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--sm" id="r-add">Add a row below</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="r-del">Remove row</button></div></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="out"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your tier list as a picture</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><img id="pic" alt=""><p class="ui-small ui-muted" id="p-n" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" id="p-copy">Copy as text</button><button class="ui-btn ui-btn--primary" id="p-save">Save picture</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* the same twelve ideas as in the other options of this type */
+const IDEAS = { remind: 'Text reminder before each booking', deposit: 'Take a deposit when booking', move: 'Let customers move or cancel a booking themselves, without calling the front desk', repeat: 'Repeat bookings', sync: 'Two-way calendar sync', logo: 'Own logo on invoices', search: 'Faster customer search', import: 'Import customers from a spreadsheet', wait: 'Waiting list for full days', dark: 'Dark mode', voucher: 'Gift vouchers', app: 'Phone app for staff' };
+const NAMES = ['S', 'A', 'B', 'C', 'D', 'E', 'F'], TINT = [100, 28, 20, 13, 7, 3, 0];
+let T, tray, at = null, rowAt = 0, dragged = false;
+const lists = () => [...T.map((t) => t.l), tray], where = (id) => lists().find((l) => l.includes(id)), zoneName = (z) => z === 'tray' ? 'not placed' : `row ${NAMES[z]}, ${T[z].n}`;
+const chip = (id) => `<button class="chip" data-id="${id}" aria-describedby="how">${esc(IDEAS[id])}</button>`;
+function draw(focus) {
+  $('#board').innerHTML = T.map((t, i) => `<div class="tier" role="group" aria-label="Row ${NAMES[i]}, ${esc(t.n)}"><button class="lab${TINT[i] > 60 ? ' deep' : ''}" style="--t:${TINT[i]}%" data-row="${i}" data-ui-popover="row" aria-label="Row ${NAMES[i]}, ${esc(t.n)}. Change"><b>${NAMES[i]}</b><span>${esc(t.n)}</span></button><div class="zone" data-z="${i}">${t.l.map(chip).join('')}</div></div>`).join('');
+  $('#th').textContent = tray.length ? `Not placed yet, ${tray.length}` : 'Everything is placed'; $('#tray').innerHTML = tray.map(chip).join('') || '<p>Drag something back here to take it out of the rows.</p>';
+  if (focus) $(`.chip[data-id="${focus}"]`)?.focus({ preventScroll: true });
+}
+const snap = () => { const a = structuredClone(T), b = [...tray]; return () => { T = a; tray = b; draw(); }; };
+function put(id, z, i, focus = true) { const from = where(id); from.splice(from.indexOf(id), 1); const l = z === 'tray' ? tray : T[z].l; l.splice(i ?? l.length, 0, id); draw(focus && id); ui.say(`${IDEAS[id]}: ${zoneName(z)}`); }
+/* dragging: at once with a mouse, after a short hold with a finger, so that the page still scrolls */
+document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.chip'); if (!c || e.button) return; const id = c.dataset.id, x0 = e.clientX, y0 = e.clientY, touch = e.pointerType !== 'mouse'; let on = false, fly, x = x0, y = y0, spot = null, b; dragged = false;
+  const start = () => { on = dragged = true; b = c.getBoundingClientRect(); fly = c.cloneNode(true); fly.classList.add('fly'); fly.removeAttribute('data-id'); fly.style.width = `${b.width}px`; document.body.append(fly); c.classList.add('ghost'); if (touch) navigator.vibrate?.(8); go(); requestAnimationFrame(roll); };
+  const go = () => { fly.style.left = `${b.left + x - x0}px`; fly.style.top = `${b.top + y - y0}px`; const z = document.elementFromPoint(x, y)?.closest('.tier, .tray')?.querySelector('.zone'); $$('.zone.over').forEach((q) => q !== z && q.classList.remove('over')); if (!z) { spot = null; return; } z.classList.add('over'); const others = $$('.chip', z).filter((q) => q !== c), n = others.findIndex((q) => { const r = q.getBoundingClientRect(); return y < r.top || y < r.bottom && x < r.left + r.width / 2; }); const i = n < 0 ? others.length : n; if (c.parentNode !== z || [...$$('.chip', z)].indexOf(c) !== i) z.insertBefore(c, others[i] ?? null); spot = [z.dataset.z, i]; };
+  const roll = () => { if (!on) return; const by = y < 48 ? -9 : y > innerHeight - 56 ? 9 : 0; if (by) { scrollBy(0, by); go(); } requestAnimationFrame(roll); };
+  const move = (v) => { if (v.pointerId !== e.pointerId) return; x = v.clientX; y = v.clientY; if (on) go(); else if (Math.hypot(x - x0, y - y0) > 6) { if (touch) stop(); else start(); } };
+  const block = (v) => { if (on) v.preventDefault(); };
+  const stop = (v) => { clearTimeout(hold); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', stop); document.removeEventListener('pointercancel', stop); document.removeEventListener('touchmove', block); document.removeEventListener('keydown', esq, true); if (!on) return; on = false; fly.remove(); if (spot && v?.type === 'pointerup') put(id, spot[0] === 'tray' ? 'tray' : +spot[0], spot[1]); else draw(id); setTimeout(() => { dragged = false; }, 60); };
+  const esq = (v) => { if (v.key === 'Escape' && on) { v.preventDefault(); v.stopPropagation(); stop(); } };
+  const hold = touch ? setTimeout(start, 220) : 0; document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); document.addEventListener('touchmove', block, { passive: false }); document.addEventListener('keydown', esq, true);
+});
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('.chip')) e.preventDefault(); });
+document.addEventListener('keydown', (e) => { const c = e.target.closest?.('.chip'); if (!c || e.metaKey || e.ctrlKey || e.altKey) return; const id = c.dataset.id, z = T.findIndex((t) => t.l.includes(id)), l = where(id), i = l.indexOf(id), k = e.key.toUpperCase(), n = NAMES.indexOf(k);
+  if (n >= 0 && n < T.length) { e.preventDefault(); put(id, n); } else if (k === 'DELETE' || k === 'BACKSPACE') { e.preventDefault(); put(id, 'tray'); } else if (k === 'ARROWUP') { e.preventDefault(); if (z !== 0) put(id, z < 0 ? T.length - 1 : z - 1); } else if (k === 'ARROWDOWN') { e.preventDefault(); if (z >= 0) put(id, z === T.length - 1 ? 'tray' : z + 1); } else if (k === 'ARROWLEFT' && i > 0) { e.preventDefault(); put(id, z < 0 ? 'tray' : z, i - 1); } else if (k === 'ARROWRIGHT' && i < l.length - 1) { e.preventDefault(); put(id, z < 0 ? 'tray' : z, i + 1); } });
+document.addEventListener('click', (e) => { const c = e.target.closest('.chip'), b = e.target.closest('button');
+  if (c) { if (dragged) return; at = c.dataset.id; const z = T.findIndex((t) => t.l.includes(at)); $('#to-l').textContent = IDEAS[at]; $('#to-i').innerHTML = T.map((t, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === z}" data-to="${i}">${ui.icon('check')}<span>${NAMES[i]}, ${esc(t.n)}</span><kbd>${NAMES[i]}</kbd></button>`).join('') + `<div class="ui-menu__sep"></div>${z >= 0 ? `<button class="ui-menu__item" data-to="tray">${ui.icon('undo')}<span>Take out of the rows</span></button>` : ''}<button class="ui-menu__item ui-menu__item--danger" data-to="del">${ui.icon('trash')}<span>Delete the idea</span></button>`; ui.show($('#to'), c, { align: 'start' }); setTimeout(() => ($('#to-i [aria-checked="true"]') ?? $('#to-i button')).focus(), 40); return; }
+  if (!b) return; if (b.dataset.to) { ui.hide($('#to')); if (b.dataset.to === 'del') { const u = snap(), l = where(at); l.splice(l.indexOf(at), 1); draw(); $('#h').focus(); ui.toast(`${IDEAS[at]} deleted`, { action: 'Undo', onAction: u }); } else put(at, b.dataset.to === 'tray' ? 'tray' : +b.dataset.to); }
+  if (b.dataset.row) { rowAt = +b.dataset.row; $('#rk').textContent = NAMES[rowAt]; $('#rn').value = T[rowAt].n; $('#r-add').disabled = T.length > 6; $('#r-del').disabled = T.length < 3; }
+  if (b.id === 'r-add') { T.splice(rowAt + 1, 0, { n: 'New row', l: [] }); ui.hide($('#row')); draw(); $(`[data-row="${rowAt + 1}"]`).focus(); }
+  if (b.id === 'r-del') { const u = snap(), t = T[rowAt]; T.splice(rowAt, 1); tray.push(...t.l); ui.hide($('#row')); draw(); $('#h').focus(); ui.toast(`Row removed${t.l.length ? '. Its ideas are not placed now' : ''}`, { action: 'Undo', onAction: u }); }
+  if (b.id === 'share') picture(b);
+  if (b.id === 'p-save') { const a = document.createElement('a'); a.href = $('#pic').src; a.download = 'tier-list.png'; a.click(); ui.toast('Picture saved', { kind: 'good' }); }
+  if (b.id === 'p-copy') { const t = T.map((x, i) => `${NAMES[i]}, ${x.n}: ${x.l.map((k) => IDEAS[k]).join('; ') || 'none'}`).join('\n'); navigator.clipboard?.writeText(t).then(() => ui.toast('Copied as text', { kind: 'good' }), () => ui.toast('Could not copy. Save the picture instead', { kind: 'bad' })); } });
+$('#rn').addEventListener('input', () => { const v = $('#rn').value.trim(); if (!v) return; T[rowAt].n = v; const l = $(`[data-row="${rowAt}"]`); $('span', l).textContent = v; l.setAttribute('aria-label', `Row ${NAMES[rowAt]}, ${v}. Change`); });
+$('#rn').addEventListener('keydown', (e) => { if (e.key === 'Enter') ui.hide($('#row')); });
+$('#new').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#what').value.trim(); if (!v) return $('#what').focus(); const id = `n${Date.now()}`; IDEAS[id] = v; tray.push(id); draw(); $('#what').value = ''; $('#what').focus(); ui.say(`${v} added, not placed yet`); });
+/* the picture is drawn, not photographed: title, rows, names. What is not placed stays out */
+function picture(btn) { const W = 1200, X = 190, c = document.createElement('canvas'), g = c.getContext('2d'), css = getComputedStyle(document.documentElement), F = css.getPropertyValue('--font-ui') || 'sans-serif', probe = document.createElement('i'); document.body.append(probe); const col = (v) => { probe.style.color = v; return getComputedStyle(probe).color; };
+  const paper = col('var(--surface)'), ink = col('var(--text)'), line = col('var(--line-press)'), tint = T.map((t, i) => col(`color-mix(in oklab, var(--accent) ${TINT[i]}%, var(--surface))`)), onA = col('var(--on-accent)'); probe.remove();
+  const font = (s, w = 400) => { g.font = `${w} ${s}px ${F}`; }, wrap = (t, max) => { const out = []; let l = ''; t.split(' ').forEach((w) => { const n = l ? `${l} ${w}` : w; if (g.measureText(n).width > max && l) { out.push(l); l = w; } else l = n; }); return [...out, l]; };
+  font(20); const rows = T.map((t) => { let x = X + 16, y = 16, h = 0; const it = t.l.map((id) => { const ls = wrap(IDEAS[id], 280), w = Math.max(...ls.map((s) => g.measureText(s).width)) + 32, hh = ls.length * 26 + 22; if (x + w > W - 40 - 16 && x > X + 16) { x = X + 16; y += h + 10; h = 0; } const o = { ls, x, y, w, hh }; x += w + 10; h = Math.max(h, hh); return o; }); return { it, h: Math.max(96, y + h + 16) }; });
+  const H = 110 + rows.reduce((n, r) => n + r.h, 0) + 40; c.width = W; c.height = H; g.fillStyle = paper; g.fillRect(0, 0, W, H); g.fillStyle = ink; font(32, 600); g.fillText($('#h').textContent, 40, 66); let y = 100; g.strokeStyle = line; g.lineWidth = 1.5;
+  rows.forEach((r, i) => { g.fillStyle = tint[i]; g.fillRect(40, y, X - 40, r.h); g.strokeRect(40, y, W - 80, r.h); g.beginPath(); g.moveTo(X, y); g.lineTo(X, y + r.h); g.stroke(); g.fillStyle = TINT[i] > 60 ? onA : ink; g.textAlign = 'center'; font(34, 600); g.fillText(NAMES[i], 115, y + r.h / 2 + 2); font(17); g.fillText(T[i].n, 115, y + r.h / 2 + 28, X - 56); g.textAlign = 'left'; font(20); r.it.forEach((o) => { g.beginPath(); g.roundRect(o.x, y + o.y, o.w, o.hh, 8); g.fillStyle = paper; g.fill(); g.stroke(); g.fillStyle = ink; o.ls.forEach((s, k) => g.fillText(s, o.x + 16, y + o.y + 31 + k * 26)); }); y += r.h; });
+  $('#pic').src = c.toDataURL('image/png'); $('#pic').alt = T.map((t, i) => `Row ${NAMES[i]}, ${t.n}: ${t.l.map((k) => IDEAS[k]).join(', ') || 'empty'}`).join('. '); $('#p-n').textContent = tray.length ? `${tray.length} ${tray.length === 1 ? 'idea is' : 'ideas are'} not placed and not in the picture.` : 'All ideas are in the picture.'; ui.open('out', btn); }
+document.addEventListener('ui:state', () => { const s = ui.state; T = [{ n: 'Must have', l: ['remind', 'move'] }, { n: 'Strong', l: ['deposit', 'repeat', 'sync'] }, { n: 'Good', l: ['search', 'import'] }, { n: 'Nice', l: ['logo'] }, { n: 'Not now', l: [] }]; tray = ['wait', 'dark', 'voucher', 'app'];
+  if (s === 'nothing-placed') { tray = Object.keys(IDEAS).slice(0, 12); T.forEach((t) => { t.l = []; }); } if (['all-placed', 'picture'].includes(s)) { T[2].l.push('wait'); T[3].l.push('voucher', 'app'); T[4].l.push('dark'); tray = []; } if (s === 'no-ideas') { T.forEach((t) => { t.l = []; }); tray = []; } draw(); if (s === 'no-ideas') { $('#th').textContent = 'No ideas yet'; $('#tray').innerHTML = '<p>Add the first idea below. Then drag it into a row.</p>'; } if (s === 'picture') setTimeout(() => picture($('#share')), 80); });
+</script>
+<p id="how" hidden>Press for the rows. Or type the letter of a row, or use the arrow keys.</p>
+</body>
+</html>

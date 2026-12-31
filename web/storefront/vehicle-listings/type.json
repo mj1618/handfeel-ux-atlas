@@ -4,7 +4,7 @@
   "section": "storefront",
   "usefulness": 36,
   "job": "Judge a used car from a page and arrange to see it.",
-  "summary": "Car cards, price check list, side by side, car page with test drive, condition report, monthly payment.",
+  "summary": "Car cards, price check list, side by side, page with test drive, condition and history reports, monthly payment.",
   "aka": [
     "car listing",
     "used cars",
@@ -18,7 +18,16 @@
     "test drive booking",
     "vehicles for sale",
     "VDP",
-    "SRP"
+    "SRP",
+    "car history report",
+    "vehicle history report",
+    "VIN check",
+    "VIN report",
+    "odometer check",
+    "mileage check",
+    "previous owners",
+    "accident history",
+    "service history"
   ],
   "tags": [
     "cars",
@@ -27,7 +36,9 @@
     "filters",
     "test drive",
     "compare",
-    "finance"
+    "finance",
+    "history",
+    "odometer"
   ],
   "decide": [
     {
@@ -54,6 +65,11 @@
       "if": "People buy from far away, or do not trust used cars",
       "use": "car-condition-report",
       "because": "Each scratch is a number on the car, with a close picture and its size."
+    },
+    {
+      "if": "Buyers ask what happened to the car before: owners, crashes, real distance",
+      "use": "car-history-report",
+      "because": "The past is one line. Gaps and a distance that went down stand out before anybody has to ask."
     },
     {
       "if": "Most of your buyers borrow the money",
@@ -105,6 +121,13 @@
         "Button at the top",
         "An inspection with pictures"
       ],
+      "car-history-report": [
+        "The distance over the years",
+        "What happened to it before?",
+        "1",
+        "Button at the top",
+        "Records from registers and workshops"
+      ],
       "search-cars-by-monthly-payment": [
         "The amount a month",
         "What can I afford?",
@@ -123,7 +146,8 @@
     "Motorbikes, vans, boats or machines: the same pages with other facts (hours instead of kilometres)",
     "Private sellers: \"Ask the seller\" instead of a time",
     "A video walk round the car as the first picture",
-    "Trade-in value taken off the monthly amount"
+    "Trade-in value taken off the monthly amount",
+    "Newest record first, or the oldest first as in the line above it"
   ],
   "pitfalls": [
     "A price that grows later. Show the price to drive away with, registration and transfer included.",
@@ -133,7 +157,8 @@
     "A monthly amount without term, deposit, rate and total. In many countries that is not allowed.",
     "A form that says \"we will call you\" where a time could be chosen.",
     "Twenty filters open at once. Price, body, fuel and kilometres do most of the work.",
-    "Hiding faults. A buyer who finds the scratch at the yard goes home."
+    "Hiding faults. A buyer who finds the scratch at the yard goes home.",
+    "\"Clean history\" when nothing was found. Say that nothing is on record, and what a report cannot show."
   ],
   "usedIn": [
     "page-examples/storefront-screen",
@@ -145,7 +170,8 @@
     "product-galleries",
     "slot-pickers",
     "saved-items-pages",
-    "maps"
+    "maps",
+    "timelines"
   ],
   "sources": [
     {
@@ -177,6 +203,30 @@
       "url": "https://www.lendingtree.com/auto/best-used-car-websites/",
       "publisher": "LendingTree",
       "howUsed": "Which sites compare up to five or six cars by price, monthly payment and mileage, and which start from a monthly target. Basis for compare and monthly payment.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What information may appear in the report",
+      "url": "https://www.carvertical.com/nz/help/about-the-service/what-information-may-appear-in-the-carvertical-report",
+      "publisher": "carVertical",
+      "howUsed": "Events in order of time, distance readings checked for a turned back clock, damage with repair cost, owners, and that some events are never recorded.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding a vehicle history report",
+      "url": "https://vehiclehistory.bja.ojp.gov/nmvtis_understandingvhr",
+      "publisher": "US Department of Justice",
+      "howUsed": "What official records hold and do not hold, and the advice to have the car inspected as well.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Vehicle history reports explained",
+      "url": "https://www.kbb.com/car-advice/vehicle-history-report",
+      "publisher": "Kelley Blue Book",
+      "howUsed": "Owners and how long they had it, crashes, use as taxi or hire car, and what is missing or late.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -703,6 +753,116 @@
         "default",
         "no-marks",
         "not-checked-yet"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "car-history-report",
+      "name": "Car history report",
+      "usefulness": 47,
+      "idea": "Owners, crashes, tests and distance on one line of years, with gaps and odd readings marked.",
+      "bestFor": "Dealers and marketplaces that can look up records, and cars older than about three years.",
+      "avoidWhen": "The car is nearly new, or there are no records in your country to look up.",
+      "tradeoffs": {
+        "gains": [
+          "A gap or a turned back clock is seen at one look",
+          "Answers the questions people would call about",
+          "Honest about what is not known"
+        ],
+        "costs": [
+          "Records cost money for each car",
+          "A typing mistake looks like fraud until it is explained",
+          "Says nothing about the car today"
+        ]
+      },
+      "seenIn": [
+        "carVertical (events in order of time, distance readings)",
+        "NMVTIS reports in the United States (title, distance, write-offs)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name and price in small type, then the result as heading: \"Three owners, one repaired crash, 19 months without a record\"",
+          "The day of the report and where it comes from",
+          "The line: years along the bottom, kilometres up the side, a dot for each record",
+          "Above the line a band for each owner, as long as they had it",
+          "Shaded: a stretch without a record, with the line dashed through it",
+          "Black numbers on what matters, and below the line one short explanation for each number",
+          "Every record as a list: day, what, details and who reported it, kilometres",
+          "Beside the list: what was looked up (written off, stolen, money owing, called back, used as hire car) and what a report cannot show"
+        ],
+        "flow": [
+          "Read the heading",
+          "Look at the numbers on the line and read their explanations",
+          "Move along the line, or press it: the day and what was written down stand below it, and the record is marked in the list",
+          "Narrow the list to owners, crashes, or service and tests",
+          "Press \"Book a test drive\", or go on to the condition report for today’s scratches"
+        ],
+        "behaviour": [
+          "The heading is made from the records, worst thing first, then owners when nothing is wrong",
+          "A gap is more than 18 months without any record",
+          "A reading lower than the one before is red. When later ones are back on the line it is called a likely typing mistake, and the line goes past it",
+          "When they stay low, the line falls in red, the real distance is worked out, and the car cannot be booked",
+          "At most three numbers. The rest is in the list",
+          "The oldest record comes first, in the same direction as the line",
+          "The last record is the dealer’s own reading",
+          "Looked up again when the report is older than 30 days"
+        ],
+        "states": [
+          "Default: a crash, a gap and one odd reading",
+          "Clean past: no numbers, the line and the list only",
+          "Clock turned back: not for sale, with the reason",
+          "Little known: came from another country, the first years are shaded"
+        ],
+        "keyboard": [
+          "Tab: test drive, kinds of record, then each record",
+          "A record that has the focus is marked on the line",
+          "Enter on a kind narrows the list"
+        ],
+        "phone": "The line fills the width with every second year and \"40k\" for 40,000 km. The explanations stand under each other. In the list the day and the kilometres share a row.",
+        "a11y": [
+          "The line has its result as text, and all it shows is in the list too",
+          "Red readings also say \"5,300 km less\"",
+          "Gaps are a row of their own in the list",
+          "Records are buttons that say when they are chosen"
+        ],
+        "copy": [
+          "\"Nothing is known before June 2023\", never \"clean\"",
+          "\"Most likely 98,600 with two digits swapped.\"",
+          "\"None on record\" for crashes, not \"no crashes\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same line over the full width. Press it to read a day."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "Line, explanations and the whole list on two pages, with the day of the report."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the heading, when a saved car has a new record."
+        }
+      ],
+      "alternatives": [
+        "car-condition-report",
+        "timelines",
+        "record-pages"
+      ],
+      "states": [
+        "default",
+        "clean-past",
+        "clock-turned-back",
+        "little-known"
       ],
       "height": 860,
       "width": "full",

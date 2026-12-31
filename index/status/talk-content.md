@@ -173,7 +173,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Print version of a page `print-version` | component | 45 | built | `article-parts` | 1 of 5 | Make a page come out well on paper |
 | Responsive preview switch `responsive-preview` | component | 45 | built | `draft-previews` | 1 of 1 | See the page at phone, tablet and desktop size |
 | Back in stock email `back-in-stock-email` | page | 44 | built | `marketing-emails` | 0 of 0 | The thing you wanted is here |
-| Bookmarks `bookmark-manager` | screen | 44 | reviewed | `saved-items-pages` | 0 of 5 | Save, sort and find links again |
+| Bookmarks `bookmark-manager` | screen | 44 | built | `saved-items-pages` | 0 of 5 | Save, sort and find links again |
 | Approve comments `comment-moderation` | page | 44 | built | `content-moderation` | 1 of 2 | Check, approve or bin comments before they show |
 | Email sequence `email-sequence` | flow | 44 | built | `campaigns` | 1 of 1 | Mails that follow each other until somebody acts |
 | Forward a message `forward-message` | flow | 44 | built | `message-kinds` | 1 of 4 | Send a message on to another person or room |
@@ -567,7 +567,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Content maturity label `content-maturity-label` | component | 23 | built | `video-pages` | 1 of 1 | Age fit of a game or film |
 | Progress to a degree `degree-progress` | screen | 23 | built | `school-reports` | 1 of 5 | Which courses are still missing |
 | Merge reviewed copies `merge-reviewed-copies` | flow | 23 | built | `versions-suggestions` | 1 of 1 | Bring the changes of several people's copies of a file into one |
-| Neighbourhood alert or request `neighbourhood-post` | flow | 23 | mapped |  | 0 of 2 | Ask or warn people who live close by |
+| Neighbourhood alert or request `neighbourhood-post` | flow | 23 | built | `post-composers` | 1 of 2 | Ask or warn people who live close by |
 | Rehearse timings `rehearse-slide-timings` | flow | 23 | mapped |  | 0 of 0 | Run through the talk while the time for each slide is recorded |
 | Sleep timer `sleep-timer` | component | 23 | built | `music-podcast-players` | 1 of 1 | Stop playing after a while or at the end of a part |
 | Speaking practice `speaking-practice` | component | 23 | built | `vocabulary-and-pronunciation` | 4 of 4 | Say it and see how close it was |
@@ -579,8 +579,8 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Autocorrect options `autocorrect-options` | component | 22 | built | `writing-help` | 1 of 3 | Choose what gets fixed while typing: a list of wrong and right words, exceptions and quote style |
 | Chat bubble over other apps `chat-heads` | component | 22 | mapped |  | 0 of 0 | Keep a talk within reach while doing something else |
 | Add a warning to a post `content-warning-composer` | component | 22 | built | `post-composers` | 1 of 3 | Cover your own post with a note why |
-| Course reading list `course-reading-list` | screen | 22 | mapped |  | 0 of 2 | Books set aside for a course, with where and how long to borrow each |
-| Creator search and brief `creator-finder` | screen | 22 | mapped |  | 0 of 2 | Find a creator, agree what they will post |
+| Course reading list `course-reading-list` | screen | 22 | built | `course-home-pages` | 1 of 2 | Books set aside for a course, with where and how long to borrow each |
+| Creator search and brief `creator-finder` | screen | 22 | built | `freelance-hiring` | 1 of 2 | Find a creator, agree what they will post |
 | Profile swipe deck `dating-swipe` | screen | 22 | built | `add-friends` | 1 of 4 | Decide yes or no on one person at a time |
 | Protected email address `email-obfuscation` | element | 22 | built | `text-links` | 1 of 1 | Show an address to people but not to robots |
 | Encryption and safety number `encryption-check` | component | 22 | built | `private-messaging` | 1 of 4 | Check that nobody reads along |
@@ -588,8 +588,8 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Give an article to a friend `gift-article-link` | component | 22 | built | `share-dialogs` | 1 of 2 | A subscriber opens one text for somebody else |
 | Teaching timeline `history-timeline` | component | 22 | reviewed | `timelines` | 0 of 0 | See events of history in order |
 | Draw and zoom on the live screen `live-drawing` | component | 22 | mapped |  | 0 of 0 | Marks or enlarges the screen during a talk |
-| Mail server settings `mail-server-settings` | component | 22 | mapped |  | 0 of 2 | Fill in or detect the incoming and outgoing server, port, lock and sign-in kind |
-| Member flair `member-flair` | element | 22 | mapped |  | 0 of 3 | Small label beside a name that a member picks or is given in one community |
+| Mail server settings `mail-server-settings` | component | 22 | built | `connect-and-verify` | 1 of 2 | Fill in or detect the incoming and outgoing server, port, lock and sign-in kind |
+| Member flair `member-flair` | element | 22 | built | `community-groups` | 1 of 3 | Small label beside a name that a member picks or is given in one community |
 | Move posts to another thread `move-posts-between-threads` | flow | 22 | built | `moderator-tools` | 1 of 2 | Picks posts that left the subject and moves them to a new or existing thread |
 | Official warning to a member `official-warning-to-a-member` | flow | 22 | built | `moderator-tools` | 1 of 2 | Tells a member what they did wrong and counts it, before harder steps |
 | Photo slideshow on a screen `photo-frame-slideshow` | screen | 22 | built | `journals` | 1 of 1 | Pictures of the family on a display at rest |
@@ -603,28 +603,28 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Photograph a problem `solve-by-photo` | flow | 22 | built | `ai-tutors` | 1 of 3 | Take a picture of an exercise and get the steps |
 | Song recognition `song-recognition` | flow | 22 | built | `music-libraries` | 1 of 2 | Find out what is playing |
 | Student portfolio `student-portfolio` | page | 22 | built | `school-reports` | 1 of 1 | Work collected over time |
-| Take over a colleague's draft `take-over-a-colleagues-draft` | flow | 22 | mapped |  | 0 of 2 | Find what others left unfinished, complete and send it, while the first writer stays the author |
+| Take over a colleague's draft `take-over-a-colleagues-draft` | flow | 22 | built | `work-handovers` | 1 of 2 | Find what others left unfinished, complete and send it, while the first writer stays the author |
 | Textbook chapter `textbook-page` | layout | 22 | reviewed | `lesson-pages` | 1 of 1 | Text, figures, boxes and tasks of a chapter |
 | Translation state of a text `translation-state-of-a-text` | element | 22 | mapped |  | 0 of 3 | Shows if one text is empty, needs a look, is translated or approved |
 | Word list with strength `vocabulary-list` | screen | 22 | built | `vocabulary-and-pronunciation` | 2 of 2 | Words you learned and which are fading |
-| Worksheet maker `worksheet-maker` | screen | 22 | mapped |  | 0 of 3 | Choose kind, level and number of tasks and get a sheet with answers to print |
+| Worksheet maker `worksheet-maker` | screen | 22 | built | `quiz-builders` | 1 of 3 | Choose kind, level and number of tasks and get a sheet with answers to print |
 | Call for contributions `write-for-us` | page | 22 | built | `magazine-and-member-websites` | 1 of 1 | What to send and how it is judged |
 | Writing prompt `writing-prompt` | component | 22 | built | `journals` | 1 of 3 | An idea that helps to start writing |
 | Change case menu `change-case-menu` | component | 21 | mapped |  | 0 of 3 | Turns marked text into capitals, small letters or title case |
 | Correct a mass email already sent `correct-a-sent-mass-email` | flow | 21 | mapped |  | 0 of 2 | See the error, mend the link, write again to those hit, or decide to leave it |
 | Press kit builder `press-kit-builder` | screen | 21 | mapped |  | 0 of 0 | Photos, facts, quotes |
-| Cook with what I have `recipe-finder` | flow | 21 | mapped |  | 0 of 3 | Find a recipe from what is in the house |
+| Cook with what I have `recipe-finder` | flow | 21 | built | `meal-planners` | 1 of 4 | Find a recipe from what is in the house |
 | Screen playlist planner `signage-scheduler` | screen | 21 | mapped |  | 0 of 0 | Decide what public screens show and when |
 | Audio description track switch `audio-description-track-switch` | element | 20 | mapped |  | 0 of 0 | Turns on a spoken description of scenes |
 | Numbered captions `automatic-captions-with-numbers` | component | 20 | mapped |  | 0 of 2 | Gives figures and tables a caption whose number stays right when things move |
 | Radio or show schedule `broadcast-schedule` | page | 20 | mapped |  | 0 of 1 | When each show is on |
 | Call forwarding settings `call-forwarding` | component | 20 | mapped |  | 0 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
 | Embedded chat community `embedded-community` | component | 20 | mapped |  | 0 of 0 | Show who is online in a room elsewhere and join |
-| Embedded design file `embedded-design-file` | component | 20 | mapped |  | 0 of 0 | A live design file in the page |
-| Drive or camera connected `external-drives` | component | 20 | mapped |  | 0 of 0 | Open, import from or eject a device |
+| Embedded design file `embedded-design-file` | component | 20 | built | `embeds` | 1 of 1 | A live design file in the page |
+| Drive or camera connected `external-drives` | component | 20 | built | `photo-libraries` | 1 of 1 | Open, import from or eject a device |
 | File check report `file-validation-report` | component | 20 | mapped |  | 0 of 2 | Checks one file against its format and lists what is broken, to read or save |
 | Heading numbering `heading-numbering` | component | 20 | mapped |  | 0 of 2 | Give each heading level its own number pattern that counts by itself through the document |
-| Help page fault finder `help-page-fault-finder` | page | 20 | mapped |  | 0 of 2 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
+| Help page fault finder `help-page-fault-finder` | page | 20 | built | `content-screen` | 1 of 3 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
 | My teams `live-sport-feed` | page | 20 | mapped |  | 0 of 0 | Scores and news of teams you follow |
 | Highlights reel `match-highlights` | screen | 20 | mapped |  | 0 of 0 | Go through the key moments of a match |
 | Review found details `metadata-match-review` | component | 20 | mapped |  | 0 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
@@ -634,8 +634,8 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Pick your own roles `pick-your-own-roles` | component | 20 | mapped |  | 0 of 2 | Members choose interests or topics and get the matching label and rooms |
 | Podcast episode manager `podcast-manager` | screen | 20 | mapped |  | 0 of 0 | Upload episodes, write notes, see plays |
 | Proofing language for a text `proofing-language-picker` | element | 20 | mapped |  | 0 of 3 | Say which language a passage is in, so spelling and hyphens follow it |
-| Section break ornament `section-break-ornament` | component | 20 | mapped |  | 0 of 0 | Small mark between scenes or parts of a text |
-| Text encoding picker `text-encoding-picker` | component | 20 | mapped |  | 0 of 2 | Choose the character set when text shows wrong signs |
+| Section break ornament `section-break-ornament` | component | 20 | built | `dividers` | 1 of 1 | Small mark between scenes or parts of a text |
+| Text encoding picker `text-encoding-picker` | component | 20 | built | `imports-exports` | 1 of 3 | Choose the character set when text shows wrong signs |
 | Translation word count and cost `translation-cost-report` | screen | 20 | mapped |  | 0 of 2 | Counts new, similar and repeated words of a job and what they cost |
 | Two-pane file transfer `two-pane-file-transfer` | screen | 20 | mapped |  | 0 of 0 | Local and far files side by side |
 | Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 3 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |

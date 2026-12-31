@@ -4,7 +4,7 @@
   "section": "storefront",
   "usefulness": 70,
   "job": "See what something really costs and whether it is a good price.",
-  "summary": "Sale price, per unit, from price, tax, member price, by quantity, by country, a first price, badges and instalments.",
+  "summary": "Sale price, 30-day low, per unit, from price, tax, member, quantity, country, first price, badges, instalments.",
   "aka": [
     "price tag",
     "price display",
@@ -45,7 +45,13 @@
     "parity pricing",
     "country discount",
     "localized pricing",
-    "geo pricing"
+    "geo pricing",
+    "lowest price in 30 days",
+    "30-day low",
+    "reference price",
+    "prior price",
+    "Omnibus price note",
+    "lowest earlier price"
   ],
   "tags": [
     "price",
@@ -54,7 +60,8 @@
     "badge",
     "tax",
     "shop",
-    "country"
+    "country",
+    "30 days"
   ],
   "decide": [
     {
@@ -106,6 +113,11 @@
       "if": "You sell courses, software or downloads worldwide, and one price is too much for many countries",
       "use": "lower-price-for-your-country",
       "because": "The visitor sees the reason and the saving, and the card at the checkout proves the country."
+    },
+    {
+      "if": "You announce a reduction to people in the EU, or want one that nobody can doubt",
+      "because": "The saving is counted from the lowest price of the last 30 days, and that price is named.",
+      "use": "lowest-price-in-30-days"
     }
   ],
   "compare": {
@@ -186,6 +198,13 @@
         "The country, then the card",
         "Yes, once it is used",
         "Wrong country, or a foreign card"
+      ],
+      "lowest-price-in-30-days": [
+        "Lowest price in 30 days",
+        "2, or 3 with usual price",
+        "A cheaper day in the past",
+        "Yes, as a second line",
+        "Smaller percent, needs price history"
       ]
     }
   },
@@ -199,8 +218,8 @@
     "Delivery cost as a second line: \"plus $9.50 delivery\"",
     "Price per month for a subscription",
     "A deposit or a returnable bottle as an extra line",
-    "Lowest price of the last 30 days as a line of its own",
-    "Free first, one cheaper year, or a price to win somebody back"
+    "Free first, one cheaper year, or a price to win somebody back",
+    "The 30-day low with a curve that opens, or as a line alone"
   ],
   "pitfalls": [
     "An old price that was never asked, or only for a day. In the EU it has to be the lowest one of the last 30 days.",
@@ -215,7 +234,8 @@
     "\"Only 2 left\" that is always there.",
     "Sale, New, Bestseller and Free delivery on one picture.",
     "An instalment in larger type than the whole price.",
-    "The later price in small grey type or behind a star. Put it beside the first one, with the day it starts."
+    "The later price in small grey type or behind a star. Put it beside the first one, with the day it starts.",
+    "Raising a price for a week to make the sale look larger. Counted from the 30-day low, the saving is gone."
   ],
   "usedIn": [
     "product-pages",
@@ -234,7 +254,8 @@
     "comparisons",
     "number-fields",
     "plan-pickers",
-    "checkouts"
+    "checkouts",
+    "price-history-and-advice"
   ],
   "sources": [
     {
@@ -338,6 +359,22 @@
       "url": "https://partner.steamgames.com/doc/store/pricing/currencies",
       "publisher": "Steamworks",
       "howUsed": "A price of its own per currency and region.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "A price reduction must be calculated on the basis of the lowest price in the last 30 days (C-330/23, Aldi Süd)",
+      "url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf",
+      "publisher": "Court of Justice of the European Union",
+      "howUsed": "A percentage or a word such as \"highlight\" has to be worked out from the lowest price of at least 30 days before; naming that price is not enough.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Price discounts in ads: lowest price in last 30 days",
+      "url": "https://www.eccnederland.nl/en/news/price-discounts-ads-lowest-price-last-30-days",
+      "publisher": "European Consumer Centre Netherlands",
+      "howUsed": "An offer that costs as much as the lowest price of the last 30 days is not a discount.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1345,6 +1382,106 @@
         "commerce",
         "education",
         "content"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "lowest-price-in-30-days",
+      "name": "Lowest price of the last 30 days",
+      "usefulness": 48,
+      "idea": "Under the price stands the lowest one of the last 30 days, and the percent is counted from it.",
+      "bestFor": "Shops that sell to people in the EU, and any shop with sales every few weeks.",
+      "avoidWhen": "You keep no price history, or never reduce prices: the plain price is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The saving is true, and the shopper can check it",
+          "One rule for every sale, worked out by the shop system"
+        ],
+        "costs": [
+          "The percent is often smaller than counted from the usual price",
+          "Every price change has to be stored, for each version and country"
+        ]
+      },
+      "seenIn": [
+        "Online shops in the EU, since the rule on price reductions",
+        "Court of Justice, C-330/23: the percentage counts from this price"
+      ],
+      "spec": {
+        "anatomy": [
+          "Price, large",
+          "Percent off, as a small label beside it",
+          "\"Lowest price of the last 30 days: €56.00\"",
+          "The usual price, smaller, grey, not struck through",
+          "A button that opens a small curve of the 30 days: the low is marked, today is a dot"
+        ],
+        "flow": [
+          "Read the price and the line under it",
+          "Open the curve if you want to see when it was cheaper",
+          "Choose another colour: price, percent, line and curve change together"
+        ],
+        "behaviour": [
+          "The lowest price is looked up for the 30 days before the reduction began, for this version and this country. It is never typed in",
+          "Percent = 1 minus price divided by that low, rounded down to a whole number",
+          "If the price is not under the low, there is no percent and no word such as sale. The line stays and says why",
+          "The usual price may stand there, but no saving is counted from it",
+          "Not on sale: only the price. No line, no percent",
+          "On a card the line is short: \"30-day low €56.00\"",
+          "Steps in the curve, no slopes: a price holds until it changes"
+        ],
+        "states": [
+          "Default: 12% off, counted from the low",
+          "Curve open",
+          "No saving: it was as cheap two weeks ago",
+          "Not on sale: the plain price"
+        ],
+        "keyboard": [
+          "Tab: the curve button, the colours, then the cart",
+          "Enter: opens and closes the curve"
+        ],
+        "phone": "The same lines under each other. The curve takes the full width.",
+        "a11y": [
+          "The price block is announced when the colour changes",
+          "The curve has a text with every price and its first day",
+          "No struck-through price that could be read as today’s"
+        ],
+        "copy": [
+          "\"Lowest price of the last 30 days: €56.00\"",
+          "\"Usual price €64.00. The saving is not counted from it.\"",
+          "Not \"was\", which leaves open when it was"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "On the shelf label: the price, and the 30-day low in the second line."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The same line under each offer, with the day the prices were read."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Forty-nine euros. The lowest price in thirty days was fifty-six.\""
+        }
+      ],
+      "alternatives": [
+        "was-and-now",
+        "price-history-and-advice",
+        "product-badges"
+      ],
+      "states": [
+        "default",
+        "price-curve",
+        "no-saving",
+        "not-on-sale"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "commerce"
       ]
     }
   ],

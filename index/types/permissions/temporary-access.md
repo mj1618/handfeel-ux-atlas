@@ -3,7 +3,7 @@
 
 Give extra access until a set day or hour. It ends by itself.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.
@@ -113,7 +113,7 @@ First the lists, with “Give extra access” fixed at the bottom. It opens the 
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Give access in steps (grant access wizard)](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/things-people-rights.md): Tick the things, the people and the rights. One sentence says what will change before you give it.
 - Alternative to [Guest list with end dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/guest-list.md) in Apps and people with access: Guests have their own tab: what each can open, who invited them, and the day access ends.
-- Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
+- Alternative to [Copy access from a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/copy-access-from-a-colleague.md): Choose whose access to copy. See what differs, untick what is not needed, then give it.
 
 ## Tested by agents, not by people
 

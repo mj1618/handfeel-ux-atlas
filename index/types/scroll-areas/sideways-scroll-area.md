@@ -3,7 +3,7 @@
 
 Wide content moves left and right inside its frame, the page stays still.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables by week or month, rows of cards or pictures, code, wide charts
@@ -82,3 +82,4 @@ The first column shrinks to 128 px and its names wrap, so two weeks fit beside i
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - Alternative to [Scroll hint (more below)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/more-below-hint.md): An arrow, or the next part peeking in, says that the page goes on. It leaves once you scroll.
+- Alternative to [One screen at a time (scroll snapping)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/one-screen-at-a-time.md): Each scroll goes to the next full screen, down or sideways, with dots that show how many.

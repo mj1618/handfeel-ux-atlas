@@ -3,7 +3,7 @@
 
 Type the number and PIN, or scan the card, and see what is left in one large figure.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any shop with cards that go from hand to hand. Link it in the footer and on the card.

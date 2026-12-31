@@ -4,7 +4,7 @@
 Know what was decided and who does what by when, without listening to the meeting again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: meeting summary, meeting minutes, meeting recap, AI meeting notes, notetaker, call summary, action items, follow-ups, decision log, agenda, transcript, 1-on-1 notes, standup notes, meeting type template, meeting note template, call profile, AI notes template, note template by meeting type, meeting types.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: meeting summary, meeting minutes, meeting recap, AI meeting notes, notetaker, call summary, action items, follow-ups, decision log, agenda, transcript, 1-on-1 notes, standup notes, meeting type template, meeting note template, call profile, AI notes template, note template by meeting type, meeting types, board portal, board pack, board book, board pack and minutes, board papers, board meeting software, vote on a resolution, sign minutes, declare a conflict of interest, committee papers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person takes notes for themselves and types only key words: **Your notes, completed by AI** (`your-notes-completed-by-ai`). It keeps their choice of what mattered and fills in the rest.
 - If the recap goes to customers or people who were not there: **Review and share the recap** (`review-and-share`). Names, gaps and private remarks are dealt with before anything is sent.
 - If the same people have sales calls, interviews and team meetings, and one summary fits none of them: **Notes by kind of meeting** (`notes-by-kind-of-meeting`). Each kind keeps its own parts, and the calendar title picks it, so nobody has to remember.
+- If a board or committee gets papers before the meeting and has to decide by vote: **Board papers with votes** (`board-papers-with-votes`). Papers, vote, interests and the minutes to sign stand at the item they belong to.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Your notes, completed by AI | Key words, then AI | Your own words | Yes | Key words only | Missed what you did not type | Good for reading, typing is slower |
 | Review and share the recap | After, corrected by the host | Three things to check | Usually | None | Waits for the host | Good, with a send bar |
 | Notes by kind of meeting | Set up once, before | The parts you chose | Works with or without | None | Title picks the wrong kind | One kind at a time |
+| Board papers with votes | Before, papers from the secretary | What you still have to do | No | Votes are closed and shown | Nobody reads the papers | Agenda first, then one item |
 
 ## Options
 
@@ -66,6 +68,11 @@ The host answers a few questions, keeps private lines out and chooses who gets i
 Each kind of meeting has its own parts and things to listen for; the calendar title picks the kind. Best for: People whose week mixes customer calls, interviews, one-on-ones and team meetings, with notes written by AI or into a template. Avoid when: All meetings are alike, or there are only a few a month. One good summary is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/notes-by-kind-of-meeting.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/notes-by-kind-of-meeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/notes-by-kind-of-meeting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/notes-by-kind-of-meeting.html)
 
+### 8. Board papers with votes (`board-papers-with-votes`)
+
+The agenda with its papers as one book: read a page, note something, vote, sign the last minutes. Best for: Boards, committees, associations, owners’ meetings and school councils, on a tablet or laptop. Avoid when: The team talks and decides on the spot. A shared agenda is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/board-papers-with-votes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/board-papers-with-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/previews/board-papers-with-votes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/meeting-notes/board-papers-with-votes.html)
+
 ## Pitfalls
 
 - A summary with no way to the words behind it. People either trust it blindly or listen to everything again.
@@ -79,9 +86,10 @@ Each kind of meeting has its own parts and things to listen for; the calendar ti
 - Not saying that a meeting is recorded, or hiding how to stop it.
 - Recurring notes copied by hand, so tasks exist twice and one copy is never ticked.
 - A template people must pick before each meeting. They forget: let the title pick it and allow a change.
+- Showing how others voted while a vote is open. Later voters follow the first.
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md), [Waiting room, people, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=meeting-notes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.json

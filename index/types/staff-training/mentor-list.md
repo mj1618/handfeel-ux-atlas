@@ -78,4 +78,4 @@ The list fills the screen without jobs. A press opens the person as a page with 
 
 - [Mentor matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/mentor-match.md): Answer three questions and get one best match with reasons, and two others.
 - [Who to ask, by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/who-to-ask-by-topic.md) in Staff directories and org charts: A list of everyday questions; each shows the one person to ask today and how.
-- [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md): Compare offers for a one-off job, set the money aside, and pay when the work is done.
+- [Hiring a freelancer: bids and safe payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring.md): Find the right person for a one-off job, agree on price and work, and pay when it is done.

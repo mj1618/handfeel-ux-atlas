@@ -3,7 +3,7 @@
   "name": "Patient registration and requests",
   "section": "page-examples",
   "job": "Register, ask for a time or medicine, and be ready before the visit.",
-  "summary": "Registration, appointments, written answers, treatment by questionnaire, repeats, signed consent and video visits.",
+  "summary": "Registration, appointments, written answers, treatments, repeats, changing pharmacy, signed consent and video visits.",
   "usefulness": 45,
   "aka": [
     "new patient form",
@@ -44,7 +44,13 @@
     "eligibility quiz",
     "suitability quiz",
     "prescriber review",
-    "treatment consultation form"
+    "treatment consultation form",
+    "prescription transfer",
+    "transfer a prescription",
+    "pharmacy transfer",
+    "switch pharmacy",
+    "change pharmacy",
+    "move my medicines"
   ],
   "tags": [
     "health",
@@ -54,7 +60,8 @@
     "prescription",
     "video",
     "triage",
-    "symptoms"
+    "symptoms",
+    "pharmacy"
   ],
   "decide": [
     {
@@ -111,6 +118,11 @@
       "if": "You sell a treatment that needs a prescription, without a visit",
       "use": "treatment-by-questionnaire",
       "because": "A prescriber decides on the answers, and people pay only after a yes. Not tested yet."
+    },
+    {
+      "if": "People change pharmacy and want their medicines to come along",
+      "use": "move-a-prescription",
+      "because": "They name the old pharmacy and send a photo or a number, and you do the asking. Not tested yet."
     }
   ],
   "compare": {
@@ -210,6 +222,14 @@
         "A prescriber decides the same day",
         "Good, one column",
         "High: prescribers and rules"
+      ],
+      "move-a-prescription": [
+        "Patient, new to a pharmacy",
+        "One page, five short parts",
+        "2 to 3 minutes",
+        "New pharmacy asks the old one",
+        "Good, camera for the label",
+        "High: reading labels, pharmacies"
       ]
     }
   },
@@ -233,7 +253,8 @@
     "A video link that fails at the moment of the visit. Check before, and offer the phone.",
     "A silent waiting room. Say how late it is, and that nothing has to be pressed.",
     "Approving a batch in which one request has a warning. Keep those apart.",
-    "Asking patients again for what the clinic already knows."
+    "Asking patients again for what the clinic already knows.",
+    "Moving a medicine without saying what to do until it arrives. Ask how many days are left, and say where the next pack comes from."
   ],
   "usedIn": [
     "health-screen",
@@ -248,7 +269,10 @@
     "slot-pickers",
     "signature-fields",
     "call-set-up",
-    "multi-step-forms"
+    "multi-step-forms",
+    "medicines-and-interactions",
+    "camera-capture",
+    "prescriptions"
   ],
   "sources": [
     {
@@ -412,6 +436,30 @@
       "url": "https://www.nhs.uk/medicines/sumatriptan/taking-sumatriptan-with-other-medicines-and-herbal-supplements/",
       "publisher": "NHS",
       "howUsed": "The illnesses and medicines that the health questions ask about.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Transfer a prescription",
+      "url": "https://www.hy-vee.com/my-pharmacy/transfer",
+      "publisher": "Hy-Vee",
+      "howUsed": "The form: name, birth date, phone, old pharmacy and its phone, number and name of each prescription, add another. Basis for move-a-prescription.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The FuzeRx app",
+      "url": "https://hello.fuzehealth.com/blog/post/the-fuzerx-app",
+      "publisher": "Fuze Health",
+      "howUsed": "A photo of the label is enough when number, pharmacy and its contact details can be read. Basis for the photo.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to transfer a prescription",
+      "url": "https://portal.ct.gov/dcp/knowledge-base/articles/drug-control/patients/prescription-transfers",
+      "publisher": "Connecticut Department of Consumer Protection",
+      "howUsed": "Some controlled medicines cannot be moved, and the patient has to ask the prescriber. Basis for the state moved.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1582,6 +1630,124 @@
       "apps": [
         "health",
         "commerce"
+      ]
+    },
+    {
+      "id": "move-a-prescription",
+      "name": "Move a prescription to this pharmacy",
+      "usefulness": 33,
+      "idea": "Name your old pharmacy, send a photo of the label or its number, and the new one asks for you.",
+      "bestFor": "Pharmacies that take new customers, in the shop or online.",
+      "avoidWhen": "All prescriptions already sit in one national system that any pharmacy can open.",
+      "tradeoffs": {
+        "gains": [
+          "The patient never has to call the old pharmacy",
+          "Everything can move without finding one number",
+          "Each medicine says whether it moved, and why not"
+        ],
+        "costs": [
+          "The old pharmacy may take days to answer",
+          "Staff must check what the photo said"
+        ]
+      },
+      "seenIn": [
+        "Hy-Vee",
+        "FuzeRx"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the new pharmacy: \"Move your prescriptions to Elm Street Pharmacy\"",
+          "Where are they now: search for the old pharmacy by name or suburb",
+          "What shall we move: everything, or only some medicines",
+          "For some: the list so far, \"Photo of a label\" and \"Type the number\"",
+          "Who are you: name, date of birth, mobile",
+          "How long will what you have at home last",
+          "Button that says what is sent, such as \"Ask Riverside Pharmacy for 2 medicines\"",
+          "Beside it: what happens next, in three steps, and what cannot be moved"
+        ],
+        "flow": [
+          "Choose the old pharmacy",
+          "Choose everything, or add medicines one by one",
+          "A photo is read in about a second. The label stands beside the fields, with a mark on any digit that is not sure",
+          "Correct it, then \"Yes, add it\"",
+          "Send. The page turns into the state of the move: asked, sent, ready to order here",
+          "Later each medicine is \"Moved\", or has its reason and a button for the next step"
+        ],
+        "behaviour": [
+          "An old pharmacy that is not in the list can be typed in",
+          "A photo also fills in the old pharmacy if none is chosen",
+          "A number has 7 digits here; anything else says so beside the field",
+          "The same number twice is refused with a word",
+          "Everything needs no numbers. The list comes back and the patient chooses what to keep",
+          "Under 3 days left: a warning to get the next pack at the old pharmacy, or to call",
+          "No repeats left: the new pharmacy asks the doctor for a new prescription",
+          "Strong medicines that may not be moved get \"Ask my doctor\"",
+          "The old prescriptions stay in force until the move is done, and the move can be stopped"
+        ],
+        "states": [
+          "Default: old pharmacy and one medicine filled in",
+          "empty: nothing filled in",
+          "label-read: a photo was read and one digit is not sure",
+          "sent: asked, with the day it is usually done",
+          "moved: two moved, one cannot be moved"
+        ],
+        "keyboard": [
+          "Enter in the number field adds it",
+          "After adding, the focus is back on the button, ready for the next one",
+          "A missing answer gets the focus when you send"
+        ],
+        "phone": "One column. \"Photo of a label\" opens the camera at once, and the label stands above its fields. What happens next comes after the button.",
+        "a11y": [
+          "Everything or some is a radio group",
+          "The doubt about a digit is written beside the picture, not only marked in it",
+          "After sending, the heading has the focus"
+        ],
+        "copy": [
+          "\"We ask your old pharmacy for you. You do not have to call them.\"",
+          "\"The second digit is hard to read: 4 or 9?\"",
+          "\"Cannot be moved between pharmacies. Your doctor writes a new prescription\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The camera opens from the button"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "camera-capture/check-the-read-text",
+          "how": "Reading a number or name from a label"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "In the shop: put the old box under the reader, then your name"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "By phone: staff fill in the same page while you read the label out"
+        }
+      ],
+      "alternatives": [
+        "repeat-prescription",
+        "prescriptions/send-in-your-prescription",
+        "medicines-and-interactions/scan-medicine-label",
+        "medicines-and-interactions/price-and-stock-by-pharmacy"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "label-read",
+        "sent",
+        "moved"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "health"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Build the rounds yourself: each has its own people, and a yes or no, a score form, or no review at all.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offers, applications, entries or articles: many come in, and each round lets fewer through.
@@ -87,3 +87,4 @@ Rounds below each other, the open one in full width. The reviewer’s page comes
 - [Approvals side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/any-order-together.md): Everybody is asked at once and answers in any order. It goes on when enough of them said yes.
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md): Set who must approve up to which amount, and try the limits on an example.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Proposal from draft to decision (RFC)](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/proposal-from-draft-to-decision.md): A numbered draft is discussed and changed in the open. Then one person decides and writes why.

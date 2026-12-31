@@ -3,7 +3,7 @@
 
 All proof in the order it runs out; add the new file and it moves to its next date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Licences, certificates, insurance and regular checks that have to be renewed after you have passed once.
@@ -76,4 +76,4 @@ Each row becomes a block: date, paper, then two buttons side by side. The date f
 - [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md): Know what the business owns, where it is, who has it and what it is worth.
 - Alternative to [Audit readiness overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/ready-for-the-audit.md): How far each set of rules is met, what falls due before the audit, and who holds the open points.
 - Alternative to [Controlled documents with review dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controlled-documents.md): Each procedure has one valid version, a date for its next review, and a list of who holds a copy.
-- Alternative to [Controls mapped to standards](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/controls-to-standards.md): What you do down the side, standards across; one proof counts for every standard in its row.
+- Alternative to [Register of laws and duties](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/laws-that-apply.md): Every law that applies to you: why it does, who looks after it, the proof, and what changes next.

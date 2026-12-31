@@ -3,7 +3,7 @@
 
 Press the first and the last day; taken days are crossed out and the total appears.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things rented for an event or a trip: cameras, costumes, tools, vans, tents, rooms

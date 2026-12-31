@@ -3,7 +3,7 @@
 
 A row of the products you opened before, newest first, with the full list in a drawer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where people look at many near things over days: tools, furniture, clothes, electronics.

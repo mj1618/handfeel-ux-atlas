@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the kind of account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p { margin: 0; text-wrap: pretty; } :is(h1, h2):focus { outline: none; } ul { margin: 0; padding: 0; list-style: none; }
+  .page { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); display: grid; gap: var(--sp-6); } .page h1 { font-size: 28px; line-height: 1.2; } .page h1 + p { margin-top: var(--sp-2); color: var(--text-muted); } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .kinds .ui-choice { align-items: flex-start; }
+  .vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .vs h2 { margin-bottom: 8px; } .vs li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; padding: 7px 0; } .vs .ui-icon { margin-top: 2px; color: var(--text-muted); } .vs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ask { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .ask .ui-fields { max-width: none; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .acts p { flex: 1 1 300px; }
+  .done { display: grid; gap: var(--sp-4); } .done li { display: flex; gap: 10px; padding: 4px 0; } .done .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  @media (max-width: 760px) { .page { padding: var(--sp-4); } .page h1 { font-size: 24px; } .kinds, .vs { grid-template-columns: minmax(0, 1fr); } .kinds { gap: 8px; } .vs { gap: var(--sp-5); } .acts .ui-btn { width: 100%; } .acts p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<script>
+{
+  const $ = (s) => document.querySelector(s), icon = ui.icon, h = ui.escape, TODAY = ui.date.today(), DAY = (n) => ui.date.text(ui.date.addDays(TODAY, n));
+  const KIND = {
+    business: { n: 'Business', d: 'You sell or work under a business name', way: 'You can go back for 30 days', to: 'Change to business', back: `Until ${DAY(30)} you can go back to personal. Then invoices carry your business number, and it stays.`,
+      get: [['Business name on invoices'], ['Up to 5 people can work here'], ['Tax reports']], lose: [['The family discount', '$4 a month more from January'], ['A private profile', 'Your business name and town are public']], stay: [['218 invoices, 61 customers'], ['Email, password and address']], after: ['Your 218 invoices and 61 customers are here', 'You sign in as before'],
+      ask: [['bn', 'Business name', 'Pellrowe Studio', 'text'], ['no', 'Business number', '', 'text', 'The one on your registration'], ['kind', 'Kind of business', '', ['', 'Sole trader', 'Company', 'Partnership', 'Club or charity']]] },
+    shared: { n: 'Shared', d: 'Several people answer from one address', way: 'You can go back at any time', to: 'Change to shared', back: 'You can make it personal again at any time. You then say who keeps it.',
+      get: [['Several people read and answer', 'Each with their own sign-in'], ['Everybody sees who answered']], lose: [['Your password for this account', 'You open it from your own account'], ['Private notes', 'All 14 become visible. Delete them first if you like']], stay: [['All messages and appointments'], ['priya@pellrowe.example']], after: ['All messages and appointments are here', 'priya@pellrowe.example still works', 'You open it from your own account'],
+      ask: [['who', 'Who else may use it', '', 'email', 'You can add more later'], ['main', 'Who looks after it', 'Priya Raghunathan', ['Priya Raghunathan', 'The person above']]] },
+    org: { n: 'Organisation', d: 'The account belongs to a company, not to you', way: 'You cannot go back', to: 'Change to organisation', final: true, back: 'This cannot be undone. To keep a personal account as well, make a new organisation instead.',
+      get: [['Owners, teams and rights'], ['It stays when you leave']], lose: [['Signing in with this account', 'You sign in with another account of yours'], ['Your profile page and followers']], stay: [['Projects and files'], ['The name pellrowe']], after: ['All projects and files are here', 'The address and the name stay'],
+      ask: [['own', 'Account that becomes the owner', '', 'email', 'Another account that you can sign in to']], block: ['Leave the group “Pellrowe Events” first', 'An account that belongs to a group cannot become an organisation.', 'Leave the group'] }
+  };
+  let kind, data, view, sure, left, tried;
+  const li = (i) => ([t, d]) => `<li>${icon(i, 'sm')}<span>${t}${d ? `<small>${d}</small>` : ''}</span></li>`;
+  const field = ([id, l, v, t, help]) => { const val = data[id] ?? v; return `<div class="ui-field ${KIND[kind].ask.length > 2 ? 'is-third' : 'is-half'}"><label class="ui-label" for="${id}">${l}</label>${Array.isArray(t) ? `<span class="ui-select"><select id="${id}" aria-describedby="${id}-e">${t.map((o) => `<option value="${o}" ${o === val ? 'selected' : ''}>${o || 'Choose'}</option>`).join('')}</select></span>` : `<input class="ui-input" id="${id}" type="${t}" value="${h(val)}" autocomplete="off" aria-describedby="${id}-h ${id}-e">`}${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>`; };
+  function draw() {
+    const k = KIND[kind], blocked = k.block && !left;
+    if (view === 'done') { $('#page').innerHTML = `<div><h1 tabindex="-1">This is now ${kind === 'shared' ? 'a shared' : kind === 'org' ? 'an organisation' : 'a business'} account</h1><p>${kind === 'business' ? h(data.bn || 'Pellrowe Studio') + ' stands on every invoice from now on.' : kind === 'shared' ? `${h(data.who)} gets an email and can start.` : `${h(data.own)} is the owner. Sign in with it from now on.`}</p></div><div class="done"><ul>${k.after.map((t) => `<li>${icon('check', 'sm')}<span>${t}</span></li>`).join('')}</ul></div><div class="acts"><p class="ui-muted">${k.back}</p>${k.final ? '' : '<button class="ui-btn ui-btn--lg" type="button" id="undo">Go back to personal</button>'}</div>`; return; }
+    $('#page').innerHTML = `<div><h1 tabindex="-1">Change the kind of account</h1><p>priya@pellrowe.example is a personal account now. What should it be?</p></div>
+      <div class="kinds" role="radiogroup" aria-label="Kind of account">${Object.entries(KIND).map(([id, x]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="${id}" ${id === kind ? 'checked' : ''}><span class="ui-choice__text"><b>${x.n}</b><span class="ui-small">${x.d}</span><span class="ui-small ui-muted">${x.way}</span></span></label>`).join('')}</div>
+      <div class="vs" aria-live="polite"><section><h2>You get</h2><ul>${k.get.map(li('plus')).join('')}</ul></section><section><h2>You lose</h2><ul>${k.lose.map(li('minus')).join('')}</ul></section><section><h2>Stays as it is</h2><ul>${k.stay.map(li('check')).join('')}</ul></section></div>
+      ${blocked ? `<div class="ui-alert ui-alert--warn" id="block">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${k.block[0]}</p><p>${k.block[1]}</p></div><button class="ui-btn ui-btn--sm" type="button" id="leave">${k.block[2]}</button></div>` : `<form class="ask" id="f" novalidate><div><h2>${kind === 'business' ? 'Only three things are missing' : kind === 'shared' ? 'Two things to decide' : 'One thing is missing'}</h2></div><div class="ui-fields">${k.ask.map(field).join('')}</div>
+      ${k.final ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="sure" ${sure ? 'checked' : ''}><span>I know that this cannot be undone</span></label><p class="ui-error" id="sure-e" hidden>${icon('alert', 'sm')}<span>Tick this first</span></p>` : ''}
+      <div class="acts"><p class="ui-muted">${k.back}</p><button class="ui-btn ui-btn--primary ui-btn--lg">${k.to}</button></div></form>`}`;
+    if (tried) check();
+  }
+  const say = (id, t) => { const p = $(`#${id}-e`), i = $(`#${id}`); p.hidden = !t; if (t) { p.querySelector('span').textContent = t; i.setAttribute('aria-invalid', 'true'); } else i.removeAttribute('aria-invalid'); return !!t; };
+  const wrong = (id) => { const v = $(`#${id}`).value.trim(); return id === 'no' ? v.replace(/\D/g, '').length < 6 ? 'Write the number with all its digits' : '' : id === 'kind' ? v ? '' : 'Choose one' : id === 'who' || id === 'own' ? !/^\S+@\S+\.\S+$/.test(v) ? 'Write an email address, such as malik@pellrowe.example' : v === 'priya@pellrowe.example' ? 'This is the account you are changing' : '' : v ? '' : 'Write a name'; };
+  function check() { const bad = KIND[kind].ask.map((a) => a[0]).filter((id) => say(id, wrong(id))); if (KIND[kind].final && !$('#sure').checked) { $('#sure-e').hidden = false; bad.push('sure'); } return bad; }
+  document.addEventListener('submit', (e) => { e.preventDefault(); tried = true; const bad = check(); if (bad.length) return $(`#${bad[0]}`).focus(); const b = e.target.querySelector('.ui-btn--primary'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { view = 'done'; tried = false; draw(); scrollTo(0, 0); $('h1').focus(); ui.settle($('.acts')); }, 700); });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'k') { kind = t.value; tried = false; draw(); $(`[name="k"][value="${kind}"]`).focus({ preventScroll: true }); return; } if (t.id === 'sure') { sure = t.checked; $('#sure-e').hidden = true; return; } if (t.id) { data[t.id] = t.value; if (t.getAttribute('aria-invalid')) say(t.id, wrong(t.id)); } });
+  document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'leave') { left = true; draw(); $('#own').focus(); ui.toast('You left “Pellrowe Events”', { action: 'Undo', onAction() { left = false; draw(); } }); } if (id === 'undo') { view = ''; draw(); $('h1').focus(); ui.settle($('.acts')); ui.toast('This is a personal account again. Nothing is lost.'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; view = ''; data = {}; sure = left = tried = false; kind = s === 'to-shared' ? 'shared' : s === 'something-first' || s === 'no-way-back' ? 'org' : 'business'; if (s === 'no-way-back') left = true; if (s === 'facts-missing') tried = true; if (s === 'changed') view = 'done'; draw(); });
+}
+</script>
+</body>
+</html>

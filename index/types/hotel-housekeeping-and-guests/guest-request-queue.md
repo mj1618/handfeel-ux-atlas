@@ -79,6 +79,6 @@ Room at the left, wish, then time in one line, the button at the right. The fiel
 ## Also consider
 
 - [Guest request menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-menu.md): Eight pictures: towels, taxi, wake-up call. Press one, answer a question, see when it comes.
-- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, or for something extra, and get a clear yes or no with cost and date.
+- [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.
 - [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md): Say you are here or coming, and know how long it takes and what has changed.
 - Alternative to [Lost and found log](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/lost-and-found.md): Found things with photo, number and shelf, compared with what guests say they have lost.

@@ -3,7 +3,7 @@
 
 Lessons are stops on one path. Each opens the next, and a check opens the next level.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Skills that build on each other and are practised a little every day: languages, music, maths, safety training.

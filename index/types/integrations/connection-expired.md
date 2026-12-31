@@ -3,7 +3,7 @@
 
 A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 
-One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with connections that end by themselves: accounting, banks, mail, calendars, shops.

@@ -4,7 +4,7 @@
 Put your own words or parts on a product and see it before you buy.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: product personaliser, product customiser, personalizer, engraving, custom text, print on demand editor, name and number picker, kit number, product add-ons, product extras, paid options, installation service, item question before cart, order note, cart note, gift message, packing slip message.
+10 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: product personaliser, product customiser, personalizer, engraving, custom text, print on demand editor, name and number picker, kit number, product add-ons, product extras, paid options, installation service, item question before cart, order note, cart note, gift message, packing slip message, glasses order, optical order, prescription lenses, made to measure, custom tailoring, bespoke order, tailor, save design, saved configuration, design code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you cannot make it without an answer: **Required questions before the cart** (`questions-before-cart`). One question at a time, and the button names what is missing.
 - If a few customers need to tell the shop something: **Order note in the cart** (`order-note`). One quiet link. Everybody else passes by.
 - If the words are for the person who gets the parcel: **Gift message per item** (`gift-message-per-item`). Each item has its own message, seen as it will be printed.
+- If people are not ready to buy, or finish in the shop: **Save a design for later, with link and code** (`save-and-come-back`). A link to send, a code to read out, and it says what changed since.
+- If the product is cut to the size of one person or window: **Made to measure, one measure at a time** (`made-to-my-measures`). One measure at a time with a picture, and odd figures are questioned.
+- If which parts fit depends on a prescription: **Glasses with prescription lenses** (`glasses-with-your-measures`). What does not suit is crossed out with the reason, before anybody pays.
 
 ## Compare
 
@@ -28,6 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ready-made designs with your name | A choice and a name | Designs with your name | 1 or 2 | No | Draw the designs once |
 | Print editor on the product | Text and pictures, placed | The print area | 1 or more | No | Check pictures, print files |
 | Required questions before the cart | An answer to each question | The open question | 0 to 2 | No, all are needed | Order of the questions |
+| Save a design for later, with link and code | Nothing new | Link and code | 0 | Yes | Keep old designs opening |
+| Made to measure, one measure at a time | Five measures | The tape on the picture | 5, one at a time | No, it is cut to them | Limits and pictures per measure |
+| Glasses with prescription lenses | A prescription | Glasses and lens thickness | 5 to 7 | No, lenses need it | Lens rules, optician’s check |
 
 ## Options
 
@@ -66,6 +72,21 @@ Add text and pictures, then drag and size them inside the print area. Best for: 
 One question at a time. Each folds into its answer, and the button names what is missing. Best for: Made to order: sizes, name and number, choices without a sensible default. Avoid when: A sensible default exists: choose it, and let people change it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/questions-before-cart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/questions-before-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/questions-before-cart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/questions-before-cart.html)
 
+### 8. Save a design for later, with link and code (`save-and-come-back`)
+
+Save what you made: it gets a link, a short code for the shop, and a place in your account. Best for: Products people think about for days, show to somebody, or finish in the shop: kitchens, sofas, bikes, printed gifts. Avoid when: It takes under a minute to make again: the cart is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/save-and-come-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/save-and-come-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/save-and-come-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/save-and-come-back.html)
+
+### 9. Made to measure, one measure at a time (`made-to-my-measures`)
+
+A picture shows where the tape goes. Type one measure, then the next. Odd numbers are questioned. Best for: Shirts, suits, dresses, curtains and blinds: anything cut to size for one buyer. Avoid when: Ready sizes do the job: a size guide is quicker and can be returned.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/made-to-my-measures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/made-to-my-measures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/made-to-my-measures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/made-to-my-measures.html)
+
+### 10. Glasses with prescription lenses (`glasses-with-your-measures`)
+
+Type your prescription or take a photo of it. Lenses that do not suit it are crossed out, with the reason. Best for: Opticians, sports goggles, diving masks, hearing aids: parts that depend on a personal prescription. Avoid when: The strength does not change what can be bought, as with ready reading glasses.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/glasses-with-your-measures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/glasses-with-your-measures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/previews/glasses-with-your-measures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/product-personalisers/glasses-with-your-measures.html)
+
 ## Pitfalls
 
 - A text field without a preview. People cannot judge size, line breaks or typeface.
@@ -81,6 +102,6 @@ One question at a time. Each folds into its answer, and the button names what is
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Gifts, tips and other basket choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers.md), [Gifts, tips and other basket choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Virtual try-on and saved sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Logo, card, flyer and invitation makers](https://mj1618.github.io/handfeel-ux-atlas/index/types/logo-and-card-makers.md), [Beauty, furniture, flower and jewellery shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=product-personalisers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers.json
