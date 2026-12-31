@@ -97,6 +97,7 @@ The index becomes a strip of team names that scrolls sideways and stays under th
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
 - Alternative to [Job application form](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-application-form.md): Add your CV, check the details read from it, and answer a few questions for this job.
+- Alternative to [Short list of open jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/short-list-of-open-jobs.md) in Careers sections: Up to five open jobs with team, place and pay, and a link to all of them.
 
 ## Tested by agents, not by people
 

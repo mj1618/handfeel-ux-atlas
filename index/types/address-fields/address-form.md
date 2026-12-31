@@ -3,7 +3,7 @@
 
 One field per part. The country decides which fields there are and what they are called.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any form that needs an address, and the fallback behind every other option here

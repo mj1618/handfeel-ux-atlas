@@ -3,8 +3,8 @@
 
 Show many records of one kind so people can find, compare and act on them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: data-tables/plain-table, data-tables/totals-row, data-tables/wide-table, data-tables/table-inside-a-row, data-tables/matrix-table, data-tables/figures-over-months, data-tables/shaded-by-value, data-tables/column-groups.
-15 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component, static table, striped table, bordered table, wide table, frozen columns, pinned column, column groups, matrix, cross table, crosstab, totals row, summary row, table footer, header bands, multi-level headers, grouped headers, spanning headings, irregular headers, collapsible columns, nested table, nested grid, master detail grid, hierarchical grid, table in a table, conditional formatting, heat table, table heat map, colour scale, coloured cells, row colouring, row status highlight, colour rules, highlight rules, time table report, period table, trend table, monthly figures table, table with sparklines.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: data-tables/plain-table, data-tables/totals-row, data-tables/wide-table, data-tables/table-with-caption, data-tables/table-inside-a-row, data-tables/matrix-table, data-tables/figures-over-months, data-tables/shaded-by-value, data-tables/column-groups.
+16 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component, static table, striped table, bordered table, wide table, frozen columns, pinned column, column groups, matrix, cross table, crosstab, totals row, summary row, table footer, header bands, multi-level headers, grouped headers, spanning headings, irregular headers, collapsible columns, nested table, nested grid, master detail grid, hierarchical grid, table in a table, conditional formatting, heat table, table heat map, colour scale, coloured cells, row colouring, row status highlight, colour rules, highlight rules, time table report, period table, trend table, monthly figures table, table with sparklines, table caption, table title, table summary, table description, table note, table footnote, units and source, figure caption.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people do the same thing to many records: **Table with row selection and bulk actions** (`tick-and-act`). Checkboxes and one action bar turn forty visits into one. Rows can still link to the record.
 - If people compare figures over many columns: **Sortable table with sticky header** (`sort-and-compare`). Any column sorts, and the header, the names and the totals stay in view.
 - If records have more than about twelve columns, and different people need different ones: **Wide table with many columns** (`wide-table`). One press shows only the sales or the stock columns, so most questions need no sideways scrolling.
+- If the table stands in a report, an article, a help page or an export, and has to be understood by itself: **Table with a caption and notes** (`table-with-caption`). The title says what and when, the note gives units and source, and both go along when it is copied.
 - If columns belong together by topic or by period, and people open one topic at a time: **Table with column groups** (`column-groups`). One heading says once what its columns share. A closed group keeps its main figure in view, so nothing is lost.
 - If the first question is how much per category, status or month: **Table with grouped rows** (`grouped-rows`). Each group shows its own count and sums. Collapsed, the table is a summary; search and sorting work inside the groups.
 - If people ask what it all adds up to, for a filter or for the rows they ticked: **Table with a totals row** (`totals-row`). Sums and averages stand under their columns, stay in view and follow every filter and tick.
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sortable table with sticky header | Opens beside the table | About 14 | Best: sorts, totals, averages | A little | Works, scrolls sideways |
 | Table with a totals row | Ticks the row | About 12 | Good for totals, not rows | A little: totals are buttons | Good, totals at the bottom |
 | Wide table with many columns | Opens all facts beside | About 14 | Good within one column set | A little: column sets | Works, scrolls sideways |
+| Table with a caption and notes | Nothing; a note mark jumps | About 11 | Weak: fine for a few | No | Very good, becomes a list |
 | Table with grouped rows | Opens beside; headings collapse | About 13, or all groups | Best for totals per group | No | Good, headings stick |
 | Table with expandable rows | Expands details | About 13 | Good for two or three | No | Good, expands downward |
 | Table inside a row | Opens its own table | About 13 | Weak across rows | No | Good, lines become a list |
@@ -77,47 +79,52 @@ Sums and averages stand in a row that stays in view and follows filters and tick
 Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more. Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments. Avoid when: There are fewer than about ten columns, or people first want to rank by a figure (sortable table with sticky header).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/wide-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/wide-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/wide-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/wide-table.html)
 
-### 7. Table with grouped rows (`grouped-rows`)
+### 7. Table with a caption and notes (`table-with-caption`)
+
+A title above says what the table shows, and a note below gives units and source. Best for: Reports, articles, help pages, price lists, printed and exported tables. Avoid when: The page is only this one table and its heading says the same. Then keep the caption for screen readers and hide it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-with-caption.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/table-with-caption.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/table-with-caption-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/table-with-caption.html)
+
+### 8. Table with grouped rows (`grouped-rows`)
 
 Rows sit under group headings that show a count and totals and can be collapsed. Best for: Work by status, category, month or person, where the total per group matters. Avoid when: There is no natural group, or nearly every row would be alone in its own. In the test: Totals first, records second. With search and sorting it now also works as an everyday list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/grouped-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/grouped-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/grouped-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/grouped-rows.html)
 
-### 8. Table with expandable rows (`opens-in-the-row`)
+### 9. Table with expandable rows (`opens-in-the-row`)
 
 Click a row to unfold its details underneath, without leaving the table. Best for: Records with five to twenty extra facts that matter for some of the rows. Avoid when: The details fill a screen or have their own actions; open a page or a side panel. In the test: More about a row without going anywhere. Two open rows line up well at a desk, less so on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/opens-in-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/opens-in-the-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/opens-in-the-row.html)
 
-### 9. Table inside a row (`table-inside-a-row`)
+### 10. Table inside a row (`table-inside-a-row`)
 
 Open a row and a small table appears under it, with its own headings, total and buttons. Best for: Orders and their products, invoices and their lines, projects and tasks, shipments and parcels: up to about 200 rows with 2 to 30 lines each. Avoid when: The lines have the same columns as the row above (tree table), are typed in all day (line items on the record page), or people compare lines of different orders (one flat table with an order column).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-inside-a-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/table-inside-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/table-inside-a-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/table-inside-a-row.html)
 
-### 10. Matrix table (`matrix-table`)
+### 11. Matrix table (`matrix-table`)
 
 One list down, another across, and a number or tick where they cross. Both headings stay in view. Best for: Stock per shop, roles and rights, plans and features, people and skills, courses and dates: two lists of up to about 200 by 30. Avoid when: Most cells would be empty (list the pairs that exist), or the figures come from grouping many records (pivot table).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/matrix-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/matrix-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/matrix-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/matrix-table.html)
 
-### 11. Table of figures over months (`figures-over-months`)
+### 12. Table of figures over months (`figures-over-months`)
 
 Measures down the side, months across, then the total, the change and a small line for the trend. Best for: Monthly reports: sales, costs, orders, customers, hours, visits. Up to about 25 measures over 4 to 12 periods. Avoid when: One measure is the whole story (draw a line chart), or people choose fields themselves (pivot table).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/figures-over-months.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/figures-over-months.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/figures-over-months-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/figures-over-months.html)
 
-### 12. Dense data grid with keyboard control (`dense-for-experts`)
+### 13. Dense data grid with keyboard control (`dense-for-experts`)
 
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. Best for: Trained people who work in one table all day on a large screen. Avoid when: People come now and then, or work by touch. Take editable-grids/like-a-spreadsheet when people change many values; this one when they only look up, compare and copy. In the test: Very fast once the hands know it, and it answers nearly everything; the first look is still a wall.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/dense-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/dense-for-experts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/dense-for-experts.html)
 
-### 13. Cells coloured by value (conditional formatting) (`shaded-by-value`)
+### 14. Cells coloured by value (conditional formatting) (`shaded-by-value`)
 
 Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row. Best for: Margins, stock, returns, response times, grades, budgets: figures people scan for what is out of line. Avoid when: Every column would be coloured (nothing stands out), or only one fixed limit matters (a status word in the row is clearer).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/shaded-by-value.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/shaded-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/shaded-by-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/shaded-by-value.html)
 
-### 14. Table with column groups (`column-groups`)
+### 15. Table with column groups (`column-groups`)
 
 One heading spans the columns that belong together. Press it to fold the group to one column. Best for: 8 to 30 columns in 3 to 6 topics, or the same two or three figures repeated for each month, team or shop. Avoid when: Fewer than about seven columns, groups of one, or people always need one topic only (switch column sets in a wide table).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/column-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/column-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/column-groups.html)
 
-### 15. Live-updating table (`live-rows`)
+### 16. Live-updating table (`live-rows`)
 
 Figures change by themselves and are marked; rows only move when you press Sort again. Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds. Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving. In the test: Steady under changing figures. Pause and Resume now sit under the same finger.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/previews/live-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-tables/live-rows.html)

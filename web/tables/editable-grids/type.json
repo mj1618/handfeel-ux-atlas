@@ -3,7 +3,7 @@
   "name": "Editable tables",
   "section": "tables",
   "job": "Change or add many values right in the table, and know that they are saved.",
-  "summary": "Edit by cell, row, column or like a spreadsheet, add rows by typing, review changes, paste lists by SKU, fill.",
+  "summary": "Edit by cell, row, column or like a spreadsheet, sum up selected cells, add rows, review changes, paste lists, fill.",
   "usefulness": 72,
   "aka": [
     "inline editing table",
@@ -21,7 +21,14 @@
     "new row",
     "insert row",
     "inline add",
-    "quick add"
+    "quick add",
+    "sum of selected",
+    "selection sum",
+    "status bar totals",
+    "quick calculations",
+    "range selection",
+    "cell range selection",
+    "autosum"
   ],
   "tags": [
     "inline edit",
@@ -56,6 +63,11 @@
       "if": "Values in a row must be right together, such as price, sale price and cost",
       "use": "one-row-at-a-time",
       "because": "The row is checked and saved as one, so it is never half right."
+    },
+    {
+      "if": "People keep asking “how much is that together?” about a few cells, and reach for a calculator",
+      "use": "sum-of-selected-cells",
+      "because": "They drag over the figures and read the sum, without a formula. Works in tables that cannot be edited too."
     },
     {
       "if": "A wrong figure is expensive, or all changes must go live at the same moment",
@@ -159,6 +171,14 @@
         "A little: type two first",
         "Good, for short lists",
         "High: finding the pattern"
+      ],
+      "sum-of-selected-cells": [
+        "Adding up a few figures",
+        "Leaving the cell",
+        "Nothing changes by selecting",
+        "A little: drag, Shift",
+        "Works: tap, pull the handle",
+        "Medium: selection, keys, scrolling"
       ]
     }
   },
@@ -387,6 +407,30 @@
       "publisher": "Google",
       "howUsed": "A row is inserted above or below another from its menu, several at once when several are marked",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Status Bar",
+      "url": "https://help.libreoffice.org/latest/en-US/text/scalc/main0208.html",
+      "publisher": "LibreOffice Help",
+      "howUsed": "The status bar shows the sum of the selected cells by default. Basis for the line at the bottom.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Status Bar",
+      "url": "https://www.ag-grid.com/javascript-data-grid/status-bar/",
+      "publisher": "AG Grid",
+      "howUsed": "Panels for row counts and an aggregation panel that shows figures only while cells are selected.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Panels",
+      "url": "https://dbeaver.com/docs/dbeaver/Panels/",
+      "publisher": "DBeaver",
+      "howUsed": "A Calc panel works out count, sum and average of the selected data in a side panel.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1023,6 +1067,129 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "sum-of-selected-cells",
+      "name": "Sum of selected cells",
+      "usefulness": 56,
+      "idea": "Drag over some figures and read their sum, average and count. Press one to copy it.",
+      "bestFor": "Any table with money, hours or stock where people check a few figures against a bill, a budget or a message",
+      "avoidWhen": "The question is always the same. Then a totals row or a group total answers it without selecting",
+      "tradeoffs": {
+        "gains": [
+          "Answers a question nobody planned a column for",
+          "No formula, no export, no calculator",
+          "Selecting cannot break anything"
+        ],
+        "costs": [
+          "Few people find it without a hint",
+          "Dragging selects cells, so it no longer selects text",
+          "Selecting by finger needs a handle"
+        ]
+      },
+      "seenIn": [
+        "LibreOffice Calc: sum of the selection in the status bar",
+        "AG Grid: aggregation in the status bar while cells are selected",
+        "DBeaver: Calc panel for selected cells"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A table with lines on all cells. The first cell of the selection has a strong outline, the others a tint, and their column headings are tinted",
+          "A small square at the lower right corner of the selection, a round handle on a phone",
+          "The answer: Sum (larger), Average, Count, Lowest, Highest, each a button",
+          "What is selected, in words: “5 cells, In stock. 1 empty, left out”"
+        ],
+        "flow": [
+          "Press a cell and drag, or hold Shift and press the last one",
+          "Read the sum. It changes while you drag",
+          "Ctrl or Cmd and press adds cells from somewhere else",
+          "Press Sum: “Copied 1584.70”",
+          "Change a figure with a double click: the selection stays and the sum follows"
+        ],
+        "behaviour": [
+          "The answer stands in one of two places. At the bottom: a line of fixed height, so nothing is covered and nothing jumps. Beside the cells: a small bar right under the selection, above it when there is no room, hidden while dragging. Start with the bottom; the small bar suits tables without a foot or on very large screens",
+          "One cell shows no sum, only the hint “Drag over figures to add them up”",
+          "Only one kind is added: money with money, items with items. With two kinds only the count stands there, and why",
+          "Empty cells are left out and counted aloud, not treated as zero",
+          "Text cells are only counted",
+          "The copied figure is the bare number with its decimals, without currency sign or commas",
+          "A press on a column heading selects the column, Ctrl or Cmd adds a second one",
+          "Cells picked twice count once",
+          "Dragging to the edge scrolls",
+          "With rows on other pages, a whole column asks the server and says “all 340”",
+          "The place is remembered for this person"
+        ],
+        "states": [
+          "Several cells: all five figures at the bottom",
+          "The same beside the cells",
+          "Separate cells picked with Ctrl or Cmd",
+          "With an empty cell: left out, and said",
+          "Two kinds: count only",
+          "One cell: the hint"
+        ],
+        "keyboard": [
+          "Arrow keys: move. With Shift: select more. With Ctrl or Cmd: to the end",
+          "Ctrl + Space: the column. Ctrl or Cmd + A: everything",
+          "Ctrl or Cmd + C: copy the cells. Tab: on to the figures, Enter copies one",
+          "Enter, F2 or a digit: change the cell. Escape: back to one cell"
+        ],
+        "phone": "Tap a figure, then pull the round handle. A swipe still scrolls, and the product name stays in view. The figures stand at the bottom under the words that say what is selected; beside the cells only Sum, Average and Count.",
+        "a11y": [
+          "role grid with aria-multiselectable and aria-selected; the grid keeps the focus",
+          "Half a second after the last change the result is read out: “4 cells, Stock at cost. Sum $1,584.70, Average $396.18, Count 4”",
+          "Each figure is a button: “Sum $1,584.70. Copy”"
+        ],
+        "copy": [
+          "Labels: Sum, Average, Count, Lowest, Highest",
+          "“Money and items are not added together”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "data-tables/totals-row",
+          "how": "Ticking rows and reading a total is easier than selecting cells by finger"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Tap, then pull round handles; with a pencil, circle the figures"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The status line of the window"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Mark lines, press a key, and the sum stands in the last line"
+        }
+      ],
+      "alternatives": [
+        "like-a-spreadsheet",
+        "data-tables/totals-row",
+        "data-tables/dense-for-experts",
+        "bulk-actions"
+      ],
+      "states": [
+        "default",
+        "beside",
+        "separate-cells",
+        "with-empty",
+        "two-kinds",
+        "one-cell"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "analytics",
+        "projects",
+        "hr"
       ]
     },
     {

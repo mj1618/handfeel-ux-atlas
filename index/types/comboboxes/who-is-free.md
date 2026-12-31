@@ -3,7 +3,7 @@
 
 People listed with status and workload, best choice suggested first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Giving a ticket or task to somebody in a team

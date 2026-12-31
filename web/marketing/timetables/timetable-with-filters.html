@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class timetable with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-5); padding-bottom: var(--sp-4); } .bar .ui-field { min-width: 0; } .kinds { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); min-height: 44px; border-bottom: 1px solid var(--text); } .sum b { font-size: var(--fs-16); }
+  .d { display: grid; grid-template-columns: 168px minmax(0, 1fr); border-bottom: 1px solid var(--line); } .d h3 { padding: 12px 0; } .d h3 small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .r { display: grid; grid-template-columns: 84px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .7fr); gap: 0 16px; padding: 12px 0; } .r + .r { border-top: 1px solid var(--line); } .r time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .r > span:nth-of-type(n+2) { color: var(--text-muted); } .r small { display: block; font-size: var(--fs-13); line-height: 20px; }
+  .shut { padding: 12px 0; color: var(--text-muted); } .ui-empty { padding-block: 48px; }
+  @media (max-width: 760px) { .d { grid-template-columns: minmax(0, 1fr); padding-bottom: 4px; } .d h3 { padding: 16px 0 0; } .d h3 small { display: inline; margin-left: 6px; } .r { grid-template-columns: 76px minmax(0, 1fr); } .r > span { grid-column: 2; } .r > span:nth-of-type(n+2) { font-size: var(--fs-13); line-height: 20px; }
+    .kinds { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; } .kinds .ui-btn { flex: none; } .bar > .ui-field { flex: 1 1 140px; } .bar > .wide { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<section class="sect" aria-labelledby="h">
+  <div class="top"><div><h2 id="h">Find a class</h2></div></div>
+  <div class="bar noprint">
+    <div class="ui-field wide"><span class="ui-label" id="kl">Kind</span><div class="kinds" role="group" aria-labelledby="kl" id="kinds"></div></div>
+    <div class="ui-field"><label class="ui-label" for="teacher">Teacher</label><span class="ui-select"><select id="teacher"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="part">Time of day</label><span class="ui-select"><select id="part"><option value="">Any time</option><option value="am">Morning, before 12</option><option value="pm">Afternoon, 12 to 5</option><option value="eve">Evening, after 5</option></select></span></div>
+  </div>
+  <div class="sum"><b id="n" role="status"></b><button class="ui-btn ui-btn--link" id="clear" hidden>Clear filters</button></div>
+  <div id="out"></div>
+</section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+/*data*/
+const CLASSES = [
+  ['Yoga', 'Fitness', 'Priya Nair', 'Studio 1', 60, { 1: ['9:30'], 3: ['18:30'], 6: ['9:00'] }],
+  ['Pilates', 'Fitness', 'Priya Nair', 'Studio 1', 45, { 2: ['9:30'], 4: ['18:00'] }],
+  ['Indoor cycling', 'Fitness', 'Marcus Lee', 'Studio 2', 45, { 1: ['18:00'], 2: ['6:30'], 4: ['6:30'], 6: ['8:00'] }],
+  ['Strength for over 60s', 'Fitness', 'Marcus Lee', 'Gym', 45, { 2: ['11:00'], 4: ['11:00'] }],
+  ['Aqua aerobics', 'Swimming', 'Tom Okafor', 'Pool', 45, { 1: ['11:00'], 3: ['11:00'], 5: ['11:00'] }],
+  ['Learn to swim, ages 5 to 8', 'Swimming', 'Tom Okafor', 'Pool', 30, { 1: ['15:45', '16:30'], 3: ['15:45'], 6: ['10:30'] }],
+  ['English conversation', 'Languages', 'Helen Marsh', 'Room 3', 90, { 2: ['18:00'], 4: ['13:00'] }],
+  ['Spanish for beginners', 'Languages', 'Lucía Ortega', 'Room 3', 90, { 1: ['18:30'], 3: ['18:30'] }],
+  ['Music and movement, ages 2 to 4', 'Children', 'Lucía Ortega', 'Hall', 45, { 2: ['10:00'], 5: ['9:30'] }],
+  ['Homework club', 'Children', 'Helen Marsh', 'Room 2', 90, { 1: ['15:45'], 2: ['15:45'], 3: ['15:45'], 4: ['15:45'] }],
+].map(([name, kind, teacher, room, len, on], id) => ({ id, name, kind, teacher, room, len, on }));
+const CLOSED = { '2027-01-01': 'New Year’s Day' }, CHANGES = { '2026-12-29/6': { off: 'Cancelled', why: 'Helen is away. Back on 5 January.' }, '2026-12-30/0': { teacher: 'Marcus Lee', why: 'Marcus Lee teaches this week.' } };
+const onDay = (d) => { const iso = ui.date.iso(d); return CLASSES.flatMap((c) => (c.on[d.getDay()] || []).map((t) => { const ch = CHANGES[`${iso}/${c.id}`] || {}; return { ...c, teacher: ch.teacher || c.teacher, change: ch, off: ch.off || '', d, iso, from: mins(t), to: mins(t) + c.len }; })).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)); };
+const closed = (d) => CLOSED[ui.date.iso(d)] ? `Closed for ${CLOSED[ui.date.iso(d)]}` : d.getDay() === 0 ? 'Closed on Sundays' : '';
+const f = { kind: '', teacher: '', part: '' }, KINDS = ['', ...new Set(CLASSES.map((c) => c.kind))], TEACH = [...new Set(CLASSES.map((c) => c.teacher))].sort(), days = [...Array(7)].map((_, i) => plus(TODAY, i));
+const all = days.flatMap((d) => (closed(d) ? [] : onDay(d))), part = (s) => (s.from < 720 ? 'am' : s.from < 1020 ? 'pm' : 'eve'), fits = (s, o = f) => (!o.kind || s.kind === o.kind) && (!o.teacher || s.teacher === o.teacher) && (!o.part || part(s) === o.part), plural = (n) => `${n} ${n === 1 ? 'class' : 'classes'}`;
+$('#kinds').innerHTML = KINDS.map((k) => `<button class="ui-btn ui-btn--toggle" aria-pressed="false" data-k="${k}">${k || 'All'}</button>`).join('');
+$('#teacher').innerHTML = `<option value="">Anyone</option>${TEACH.map((t) => `<option>${esc(t)}</option>`).join('')}`;
+const PARTN = { am: 'in the morning', pm: 'in the afternoon', eve: 'in the evening' };
+function draw(save = true) {
+  $$('#kinds button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === f.kind)); $('#teacher').value = f.teacher; $('#part').value = f.part;
+  const hits = all.filter((s) => fits(s)), some = f.kind || f.teacher || f.part; $('#clear').hidden = !some; $('#n').textContent = `${plural(hits.filter((s) => !s.off).length)} in the next 7 days`;
+  if (save) try { history.replaceState(null, '', location.pathname + location.search + (some ? `#${new URLSearchParams(Object.entries(f).filter(([, v]) => v))}` : '')); } catch {}
+  if (!hits.length) {
+    const ways = [['part', 'at any time of day'], ['teacher', 'with any teacher'], ['kind', 'of any kind']].filter(([k]) => f[k]).map(([k, w]) => [k, w, all.filter((s) => !s.off && fits(s, { ...f, [k]: '' })).length]).filter((w) => w[2]);
+    $('#out').innerHTML = `<div class="ui-empty"><h3>No ${f.kind ? `${{ Languages: 'language', Children: 'children’s' }[f.kind] || f.kind.toLowerCase()} ` : ''}classes${f.teacher ? ` with ${esc(f.teacher)}` : ''}${f.part ? ` ${PARTN[f.part]}` : ''}</h3><p>Leave out one filter:</p><div class="ui-empty__actions">${ways.map(([k, w, n]) => `<button class="ui-btn" data-drop="${k}">${n} ${w}</button>`).join('')}</div></div>`; return;
+  }
+  $('#out').innerHTML = days.map((d, i) => { const h = hits.filter((s) => +s.d === +d); return h.length || (closed(d) && !some) ? `<div class="d"><h3>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAY[d.getDay()]}<small>${short(d)}</small></h3>${h.length ? `<ul>${h.map((s) => `<li class="r"><time class="${s.off ? 'off' : ''}">${time(s.from)}</time><span><span class="${s.off ? 'off' : ''}">${esc(s.name)}</span>${s.off ? `<small class="bad">Cancelled. ${esc(s.change.why)}</small>` : ''}</span><span>${esc(s.teacher)}</span><span>${esc(s.room)}, ${s.len} min</span></li>`).join('')}</ul>` : `<p class="shut">${closed(d)}</p>`}</div>` : ''; }).join('');
+}
+$('#kinds').onclick = (e) => { const b = e.target.closest('button'); if (b) { f.kind = b.dataset.k; draw(); } };
+$('#teacher').onchange = (e) => { f.teacher = e.target.value; draw(); }; $('#part').onchange = (e) => { f.part = e.target.value; draw(); };
+$('#clear').onclick = () => { f.kind = f.teacher = f.part = ''; draw(); $('#kinds button').focus(); };
+$('#out').onclick = (e) => { const b = e.target.closest('[data-drop]'); if (b) { f[b.dataset.drop] = ''; draw(); $('#clear').hidden || $('#clear').focus(); } };
+document.addEventListener('ui:state', () => { const q = new URLSearchParams(location.hash.slice(1)); for (const k in f) f[k] = q.get(k) || ''; if (!KINDS.includes(f.kind)) f.kind = ''; if (!TEACH.includes(f.teacher)) f.teacher = ''; if (!PARTN[f.part]) f.part = ''; if (ui.state === 'one-teacher') f.teacher = 'Priya Nair'; if (ui.state === 'no-match') Object.assign(f, { kind: 'Languages', part: 'am' }); draw(false); });
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@ One column. The icon stands left of the title and the line, 24 px between items,
 - [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - Alternative to [Services section with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
 - Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/integrations-section.md): A grid of the other tools it works with, each with one line, and a search for your own.
-- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/two-column-text.md) in Text and content sections on marketing pages: The text runs in two columns side by side, like a page in a magazine.
+- Alternative to [Benefits with real numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/benefits-with-real-numbers.md) in Careers sections: Six benefits, each led by a large figure, with its condition in one line.
 
 ## Tested by agents, not by people
 

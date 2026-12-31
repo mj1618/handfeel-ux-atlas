@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backdated entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 960px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+  main > * { min-width: 0; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 20px; }
+  .card h1, .log h2 { margin: 0; } .card h1 + p { margin: 2px 0 0; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 12px; justify-items: start; } legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); }
+  .when { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .when[hidden] { display: none; }
+  .told { margin: 0; min-height: 40px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .told b { color: var(--text); font-weight: var(--fw-strong); }
+  .told.is-bad { color: var(--bad); display: flex; gap: 6px; } .told.is-bad .ui-icon { margin-top: 2px; flex: none; }
+  .log { padding-top: 24px; } .log ol { list-style: none; margin: 12px 0 0; padding: 0; }
+  .log li { padding: 14px 12px; margin-inline: -12px; border-top: 1px solid var(--line); display: grid; gap: 2px; overflow-wrap: anywhere; } .log li.is-new { background: var(--wash-accent); }
+  .log p { margin: 0; } .log .at { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .log .late { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+  @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 16px 32px; max-width: 560px; } .card { padding: 16px; } .card .go { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+  <form class="ui-card card" id="form" novalidate>
+    <div><h1 class="ui-title">Log a call</h1><p class="ui-muted">Northgate Dental</p></div>
+    <div class="ui-field"><label class="ui-label" for="note">What was said</label><textarea class="ui-textarea" id="note" rows="2" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words about the call.</span></p></div>
+    <fieldset aria-describedby="told">
+      <legend>When did it happen?</legend>
+      <span class="ui-segment" role="group" aria-label="When did it happen?" id="mode"><button type="button" aria-pressed="true" data-value="now">Now</button><button type="button" aria-pressed="false" data-value="earlier">Earlier</button></span>
+      <div class="when" id="when" hidden>
+        <div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="dayBox"><input class="ui-input" id="day" autocomplete="off" placeholder="thu or 6 May" data-min="2027-04-11" data-max="2027-05-11" aria-errormessage="told"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="time">Time</label><div class="ui-combo" data-ui-time="15" data-min="7am" data-max="8pm" id="timeBox"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="time" placeholder="10:15 am" aria-errormessage="told"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      </div>
+      <p class="told" id="told" aria-live="polite"></p>
+    </fieldset>
+    <div><button class="ui-btn ui-btn--primary go">Log call</button></div>
+  </form>
+  <section class="log" aria-labelledby="log-h"><h2 class="ui-heading" id="log-h">Activity</h2><ol id="log"></ol></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), D = ui.date, today = D.today(), NOW = 14 * 60 + 40, ME = 'Tom Okafor'; // the clock of the demo stands at 2:40 pm
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const mins = (t) => { const m = /^(\d+):(\d\d) (am|pm)$/.exec(t ?? ''); return m ? (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : null; };
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, gap = (d) => Math.round((today - d) / 864e5);
+  const stamp = (iso, m) => `${short(D.fromIso(iso))}, ${clock(m)}`;
+  /* happened: when it took place, decides the order. entered: when it was written down, set by the system and never editable. */
+  let log = [
+    { text: 'Asked for the quote to be split over two visits', by: 'Hana Sorensen', day: '2027-05-10', at: 565, inDay: '2027-05-10', inAt: 571 },
+    { text: 'Confirmed the fitting for 24 May', by: ME, day: '2027-05-07', at: 960, inDay: '2027-05-10', inAt: 540 },
+    { text: 'Left a message about the new price list', by: 'Hana Sorensen', day: '2027-05-04', at: 660, inDay: '2027-05-04', inAt: 664 },
+    { text: 'First call, wants two treatment rooms refitted', by: ME, day: '2027-04-28', at: 855, inDay: '2027-04-28', inAt: 870 }], fresh = null;
+  const span = (e) => (D.fromIso(e.inDay) - D.fromIso(e.day)) / 864e5 * 1440 + e.inAt - e.at;
+  function draw() {
+    log.sort((a, b) => (a.day === b.day ? b.at - a.at : a.day < b.day ? 1 : -1));
+    $('log').innerHTML = log.map((e) => `<li${e === fresh ? ' class="is-new"' : ''}><p>${ui.escape(e.text)}</p><p class="at">${stamp(e.day, e.at)} by ${e.by}</p>${span(e) > 60 ? `<p class="at late"><span class="ui-badge">Entered late</span><span>${stamp(e.inDay, e.inAt)}</span></p>` : ''}</li>`).join('');
+  }
+
+  let mode = 'now';
+  /* The answer, or what is wrong with it and in which box */
+  function read() {
+    if (mode === 'now') return { day: D.iso(today), at: NOW, say: `<b>${short(today)}, ${clock(NOW)}</b>` };
+    const iso = $('dayBox').uiValue, at = mins($('timeBox').uiValue) ?? mins($('time').value); // after Enter the box shows the time before it reports it
+    if ($('day').uiBad) return { bad: 'day', say: 'Write the day like thu, yesterday or 6 May.' }; if ($('time').uiBad) return { bad: 'time', say: 'Write the time like 10:15 or 4 pm.' };
+    if (!iso) return { bad: 'day', soft: 1, say: 'Choose the day it happened.' };
+    const d = D.fromIso(iso), n = gap(d);
+    if (n < 0) return { bad: 'day', say: `${short(d)} has not come yet. A call to come belongs in the calendar.` };
+    if (n > 30) return { bad: 'day', say: `${D.text(d)} is more than 30 days ago. Ask an admin to add it.` };
+    if (at === null) return { bad: 'time', soft: 1, say: 'Add the time. A rough one is fine.' };
+    if (!n && at > NOW) return { bad: 'time', say: `${clock(at)} has not come yet. It is ${clock(NOW)}.` };
+    const ago = n > 1 ? `${n} days ago` : n ? 'yesterday' : 'earlier today';
+    return { day: iso, at, say: `<b>${short(d)}, ${clock(at)}</b>, ${ago}.${n || NOW - at > 60 ? ' The entry will also show that you wrote it down today.' : ''}` };
+  }
+  function tell(hard) {
+    const r = read(), bad = r.bad && (hard || !r.soft); for (const k of ['day', 'time']) if (r.bad === k && bad) $(k).setAttribute('aria-invalid', true); else $(k).removeAttribute('aria-invalid');
+    $('told').classList.toggle('is-bad', !!bad); $('told').innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${r.say}</span>` : r.say; return r;
+  }
+  function setMode(m, focus) { mode = m; for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.value === m); $('when').hidden = m === 'now'; tell(); if (focus && m === 'earlier') $('day').focus(); }
+  $('mode').addEventListener('ui:change', (e) => setMode(e.detail.value, true));
+  /* An entry looks back: "thu" is the last Thursday, and "28 dec" the last 28 December. */
+  document.addEventListener('change', (e) => {
+    if (e.target !== $('day')) return; const t = e.target.value.trim(), d = D.parse(t); if (!d) return;
+    if (/^(last )?[a-z]+$/i.test(t) && !/^to|^yes/i.test(t)) e.target.value = D.text(D.addDays(d, -7));
+    else if (d > today && !/\d{4}|\d[\s/.-]+\d+[\s/.-]+\d/.test(t) && !/^(tom|in|\+)/i.test(t)) e.target.value = D.text(D.addMonths(d, -12));
+  }, true);
+  $('when').addEventListener('ui:change', () => queueMicrotask(() => tell()));
+  $('note').addEventListener('input', () => { $('note-e').hidden = true; $('note').removeAttribute('aria-invalid'); });
+
+  const put = (day, at) => { setMode('earlier'); $('dayBox').uiSet(day); if (at) $('timeBox').uiSet(at); tell(); };
+  function save() {
+    const text = $('note').value.trim(); if (!text) { $('note-e').hidden = false; $('note').setAttribute('aria-invalid', true); $('note').focus(); return; }
+    const r = tell(true); if (r.bad) { $(r.bad).focus(); return; }
+    const e = fresh = { text, by: ME, day: r.day, at: r.at, inDay: D.iso(today), inAt: NOW }, was = { mode, day: $('dayBox').uiValue, at: $('timeBox').uiValue }; log.push(e); draw();
+    $('note').value = ''; $('dayBox').uiSet(''); $('timeBox').uiSet([]); setMode('now'); $('note').focus({ preventScroll: true });
+    ui.toast(`Call logged for ${stamp(e.day, e.at)}`, { action: 'Undo', ms: 10000, onAction() { log = log.filter((x) => x !== e); fresh = null; draw(); if (!$('note').value) { $('note').value = text; if (was.mode === 'earlier') put(was.day, was.at); } } });
+  }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+
+  draw(); tell();
+  const NOTE = 'Happy with the new quote, wants to start in June', S = new URLSearchParams(location.search).get('state') ?? 'earlier';
+  setTimeout(() => ({ earlier() { $('note').value = NOTE; put('2027-05-06', '10:15 am'); }, now() { $('note').value = NOTE; },
+    'just-saved'() { $('note').value = NOTE; put('2027-05-06', '10:15 am'); save(); },
+    'not-come-yet'() { $('note').value = NOTE; put('2027-05-11', '5:00 pm'); }, 'too-long-ago'() { $('note').value = NOTE; put('2027-03-18', '10:15 am'); }, 'day-missing'() { $('note').value = NOTE; setMode('earlier'); tell(true); } })[S]?.());
+});
+</script>
+</body>
+</html>

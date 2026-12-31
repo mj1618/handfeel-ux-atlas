@@ -3,7 +3,7 @@
 
 Copy an email, press one button, and the empty fields fill in. Undo takes it back.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New customers, contacts, orders and tickets that start from an email or a chat message.

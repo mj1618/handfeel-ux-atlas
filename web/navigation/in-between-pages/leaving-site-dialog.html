@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery, with a notice before you leave the site</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .art { max-width: 640px; margin: 0 auto; padding: var(--sp-12) var(--sp-4); } .art h1 { margin: 0 0 var(--sp-4); font-size: 24px; } .art p, .art li { font-size: var(--fs-16); line-height: 26px; } .art ul { padding-left: 20px; } .art li { margin: 6px 0; } .art li .ui-icon { display: inline; width: 14px; height: 14px; margin-left: 3px; vertical-align: -1px; } .trust { margin-top: var(--sp-6); color: var(--text-muted); font-size: var(--fs-13) !important; }
+  .addr { margin: var(--sp-3) 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; } .addr b { display: block; font-size: 20px; line-height: 28px; } .addr span { color: var(--text-muted); font-size: var(--fs-13); } #leave p { margin: 0; } #leave .ui-choice { margin-top: var(--sp-4); }
+  @media (max-width: 640px) { #leave .ui-dialog__foot { flex-direction: column-reverse; align-items: stretch; } #leave .ui-dialog__foot .ui-btn { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="art"><h1>Follow your delivery</h1><p>Once your order is packed, the courier takes over. You can follow it on the courier’s own site:</p>
+<ul><li><a class="ui-link" href="#x" data-url="northlinefreight.example/track/HK-4182" data-site="northlinefreight.example">Track order 4182 with Northline Freight<i data-ui-icon="external sm"></i><span class="ui-sr"> (external site)</span></a></li><li><a class="ui-link" href="#x" data-url="parcelpoint.example/lockers" data-site="parcelpoint.example">Find a parcel locker near you<i data-ui-icon="external sm"></i><span class="ui-sr"> (external site)</span></a></li><li><a class="ui-link" href="#x" data-away>Change your delivery address</a></li></ul><p class="trust" id="trust" hidden></p></main>
+<dialog class="ui-dialog" id="leave" aria-labelledby="lh" aria-describedby="lp"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lh">You are leaving Harrow Kitchen</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div id="lp"><p>This link opens another company’s site:</p><div class="addr"><b id="site"></b><span id="full"></span></div><p class="ui-muted">Its own privacy rules apply there. This page stays open.</p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="never"><span>Don’t ask again for this site</span></label></div>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Stay here</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="go" autofocus>Open in new tab</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+document.addEventListener('click', e => { if (e.target.closest('[data-away]')) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+const trusted = new Set(st === 'trusted' ? ['northlinefreight.example'] : []), box = $('#leave'); let link;
+const list = () => { const t = [...trusted]; $('#trust').hidden = !t.length; $('#trust').innerHTML = 'You are no longer asked for ' + t.map(esc).join(' and ') + '. <button class="ui-link" type="button" id="reset">Ask me again</button>'; };
+const leave = () => ui.toast(link.dataset.site + ' opens in a new tab');
+const ask = a => { link = a; $('#site').textContent = a.dataset.site; $('#full').textContent = 'https://' + a.dataset.url; $('#never').checked = false; ui.open('leave', a); ui.settle($('.ui-dialog__foot', box)); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-site]'); if (a) { e.preventDefault(); link = a; trusted.has(a.dataset.site) ? leave() : ask(a); } if (e.target.id === 'reset') { trusted.clear(); list(); $('[data-site]').focus(); } });
+box.addEventListener('close', () => { if (box.returnValue !== 'go') return; if ($('#never').checked) { trusted.add(link.dataset.site); list(); } leave(); });
+list(); if (st === 'default') queueMicrotask(() => ask($('[data-site]')));
+</script>
+</body>
+</html>

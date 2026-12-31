@@ -3,7 +3,7 @@
 
 A row of customer logos under one sentence; press a logo to see who they are.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Right below the hero of nearly any business product, once about six customers have said yes

@@ -3,8 +3,8 @@
 
 Let someone type a few words and get to the right thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-boxes/recent-first-full-screen-on-a-phone, search-boxes/expanding-search, search-boxes/choose-where-to-look, search-boxes/advanced-search-form.
-11 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page, expanding search, expandable search, collapsible search, search icon, search button, search toggle, scoped search, search scope, compound search, search with category, search within, search in this folder, advanced search, detailed search, boolean search, search query with AND and OR, search form with many fields, recent searches, search history, full-screen search, search hints, popular searches, mobile search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-boxes/recent-first-full-screen-on-a-phone, search-boxes/expanding-search, search-boxes/choose-where-to-look, search-boxes/example-searches, search-boxes/advanced-search-form.
+12 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page, expanding search, expandable search, collapsible search, search icon, search button, search toggle, scoped search, search scope, compound search, search with category, search within, search in this folder, advanced search, detailed search, boolean search, search query with AND and OR, search form with many fields, recent searches, search history, full-screen search, search hints, popular searches, mobile search, example searches, suggested searches, rotating placeholder, animated placeholder, search guides, search refiners, search suggestions chips, search prompts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If staff ask the same precise questions all day: **Search with filter tokens** (`words-become-filters`). Conditions combine from the keyboard.
 - If people know several facts at once: a name, an amount and a month: **Advanced search form** (`advanced-search-form`). One labelled field per fact. Nothing to remember, and the button says how many orders wait.
 - If people search inside one long document: a contract, a price list, a policy or a log: **Find in page** (`finds-in-place`). Every match is marked where it stands, and nothing is hidden. In the test three more words took 27 matches to 2.
+- If your search understands more than names, and people do not know it: **Search with example searches** (`example-searches`). Examples show what can be asked. One press runs them and leaves the words in the field.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full-screen search with recent searches | On the same full screen | After Enter, suggestions before | Thousands | Yes, Back goes one step | None | Made for it |
 | Expanding search button | In the list below | As you type | One list, to thousands | Yes, closing restores it | A little: find the icon | Covers the header |
 | Scoped search | Below, for one kind | After Enter | Many kinds, one at a time | Yes, the words stay | A little: see where it looks | Menu becomes a sheet |
+| Search with example searches | In the list below | After a press or Enter | Any number | Yes, clearing restores it | None: it teaches | Buttons wrap under the field |
 | Search with filter tokens | In the list itself | As you type | Hundreds to thousands | Yes, tokens stay | Some, names of filters | Works, by tapping suggestions |
 | Advanced search form | In place of the form | After pressing Show | Hundreds to thousands | Yes, the form stays filled | A little: many fields | One column, button stays in sight |
 | Find in page | Marked in the text | As you type | One document | Yes, nothing is hidden | None | Bar covers the header |
@@ -79,17 +81,22 @@ Only a magnifier shows; press it and a search field opens over the bar. Best for
 Choose where to look, such as Orders or Items, right in the search field. Best for: Products with several big collections, folders or sites, for people who know which one they want. Avoid when: People often do not know where a thing is kept: search everything and group the results by kind.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/choose-where-to-look.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/choose-where-to-look.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/choose-where-to-look-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/choose-where-to-look.html)
 
-### 9. Search with filter tokens (`words-become-filters`)
+### 9. Search with example searches (`example-searches`)
+
+Example searches in the empty field and as buttons under it; they turn into ways to narrow the search. Best for: A search that understands more than names: amounts, months and states. People do not know what they may ask. Avoid when: The search only finds names, or people use it all day. Then examples are noise.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/example-searches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/example-searches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/example-searches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/example-searches.html)
+
+### 10. Search with filter tokens (`words-become-filters`)
 
 Type status:unpaid and it turns into a filter chip inside the search field. Best for: Staff who search the same records all day. Avoid when: People search once in a while. In the test: Works as plain search on day one and as exact filters later. The total above the table answers a question by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/words-become-filters.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/words-become-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/words-become-filters.html)
 
-### 10. Advanced search form (`advanced-search-form`)
+### 11. Advanced search form (`advanced-search-form`)
 
 A form with one field per fact: words, number, customer, date, amount. Best for: Archives, orders, cases, laws and libraries, for people who know several facts and need the one right record. Avoid when: Most people type two words and pick from the first five results. Offer it as a link beside the simple field, never instead of it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/advanced-search-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/advanced-search-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/advanced-search-form.html)
 
-### 11. Find in page (`finds-in-place`)
+### 12. Find in page (`finds-in-place`)
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next. Best for: Long documents, price lists, contracts, logs and policies. Avoid when: People want a short list of matching records. In the test: Reassuring in a long page: nothing is hidden, and the row lights up where it stands, with its neighbours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/finds-in-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/previews/finds-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/search-boxes/finds-in-place.html)
@@ -113,6 +120,7 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next. 
 - A long pasted word in the message for no results that pushes the page sideways on a phone
 - A search that is limited to one place without saying so, next to the field and above the results
 - Recent searches that cannot be removed one by one, on a phone other people see
+- Example searches that find nothing. Test each one against the data of the person who sees it.
 
 ## Test results
 

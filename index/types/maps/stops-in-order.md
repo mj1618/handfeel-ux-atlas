@@ -93,7 +93,7 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 - [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 - Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
-- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- Alternative to [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md) in Plan your visit pages: Say how much time you have and get a numbered route on the floor plan.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 Ask people a set of questions, and get them to the end.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: survey, questionnaire, survey form, customer survey, employee survey, poll, microsurvey, in-app survey, conversational form, skip logic, branching survey, satisfaction survey, demographic questions, gender question, ethnicity question, equality monitoring, diversity questions, sensitive question, prefer not to say, personal background questions, health question, inclusion survey.
+7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: survey, questionnaire, survey form, customer survey, employee survey, poll, microsurvey, in-app survey, conversational form, skip logic, branching survey, satisfaction survey, demographic questions, gender question, ethnicity question, equality monitoring, diversity questions, sensitive question, prefer not to say, personal background questions, health question, inclusion survey, post-purchase survey, how did you hear about us, after purchase question, checkout survey, attribution survey, HDYHAU, one-question survey, customer feedback after purchase.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you send a link to a survey of up to about 15 questions: **One page in sections** (`one-page-in-sections`). People see how long it is, answer in any order and correct themselves. Start here.
 - If many answer on a phone, or the questions depend on earlier answers: **One question at a time** (`one-question-at-a-time`). One large question, one press, and the next one fits.
 - If you want to hear from people while they use your product: **Short survey card in the product** (`card-in-the-product`). Three questions in a corner reach people who never open a survey link.
+- If somebody has just ordered and you want to know one thing, such as how they found you: **Post-purchase question** (`question-after-buying`). The order is done, people are still there, and one press is the whole survey.
 - If you ask customers who seldom come to your site: **Survey that starts in the email** (`starts-in-the-email`). The press in the email is already an answer, even if they stop there.
 - If the survey belongs in a chat people already use: **Conversational survey (as a chat)** (`survey-as-a-chat`). It feels natural there. On a page of its own it is slower than a form.
 - If you need to ask about gender, background, health or money: **Sensitive personal questions** (`sensitive-question`). A reason and a way out bring more true answers than a required question. Ask after the main part is in.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One page in sections | All | 5 to 20 questions | At once | Scroll and change | A link | Looks long at first sight |
 | One question at a time | One | 5 to 15 questions | A bar and a number | Back, or on the last page | A link | No view of what comes |
 | Short survey card in the product | One | 2 or 3 questions | 1 of 3 | Back | In your product, after a task | Annoys when shown often |
+| Post-purchase question | One | 1 question | At once | Change answer | On the thank-you page | Pushes order details down |
 | Sensitive personal questions | Three | 1 to 5 questions | Said before the start | Clear, until it is sent | After the main survey | Asking what nobody uses |
 | Survey that starts in the email | One, then the rest | 1 needed, up to 8 more | Said before the rest | Change on the page | In the inbox | Mail scanners press links |
 | Conversational survey (as a chat) | One, answers stay above | 5 to 10 questions | A number on top | Change beside each answer | In a chat | Slow, and tiring when long |
@@ -44,17 +46,22 @@ One large question fills the screen. Press an answer or its letter and the next 
 A small card in the corner asks three questions, one after another, while people work. Best for: Apps and shops people use often, to ask a few of them a little at a time. Avoid when: You have more than three questions, or people are paying or fixing something urgent.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/card-in-the-product.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/card-in-the-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/card-in-the-product-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/card-in-the-product.html)
 
-### 4. Sensitive personal questions (`sensitive-question`)
+### 4. Post-purchase question (`question-after-buying`)
+
+One question on the thank-you page, right after the order. One press answers it. Best for: Online shops, bookings and sign-ups that want to know how people found them or why they bought. Avoid when: The order needs another step first, such as a payment or a document, or you ask about a product nobody has used yet.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/question-after-buying.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/question-after-buying.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/question-after-buying-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/question-after-buying.html)
+
+### 5. Sensitive personal questions (`sensitive-question`)
 
 Gender, background or health, each with its reason, own words and “Prefer not to say”. Best for: Staff surveys, job applications, member and patient forms, public services, research. Avoid when: Nobody will act on the answer, or the group is so small that a total points at a person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sensitive-question.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/sensitive-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/sensitive-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/sensitive-question.html)
 
-### 5. Survey that starts in the email (`starts-in-the-email`)
+### 6. Survey that starts in the email (`starts-in-the-email`)
 
 Press a number in the email. That answer is saved, and the page offers the rest. Best for: Customers who seldom visit: after a purchase, a stay, a repair, or once a year. Avoid when: The questions are sensitive, or you may not email these people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/starts-in-the-email.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/starts-in-the-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/starts-in-the-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/starts-in-the-email.html)
 
-### 6. Conversational survey (as a chat) (`survey-as-a-chat`)
+### 7. Conversational survey (as a chat) (`survey-as-a-chat`)
 
 Questions come as chat messages with buttons to press. Every answer can be changed. Best for: Surveys inside a chat window or messaging app that people already have open. Avoid when: It would stand on a page of its own: a form is quicker. Also for grids and long lists of answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/survey-as-a-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/survey-as-a-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/previews/survey-as-a-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/surveys/survey-as-a-chat.html)
@@ -77,6 +84,6 @@ Questions come as chat messages with buttons to press. Every answer can be chang
 
 ## Often used with it
 
-[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md)
+[Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md), [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=surveys. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.json

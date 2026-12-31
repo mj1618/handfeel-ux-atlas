@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What leaves your device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus, h2:focus { outline: 0; }
+  .page { width: 100%; max-width: 1080px; margin-inline: auto; padding: 32px 32px 56px; } .page .ui-crumbs { margin-bottom: 8px; }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 64ch; text-wrap: pretty; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin: var(--sp-5) 0; } .sum p { font-weight: var(--fw-medium); }
+  .head, .row { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr) minmax(0, 9fr) 84px; gap: 0 24px; } .head { padding-bottom: 6px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .row { align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); } .row h2, .g h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+  .to { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; align-items: start; } .to .ui-icon { color: var(--text-muted); } .to.is-out b { font-weight: var(--fw-strong); } .to b { font-weight: var(--fw-regular); }
+  .row > .act { text-align: right; margin-block: -4px; } .t { display: none; } .is-new { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); }
+  /* Labels in groups: three boxes, the way an app store shows it */
+  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; } .g { padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .g > .ui-icon { width: 24px; height: 24px; } .g h2 { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .g > p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .g ul { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
+  /* A note beside each setting */
+  .set { max-width: 760px; } .set li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); } .set li:first-child { border-top: 1px solid var(--line-press); } .set label { font-weight: var(--fw-strong); } .set .ui-switch { margin-top: 0; } .set .to { grid-column: 1; margin-top: 4px; font-size: var(--fs-13); line-height: 20px; } .set .to .ui-icon { width: 16px; height: 16px; margin: 2px; }
+  .never { margin-top: var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; } .ui-alert { margin-top: var(--sp-5); }
+  @media (max-width: 860px) { .groups { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .head { display: none; } .rows.table { border-top: 1px solid var(--line-press); } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; } .row > * { grid-column: 1 / -1; } .row > .k { grid-column: 1; } .row > .act { grid-column: 2; grid-row: 1; margin-block: -10px; } .when { padding-left: 28px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .when.is-none { display: none; } }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } #view { width: 100%; } #view button { flex: 1; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1 tabindex="-1">What leaves your device</h1>
+  <p class="lead">What the Northfield Pharmacy app keeps only on this device, and what it sends, to whom and when.</p>
+  <div id="note"></div>
+  <div class="sum"><p id="count" role="status"></p><span class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" data-value="table" aria-pressed="true">Table</button><button type="button" data-value="groups" aria-pressed="false">Groups</button><button type="button" data-value="settings" aria-pressed="false">Settings</button></span></div>
+  <div id="body"></div>
+  <p class="never">We never sell this data, and nothing goes to advertisers. This page is about this app only. What we already keep about you is under <a class="ui-link" href="#x">What we know about you</a>.</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon, state = ui.state, US = 'Northfield Pharmacy', fresh = state === 'nothing-sent';
+  let broken = state === 'times-missing';
+  /* One list feeds all three views. "off" is what is true while the setting is off. The most sensitive data comes first. */
+  const D = [
+    { id: 'health', name: 'Symptoms and health notes', what: 'What you write in the diary', set: 'Back up the diary', on: false, to: US, more: 'Locked. We cannot read it', when: 'Every night', last: 'Not sent yet' },
+    { id: 'rx', name: 'Photos of prescriptions', what: 'Only the ones you send, not your other photos', to: US, more: 'Pharmacists see them', when: 'When you press Send', last: 'Last on 22 December' },
+    { id: 'face', name: 'Face or fingerprint', what: 'Your phone checks it. The app only hears yes or no' },
+    { id: 'remind', name: 'Medicine reminders', what: 'Names, times, and what you ticked off' },
+    { id: 'chat', name: 'Messages to a pharmacist', what: 'Text and photos in the chat', to: US, more: 'Pharmacists see them', when: 'When you press Send', last: 'Last on 3 November' },
+    { id: 'order', name: 'Orders and delivery address', what: 'Products, address, mobile number', to: `${US} and Kestrel Couriers`, other: true, more: 'The courier gets the address only', when: 'When you order', last: 'Last on 21 December' },
+    { id: 'place', name: 'Location', what: 'To sort stores by distance', set: 'Use my location in the store finder', on: true, to: US, more: 'Suburb only, not kept', when: 'When you open the store finder', last: 'Last today, 10:12 am', off: 'You type a suburb instead' },
+    { id: 'crash', name: 'Crash reports', what: 'Phone model and what went wrong, never health data', set: 'Send crash reports', on: true, to: 'Tallow Software', other: true, more: 'Finds faults for us', when: 'After a crash', last: 'Last on 9 October', off: 'Nothing is recorded' }];
+  let view = { groups: 'groups', settings: 'settings' }[state] ?? 'table'; if (state === 'backup-on') D[0].on = true; if (state === 'all-off') D.forEach((d) => { if (d.set) d.on = false; });
+  const leaves = (d) => !!d.to && (!d.set || d.on), last = (d) => (broken ? 'Last time not known' : fresh ? 'Not sent yet' : d.last);
+  const to = (d) => (leaves(d) ? `<div class="to is-out">${I('arrow-right')}<span><b>Goes to ${d.to}</b><small>${d.more}</small></span></div>` : `<div class="to">${I('mobile')}<span><b>${d.off ? 'Not used' : 'Stays on this device'}</b>${d.off ? `<small>${d.off}</small>` : ''}</span></div>`);
+  const VIEWS = {
+    table: () => `<div class="head" aria-hidden="true"><span>Kind of data</span><span>Where it goes</span><span>When</span><span></span></div><ul class="rows table">${D.map((d) => `<li class="row" id="r-${d.id}"><div class="k"><h2>${d.name}</h2><small>${d.what}</small></div>${to(d)}<div class="when ${leaves(d) ? '' : 'is-none'}">${leaves(d) ? `${d.when}<small>${last(d)}</small>` : '<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">Never sent</span>'}</div><div class="act">${d.set ? `<button class="ui-btn ui-btn--sm" type="button" data-change="${d.id}" aria-label="Change ${d.name}">Change</button>` : ''}</div></li>`).join('')}</ul>`,
+    groups: () => { const G = [['mobile', 'Stays on this device', 'Nobody else can see it, not even us.', D.filter((d) => !leaves(d)), (d) => (d.off ? `Not used. ${d.off}` : d.what)], ['building', `Goes to ${US}`, 'Only we get it.', D.filter((d) => leaves(d) && !d.other), (d) => d.when], ['external', 'Goes to another company', 'They may use it for this job only.', D.filter((d) => leaves(d) && d.other), (d) => `${d.when}, to ${d.id === 'order' ? 'Kestrel Couriers' : d.to}`]]; return `<div class="groups">${G.map(([i, h, p, l, line]) => `<section class="g">${I(i)}<h2>${h}</h2><p>${p}</p><ul>${l.length ? l.map((d) => `<li><h3>${d.name}</h3><small>${line(d)}</small></li>`).join('') : '<li><small>Nothing</small></li>'}</ul></section>`).join('')}</div>`; },
+    settings: () => `<ul class="rows set">${D.filter((d) => d.set).map((d) => `<li><label for="s-${d.id}">${d.set}</label><input class="ui-switch" type="checkbox" role="switch" id="s-${d.id}" data-set="${d.id}" aria-describedby="n-${d.id}"${d.on ? ' checked' : ''}><div id="n-${d.id}">${note(d)}</div></li>`).join('')}</ul><p class="never">The other ${D.filter((d) => !d.set).length} kinds of data have no switch: they stay here, or go only when you press Send or order.</p>` };
+  const note = (d) => (d.on ? `<div class="to is-out">${I('arrow-right')}<span>Sends ${d.id === 'health' ? 'your diary, locked,' : d.id === 'place' ? 'your suburb' : 'phone model and fault'} to ${d.to}: ${d.when.toLowerCase()}.</span></div>` : `<div class="to">${I('mobile')}<span>${d.id === 'health' ? 'The diary stays on this device. If you lose it, the diary is gone.' : `Nothing leaves your device. ${d.off}.`}</span></div>`);
+  function count() { const n = D.filter(leaves).length; $('count').textContent = `${n} of ${D.length} kinds leave this device, ${D.length - n} stay here`; }
+  function draw() { $('body').innerHTML = VIEWS[view](); count(); [...$('view').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); }
+  $('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-change]'); if (b) { view = 'settings'; draw(); $(`s-${b.dataset.change}`).focus(); } if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  $('body').addEventListener('change', (e) => { const d = D.find((x) => x.id === e.target.dataset.set); if (!d) return; d.on = e.target.checked; $(`n-${d.id}`).innerHTML = note(d); count(); });
+  if (fresh) $('note').innerHTML = `<div class="ui-alert ui-alert--info">${I('info')}<div class="ui-alert__body"><p>Nothing has been sent yet. This is what will leave your device once you use it.</p></div></div>`;
+  if (broken) $('note').innerHTML = `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p>We could not load when data was last sent. Where it goes is still right.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></div>`;
+  draw(); $('again')?.addEventListener('click', () => { broken = false; $('note').innerHTML = ''; draw(); ui.say('Times loaded'); document.querySelector('h1').focus(); });
+}
+</script>
+</body>
+</html>

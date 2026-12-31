@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This link leaves Harrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+  .mid { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: var(--sp-12) var(--sp-4); } .mid > div { width: min(460px, 100%); }
+  .mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--strong); color: var(--on-strong); font-size: 28px; font-weight: 600; }
+  .mid h1 { margin: var(--sp-5) 0 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; } .mid .lead { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  @media (max-width: 640px) { .mid { align-content: start; padding-top: var(--sp-16); } }
+  .mid > div { width: min(560px, 100%); } .mid h1 { margin-top: 0; } .addr { margin: var(--sp-6) 0; } .addr small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .addr b { display: block; margin: 2px 0 4px; font-size: 28px; line-height: 36px; letter-spacing: -.015em; overflow-wrap: anywhere; } .addr code { display: block; padding: 0; background: none; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .addr mark { background: none; color: var(--bad); box-shadow: inset 0 -3px 0 var(--bad); }
+  .pair { display: grid; gap: var(--sp-4); } .pair b.is-said { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; font-weight: 400; } .sign { display: block; width: 32px; height: 32px; margin-bottom: var(--sp-3); color: var(--bad); } .sign svg { width: 32px; height: 32px; } .acts .ui-btn { white-space: normal; }
+</style>
+</head>
+<body>
+<main class="mid"><div id="box"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+document.addEventListener('click', e => { if (e.target.closest('[data-away]')) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+const back = k => '<button class="ui-btn ui-btn--lg' + (k ? ' ui-btn--primary' : '') + '" type="button" data-do="back">Go back</button>', sign = '<span class="sign">' + ui.icon('alert') + '</span>';
+const views = {
+  default: ['This link leaves Harrow', 'Hannah Cole put it in a comment on Price list 2027.', '<div class="addr"><small>It leads to</small><b>northlinefreight.example</b><code>https://northlinefreight.example/rates/2027?zone=vic</code></div>', '<button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-do="go">Continue to the site</button>' + back()],
+  lookalike: [sign + 'This link is not what it says', 'A guest put it in a comment on Price list 2027. Don’t enter a password there.', '<div class="addr pair"><div><small>The text says</small><b class="is-said">harrow.example</b></div><div><small>It leads to</small><b>harr<mark>0</mark>w<mark>-login</mark>.example</b><code>https://harr0w-login.example/session/confirm</code></div></div>', back(1) + '<button class="ui-btn ui-btn--lg" type="button" data-do="go">Continue anyway</button>'],
+  blocked: [sign + 'We blocked this link', 'The site was reported for asking people for their password.', '<div class="addr"><small>It leads to</small><b>harr0w-login.example</b></div>', back(1) + '<button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-do="mistake">Report a mistake</button>'],
+  broken: ['This link is not complete', 'The address is missing its end. Ask Hannah Cole to send it again.', '<div class="addr"><small>What we got</small><code>https://northlinefrei</code></div>', back(1)] };
+const [h, lead, addr, acts] = views[st] || views.default;
+$('#box').innerHTML = '<h1>' + h + '</h1><p class="lead">' + lead + '</p>' + addr + '<div class="ui-row ui-row--wrap acts">' + acts + '</div><p class="ui-small" id="after" role="status" style="margin:16px 0 0"></p>'; document.title = $('h1').textContent;
+$('#box').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (d) $('#after').textContent = { back: 'You go back to the comment.', go: 'The site opens in this tab.', mistake: 'Thank you. Somebody checks the site today.' }[d]; });
+</script>
+</body>
+</html>

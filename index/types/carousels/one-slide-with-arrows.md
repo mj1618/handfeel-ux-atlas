@@ -88,3 +88,4 @@ Picture on top, text below. Previous and Next move under the slide, left and rig
 - [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
 - Alternative to [Autoplay carousel with Stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels/turns-by-itself.md): The slides turn every 7 seconds until somebody looks, presses or stops them.
+- Alternative to [Slide viewer with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md) in Presentation editors: One slide at a time with arrows, a counter, all slides and full screen.

@@ -3,7 +3,7 @@
 
 New values appear under each field. Nothing changes until you press Accept.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Updating a customer, supplier or person that already exists, and forms with rules about who changed what.

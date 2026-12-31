@@ -80,5 +80,5 @@ Same button at the end of the row, 44 px. A swipe to the left may do the same, n
 
 - [Edit and Done button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/edit-and-done-button.md): Edit shows rename, move and remove tools on every row; Done puts them away.
 - [Show and hide toggle](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/show-and-hide-toggle.md): An eye on the row keeps the thing but takes it out of view.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.

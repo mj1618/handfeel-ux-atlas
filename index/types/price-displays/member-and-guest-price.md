@@ -74,6 +74,6 @@ The two boxes stay side by side. The window is a sheet from the bottom.
 
 ## Also consider
 
-- [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md) in Loyalty points and referrals: Your level and its last day, what is missing for the next one, and all levels side by side.
+- [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md) in Loyalty points, referrals and delivery pass: Your level and its last day, what is missing for the next one, and all levels side by side.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
 - Alternative to [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/subscribe-or-once.md) in Subscribe, offer, bid and ask on a product: Two choices with their prices: only this time, or again by itself for less.

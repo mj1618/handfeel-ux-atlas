@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer times today and this month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--sp-6); margin-bottom: var(--sp-5); } .hd p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .hd p b { color: var(--text); } .step { display: flex; align-items: center; gap: 4px; }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .five li { padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .five li.is-next { background: var(--primary); color: var(--on-primary); } .five h3 { font-weight: var(--fw-medium); } .five time { display: block; font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .five p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .is-next p { color: inherit; } .five p b { font-weight: var(--fw-strong); }
+  .mh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 48px 0 8px; } .mh h3 { font-size: var(--fs-20); }
+  .m { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .m th, .m td { padding: 8px; text-align: right; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); white-space: nowrap; } .m th:first-child { text-align: left; padding-left: 12px; } .m thead th { color: var(--text-muted); border-bottom-color: var(--text); position: sticky; top: 0; background: var(--surface); } .m tr.is-today > * { background: var(--wash-accent); font-weight: var(--fw-strong); } .m tr.fri > th::after { content: ' Friday prayer 1:30'; font-size: var(--fs-13); color: var(--text-muted); margin-left: 8px; }
+  @media (max-width: 760px) { .five { grid-template-columns: minmax(0, 1fr); gap: 0; } .five li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 10px 12px; border-radius: 0; background: none; border-bottom: 1px solid var(--line); } .five li.is-next { border-radius: var(--r-md); } .five time { font-size: var(--fs-20); line-height: 28px; grid-row: span 2; grid-column: 2; grid-row: 1 / 3; } .m { font-size: var(--fs-13); } .m th, .m td { padding: 9px 2px; } .m th:first-child { padding-left: 4px; } .m tr.fri > th::after { content: ''; } }
+</style>
+</head>
+<body>
+<section class="sect" aria-labelledby="h">
+  <div class="hd"><div><h2 id="h">Prayer times</h2><p id="sub"></p></div><div class="step noprint"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="today">Today</button><button class="ui-btn ui-btn--icon" id="nextd" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button></div></div>
+  <ol class="five" id="five"></ol>
+  <div class="mh"><h3 id="mt"></h3><div class="step noprint"><span class="ui-select"><select id="month" aria-label="Month"><option value="next">Next 30 days</option><option value="2026-12-01">December 2026</option><option value="2027-01-01">January 2027</option><option value="2027-02-01">February 2027</option></select></span><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+  <table class="m" id="m" aria-labelledby="mt"></table>
+  <p class="foot">When each prayer begins, in Northside, Melbourne time. Worked out with 18° for Fajr and 17° for Isha. The prayer room is on the first floor, step-free by lift.</p>
+</section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+const NAMES = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], LAT = -37.77, LON = 145, TZ = 11, rad = Math.PI / 180, memo = {};
+function begins(d) { // sun position for the day, then the hour angle for each prayer
+  const key = ui.date.iso(d); if (memo[key]) return memo[key];
+  const n = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2000, 0, 1)) / 864e5, g = (357.529 + .98560028 * n) * rad, q = 280.459 + .98564736 * n, L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * rad, e = 23.439 * rad;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / rad / 15, eq = ((q / 15 - ra) % 24 + 36) % 24 - 12, noon = 12 + TZ - LON / 15 - eq;
+  const at = (alt) => Math.acos((Math.sin(alt * rad) - Math.sin(LAT * rad) * Math.sin(dec)) / (Math.cos(LAT * rad) * Math.cos(dec))) / rad / 15, asr = Math.atan(1 / (1 + Math.tan(Math.abs(LAT * rad - dec)))) / rad;
+  return (memo[key] = [noon - at(-18), noon + 2 / 60, noon + at(asr), noon + at(-.833), noon + at(-17)].map((h) => Math.ceil(h * 60)));
+}
+const five = (m) => Math.ceil(m / 5) * 5, hall = (d) => { const b = begins(d); return [five(b[0] + 15), d.getDay() === 5 ? 810 : 825, five(b[2] + 10), b[3] + 5, five(b[4] + 5)]; };
+let day = TODAY, now = NOW;
+function draw() {
+  const b = begins(day), h = hall(day), real = +day === +TODAY, i = real ? b.findIndex((t) => t > now) : -1, fri = day.getDay() === 5;
+  const tm = plus(TODAY, 1); $('#sub').innerHTML = real ? (i < 0 ? `That was the last prayer today. Next: <b>Fajr tomorrow at ${time(begins(tm)[0])}</b>` : `${DAY[day.getDay()]} ${day.getDate()} ${MON[day.getMonth()]}. <b>${NAMES[i]} begins in ${wait(b[i] - now)}</b>`) : `${DAY[day.getDay()]} ${day.getDate()} ${MON[day.getMonth()]}`;
+  $('#five').innerHTML = NAMES.map((n, k) => `<li class="${k === i ? 'is-next' : ''}"${k === i ? ' aria-current="time"' : ''}><h3>${k === 1 && fri ? 'Friday prayer' : n}${k === i ? ', next' : ''}</h3><time>${time(k === 1 && fri ? 810 : b[k])}</time><p>${k === 1 && fri ? `Talk at 1:30, prayer at <b>2:00 pm</b>` : `Together at <b>${time(h[k])}</b>`}</p></li>`).join('');
+  $('#today').disabled = real; $('#prev').disabled = real;
+}
+function month() { const v = $('#month').value, roll = v === 'next', a = roll ? TODAY : ui.date.fromIso(v); $('#mt').textContent = $('#month').selectedOptions[0].text; const out = []; for (let d = a; roll ? out.length < 30 : d.getMonth() === a.getMonth(); d = plus(d, 1)) out.push(`<tr class="${+d === +TODAY ? 'is-today' : ''} ${d.getDay() === 5 ? 'fri' : ''}"${+d === +TODAY ? ' aria-current="date"' : ''}><th scope="row">${roll ? short(d) : `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()}`}</th>${begins(d).map((t) => `<td>${time(t, false)}</td>`).join('')}</tr>`); $('#m').innerHTML = `<thead><tr><th scope="col">Day</th>${NAMES.map((n) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${out.join('')}</tbody>`; }
+$('#prev').onclick = () => { day = plus(day, -1); draw(); if (+day === +TODAY) $('#nextd').focus(); }; $('#nextd').onclick = () => { day = plus(day, 1); draw(); }; $('#today').onclick = () => { day = TODAY; draw(); $('#nextd').focus(); }; $('#month').onchange = month; $('#print').onclick = () => window.print();
+document.addEventListener('ui:state', () => { if (ui.state === 'friday') day = plus(TODAY, 4); if (ui.state === 'after-isha') now = mins('23:10'); if (ui.state === 'january') $('#month').value = '2027-01-01'; draw(); month(); if (ui.state === 'january') $('.mh').scrollIntoView(); });
+</script>
+</body>
+</html>

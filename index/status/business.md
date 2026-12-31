@@ -15,7 +15,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Sales pipeline `sales-pipeline` | screen | 64 | reviewed | `pipelines` | 6 of 6 | Deals by stage |
 | Support inbox `support-inbox` | screen | 64 | reviewed | `support-inboxes` `help-desk-screen` | 7 of 7 | Requests from customers with their state |
 | Bank reconciliation `bank-reconciliation` | screen | 62 | reviewed | `bank-reconciliation` | 6 of 6 | Match bank lines to the books |
-| Chat widget `chat-widget` | component | 62 | reviewed | `chat-widgets` | 6 of 8 | A corner button opens a chat for help |
+| Chat widget `chat-widget` | component | 62 | reviewed | `chat-widgets` | 6 of 10 | A corner button opens a chat for help |
 | Quote `quote` | screen | 62 | reviewed | `quotes` | 7 of 7 | Priced offer the customer can accept |
 | Record a payment `record-a-payment` | component | 62 | reviewed | `getting-paid` | 1 of 1 | Amount, date and way of a payment |
 | Expense claim `expense-claim` | screen | 61 | reviewed | `bills-expenses` | 2 of 5 | Receipts gathered into a claim with policy checks |

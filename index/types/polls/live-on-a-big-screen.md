@@ -82,3 +82,4 @@ The phone page is the voter’s side and fills the screen, with buttons 60 px hi
 
 - [Poll with result bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/vote-then-bars.md): Press an answer, then see the bars. Press another answer to change your vote.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- Alternative to [Live questions with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-questions-by-votes.md) in Live stream pages: People ask beside the video and vote. The top question is answered next.

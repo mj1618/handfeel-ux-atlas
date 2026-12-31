@@ -3,7 +3,7 @@
 
 One button opens all departments at the left and everything in them at the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several departments and 30 to 300 categories.
@@ -81,3 +81,4 @@ The full screen, one level at a time: departments, then groups, then categories.
 - [Mega menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
 - [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/subcategory-tiles.md): A picture tile for each subcategory, View all beside the title, and a few products below.
+- Alternative to [All collections page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/all-collections.md): Every category of the shop on one page, as pictures, in groups or from A to Z.

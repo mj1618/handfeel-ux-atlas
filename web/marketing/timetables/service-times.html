@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunday service times</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .sect { max-width: 920px; } .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); padding: 16px 20px; margin-bottom: var(--sp-10); border-radius: var(--r-lg); background: var(--surface-2); } .next p { font-size: var(--fs-16); line-height: 24px; } .next > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+  .big { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 var(--sp-6); align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); } .big time { font-family: var(--font-display); font-size: 36px; line-height: 44px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .big b { font-size: var(--fs-16); } .big p { color: var(--text-muted); } .big b, .big p { display: block; line-height: 24px; }
+  h2 { margin-bottom: var(--sp-4); } .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); margin-top: var(--sp-10); } .more p { margin-top: 4px; } .more li { padding-top: 4px; }
+  @media (max-width: 640px) { .big { grid-template-columns: minmax(0, 1fr); padding: 14px 0; } .big time { font-size: 30px; line-height: 38px; } .more { grid-template-columns: minmax(0, 1fr); } .next { padding: 14px 16px; margin-bottom: var(--sp-8); } }
+</style>
+</head>
+<body>
+<section class="sect" aria-labelledby="h">
+  <h2 id="h"></h2><div id="list"></div>
+  <div class="next" style="margin:32px 0 0"><p id="next"></p><div><button class="ui-btn" id="cal"><i data-ui-icon="calendar"></i>Add to calendar</button><button class="ui-btn" data-ui-copy="Northside Chapel, 12 Station Street, Northside"><i data-ui-icon="map-pin"></i>Copy address</button></div></div>
+  <div class="more"><div><h3 id="xh"></h3><ul id="xl"></ul></div><div><h3>Where</h3><p>Northside Chapel, 12 Station Street. Step-free from the car park. Coffee in the hall after every morning service.</p></div></div>
+</section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+const S = { sunday: ['Sunday services', [['9:00', 'Quiet service', '45 minutes, no music'], ['10:30', 'Family service', '75 minutes, with music. Children’s groups for ages 3 to 12'], ['18:00', 'Evening service', '60 minutes, in English and Spanish']]], one: ['Sunday service', [['10:30', 'Family service', '75 minutes, with music. Children’s groups for ages 3 to 12']]], holiday: ['Easter services', [['19:00', 'Thursday 25 March', 'Evening meal and service, 90 minutes'], ['9:30', 'Good Friday, 26 March', 'Quiet service, 60 minutes'], ['10:00', 'Easter Sunday, 28 March', 'One service instead of three, 75 minutes, with music']]] };
+const X = { sunday: ['Different this week', ['<b>Thursday 31 December, 11:00 pm</b><br>New Year’s Eve service, 75 minutes', '<b>Wednesday, 12:30 pm</b><br>No midday prayer this week']], holiday: ['Not on over Easter', ['<b>Wednesday 24 March</b><br>No midday prayer', '<b>From Sunday 4 April</b><br>9:00 am, 10:30 am and 6:00 pm again']] };
+X.one = X.sunday; let nx = { d: plus(TODAY, 3), from: '23:00', len: 75, name: 'New Year’s Eve service' };
+function draw() {
+  const k = { 'one-service': 'one', 'holiday-times': 'holiday' }[ui.state] || 'sunday'; if (k === 'holiday') nx = { d: ui.date.fromIso('2027-03-25'), from: '19:00', len: 90, name: 'Evening meal and service' };
+  $('#h').textContent = S[k][0]; $('#list').innerHTML = S[k][1].map(([t, n, p]) => `<div class="big"><time datetime="${t.padStart(5, '0')}">${time(mins(t))}</time><div><b>${n}</b><p>${p}</p></div></div>`).join('');
+  $('#next').innerHTML = `Next: <b>${nx.name}</b>, ${DAY[nx.d.getDay()]} ${nx.d.getDate()} ${MON[nx.d.getMonth()]} at ${time(mins(nx.from))}`;
+  $('#xh').textContent = X[k][0]; $('#xl').innerHTML = X[k][1].map((x) => `<li>${x}</li>`).join('');
+}
+$('#cal').onclick = () => { // a real calendar file, made in the page
+  const day = ui.date.iso(nx.d).replaceAll('-', ''), end = mins(nx.from) + nx.len, z = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`, eday = end >= 1440 ? ui.date.iso(plus(nx.d, 1)).replaceAll('-', '') : day;
+  const a = Object.assign(document.createElement('a'), { download: 'service.ics', href: URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Northside Chapel//EN', 'BEGIN:VEVENT', `UID:${day}@northside.example`, `DTSTAMP:${day}T000000Z`, `DTSTART:${day}T${z(mins(nx.from))}`, `DTEND:${eday}T${z(end)}`, `SUMMARY:${nx.name}`, 'LOCATION:Northside Chapel\\, 12 Station Street', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' })) }); a.click(); URL.revokeObjectURL(a.href); ui.toast('Calendar file saved. Open it to add the service.');
+};
+document.addEventListener('ui:state', draw);
+</script>
+</body>
+</html>

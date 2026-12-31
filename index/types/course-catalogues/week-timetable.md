@@ -77,3 +77,4 @@ Six day tabs on top, one day as a list below with the time at the left. The popo
 
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
 - [Course list with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-list-with-dates.md): One row per start date with day, time, price and free places. Press the days that suit you.
+- Alternative to [Weekly timetable grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/weekly-timetable-grid.md) in Public timetables: Monday to Saturday side by side, morning to evening. Press a class for its details.

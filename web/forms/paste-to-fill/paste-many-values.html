@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste many values, one per line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1040px; margin-inline: auto; padding: 32px; display: grid; gap: 20px; } main > header h1, main > header p { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .two > * { min-width: 0; }
+  .lines { display: grid; grid-template-columns: 44px minmax(0, 1fr); height: 380px; border: 1px solid var(--line-field); border-radius: var(--r-md); overflow: hidden; background: var(--surface); } .lines:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .nums { overflow: hidden; background: var(--bg); color: var(--text-muted); text-align: right; font-size: var(--fs-12); } .nums div { padding: 10px 0 40px; } .nums span { display: block; height: 24px; line-height: 24px; padding-right: 10px; font-variant-numeric: tabular-nums; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  .lines textarea { width: 100%; height: 100%; padding: 10px 12px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: 400 var(--fs-14)/24px var(--font-ui); white-space: pre; overflow: auto; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 32px; margin-bottom: 8px; } .sum h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .out { max-height: 380px; overflow: auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .out li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .out .no { font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .out .who { overflow-wrap: anywhere; } .out .who small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .out .why { font-size: var(--fs-13); color: var(--text-muted); text-align: right; max-width: 170px; } .out .why.is-bad { color: var(--bad); } .out .is-off .who { color: var(--text-muted); }
+  .out li:has(.ui-btn) { align-items: center; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .foot p { margin: 0; } .none { margin: 0; padding: 16px 0; color: var(--text-muted); border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { main { padding: 16px; gap: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lines { height: 212px; } .lines textarea { font-size: 16px; } .out { max-height: none; } .foot .ui-btn { width: 100%; } .foot { position: sticky; bottom: 0; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <header><h1 class="ui-title">Invite people</h1><p class="ui-muted" id="hint">One email address on each line. Paste a column from a spreadsheet, or a list from an email.</p></header>
+  <div class="two">
+    <div><div class="sum"><label class="ui-label" for="text" style="margin:0">Email addresses</label><span class="ui-small ui-muted ui-num" id="count"></span></div>
+      <div class="lines"><div class="nums" id="nums" aria-hidden="true"><div></div></div><textarea id="text" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint sum" placeholder="priya@bellbirdtrading.example"></textarea></div></div>
+    <section aria-labelledby="sum"><div class="sum"><h2 id="sum"></h2><span class="ui-segment" role="group" aria-label="Show" id="show"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="bad">To fix</button></span></div>
+      <ol class="out" id="out" tabindex="0" aria-label="What was read"></ol><p class="none" id="none">Each line shows up here as soon as it is read.</p></section>
+  </div>
+  <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary" type="button" id="go"></button><p class="ui-small ui-muted" id="rest" aria-live="polite"></p></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, text = $('text'), MAX = 100, MEMBERS = new Set(['tom@bellbirdtrading.example', 'hana@bellbirdtrading.example']);
+  const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`; let show = 'all', items = [], said;
+  const LIST = `priya@bellbirdtrading.example
+Marcus Adeyemi <marcus@bellbirdtrading.example>
+nora.dunne@bellbirdtrading.example
+theo@bellbirdtrading
+gwen@bellbirdtrading.example; yusuf@bellbirdtrading.example
+Priya@bellbirdtrading.example
+hana@bellbirdtrading.example
+Joel from the warehouse
+bea.lindholm@bellbirdtrading.example
+petra @bellbirdtrading.example
+chidi@bellbirdtrading.example`;
+  /* Each line, and in a line each part between commas, semicolons or tabs. "Raman, Priya <priya@…>" stays one part. */
+  function parse(all) {
+    const out = [], seen = new Map();
+    all.split('\n').forEach((line, i) => {
+      const parts = []; for (const m of line.matchAll(/[^,;\t@<]+,\s*[^,;\t@<]+<[^>]*>|[^,;\t]+/g)) if (m[0].trim()) parts.push({ raw: m[0].trim(), at: m.index + m[0].search(/\S/) });
+      const cells = line.includes('\t') && parts.filter((p) => p.raw.includes('@')).length === 1; // a name in the next column of the sheet belongs to the address
+      for (const p of parts) {
+        if (cells && !p.raw.includes('@')) continue;
+        const m = /^(.*?)\s*<([^<>]*)>$/.exec(p.raw), mail = (m ? m[2] : p.raw).trim().replace(/^mailto:/i, '').replace(/[.]$/, ''), low = mail.toLowerCase(), name = m ? m[1].replace(/^"|"$/g, '') : cells ? parts.filter((x) => x !== p).map((x) => x.raw).join(' ') : '';
+        const [a, b = ''] = mail.split('@'), bad = !mail.includes('@') ? 'No email address' : /\s/.test(mail) ? 'Has a space in it' : mail.split('@').length > 2 ? 'Has two @ signs' : !a ? 'Nothing before the @' : !/\.[a-z]{2,}$/i.test(b) ? 'The ending is missing, such as .com' : '';
+        const it = { line: i + 1, raw: p.raw, at: p.at, mail, name, bad, off: bad ? '' : seen.has(low) ? `Same as line ${seen.get(low)}` : MEMBERS.has(low) ? 'Already a member' : '' }; if (!bad && !seen.has(low)) seen.set(low, i + 1); out.push(it);
+      }
+    }); return out;
+  }
+  function draw() {
+    items = parse(text.value); const good = items.filter((x) => !x.bad && !x.off), bad = items.filter((x) => x.bad), off = items.filter((x) => x.off), wrong = new Set(bad.map((x) => x.line)), n = text.value.split('\n').length, over = good.length - MAX;
+    $('nums').firstChild.innerHTML = Array.from({ length: n }, (_, i) => `<span${wrong.has(i + 1) ? ' class="is-bad"' : ''}>${i + 1}</span>`).join('');
+    if (show === 'bad' && !bad.length) { show = 'all'; for (const b of $('show').children) b.setAttribute('aria-pressed', b.dataset.value === 'all'); }
+    $('count').textContent = items.length ? `${items.length} read` : ''; $('show').hidden = !bad.length; $('show').lastChild.textContent = `To fix ${bad.length}`;
+    $('sum').textContent = items.length ? [`${good.length} ready`, bad.length && `${bad.length} to fix`, off.length && `${off.length} skipped`].filter(Boolean).join(', ') : 'Nothing to read yet';
+    const rows = show === 'bad' ? bad : items; $('out').hidden = !rows.length; $('none').hidden = !!rows.length;
+    $('out').innerHTML = rows.map((x) => `<li class="${x.off ? 'is-off' : ''}"><span class="no">${x.line}</span><span class="who">${esc(x.bad ? x.raw : x.mail)}${x.name && !x.bad ? `<small>${esc(x.name)}</small>` : x.bad ? `<small class="why is-bad" style="color:var(--bad);text-align:left;max-width:none">${x.bad}</small>` : ''}</span>${x.bad ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${items.indexOf(x)}" aria-label="Fix line ${x.line}">Fix</button>` : `<span class="why">${x.off}</span>`}</li>`).join('');
+    $('go').textContent = good.length ? `Invite ${people(good.length)}` : 'Invite'; $('go').setAttribute('aria-disabled', !good.length || over > 0);
+    $('rest').innerHTML = over > 0 ? `<span style="color:var(--bad)">You can invite ${MAX} at a time. Take out ${over}.</span>` : good.length && bad.length ? `${bad.length === 1 ? 'The line' : `The ${bad.length} lines`} to fix ${bad.length === 1 ? 'stays' : 'stay'} here.` : '';
+    clearTimeout(said); said = setTimeout(() => items.length && ui.say($('sum').textContent), 800);
+  }
+  const roll = () => { $('nums').scrollTop = text.scrollTop; };
+  text.addEventListener('input', () => { draw(); roll(); }); text.addEventListener('scroll', roll);
+  $('show').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+  /* Fix marks the words in the box, ready to be typed over */
+  $('out').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const x = items[+b.dataset.fix], from = text.value.split('\n').slice(0, x.line - 1).reduce((s, l) => s + l.length + 1, 0) + x.at; text.focus(); text.setSelectionRange(from, from + x.raw.length); text.scrollTop = Math.max(0, (x.line - 4) * 24); text.scrollLeft = 0; roll(); });
+  $('go').addEventListener('click', () => {
+    const good = items.filter((x) => !x.bad && !x.off); if (!good.length || $('go').getAttribute('aria-disabled') === 'true') { text.focus(); return; }
+    const was = text.value, left = items.filter((x) => x.bad); ui.write(text, left.map((x) => x.raw).join('\n')); good.forEach((x) => MEMBERS.add(x.mail.toLowerCase())); draw(); roll(); text.focus({ preventScroll: true });
+    ui.toast(`${people(good.length)} invited`, { action: 'Undo', ms: 10000, onAction() { good.forEach((x) => MEMBERS.delete(x.mail.toLowerCase())); ui.write(text, was); draw(); } });
+  });
+  const NAMES = 'ana ben cleo dev ella finn gita hugo iris jack kaya liam mona nils opal paul quin rosa sven tara'.split(' '), many = (n) => Array.from({ length: n }, (_, i) => `${NAMES[i % 20]}.${NAMES[(i * 7 + Math.floor(i / 20)) % 20]}${i > 19 ? i : ''}@bellbirdtrading.example`);
+  const S = { default: LIST, empty: '', 'all-good': many(6).join('\n'), 'from-a-spreadsheet': 'Priya Raman\tpriya@bellbirdtrading.example\nNora Dunne\tnora@bellbirdtrading.example\nTheo Marchetti\ttheo@bellbirdtrading.example\nLena Brandt\tlena@bellbirdtrading', 'too-many': many(112).join('\n'), 'after-inviting': LIST };
+  text.value = S[ui.state] ?? ''; draw(); if (ui.state === 'after-inviting') $('go').click();
+});
+</script>
+</body>
+</html>

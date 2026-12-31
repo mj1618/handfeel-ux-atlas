@@ -76,6 +76,7 @@ Seven days fit across. Places left go under the teacher, the button stays at the
 - kiosk: At the entrance: classes of the next three hours, book and check in.
 - tv: In the hall: today’s classes with room and places left.
 - watch: Your next class, with "I am here" and "I cannot come".
+- Equivalent to [Weekly timetable grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/weekly-timetable-grid.md) in Public timetables: Monday to Saturday side by side, morning to evening. Press a class for its details.
 
 ## Also consider
 
@@ -85,4 +86,3 @@ Seven days fit across. Places left go under the teacher, the button stays at the
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
 - Alternative to [Course list with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-list-with-dates.md) in Course catalogues: One row per start date with day, time, price and free places. Press the days that suit you.
 - Alternative to [Week timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/week-timetable.md) in Course catalogues: Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
-- Alternative to [Course page with start dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/choose-a-start-date.md) in Course sales pages: Choose a group by day and time, see its six dates and the places left, then join it.

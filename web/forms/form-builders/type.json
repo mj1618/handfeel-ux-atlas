@@ -3,7 +3,7 @@
   "name": "Form and field builders",
   "section": "forms",
   "job": "Let someone make a form, or add fields to records, without help and without losing answers.",
-  "summary": "Question cards, drag and drop, a page you type on, pasted text, existing fields, a logic map, and publishing.",
+  "summary": "Question cards, drag and drop, a page you type on, pasted text, existing fields, a schema, logic map, publishing.",
   "usefulness": 55,
   "aka": [
     "form builder",
@@ -32,7 +32,15 @@
     "response limit",
     "close form",
     "form QR code",
-    "one response per person"
+    "one response per person",
+    "schema form",
+    "JSON form",
+    "JSON schema form",
+    "auto form",
+    "generated form",
+    "dynamic form",
+    "form from a data shape",
+    "schema-driven form"
   ],
   "tags": [
     "forms",
@@ -86,6 +94,11 @@
       "if": "The form is ready and has to reach people, on a link or on another site",
       "use": "publish-a-form",
       "because": "Link, code, dates and limits stand beside what people see right now. Add it to any of the editors."
+    },
+    {
+      "if": "Developers have a description of the data and need many forms from it",
+      "use": "form-from-a-schema",
+      "because": "One field per property is there at once, and the layout is a separate, smaller file."
     }
   ],
   "compare": {
@@ -161,6 +174,14 @@
         "Only when it opens, closes",
         "Good, preview at the end",
         "Medium, embed script extra"
+      ],
+      "form-from-a-schema": [
+        "Write or paste a schema",
+        "Only for developers",
+        "Good, with groups",
+        "None in the basic version",
+        "Form good, code hard",
+        "Low with a library"
       ]
     }
   },
@@ -188,7 +209,8 @@
     "A sixth field called Phone. Show existing fields with a similar name while the new one is being named.",
     "Drafts written by AI that go straight into a published form, or replace existing questions with no way back.",
     "A closed form that shows an error. Say that it is closed and what people can do instead.",
-    "An embedded form with its own scroll bar. Let it grow with its questions."
+    "An embedded form with its own scroll bar. Let it grow with its questions.",
+    "A generated form with property names as labels, in the order of the database."
   ],
   "usedIn": [
     "settings-pages",
@@ -209,7 +231,9 @@
     "share-dialogs",
     "toasts",
     "form-responses",
-    "form-sent-pages"
+    "form-sent-pages",
+    "admin-panels",
+    "code-editors"
   ],
   "sources": [
     {
@@ -370,6 +394,30 @@
       "publisher": "Microsoft Forms",
       "howUsed": "Start and end date, one response per person, message when it is off.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "react-jsonschema-form",
+      "url": "https://rjsf-team.github.io/react-jsonschema-form/docs/",
+      "publisher": "rjsf team",
+      "howUsed": "A form generated from a JSON schema, with a second schema for its look. Basis for form-from-a-schema.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UI Schema",
+      "url": "https://jsonforms.io/docs/uischema/",
+      "publisher": "EclipseSource",
+      "howUsed": "The layout is described apart from the data, with controls, layouts and rules",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dynamic forms",
+      "url": "https://raw.githubusercontent.com/siemens/element/main/docs/architecture/dynamic-forms.md",
+      "publisher": "Siemens",
+      "howUsed": "Which kinds of field and which layouts a generated form needs",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -959,6 +1007,119 @@
         "errors"
       ],
       "height": 800
+    },
+    {
+      "id": "form-from-a-schema",
+      "name": "Form from a schema (JSON form)",
+      "usefulness": 44,
+      "idea": "A description of the data draws the form: one field per property, code and form side by side.",
+      "bestFor": "Developers: internal tools, settings of add-ons, many forms that change often, forms that come from an API.",
+      "avoidWhen": "Whoever makes the form does not write code, or the wording and order matter more than the data.",
+      "tradeoffs": {
+        "gains": [
+          "A new property is a new field, with no screen to build",
+          "The same rules check the form and the server",
+          "A usable form in seconds"
+        ],
+        "costs": [
+          "Only for people who read JSON",
+          "Forms look alike and need a layout to read well",
+          "Special cases need fields of your own"
+        ]
+      },
+      "seenIn": [
+        "react-jsonschema-form",
+        "JSON Forms",
+        "Siemens Element"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: a switch Data / Layout / Answers, a Copy button, one line on what the file does, and a code box with line numbers.",
+          "Data: a JSON schema with title, properties, their type, allowed answers and limits.",
+          "Layout: a second, shorter file with order, width, kind of field, help and the words on the button.",
+          "Answers: what the form gives back, as JSON, read only.",
+          "Under the code: the number of fields, or the mistake with its line.",
+          "Right: the form itself, which works."
+        ],
+        "flow": [
+          "Paste or type the schema. The form follows 0.4 seconds after the last key.",
+          "Without a layout every property gets a full-width field, in the order of the data.",
+          "Open Layout to set order, half width, radio buttons or a list, help and button words.",
+          "Fill the form in and press its button: mistakes stand at the fields, or Answers opens with the result."
+        ],
+        "behaviour": [
+          "Text gives a text field, a limit over 200 letters a large one; email and date their own; a number a number field with its limits; yes or no a tick box; a list of allowed answers radio buttons up to five, above that a menu; several from a list tick boxes; a nested object a group with a heading.",
+          "The label is the title, or the name of the property made readable: startDate becomes Start date.",
+          "Properties missing from the order come last, so a new one is never lost.",
+          "An unknown type becomes a plain text field that says so. It never breaks the form.",
+          "A mistake in the code leaves the last working form in place. Answers already given stay when the schema changes.",
+          "Checks come from the schema: required, email, lowest, highest, length."
+        ],
+        "states": [
+          "Data and form side by side.",
+          "No layout: one full-width field per property.",
+          "A mistake in the code: \"Line 8: a comma is missing at the end. The form shows the last version that worked.\"",
+          "An unknown kind: a text field with a note.",
+          "Answers to fix: messages at the fields.",
+          "Filled in: the answers as JSON.",
+          "Empty: \"No properties yet.\""
+        ],
+        "keyboard": [
+          "Tab: leaves the code box, so nobody is caught in it",
+          "Ctrl Z in the code: as in any text box",
+          "Enter in a field: checks and sends the form",
+          "After a mistake: focus on the first field to fix"
+        ],
+        "phone": "One at a time, with a switch Form / Schema at the top. The form comes first.",
+        "a11y": [
+          "The code box is a labelled text area. The mistake is a status message with its line in words.",
+          "Generated fields have real labels, legends, help and errors joined to them.",
+          "Optional fields are marked in words."
+        ],
+        "copy": [
+          "Titles in the schema are the labels: write them as questions, not as property names.",
+          "Mistakes name the line and what is missing.",
+          "Limits as sentences: \"The highest is 200.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "People fill in the generated form there; the schema is written on a computer."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The code in the editor, the form in a panel beside it."
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The same schema asks its questions one after another."
+        }
+      ],
+      "alternatives": [
+        "form-from-fields",
+        "paste-or-describe",
+        "admin-panels",
+        "code-editors"
+      ],
+      "states": [
+        "default",
+        "no-layout",
+        "mistake-in-the-code",
+        "unknown-kind",
+        "answers-to-fix",
+        "filled-in",
+        "empty"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
     },
     {
       "origin": "sourced",

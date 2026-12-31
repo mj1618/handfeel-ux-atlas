@@ -3,7 +3,7 @@
 
 Choose a whole team: yours first, with its size, and teams inside teams.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assigning, sharing, approving and routing in a company with departments, where work belongs to a team before it belongs to a person.

@@ -3,7 +3,7 @@
 
 A line at the top says you are offline, what still works, and when it tries again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every web app that cannot save without a connection. The first thing to build.

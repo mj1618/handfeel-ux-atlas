@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared editing toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); height: 100dvh; min-height: 460px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .p1 { --c: var(--c1); } .p2 { --c: var(--c2); } .p3 { --c: var(--c3); } .p4 { --c: var(--c4); } .p5 { --c: var(--c5); } .p6 { --c: var(--c6); } .p1, .p2, .p3, .p4, .p5, .p6 { --ink: color-mix(in oklab, var(--c) 66%, var(--text)); }
+  .bar { display: flex; align-items: center; min-height: 48px; padding: 0 var(--sp-5); background: var(--surface); border-bottom: 1px solid var(--line); } .bar h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .stage { position: relative; min-height: 0; } .scroll { position: absolute; inset: 0; overflow: auto; display: grid; padding: 12px 12px 88px; }
+  /* Everything on the plan is placed in parts of its width and height, so it fits any size. */
+  .plan { position: relative; margin: auto; width: min(100%, calc((100dvh - 230px) * 1.7)); min-width: 720px; aspect-ratio: 1120 / 660; user-select: none; container-type: inline-size; }
+  .plan svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wall { fill: var(--surface); stroke: var(--text); stroke-width: 5; } .inner { fill: none; stroke: var(--text); stroke-width: 4; } .gap { stroke: var(--surface); stroke-width: 7; }
+  .plan.is-adding { cursor: crosshair; } .plan.is-adding .it { pointer-events: none; }
+  .it { position: absolute; display: grid; place-items: center; padding: 2px 4px; border: 1.5px solid var(--line-field); border-radius: 4px; background: var(--surface-2); color: var(--text); font: 500 13px/16px var(--font-ui); cursor: grab; touch-action: none; overflow-wrap: anywhere; }
+  .it:hover { border-color: var(--text); } .it.is-mine { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); cursor: grabbing; } .it.is-held { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); cursor: not-allowed; }
+  .it.is-held::after { content: attr(data-by); position: absolute; left: -2px; bottom: 100%; margin-bottom: 3px; padding: 0 7px; border-radius: 4px; background: var(--ink); color: var(--surface); font-size: var(--fs-12); line-height: 18px; white-space: nowrap; }
+  .it.is-note { place-items: start; padding: 6px 8px; border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); font-weight: var(--fw-regular); text-align: left; } .it.is-seen { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .write { position: absolute; z-index: 3; width: 200px; max-width: 60cqw; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); display: grid; gap: 8px; }
+  /* The one bar: tools, my undo, people */
+  .dock { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 5; display: flex; align-items: center; gap: 4px; width: max-content; max-width: calc(100% - 16px); padding: 7px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface-float); box-shadow: var(--shadow); }
+  .dock .sep { width: 1px; height: 30px; margin: 0 8px; background: var(--line); } .dock .ui-btn--icon { width: 46px; height: 46px; } .dock [aria-pressed="true"].tool { background: var(--primary); color: var(--on-primary); }
+  .dock .grp { display: flex; align-items: center; gap: 2px; }
+  .f { position: relative; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .f > .ui-avatar { box-shadow: 0 0 0 2px var(--c); } .f:hover > .ui-avatar { box-shadow: 0 0 0 3px var(--c); }
+  .f i, .who i { position: absolute; right: -1px; bottom: -1px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 0 0 2px var(--surface-float); } .f i .ui-icon, .who i .ui-icon { width: 12px; height: 12px; } .f.is-idle > .ui-avatar { box-shadow: 0 0 0 2px var(--line-field); background: var(--surface-2); color: var(--text-muted); }
+  .few { display: none; } .hint { position: absolute; left: 50%; bottom: 82px; translate: -50% 0; z-index: 4; margin: 0; padding: 5px 12px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .hint[hidden] { display: none; }
+  .cut { display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: var(--fs-13); } .cut .ui-icon { color: var(--warn); }
+  #people { width: min(340px, calc(100vw - 24px)); } #people h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; } .whos { margin: 0; padding: 0; list-style: none; } .who { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); padding: 6px 0; } .who + .who { border-top: 1px solid var(--line); } .who .face { position: relative; width: max-content; padding: 0 5px 5px 0; } #people .inv { margin-top: var(--sp-3); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding: 8px var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .plan { min-width: 860px; } #people { width: 100%; } .bar, .try { padding-inline: var(--sp-4); } .dock { bottom: 10px; padding: 4px; gap: 2px; } .dock .sep { margin: 0 3px; } .dock .ui-btn--icon { width: 44px; height: 44px; } .dock .many { display: none; } .few { display: flex; align-items: center; min-height: 44px; padding: 0 8px; } .hint { bottom: 70px; } .cut span { max-width: 92px; line-height: 16px; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Floor plan, Geelong store</h1></header>
+<main class="stage">
+  <div class="scroll" id="scroll"><div class="plan" id="plan" role="group" aria-label="Floor plan"><svg viewBox="0 0 1120 660" aria-hidden="true"><path class="wall" d="M40 40H1080V620H40Z"/><path class="inner" d="M790 40V160M790 210V250H1080"/><path class="gap" d="M130 620H250"/></svg></div></div>
+  <p class="hint" id="hint" hidden></p>
+  <div class="dock" id="dock" role="toolbar" aria-label="Tools and people"></div>
+</main>
+<div class="try"><span id="try-l">Try it. Others here:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="crowd"><button type="button" data-value="0" aria-pressed="false">0</button><button type="button" data-value="3" aria-pressed="true">3</button><button type="button" data-value="8" aria-pressed="false">8</button></span></div>
+<div class="ui-popover ui-popover--sheet" id="people" popover aria-label="People here"></div>
+<script>
+{
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = ui.icon, W = 1120, H = 660, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const PEOPLE = { priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1] };
+  const first = (id) => PEOPLE[id][0].split(' ')[0], face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${PEOPLE[id][0].split(' ').map((w) => w[0]).join('')}</span>`;
+  const MOVE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 3l12 5.500-5.200 1.800L8.500 16z"/></svg>';
+  const NOTE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h12v8l-4 4H4zM16 12h-4v4M7 7.500h6"/></svg>';
+  const TOOLS = { move: ['Move', 'v', MOVE], add: ['Add furniture', 'f', I('plus')], note: ['Note', 'n', NOTE] };
+  const DOES = { move: MOVE, note: NOTE, add: I('plus'), look: I('eye'), idle: I('clock') };
+  const view = ui.state === 'view-only', live = ui.state !== 'not-live';
+  let items = {}, folk = [], tool = view ? '' : 'move', steps = [], made = 0, drag = null, timer = 0;
+  const START = { a: ['Shelving A', 90, 56, 200, 46], b: ['Shelving B', 310, 56, 200, 46], c: ['Shelving C', 530, 56, 200, 46], stock: ['Stock shelves', 830, 66, 210, 50], fit: ['Fitting rooms', 56, 220, 110, 160], table: ['Display table', 290, 250, 160, 90], sale: ['Sale table', 540, 330, 140, 90], counter: ['Counter', 810, 400, 210, 60], gift: ['Gift cards', 880, 520, 120, 50], n1: ['Is this wide enough for a pram?', 180, 430, 180, 86, true] };
+
+  /* ---------- The plan ---------- */
+  const put = (t) => { Object.assign(t.el.style, { left: `${t.x / W * 100}%`, top: `${t.y / H * 100}%`, width: `${t.w / W * 100}%`, height: `${t.h / H * 100}%` }); };
+  function make(id, [name, x, y, w, h, note]) { const el = document.createElement('button'); el.type = 'button'; el.dataset.id = id; el.textContent = name; const t = { id, name, x, y, w, h, note, el, by: null }; items[id] = t; $('#plan').append(el); hold(t, null); put(t); return t; }
+  function hold(t, by) { t.by = by; t.el.className = `it ${t.note ? 'is-note' : ''} ${by === 'me' ? 'is-mine' : by ? `is-held p${PEOPLE[by][1]}` : ''}`; if (by && by !== 'me') t.el.dataset.by = first(by); t.el.setAttribute('aria-label', `${t.note ? 'Note: ' : ''}${t.name}${by && by !== 'me' ? `, ${first(by)} is moving it` : ''}`); }
+  const move = (t, x, y) => { t.x = clamp(x, 44, 1076 - t.w); t.y = clamp(y, 44, 616 - t.h); put(t); };
+  const remember = (say, undo) => { steps.push({ say, undo }); $('#undo').disabled = false; };
+  const at = (e) => { const r = $('#plan').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+  const busyWith = (t) => ui.toast(`${first(t.by)} is moving ${t.name}`, { replace: true });
+
+  /* ---------- The bar ---------- */
+  const badge = (p) => `<i>${DOES[p.does]}</i>`, says = (p) => ({ move: `Moving ${items[p.on]?.name ?? 'something'}`, note: 'Writing a note', add: 'Adding furniture', look: 'Looking', idle: 'Away for 4 min' }[p.does]);
+  function dock() {
+    const show = folk.slice(0, 4), rest = folk.length - show.length, pair = folk.slice(0, 2);
+    const tools = view ? '<span class="cut"><span>View only</span></span><button class="ui-btn ui-btn--sm" type="button" id="request">Ask to edit</button>' : `<span class="grp" role="group" aria-label="Tools">${Object.entries(TOOLS).map(([k, [n, key, i]]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon tool" type="button" data-tool="${k}" data-ui-key="${key}" aria-pressed="${k === tool}" data-ui-tip="${n}" data-ui-tip-key="${key}">${i}</button>`).join('')}</span><span class="sep"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo my last step" data-ui-key="mod+z" data-ui-tip-key="mod+z" ${steps.length ? '' : 'disabled'}>${I('undo')}</button>`;
+    const people = !live ? `<span class="cut" role="status">${I('offline')}<span>Not live. Changes are kept</span></span>` : !folk.length ? '<button class="ui-btn ui-btn--ghost" type="button" data-ui-popover="people">' + I('user-plus') + 'Invite</button>' : `<span class="grp many" role="group" aria-label="People here">${show.map((p) => `<button class="f p${PEOPLE[p.id][1]} ${p.does === 'idle' ? 'is-idle' : ''}" type="button" data-go="${p.id}" id="f-${p.id}"></button>`).join('')}</span><button class="ui-btn ui-btn--ghost ${rest ? '' : 'ui-btn--icon'} many" type="button" data-ui-popover="people" data-ui-align="end" aria-label="Everybody here, and invite">${rest ? `+${rest}` : I('user-plus')}</button><button class="ui-btn ui-btn--ghost few" type="button" data-ui-popover="people" aria-label="${folk.length} ${folk.length === 1 ? 'person' : 'people'} here"><span class="ui-avatars">${pair.map((p) => face(p.id, 'ui-avatar--sm')).join('')}</span>${folk.length > 2 ? `+${folk.length - 2}` : ''}</button>`;
+    $('#dock').innerHTML = `${tools}<span class="sep"></span>${people}`; faces(); rove();
+  }
+  /* Only the small mark on a face changes while people work, so the bar never moves. */
+  function faces() {
+    folk.forEach((p) => { const b = $(`#f-${p.id}`); if (!b || b.dataset.now === p.does + p.on) return; b.dataset.now = p.does + p.on; b.innerHTML = face(p.id) + badge(p); const t = `${PEOPLE[p.id][0]}. ${says(p)}`; b.setAttribute('aria-label', `${t}. Go there`); b.dataset.uiTip = t; });
+    $$('#people .who').forEach((li) => { const p = folk.find((x) => x.id === li.dataset.id); if (p) { $('small', li).textContent = says(p); $('i', li).innerHTML = DOES[p.does]; } });
+  }
+  const stops = () => $$('#dock button').filter((b) => b.offsetParent && !b.disabled);
+  function rove(to) { const all = stops(), cur = to ?? all.find((b) => b.getAttribute('aria-pressed') === 'true') ?? all[0]; all.forEach((b) => { b.tabIndex = b === cur ? 0 : -1; }); }
+  $('#dock').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], all = stops(), i = all.indexOf(document.activeElement); if (i < 0 || (!d && e.key !== 'Home' && e.key !== 'End')) return; e.preventDefault(); const b = d ? all[(i + d + all.length) % all.length] : all[e.key === 'Home' ? 0 : all.length - 1]; rove(b); b.focus(); });
+  function choose(k) {
+    tool = k; $$('.tool').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === k)); $('#plan').classList.toggle('is-adding', k === 'add' || k === 'note'); $('.write')?.remove();
+    const h = $('#hint'); h.hidden = k === 'move' || !k; h.textContent = k === 'add' ? 'Press where the table should stand' : 'Press where the note belongs'; if (!h.hidden) ui.say(`${h.textContent}. Or press Enter to put it in the middle`);
+  }
+  function placeAt(x, y) {
+    if (tool === 'add') { const t = make(`t${++made}`, [`Table ${made}`, x - 60, y - 35, 120, 70]); move(t, t.x, t.y); remember(`${t.name} removed`, () => { t.el.remove(); delete items[t.id]; }); choose('move'); t.el.focus({ preventScroll: true }); ui.say(`${t.name} added. Arrow keys move it`); return; }
+    $('.write')?.remove(); const f = document.createElement('form'); f.className = 'write'; f.style.left = `${clamp(x, 44, 840) / W * 100}%`; f.style.top = `${clamp(y, 44, 480) / H * 100}%`; f.innerHTML = '<label class="ui-sr" for="nt">Note</label><input class="ui-input" id="nt" maxlength="60" placeholder="Write a note" autocomplete="off"><button class="ui-btn ui-btn--sm">Add note</button>'; $('#plan').append(f); $('#nt').focus();
+    f.onsubmit = (e) => { e.preventDefault(); const v = $('#nt').value.trim(); if (!v) { $('#nt').focus(); return; } const t = make(`t${++made}`, [v, x, y, 180, 86, true]); move(t, t.x, t.y); remember('Note removed', () => { t.el.remove(); delete items[t.id]; }); choose('move'); t.el.focus({ preventScroll: true }); };
+  }
+
+  /* ---------- Working on the plan ---------- */
+  $('#plan').addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.write') || e.button) return; if (tool === 'add' || tool === 'note') { e.preventDefault(); placeAt(...at(e)); return; }
+    const t = items[e.target.closest('.it')?.dataset.id]; if (!t) return; if (view) return ui.toast('Only people who can edit move things', { replace: true }); if (t.by && t.by !== 'me') return busyWith(t);
+    const [x, y] = at(e); drag = { t, dx: x - t.x, dy: y - t.y, was: [t.x, t.y] }; t.el.setPointerCapture(e.pointerId); hold(t, 'me');
+  });
+  $('#plan').addEventListener('pointermove', (e) => { if (drag) { const [x, y] = at(e); move(drag.t, x - drag.dx, y - drag.dy); } });
+  const drop = () => { if (!drag) return; const { t, was } = drag; drag = null; hold(t, null); if (Math.hypot(t.x - was[0], t.y - was[1]) > 1) remember(`${t.name} is back`, () => move(t, ...was)); };
+  $('#plan').addEventListener('pointerup', drop); $('#plan').addEventListener('pointercancel', drop);
+  $('#plan').addEventListener('keydown', (e) => { const t = items[e.target.dataset?.id], d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!t || !d) return; e.preventDefault(); if (view) return; if (t.by) return busyWith(t); const was = [t.x, t.y], n = e.shiftKey ? 40 : 10; move(t, t.x + d[0] * n, t.y + d[1] * n); remember(`${t.name} is back`, () => move(t, ...was)); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (tool === 'add' || tool === 'note')) { choose('move'); $('[data-tool="move"]').focus(); } });
+  function go(id) { const p = folk.find((x) => x.id === id), t = items[p.on]; if (!t) return ui.toast(`${first(id)} is not at any one place now`, { replace: true }); $$('.is-seen').forEach((x) => x.classList.remove('is-seen')); t.el.classList.add('is-seen'); t.el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); ui.say(`${first(id)}: ${says(p)}`); setTimeout(() => t.el.classList.remove('is-seen'), 1800); }
+  document.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-tool]'), g = e.target.closest('[data-go]'), b = e.target.closest('button');
+    if (k) { if (k.dataset.tool === tool && tool !== 'move' && e.detail === 0) placeAt(560, 300); else choose(k.dataset.tool); rove(k); }
+    if (g) { ui.hide($('#people')); go(g.dataset.go); }
+    if (b?.id === 'undo' && steps.length) { const s = steps.pop(); s.undo(); b.disabled = !steps.length; if (!steps.length) { rove(); $('[data-tool="move"]').focus(); } ui.say(s.say); }
+    if (b?.id === 'request') { b.textContent = 'Asked Priya'; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); ui.say('Priya gets your request'); }
+  });
+  const list = () => { $('#people').innerHTML = `${folk.length ? `<h2>${folk.length} here with you</h2><ul class="whos">${folk.map((p) => `<li class="who" data-id="${p.id}"><span class="face p${PEOPLE[p.id][1]}">${face(p.id)}${badge(p)}</span><span class="ui-two"><span>${PEOPLE[p.id][0]}</span><small>${says(p)}</small></span><button class="ui-btn ui-btn--sm" type="button" data-go="${p.id}" aria-label="Go to ${first(p.id)}">Go there</button></li>`).join('')}</ul>` : '<h2>Nobody else is here</h2><p class="ui-small ui-muted" style="margin:0">People you invite show up in the bar.</p>'}<button class="ui-btn inv" type="button" data-ui-copy="https://plans.harrow.example/geelong">${I('link')}Copy link to invite</button>`; };
+
+  /* ---------- What the others do: carry something, write, look ---------- */
+  const WORK = { priya: [['move', 'sale', 40, -50], ['look', 'sale'], ['move', 'sale', -40, 50], ['look', 'table']], malik: [['note', 'gift'], ['look', 'counter'], ['move', 'gift', -90, 0], ['move', 'gift', 90, 0]], emma: [['look', 'n1'], ['move', 'n1', 60, 10], ['look', 'fit'], ['move', 'n1', -60, -10]], will: [['look', 'b']], jonas: [['add', 'c']], aiko: [['look', 'stock']], tom: [['idle', '']], rosa: [['look', 'fit']] };
+  function act(p) {
+    if (p.has && items[p.has]) hold(items[p.has], null); p.has = null; const [does, on, dx, dy] = WORK[p.id][p.i++ % WORK[p.id].length]; p.does = does; p.on = on; const t = items[on];
+    if (does === 'move' && t) { if (t.by) { p.does = 'look'; return; } hold(t, p.id); p.has = on; if (dx || dy) p.path = { n: 0, x: t.x, y: t.y, dx, dy }; }
+  }
+  function tick() { folk.forEach((p) => { if (p.path && p.has) { const q = p.path; q.n += 1; const k = Math.min(1, q.n / 40), s = k * k * (3 - 2 * k); move(items[p.has], q.x + q.dx * s, q.y + q.dy * s); if (k === 1) p.path = null; } if (--p.left <= 0) { act(p); p.left = 70 + (p.i * 37 + p.id.length * 11) % 60; faces(); } }); }
+  function crowd(n) { clearInterval(timer); folk.forEach((p) => p.has && items[p.has] && hold(items[p.has], null)); folk = Object.keys(PEOPLE).slice(0, n).map((id, k) => ({ id, i: 0, left: 50 + k * 25, does: 'look', on: '' })); folk.forEach(act); $$('#crowd button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === n)); dock(); list(); if (n && live) timer = setInterval(() => { if (!window.hf?.paused) tick(); }, 50); }
+  $('#crowd').addEventListener('ui:change', (e) => crowd(+e.detail.value));
+  Object.entries(START).forEach(([id, v]) => make(id, v)); crowd({ many: 8, alone: 0, 'not-live': 0 }[ui.state] ?? 3);
+  if (ui.state === 'adding') choose('note'); if (!live) $('.try').hidden = true;
+  addEventListener('resize', () => rove()); document.addEventListener('ui:state', () => { if (ui.state === 'people') setTimeout(() => $$('[data-ui-popover="people"]').find((b) => b.offsetParent).click(), 60); });
+}
+</script>
+</body>
+</html>

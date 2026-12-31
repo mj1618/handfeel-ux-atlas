@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class times, one row per class</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .t { width: 100%; border-collapse: collapse; table-layout: fixed; } .t col.n { width: 30%; } .t th, .t td { padding: 11px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); }
+  .t thead th { color: var(--text-muted); border-bottom-color: var(--text); } .t thead .is-today { color: var(--text); font-weight: var(--fw-strong); } .t tbody th { padding-left: 0; } .t tbody th b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .t small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .t small.bad { color: var(--bad); }
+  .t td { font-variant-numeric: tabular-nums; } .t td > span { display: block; line-height: 22px; white-space: nowrap; } .is-today { background: var(--wash-1); } .t .g td { padding: 24px 0 6px; font-weight: var(--fw-strong); color: var(--text-muted); font-size: var(--fs-13); } .find { width: 280px; max-width: 100%; }
+  .notes { display: grid; gap: 4px; margin-top: var(--sp-6); } .cards { display: none; }
+  @media (max-width: 860px) { .t { display: none; } .cards { display: block; } .cards h3 { font-size: var(--fs-13); color: var(--text-muted); padding-top: 20px; } .c { padding: 12px 0; border-bottom: 1px solid var(--line); } .c b { font-size: var(--fs-16); line-height: 22px; } .c small { display: block; font-size: var(--fs-13); color: var(--text-muted); line-height: 20px; } .c small.bad { color: var(--bad); } .c dl { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 2px 12px; margin-top: 6px; } .c dt { color: var(--text-muted); } .c dd { font-variant-numeric: tabular-nums; } .find { width: 100%; } .top > div { width: 100%; } }
+</style>
+</head>
+<body>
+<section class="sect" aria-labelledby="h">
+  <div class="top"><div><h2 id="h">Class times</h2><p>The same every week. Changes this week are below.</p></div>
+    <div class="ui-control find noprint"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a class" placeholder="Find a class" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <table class="t" id="t" aria-labelledby="h"></table><div class="cards" id="cards"></div>
+  <div class="ui-empty" id="none" hidden><h3></h3><p>Ask at the desk if you would like it: <a class="ui-link" href="mailto:desk@northside.example">desk@northside.example</a></p></div>
+  <div class="notes" id="notes"><h3>This week</h3><p>Tuesday 29 December: English conversation is cancelled. Helen is away.</p><p>Friday 1 January: closed for New Year’s Day.</p></div>
+  <p class="ui-sr" role="status" id="say"></p>
+</section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+/*data*/
+const CLASSES = [
+  ['Yoga', 'Fitness', 'Priya Nair', 'Studio 1', 60, { 1: ['9:30'], 3: ['18:30'], 6: ['9:00'] }],
+  ['Pilates', 'Fitness', 'Priya Nair', 'Studio 1', 45, { 2: ['9:30'], 4: ['18:00'] }],
+  ['Indoor cycling', 'Fitness', 'Marcus Lee', 'Studio 2', 45, { 1: ['18:00'], 2: ['6:30'], 4: ['6:30'], 6: ['8:00'] }],
+  ['Strength for over 60s', 'Fitness', 'Marcus Lee', 'Gym', 45, { 2: ['11:00'], 4: ['11:00'] }],
+  ['Aqua aerobics', 'Swimming', 'Tom Okafor', 'Pool', 45, { 1: ['11:00'], 3: ['11:00'], 5: ['11:00'] }],
+  ['Learn to swim, ages 5 to 8', 'Swimming', 'Tom Okafor', 'Pool', 30, { 1: ['15:45', '16:30'], 3: ['15:45'], 6: ['10:30'] }],
+  ['English conversation', 'Languages', 'Helen Marsh', 'Room 3', 90, { 2: ['18:00'], 4: ['13:00'] }],
+  ['Spanish for beginners', 'Languages', 'Lucía Ortega', 'Room 3', 90, { 1: ['18:30'], 3: ['18:30'] }],
+  ['Music and movement, ages 2 to 4', 'Children', 'Lucía Ortega', 'Hall', 45, { 2: ['10:00'], 5: ['9:30'] }],
+  ['Homework club', 'Children', 'Helen Marsh', 'Room 2', 90, { 1: ['15:45'], 2: ['15:45'], 3: ['15:45'], 4: ['15:45'] }],
+].map(([name, kind, teacher, room, len, on], id) => ({ id, name, kind, teacher, room, len, on }));
+const CLOSED = { '2027-01-01': 'New Year’s Day' }, CHANGES = { '2026-12-29/6': { off: 'Cancelled', why: 'Helen is away. Back on 5 January.' }, '2026-12-30/0': { teacher: 'Marcus Lee', why: 'Marcus Lee teaches this week.' } };
+const onDay = (d) => { const iso = ui.date.iso(d); return CLASSES.flatMap((c) => (c.on[d.getDay()] || []).map((t) => { const ch = CHANGES[`${iso}/${c.id}`] || {}; return { ...c, teacher: ch.teacher || c.teacher, change: ch, off: ch.off || '', d, iso, from: mins(t), to: mins(t) + c.len }; })).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)); };
+const closed = (d) => CLOSED[ui.date.iso(d)] ? `Closed for ${CLOSED[ui.date.iso(d)]}` : d.getDay() === 0 ? 'Closed on Sundays' : '';
+const D = [1, 2, 3, 4, 5, 6], kinds = [...new Set(CLASSES.map((c) => c.kind))], words = { Fitness: 'sport gym exercise', Swimming: 'swim pool water', Languages: 'language course', Children: 'kids child toddler' };
+const ts = (c, d) => (c.on[d] || []).map(mins);
+$('#t').innerHTML = `<colgroup><col class="n">${D.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col" style="padding-left:0">Class</th>${D.map((d) => `<th scope="col" class="${d === TODAY.getDay() ? 'is-today' : ''}">${d === TODAY.getDay() ? 'Today' : DAY[d].slice(0, 3)}</th>`).join('')}</tr></thead>${kinds.map((k) => `<tbody data-g="${k}"><tr class="g"><td colspan="7">${k}</td></tr>${CLASSES.filter((c) => c.kind === k).map((c) => `<tr data-c="${c.id}"><th scope="row"><b>${esc(c.name)}</b><small>${esc(c.teacher)}, ${c.len} min</small></th>${D.map((d) => `<td class="${d === TODAY.getDay() ? 'is-today' : ''}">${ts(c, d).map((t) => `<span>${time(t)}</span>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}`;
+$('#cards').innerHTML = kinds.map((k) => `<section data-g="${k}"><h3>${k}</h3>${CLASSES.filter((c) => c.kind === k).map((c) => `<div class="c" data-c="${c.id}"><b>${esc(c.name)}</b><small>${esc(c.teacher)}, ${esc(c.room)}, ${c.len} min</small><dl>${D.filter((d) => c.on[d]).map((d) => `<dt>${DAY[d]}</dt><dd>${ts(c, d).map((t) => time(t)).join(' and ')}</dd>`).join('')}</dl></div>`).join('')}</section>`).join('');
+function find() { const q = $('#q').value.trim(), hit = CLASSES.filter((c) => ui.matches(`${c.name} ${c.kind} ${c.teacher} ${words[c.kind]}${c.name.includes('ages') ? ' kids child' : ''}`, q)).map((c) => String(c.id)); $$('[data-c]').forEach((r) => { r.hidden = !hit.includes(r.dataset.c); }); $$('[data-g]').forEach((g) => { g.hidden = !$('[data-c]:not([hidden])', g); }); $('#none').hidden = !!hit.length; $('#t').hidden = $('#cards').hidden = !hit.length; $('#notes').hidden = !!q; $('#none h3').textContent = `No class called “${q}”`; $('#say').textContent = q ? `${hit.length} found` : ''; }
+$('#q').addEventListener('input', find);
+document.addEventListener('ui:state', () => queueMicrotask(() => { const v = { search: 'swim', 'no-match': 'tennis' }[ui.state]; if (v) { $('#q').value = v; $('#q').dispatchEvent(new Event('input', { bubbles: true })); } }));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Every fact kept about you in a row: why, who sees it, and Correct or Delete.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with sensitive facts, or that draw conclusions about people: health, insurance, shops with suggestions, HR.
@@ -87,6 +87,7 @@ A block per fact: kind, value, reason with since when, “Seen by: …”, then 
 - [Customer details to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
 - [Activity history with delete](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md): What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
+- Alternative to [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md): Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 
 ## Tested by agents, not by people
 

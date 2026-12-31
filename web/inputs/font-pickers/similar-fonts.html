@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar fonts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  .stage { max-width: 880px; } @media (min-width: 761px) { .stage { padding-block: 28px; } }
+  .from { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; } .from .ui-field { flex: 0 1 300px; min-width: 0; }
+  .lost { margin: 0; flex: 1 1 260px; align-self: end; padding-bottom: 8px; }
+  .cmp { display: grid; gap: 0; margin: 16px 0 20px; padding: 14px 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+  .cmp div { min-width: 0; } .cmp small { font-size: var(--fs-13); color: var(--text-muted); } .cmp b { display: block; font-size: 38px; line-height: 50px; font-weight: 400; white-space: nowrap; overflow: hidden; }
+  .cmp div + div { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line-press); }
+  .list { margin: 0; padding: 0; border: 0; min-width: 0; } .list legend { padding: 0; margin-bottom: 4px; font-weight: var(--fw-medium); }
+  .hit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px 120px; align-items: center; gap: 16px; min-height: 52px; padding: 4px 12px 4px 40px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .hit input { position: absolute; left: 10px; top: 50%; translate: 0 -50%; margin: 0; }
+  .hit b { font-size: 24px; line-height: 36px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hit span { min-width: 0; overflow-wrap: anywhere; } .hit small { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+  .hit:hover { background: var(--wash-1); } .hit:has(:checked) { background: var(--wash-accent); }
+  .foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .no { margin: 8px 0 0; }
+  @media (max-width: 640px) { .cmp { padding: 14px 16px; } .cmp b { font-size: 27px; line-height: 40px; } .hit { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .hit b { grid-column: 1 / -1; } .hit span { font-size: var(--fs-13); } .foot .ui-btn { width: 100%; } .from .ui-field { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="from">
+  <div class="ui-field"><label class="ui-label" for="src">Find fonts like</label><span class="ui-select"><select id="src"></select></span></div>
+  <p class="lost ui-small" id="lost" hidden></p>
+</div>
+<div class="cmp"><div><small id="n1"></small><b id="s1"></b></div><div><small id="n2"></small><b id="s2"></b></div></div>
+<fieldset class="list"><legend id="leg">Closest first</legend><div id="hits"></div></fieldset>
+<p class="no ui-small ui-muted" id="no" hidden></p>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="go"></button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), WORDS = 'Spring price list 2027';
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  // How a font looks, in figures: how wide each letter is, how tall small letters are, how dark a line of it is.
+  const AZ = [...'abcdefghijklmnopqrstuvwxyzAEGMQRS'], memo = new Map();
+  const face = (f) => {
+    if (memo.has(f.name)) return memo.get(f.name);
+    pen.font = '100px ' + f.css; const w = AZ.map((c) => pen.measureText(c).width), x = pen.measureText('x').actualBoundingBoxAscent;
+    pen.canvas.width = 700; pen.canvas.height = 90; pen.font = '60px ' + f.css; pen.fillText('Hamburgefonstiv', 4, 64); const px = pen.getImageData(0, 0, 700, 90).data; let ink = 0; for (let i = 3; i < px.length; i += 4) ink += px[i];
+    const v = { w, x, ink: ink / 255 / pen.measureText('Hamburgefonstiv').width }; memo.set(f.name, v); return v;
+  };
+  const far = (a, b) => { const p = face(a), r = face(b); return Math.sqrt(p.w.reduce((s, n, i) => s + (n - r.w[i]) ** 2, 0) / AZ.length) + Math.abs(p.x - r.x) * .6 + Math.abs(p.ink - r.ink) * 2 + (a.kind === b.kind ? 0 : 12); };
+  // The file remembers the widths of a font that is missing, so its neighbours can still be found.
+  const GONE = { name: 'Kestrel Sans', kind: 'sans', css: font('Arial', 'sans').css, gone: true, like: font('Avenir Next', 'Segoe UI', 'Verdana', 'sans') };
+  let src, hits = [], on = 0;
+  const base = () => src.like ?? src, percent = (f) => Math.round((wide(f.css, WORDS) / wide(base().css, WORDS) - 1) * 100);
+  const say = (p) => (p === 0 ? 'Same width' : p > 0 ? `${p}% wider` : `${-p}% narrower`);
+  const compare = () => { const f = hits[on]; $('#n1').textContent = src.gone ? `Shown now, in ${font('Arial', 'sans').name}` : src.name; $('#s1').style.fontFamily = src.css; $('#n2').textContent = f.name; $('#s2').style.fontFamily = f.css; $('#go').textContent = src.gone ? `Replace with ${f.name}` : `Use ${f.name}`; };
+  const draw = () => {
+    const all = FONTS.filter((f) => f.name !== src.name).map((f) => [f, far(base(), f) - (f === src.like ? -3 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, 5); hits = all.map((a) => a[0]); on = 0;
+    $('#hits').innerHTML = hits.map((f, i) => `<label class="hit"><input class="ui-radio" type="radio" name="hit" value="${i}" ${i ? '' : 'checked'}><b style="font-family:${ui.escape(f.css)}">${WORDS}</b><span>${ui.escape(f.name)}</span><small>${say(percent(f))}</small></label>`).join('');
+    const none = all[0][1] > 11; $('#no').hidden = !none; $('#no').textContent = `Nothing here is close to ${src.name}. These are the nearest.`;
+    $('#lost').hidden = !src.gone; $('#lost').textContent = 'Not on this computer. Used in 3 headings and 12 paragraphs.'; compare();
+  };
+  $('#hits').onchange = (e) => { on = +e.target.value; compare(); };
+  $('#src').innerHTML = `<option value="${GONE.name}">${GONE.name} (missing)</option>` + FONTS.map((f) => `<option>${ui.escape(f.name)}</option>`).join('');
+  $('#src').onchange = () => { src = $('#src').value === GONE.name ? GONE : font($('#src').value); draw(); };
+  const start = (f) => { src = f; $('#src').value = f.name; draw(); };
+  $('#s1').textContent = $('#s2').textContent = WORDS;
+  $('#go').onclick = () => { const was = src, f = hits[on]; start(f); ui.toast(was.gone ? `${was.name} replaced with ${f.name} in 15 places.` : `${f.name} is now the font of your price list.`, { action: 'Undo', onAction: () => start(was) }); };
+  document.addEventListener('ui:state', () => start(ui.state === 'missing-font' ? GONE : ui.state === 'nothing-close' ? font('Snell Roundhand', 'Segoe Script', 'hand', 'mono') : font('Helvetica Neue', 'Segoe UI', 'Arial', 'sans')));
+})();
+</script>
+</body>
+</html>

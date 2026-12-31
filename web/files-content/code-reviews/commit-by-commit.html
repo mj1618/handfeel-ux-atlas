@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review commit by commit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the head of the request, the lines of code, the talk on a line */
+  body { background: var(--surface); }
+  .prhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .prhead h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .prhead h1 span { color: var(--text-muted); font-weight: 400; } .prhead p { margin: 0; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .prhead__end { grid-row: span 2; display: flex; gap: 8px; }
+  .diff { width: 100%; border-collapse: collapse; table-layout: fixed; font: 13px/20px var(--font-mono); tab-size: 2; outline: 0; } .diff td { padding: 0; vertical-align: top; }
+  .diff .no { width: 44px; padding: 1px 8px 1px 0; text-align: right; color: var(--text-muted); user-select: none; font-size: 12px; } .diff .code { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; } .diff .code::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .diff .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .diff .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .diff .void { background: var(--bg); } .diff .code.add::before { color: var(--good); } .diff .code.del::before { color: var(--bad); }
+  .diff .kw { color: color-mix(in oklab, var(--info) 78%, var(--text)); } .diff .st { color: color-mix(in oklab, var(--accent-2) 55%, var(--text)); } .diff .cm { color: var(--text-muted); }
+  .diff tr[data-l] { cursor: pointer; } .diff tr.is-cur > .code { box-shadow: inset 0 0 0 1px var(--line-press); } .diff:focus-visible tr.is-cur > .code { box-shadow: inset 0 0 0 2px var(--accent); } .diff tr.is-lit > .no { color: var(--text); } .diff tr.is-lit > td { background: color-mix(in oklab, var(--warn) 20%, transparent); }
+  .say { position: absolute; left: 1px; top: 0; z-index: 1; width: 22px; height: 22px; display: none; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); cursor: pointer; } tr:is(:hover, .is-cur) > td > .say { display: grid; } .diff:has(tr:hover) tr.is-cur:not(:hover) > td > .say { display: none; }
+  .fold td { background: var(--bg); padding: 0; } .fold button { width: 100%; min-height: 28px; padding: 0 12px 0 52px; border: 0; background: none; color: var(--text-muted); font: var(--fs-13)/20px var(--font-ui); text-align: left; cursor: pointer; } .fold button:hover { color: var(--text); background: var(--wash-1); }
+  .talk > td { font: var(--fs-14)/20px var(--font-ui); white-space: normal; padding: 8px 12px 12px 52px; background: var(--surface); border-block: 1px solid var(--line); cursor: default; }
+  .thread { display: grid; gap: 12px; max-width: 640px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .thread + .thread { margin-top: 8px; } .thread.is-done { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; color: var(--text-muted); } .thread.is-done > span { flex: 1; min-width: 0; }
+  .thread__end, .write__end { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .write { display: grid; gap: 8px; } .write textarea { min-height: 72px; } .write textarea.ui-mono { min-height: 40px; font-size: 13px; }
+  .sug { margin: 8px 0 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font: 13px/20px var(--font-mono); } .sug div { padding: 2px 10px; white-space: pre-wrap; overflow-wrap: anywhere; } .sug .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .sug .add { background: color-mix(in oklab, var(--good) 13%, transparent); }
+  .file { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .file__head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; } .file__head .path { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; } .plusminus { white-space: nowrap; font: 12px/20px var(--font-mono); } .plusminus b { font-weight: 500; color: var(--good); } .plusminus i { font-style: normal; color: var(--bad); }
+  .path span { color: var(--text-muted); }
+  @media (max-width: 860px) { .diff .no { width: 34px; padding-right: 6px; } .diff .code { font-size: 12px; padding-right: 8px; } .talk > td { padding: 8px; } .say { width: 26px; height: 26px; top: -3px; } .say::after { content: ""; position: absolute; inset: -9px; } .fold button { min-height: 44px; padding-left: 16px; } .prhead { grid-template-columns: minmax(0, 1fr); } .prhead h1 { font-size: 18px; line-height: 24px; } .prhead__end { grid-row: auto; order: 3; margin-top: 8px; } .prhead__end:empty { display: none; } }
+
+/* This option */
+  .page { max-width: 1240px; margin: 0 auto; padding: 24px 32px 80px; } .cols { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; padding-top: 24px; align-items: start; } .side { position: sticky; top: 24px; }
+  .stack { list-style: none; margin: 0 0 16px; padding: 0; } .stack li { position: relative; } .stack li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 38px; bottom: -14px; width: 2px; background: var(--line-press); } .stack button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; width: 100%; padding: 12px; border: 0; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .stack button:hover { background: var(--wash-1); } .stack [aria-current] { background: var(--wash-2); } .stack b { font-weight: 500; } .stack small { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); }
+  .dot { position: relative; z-index: 1; width: 20px; height: 20px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); } .dot .ui-icon { width: 12px; height: 12px; } .is-ok .dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .is-no .dot { border-color: var(--warn); color: var(--warn); } .is-in .dot { background: var(--text-muted); border-color: var(--text-muted); color: var(--surface); }
+  .step h2 { margin: 0 0 4px; font-size: 22px; line-height: 28px; outline: 0; } .step .why { margin: 0 0 20px; max-width: 64ch; } .step .file { margin-bottom: 16px; overflow: hidden; } .do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: sticky; bottom: 0; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .page { padding: 16px 16px 32px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 12px; } .side { position: static; } .stack { display: flex; margin: 0; } .stack li { flex: 1; } .stack li:not(:last-child)::before { left: calc(50% + 12px); right: calc(-50% + 12px); top: 21px; bottom: auto; width: auto; height: 2px; } .stack button { grid-template-columns: 1fr; justify-items: center; padding: 12px 0; } .stack [aria-current] { background: none; } .stack [aria-current] .dot { outline: 2px solid var(--accent); outline-offset: 3px; } .stack b, .stack small { display: none; } .step .file { margin-inline: -16px; border-radius: 0; border-inline: 0; } .step h2 { font-size: 20px; } .do { margin-inline: -16px; padding-inline: 16px; } #merge { margin-top: 12px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="head"></div><div class="cols"><div class="side"><ol class="stack" id="stack" aria-label="Commits, first one first"></ol><div id="merge"></div></div><section class="step" id="step" aria-live="off"></section></div></main>
+<script>
+/* ---- The change. The same request, files and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': ['PR', 5], 'Malik Osei': ['MO', 2], 'Imogen Katz': ['IK', 1], 'Hana Field': ['HF', 3] };
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who][1]}" aria-hidden="true">${FACE[who][0]}</span>`;
+/* First sign of a line: + added, - removed, ~ folded away, space unchanged */
+const FILES = [
+  { path: 'src/settings/shop.ts', text: ` export const shop = {
+   currency: "AUD",
+-  shippingFee: 1295,
++  shippingFee: 995,
++  freeShippingFrom: 15000,
+   giftWrapFee: 450,
+ };` },
+  { path: 'src/cart/shipping.ts', text: ` import { shop } from "../settings/shop";
+ import type { Cart } from "./cart";
+ 
+-export function shippingFor(cart: Cart) {
+-  return shop.shippingFee;
+-}
++/** What shipping costs for this cart, in cents. */
++export function shippingFor(cart: Cart) {
++  if (cart.items.length === 0) return 0;
++  if (cart.total > shop.freeShippingFrom) return 0;
++  return shop.shippingFee;
++}
++
++/** How much is missing until shipping is free. */
++export function leftToFreeShipping(cart: Cart) {
++  return Math.max(0, shop.freeShippingFrom - cart.total);
++}
+ 
+ export function totalWithShipping(cart: Cart) {
+   return cart.total + shippingFor(cart);
+ }
+~
+~export function canShipTo(cart: Cart, postcode: string) {
+~  return cart.items.every((item) => !item.pickupOnly);
+~}` },
+  { path: 'src/cart/CartSummary.tsx', text: ` import { money } from "../money";
+-import { shippingFor } from "./shipping";
++import { leftToFreeShipping, shippingFor } from "./shipping";
+ 
+ export function CartSummary({ cart }: Props) {
++  const left = leftToFreeShipping(cart);
+   return (
+     <section className="summary">
++      <p className="free-shipping" role="status">
++        {left > 0
++          ? \`\${money(left)} to go until free shipping\`
++          : "You have free shipping"}
++      </p>
++      <progress max={cart.total + left} value={cart.total} />
+       <Row label="Items" value={money(cart.total)} />
+       <Row label="Shipping" value={money(shippingFor(cart))} />
+~      <Row label="Gift wrapping" value={money(cart.giftWrap)} />
+~      <Row label="GST included" value={money(cart.gst)} />
+     </section>
+   );
+ }` },
+  { path: 'src/cart/cart.css', text: ` .summary {
+   display: grid;
+   gap: 12px;
+ }
++
++.free-shipping {
++  margin: 0;
++  font-weight: 600;
++}` },
+  { path: 'test/shipping.test.ts', text: ` import { shippingFor } from "../src/cart/shipping";
+ import { cartOf } from "./helpers";
+ 
++test("shipping is free above the limit", () => {
++  expect(shippingFor(cartOf(15001))).toBe(0);
++});
++
++test("shipping costs the usual fee below the limit", () => {
++  expect(shippingFor(cartOf(14999))).toBe(995);
++});` },
+  { path: 'package-lock.json', made: true, text: `     "vitest": {
+-      "version": "4.0.1",
++      "version": "4.0.3",
+       "dev": true
+     }` },
+].map((f) => { let o = 0, n = 0; const lines = f.text.split('\n').map((raw) => { const s = raw[0] || ' ', t = raw.slice(1); if (s !== '+') o++; if (s !== '-') n++; return { s, t, o: s === '+' ? '' : o, n: s === '-' ? '' : n, key: s === '-' ? 'o' + o : 'n' + n }; }); return { ...f, lines, plus: lines.filter((l) => l.s === '+').length, minus: lines.filter((l) => l.s === '-').length }; });
+const fileOf = (path) => FILES.find((f) => f.path === path || f.path.endsWith('/' + path));
+const base = (p) => p.split('/').at(-1), pathHtml = (p) => { const i = p.lastIndexOf('/') + 1; return `<span>${esc(p.slice(0, i))}</span>${esc(p.slice(i))}`; }, pm = (f) => `<span class="plusminus" aria-label="${f.plus} lines added, ${f.minus} removed"><b>+${f.plus}</b> <i>\u2212${f.minus}</i></span>`;
+const START_THREADS = () => [{ id: 't1', file: 'src/settings/shop.ts', key: 'n3', done: false, says: [['Malik Osei', '10:02 am', 'Is the lower fee part of this? The task only mentions the limit.'], ['Priya Raghunathan', '10:40 am', 'Yes, Hana asked for both. I will add it to the description.']] }];
+let threads = START_THREADS(), split = false, opened = new Set(), tid = 10, onTalk = () => {};
+const paintCode = (t) => esc(t).replace(/(\/\*\*.*?\*\/|\/\/.*$)|(&quot;.*?&quot;|`.*?`)|\b(import|export|from|function|return|const|type|if|true)\b/g, (m, c, s, k) => c ? `<span class="cm">${m}</span>` : s ? `<span class="st">${m}</span>` : `<span class="kw">${k}</span>`);
+const sayHtml = ([who, when, text, sug]) => `<div class="ui-comment">${face(who)}<div class="ui-comment__head"><b>${esc(who)}</b><time>${when}</time></div><div class="ui-comment__body">${esc(text)}${sug ? `<div class="sug"><div class="del">\u2212 ${esc(sug[0])}</div><div class="add">+ ${esc(sug[1])}</div></div>` : ''}</div></div>`;
+const threadHtml = (t) => t.done ? `<div class="thread is-done" data-t="${t.id}">${icon('check', 'sm')}<span class="ui-truncate">Settled: ${esc(t.says[0][2])}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-reopen>Open again</button></div>` : `<div class="thread" data-t="${t.id}">${t.says.map(sayHtml).join('')}<div class="thread__end">${t.pending ? '<span class="ui-badge">Not sent yet</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-drop>Delete</button>' : '<button class="ui-btn ui-btn--sm" data-reply>Reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-settle>Mark as settled</button>'}</div></div>`;
+/* The lines. only: keys to show; lit: keys to point at */
+function diffHtml(f, o = {}) {
+  const two = split && o.split !== false && innerWidth > 860, cols = two ? 4 : innerWidth > 860 ? 3 : 2, out = [], open = opened.has(f.path); let skipped = false;
+  const talk = (key) => { const l = threads.filter((t) => t.file === f.path && t.key === key); return l.length ? `<tr class="talk" data-for="${key}"><td colspan="${cols}">${l.map(threadHtml).join('')}</td></tr>` : ''; };
+  const code = (l) => { const c = l.s === '+' ? ' add' : l.s === '-' ? ' del' : ''; return `<td class="code${c}" data-s="${l.s === '-' ? '\u2212' : l.s === '+' ? '+' : ''}"><button type="button" class="say" tabindex="-1" aria-label="Comment on line ${l.n || l.o}">${icon('plus', 'sm')}</button>${paintCode(l.t) || ' '}</td>`; };
+  const num = (v, c = '', l) => `<td class="no ${c}${l?.s === '+' ? ' add' : l?.s === '-' ? ' del' : ''}">${v}</td>`, row = (l, cells) => `<tr data-l="${l.key}" class="${o.lit?.includes(l.key) ? 'is-lit' : ''}">${cells}</tr>`;
+  const lines = f.lines.filter((l) => !o.only || o.only.includes(l.key));
+  for (let i = 0; i < lines.length; i++) { const l = lines[i];
+    if (l.s === '~' && !open) { if (!skipped) { skipped = true; const k = lines.filter((x) => x.s === '~').length; out.push(`<tr class="fold"><td colspan="${cols}"><button type="button" data-unfold>Show ${k} more lines</button></td></tr>`); } continue; }
+    if (!two) { out.push(row(l, (cols > 2 ? num(l.o, 'old', l) : '') + num(l.n, '', l) + code(l)) + talk(l.key)); continue; }
+    if (l.s === '-' || l.s === '+') { const del = [], add = []; while (lines[i]?.s === '-') del.push(lines[i++]); while (lines[i]?.s === '+') add.push(lines[i++]); i--; for (let j = 0; j < Math.max(del.length, add.length); j++) { const a = del[j], b = add[j]; out.push(row(b || a, (a ? num(a.o, '', a) + code(a) : '<td class="no void"></td><td class="code void"></td>') + (b ? num(b.n, '', b) + code(b) : '<td class="no void"></td><td class="code void"></td>')) + (a ? talk(a.key) : '') + (b ? talk(b.key) : '')); } } else out.push(row(l, num(l.o) + code(l) + num(l.n) + code(l)) + talk(l.key)); }
+  return `<table class="diff" tabindex="0" data-path="${f.path}" aria-label="${esc(f.path)}. Arrow keys move between lines, Enter writes a comment">${two ? '<colgroup><col style="width:44px"><col><col style="width:44px"><col></colgroup>' : ''}<tbody>${out.join('')}</tbody></table>`;
+}
+const redraw = (d, focus) => { const f = fileOf(d.dataset.path), key = $('.is-cur', d)?.dataset.l, o = d.parentNode.diffOpts || {}, p = d.parentNode; d.outerHTML = diffHtml(f, o); const n = $(`.diff[data-path="${f.path}"]`, p); if (key) $(`tr[data-l="${key}"]`, n)?.classList.add('is-cur'); if (focus) n.focus({ preventScroll: true }); return n; };
+let redrawAll = () => $$('.diff').forEach((d) => redraw(d)), isWide = innerWidth > 860;
+addEventListener('resize', () => { if (innerWidth > 860 !== isWide) { isWide = !isWide; redrawAll(); } });
+const lineOf = (f, key) => f.lines.find((l) => l.key === key);
+function writeOn(d, key, text = '', sug) {
+  $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); const tr = $(`tr[data-l="${key}"]`, d); if (!tr) return; tr.classList.add('is-cur'); $$('.writing').forEach((w) => w.remove());
+  const f = fileOf(d.dataset.path), l = lineOf(f, key); let after = tr; if (tr.nextElementSibling?.classList.contains('talk')) after = tr.nextElementSibling; const r = document.createElement('tr'); r.className = 'talk writing';
+  r.innerHTML = `<td colspan="${tr.children.length}"><form class="thread write"><textarea class="ui-textarea" aria-label="Comment on line ${l.n || l.o}" placeholder="What should ${key[0] === 'o' ? 'stay' : 'change'}, and why?">${esc(text)}</textarea><div class="ui-field" data-sug ${sug ? '' : 'hidden'}><label class="ui-label" for="sugbox">New line</label><textarea class="ui-textarea ui-mono" id="sugbox" spellcheck="false">${esc(sug || l.t)}</textarea></div><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Add comment</button><button class="ui-btn ui-btn--sm" type="button" data-offer ${sug || key[0] === 'o' ? 'hidden' : ''}>Suggest a new line</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-cancel>Cancel</button></div></form></td>`;
+  after.after(r); const a = $('textarea', r); a.focus(); a.setSelectionRange(a.value.length, a.value.length); r.scrollIntoView({ block: 'nearest' });
+  const shut = () => { r.remove(); d.focus({ preventScroll: true }); };
+  $('[data-cancel]', r).onclick = shut; $('[data-offer]', r).onclick = (e) => { $('[data-sug]', r).hidden = false; e.target.hidden = true; $('#sugbox').focus(); };
+  r.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('form', r).requestSubmit(); } };
+  $('form', r).onsubmit = (e) => { e.preventDefault(); const s = $('[data-sug]', r).hidden ? null : $('#sugbox').value, v = a.value.trim(); if (!v && (s === null || s === l.t)) { a.setAttribute('aria-invalid', 'true'); a.focus(); return; } threads.push({ id: 't' + tid++, file: f.path, key, pending: true, says: [[ME, 'Now', v || 'I would write it like this.', s !== null && s !== l.t ? [l.t.trim(), s.trim()] : null]] }); r.remove(); redraw(d, true); ui.say('Comment added. It is sent with your review.'); onTalk(); };
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.diff'), th = e.target.closest('[data-t]'), t = th && threads.find((x) => x.id === th.dataset.t);
+  if (d && e.target.closest('[data-unfold]')) { opened.add(d.dataset.path); redraw(d, true); return; }
+  if (t) { const again = () => { if (d) redraw(d, true); onTalk(t); };
+    if (e.target.closest('[data-settle]')) { t.done = true; again(); ui.say('Settled'); } else if (e.target.closest('[data-reopen]')) { t.done = false; again(); } else if (e.target.closest('[data-drop]')) { threads = threads.filter((x) => x !== t); again(); ui.toast('Comment deleted', { action: 'Undo', onAction: () => { threads.push(t); again(); } }); }
+    else if (e.target.closest('[data-reply]')) { const end = $('.thread__end', th); end.hidden = true; end.style.display = 'none'; end.insertAdjacentHTML('afterend', '<form class="write"><textarea class="ui-textarea" aria-label="Reply" placeholder="Reply"></textarea><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Send reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Cancel</button></div></form>'); const form = $('form', th), a = $('textarea', form); a.focus(); const shut = () => { form.remove(); end.hidden = false; end.style.display = ''; $('[data-reply]', th).focus(); }; $('[type=button]', form).onclick = shut; form.onkeydown = (k) => { if (k.key === 'Escape') { k.preventDefault(); shut(); } if (ui.isKey(k, 'mod+enter')) { k.preventDefault(); form.requestSubmit(); } }; form.onsubmit = (s) => { s.preventDefault(); if (!a.value.trim()) return a.focus(); t.says.push([ME, 'Now', a.value.trim()]); again(); ui.say('Reply sent'); }; }
+    return; }
+  const tr = e.target.closest('tr[data-l]'); if (!d || !tr || !getSelection().isCollapsed) return; if (e.target.closest('.say')) return writeOn(d, tr.dataset.l); const was = tr.classList.contains('is-cur'); $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); tr.classList.toggle('is-cur', !was);
+});
+document.addEventListener('keydown', (e) => { const d = e.target; if (!d.classList?.contains('diff')) return; const rows = $$('tr[data-l]', d), i = rows.findIndex((r) => r.classList.contains('is-cur')), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && !e.altKey && !e.metaKey) { e.preventDefault(); rows[i]?.classList.remove('is-cur'); const r = rows[Math.max(0, Math.min(rows.length - 1, i + n))]; r.classList.add('is-cur'); r.scrollIntoView({ block: 'nearest' }); const l = lineOf(fileOf(d.dataset.path), r.dataset.l); ui.say(`Line ${l.n || l.o}, ${l.s === '+' ? 'added' : l.s === '-' ? 'removed' : 'unchanged'}. ${l.t.trim() || 'empty'}`); } if ((e.key === 'Enter' || e.key === 'c') && i >= 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); writeOn(d, rows[i].dataset.l); } });
+const diffInto = (host, f, o = {}) => { host.diffOpts = o; host.innerHTML = diffHtml(f, o); };
+const prHead = (end = '', state = 'Open') => `<header class="prhead"><h1>Free shipping for orders from $150 <span class="ui-num">#482</span></h1><div class="prhead__end">${end}</div><p><span class="ui-badge${state === 'Merged' ? ' ui-badge--accent' : ''}" id="prstate">${state}</span><span>Priya Raghunathan wants to merge 4 commits into main</span></p></header>`;
+/* The decision: one small form, the same everywhere */
+const waiting = () => threads.filter((t) => t.pending), howMany = (n, w) => `${n || 'No'} ${w}${n === 1 ? '' : 's'}`;
+const verdictHtml = (go = 'Send review') => { const n = waiting().length; return `<form class="ui-stack" id="verdict"><div class="ui-choices" role="radiogroup" aria-label="Your decision">${[['approve', 'Approve', 'It can be merged'], ['change', 'Ask for changes', 'It waits until they are made'], ['comment', 'Only comment', 'No decision yet']].map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${v}" ${(n ? i === 1 : i === 0) ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div><div class="ui-field"><label class="ui-label" for="vtext">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="vtext"></textarea></div><p class="ui-small ui-muted" style="margin:0">${n ? `${howMany(n, 'comment')} on lines will be sent with it.` : 'You have no comments on lines.'}</p><button class="ui-btn ui-btn--primary">${go}</button></form>`; };
+const RESULT = { approve: ['good', 'You approved this change', 'Priya can merge it now.'], change: ['warn', 'You asked for changes', 'Priya has been told. You will hear when there is a new version.'], comment: ['info', 'Your comments were sent', 'You have not decided yet.'] };
+function sendVerdict(form) { const v = new FormData(form).get('v'), text = $('#vtext', form).value.trim(); if (v !== 'approve' && !text && !waiting().length) { const a = $('#vtext', form); a.setAttribute('aria-invalid', 'true'); if (!$('.ui-error', form)) a.insertAdjacentHTML('afterend', `<p class="ui-error">${icon('alert', 'sm')}<span>Say what should change, or comment on a line first</span></p>`); a.focus(); return null; } const sent = waiting(); sent.forEach((t) => { t.pending = false; }); return { v, text, n: sent.length }; }
+const resultHtml = (r) => { const [k, a, b] = RESULT[r.v]; return `<div class="ui-alert ui-alert--${k}" id="sent" tabindex="-1">${icon(k === 'good' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${a}</p><p>${r.n ? howMany(r.n, 'comment') + ' sent. ' : ''}${b}</p></div></div>`; };
+
+/* ---- This option ---- */
+const STEPS = [
+  { name: 'Add the free shipping limit', why: 'Two numbers in the shop settings. The fee also goes from $12.95 to $9.95, as Hana asked.', files: ['src/settings/shop.ts'] },
+  { name: 'Work out the shipping fee', why: 'Uses the limit from step 1. Nothing changes on the page yet.', files: ['src/cart/shipping.ts', 'test/shipping.test.ts'] },
+  { name: 'Show progress in the cart', why: 'The line and the bar customers see, on top of the sum from step 2.', files: ['src/cart/CartSummary.tsx', 'src/cart/cart.css'] },
+  { name: 'Update the test tools', why: 'A small version step, on its own so it does not get in the way.', files: ['package-lock.json'] },
+];
+let at = 0, verdict = [], landed = 0;
+const word = (i) => i < landed ? 'Merged' : verdict[i] === 'ok' ? 'You approved it' : verdict[i] === 'no' ? 'You asked for changes' : 'To review';
+const canLand = () => { let n = landed; while (verdict[n] === 'ok') n++; return n - landed; };
+function draw(focus) {
+  $('#head').innerHTML = prHead('', landed === 4 ? 'Merged' : 'Open');
+  $('#stack').innerHTML = STEPS.map((s, i) => `<li class="${i < landed ? 'is-in' : verdict[i] === 'ok' ? 'is-ok' : verdict[i] === 'no' ? 'is-no' : ''}"><button type="button" data-i="${i}" ${i === at ? 'aria-current="step"' : ''} aria-label="${i + 1}. ${s.name}. ${word(i)}"><span class="dot">${i < landed || verdict[i] === 'ok' ? icon('check', 'sm') : verdict[i] === 'no' ? icon('edit', 'sm') : ''}</span><b>${s.name}</b><small>${word(i)}</small></button></li>`).join('');
+  const n = canLand(), next = landed + n, stop = verdict.findIndex((v, i) => i >= landed && v !== 'ok'); $('#merge').innerHTML = landed === 4 ? '<p class="ui-muted" style="margin:0">All four commits are in main.</p>' : n ? `<button class="ui-btn ui-btn--block ${n + landed === 4 ? 'ui-btn--primary' : ''}" data-land>${n + landed === 4 ? (landed ? 'Merge the rest' : 'Merge all 4') : n === 1 ? `Merge \u201c${STEPS[landed].name}\u201d` : `Merge the first ${n}`}</button>${next < 4 ? '<p class="ui-small ui-muted" style="margin:8px 0 0">The rest stays open and can still change.</p>' : ''}` : verdict.some((v, i) => i >= landed && v === 'ok') ? `<p class="ui-small ui-muted" style="margin:0">What you approved waits for \u201c${STEPS[stop].name}\u201d, because it builds on it.</p>` : '';
+  const s = STEPS[at], v = verdict[at], inMain = at < landed, now = inMain ? '' : v;
+  $('#step').innerHTML = `<h2 tabindex="-1">${s.name}</h2><p class="why ui-muted">${s.why}</p>${s.files.map((p) => `<div class="file" data-file="${p}"><div class="file__head"><span class="path">${pathHtml(p)}</span>${pm(fileOf(p))}</div><div class="in"></div></div>`).join('')}<div class="do" data-ui-foot>${inMain ? '<span class="ui-muted">This commit is in main.</span>' : now === 'ok' ? `<span class="ui-row">${icon('check', 'sm')}You approved this commit</span><button class="ui-btn ui-btn--ghost" data-v="">Take it back</button>${at < 3 ? '<button class="ui-btn" data-next>Next commit</button>' : ''}` : `<button class="ui-btn ${canLand() + landed === 4 ? '' : 'ui-btn--primary'}" data-v="ok">${at < 3 ? 'Approve, next commit' : 'Approve'}</button><button class="ui-btn" data-v="no" ${now === 'no' ? 'disabled' : ''}>${now === 'no' ? 'Changes asked for' : 'Ask for changes'}</button>`}</div>`;
+  $$('#step .file').forEach((x) => diffInto($('.in', x), fileOf(x.dataset.file), { split: false })); if (focus) { const h = $('#step h2'); h.focus({ preventScroll: true }); if (h.getBoundingClientRect().top < 0 || innerWidth <= 860) scrollTo(0, innerWidth <= 860 ? $('.cols').offsetTop : 0); ui.settle($('.do')); ui.say(`Commit ${at + 1} of 4. ${s.name}. ${word(at)}`); }
+}
+$('#stack').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; draw(true); } });
+$('#stack').addEventListener('keydown', (e) => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!n) return; e.preventDefault(); at = Math.max(0, Math.min(3, at + n)); draw(); $(`#stack [data-i="${at}"]`).focus(); });
+$('#merge').addEventListener('click', (e) => { if (!e.target.closest('[data-land]')) return; const n = canLand(), was = landed; landed += n; draw(true); ui.toast(n === 1 ? 'Merged 1 commit into main' : `Merged ${n} commits into main`, { action: 'Take back', onAction: () => { landed = was; draw(true); } }); });
+$('#step').addEventListener('click', (e) => { if (e.target.closest('[data-next]')) { at++; return draw(true); } const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v; if (v === 'no' && !threads.some((t) => t.pending && STEPS[at].files.includes(t.file))) { const d = $('.diff', $('#step')), f = fileOf(d.dataset.path); writeOn(d, f.lines.find((l) => l.s === '+').key); ui.toast('Say what should change. Your comment sends the request.'); asking = at; return; } verdict[at] = v; if (v === 'ok') STEPS[at].files.forEach((p) => threads.forEach((t) => { if (t.file === p) t.pending = false; })); const from = at; if (v === 'ok' && at < 3 && verdict[at + 1] !== 'ok') at++; draw(true); if (v === 'ok') ui.toast(`Approved: ${STEPS[from].name}`, { action: 'Undo', onAction: () => { verdict[from] = ''; at = from; draw(true); } }); });
+let asking = -1; onTalk = () => { if (asking === at && waiting().length) { waiting().forEach((t) => { t.pending = false; }); verdict[at] = 'no'; asking = -1; draw(true); } };
+document.addEventListener('ui:state', () => { const st = ui.state; threads = START_THREADS(); verdict = ['ok', '', '', '']; landed = 0; at = 1; opened = new Set(); if (st === 'nothing-read') { verdict = ['', '', '', '']; at = 0; } if (st === 'part-merged') { landed = 1; } if (st === 'waiting') { verdict = ['ok', 'no', 'ok', 'ok']; threads.push({ id: 't8', file: 'src/cart/shipping.ts', key: 'n7', says: [[ME, '1:15 pm', 'At exactly $150 this still charges. The cart says shipping is free.', ['if (cart.total > shop.freeShippingFrom) return 0;', 'if (cart.total >= shop.freeShippingFrom) return 0;']]] }); } if (st === 'all-approved') { verdict = ['ok', 'ok', 'ok', 'ok']; at = 3; } draw(); });
+</script>
+</body>
+</html>

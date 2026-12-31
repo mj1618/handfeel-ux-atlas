@@ -83,7 +83,7 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 - [Two-line list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Daily digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
 - Alternative to [Text post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
-- Alternative to [Multi-column deck](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
+- Alternative to [Status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/status-list.md) in Stories: Names in a list, new ones first; press one and its story plays beside the list.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Application forms, supplier bills, business cards, delivery notes and anything on paper.

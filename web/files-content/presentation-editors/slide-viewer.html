@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide viewer with arrows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same slides in every option of this type: 16:9, always light, text in hundredths of the slide's width */
+  html, body { height: 100%; } body { margin: 0; }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+  .show { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0d1110; border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+  .show:not([open]) { display: none; } .show .slide { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; } .show:focus { outline: 0; }
+  .show__bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .show__bar span { padding: 0 8px; }
+
+/* This option */
+  body { display: grid; place-items: center; background: var(--bg); padding: 32px; box-sizing: border-box; min-height: 100dvh; height: auto; }
+  .view { width: min(100%, calc((100dvh - 150px) * 16 / 9), 1120px); min-width: min(100%, 300px); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line); overflow: hidden; } .view:fullscreen, .view.is-full { position: fixed; inset: 0; z-index: 20; width: 100%; max-width: none; display: flex; flex-direction: column; border-radius: 0; } 
+  .frame { position: relative; outline-offset: -3px; touch-action: pan-y pinch-zoom; user-select: none; cursor: pointer; } :is(.view:fullscreen, .is-full) .frame { flex: 1; min-height: 0; display: grid; place-items: center; background: #0d1110; container-type: size; } :is(.view:fullscreen, .is-full) .frame > .slide { width: min(100cqw, calc(100cqh * 16 / 9)); }
+  .frame .slide { border-radius: 0; box-shadow: none; }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 8px; border-top: 1px solid var(--line); } .bar .count { min-width: 64px; text-align: center; } .bar .gap { flex: 1; } .bar .ui-truncate { min-width: 0; padding-left: 12px; }
+  .far { display: flex; height: 3px; background: var(--surface-2); } .far i { background: var(--accent); }
+  .all { position: absolute; inset: 0; z-index: 2; overflow: auto; margin: 0; padding: 24px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; align-content: start; background: var(--bg); cursor: default; } .all[hidden] { display: none; } .all button { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .all .slide { border-radius: 4px; box-shadow: 0 0 0 1px var(--line); margin-bottom: 6px; } .all button:hover .slide { box-shadow: 0 0 0 1px var(--line-press); } .all [aria-current] .slide { box-shadow: 0 0 0 3px var(--accent); }
+  .msg { aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; cursor: default; } .msg p { margin: 0; }
+  @media (max-width: 640px) { body { padding: 0; align-content: center; } .view { border-radius: 0; } .bar .ui-truncate { display: none; } .all { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 12px; } .view.is-list .frame { min-height: 70dvh; } }
+</style>
+</head>
+<body>
+<section class="view" id="view" aria-roledescription="slide viewer" aria-label="Q4 sales review">
+  <div class="frame" id="frame" tabindex="0" role="group" aria-label="Slide"></div>
+  <div class="far" id="far" aria-hidden="true"></div>
+  <div class="bar" id="bar">
+    <button class="ui-btn ui-btn--icon" id="prev" aria-label="Slide before"><i data-ui-icon="chevron-left"></i></button><span class="ui-num count" id="count"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next slide"><i data-ui-icon="chevron-right"></i></button>
+    <span class="ui-truncate ui-muted" id="title"></span><span class="gap"></span>
+    <button class="ui-btn ui-btn--ghost" id="over" aria-pressed="false" aria-label="All slides"><i data-ui-icon="grid"></i><span class="ui-truncate" style="padding:0">All slides</span></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="full" data-ui-tip="Full screen" data-ui-tip-key="f"><i data-ui-icon="maximize"></i></button>
+  </div>
+</section>
+<script>
+/* ---- The deck. The same eight slides in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+/* Present: the whole window, arrows, Escape. Returns to where it was started. */
+function present(slides, at = 0, done) {
+  const by = document.activeElement, d = document.createElement('dialog'); d.className = 'show'; d.setAttribute('aria-label', 'Presenting'); document.body.append(d);
+  let i = Math.max(0, at);
+  const draw = () => { d.innerHTML = slideHtml(slides[i]) + `<div class="show__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="-1" aria-label="Slide before" ${i ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="ui-num">${i + 1} / ${slides.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="1" aria-label="Next slide" ${i < slides.length - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button><button class="ui-btn ui-btn--ghost" data-x>End</button></div>`; ui.say(`Slide ${i + 1} of ${slides.length}. ${words(slides[i])}`); };
+  const go = (n) => { const to = Math.min(slides.length - 1, Math.max(0, i + n)); if (to !== i) { i = to; draw(); d.focus(); } };
+  d.tabIndex = -1; draw(); d.showModal(); d.focus();
+  d.onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.s) go(+b.dataset.s); else if (b) d.close(); else go(e.clientX < innerWidth / 3 ? -1 : 1); };
+  d.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && e.target === d ? 1 : 0); if (n) { e.preventDefault(); go(n); } };
+  d.onclose = () => { d.remove(); by?.focus?.(); done?.(i); };
+}
+
+/* ---- This option ---- */
+const view = $('#view'), frame = $('#frame'); let slides = [], at = 0, list = false, ready = true;
+function draw(speak) {
+  const s = slides[at]; frame.innerHTML = slideHtml(s) + `<p class="ui-sr">${esc(words(s))}</p>` + (list ? `<ol class="all">${slides.map((q, i) => `<li><button type="button" data-i="${i}" ${i === at ? 'aria-current="true"' : ''}>${slideHtml(q)}<span class="ui-truncate" style="display:block">${i + 1}. ${esc(q.title)}</span></button></li>`).join('')}</ol>` : '');
+  frame.setAttribute('aria-label', `Slide ${at + 1} of ${slides.length}`); $('#count').textContent = `${at + 1} / ${slides.length}`; $('#title').textContent = s.title; $('#prev').disabled = at === 0; $('#next').disabled = at === slides.length - 1; $('#far').innerHTML = `<i style="width:${(at + 1) / slides.length * 100}%"></i>`; view.classList.toggle('is-list', list); $('#over').setAttribute('aria-pressed', list); if (speak) ui.say(`Slide ${at + 1} of ${slides.length}. ${words(s)}`);
+}
+const go = (n) => { if (!ready) return; const to = Math.max(0, Math.min(slides.length - 1, n)); if (list) { list = false; at = to; return draw(true); } if (to === at) return; const f = document.activeElement; at = to; draw(true); if (f?.disabled) (at ? $('#prev') : $('#next')).focus(); };
+const overview = (on) => { if (!ready) return; list = on; draw(); if (on) { const b = $('.all [aria-current]'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); } else frame.focus({ preventScroll: true }); };
+$('#prev').onclick = () => go(at - 1); $('#next').onclick = () => go(at + 1); $('#over').onclick = () => overview(!list);
+let sx = null, moved = false;
+frame.addEventListener('pointerdown', (e) => { sx = e.clientX; moved = false; });
+frame.addEventListener('pointerup', (e) => { if (sx === null || list) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) { moved = true; go(at + (d < 0 ? 1 : -1)); } });
+frame.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; return overview(false); } if (e.target.closest('#again')) { ui.setState('default'); return frame.focus(); } if (moved || list || !ready) return; const r = frame.getBoundingClientRect(); go(at + (e.clientX - r.left < r.width / 3 ? -1 : 1)); });
+const full = (on) => { view.classList.toggle('is-full', on); $('#full').dataset.on = on; $('#full').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); $('#full').dataset.uiTip = on ? 'Leave full screen' : 'Full screen'; if (on) view.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); };
+$('#full').onclick = () => full(!view.classList.contains('is-full')); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false); });
+view.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || !ready) return; if (e.key === 'Escape') { if (list) { e.preventDefault(); overview(false); } else if (view.classList.contains('is-full')) full(false); return; } if (e.key === 'f') return full(!view.classList.contains('is-full')); if (e.key === 'o') return overview(!list);
+  if (list) { const b = $$('.all button'), i = b.indexOf(document.activeElement); if (i < 0) return; const cols = getComputedStyle($('.all')).gridTemplateColumns.split(' ').length, n = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (n) { e.preventDefault(); b[Math.max(0, Math.min(b.length - 1, i + n))].focus(); } return; }
+  const n = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (n) { e.preventDefault(); go(at + n); } if (e.key === ' ' && e.target === frame) { e.preventDefault(); go(at + (e.shiftKey ? -1 : 1)); } if (e.key === 'Home') { e.preventDefault(); go(0); } if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); } });
+document.addEventListener('ui:state', () => { const st = ui.state; slides = DECK(); if (st === 'many') slides = Array.from({ length: 64 }, (_, i) => ({ ...DECK()[i % 8] })); at = st === 'many' ? 30 : st === 'last-slide' ? slides.length - 1 : 2; list = st === 'overview'; ready = !['loading', 'error'].includes(st); $('#bar').hidden = $('#far').hidden = !ready; $('#bar').style.display = ready ? '' : 'none';
+  if (ready) return draw(); frame.innerHTML = st === 'loading' ? '<div class="msg" role="status"><span class="ui-spinner" role="img" aria-label="Loading"></span><p class="ui-muted">Loading 8 slides</p></div>' : `<div class="msg">${icon('alert')}<p><b>The slides did not load</b><br><span class="ui-muted">Check your connection and try again.</span></p><button class="ui-btn" id="again">Try again</button></div>`; });
+</script>
+</body>
+</html>

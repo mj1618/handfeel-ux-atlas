@@ -3,7 +3,7 @@
 
 A dialog lists what will be lost and who is affected before you confirm.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Deleting something that takes other things or people with it, now and then.

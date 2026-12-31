@@ -78,4 +78,4 @@ Each setting is a block with tick, name, Now and After under each other. Buttons
 ## Also consider
 
 - [Changed setting with reset](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.

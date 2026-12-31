@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsored results on top</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  .find { width: min(720px, 100% - 32px); margin-inline: auto; padding-block: 32px 72px; } .find form { display: flex; gap: 8px; margin-bottom: 24px; } .find form .ui-control { flex: 1; min-width: 0; }
+  .paid { margin-bottom: 28px; padding: 4px 20px 8px; border-radius: var(--r-lg); background: var(--surface-2); } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; } .top h2 { font-size: var(--fs-16); line-height: 24px; } .top h2 span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .hit { position: relative; padding-block: 14px; border-top: 1px solid var(--line); } .paid .hit { border-color: var(--line-press); } .hit h3 { font-size: 17px; line-height: 24px; } .hit h3 a { color: var(--accent); text-decoration: none; } .hit h3 a::after { content: ""; position: absolute; inset: 0; } .hit h3 a:hover { text-decoration: underline; text-underline-offset: 3px; } .hit p { line-height: 21px; } .hit p + p { color: var(--text-muted); }
+  @media (max-width: 640px) { .find { padding-top: 16px; } .paid { margin-inline: -16px; padding-inline: 16px; border-radius: 0; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="find"><form role="search" id="form"><div class="ui-control ui-control--lg"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a supplier" value="office chairs" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Search</button></form><div id="out"></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const ALL = [['Northgate Office', 'Chairs and desks. Try one for 30 days.', 'Melbourne, delivers in 2 days', 'office chairs desks furniture', 1], ['Sitwell Direct', 'Office chairs from $189, assembled at your desk.', 'Delivers everywhere in Australia', 'office chairs furniture', 1], ['Bellbird Workspaces', 'New and used office chairs, with a five-year warranty.', 'Melbourne, 4.8 from 212 buyers', 'office chairs used furniture'], ['Kerr and Daughters', 'Repairs office chairs and sells spare parts.', 'Footscray, 4.9 from 86 buyers', 'office chairs repair parts'], ['The Desk Library', 'Rent office chairs and desks by the month.', 'Melbourne and Geelong, 4.6 from 141 buyers', 'office chairs desks rent furniture'], ['Pell Rowe Furniture', 'Chairs, desks and shelves for offices of 20 people and more.', 'Sydney, 4.5 from 58 buyers', 'office chairs desks shelves furniture'], ['Second Shift', 'Used office furniture from firms that move.', 'Dandenong, 4.4 from 97 buyers', 'office chairs used furniture'], ['Harrow Vans', 'Lease a van from $129 a week, servicing included.', 'Everywhere in Australia', 'van vans lease truck', 1], ['Westgate Commercials', 'Used vans, checked and with a six-month warranty.', 'Laverton, 4.3 from 74 buyers', 'van vans used truck'], ['Marlow Accounting', 'Books and tax for firms with up to 20 people.', 'Carlton, 4.9 from 163 clients', 'accountant accounting tax books'], ['Okafor and Lind', 'Accountants for trades and building firms.', 'Preston, 4.7 from 91 clients', 'accountant accounting tax trades']];
+const out = document.getElementById('out'), q = document.getElementById('q'); let off = false, bought = true;
+const hit = (r) => `<li class="hit"><h3><a href="#x"${r[4] && !off ? ' rel="sponsored nofollow"' : ''} data-go="the page of ${r[0]}">${r[0]}</a></h3><p>${r[1]}</p><p>${r[2]}</p></li>`;
+function draw() {
+  const words = q.value.trim().toLowerCase(), found = ALL.filter((r) => ui.matches(r.slice(0, 4).join(' '), words));
+  /* a firm is listed once: in its bought place, or, when those are hidden, where it stands by itself */
+  const paid = bought ? found.filter((r) => r[4]).slice(0, 3) : [], rest = off ? [...found.filter((r) => !r[4]), ...found.filter((r) => r[4])] : found.filter((r) => !paid.includes(r));
+  out.innerHTML = (paid.length ? off ? `<div class="top"><p class="ui-muted">Sponsored results are hidden.</p><button class="ui-btn ui-btn--sm" type="button" id="turn">Show them</button></div>`
+      : `<section class="paid" aria-labelledby="p"><div class="top"><h2 id="p">Sponsored results</h2><button class="ui-btn ui-btn--sm" type="button" id="turn">Hide</button></div><ul>${paid.map(hit).join('')}</ul></section>` : '')
+    + (rest.length ? `<section aria-labelledby="r"><div class="top"><h2 id="r">${rest.length === 1 ? '1 result' : rest.length + ' results'}${words ? ` <span>for “${ui.escape(q.value.trim())}”</span>` : ''}</h2></div><ul>${rest.map(hit).join('')}</ul></section>`
+      : paid.length ? '<p class="ui-muted">No other results.</p>' : `<div class="ui-empty"><h3>Nothing found for “${ui.escape(q.value.trim())}”</h3><p>Try one word, such as “chairs”, “vans” or “accountant”.</p></div>`);
+}
+document.getElementById('form').addEventListener('submit', (e) => { e.preventDefault(); draw(); ui.say(out.querySelector('#r')?.textContent || 'Nothing found'); });
+out.addEventListener('click', (e) => { if (!e.target.closest('#turn')) return; off = !off; draw(); const b = document.getElementById('turn'); b.focus({ preventScroll: true }); ui.settle(out); ui.say(off ? 'Sponsored results hidden' : 'Sponsored results shown'); });
+document.addEventListener('ui:state', () => { off = ui.state === 'hidden-by-the-reader'; bought = ui.state !== 'no-advert'; q.value = ui.state === 'nothing-found' ? 'piano tuner' : 'office chairs'; draw(); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); } });
+</script>
+</body>
+</html>

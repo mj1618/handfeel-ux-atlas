@@ -3,7 +3,7 @@
 
 A few overlapping faces and one number: others already use this. Press to see who they are.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directly under a sign-up or buy button, when many people have joined and some let you show their face
@@ -84,3 +84,4 @@ Button as wide as the screen, faces above the text, both centred. The list comes
 - [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
 - [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
+- Alternative to [Community section](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/community-section.md): Channels with member counts beside this week's questions; open one to read the best answer.

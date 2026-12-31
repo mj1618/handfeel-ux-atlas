@@ -68,4 +68,4 @@ The card gets taller: words on top, code below them in the middle.
 ## Also consider
 
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md): Your card on the screen; press it and the code fills the phone for the till.
-- [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md) in Loyalty points and referrals: Your level and its last day, what is missing for the next one, and all levels side by side.
+- [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md) in Loyalty points, referrals and delivery pass: Your level and its last day, what is missing for the next one, and all levels side by side.

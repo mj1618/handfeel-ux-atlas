@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job, school or employer field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 520px; margin-inline: auto; padding: 32px 20px 40px; min-height: 500px; display: grid; gap: 24px; align-content: start; }
+  .sug { position: relative; } .sug .drop { position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 5; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .sug .ui-listbox { max-height: 330px; } .sug .ui-option { min-height: 40px; } .sug .ui-option:has(small) { min-height: 52px; } .sug .ui-option span { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+  .sug .own { border-top: 1px solid var(--line); border-radius: 0; margin: 4px -4px -4px; padding: 10px 12px; width: auto; } .sug .own:only-child { border-top: 0; margin-top: -4px; }
+  .under { display: flex; flex-wrap: wrap; gap: 0 8px; min-height: 20px; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .under { align-items: center; } .under .ui-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; } .sug .ui-option { min-height: 48px; } .sug .ui-listbox { max-height: 296px; } .under .ui-link { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="fields"></main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const S = ui.state, esc = ui.escape, fold = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').trim();
+  /* A row is "Name|second line|other names it is found by". A real product asks its own service, with tens of thousands of rows. */
+  const rows = (t) => t.trim().split('\n').map((x) => { const [name, sub = '', also = ''] = x.trim().split('|'); return { name, sub, also }; });
+  const JOBS = rows(`Accountant||bookkeeping cpa
+    Account manager||client manager key account
+    Account executive||sales
+    Accounts payable officer||creditors
+    Accounts receivable officer||debtors
+    Administration assistant||office admin
+    Architect
+    Baker
+    Barista||coffee
+    Bookkeeper
+    Bus driver
+    Business analyst
+    Care worker||carer support worker
+    Carpenter||joiner
+    Chef||cook
+    Cleaner
+    Customer service representative||call centre support
+    Data analyst
+    Dental assistant||dental nurse
+    Dentist
+    Electrician||sparky
+    Electrical engineer
+    Executive assistant||personal assistant pa ea
+    Finance manager
+    Florist
+    Graphic designer
+    Hairdresser||hair stylist
+    Human resources manager||hr manager people manager
+    Human resources adviser||hr people partner
+    IT support officer||help desk technician
+    Marketing manager
+    Marketing coordinator
+    Nurse, registered||rn
+    Nurse, enrolled||en
+    Occupational therapist||ot
+    Office manager
+    Operations manager
+    Painter and decorator
+    Pharmacist||chemist
+    Physiotherapist||physio
+    Plumber
+    Primary school teacher
+    Product manager
+    Project manager
+    Receptionist||front desk
+    Retail assistant||shop assistant sales assistant
+    Sales manager
+    Secondary school teacher||high school teacher
+    Social worker
+    Software engineer||developer programmer
+    Store manager||shop manager
+    Truck driver||lorry driver
+    UX designer||product designer user experience
+    Warehouse worker||picker packer
+    Waiter||server hospitality`);
+  const FIRMS = rows(`Bellbird Trading|Wholesale, Marrickville
+    Brightside Dental|Dentist, Northcote
+    Eastside Physio|Physiotherapy, Richmond
+    Fernhill Medical Centre|Doctors, Fernhill
+    Glasshouse Events|Events, Brunswick
+    Harlow and Finch Homewares|Shop, Northcote
+    Hotel Marri|Hotel, Hobart
+    Little River Accounting|Accountants, Geelong
+    Moss Architects|Architects, Hobart
+    Northgate Dental|Dentist, Northgate
+    Okafor Plumbing|Plumber, Footscray
+    Paper Lantern Events|Events, Newcastle
+    Quill Design Studio|Design, Adelaide
+    Standish Furniture|Maker, Ballarat
+    Thornbury Community Centre|Community centre, Thornbury
+    Wren Property Group|Property, Geelong`);
+  const SCHOOLS = rows(`Bellbird Primary School|Marrickville
+    Harbour College of Design|Hobart
+    Northgate Institute of Technology|Northgate|nit tafe
+    Riverside University|Shepparton
+    St Brigid’s College|Ballarat, years 7 to 12|saint brigids
+    St Brigid’s College|Launceston, years 7 to 12|saint brigids
+    St Brigid’s College of Nursing|Hobart|saint brigids
+    Thornbury High School|Thornbury
+    University of Westmere|Westmere
+    Westmere Grammar School|Westmere`);
+  const near = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const q = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = q; } } return m[b.length]; };
+
+  function field({ id, label, help, list }) {
+    const el = document.createElement('div'); el.className = 'ui-field';
+    el.innerHTML = `<label class="ui-label" for="${id}">${label}</label><div class="sug"><input class="ui-input" id="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-l" aria-describedby="${id}-u" autocomplete="off" maxlength="80"><div class="drop" hidden><div class="ui-listbox" role="listbox" id="${id}-l" aria-label="${label}"></div></div></div><p class="under" id="${id}-u"></p>`;
+    document.getElementById('fields').append(el);
+    const input = el.querySelector('input'), drop = el.querySelector('.drop'), box = el.querySelector('[role="listbox"]'), under = el.querySelector('.under'); let picked = null, hits = [], speak, kept = null;
+    /* Names that start with the words first, then names that hold them, then those found by another name. Seven at most. */
+    const find = (q) => { const f = fold(q); return list.map((r, i) => { const n = fold(r.name), all = f.split(/\s+/).every((w) => ` ${n} ${fold(r.also)} ${fold(r.sub)}`.includes(` ${w}`)); return { r, i, s: !all ? 0 : n.startsWith(f) ? 3 : ui.matches(n, f) ? 2 : 1 }; }).filter((x) => x.s).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 7).map((x) => x.r); };
+    const shut = () => { drop.hidden = true; input.setAttribute('aria-expanded', false); nav.set(null); };
+    const say = (html = '') => { under.innerHTML = html || (S === 'no-suggestions' ? 'Suggestions are not available. Type it in full.' : help); };
+    const take = (r) => { picked = r; kept = null; ui.write(input, r.name); shut(); say(r.sub ? `${esc(r.sub)}` : 'From the list'); };
+    /* What was typed is an answer. Written exactly like one row it becomes that row; close to one, that row is offered. */
+    const keep = () => {
+      shut(); const t = input.value.trim().replace(/\s+/g, ' '); if (t !== input.value) ui.write(input, t); if (!t) { picked = kept = null; say(); return; } if ((picked && picked.name === t) || kept === t) return; kept = t;
+      const same = list.filter((r) => fold(r.name) === fold(t)); picked = null; if (same.length === 1) { take(same[0]); return; }
+      const like = S === 'no-suggestions' || same.length ? null : list.map((r) => ({ r, d: near(fold(t), fold(r.name)) })).sort((a, b) => a.d - b.d)[0];
+      say(`<span>Saved in your own words.</span>${like && like.d <= Math.max(1, Math.floor(t.length / 5)) ? `<button type="button" class="ui-link" data-like>Use ${esc(like.r.name)} instead</button>` : ''}`);
+      under.querySelector('[data-like]')?.addEventListener('click', () => { take(like.r); input.focus(); shut(); });
+    };
+    const nav = ui.listbox(input, box, { first: false, pick: (o) => (o.dataset.own ? keep() : take(hits[+o.dataset.i])) });
+    const open = () => {
+      const q = input.value.trim(); if (q.length < 2 || S === 'no-suggestions') { shut(); return; } hits = find(q);
+      const exact = hits.some((r) => fold(r.name) === fold(q));
+      box.innerHTML = hits.map((r, i) => { const why = !ui.matches(fold(r.name), fold(q)) && r.also; return `<div class="ui-option" role="option" data-i="${i}">${r.sub ? `<span class="ui-two"><span>${ui.mark(r.name, q)}</span><small>${esc(r.sub)}</small></span>` : `<span class="ui-option__text">${ui.mark(r.name, q)}</span>${why ? '<span class="ui-option__end">Other name</span>' : ''}`}</div>`; }).join('') + (exact ? '' : `<div class="ui-option own" role="option" data-own="1"><span>Use “${esc(q)}”</span></div>`);
+      drop.hidden = !box.children.length; input.setAttribute('aria-expanded', !drop.hidden); nav.refresh(); say(); clearTimeout(speak); speak = setTimeout(() => ui.say(hits.length ? `${hits.length} suggestions` : 'No suggestions. Your own words are fine.'), 500);
+    };
+    input.addEventListener('input', () => { picked = kept = null; open(); });
+    input.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Escape' && !drop.hidden) { e.preventDefault(); shut(); } else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); keep(); } else if (e.key === 'ArrowDown' && drop.hidden) { e.preventDefault(); e.stopImmediatePropagation(); open(); } }, true);
+    input.addEventListener('blur', () => { if (!drop.hidden || !picked) keep(); });
+    say(); return { input, open, take, keep };
+  }
+  const job = field({ id: 'job', label: 'Job title', help: 'Type it the way you would say it.', list: JOBS });
+  const firm = field({ id: 'firm', label: 'Employer', help: 'Company or organisation', list: FIRMS });
+  const school = field({ id: 'school', label: 'School or university', help: 'The last one you went to', list: SCHOOLS });
+  const type = (f, t) => { f.input.focus({ preventScroll: true }); f.input.value = t; f.open(); }, leave = (f, t) => { f.input.value = t; f.keep(); };
+  ({ default: () => { leave(job, 'Dog groomer'); leave(firm, 'Northgate Dental'); type(school, 'st brigid'); }, typing: () => type(job, 'account'), 'own-words': () => { leave(job, 'Dog groomer'); leave(firm, 'Paws on Mostyn Street'); }, 'nothing-fits': () => type(job, 'dog groomer'), picked: () => { leave(job, 'Office manager'); leave(firm, 'Northgate Dental'); leave(school, 'Riverside University'); },
+    'small-slip': () => leave(job, 'Recepcionist'), 'no-suggestions': () => leave(job, 'Office manager'), empty() {} })[S]?.();
+});
+</script>
+</body>
+</html>

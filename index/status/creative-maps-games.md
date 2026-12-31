@@ -26,7 +26,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Print preview and options `print-preview` | screen | 42 | reviewed | `printed-documents` | 1 of 5 | See the pages before paper is used |
 | Smart guides `smart-guides` | component | 42 | built | `canvas-editors` | 1 of 4 | Lines and gaps that appear when things line up while dragging |
 | Stock media search `stock-media-search` | component | 42 | built | `media-library-pages` | 1 of 4 | Find licensed photos, video or sounds from inside the editor |
-| Font picker `font-picker` | component | 41 | mapped |  | 0 of 7 | Find a font by name, look or use |
+| Font picker `font-picker` | component | 41 | built | `font-pickers` | 6 of 9 | Find a font by name, look or use |
 | Screenshot markup `screenshot-markup` | component | 41 | built | `image-editors` | 1 of 2 | Arrows, boxes, numbers and blur on a picture |
 | Turn-by-turn navigation `turn-by-turn-navigation` | screen | 41 | mapped |  | 0 of 6 | The next turn, large, and when you arrive |
 | Whiteboard `whiteboard` | screen | 41 | built | `canvas-editors` | 2 of 4 | Think together on an endless board |

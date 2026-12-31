@@ -3,7 +3,7 @@
 
 Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Acts people do often that are nearly always harmless: deleting, paying regular bills, sending to a list, changing prices.

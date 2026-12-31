@@ -7,9 +7,9 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Data table `data-table` | component | 97 | reviewed | `data-tables` | 4 of 4 | Rows and columns of records to scan, sort, select and open |
 | Filters `table-filters` | component | 90 | reviewed | `table-filters` | 6 of 7 | Narrow a table or list to the rows that match |
 | Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 2 of 3 | Press a heading to order the rows by it; an arrow shows which way |
-| Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 4 of 6 | One number that matters, with its label and often a comparison |
+| Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 4 of 7 | One number that matters, with its label and often a comparison |
 | Description list `description-list` | component | 84 | reviewed | `description-lists` | 3 of 7 | Facts of one thing as labels with their values |
-| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 3 of 6 | Tick rows of a table or list to act on them together |
+| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 3 of 8 | Tick rows of a table or list to act on them together |
 | List `list` | component | 83 | reviewed | `stacked-lists` | 7 of 12 | Things of one kind, one under the other, each with a name and a few facts |
 | Plain read-only table `plain-table` | component | 83 | built | `data-tables` | 4 of 5 | A few rows of facts to read, with no sorting, ticks or links |
 | Table on a phone `responsive-table` | component | 82 | reviewed | `small-screen-tables` | 5 of 5 | A wide table made readable on a narrow screen |
@@ -24,7 +24,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Timeline `timeline` | component | 76 | reviewed | `timelines` | 6 of 10 | Events of one thing in order of time |
 | Editable table `editable-table` | component | 75 | reviewed | `editable-grids` | 4 of 6 | Change values where they stand in the table |
 | Sort menu `sort-menu` | component | 74 | built | `sorting` | 7 of 7 | Choose the order of a list that has no column headings. Hides in display options and product listings |
-| Column chooser `column-chooser` | component | 72 | reviewed | `saved-views` | 2 of 3 | Pick which columns show, and in what order |
+| Column chooser `column-chooser` | component | 72 | reviewed | `saved-views` | 2 of 5 | Pick which columns show, and in what order |
 | Expandable table rows `expandable-rows` | component | 72 | reviewed | `data-tables` | 1 of 3 | Open a row to see more about it without leaving the table |
 | Grouped list `grouped-list` | component | 72 | reviewed | `stacked-lists` | 1 of 5 | A list cut into parts under headings that stay in view |
 | Saved views `saved-views` | component | 72 | reviewed | `saved-views` | 4 of 5 | Keep a set of filters, columns and order under a name |
@@ -32,15 +32,15 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Quick filter chips `filter-chips` | component | 70 | reviewed | `table-filters` | 1 of 3 | Ready-made filters that switch on with one press |
 | Numbers as text `number-format` | element | 70 | built | `numbers-as-text` | 8 of 8 | Write amounts, percentages and big numbers so they are read right. Only used inside other demos |
 | Progress and status tracker `status-tracker` | component | 70 | reviewed | `status-trackers` | 5 of 6 | Shows how far an order, request or case is and what comes next |
-| Active filters `active-filters` | component | 69 | reviewed | `table-filters` | 2 of 3 | Shows which filters are on and removes them one by one or all |
+| Active filters `active-filters` | component | 69 | reviewed | `table-filters` | 2 of 5 | Shows which filters are on and removes them one by one or all |
 | Work queue `work-queue` | screen | 68 | reviewed | `triage-queues` | 3 of 3 | Everything that waits for someone, in the order to deal with it |
 | Table totals row `table-totals` | component | 67 | built | `data-tables` | 6 of 6 | Adds up, averages or counts a column at the end of a table. One sortable table shows it, unnamed |
 | Comparison table `comparison-table` | component | 66 | reviewed | `comparisons` | 3 of 5 | The same facts of several things next to each other |
-| Faceted filter panel `faceted-filters` | component | 66 | reviewed | `table-filters` | 2 of 3 | Every value with its count beside the results, to tick and narrow |
+| Faceted filter panel `faceted-filters` | component | 66 | reviewed | `table-filters` | 2 of 6 | Every value with its count beside the results, to tick and narrow |
 | Row of filter menus `filter-row` | component | 66 | reviewed | `table-filters` | 1 of 1 | Menus above a list that narrow it |
 | Table with grouped rows `grouped-table` | component | 66 | reviewed | `data-tables` | 1 of 3 | Rows gathered under headings with counts and subtotals |
 | Table with no rows `table-empty` | component | 66 | reviewed | `empty-states` | 3 of 3 | Says why nothing is shown and what to do next |
-| Reorderable list `reorderable-list` | component | 65 | reviewed | `trees-reordering` | 3 of 5 | Change the order of items by dragging or with keys |
+| Reorderable list `reorderable-list` | component | 65 | reviewed | `trees-reordering` | 3 of 6 | Change the order of items by dragging or with keys |
 | Table while it loads `table-loading` | component | 64 | reviewed | `loading` | 2 of 2 | Holds the shape of the rows until they arrive |
 | Data grid `data-grid` | component | 63 | reviewed | `data-tables` `editable-grids` | 3 of 3 | A table worked by keyboard, cell by cell, like a spreadsheet |
 | Shortened text `truncated-text` | element | 63 | reviewed | `accordions` `content-sections` `text-styles` | 8 of 11 | Cuts long text and lets people see it all |
@@ -53,7 +53,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Trend indicator `trend-indicator` | element | 62 | reviewed | `stat-tiles` `numbers-as-text` | 4 of 7 | Says a value went up or down since before, and if that is good |
 | Key facts block `key-facts` | section | 61 | reviewed | `description-lists` `record-pages` | 2 of 3 | The five or so facts of a record people look for first |
 | Meter `meter` | component | 61 | built | `meters-gauges` | 8 of 8 | How full or far something is, against a limit or range. Parts hide in stat tiles and usage limits |
-| Bulk edit `bulk-edit` | flow | 60 | reviewed | `bulk-actions` `editable-grids` | 2 of 4 | Change one or more fields on many records at once |
+| Bulk edit `bulk-edit` | flow | 60 | reviewed | `bulk-actions` `editable-grids` | 2 of 5 | Change one or more fields on many records at once |
 | Row opens in a side panel `side-peek` | layout | 60 | reviewed | `list-and-detail` `index-pages` | 2 of 5 | Look at one record beside the table and step to the next |
 | Unread and new markers `unread-marker` | element | 60 | built | `count-badges` | 3 of 4 | Small mark on what someone has not seen yet |
 | Quick add row `add-row` | component | 58 | built | `editable-grids` | 2 of 4 | Add a new line in the table or list itself. Hides in line items and task lists |
@@ -114,18 +114,18 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Changes marked in text `text-diff` | component | 44 | reviewed | `versions-suggestions` | 4 of 5 | Marks added and removed words in a text |
 | Virtual scrolling `virtual-list` | component | 43 | built | `scroll-areas` | 1 of 5 | Keeps lists of many thousand rows quick by drawing only those in view |
 | Help in a column heading `column-help` | element | 42 | reviewed | `popovers-tooltips` | 1 of 3 | Explains what a column means and how it is counted |
-| Card that opens in place `expanding-card` | component | 42 | mapped |  | 0 of 2 | A card grows to show more without leaving the page |
+| Card that opens in place `expanding-card` | component | 42 | built | `cards` | 1 of 2 | A card grows to show more without leaving the page |
 | Live-updating table `live-table` | component | 42 | reviewed | `data-tables` | 1 of 3 | Figures change by themselves and say so, and rows hold still |
 | Log explorer `log-explorer` | screen | 42 | reviewed | `log-explorers` `log-histogram-time-hop` | 4 of 7 | Search machine messages and find when it began |
 | Record as a form `record-as-form` | screen | 42 | reviewed | `record-pages` | 3 of 3 | One row opened as a page of named fields |
-| Table caption `table-caption` | element | 42 | mapped |  | 0 of 3 | Names a table and says how to read it. Hides in the article and report pages |
+| Table caption `table-caption` | element | 42 | built | `data-tables` | 1 of 3 | Names a table and says how to read it. Hides in the article and report pages |
 | Records on a board `board-of-records` | screen | 40 | reviewed | `kanban` | 2 of 2 | Turns a choice field into columns of cards. The kanban board itself is mapped under work |
 | Select a block of cells `cell-range-selection` | component | 40 | reviewed | `editable-grids` | 1 of 2 | Mark many cells to copy, paste, clear or fill |
-| Close with a result `close-with-resolution` | component | 40 | mapped |  | 0 of 4 | Closing asks how it ended: solved, duplicate, will not do, and what solved it |
+| Close with a result `close-with-resolution` | component | 40 | built | `confirmations` | 1 of 4 | Closing asks how it ended: solved, duplicate, will not do, and what solved it |
 | Gallery of records `gallery-of-records` | screen | 40 | reviewed | `card-grids` | 1 of 2 | Rows of a table as cards with a cover picture |
 | Leaderboard `leaderboard` | component | 40 | built | `stacked-lists` | 1 of 13 | People or things by rank and score |
 | Pros and cons `pros-and-cons` | component | 40 | built | `comparisons` | 1 of 4 | Good and bad points in two lists |
-| Sum of selected cells `selected-sum` | component | 40 | mapped |  | 0 of 3 | Total, average and count of what is marked. Hides in the spreadsheet grid demo |
+| Sum of selected cells `selected-sum` | component | 40 | built | `editable-grids` | 1 of 3 | Total, average and count of what is marked. Hides in the spreadsheet grid demo |
 | List that fills itself `smart-list` | component | 40 | reviewed | `saved-views` `rule-builders` | 2 of 2 | Rules decide what is in the list |
 | Labels and badges `label-sheet` | component | 39 | reviewed | `printed-documents` | 1 of 1 | Print names, addresses or codes on a sheet |
 | Take an item from a shared list `claim-item` | component | 38 | reviewed | `triage-queues` | 1 of 2 | Puts a name on it so that two people do not do the same |
@@ -154,7 +154,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Row numbers `row-numbers` | element | 32 | mapped |  | 0 of 2 | A number before each row to talk about it or count |
 | Swipe card deck `swipe-deck` | component | 32 | reviewed | `two-stage-swipe-triage` | 0 of 4 | Decide on one card at a time by throwing it left or right |
 | Vote tally `vote-tally` | component | 32 | built | `polls` | 3 of 3 | Votes per choice as counts and shares |
-| Weighted scoring `weighted-scoring` | component | 32 | reviewed | `comparisons` | 1 of 4 | Say how much each point matters and see the ranking change |
+| Weighted scoring `weighted-scoring` | component | 32 | reviewed | `comparisons` | 1 of 5 | Say how much each point matters and see the ranking change |
 | Change the type of a record `change-record-type` | flow | 30 | mapped |  | 0 of 3 | Turn a record into another kind or move it to another project, and map fields that do not fit |
 | Chart data range and series `chart-data-source` | component | 30 | mapped |  | 0 of 3 | Choose which cells feed a chart: rows or columns, each series, its name and order |
 | Formula help while typing `formula-help` | component | 30 | mapped |  | 0 of 4 | Suggests functions and explains each part as it is typed |
@@ -224,7 +224,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Picture difference `image-diff` | component | 20 | mapped |  | 0 of 3 | Shows where two versions of a picture differ. Hides near the before and after slider |
 | Links to other workbooks `linked-workbook-links` | component | 20 | mapped |  | 0 of 2 | See which other files feed this sheet, then refresh, change or cut a link |
 | Record over several lines `multi-line-record` | component | 20 | mapped |  | 1 of 2 | Each record takes two or three lines of a wide table |
-| Table at an earlier time `table-time-travel` | component | 20 | mapped |  | 0 of 2 | See all rows as they were on a chosen day. Hides near versions of one record |
+| Table at an earlier time `table-time-travel` | component | 20 | mapped |  | 0 of 3 | See all rows as they were on a chosen day. Hides near versions of one record |
 | Weather of several places `weather-places` | screen | 20 | mapped |  | 0 of 2 | Each saved place with now, high and low |
 | Biggest movers `market-movers` | component | 18 | mapped |  | 0 of 2 | Those that rose, fell or traded most today |
 | Take data offline and sync back `offline-editing-checkout` | flow | 18 | mapped |  | 0 of 2 | Copy a part of shared data to work without a connection, then send the changes back |

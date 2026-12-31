@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Price list 2027 in the Harrow app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+  .mid { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: var(--sp-12) var(--sp-4); } .mid > div { width: min(460px, 100%); }
+  .mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--strong); color: var(--on-strong); font-size: 28px; font-weight: 600; }
+  .mid h1 { margin: var(--sp-5) 0 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; } .mid .lead { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  @media (max-width: 640px) { .mid { align-content: start; padding-top: var(--sp-16); } }
+  .doc__bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .doc__bar h1 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: var(--fs-16); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .doc__in { max-width: 860px; margin: 0 auto; padding: var(--sp-6); }
+  .doc__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px var(--sp-6); background: var(--surface-2); } .doc__note p { margin: 0; }
+  @media (max-width: 640px) { .doc__bar, .doc__note { padding-inline: var(--sp-4); } .doc__in { padding: var(--sp-4); } }
+  .now { display: flex; align-items: center; gap: 10px; min-height: 24px; margin: var(--sp-5) 0 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-6); }
+  .asks { position: fixed; z-index: 5; top: 12px; left: 50%; translate: -50% 0; width: min(400px, calc(100vw - 24px)); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .asks small { color: var(--text-muted); font-size: var(--fs-13); } .asks p { margin: 2px 0 0; font-weight: 600; } .asks .ui-row { justify-content: flex-end; margin-top: var(--sp-4); }
+  .mid { padding-top: 180px; align-content: start; } @media (min-width: 641px) and (min-height: 700px) { .mid { padding-top: 220px; } }
+</style>
+</head>
+<body>
+<main class="mid" id="mid"><div><span class="mark" aria-hidden="true">H</span><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><p class="now" id="now" role="status"></p><div class="acts" id="acts"></div></div></main>
+<div class="asks" id="asks" role="dialog" aria-labelledby="asks-h" hidden><small>Your browser asks</small><p id="asks-h">Open the Harrow app?</p><div class="ui-row"><button class="ui-btn" type="button" id="no">Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="yes">Open Harrow</button></div></div>
+<div id="doc" hidden><header class="doc__bar"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><h1 tabindex="-1" id="doch">Price list 2027</h1><button class="ui-btn" type="button" id="toapp">Open in app</button></header><div class="doc__note" id="docnote" hidden></div>
+<div class="doc__in"><table class="ui-table"><thead><tr><th>Product</th><th class="is-num">2026</th><th class="is-num">2027</th></tr></thead><tbody><tr><td>Beech rolling pin</td><td class="is-num">32.00</td><td class="is-num">34.00</td></tr><tr><td>Pasta pot, 6 litres</td><td class="is-num">85.00</td><td class="is-num">89.00</td></tr><tr><td>Drying rack</td><td class="is-num">42.00</td><td class="is-num">42.00</td></tr><tr><td>Flour scoops, set of 3</td><td class="is-num">17.00</td><td class="is-num">18.00</td></tr><tr><td>Linen apron</td><td class="is-num">54.00</td><td class="is-num">56.00</td></tr><tr><td>Chopping board, large</td><td class="is-num">61.00</td><td class="is-num">64.00</td></tr></tbody></table></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+document.addEventListener('click', e => { if (e.target.closest('[data-away]')) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+/* A page cannot know whether an app opened. It only notices that its window lost the focus, so the words stay careful. */
+const again = '<button class="ui-btn ui-btn--lg" type="button" data-do="again">Try again</button>', web = k => '<button class="ui-btn ui-btn--lg' + (k ? ' ui-btn--primary' : '') + '" type="button" data-do="web">Continue in browser</button>', get = '<button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-do="get">Get the app</button>';
+const views = { opening: ['Opening Price list 2027', 'It opens in the Harrow app.', '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>Waiting for the app</span>', web()],
+  opened: ['Go to the Harrow app', 'Price list 2027 should be open there. You can close this tab.', '', again + web()],
+  missed: ['The app did not open', 'You can go on right here. The file is the same.', '', web(1) + again + get] };
+let timer; const view = (v, focus) => { clearTimeout(timer); const [h, lead, now, acts] = views[v]; $('#h').textContent = h; $('#lead').textContent = lead; $('#now').innerHTML = now; $('#now').hidden = !now; $('#acts').innerHTML = acts; $('#asks').hidden = true; if (focus) $('#h').focus(); if (v !== 'opening') ui.settle($('#acts')); document.title = h; };
+const start = focus => { view('opening', focus); timer = setTimeout(() => { $('#asks').hidden = false; ui.settle($('#asks')); if (focus) $('#yes').focus(); }, 500); };
+const go = () => { view('opening'); timer = setTimeout(() => view('opened', true), 900); };
+$('#yes').onclick = go; $('#no').onclick = () => view('missed', true); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#asks').hidden) view('missed', true); });
+const inWeb = () => { clearTimeout(timer); $('#asks').hidden = true; $('#mid').hidden = true; $('#doc').hidden = false; document.title = 'Price list 2027'; $('#doch').focus(); };
+$('#toapp').onclick = () => { $('#doc').hidden = true; $('#mid').hidden = false; start(true); };
+$('#acts').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'again') start(true); if (d === 'web') inWeb(); if (d === 'get') ui.toast('The download page opens in a new tab. Come back here afterwards'); });
+({ opened: () => view('opened'), 'not-opened': () => view('missed'), browser: inWeb }[st] || start)();
+</script>
+</body>
+</html>

@@ -71,3 +71,4 @@ Left-aligned at 22 px, 28 px of space inside the lines. Name below.
 - [Customer interview page](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
 - Alternative to [Featured item](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/featured-item.md): One story, event or product stands large with a picture, one line and one link.
 - Alternative to [Large statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/large-statement.md): One strong sentence in very large type fills the whole band.
+- Alternative to [Staff story beside open jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/staff-story-beside-open-jobs.md) in Careers sections: Somebody from a team says what work is like, with that team’s open jobs beside.

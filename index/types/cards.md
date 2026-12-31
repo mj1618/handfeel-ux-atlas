@@ -4,7 +4,7 @@
 Show which things on a page belong together, with a box or without one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout, status card, service card, health card, alert card, action required card.
+10 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout, status card, service card, health card, alert card, action required card, expandable card, accordion card, collapsible card, card that opens, expandable tile.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the page has one column, or you are about to put every section in a box: **Heading and space, no card** (`no-card`). A heading with more space above than below groups just as well and is calmer.
 - If each item needs reading and its own decision: **Separate cards** (`separate-cards`). One card, one case, its own buttons. Finished ones fold up.
 - If the same page is used on a phone: **Edge-to-edge card on a phone** (`edge-to-edge-on-phone`). Cards lose their sides under 480 px and rows gain about 32 px.
+- If people want a little more about one card, and a page of its own would be too much: **Expandable card (opens in place)** (`opens-in-place`). The details come to the card, and the other cards stay in sight.
 - If something inside a card supports it: a breakdown, details to copy, options of a switch: **Card with an inset panel** (`inset-well`). A quiet fill sets it back without a second border.
 
 ## Compare
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Status card | Border, state on top | 3 to 6 | One, under the reason | Only its button | An old state shown as new |
 | Separate cards | A border per item | 2 to 4 | In every card | Only its buttons | Long scrolling |
 | Edge-to-edge card on a phone | Lines above and below | Most on a phone | As in a card | As in a card | Text touching the edge |
+| Expandable card (opens in place) | Border you can press | Few, fewer when open | In the part that opens | The short part, to open | Too much put inside |
 | Card with an inset panel | Tint inside a card | Few | Beside each value | Only its buttons | Looks disabled if grey |
 
 ## Options
@@ -75,7 +77,12 @@ Every item has its own card with its own text and buttons. Best for: Up to about
 On a wide screen a card; on a phone it fills the width and loses its sides. Best for: Pages with rows or tables in cards that are also used on phones. Avoid when: The app has cards you swipe or drag, which need their sides.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/edge-to-edge-on-phone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/edge-to-edge-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/edge-to-edge-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/edge-to-edge-on-phone.html)
 
-### 9. Card with an inset panel (`inset-well`)
+### 9. Expandable card (opens in place) (`opens-in-place`)
+
+Press the card and it grows to show more, without leaving the page. Best for: Overviews of projects, plans, orders or people where a glance at the next few facts is often enough. Avoid when: The details are a whole page of work, or people compare the details of many cards.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/opens-in-place.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/opens-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/opens-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/opens-in-place.html)
+
+### 10. Card with an inset panel (`inset-well`)
 
 A quiet tinted area inside a card for details that support it. Best for: A breakdown, bank details to copy, a quoted message, or the options of a switch. Avoid when: The content is as important as the rest, or needs another tint inside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards/inset-well.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/inset-well.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/previews/inset-well-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/cards/inset-well.html)

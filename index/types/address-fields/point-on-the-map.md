@@ -3,7 +3,7 @@
 
 Drag the map under a pin to show the exact gate or door.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Building sites, farms, events, campuses and back entrances
@@ -95,7 +95,7 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 - Alternative to [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
-- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
+- Alternative to [Location question](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/say-where-it-happened.md): Where did it happen? Answer with an address or postcode, a point on a map, or your own words.
 
 ## Tested by agents, not by people
 

@@ -86,6 +86,7 @@ The home of this layout. The stage fills everything under the top bar, the four 
 - [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
 - [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [One message at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- Alternative to [Story rings and full-screen viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/story-rings-and-viewer.md) in Stories: A row of round pictures; press one and its story fills the screen, then the next one starts.
 
 ## Tested by agents, not by people
 

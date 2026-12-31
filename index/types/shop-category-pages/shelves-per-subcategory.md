@@ -3,7 +3,7 @@
 
 One row of products for each subcategory, each with See all, and a bar that jumps to a row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home, fashion, gifts and food, where people want to look before they decide.

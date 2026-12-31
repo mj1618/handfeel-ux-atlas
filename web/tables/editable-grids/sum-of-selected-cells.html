@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sum of selected cells</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); height: 100dvh; min-height: 420px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding: 12px 20px; } .bar h1 { margin-right: auto; } .bar .ui-small { margin: 0; }
+  #sc { position: relative; overflow: auto; border-block: 1px solid var(--line-press); outline: 0; overscroll-behavior: contain; }
+  #sc:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-14); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  th, td { position: relative; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; white-space: nowrap; font-weight: var(--fw-regular); background: var(--surface); cursor: cell; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--bg); color: var(--text-muted); font-weight: var(--fw-medium); font-size: var(--fs-13); cursor: pointer; } .n { text-align: right; }
+  :is(td, tbody th):first-child { min-width: 220px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+  tbody .on { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } thead .hot { color: var(--text); background: color-mix(in oklab, var(--accent) 18%, var(--surface)); }
+  tbody .cur { box-shadow: inset 0 0 0 2px var(--accent); } .dash { color: var(--text-muted); }
+  #ed { position: absolute; inset: 0; width: 100%; padding: 0 11px; border: 0; outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; text-align: right; user-select: text; -webkit-user-select: text; } #ed[aria-invalid=true] { outline-color: var(--bad); }
+  #grip { position: absolute; z-index: 2; width: 11px; height: 11px; margin: -7px 0 0 -7px; padding: 0; border: 2px solid var(--surface); background: var(--accent); cursor: nwse-resize; touch-action: none; } #grip::after { content: ""; position: absolute; inset: -15px; }
+  /* The answer, in one of two places */
+  .foot { display: flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-3); min-height: 52px; padding: 6px 12px 6px 20px; } .foot p { margin: 0 auto 0 0; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .sums { display: flex; flex-wrap: wrap; gap: 2px; } .sums .ui-btn { gap: 6px; color: var(--text-muted); font-weight: var(--fw-regular); } .sums b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sums .is-main b { font-size: var(--fs-16); }
+  #float { position: fixed; z-index: 6; display: flex; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); max-width: calc(100vw - 16px); } #float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .bar { padding: 10px 16px; } .bar .desk { display: none; } table { min-width: 700px; } th, td { height: 44px; padding: 0 10px; } :is(td, tbody th):first-child { position: sticky; left: 0; z-index: 1; min-width: 148px; max-width: 148px; border-right-color: var(--line-press); } thead th:first-child { left: 0; z-index: 4; }
+    #ed { font-size: 16px; } #grip { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-width: 3px; border-radius: 50%; } #grip::after { inset: -11px; }
+    .foot { padding: 8px 16px 12px; } .foot p { flex: 1 0 100%; } .foot .sums { width: 100%; margin-left: -8px; } .foot .sums .ui-btn { padding-inline: 8px; } #float .is-low, #float .is-high { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><h1 class="ui-title">Products</h1><span class="ui-small ui-muted" id="where-l">Show the sum</span><span class="ui-segment" role="group" aria-labelledby="where-l" id="place"><button type="button" data-value="bottom" aria-pressed="true">At the bottom</button><button type="button" data-value="beside" aria-pressed="false">Beside the cells</button></span></header>
+<div id="sc" role="grid" tabindex="0" aria-label="Products. Arrow keys move, with Shift they select more" aria-multiselectable="true" aria-describedby="what"><table role="presentation"><thead><tr role="row" id="hd"></tr></thead><tbody id="rows"></tbody></table><button id="grip" type="button" tabindex="-1" aria-hidden="true"></button></div>
+<footer class="foot"><p id="what"></p><div class="sums" id="sums" role="group" aria-label="The selected cells. Press a figure to copy it"></div></footer>
+<div class="sums" id="float" role="group" aria-label="The selected cells. Press a figure to copy it" hidden></div>
+<script>
+{
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+  const G = [['Stoneware mug, White', 'Clayworks Studio', 6.2, 18, 46], ['Stoneware mug, Slate', 'Clayworks Studio', 6.2, 18, 31], ['Stoneware mug, Sage', 'Clayworks Studio', 6.2, 18, 8], ['Stoneware mug, Clay', 'Clayworks Studio', 6.2, 18, 24], ['Small bowl, White', 'Clayworks Studio', 7.4, 24, 52], ['Small bowl, Slate', 'Clayworks Studio', 7.4, 24, 19], ['Dinner plate, 27 cm, White', 'Clayworks Studio', 9.8, 32, 64], ['Dinner plate, 27 cm, Slate', 'Clayworks Studio', 9.8, 32, 40], ['Linen apron, Oat', 'Harbour Textiles', 14.5, 49, 17], ['Linen apron, Navy', 'Harbour Textiles', 14.5, 49, 22], ['Linen apron, Charcoal', 'Harbour Textiles', 14.5, 49, null], ['Linen napkins, set of 4, Oat', 'Harbour Textiles', 11, 38, 28], ['Tea towel, Striped', 'Harbour Textiles', 3.1, 12, 90], ['Oak serving board, Small', 'Oak and Iron', 12, 42, 21], ['Enamel roasting tin with lid and removable rack, extra large', 'Oak and Iron', 27, 88, 9], ['Cast iron pan, 26 cm', 'Oak and Iron', 31, 95, 11], ['Glass tumbler, 300 ml', 'Northgate Trading', 2.9, 9.5, 144], ['Water carafe, 1 litre', 'Northgate Trading', 8.7, 34, 26], ['Soy candle, Fig', 'Northgate Trading', 5.6, 22, 35], ['Soy candle, Cedar', 'Northgate Trading', 5.6, 22, 41]].map(([name, supplier, cost, price, stock]) => ({ name, supplier, cost, price, stock }));
+  const COLS = [{ k: 'name', name: 'Product' }, { k: 'supplier', name: 'Supplier' }, { k: 'cost', name: 'Cost', kind: 'money', edit: true }, { k: 'price', name: 'Price', kind: 'money', edit: true }, { k: 'stock', name: 'In stock', kind: 'items', edit: true }, { k: 'value', name: 'Stock at cost', kind: 'money' }];
+  const val = (r, c) => { const g = G[r], k = COLS[c].k; return k === 'value' ? (g.stock == null ? null : Math.round(g.cost * g.stock * 100) / 100) : g[k]; };
+  const write = (v, kind) => (kind === 'money' ? ui.money(v) : v.toLocaleString('en-AU', { maximumFractionDigits: 1 })), n = (x, one) => `${x.toLocaleString('en-AU')} ${one}${x === 1 ? '' : 's'}`;
+  const sc = $('#sc'), cell = (r, c) => $(`#c${r}-${c}`), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let blocks = [{ r: 6, c: 5, r2: 9, c2: 5 }], place = 'bottom', drag = null, editing = null, live = null;
+  $('#hd').innerHTML = COLS.map((c, i) => `<th scope="col" role="columnheader" data-c="${i}" class="${c.kind ? 'n' : ''}">${c.name}</th>`).join('');
+  $('#rows').innerHTML = G.map((_, r) => `<tr role="row">${COLS.map((c, i) => `<${i ? 'td' : 'th scope="row"'} role="${i ? 'gridcell' : 'rowheader'}" id="c${r}-${i}" class="${c.kind ? 'n' : ''}"></${i ? 'td' : 'th'}>`).join('')}</tr>`).join('');
+  const fill = (r) => COLS.forEach((c, i) => { const v = val(r, i); cell(r, i).innerHTML = v == null ? '<span class="dash">–</span>' : c.kind ? write(v, c.kind) : esc(v); if (!i) cell(r, i).title = v; });
+  G.forEach((_, r) => fill(r));
+  const last = () => blocks.at(-1), box = (b) => ({ r1: Math.min(b.r, b.r2), r2: Math.max(b.r, b.r2), c1: Math.min(b.c, b.c2), c2: Math.max(b.c, b.c2) });
+  const chosen = () => { const set = new Set(); blocks.map(box).forEach((b) => { for (let r = b.r1; r <= b.r2; r++) for (let c = b.c1; c <= b.c2; c++) set.add(r * 10 + c); }); return [...set].map((x) => [Math.floor(x / 10), x % 10]); };
+
+  /* What the selection adds up to. Only figures of one kind are added: money with money, items with items. */
+  function count() {
+    const at = chosen(), cols = [...new Set(at.map(([, c]) => c))].sort(), kinds = [...new Set(cols.map((c) => COLS[c].kind).filter(Boolean))], nums = at.filter(([r, c]) => COLS[c].kind && val(r, c) != null).map(([r, c]) => val(r, c)), empty = at.filter(([r, c]) => val(r, c) == null).length, full = at.length - empty;
+    const names = cols.map((c) => COLS[c].name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    if (at.length === 1) return { what: `${COLS[cols[0]].name}, ${G[at[0][0]].name}`, hint: innerWidth <= 640 ? 'Pull the handle over figures to add them up' : 'Drag over figures to add them up', list: [] };
+    const what = `${n(at.length, 'cell')}, ${names}${empty ? `. ${empty} empty, left out` : ''}`, only = [['Count', String(full), full.toLocaleString('en-AU'), 'is-main']];
+    if (kinds.length > 1) return { what: `${what}. Money and items are not added together`, list: only };
+    if (!nums.length) return { what, list: only };
+    const sum = Math.round(nums.reduce((a, b) => a + b, 0) * 100) / 100, k = kinds[0], raw = (v) => (k === 'money' ? v.toFixed(2) : String(Math.round(v * 10) / 10)), f = (l, v, c = '') => [l, raw(v), write(v, k), c];
+    return { what, list: [f('Sum', sum, 'is-main'), f('Average', sum / nums.length), ['Count', String(nums.length), nums.length.toLocaleString('en-AU'), ''], f('Lowest', Math.min(...nums), 'is-low'), f('Highest', Math.max(...nums), 'is-high')] };
+  }
+  const buttons = (list) => list.map(([l, raw, text, c]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm ${c}" type="button" data-copy="${raw}" aria-label="${l} ${text}. Copy">${l} <b>${text}</b></button>`).join('');
+  function draw(quiet) {
+    $$('.on, .cur, .hot', sc).forEach((x) => { x.classList.remove('on', 'cur', 'hot'); x.removeAttribute('aria-selected'); });
+    const at = chosen(); at.forEach(([r, c]) => { const x = cell(r, c); x.classList.add('on'); x.setAttribute('aria-selected', 'true'); $(`#hd [data-c="${c}"]`).classList.add('hot'); });
+    const b = last(), cur = cell(b.r, b.c); cur.classList.add('cur'); sc.setAttribute('aria-activedescendant', cur.id);
+    const s = count(); $('#what').textContent = s.hint ? `${s.what}. ${s.hint}` : s.what; $('#sums').innerHTML = place === 'bottom' ? buttons(s.list) : ''; $('#float').innerHTML = buttons(s.list); put();
+    clearTimeout(live); if (!quiet) live = setTimeout(() => ui.say(`${s.what}. ${s.list.slice(0, 3).map(([l, , t]) => `${l} ${t}`).join(', ')}`), 500);
+  }
+  /* The handle sits on the lower right corner; the small bar stands under the selection, or above it when there is no room. */
+  function put() {
+    const b = box(last()), a = cell(b.r1, b.c1), z = cell(b.r2, b.c2), g = $('#grip'); g.style.left = `${Math.min(z.offsetLeft + z.offsetWidth, sc.scrollWidth - g.offsetWidth / 2)}px`; g.style.top = `${z.offsetTop + z.offsetHeight}px`;
+    const f = $('#float'), s = sc.getBoundingClientRect(), A = a.getBoundingClientRect(), Z = z.getBoundingClientRect(); f.hidden = place !== 'beside' || !f.children.length || drag || editing || Z.bottom < s.top + 36 || A.top > s.bottom; if (f.hidden) return;
+    const w = f.offsetWidth, h = f.offsetHeight; f.style.left = `${clamp(Z.right - w, 8, innerWidth - w - 8)}px`; const under = Z.bottom + 12; f.style.top = `${under + h < s.bottom ? under : A.top - h - 12 > s.top + 36 ? A.top - h - 12 : s.bottom - h - 12}px`;
+  }
+  sc.addEventListener('scroll', put); addEventListener('resize', put);
+  const show = (r, c) => { const x = cell(r, c), head = 40, left = innerWidth <= 640 ? 148 : 0; if (x.offsetTop - head < sc.scrollTop) sc.scrollTop = x.offsetTop - head; else if (x.offsetTop + x.offsetHeight > sc.scrollTop + sc.clientHeight) sc.scrollTop = x.offsetTop + x.offsetHeight - sc.clientHeight + 2; if (c && x.offsetLeft - left < sc.scrollLeft) sc.scrollLeft = x.offsetLeft - left; else if (x.offsetLeft + x.offsetWidth > sc.scrollLeft + sc.clientWidth) sc.scrollLeft = x.offsetLeft + x.offsetWidth - sc.clientWidth + 2; };
+  const spot = (e) => { const x = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[id^="c"]'); const m = x?.id.match(/^c(\d+)-(\d)$/); return m && { r: +m[1], c: +m[2] }; };
+
+  /* Mouse: drag, Shift and press, Ctrl or Cmd and press. Finger: tap, then pull the round handle; a swipe still scrolls. */
+  sc.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.id === 'ed') return; if (editing) stop(true);
+    const head = e.target.closest('#hd th'), more = e.ctrlKey || e.metaKey;
+    if (e.target.id === 'grip') { drag = { id: e.pointerId }; e.preventDefault(); return; }
+    if (head) { const c = +head.dataset.c, b = { r: 0, c, r2: G.length - 1, c2: c }; blocks = more ? [...blocks, b] : [b]; draw(); return; }
+    const p = spot(e); if (!p || e.pointerType !== 'mouse') return;
+    if (e.shiftKey) { last().r2 = p.r; last().c2 = p.c; } else { const b = { r: p.r, c: p.c, r2: p.r, c2: p.c }; blocks = more ? [...blocks, b] : [b]; }
+    drag = { id: e.pointerId }; draw(true);
+  });
+  sc.addEventListener('click', (e) => { if (e.pointerType === 'mouse' || e.target.closest('#hd, #ed, #grip')) return; const p = spot(e); if (p) { blocks = [{ r: p.r, c: p.c, r2: p.r, c2: p.c }]; draw(); } });
+  addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const s = sc.getBoundingClientRect(); if (e.clientY > s.bottom - 14) sc.scrollTop += 14; else if (e.clientY < s.top + 40) sc.scrollTop -= 14; const p = spot(e); if (p && (p.r !== last().r2 || p.c !== last().c2)) { last().r2 = p.r; last().c2 = p.c; draw(true); } });
+  const drop = () => { if (drag) { drag = null; draw(); } }; addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  sc.addEventListener('dblclick', (e) => { const p = spot(e); if (p) open(p.r, p.c); });
+
+  /* Changing a figure keeps the selection, and the sum follows. */
+  function open(r, c, text) {
+    if (!COLS[c].edit) { ui.say(`${COLS[c].name} cannot be changed here`); return; } const x = cell(r, c), i = document.createElement('input'); i.id = 'ed'; i.autocomplete = 'off'; i.inputMode = 'decimal'; i.setAttribute('aria-label', `${COLS[c].name}, ${G[r].name}`); i.value = text ?? (G[r][COLS[c].k] ?? ''); editing = { r, c }; x.append(i); i.focus(); if (text == null) i.select(); put(); i.onblur = () => editing && stop(true);
+  }
+  function stop(keep) {
+    const { r, c } = editing, i = $('#ed'), t = i.value.replace(/[$,\s]/g, ''), v = t === '' ? null : Number(t), ok = v == null ? COLS[c].k === 'stock' : v >= 0 && (COLS[c].kind === 'money' || Number.isInteger(v));
+    if (keep && !ok) { i.setAttribute('aria-invalid', 'true'); if (document.activeElement === i) { ui.toast(COLS[c].kind === 'money' ? 'Type a price like 19.50' : 'Type a whole number', { kind: 'bad', replace: true }); return false; } }
+    editing = null; if (keep && ok) G[r][COLS[c].k] = v; fill(r); draw(); return true;
+  }
+  const copyCells = () => blocks.map(box).map((b) => Array.from({ length: b.r2 - b.r1 + 1 }, (_, i) => Array.from({ length: b.c2 - b.c1 + 1 }, (__, j) => val(b.r1 + i, b.c1 + j) ?? '').join('\t')).join('\n')).join('\n');
+  async function copy(text, said) { try { await navigator.clipboard.writeText(text); ui.toast(said, { replace: true }); } catch { ui.toast('Copying is blocked here', { kind: 'warn', replace: true }); } }
+  sc.addEventListener('keydown', (e) => {
+    const b = last(), mod = e.ctrlKey || e.metaKey, go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (editing) { if (e.key === 'Enter') { e.preventDefault(); if (stop(true) !== false) sc.focus(); } if (e.key === 'Escape') { stop(false); sc.focus(); } return; }
+    if (go) { e.preventDefault(); const R = G.length - 1, C = COLS.length - 1, from = e.shiftKey ? [b.r2, b.c2] : [b.r, b.c], r = mod && go[0] ? (go[0] > 0 ? R : 0) : clamp(from[0] + go[0], 0, R), c = mod && go[1] ? (go[1] > 0 ? C : 0) : clamp(from[1] + go[1], 0, C); if (e.shiftKey) { b.r2 = r; b.c2 = c; } else blocks = [{ r, c, r2: r, c2: c }]; show(r, c); draw(); }
+    else if (e.key === ' ' && mod) { e.preventDefault(); blocks = [{ r: 0, c: b.c, r2: G.length - 1, c2: b.c }]; draw(); }
+    else if (ui.isKey(e, 'mod+a')) { e.preventDefault(); blocks = [{ r: 0, c: 0, r2: G.length - 1, c2: COLS.length - 1 }]; draw(); }
+    else if (ui.isKey(e, 'mod+c')) { e.preventDefault(); copy(copyCells(), `Copied ${n(chosen().length, 'cell')}`); }
+    else if (e.key === 'Escape') { blocks = [{ r: b.r, c: b.c, r2: b.r, c2: b.c }]; draw(); }
+    else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); open(b.r, b.c); }
+    else if (/^\d$/.test(e.key) && !mod) { e.preventDefault(); open(b.r, b.c, e.key); }
+  });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, `Copied ${b.dataset.copy}`); });
+  $('#place').addEventListener('ui:change', (e) => { place = e.detail.value; draw(true); });
+  const START = { beside: () => { place = 'beside'; $$('#place button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'beside')); }, 'separate-cells': () => { blocks = [0, 4, 6, 8].map((r) => ({ r, c: 5, r2: r, c2: 5 })); }, 'with-empty': () => { blocks = [{ r: 8, c: 4, r2: 12, c2: 4 }]; }, 'two-kinds': () => { blocks = [{ r: 2, c: 3, r2: 7, c2: 4 }]; }, 'one-cell': () => { blocks = [{ r: 3, c: 3, r2: 3, c2: 3 }]; } };
+  START[ui.state]?.(); show(last().r2, last().c2); draw(true); document.addEventListener('ui:state', () => requestAnimationFrame(put));
+}
+</script>
+</body>
+</html>

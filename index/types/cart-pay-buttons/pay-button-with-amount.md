@@ -83,5 +83,5 @@ Full width as the last thing on the page, or fixed at the bottom with the total 
 
 - [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
 - [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - Alternative to [Tip picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/tip-picker.md) in Gifts, tips and other basket choices: Press a percent and see at once what it comes to. No tip is one of the choices.

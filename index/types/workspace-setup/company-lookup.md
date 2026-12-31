@@ -84,6 +84,6 @@ The results fill the width under the field and long names wrap. The name never e
 
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
-- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, a list or a scan into filled fields, and check them.
 - [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
 - [Organisation details page](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.

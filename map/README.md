@@ -131,6 +131,8 @@ From round 3 on, every round uses the same four kinds of source, so that the rou
 - money sent by phone number, and getting it back after a scam
 - control rooms, case work, and the warehouse and factory floor
 
+**Round 7** (2026-12-31) looked only for new ways of common pieces, those rated 55 or more, in 57 sources: 664 look-ups gave 9 new pieces, none above 29, and 120 new ways. About 35 of the addresses behind the ways were opened a second time. It is not in the table, because it did not measure how complete the map is.
+
 ## Add a piece
 
 1. Search by name, by other names and by what it does: `node scripts/map.mjs seat map`. If the piece is there, add your name to `aka`, your address to `refs` or your way to `ways`.

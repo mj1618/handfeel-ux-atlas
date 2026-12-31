@@ -70,3 +70,4 @@ One column. Each heading stands 8 px above its text, the line between parts stay
 - [Grouped feature list](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
 - Alternative to [Short text with "read more"](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/text-with-read-more.md): The short version is complete on its own. One press opens the rest in place.
 - Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/two-column-text.md): The text runs in two columns side by side, like a page in a magazine.
+- Alternative to [Grouped list of benefits](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/grouped-benefits-list.md) in Careers sections: Every benefit under Time off, Money, Family, Health and How we work, with its conditions.

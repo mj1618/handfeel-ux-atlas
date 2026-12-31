@@ -3,7 +3,7 @@
 
 One box split into day, month, year, hour and minute; type or step each part.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Correcting an exact moment: timesheets, log entries, publishing times.
@@ -85,6 +85,7 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 - [Day, month and year fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Backdated entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/backdate-an-entry.md): Log something as Now or Earlier. A late entry shows when it happened and when it was written down.
 
 ## Tested by agents, not by people
 

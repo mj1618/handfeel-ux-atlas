@@ -77,3 +77,5 @@ Prefer the same tab: a second tab hides the first and people lose the way back. 
 
 - [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
 - [Link preview hover card](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- Alternative to [Leaving site dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/leaving-site-dialog.md) in Open in app and leaving pages: A small window names the other site before the link opens.
+- Alternative to [External link warning page](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/link-warning-page.md) in Open in app and leaving pages: A page shows where a link really leads before you follow it.

@@ -3,7 +3,7 @@
 
 Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments

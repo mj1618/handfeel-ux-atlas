@@ -4,20 +4,20 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Dashboards `dashboards` | page | 86 | reviewed | `dashboards` | 8 of 9 | Several figures and charts on one page for one purpose |
+| Dashboards `dashboards` | page | 86 | reviewed | `dashboards` | 8 of 10 | Several figures and charts on one page for one purpose |
 | App home pages `app-home-pages` | page | 82 | reviewed | `app-home-pages` | 8 of 11 | The first page after sign-in: carry on, or see what is new |
 | Bar chart `bar-chart` | component | 82 | reviewed | `bar-share-charts` | 2 of 5 | Compare amounts between things by length of bar |
-| Line chart `line-chart` | component | 81 | reviewed | `trend-charts` | 3 of 6 | See how one or more figures change over time |
+| Line chart `line-chart` | component | 81 | reviewed | `trend-charts` | 3 of 8 | See how one or more figures change over time |
 | Dashboard time range picker `dashboard-time-range-picker` | component | 78 | reviewed | `date-ranges` | 1 of 7 | Set one period for every chart on the page |
-| Chart tooltip `chart-tooltip` | component | 76 | built | `chart-legends-tooltips` | 3 of 5 | Exact values at the point under the pointer or finger |
-| Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 7 | One set of choices that narrows every chart on the page |
+| Chart tooltip `chart-tooltip` | component | 76 | built | `chart-legends-tooltips` | 3 of 7 | Exact values at the point under the pointer or finger |
+| Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 8 | One set of choices that narrows every chart on the page |
 | Chart legend `chart-legend` | component | 75 | built | `chart-legends-tooltips` | 3 of 4 | Says which colour is which series, and hides or shows them |
 | Chart card `chart-card` | component | 72 | built | `chart-cards` | 4 of 4 | Frame for one chart: finding as title, figure, period and menu |
 | Sparkline `sparkline` | element | 68 | reviewed | `stat-tiles` | 0 of 5 | A tiny chart beside a figure or in a table cell, to show its course |
 | Period comparison chart `period-comparison-chart` | component | 66 | reviewed | `trend-charts` | 1 of 3 | This period drawn against the last one or the same time last year |
 | Pie and donut chart `pie-and-donut-chart` | component | 66 | built | `bar-share-charts` | 3 of 4 | Shares of one whole as slices |
 | Report page `report-page` | page | 66 | built | `analytics-report-pages` | 1 of 5 | One report: settings on top, answer, chart, rows and totals |
-| Attention cards and insights `attention-cards-and-insights` | section | 64 | reviewed | `attention-insights` | 7 of 7 | Tell people what to do next, and why, from their own data |
+| Attention cards and insights `attention-cards-and-insights` | section | 64 | reviewed | `attention-insights` | 7 of 8 | Tell people what to do next, and why, from their own data |
 | Stacked bar chart `stacked-bar-chart` | component | 64 | reviewed | `bar-share-charts` | 1 of 3 | Totals and what each is made of, side by side |
 | Bar list `bar-list` | component | 63 | reviewed | `bar-share-charts` | 1 of 3 | Ranked rows with the bar behind or under each name |
 | Single bar in parts `single-bar-in-parts` | component | 62 | reviewed | `bar-share-charts` `meters-gauges` | 2 of 3 | One bar split into shares, such as what fills your storage |
@@ -31,7 +31,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Dashboard visual designs `dashboard-visual-designs` | page | 58 | built | `dashboard-designs` | 6 of 6 | Whole looks for a dashboard, to choose a style from |
 | Goal line on a chart `goal-line-on-a-chart` | element | 58 | built | `chart-legends-tooltips` | 2 of 4 | A line for target, limit or average to read the data against |
 | Period comparison picker `period-comparison-picker` | component | 58 | reviewed | `date-ranges` | 0 of 3 | Choose what the figures are compared with: last period, last year, other dates |
-| Report builders `report-builders` | screen | 58 | reviewed | `report-builders` | 5 of 5 | Make your own report from fields, filters and a chart |
+| Report builders `report-builders` | screen | 58 | reviewed | `report-builders` | 5 of 6 | Make your own report from fields, filters and a chart |
 | Chart empty state `chart-empty-state` | element | 56 | built | `chart-cards` | 4 of 4 | Says why there is nothing to draw and what to do |
 | Combo chart `combo-chart` | component | 56 | built | `trend-charts` | 1 of 3 | Bars and a line on one plot, such as sales and margin |
 | Funnel chart `funnel-chart` | component | 56 | built | `funnel-retention-charts` | 5 of 6 | How many are left after each step, and where they leave |
@@ -39,7 +39,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Stacked area chart `stacked-area-chart` | component | 56 | reviewed | `trend-charts` | 1 of 2 | How parts and their total change over time |
 | Annotated chart `annotated-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
 | Dashboard widget `dashboard-widget` | component | 55 | built | `dashboards` `chart-cards` | 1 of 5 | One block on a dashboard with title, menu and its own states |
-| Drill-down chart `drill-down-chart` | component | 55 | built | `bar-share-charts` | 1 of 4 | Press a part to see what is inside it |
+| Drill-down chart `drill-down-chart` | component | 55 | built | `bar-share-charts` | 1 of 6 | Press a part to see what is inside it |
 | Forecast chart `forecast-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | What happened, then the likely range ahead |
 | Form responses `form-responses` | screen | 55 | built | `form-responses` | 6 of 6 | Reads and exports what people sent |
 | Scheduled report `scheduled-report` | flow | 55 | reviewed | `report-builders` | 1 of 3 | Send figures by email on set days |

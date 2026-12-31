@@ -3,7 +3,7 @@
 
 A picture tile for each subcategory, View all beside the title, and a few products below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Categories with four to twelve kinds that people can name: bedding, shoes, kitchen.
@@ -79,4 +79,5 @@ Two tiles across, pictures a little lower, so that six kinds fit on the first sc
 - [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/shelves-per-subcategory.md): One row of products for each subcategory, each with See all, and a bar that jumps to a row.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
 - Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/category-menu-panel.md): One button opens all departments at the left and everything in them at the right.
+- Alternative to [All collections page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/all-collections.md): Every category of the shop on one page, as pictures, in groups or from A to Z.
 - Alternative to [Category page with a buying guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.

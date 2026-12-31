@@ -83,6 +83,7 @@ The main place for it. Offer in two short lines left, button and cross right, wi
 - [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md): See where you are and get to the main pages, search and your account.
 - [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
+- Alternative to [Sticky advert at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots/sticky-advert-at-the-edge.md) in Advert slots and sponsored items: A slim advert stays at the bottom of the window until you close it.
 
 ## Tested by agents, not by people
 

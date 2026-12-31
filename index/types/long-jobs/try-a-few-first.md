@@ -89,7 +89,7 @@ The list alone, with the two buttons at the bottom edge. Pressing a row opens th
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - Alternative to [Automation test run](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 - Alternative to [Approve and send](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
 - Alternative to [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.

@@ -3,7 +3,7 @@
 
 Pick a company from the public register; its number and address fill in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: New business customers, suppliers and company sign-ups where legal details matter
@@ -96,7 +96,6 @@ The search opens as a full screen: back arrow, text box, both groups, then “En
 - phone: Full-screen search with both groups, then the card in the page. Built into this option.
 - tablet: Same as desktop. At a front desk, photographing a business card can type the name for you; the choice stays with the person.
 - voice: “Greenleaf Catering in Perth, or Greenleaf Catering Services in Melbourne?” Then read back the last three digits of the number.
-- Equivalent to [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN and expiry date fields: Type a company number and the register shows whose it is and fills the name.
 
 ## Also consider
 
@@ -105,6 +104,7 @@ The search opens as a full screen: back arrow, text box, both groups, then “En
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - Alternative to [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
+- Alternative to [Autocomplete that accepts own words](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/job-school-or-employer.md): Suggestions as you type, but what you wrote counts too: for a job title, employer or school.
 - Alternative to [Picture found from email or website](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/picture-from-email-or-website.md) in Profile picture and photo fields: Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
 
 ## Tested by agents, not by people

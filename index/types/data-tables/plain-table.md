@@ -3,7 +3,7 @@
 
 A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about 20 rows that are only read: prices, sizes, opening hours, delivery times, a short list in a report, email or help page
@@ -78,3 +78,4 @@ With more than three columns each row becomes a short block: name and price on t
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Table with a caption and notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-with-caption.md): A title above says what the table shows, and a note below gives units and source.

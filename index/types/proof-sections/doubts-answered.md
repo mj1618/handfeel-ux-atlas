@@ -3,7 +3,7 @@
 
 The five worries people have, each with a short answer and its proof in the same row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work

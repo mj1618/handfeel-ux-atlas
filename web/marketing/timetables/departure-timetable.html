@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus 14 timetable</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .opts { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-6); } .opts .ui-field { min-width: 0; }
+  .next { margin-bottom: var(--sp-6); } .next p { color: var(--text-muted); } .next ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-8); } .next li { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .next span { display: block; } .next li b { font-family: var(--font-display); font-size: 24px; line-height: 32px; color: var(--text); font-variant-numeric: tabular-nums; } .next li:first-child b { font-size: 44px; line-height: 52px; letter-spacing: -.02em; } .next li:first-child { color: var(--text); }
+  .wrap { overflow-x: auto; border-block: 1px solid var(--line); overscroll-behavior-x: contain; } .tt { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; } .tt th, .tt td { padding: 9px 12px; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); } .tt tr:last-child > * { border-bottom: 0; } .tt th { position: sticky; left: 0; z-index: 1; min-width: 220px; text-align: left; background: var(--surface); border-right: 1px solid var(--line); padding-left: 0; } .tt .mine > * { font-weight: var(--fw-strong); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .tt .mine > th { padding-left: 10px; } .tt td.n { box-shadow: inset 1px 0 var(--accent), inset -1px 0 var(--accent); } .tt td.gone { color: var(--text-muted); }
+  .hours { display: none; } .hours div { display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid var(--line); } .hours dt { color: var(--text-muted); } .hours dd { display: flex; flex-wrap: wrap; gap: 0 20px; font-variant-numeric: tabular-nums; } .hours .n { font-weight: var(--fw-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); } .hours .gone { color: var(--text-muted); }
+  .sw { display: none; } @media (max-width: 760px) { .opts > * { width: 100%; } .opts .ui-segment { width: 100%; } .opts .ui-segment button { flex: 1; min-width: 0; } .sw { display: flex; width: 100%; margin-bottom: 8px; } .sw button { flex: 1; } .by-stop .hours { display: block; } .by-stop .wrap { display: none; } .tt th { min-width: 0; width: 128px; white-space: normal; } .tt th, .tt td { padding: 9px 8px; } .next li:first-child { width: 100%; } .next ol { gap: 0 var(--sp-5); } .next li b { font-size: 20px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<section class="sect by-stop" id="s" aria-labelledby="h">
+  <div class="top"><div><h2 id="h"></h2><p id="note"></p></div><button class="ui-btn noprint" id="turn"><i data-ui-icon="refresh"></i>Other direction</button></div>
+  <div class="opts noprint"><div class="ui-field"><label class="ui-label" for="stop">Your stop</label><span class="ui-select"><select id="stop"></select></span></div>
+    <span class="ui-segment" role="group" aria-label="Day" id="kind"><button data-value="week" aria-pressed="false">Mon to Fri</button><button data-value="sat" aria-pressed="false">Saturday</button><button data-value="sun" aria-pressed="true">Sun, holiday</button></span></div>
+  <div class="next" aria-live="polite" id="next"></div>
+  <span class="ui-segment sw" role="group" aria-label="Show" id="show"><button data-value="stop" aria-pressed="true">My stop</button><button data-value="all" aria-pressed="false">All stops</button></span>
+  <dl class="hours" id="hours"></dl>
+  <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="All departures, scrolls sideways"><table class="tt" id="tt"></table></div>
+  <p class="foot">Every bus has a ramp. The last bus of the evening waits for the 10:52 pm train.</p>
+</section>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+const STOPS = [['Northside Station', 0], ['Market Square', 4], ['Northside Community Centre', 9], ['Hospital, main entrance', 15], ['Riverside School', 21], ['Riverside', 27]], NAMEK = { week: 'Monday to Friday', sat: 'Saturday', sun: 'Sunday and public holidays' };
+const run = { week: [[330, 1380, 15]], sat: [[390, 1380, 20]], sun: [[482, 1382, 30]] };
+let back = false, kind = 'sun', stop = 2, today = 'sun';
+const list = () => { const s = STOPS.map(([n, m]) => [n, back ? 27 - m : m]); return back ? s.reverse() : s; }, trips = (k = kind) => { const [[a, b, e]] = run[k], o = []; for (let t = a + (back ? 12 : 0); t <= b; t += e) o.push(t); return o; };
+function draw(scroll = true) {
+  const st = list(), off = st[stop][1], live = kind === today, T = trips(), i = live ? T.findIndex((t) => t + off >= NOW) : -1, last = stop === st.length - 1;
+  $('#h').textContent = `Bus 14 to ${st.at(-1)[0]}`; $('#note').textContent = live ? 'Today is a public holiday, so the Sunday times apply.' : `${NAMEK[kind]}. These are not today’s times.`;
+  $('#stop').innerHTML = st.map(([n], k) => `<option value="${k}" ${k === stop ? 'selected' : ''}>${n}</option>`).join('');
+  const verb = last ? 'arrives' : 'leaves'; $('#next').innerHTML = !live ? `<p>From ${st[stop][0]}</p><ol><li><span>First</span><b style="font-size:24px;line-height:32px">${time(T[0] + off)}</b></li><li><span>Last</span><b>${time(T.at(-1) + off)}</b></li><li><span>Every</span><b>${run[kind][0][2]} min</b></li></ol>` : i < 0 ? `<p>No more buses today from ${st[stop][0]}</p><ol><li><span>First one tomorrow, Tuesday</span><b>${time(trips('week')[0] + off)}</b></li></ol>` : `<p>Next bus ${verb} ${st[stop][0]}</p><ol><li><b>${time(T[i] + off)}</b>&ensp;in ${T[i] + off - NOW} min</li>${T.slice(i + 1, i + 4).map((t) => `<li><b>${time(t + off)}</b></li>`).join('')}</ol>`;
+  const cls = (t, k) => (live ? (k === i ? 'n' : (i < 0 || k < i) ? 'gone' : '') : '');
+  $('#tt').innerHTML = `<caption class="ui-sr">Bus 14, ${NAMEK[kind]}. One column for each bus.</caption><tbody>${st.map(([n, m], r) => `<tr class="${r === stop ? 'mine' : ''}"><th scope="row">${n}</th>${T.map((t, k) => `<td class="${cls(t, k)}">${time(t + m)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  const by = new Map(); T.forEach((t, k) => { const m = t + off, h = Math.floor(m / 60); by.set(h, [...(by.get(h) || []), `<span class="${cls(t, k)}">${time(m, false)}</span>`]); });
+  $('#hours').innerHTML = [...by].map(([h, x]) => `<div><dt>${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}</dt><dd>${x.join('')}</dd></div>`).join('');
+  if (scroll) toNext();
+}
+const toNext = () => { const c = $('#tt td.n'), w = $('#wrap'); w.scrollLeft = c ? c.offsetLeft - $('#tt th').offsetWidth - 8 : 0; };
+$('#stop').onchange = (e) => { stop = +e.target.value; draw(false); };
+$('#turn').onclick = () => { back = !back; stop = STOPS.length - 1 - stop; draw(); };
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#kind')) { kind = e.detail.value; draw(); } if (e.target.closest('#show')) { $('#s').classList.toggle('by-stop', e.detail.value === 'stop'); toNext(); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'last-bus-gone') NOW = mins('23:45'); if (ui.state === 'weekday') { kind = 'week'; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'week')); } if (ui.state === 'all-stops') { $('#s').classList.remove('by-stop'); $$('#show button').forEach((b, k) => b.setAttribute('aria-pressed', k === 1)); stop = 0; } draw(); });
+</script>
+</body>
+</html>

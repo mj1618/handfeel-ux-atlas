@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three or four font styles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  @media (min-width: 761px) { .duo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .set { margin: 0; padding: 0; border: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-medium); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { position: relative; display: grid; gap: 2px; min-width: 0; padding: 18px 16px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+  .card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .card b { font-size: 52px; line-height: 64px; font-weight: 400; } .card span { font-weight: var(--fw-medium); } .card small { font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+  .card .ui-icon { position: absolute; top: 12px; right: 12px; color: var(--accent); visibility: hidden; }
+  .card:hover { background: var(--wash-1); } .card:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .card:has(:checked) .ui-icon { visibility: visible; }
+  .card:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .set[disabled] .card { cursor: not-allowed; background: none; } .set[disabled] .card:not(:has(:checked)) :is(b, span) { color: var(--text-muted); }
+  .why { margin: 12px 0 0; }
+  @media (max-width: 760px) { .card { padding: 12px 14px; } .card b { font-size: 40px; line-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="duo">
+  <fieldset class="set" id="set" aria-describedby="why"><legend>Font style</legend><div class="cards" id="cards"></div><p class="why ui-small ui-muted" id="why" hidden></p></fieldset>
+  <article class="doc" id="doc" aria-label="Your document"><h3>Spring price list</h3><p>Prices are valid from 2 March to 31 May 2027. Orders over $500 are delivered free.</p><dl><dt>Office chair</dt><dd>$249.00</dd><dt>Standing desk, 140 cm</dt><dd>$685.00</dd><dt>Desk lamp</dt><dd>$59.90</dd></dl></article>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  const STYLES = [['Plain', font('Helvetica Neue', 'Segoe UI', 'Arial', 'sans')], ['Classic', font('Georgia', 'serif')], ['Friendly', font('Avenir Next', 'Century Gothic', 'Trebuchet MS', 'sans')], ['Typewriter', font('Courier New', 'mono')]];
+  const own = ['Company font', font('Futura', 'Tw Cen MT', 'Palatino', 'Palatino Linotype', 'slab', 'serif')];
+  const use = (f) => { $('#doc').style.fontFamily = f.css; };
+  const draw = (all, on) => {
+    $('#cards').innerHTML = all.map(([n, f], i) => `<label class="card"><input type="radio" name="style" value="${i}" ${i === on ? 'checked' : ''} aria-label="${n}, ${ui.escape(f.name)}"><b aria-hidden="true" style="font-family:${ui.escape(f.css)}">Ag</b><span>${n}</span><small>${ui.escape(f.name)}</small>${ui.icon('check')}</label>`).join('');
+    $('#cards').onchange = (e) => { use(all[e.target.value][1]); ui.say(all[e.target.value][0] + ' font style'); }; use(all[on][1]);
+  };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state, company = s === 'company-font' || s === 'locked';
+    draw(company ? [own, ...STYLES] : STYLES, s === 'locked' || s === 'company-font' ? 0 : 1);
+    $('#set').disabled = s === 'locked'; $('#why').hidden = s !== 'locked'; $('#why').textContent = 'Only admins can change the font of company documents. Ask Priya Nair.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,9 @@
 - Options that look alike confuse a fresh agent. A search for such pairs found 88. After a wave, look for new ones and add a line on when to take which.
 - Test the way in from time to time: give a fresh agent only the address of the repo or the site and one UI task.
 
+- A builder cleaned up with a broad `pkill` and stopped a server that was not its own (2026-12-31). The build workflow now says: stop only what you started, by its number.
+- Before a wave, compare the new briefs with the ids and names of all existing options, not only of the same type. `shop-home-pages/marketplace-home` was planned although `selling-forms/marketplace-home` was there.
+
 **Publishing**
 - Build the index from exactly what is committed. Pages of an unfinished type in `index/` make GitHub report "stale".
 - Every push used to cancel the check that was running, so none ever finished. That is why only pull requests cancel now.

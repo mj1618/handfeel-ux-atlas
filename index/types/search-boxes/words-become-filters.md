@@ -3,7 +3,7 @@
 
 Type status:unpaid and it turns into a filter chip inside the search field.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who search the same records all day
@@ -93,7 +93,7 @@ The same field, one to three lines high. Suggestions are 44 px rows as wide as t
 - [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - Alternative to [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
 - Alternative to [Scoped search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/choose-where-to-look.md): Choose where to look, such as Orders or Items, right in the search field.
-- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md): A form with one field per fact: words, number, customer, date, amount.
+- Alternative to [Search with example searches](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/example-searches.md): Example searches in the empty field and as buttons under it; they turn into ways to narrow the search.
 
 ## Tested by agents, not by people
 

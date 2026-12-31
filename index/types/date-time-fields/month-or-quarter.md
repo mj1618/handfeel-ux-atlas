@@ -3,7 +3,7 @@
 
 Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, statements, budgets, tax returns and pay runs that cover a whole month, quarter or year.

@@ -3,7 +3,7 @@
 
 Four large figures in a row; press "How we count" to see what each one is based on.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else

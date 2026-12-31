@@ -3,8 +3,8 @@
 
 Change or add many values right in the table, and know that they are saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: editable-grids/quick-add-row.
-9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table, paste by SKU, match on paste, bulk price update, add row, new row, insert row, inline add, quick add.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: editable-grids/quick-add-row, editable-grids/sum-of-selected-cells.
+10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: inline editing table, editable data grid, data grid, spreadsheet, table editor, bulk editor, edit in place table, editable table, paste by SKU, match on paste, bulk price update, add row, new row, insert row, inline add, quick add, sum of selected, selection sum, status bar totals, quick calculations, range selection, cell range selection, autosum.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one value per row has to be typed for a whole list: a count, a price, a mark, hours: **Always-open input column** (`one-column-open`). The fields are already open, so it is type, Enter, type, Enter. It also shows what is still missing.
 - If people would otherwise export to a spreadsheet, or paste blocks in the same order as the table: **Spreadsheet grid** (`like-a-spreadsheet`). Ranges, paste and fill are why they leave. Anything less sends them back to the export button.
 - If values in a row must be right together, such as price, sale price and cost: **Row edit mode** (`one-row-at-a-time`). The row is checked and saved as one, so it is never half right.
+- If people keep asking “how much is that together?” about a few cells, and reach for a calculator: **Sum of selected cells** (`sum-of-selected-cells`). They drag over the figures and read the sum, without a formula. Works in tables that cannot be edited too.
 - If a wrong figure is expensive, or all changes must go live at the same moment: **Batch edits with review** (`change-now-apply-later`). Nothing is live until somebody has seen old and new next to each other.
 - If new values arrive as a list with codes or names, in another order than the table: **Paste and match by SKU or name** (`paste-and-match`). Each value finds its own row: ten prices took three presses, against 22 or more by hand. Add it to any grid that people paste into.
 - If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. Four equal prices took three presses, against five one by one, and it can be ignored.
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Always-open input column | One value in every row | Leaving the field | Odd ones questioned, bad ones refused | Nothing: open fields | Best: big field, Next. No Undo button | Low |
 | Spreadsheet grid | Blocks, pasting, filling | Every action, at once | Red cells, undo and redo | Spreadsheet habits needed | Weak: small jobs only | Very high: consider a library |
 | Row edit mode | Several values in one row | Save on the row | The row is checked together | Nothing: Edit, Save | Good: row becomes a form | Low |
+| Sum of selected cells | Adding up a few figures | Leaving the cell | Nothing changes by selecting | A little: drag, Shift | Works: tap, pull the handle | Medium: selection, keys, scrolling |
 | Batch edits with review | Many changes, one decision | Apply, after a review | Odd ones first in a review | A little: nothing is live yet | Good: review fills the screen | High: drafts, conflicts, dates |
 | Paste and match by SKU or name | A list from somebody else | One press, after looking | Only exact matches; doubts are asked | Nothing: paste as usual | Good: paste box, then cards | High: matching, doubts, columns |
 | Apply edit to similar rows | Same change, many variants | Cell at once, others on a press | Shown first, Undo step by step | Nothing: it offers itself | Good: bar at the bottom | Medium: rules for similar |
@@ -60,22 +62,27 @@ Select blocks of cells, copy, paste and drag to fill, with sums at the bottom. B
 Press Edit and the whole row turns into fields, with Save and Cancel. Best for: Short records whose values must fit together, and admin tables edited now and then. Avoid when: One column changes in many rows, or a record has more than about eight fields: then open a page or a drawer. In the test: Clear and safe for one record, slow as soon as there is a list to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-row-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/one-row-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/one-row-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/one-row-at-a-time.html)
 
-### 6. Batch edits with review (`change-now-apply-later`)
+### 6. Sum of selected cells (`sum-of-selected-cells`)
+
+Drag over some figures and read their sum, average and count. Press one to copy it. Best for: Any table with money, hours or stock where people check a few figures against a bill, a budget or a message. Avoid when: The question is always the same. Then a totals row or a group total answers it without selecting.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/sum-of-selected-cells.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/sum-of-selected-cells.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/sum-of-selected-cells-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/sum-of-selected-cells.html)
+
+### 7. Batch edits with review (`change-now-apply-later`)
 
 Changes are collected and marked, reviewed as old and new, then applied together. Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together. Avoid when: Small daily corrections, or values others need to see at once. In the test: Calm for a big price change, because old and new stand together before anything is live.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/change-now-apply-later.html)
 
-### 7. Paste and match by SKU or name (`paste-and-match`)
+### 8. Paste and match by SKU or name (`paste-and-match`)
 
 New idea, not seen in a product yet. Paste codes and new values in any order, and each value finds its own row. Best for: Price lists, stock counts and rates that arrive as a spreadsheet or email with codes, about 5 to 500 rows at a time. Avoid when: The records have no code and no unique name, the list creates new records, or it has thousands of rows (use a file import). In the test: An ordinary table until you paste a list. Then it sorts the list out and shows old and new before it writes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/paste-and-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/paste-and-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/paste-and-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/paste-and-match.html)
 
-### 8. Apply edit to similar rows (`same-for-similar-rows`)
+### 9. Apply edit to similar rows (`same-for-similar-rows`)
 
 Change one price and the table offers the same change for similar rows. Best for: Variants, categories and repeated entries, where one change is rarely alone. Avoid when: Rows have little in common, or a wrong extra change would go unnoticed. In the test: Inline editing that thinks along: it saves your edit, then offers the obvious rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/same-for-similar-rows.html)
 
-### 9. Fill from examples (`show-it-how`)
+### 10. Fill from examples (`show-it-how`)
 
 Type two values by hand and the rest of the column is suggested in grey. Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses. Avoid when: A fixed rule exists already (use a formula or a default), or the text needs judgement. In the test: Feels like a shortcut that explains itself, as long as the words are already in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/show-it-how.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/previews/show-it-how-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/editable-grids/show-it-how.html)

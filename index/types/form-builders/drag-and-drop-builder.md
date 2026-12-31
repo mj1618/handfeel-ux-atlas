@@ -3,7 +3,7 @@
 
 Drag questions from the left onto the real form, and set the chosen one at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms with 15 or more questions, rules, or two columns, made by people who build them often.

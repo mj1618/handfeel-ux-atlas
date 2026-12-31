@@ -3,7 +3,7 @@
 
 What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions.

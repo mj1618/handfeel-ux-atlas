@@ -3,7 +3,7 @@
 
 Paste your questions, or describe the form, and check the form it makes beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving from paper, email or an old tool, and getting past the empty page.
@@ -89,3 +89,4 @@ Text and form take turns behind two buttons; the second one shows the number of 
 - [Document-style form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
 - Alternative to [Inline question cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
 - Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
+- Alternative to [Form from a schema (JSON form)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/form-from-a-schema.md): A description of the data draws the form: one field per property, code and form side by side.

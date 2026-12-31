@@ -3,8 +3,8 @@
 
 See what is kept about me, change what it is used for, and get a copy or have it deleted.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: privacy-choices/what-leaves-your-device.
+9 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: privacy settings, privacy center, privacy dashboard, data and privacy page, your data, cookie settings page, consent management, preference center, GDPR page, CCPA, do not sell or share, right to be forgotten, right of access, data portability, DSAR, subject access request, withdraw consent, data disclosure table, app privacy label, privacy nutrition label, data safety section, what we send, on-device data, stays on your device, data flow.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have accounts, and you want requests for a copy to answer themselves: **Download your data** (`download-your-data`). The person chooses, waits and downloads. Nobody in your team collects files by hand.
 - If people ask what you know, or your product draws conclusions about them: **Personal data overview** (`personal-data-overview`). Each fact stands in a row with its reason, and can be corrected or deleted there.
 - If you record searches, views, plays or places over time: **Activity history with delete** (`activity-history`). People want to take out one embarrassing entry or one day, not everything.
+- If your app keeps some data on the device and sends other data out, and people ask which is which: **What leaves your device** (`what-leaves-your-device`). One row for each kind of data says stays here, or goes to whom and when. Not a page of policy.
 - If data piles up for years, and people would rather decide once: **Auto-delete settings** (`auto-delete`). One choice keeps cleaning up, and shows first what goes today.
 - If staff, partners or apps open sensitive records: health, money, school, children: **Who viewed my record** (`access-log`). It answers the one question that settings cannot: has somebody looked who should not have?
 - If the settings exist but nobody opens them: **Privacy checkup** (`privacy-checkup`). Five plain questions, one at a time, and it points at access nobody uses any more.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Download your data | Can I have a copy? | Customers with an account | Once a year or less | One kind of data | Good to ask, awkward to open | Medium: files made in background |
 | Personal data overview | What do you know about me? | Customers with an account | When in doubt | One fact | Good, but long | High: every system must answer |
 | Activity history with delete | What did you record? | Customers with an account | Now and then | One entry | Very good | Medium: list, search, real deletion |
+| What leaves your device | What do you send, and where? | Everybody, before they trust an app | Once, then in doubt | One kind of data | Very good | Low, but must stay true |
 | Auto-delete settings | How long do you keep it? | Customers, or an administrator | Once | One kind of data | Good | Medium: nightly job, exact counts |
 | Privacy checkup | Is all of this still right? | Everybody with an account | Once a year | One setting per question | Made for it | Low, if the settings exist |
 | Who viewed my record | Who looked at my record? | Patients, clients, parents | After a worry | One person or app | Good | High: log every opening |
@@ -53,22 +55,27 @@ Every fact kept about you in a row: why, who sees it, and Correct or Delete. Bes
 What was recorded, day by day. Delete one entry, a day or a period, or pause it. Best for: Search, video, music, shopping, maps, assistants: products that remember what people do and use it for suggestions. Avoid when: The record must stay as it is, such as an audit log or a patient file. In the test: Like tidying a drawer: you see each thing, press the cross and it is gone, with one way back if the finger slipped.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/activity-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/activity-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/activity-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/activity-history.html)
 
-### 5. Auto-delete settings (`auto-delete`)
+### 5. What leaves your device (`what-leaves-your-device`)
+
+Each kind of data has a row: it stays on this device, or it goes to someone, and when. Best for: Phone and desktop apps, health, notes, voice, AI and children’s products: wherever people fear that something is sent. Avoid when: A website where everything is on the server anyway. Show what is kept there instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/what-leaves-your-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/what-leaves-your-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/what-leaves-your-device.html)
+
+### 6. Auto-delete settings (`auto-delete`)
 
 Choose how long data is kept, and see at once how much of today’s data goes. Best for: Data that piles up: activity, messages, recordings, logs. Also for administrators who set how long a whole team’s data is kept. Avoid when: There is little old data, or the law sets every period. Then write the periods into the policy. In the test: You see the past shrink as you choose, and the number on the button leaves no doubt. One night to change your mind takes the fear away.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/auto-delete.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/auto-delete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/auto-delete-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/auto-delete.html)
 
-### 6. Privacy checkup (`privacy-checkup`)
+### 7. Privacy checkup (`privacy-checkup`)
 
 One question per screen about your settings. Keep each answer or change it. Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers. Avoid when: There are only one or two choices, or somebody wants one certain setting. A settings page is quicker. In the test: Somebody walks you through it. Each question is small and the button says whether you keep or change, so you simply go on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/privacy-checkup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/privacy-checkup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/privacy-checkup.html)
 
-### 7. Who viewed my record (`access-log`)
+### 8. Who viewed my record (`access-log`)
 
 A list of people and apps that opened your record, when and why. Ask, or stop them. Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should. Avoid when: Only software reads the data, or names would put staff at risk. Then show roles, or answer on request. In the test: Calm until one row has no reason. Then the question is already written, and it goes to somebody other than the person you ask about.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/access-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/access-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/access-log.html)
 
-### 8. Data request desk (`data-request-desk`)
+### 9. Data request desk (`data-request-desk`)
 
 Staff side: requests sorted by legal date, each with identity check, search and reply. Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper. Avoid when: There is one system and one request a year. A checklist and a calendar entry do it. In the test: A checklist that knows the date. The next button is the only one that is lit, and it will not send while somebody else’s name is still in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/data-request-desk.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/previews/data-request-desk-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/settings/privacy-choices/data-request-desk.html)

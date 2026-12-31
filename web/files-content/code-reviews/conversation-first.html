@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull request conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the head of the request, the lines of code, the talk on a line */
+  body { background: var(--surface); }
+  .prhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .prhead h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .prhead h1 span { color: var(--text-muted); font-weight: 400; } .prhead p { margin: 0; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .prhead__end { grid-row: span 2; display: flex; gap: 8px; }
+  .diff { width: 100%; border-collapse: collapse; table-layout: fixed; font: 13px/20px var(--font-mono); tab-size: 2; outline: 0; } .diff td { padding: 0; vertical-align: top; }
+  .diff .no { width: 44px; padding: 1px 8px 1px 0; text-align: right; color: var(--text-muted); user-select: none; font-size: 12px; } .diff .code { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; } .diff .code::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .diff .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .diff .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .diff .void { background: var(--bg); } .diff .code.add::before { color: var(--good); } .diff .code.del::before { color: var(--bad); }
+  .diff .kw { color: color-mix(in oklab, var(--info) 78%, var(--text)); } .diff .st { color: color-mix(in oklab, var(--accent-2) 55%, var(--text)); } .diff .cm { color: var(--text-muted); }
+  .diff tr[data-l] { cursor: pointer; } .diff tr.is-cur > .code { box-shadow: inset 0 0 0 1px var(--line-press); } .diff:focus-visible tr.is-cur > .code { box-shadow: inset 0 0 0 2px var(--accent); } .diff tr.is-lit > .no { color: var(--text); } .diff tr.is-lit > td { background: color-mix(in oklab, var(--warn) 20%, transparent); }
+  .say { position: absolute; left: 1px; top: 0; z-index: 1; width: 22px; height: 22px; display: none; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); cursor: pointer; } tr:is(:hover, .is-cur) > td > .say { display: grid; } .diff:has(tr:hover) tr.is-cur:not(:hover) > td > .say { display: none; }
+  .fold td { background: var(--bg); padding: 0; } .fold button { width: 100%; min-height: 28px; padding: 0 12px 0 52px; border: 0; background: none; color: var(--text-muted); font: var(--fs-13)/20px var(--font-ui); text-align: left; cursor: pointer; } .fold button:hover { color: var(--text); background: var(--wash-1); }
+  .talk > td { font: var(--fs-14)/20px var(--font-ui); white-space: normal; padding: 8px 12px 12px 52px; background: var(--surface); border-block: 1px solid var(--line); cursor: default; }
+  .thread { display: grid; gap: 12px; max-width: 640px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .thread + .thread { margin-top: 8px; } .thread.is-done { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; color: var(--text-muted); } .thread.is-done > span { flex: 1; min-width: 0; }
+  .thread__end, .write__end { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .write { display: grid; gap: 8px; } .write textarea { min-height: 72px; } .write textarea.ui-mono { min-height: 40px; font-size: 13px; }
+  .sug { margin: 8px 0 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font: 13px/20px var(--font-mono); } .sug div { padding: 2px 10px; white-space: pre-wrap; overflow-wrap: anywhere; } .sug .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .sug .add { background: color-mix(in oklab, var(--good) 13%, transparent); }
+  .file { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .file__head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; } .file__head .path { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; } .plusminus { white-space: nowrap; font: 12px/20px var(--font-mono); } .plusminus b { font-weight: 500; color: var(--good); } .plusminus i { font-style: normal; color: var(--bad); }
+  .path span { color: var(--text-muted); }
+  @media (max-width: 860px) { .diff .no { width: 34px; padding-right: 6px; } .diff .code { font-size: 12px; padding-right: 8px; } .talk > td { padding: 8px; } .say { width: 26px; height: 26px; top: -3px; } .say::after { content: ""; position: absolute; inset: -9px; } .fold button { min-height: 44px; padding-left: 16px; } .prhead { grid-template-columns: minmax(0, 1fr); } .prhead h1 { font-size: 18px; line-height: 24px; } .prhead__end { grid-row: auto; order: 3; margin-top: 8px; } .prhead__end:empty { display: none; } }
+
+/* This option */
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 80px; } .page > .ui-tabs { margin: 16px 0 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; } .why { font-size: 15px; line-height: 24px; max-width: 68ch; } .why p { margin: 0 0 12px; } .why ul { margin: 0 0 12px; padding-left: 20px; }
+  .feed { list-style: none; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .feed > li.ev { display: flex; gap: 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .ev > .ui-icon { margin-inline: 2px; flex: none; }
+  .quoted { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .quoted .file__head { border-radius: 0; min-height: 40px; } .quoted .thread { border: 0; border-radius: 0; max-width: none; border-top: 1px solid var(--line); } .quoted.is-done .lines, .quoted.is-done .file__head { display: none; } .quoted .thread.is-done { border: 0; }
+  .gate { position: sticky; top: 24px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .gate h2 { margin: 0 0 12px; font-size: var(--fs-16); } .gate ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; } .gate li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .gate li .ui-icon { color: var(--text-muted); } .gate li.bad .ui-icon { color: var(--bad); } .gate li.todo { font-weight: 500; } .gate .ui-link { text-align: left; padding-block: 3px; }
+  .gate__do { display: grid; gap: 8px; } .files { display: grid; gap: 20px; }
+  @media (max-width: 860px) { .page { padding: 16px 16px 24px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cols > aside { display: contents; } .gate { order: -1; position: static; } .feed { gap: 20px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="head"></div>
+  <div class="ui-tabs" role="tablist" aria-label="Change 482"><button class="ui-tab" role="tab" aria-controls="talk" data-value="talk">Conversation</button><button class="ui-tab" role="tab" aria-controls="files" data-value="files">Files changed <span class="ui-tab__n">6</span></button></div>
+  <div class="cols" id="talk"><div>
+    <article class="why"><p>Customers asked why shipping costs the same for one mug and for a full table set. From $150 it is now free.</p><ul><li>The cart shows how much is missing until shipping is free.</li><li>The limit is one number in the shop settings.</li></ul><p><b>To try it:</b> open the preview, add two mugs to a linen set and watch the shipping line.</p></article>
+    <ol class="feed" id="feed" aria-label="What happened"></ol>
+    <form class="write" id="new" style="margin-top:24px"><label class="ui-label" for="msg">Comment</label><textarea class="ui-textarea" id="msg" placeholder="Ask or answer about the whole change"></textarea><div><button class="ui-btn">Send comment</button></div></form>
+  </div><aside id="gate" aria-label="Before it can be merged"></aside></div>
+  <div class="files" id="files" hidden></div>
+</main>
+<script>
+/* ---- The change. The same request, files and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': ['PR', 5], 'Malik Osei': ['MO', 2], 'Imogen Katz': ['IK', 1], 'Hana Field': ['HF', 3] };
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who][1]}" aria-hidden="true">${FACE[who][0]}</span>`;
+/* First sign of a line: + added, - removed, ~ folded away, space unchanged */
+const FILES = [
+  { path: 'src/settings/shop.ts', text: ` export const shop = {
+   currency: "AUD",
+-  shippingFee: 1295,
++  shippingFee: 995,
++  freeShippingFrom: 15000,
+   giftWrapFee: 450,
+ };` },
+  { path: 'src/cart/shipping.ts', text: ` import { shop } from "../settings/shop";
+ import type { Cart } from "./cart";
+ 
+-export function shippingFor(cart: Cart) {
+-  return shop.shippingFee;
+-}
++/** What shipping costs for this cart, in cents. */
++export function shippingFor(cart: Cart) {
++  if (cart.items.length === 0) return 0;
++  if (cart.total > shop.freeShippingFrom) return 0;
++  return shop.shippingFee;
++}
++
++/** How much is missing until shipping is free. */
++export function leftToFreeShipping(cart: Cart) {
++  return Math.max(0, shop.freeShippingFrom - cart.total);
++}
+ 
+ export function totalWithShipping(cart: Cart) {
+   return cart.total + shippingFor(cart);
+ }
+~
+~export function canShipTo(cart: Cart, postcode: string) {
+~  return cart.items.every((item) => !item.pickupOnly);
+~}` },
+  { path: 'src/cart/CartSummary.tsx', text: ` import { money } from "../money";
+-import { shippingFor } from "./shipping";
++import { leftToFreeShipping, shippingFor } from "./shipping";
+ 
+ export function CartSummary({ cart }: Props) {
++  const left = leftToFreeShipping(cart);
+   return (
+     <section className="summary">
++      <p className="free-shipping" role="status">
++        {left > 0
++          ? \`\${money(left)} to go until free shipping\`
++          : "You have free shipping"}
++      </p>
++      <progress max={cart.total + left} value={cart.total} />
+       <Row label="Items" value={money(cart.total)} />
+       <Row label="Shipping" value={money(shippingFor(cart))} />
+~      <Row label="Gift wrapping" value={money(cart.giftWrap)} />
+~      <Row label="GST included" value={money(cart.gst)} />
+     </section>
+   );
+ }` },
+  { path: 'src/cart/cart.css', text: ` .summary {
+   display: grid;
+   gap: 12px;
+ }
++
++.free-shipping {
++  margin: 0;
++  font-weight: 600;
++}` },
+  { path: 'test/shipping.test.ts', text: ` import { shippingFor } from "../src/cart/shipping";
+ import { cartOf } from "./helpers";
+ 
++test("shipping is free above the limit", () => {
++  expect(shippingFor(cartOf(15001))).toBe(0);
++});
++
++test("shipping costs the usual fee below the limit", () => {
++  expect(shippingFor(cartOf(14999))).toBe(995);
++});` },
+  { path: 'package-lock.json', made: true, text: `     "vitest": {
+-      "version": "4.0.1",
++      "version": "4.0.3",
+       "dev": true
+     }` },
+].map((f) => { let o = 0, n = 0; const lines = f.text.split('\n').map((raw) => { const s = raw[0] || ' ', t = raw.slice(1); if (s !== '+') o++; if (s !== '-') n++; return { s, t, o: s === '+' ? '' : o, n: s === '-' ? '' : n, key: s === '-' ? 'o' + o : 'n' + n }; }); return { ...f, lines, plus: lines.filter((l) => l.s === '+').length, minus: lines.filter((l) => l.s === '-').length }; });
+const fileOf = (path) => FILES.find((f) => f.path === path || f.path.endsWith('/' + path));
+const base = (p) => p.split('/').at(-1), pathHtml = (p) => { const i = p.lastIndexOf('/') + 1; return `<span>${esc(p.slice(0, i))}</span>${esc(p.slice(i))}`; }, pm = (f) => `<span class="plusminus" aria-label="${f.plus} lines added, ${f.minus} removed"><b>+${f.plus}</b> <i>\u2212${f.minus}</i></span>`;
+const START_THREADS = () => [{ id: 't1', file: 'src/settings/shop.ts', key: 'n3', done: false, says: [['Malik Osei', '10:02 am', 'Is the lower fee part of this? The task only mentions the limit.'], ['Priya Raghunathan', '10:40 am', 'Yes, Hana asked for both. I will add it to the description.']] }];
+let threads = START_THREADS(), split = false, opened = new Set(), tid = 10, onTalk = () => {};
+const paintCode = (t) => esc(t).replace(/(\/\*\*.*?\*\/|\/\/.*$)|(&quot;.*?&quot;|`.*?`)|\b(import|export|from|function|return|const|type|if|true)\b/g, (m, c, s, k) => c ? `<span class="cm">${m}</span>` : s ? `<span class="st">${m}</span>` : `<span class="kw">${k}</span>`);
+const sayHtml = ([who, when, text, sug]) => `<div class="ui-comment">${face(who)}<div class="ui-comment__head"><b>${esc(who)}</b><time>${when}</time></div><div class="ui-comment__body">${esc(text)}${sug ? `<div class="sug"><div class="del">\u2212 ${esc(sug[0])}</div><div class="add">+ ${esc(sug[1])}</div></div>` : ''}</div></div>`;
+const threadHtml = (t) => t.done ? `<div class="thread is-done" data-t="${t.id}">${icon('check', 'sm')}<span class="ui-truncate">Settled: ${esc(t.says[0][2])}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-reopen>Open again</button></div>` : `<div class="thread" data-t="${t.id}">${t.says.map(sayHtml).join('')}<div class="thread__end">${t.pending ? '<span class="ui-badge">Not sent yet</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-drop>Delete</button>' : '<button class="ui-btn ui-btn--sm" data-reply>Reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-settle>Mark as settled</button>'}</div></div>`;
+/* The lines. only: keys to show; lit: keys to point at */
+function diffHtml(f, o = {}) {
+  const two = split && o.split !== false && innerWidth > 860, cols = two ? 4 : innerWidth > 860 ? 3 : 2, out = [], open = opened.has(f.path); let skipped = false;
+  const talk = (key) => { const l = threads.filter((t) => t.file === f.path && t.key === key); return l.length ? `<tr class="talk" data-for="${key}"><td colspan="${cols}">${l.map(threadHtml).join('')}</td></tr>` : ''; };
+  const code = (l) => { const c = l.s === '+' ? ' add' : l.s === '-' ? ' del' : ''; return `<td class="code${c}" data-s="${l.s === '-' ? '\u2212' : l.s === '+' ? '+' : ''}"><button type="button" class="say" tabindex="-1" aria-label="Comment on line ${l.n || l.o}">${icon('plus', 'sm')}</button>${paintCode(l.t) || ' '}</td>`; };
+  const num = (v, c = '', l) => `<td class="no ${c}${l?.s === '+' ? ' add' : l?.s === '-' ? ' del' : ''}">${v}</td>`, row = (l, cells) => `<tr data-l="${l.key}" class="${o.lit?.includes(l.key) ? 'is-lit' : ''}">${cells}</tr>`;
+  const lines = f.lines.filter((l) => !o.only || o.only.includes(l.key));
+  for (let i = 0; i < lines.length; i++) { const l = lines[i];
+    if (l.s === '~' && !open) { if (!skipped) { skipped = true; const k = lines.filter((x) => x.s === '~').length; out.push(`<tr class="fold"><td colspan="${cols}"><button type="button" data-unfold>Show ${k} more lines</button></td></tr>`); } continue; }
+    if (!two) { out.push(row(l, (cols > 2 ? num(l.o, 'old', l) : '') + num(l.n, '', l) + code(l)) + talk(l.key)); continue; }
+    if (l.s === '-' || l.s === '+') { const del = [], add = []; while (lines[i]?.s === '-') del.push(lines[i++]); while (lines[i]?.s === '+') add.push(lines[i++]); i--; for (let j = 0; j < Math.max(del.length, add.length); j++) { const a = del[j], b = add[j]; out.push(row(b || a, (a ? num(a.o, '', a) + code(a) : '<td class="no void"></td><td class="code void"></td>') + (b ? num(b.n, '', b) + code(b) : '<td class="no void"></td><td class="code void"></td>')) + (a ? talk(a.key) : '') + (b ? talk(b.key) : '')); } } else out.push(row(l, num(l.o) + code(l) + num(l.n) + code(l)) + talk(l.key)); }
+  return `<table class="diff" tabindex="0" data-path="${f.path}" aria-label="${esc(f.path)}. Arrow keys move between lines, Enter writes a comment">${two ? '<colgroup><col style="width:44px"><col><col style="width:44px"><col></colgroup>' : ''}<tbody>${out.join('')}</tbody></table>`;
+}
+const redraw = (d, focus) => { const f = fileOf(d.dataset.path), key = $('.is-cur', d)?.dataset.l, o = d.parentNode.diffOpts || {}, p = d.parentNode; d.outerHTML = diffHtml(f, o); const n = $(`.diff[data-path="${f.path}"]`, p); if (key) $(`tr[data-l="${key}"]`, n)?.classList.add('is-cur'); if (focus) n.focus({ preventScroll: true }); return n; };
+let redrawAll = () => $$('.diff').forEach((d) => redraw(d)), isWide = innerWidth > 860;
+addEventListener('resize', () => { if (innerWidth > 860 !== isWide) { isWide = !isWide; redrawAll(); } });
+const lineOf = (f, key) => f.lines.find((l) => l.key === key);
+function writeOn(d, key, text = '', sug) {
+  $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); const tr = $(`tr[data-l="${key}"]`, d); if (!tr) return; tr.classList.add('is-cur'); $$('.writing').forEach((w) => w.remove());
+  const f = fileOf(d.dataset.path), l = lineOf(f, key); let after = tr; if (tr.nextElementSibling?.classList.contains('talk')) after = tr.nextElementSibling; const r = document.createElement('tr'); r.className = 'talk writing';
+  r.innerHTML = `<td colspan="${tr.children.length}"><form class="thread write"><textarea class="ui-textarea" aria-label="Comment on line ${l.n || l.o}" placeholder="What should ${key[0] === 'o' ? 'stay' : 'change'}, and why?">${esc(text)}</textarea><div class="ui-field" data-sug ${sug ? '' : 'hidden'}><label class="ui-label" for="sugbox">New line</label><textarea class="ui-textarea ui-mono" id="sugbox" spellcheck="false">${esc(sug || l.t)}</textarea></div><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Add comment</button><button class="ui-btn ui-btn--sm" type="button" data-offer ${sug || key[0] === 'o' ? 'hidden' : ''}>Suggest a new line</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-cancel>Cancel</button></div></form></td>`;
+  after.after(r); const a = $('textarea', r); a.focus(); a.setSelectionRange(a.value.length, a.value.length); r.scrollIntoView({ block: 'nearest' });
+  const shut = () => { r.remove(); d.focus({ preventScroll: true }); };
+  $('[data-cancel]', r).onclick = shut; $('[data-offer]', r).onclick = (e) => { $('[data-sug]', r).hidden = false; e.target.hidden = true; $('#sugbox').focus(); };
+  r.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('form', r).requestSubmit(); } };
+  $('form', r).onsubmit = (e) => { e.preventDefault(); const s = $('[data-sug]', r).hidden ? null : $('#sugbox').value, v = a.value.trim(); if (!v && (s === null || s === l.t)) { a.setAttribute('aria-invalid', 'true'); a.focus(); return; } threads.push({ id: 't' + tid++, file: f.path, key, pending: true, says: [[ME, 'Now', v || 'I would write it like this.', s !== null && s !== l.t ? [l.t.trim(), s.trim()] : null]] }); r.remove(); redraw(d, true); ui.say('Comment added. It is sent with your review.'); onTalk(); };
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.diff'), th = e.target.closest('[data-t]'), t = th && threads.find((x) => x.id === th.dataset.t);
+  if (d && e.target.closest('[data-unfold]')) { opened.add(d.dataset.path); redraw(d, true); return; }
+  if (t) { const again = () => { if (d) redraw(d, true); onTalk(t); };
+    if (e.target.closest('[data-settle]')) { t.done = true; again(); ui.say('Settled'); } else if (e.target.closest('[data-reopen]')) { t.done = false; again(); } else if (e.target.closest('[data-drop]')) { threads = threads.filter((x) => x !== t); again(); ui.toast('Comment deleted', { action: 'Undo', onAction: () => { threads.push(t); again(); } }); }
+    else if (e.target.closest('[data-reply]')) { const end = $('.thread__end', th); end.hidden = true; end.style.display = 'none'; end.insertAdjacentHTML('afterend', '<form class="write"><textarea class="ui-textarea" aria-label="Reply" placeholder="Reply"></textarea><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Send reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Cancel</button></div></form>'); const form = $('form', th), a = $('textarea', form); a.focus(); const shut = () => { form.remove(); end.hidden = false; end.style.display = ''; $('[data-reply]', th).focus(); }; $('[type=button]', form).onclick = shut; form.onkeydown = (k) => { if (k.key === 'Escape') { k.preventDefault(); shut(); } if (ui.isKey(k, 'mod+enter')) { k.preventDefault(); form.requestSubmit(); } }; form.onsubmit = (s) => { s.preventDefault(); if (!a.value.trim()) return a.focus(); t.says.push([ME, 'Now', a.value.trim()]); again(); ui.say('Reply sent'); }; }
+    return; }
+  const tr = e.target.closest('tr[data-l]'); if (!d || !tr || !getSelection().isCollapsed) return; if (e.target.closest('.say')) return writeOn(d, tr.dataset.l); const was = tr.classList.contains('is-cur'); $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); tr.classList.toggle('is-cur', !was);
+});
+document.addEventListener('keydown', (e) => { const d = e.target; if (!d.classList?.contains('diff')) return; const rows = $$('tr[data-l]', d), i = rows.findIndex((r) => r.classList.contains('is-cur')), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && !e.altKey && !e.metaKey) { e.preventDefault(); rows[i]?.classList.remove('is-cur'); const r = rows[Math.max(0, Math.min(rows.length - 1, i + n))]; r.classList.add('is-cur'); r.scrollIntoView({ block: 'nearest' }); const l = lineOf(fileOf(d.dataset.path), r.dataset.l); ui.say(`Line ${l.n || l.o}, ${l.s === '+' ? 'added' : l.s === '-' ? 'removed' : 'unchanged'}. ${l.t.trim() || 'empty'}`); } if ((e.key === 'Enter' || e.key === 'c') && i >= 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); writeOn(d, rows[i].dataset.l); } });
+const diffInto = (host, f, o = {}) => { host.diffOpts = o; host.innerHTML = diffHtml(f, o); };
+const prHead = (end = '', state = 'Open') => `<header class="prhead"><h1>Free shipping for orders from $150 <span class="ui-num">#482</span></h1><div class="prhead__end">${end}</div><p><span class="ui-badge${state === 'Merged' ? ' ui-badge--accent' : ''}" id="prstate">${state}</span><span>Priya Raghunathan wants to merge 4 commits into main</span></p></header>`;
+/* The decision: one small form, the same everywhere */
+const waiting = () => threads.filter((t) => t.pending), howMany = (n, w) => `${n || 'No'} ${w}${n === 1 ? '' : 's'}`;
+const verdictHtml = (go = 'Send review') => { const n = waiting().length; return `<form class="ui-stack" id="verdict"><div class="ui-choices" role="radiogroup" aria-label="Your decision">${[['approve', 'Approve', 'It can be merged'], ['change', 'Ask for changes', 'It waits until they are made'], ['comment', 'Only comment', 'No decision yet']].map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${v}" ${(n ? i === 1 : i === 0) ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div><div class="ui-field"><label class="ui-label" for="vtext">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="vtext"></textarea></div><p class="ui-small ui-muted" style="margin:0">${n ? `${howMany(n, 'comment')} on lines will be sent with it.` : 'You have no comments on lines.'}</p><button class="ui-btn ui-btn--primary">${go}</button></form>`; };
+const RESULT = { approve: ['good', 'You approved this change', 'Priya can merge it now.'], change: ['warn', 'You asked for changes', 'Priya has been told. You will hear when there is a new version.'], comment: ['info', 'Your comments were sent', 'You have not decided yet.'] };
+function sendVerdict(form) { const v = new FormData(form).get('v'), text = $('#vtext', form).value.trim(); if (v !== 'approve' && !text && !waiting().length) { const a = $('#vtext', form); a.setAttribute('aria-invalid', 'true'); if (!$('.ui-error', form)) a.insertAdjacentHTML('afterend', `<p class="ui-error">${icon('alert', 'sm')}<span>Say what should change, or comment on a line first</span></p>`); a.focus(); return null; } const sent = waiting(); sent.forEach((t) => { t.pending = false; }); return { v, text, n: sent.length }; }
+const resultHtml = (r) => { const [k, a, b] = RESULT[r.v]; return `<div class="ui-alert ui-alert--${k}" id="sent" tabindex="-1">${icon(k === 'good' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${a}</p><p>${r.n ? howMany(r.n, 'comment') + ' sent. ' : ''}${b}</p></div></div>`; };
+
+/* ---- This option ---- */
+let mine = null, merged = false, failing = false, extra = [];
+const feed = $('#feed'), gate = $('#gate'), open = () => threads.filter((t) => !t.done && !t.pending);
+const quote = (t) => { const f = fileOf(t.file), i = f.lines.findIndex((l) => l.key === t.key), only = f.lines.slice(Math.max(0, i - 2), i + 1).map((l) => l.key); const saved = threads; threads = []; const code = diffHtml(f, { only, split: false }).replace('tabindex="0"', ''); threads = saved; return `<li><div class="quoted${t.done ? ' is-done' : ''}" id="${t.id}"><div class="file__head"><span class="path">${pathHtml(t.file)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-see="${t.file}">See file</button></div><div class="lines">${code}</div>${threadHtml(t)}</div></li>`; };
+const ev = (ic, html, when) => `<li class="ev">${icon(ic, 'sm')}<span>${html}, ${when}</span></li>`, talkRow = (who, when, text) => `<li>${sayHtml([who, when, text])}</li>`;
+function drawFeed() { feed.innerHTML = ev('upload', 'Priya opened this change', '9:10 am') + threads.filter((t) => !t.pending).map(quote).join('') + ev('upload', 'Priya added <b>Show progress in the cart</b>', '11:25 am') + talkRow('Hana Field', '11:48 am', 'The wording in the cart is right. Thank you for \u201cto go until\u201d instead of \u201cspend more\u201d.') + extra.map((x) => x.ev ? ev(...x.ev) : talkRow(...x)).join(''); }
+function drawGate() {
+  const n = open().length, li = (c, i, h) => `<li class="${c}">${icon(i)}<span>${h}</span></li>`, ready = !n && !failing && mine === 'approve';
+  gate.innerHTML = merged ? `<div class="gate"><h2>Merged into main</h2><p class="ui-muted" style="margin:0 0 16px">It goes live with the next release, today at 4 pm.</p><button class="ui-btn ui-btn--block" data-g="revert">${icon('undo')}Take it back out</button></div>`
+    : `<div class="gate"><h2>${ready ? 'Ready to merge' : 'Not ready to merge'}</h2><ul>${failing ? li('todo bad', 'x-circle', '2 of 214 tests fail<br><button class="ui-link" data-g="tests">See what fails</button>') : li('', 'check', 'All checks passed')}${n ? li('todo', 'chat', `${howMany(n, 'open question')}<br><button class="ui-link" data-g="jump">Go to it</button>`) : li('', 'check', 'No open questions')}${mine === 'approve' ? li('', 'check', 'You approved it') : mine === 'change' ? li('todo', 'edit', 'You asked for changes') : li('todo', 'user', 'Needs one approval')}</ul><div class="gate__do">${mine === 'approve' ? `<button class="ui-btn ${ready ? 'ui-btn--primary' : ''} ui-btn--block" data-g="merge" ${ready ? '' : 'disabled'}>Merge</button><button class="ui-btn ui-btn--ghost ui-btn--block" data-g="undo">Take back my approval</button>` : `<button class="ui-btn ui-btn--primary ui-btn--block" data-g="approve">Approve</button><button class="ui-btn ui-btn--block" data-g="change">Ask for changes</button>`}</div></div>`;
+}
+const draw = () => { $('#head').innerHTML = prHead('', merged ? 'Merged' : 'Open'); drawFeed(); drawGate(); };
+redrawAll = () => { drawFeed(); drawFiles(); };
+onTalk = (t) => { draw(); if (t) $(`#${t.id}`)?.querySelector('button[data-reply],button[data-reopen]')?.focus(); };
+gate.addEventListener('click', (e) => { const g = e.target.closest('[data-g]')?.dataset.g; if (!g) return;
+  if (g === 'jump' || g === 'tests') { const x = g === 'jump' ? $('#' + open()[0].id) : $('#failed'); x.scrollIntoView({ block: 'center' }); $('button', x)?.focus({ preventScroll: true }); return; }
+  if (g === 'approve') { mine = 'approve'; extra.push({ ev: ['check', 'You approved this change', 'now'] }); } if (g === 'undo') { mine = null; extra.pop(); }
+  if (g === 'change') { mine = 'change'; draw(); $('#msg').focus(); $('#msg').placeholder = 'What should change?'; return; }
+  if (g === 'merge') { merged = true; extra.push({ ev: ['check', 'You merged this into main', 'now'] }); } if (g === 'revert') { merged = false; extra.push({ ev: ['undo', 'You took it back out of main', 'now'] }); }
+  draw(); ui.settle($('.gate__do', gate) || gate); $('.gate button:not(:disabled)', gate)?.focus(); ui.say($('.gate h2').textContent); });
+$('#new').onsubmit = (e) => { e.preventDefault(); const a = $('#msg'); if (!a.value.trim()) return a.focus(); extra.push([ME, 'Now', a.value.trim()]); a.value = ''; drawFeed(); feed.lastElementChild.scrollIntoView({ block: 'nearest' }); ui.say('Comment sent'); };
+const drawFiles = () => { $('#files').innerHTML = FILES.map((f) => `<section class="file" data-file="${f.path}"><div class="file__head"><span class="path">${pathHtml(f.path)}</span>${pm(f)}</div><div class="in"></div></section>`).join(''); $$('#files .file').forEach((s) => diffInto($('.in', s), fileOf(s.dataset.file))); };
+$('[role=tablist]').addEventListener('ui:change', () => { drawFiles(); drawFeed(); });
+feed.addEventListener('click', (e) => { const p = e.target.closest('[data-see]')?.dataset.see; if (!p) return; $('[data-value=files]').click(); requestAnimationFrame(() => $(`[data-file="${p}"]`).scrollIntoView({ block: 'start' })); });
+document.addEventListener('ui:state', () => { const st = ui.state; threads = START_THREADS(); extra = []; mine = null; merged = failing = false; if (st === 'ready' || st === 'merged') { threads[0].done = true; mine = 'approve'; extra = [{ ev: ['check', 'You approved this change', 'now'] }]; } if (st === 'merged') { merged = true; extra.push({ ev: ['check', 'You merged this into main', 'now'] }); } if (st === 'checks-failed') failing = true;
+  draw(); drawFiles(); if (failing) feed.insertAdjacentHTML('beforeend', `<li><div class="ui-alert ui-alert--bad" id="failed">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">2 of 214 tests fail</p><p>shipping is free above the limit: expected 0, got 995<br>shipping costs the usual fee below the limit: expected 995, got 1295</p></div><button class="ui-btn ui-btn--sm" onclick="ui.toast('The tests run again. This takes about two minutes.')">Run again</button></div></li>`); });
+</script>
+</body>
+</html>

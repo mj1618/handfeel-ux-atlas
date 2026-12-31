@@ -91,7 +91,7 @@ The name of each fact stands above its values and keeps its place at the left. C
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - Alternative to [Plain table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/plain-table.md) in Data tables: A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
 - Alternative to [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Table with a caption and notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-with-caption.md) in Data tables: A title above says what the table shows, and a note below gives units and source.
 
 ## Tested by agents, not by people
 

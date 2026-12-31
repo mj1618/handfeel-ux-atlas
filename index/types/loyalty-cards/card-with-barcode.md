@@ -76,6 +76,6 @@ The till view fills the screen. Cards stand below each other with 16 px at the s
 
 - [Add to wallet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/add-to-wallet-button.md): One button on the ticket, after buying or in the email puts the pass in the phone.
 - [Membership card that flips](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/flip-card.md): Name, level and code are in front; press the card to see the facts on its back.
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md) in Loyalty points and referrals: Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md) in Loyalty points, referrals and delivery pass: Your points on top, the next reward and how far it is, then the rewards you can take today.
 - [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code to show at the door: press it and it fills the screen in white.
 - Alternative to [Card holder with stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/stacked-card-holder.md): All your cards in one stack with their names showing; press one to get its code.

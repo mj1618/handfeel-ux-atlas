@@ -27,7 +27,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Section heading `section-heading` | section | 81 | built | `section-headings` | 7 of 8 | Title of a part of the page or card, with its own action, count or tabs |
 | Alert dialog `alert-dialog` | component | 80 | reviewed | `dialogs` | 1 of 4 | One important message that must be read before going on |
 | Readable content width `content-width` | layout | 80 | built | `page-layouts` | 2 of 3 | Keeps text and forms from getting too wide on a large screen |
-| Search results page `search-results-page` | page | 80 | reviewed | `search-results-pages` `search-boxes` | 9 of 9 | What a search found, and how to narrow or repair it |
+| Search results page `search-results-page` | page | 80 | reviewed | `search-results-pages` `search-boxes` | 9 of 10 | What a search found, and how to narrow or repair it |
 | Card grid `card-grid` | layout | 79 | reviewed | `card-grids` | 5 of 5 | Same-sized boxes in rows and columns that fit the width |
 | Workspace switcher `workspace-switcher` | component | 79 | reviewed | `switchers` | 6 of 6 | Changes the company, team or project you work in |
 | Dropdown navigation `dropdown-navigation` | component | 78 | reviewed | `navbars` | 1 of 4 | A top link that opens a short list of pages under it |
@@ -145,7 +145,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | More page `more-page` | screen | 42 | reviewed | `phone-navigation` | 1 of 3 | Last tab of a phone app: everything that has no place in the bar |
 | Bar for something still running `ongoing-activity-bar` | component | 42 | built | `app-shells` | 1 of 6 | Keeps a call, timer, player or upload in reach on every page |
 | Floating window `floating-window` | component | 41 | reviewed | `dialogs` | 1 of 4 | A small window you can move while the page stays usable |
-| Pan and zoom surface `pan-and-zoom-surface` | component | 41 | mapped |  | 0 of 4 | Move around and enlarge content |
+| Pan and zoom surface `pan-and-zoom-surface` | component | 41 | built | `pan-and-zoom` | 5 of 6 | Move around and enlarge content |
 | Full-height cover `cover-page` | layout | 40 | built | `page-layouts` | 1 of 5 | One message or picture that fills the first screen |
 | Floating header `floating-header` | component | 40 | built | `navbars` | 1 of 1 | Header that floats |
 | Greeting header `greeting-header` | section | 40 | built | `app-home-pages` | 1 of 3 | Hello with the main facts of the day |

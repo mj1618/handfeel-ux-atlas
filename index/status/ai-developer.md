@@ -5,19 +5,19 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | AI prompt box `prompt-boxes` | component | 73 | reviewed | `prompt-boxes` | 5 of 7 | Write a request to an AI, add what it needs, and send it |
-| AI answer `ai-answers` | component | 69 | reviewed | `ai-answers` | 5 of 5 | Read what an AI replied, judge how far to trust it, and use it |
+| AI answer `ai-answers` | component | 69 | reviewed | `ai-answers` | 5 of 6 | Read what an AI replied, judge how far to trust it, and use it |
 | AI chat page `ai-assistant-pages` | page | 65 | reviewed | `ai-assistant-pages` `ai-screen` | 5 of 5 | A whole page for talking with an AI, with earlier chats close by |
 | AI writing help `writing-help` | component | 62 | reviewed | `writing-help` | 4 of 5 | Help with words right where someone types, without taking over |
 | Citations and sources in an AI answer `citations` | component | 61 | reviewed | `ai-answers` | 1 of 8 | Open the exact place a claim came from |
 | AI side panel `assistant-side-panel` | component | 60 | reviewed | `ai-assistant-pages` | 1 of 3 | Ask an assistant beside the work, about the thing that is open |
 | Prompt suggestions `prompt-suggestions` | component | 59 | reviewed | `prompt-boxes` | 1 of 5 | Show what can be asked, so nobody faces an empty box |
 | AI agent progress `agent-work` | component | 58 | built | `agent-work` | 2 of 5 | Follow what an agent has done, is doing and will do next |
-| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 5 of 6 | See what an AI wants to do and say yes or no before it happens |
+| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 5 of 8 | See what an AI wants to do and say yes or no before it happens |
 | Files and context in a prompt `prompt-attachments` | component | 58 | reviewed | `prompt-boxes` | 2 of 4 | Give the AI files, pictures or pages, and see what it was given |
 | Streaming answer `streaming-answer` | component | 58 | reviewed | `ai-answers` | 1 of 3 | Show an answer while it is still being written |
 | Stop or redirect a running answer `stop-or-steer-answer` | element | 57 | reviewed | `prompt-boxes` | 2 of 2 | End or change an answer without losing what is there |
 | Write with AI button `write-with-ai-button` | element | 56 | reviewed | `writing-help` | 1 of 2 | Fill a field with a draft to use, change or throw away |
-| AI rewrite menu for selected text `ai-rewrite-menu` | component | 55 | reviewed | `writing-help` `versions-suggestions` | 2 of 2 | Make marked words shorter, clearer or friendlier |
+| AI rewrite menu for selected text `ai-rewrite-menu` | component | 55 | reviewed | `writing-help` `versions-suggestions` | 2 of 3 | Make marked words shorter, clearer or friendlier |
 | AI summary `ai-summary` | component | 55 | built | `ai-summaries` | 6 of 6 | Get the point of something long, and check it against the original |
 | AI assistant builder `assistant-setup` | screen | 55 | built | `assistant-setup` `ai-screen` | 4 of 4 | Set up an assistant: its job, sources, tools and rules |
 | AI thinking indicator `thinking-indicator` | component | 55 | built | `ai-answers` | 2 of 3 | Show that the AI is at work before the first word comes |
@@ -33,7 +33,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI draft of a message `ai-message-draft` | component | 50 | reviewed | `message-composers` | 1 of 3 | Start a reply or post from a draft and stay its author |
 | Follow-up suggestions `follow-up-suggestions` | component | 50 | built | `ai-answers` | 2 of 3 | Offer the likely next questions |
 | AI model picker `model-pickers` | component | 50 | built | `prompt-boxes` | 2 of 4 | Choose the model that is good, fast or cheap enough |
-| AI plan preview `agent-plan` | component | 49 | reviewed | `agent-work` `plan-approval-prompt` | 1 of 3 | Agree on the steps before an agent starts |
+| AI plan preview `agent-plan` | component | 49 | reviewed | `agent-work` `plan-approval-prompt` | 1 of 4 | Agree on the steps before an agent starts |
 | AI memory manager `ai-memories` | screen | 49 | built | `ai-settings` | 2 of 5 | See, correct or delete what an AI keeps |
 | Clarifying questions from an AI `clarifying-questions` | component | 49 | reviewed | `prompt-boxes` `ripening-question-tray` `ask-or-guess-line` | 1 of 3 | Let the AI ask what is missing before it goes on |
 | AI disclaimer `ai-disclaimer` | element | 48 | built | `ai-notices` | 1 of 3 | Say that answers can be wrong and what to check |
@@ -86,7 +86,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI training consent `ai-data-use-choice` | component | 40 | built | `ai-settings` | 3 of 3 | Decide whether own data may be used to improve the AI |
 | AI website generator `ai-site-generator` | flow | 40 | built | `page-builders` | 1 of 3 | Describe a business and get a first site to correct |
 | Code playground `code-playground` | screen | 40 | built | `code-blocks` | 1 of 3 | Change code and see at once what it does |
-| Pull request page `code-reviews` | page | 40 | mapped, brief ready |  | 0 of 8 | Read a change, talk about it and decide if it goes in |
+| Pull request page `code-reviews` | page | 40 | built | `code-reviews` | 6 of 8 | Read a change, talk about it and decide if it goes in |
 | Edit a sent prompt and branch `edit-and-branch-chat` | component | 40 | reviewed | `ai-answers` | 2 of 3 | Change an earlier request and go on from there |
 | Environment variables `environment-variables` | screen | 40 | built | `key-value-editors` | 3 of 3 | Names and secret values per place |
 | Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 4 | Errors grouped, with how many people they hit |

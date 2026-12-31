@@ -3,7 +3,7 @@
 
 Switch on the record fields you want to ask for; each answer goes into its field.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, booking, HR and project products where a form creates or completes a record.
@@ -84,3 +84,4 @@ Three views behind three buttons: Fields, Form, Customer. Switching a field on s
 - [Custom field manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/custom-field-manager.md): A table of the fields on your records, with how full each is and where it is used.
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
 - [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- Alternative to [Form from a schema (JSON form)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/form-from-a-schema.md): A description of the data draws the form: one field per property, code and form side by side.

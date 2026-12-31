@@ -3,7 +3,7 @@
  "name": "Offline, sync and live presence",
  "section": "feedback",
  "job": "Know that your work is safe and that nobody else is changing the same thing.",
- "summary": "Offline banner, queue and drafts, update prompts, collision warning, edit lock and live cursors.",
+ "summary": "Offline banner, queue and drafts, update prompts, collision warning, edit lock, shared toolbar and live cursors.",
  "usefulness": 60,
  "aka": [
   "offline indicator",
@@ -27,7 +27,13 @@
   "offline forms",
   "offline mode",
   "saved on this device",
-  "offline work queue"
+  "offline work queue",
+  "collaboration bar",
+  "collaborative toolbar",
+  "shared toolbar",
+  "multiplayer toolbar",
+  "floating toolbar with avatars",
+  "whiteboard toolbar"
  ],
  "tags": [
   "offline",
@@ -70,6 +76,11 @@
    "if": "Two versions of one record would do harm, and they cannot be merged",
    "use": "edit-lock",
    "because": "Only one person can type, so there is nothing to merge."
+  },
+  {
+   "if": "A shared board or plan needs a home for its tools, and people should see who is doing what",
+   "use": "shared-editing-toolbar",
+   "because": "Tools, your own undo and everybody’s face stand in one place, on a phone too. Not tested yet."
   },
   {
    "if": "People arrange or draw something together at the same moment",
@@ -155,6 +166,14 @@
     "Storage on device, a form",
     "Made for it",
     "Medium to high"
+   ],
+   "shared-editing-toolbar": [
+    "Who does what here?",
+    "One bar with tools and faces",
+    "No",
+    "Live presence, undo per person",
+    "Made for it, one people button",
+    "Medium to high"
    ]
   }
  },
@@ -187,7 +206,8 @@
   "order-handling",
   "stock-control",
   "text-editors",
-  "enquiry-forms"
+  "enquiry-forms",
+  "canvas-editors"
  ],
  "goesWith": [
   "saving-changes",
@@ -199,7 +219,8 @@
   "versions-suggestions",
   "change-history",
   "form-validation",
-  "file-lists"
+  "file-lists",
+  "toolbars"
  ],
  "sources": [
   {
@@ -336,6 +357,22 @@
    "publisher": "Google",
    "howUsed": "Files can be created, seen and edited offline when there is room on the device.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Collab Toolbar",
+   "url": "https://www.cult-ui.com/docs/components/collab-toolbar",
+   "publisher": "Cult UI",
+   "howUsed": "One toolbar that groups icon buttons and the avatars of collaborators into divided sections. Basis for shared-editing-toolbar.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Collaboration",
+   "url": "https://tldraw.dev/docs/collaboration",
+   "publisher": "tldraw",
+   "howUsed": "What is shared live between people on one canvas: pointers, selections and views, apart from the drawing itself.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1280,6 +1317,137 @@
    "previewPhone": "web/feedback/sync-presence/previews/edit-lock-phone.jpg"
   },
   {
+   "id": "shared-editing-toolbar",
+   "name": "Shared editing toolbar",
+   "usefulness": 44,
+   "idea": "One floating bar holds the tools and the people, with a small sign for what each is doing.",
+   "bestFor": "Boards, plans, slides and maps that a few people edit together with a handful of tools",
+   "avoidWhen": "One person edits at a time, or there are more than about seven tools",
+   "tradeoffs": {
+    "gains": [
+     "One place for tools and people, so the rest of the screen is free",
+     "You see that Priya is moving something before you grab it",
+     "Close to the thumb on a phone"
+    ],
+    "costs": [
+     "Covers a strip of the canvas",
+     "Room for about seven tools, the rest needs a menu",
+     "Small signs on faces have to be learned"
+    ]
+   },
+   "seenIn": [
+    "Cult UI: Collab Toolbar with icon buttons and avatars in sections"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A bar that floats at the bottom centre, 16 px above the edge, with three parts and a thin line between them",
+     "Tools: Move, Add furniture, Note. The chosen one is filled",
+     "Undo, for my own steps only",
+     "People: up to four faces with a ring in their colour, each with a small sign at the corner: moving, writing, adding, looking, away. Then “+4”, or a button to invite",
+     "On the plan: what somebody is moving has a frame and a name in their colour",
+     "While a tool waits for a place: a short hint above the bar"
+    ],
+    "flow": [
+     "Choose Note, press on the plan, write, Enter. The tool goes back to Move",
+     "Drag a thing with Move",
+     "Press a face: the plan shows where that person is working, with a ring for two seconds",
+     "Press “+4” or the invite button: everybody with what they are doing, Go there, and Copy link to invite",
+     "Press Undo: only my last step goes back, never one of the others"
+    ],
+    "behaviour": [
+     "Everybody has their own tool. Choosing one changes nothing for the others",
+     "After one use a tool that adds something goes back to Move",
+     "The sign on a face changes, the bar never moves or changes its width while people work",
+     "Order of faces: by arrival, so nobody jumps. Away after 1 minute: grey ring; gone after 5",
+     "What somebody else holds cannot be taken. A press says who has it",
+     "A thing you add is yours to undo until you leave",
+     "People who may only look get “View only” and Ask to edit in place of the tools",
+     "When the connection breaks, the faces go at once, the bar says “Not live. Changes are kept”, and the tools still work",
+     "The canvas has free room under the bar, so its lowest part can be scrolled above it",
+     "Nobody else here: Invite stands where the faces were"
+    ],
+    "states": [
+     "Three people at work",
+     "People list open",
+     "A tool waits for a place",
+     "Many: four faces and a number",
+     "Alone: Invite",
+     "View only: Ask to edit",
+     "Not live"
+    ],
+    "keyboard": [
+     "V, F, N: the tools. Ctrl or Cmd + Z: undo my last step",
+     "Tab goes to the bar once, left and right arrows move inside it",
+     "Enter on a chosen tool puts the thing in the middle; arrow keys move it, Shift further",
+     "Escape: back to Move"
+    ],
+    "phone": "The same bar near the thumb with 44 px buttons. The faces become one button with two faces and a number that opens the list as a sheet. The plan scrolls under the bar.",
+    "a11y": [
+     "role toolbar with one tab stop",
+     "Each face is a button: “Priya Raghunathan. Moving Sale table. Go there”",
+     "Signs are never the only place: the list says it in words",
+     "What others do is not read out by itself"
+    ],
+    "copy": [
+     "What people do in two or three words: “Moving Sale table”, “Writing a note”, “Away for 4 min”",
+     "“Undo my last step”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same bar, faces as one button"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the bottom, or at the side of the drawing hand"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Tools at the left edge of the window, people at the top right, when there are more than seven tools"
+    },
+    {
+     "formFactor": "spatial",
+     "ref": "",
+     "how": "A small palette at the wrist, and the people stand in the room"
+    }
+   ],
+   "alternatives": [
+    "pointers-and-people",
+    "avatars/who-is-here-now",
+    "toolbars",
+    "canvas-editors"
+   ],
+   "states": [
+    "default",
+    "people",
+    "adding",
+    "many",
+    "alone",
+    "view-only",
+    "not-live"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "projects",
+    "content",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/sync-presence/shared-editing-toolbar.html",
+   "preview": "web/feedback/sync-presence/previews/shared-editing-toolbar.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/feedback/sync-presence/previews/shared-editing-toolbar-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "id": "pointers-and-people",
    "name": "Live cursors",
@@ -1405,7 +1573,12 @@
     "projects",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "sync-presence/shared-editing-toolbar",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/sync-presence/pointers-and-people.html",
    "preview": "web/feedback/sync-presence/previews/pointers-and-people.jpg",
    "previewSize": [
@@ -1418,7 +1591,6 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "read-only-forms",
-  "canvas-editors",
   "inspections",
   "job-sheets",
   "quizzes",

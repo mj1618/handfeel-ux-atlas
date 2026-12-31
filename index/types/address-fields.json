@@ -3,7 +3,7 @@
  "name": "Address and place fields",
  "section": "inputs",
  "job": "Let someone give a correct address with little typing.",
- "summary": "Address form, autocomplete, current location, postcode lookup, delivery area check, saved addresses, paste and map pin.",
+ "summary": "Address form, autocomplete, current location, postcode, delivery check, saved, paste, map pin, where it happened.",
  "usefulness": 80,
  "aka": [
   "address form",
@@ -38,7 +38,12 @@
   "near me",
   "nearest store finder",
   "store locator field",
-  "location permission"
+  "location permission",
+  "location question",
+  "where did it happen",
+  "incident location",
+  "report a location",
+  "describe the location"
  ],
  "tags": [
   "address",
@@ -91,6 +96,11 @@
    "if": "You do not deliver everywhere, or not at one price",
    "use": "delivery-area-check",
    "because": "Two presses to yes or no, the day and the price, before anything is chosen. It does not check the address: put another option behind it."
+  },
+  {
+   "if": "You ask where something happened, not where to send something",
+   "use": "say-where-it-happened",
+   "because": "An address, a point or a description all count, so somebody on a road without house numbers can answer too."
   }
  ],
  "compare": {
@@ -174,6 +184,14 @@
     "Go on without the check",
     "Good: one field, one answer",
     "Same rules as the checkout"
+   ],
+   "say-where-it-happened": [
+    "Choose how to answer",
+    "None to a sentence",
+    "No, it shows how exact",
+    "Works for any place",
+    "Good, map slides sideways",
+    "Map and address service"
    ]
   }
  },
@@ -206,7 +224,8 @@
   "Asking for a postcode before anybody may look around. Many leave.",
   "Asking for the location when the page opens. People say no, and the browser remembers it.",
   "A location button that does nothing after a no. Say that it is blocked, and put the cursor in the address.",
-  "Saving a found address as if it were certain. The next house is often as near as the right one."
+  "Saving a found address as if it were certain. The next house is often as near as the right one.",
+  "Asking for a full address when something happened on a road, in a park or between two towns."
  ],
  "usedIn": [
   "checkouts",
@@ -227,7 +246,8 @@
   "form-validation",
   "map-search-pages",
   "rates-zones",
-  "maps"
+  "maps",
+  "inspections"
  ],
  "sources": [
   {
@@ -413,6 +433,22 @@
    "publisher": "Storepoint",
    "howUsed": "A location button beside the search of a store finder. It shows that it is working, then lists the stores by distance. After a no the search still works.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Information for citizens",
+   "url": "https://www.fixmystreet.com/faq",
+   "publisher": "mySociety",
+   "howUsed": "A problem is placed by postcode or place name, own location or a pin, and then described. Basis for say-where-it-happened.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Geolocation",
+   "url": "https://github.com/alphagov/govuk-design-system/discussions/6205",
+   "publisher": "GOV.UK Design System",
+   "howUsed": "Which public services ask for a location, and why own location cannot be the only way",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -997,6 +1033,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "address-fields/say-where-it-happened",
+     "as": "alternative"
+    },
+    {
      "ref": "product-listings/deliver-to-bar",
      "as": "alternative"
     }
@@ -1560,6 +1600,130 @@
    "previewPhone": "web/inputs/address-fields/previews/paste-and-split-phone.jpg"
   },
   {
+   "id": "say-where-it-happened",
+   "name": "Location question",
+   "usefulness": 46,
+   "idea": "Where did it happen? Answer with an address or postcode, a point on a map, or your own words.",
+   "bestFor": "Reports of something that happened somewhere: accidents, damage, faults, lost property, inspections.",
+   "avoidWhen": "Something has to be sent there. Then ask for an address.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody can answer, with or without an address",
+     "Whoever goes there knows how exact the answer is",
+     "Works when the map or the address service is down"
+    ],
+    "costs": [
+     "Three ways to build and test",
+     "An answer in words has no point, so it is missing from maps and routes",
+     "One more choice before the answer"
+    ]
+   },
+   "seenIn": [
+    "FixMyStreet"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The question as the heading, \"Where did it happen?\", and below it \"Answer in the way that is easiest. It does not have to be an address.\"",
+     "Three choices under each other: \"At an address or postcode\", \"At a point on a map\", \"I can describe it\". The chosen one opens in place.",
+     "Address: one search field for a street, postcode or place, with up to five suggestions.",
+     "Map: about 210 px high with a pin, and \"Press the spot, or drag the pin.\"",
+     "Words: a text box with \"Name the town or road, what is nearby, and which way you were going.\"",
+     "Below: the answer read back, \"Near 19 Mill Lane, about 15 m away\", and the button Continue."
+    ],
+    "flow": [
+     "Choose a way; only that one is open.",
+     "Address: type two letters or more and pick a row. A postcode or a street alone is a full answer.",
+     "Map: press the spot. The nearest address and the distance are read back. Drag the pin or press again to correct it.",
+     "Words: write at least a few words.",
+     "Continue shows the answer with a Change button that brings everything back as it was."
+    ],
+    "behaviour": [
+     "Nothing is chosen at the start, so nobody sends an answer by accident.",
+     "What was filled in stays when the way changes. An address that was picked is where the pin starts; moving the pin does not change the address.",
+     "Suggestions: names that start with the words first, then whole streets and postcodes, then houses.",
+     "Stored: the way, the point if there is one, the nearest address and the words. Words are never turned into a guessed point.",
+     "Within about 5 m it says At, otherwise Near, with the distance rounded to 5 m, from 100 m to 10 m."
+    ],
+    "states": [
+     "Map with a pin and the nearest address.",
+     "Empty: three choices.",
+     "Address picked.",
+     "Typing: suggestions.",
+     "Not found: \"Not found. Try the street alone, or choose another way to answer.\"",
+     "In words.",
+     "No answer: \"Choose how you want to answer.\"",
+     "Answered: the answer with Change."
+    ],
+    "keyboard": [
+     "Up and Down: change the way",
+     "Up, Down and Enter in the search field: choose a suggestion, Escape closes them",
+     "Arrow keys on the map: move the pin 5 m, with Shift 25 m; the first press puts it in the middle",
+     "Enter in a field: Continue when no suggestion is marked"
+    ],
+    "phone": "The same three choices, the open part at full width. The map keeps its scale and slides sideways; a press sets the pin. Continue takes the full width.",
+    "a11y": [
+     "The question is the legend of the group of choices.",
+     "The map is never the only way, and the pin moves with the arrow keys.",
+     "The answer read back is a polite live region.",
+     "After an error the focus goes to the part it is about."
+    ],
+    "copy": [
+     "Say \"It does not have to be an address\" before people start.",
+     "\"At a point on a map\", not \"Coordinates\".",
+     "Ask for things that help somebody on the spot: what is nearby, which way you were going."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The way \"Where I am now\" comes first, then the map in full screen with the pin in the middle."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Where did it happen?\" Any description is taken and read back."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "The map of the building or the park, with \"You are here\"."
+    }
+   ],
+   "alternatives": [
+    "point-on-the-map",
+    "use-my-location",
+    "search-then-check",
+    "maps"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "address",
+    "typing",
+    "not-found",
+    "words",
+    "no-answer",
+    "answered"
+   ],
+   "height": 700,
+   "width": "container",
+   "apps": [
+    "support",
+    "logistics",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/address-fields/say-where-it-happened.html",
+   "preview": "web/inputs/address-fields/previews/say-where-it-happened.jpg",
+   "previewSize": [
+    680,
+    695
+   ],
+   "previewPhone": "web/inputs/address-fields/previews/say-where-it-happened-phone.jpg"
+  },
+  {
    "id": "point-on-the-map",
    "name": "Map pin picker",
    "usefulness": 44,
@@ -1698,7 +1862,7 @@
      "as": "alternative"
     },
     {
-     "ref": "maps/service-area",
+     "ref": "address-fields/say-where-it-happened",
      "as": "alternative"
     }
    ],

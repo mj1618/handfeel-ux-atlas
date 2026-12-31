@@ -4,7 +4,7 @@
   "section": "inputs",
   "usefulness": 91,
   "job": "Let someone enter a date, a time or a length, and see what was understood.",
-  "summary": "Date input with calendar or words, several or partial dates, month picker, time picker, duration, zones, birthday.",
+  "summary": "Date input with calendar or words, several, partial or past dates, month, time, duration, zones, birthday.",
   "aka": [
     "date picker",
     "datepicker",
@@ -43,7 +43,14 @@
     "approximate date",
     "fuzzy date",
     "unknown day",
-    "year only"
+    "year only",
+    "backdate",
+    "backdated entry",
+    "late entry",
+    "record in the past",
+    "effective date",
+    "entered late",
+    "log past activity"
   ],
   "tags": [
     "date",
@@ -121,6 +128,11 @@
       "if": "People think in words: fri, next friday, in 3 weeks",
       "use": "type-it-in-words",
       "because": "Suggestions show the date each reading gives before it is taken. Where a calendar must be there too, the date input reads the same words."
+    },
+    {
+      "if": "People write something down after it happened: a call, a payment, a stock count",
+      "use": "backdate-an-entry",
+      "because": "Now is ready to go, Earlier takes two boxes, and the list shows both times, so nobody has to pretend."
     }
   ],
   "compare": {
@@ -222,6 +234,13 @@
         "Today to a year ahead",
         "3 or 4 keys",
         "Fair: needs the keyboard"
+      ],
+      "backdate-an-entry": [
+        "Something that already happened",
+        "Now, or a day and time",
+        "The last 30 days",
+        "None for now, 6 keys else",
+        "Good: one column"
       ]
     }
   },
@@ -260,7 +279,8 @@
     "A day picker for a month. People press the 1st, or the last day, and the report then has one day in it.",
     "Q1 without its months. It means January to one firm and July to the next.",
     "Reading every word that could be a date: \"the march report\" then gets a due date. Take only what is certain, and let people say it is not one.",
-    "Saving \"2019\" as 1 January 2019. Later nobody can tell a known day from an invented one."
+    "Saving \"2019\" as 1 January 2019. Later nobody can tell a known day from an invented one.",
+    "Overwriting the time of entry with the time it happened. Keep both, and show both when they are far apart."
   ],
   "usedIn": [
     "event-editors",
@@ -270,7 +290,8 @@
     "rosters",
     "leave",
     "time-tracking",
-    "booking-screen"
+    "booking-screen",
+    "crm-screen"
   ],
   "goesWith": [
     "date-ranges",
@@ -280,7 +301,8 @@
     "text-fields",
     "report-builders",
     "repeat-rules",
-    "quick-create"
+    "quick-create",
+    "timelines"
   ],
   "sources": [
     {
@@ -521,6 +543,30 @@
       "publisher": "Library of Congress",
       "howUsed": "Storing a date with unknown parts, or marked as approximate.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Create or log activities on a record",
+      "url": "https://knowledge.hubspot.com/records/manually-log-activities-on-records",
+      "publisher": "HubSpot",
+      "howUsed": "A logged call has its own date and time, set to when the activity occurred. Basis for backdate-an-entry.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Time tracking",
+      "url": "https://docs.gitlab.com/user/project/time_tracking/",
+      "publisher": "GitLab",
+      "howUsed": "A day in the past can be added when time is logged",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Backdate subscriptions",
+      "url": "https://docs.stripe.com/billing/subscriptions/backdating",
+      "publisher": "Stripe",
+      "howUsed": "A start date in the past is a setting of its own, with a choice of what happens to the time in between",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1938,6 +1984,115 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "backdate-an-entry",
+      "name": "Backdated entry",
+      "usefulness": 49,
+      "idea": "Log something as Now or Earlier. A late entry shows when it happened and when it was written down.",
+      "bestFor": "Logs of what people did: calls, visits, payments, readings, stock counts, time sheets, incidents.",
+      "avoidWhen": "The time of entry is the only one that counts, such as a signature or an audit log. Then there is nothing to change.",
+      "tradeoffs": {
+        "gains": [
+          "The usual case, now, costs nothing",
+          "The list stays in the order things happened",
+          "Nobody has to hide that an entry is late, because both times are kept"
+        ],
+        "costs": [
+          "Every record needs two times, and every report has to say which one it uses",
+          "Figures of a past week can change after they were read"
+        ]
+      },
+      "seenIn": [
+        "HubSpot",
+        "GitLab",
+        "Stripe Billing"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A short form, \"Log a call\", with a text box for what was said.",
+          "The question \"When did it happen?\" with two choices: Now (chosen) and Earlier.",
+          "With Now: the day and time in one line. With Earlier: a Day box with calendar and a Time box with a list in steps of 15 minutes.",
+          "One line that reads the answer back: \"Thu 6 May, 10:15 am, 5 days ago. The entry will also show that you wrote it down today.\"",
+          "The button Log call.",
+          "Beside it the activity list, newest first. An entry written down more than an hour later has a grey mark \"Entered late\" and the time of entry."
+        ],
+        "flow": [
+          "Write what was said and press Log call: the entry gets the present time.",
+          "Or press Earlier: Day and Time open empty in the same place and the cursor stands in Day.",
+          "Type thu, yesterday or 6 May, or pick a day; then type or pick the time. The line says how long ago that is.",
+          "Press Log call. The entry slips into its place in the list, tinted, with both times.",
+          "A message offers Undo for 10 seconds; it takes the entry away and puts the form back as it was."
+        ],
+        "behaviour": [
+          "Two times are stored: happened (the person sets it) and entered (the system sets it, nobody can change it).",
+          "The list, reports and reminders go by happened. The mark appears when the two are more than an hour apart.",
+          "A weekday means the last one: thu on a Tuesday is five days back. A date without a year is the last one that has passed.",
+          "No day or time to come. Not more than 30 days back; the limit is a setting.",
+          "Earlier never fills in a guess: both boxes start empty.",
+          "After saving the form is empty and back on Now, so the next entry does not take over the old day."
+        ],
+        "states": [
+          "Earlier, filled in: the line reads the time back.",
+          "Now: only the day and time in one line.",
+          "Just saved: the entry in its place, tinted, with Undo.",
+          "Not come yet: \"5:00 pm has not come yet. It is 2:40 pm.\"",
+          "Too long ago: \"18 Mar 2027 is more than 30 days ago. Ask an admin to add it.\"",
+          "Day missing: \"Choose the day it happened.\""
+        ],
+        "keyboard": [
+          "Tab: text, Now, Earlier, Day, calendar, Time, Log call",
+          "Space or Enter on Earlier: opens the two boxes and goes to Day",
+          "Enter in Day: reads what was typed and logs the call",
+          "Arrow keys in the calendar and in the list of times"
+        ],
+        "phone": "One column, the form first and the list below it. Day and Time stay side by side, the button takes the full width.",
+        "a11y": [
+          "Now and Earlier are pressed buttons in a group named after the question.",
+          "The line that reads the answer back is a polite live region and describes the question.",
+          "An error marks its own box, and the focus goes there after Log call."
+        ],
+        "copy": [
+          "Ask when it happened, never \"Effective date\" or \"Transaction timestamp\".",
+          "\"Entered late\" is a fact, not a telling-off: grey, never red.",
+          "Say what to do with a date to come: \"A call to come belongs in the calendar.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "date-time-fields-on-phone",
+          "how": "Now is chosen; Earlier opens a sheet with Yesterday, This morning and wheels for day and time."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Log a call with Northgate Dental, last Thursday at ten.\" It repeats the day and the date."
+        }
+      ],
+      "alternatives": [
+        "fixed-parts",
+        "type-or-pick",
+        "as-exact-as-you-know",
+        "timelines"
+      ],
+      "states": [
+        "earlier",
+        "now",
+        "just-saved",
+        "not-come-yet",
+        "too-long-ago",
+        "day-missing"
+      ],
+      "height": 540,
+      "width": "container",
+      "apps": [
+        "crm",
+        "accounting",
+        "projects",
+        "health"
       ]
     },
     {

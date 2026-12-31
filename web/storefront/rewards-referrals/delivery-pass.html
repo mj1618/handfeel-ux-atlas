@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery pass</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  main { padding-block: var(--sp-8) var(--sp-16); } h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-12); align-items: start; } .two > * { min-width: 0; } .left { display: grid; gap: var(--sp-5); } .left > * { min-width: 0; } .left > .ui-segment { justify-self: start; }
+  .plans { display: grid; gap: var(--sp-3); border: 0; margin: 0; padding: 0; min-width: 0; } .plan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .plan:hover { background: var(--wash-1); }
+  .plan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .plan:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .plan:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .plan b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .plan .cost { text-align: right; } .plan small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .days { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; } .days i { min-width: 36px; padding: 2px 6px; border: 1px solid var(--line); border-radius: var(--r-sm); font-style: normal; font-size: var(--fs-12); line-height: 18px; text-align: center; color: var(--text-muted); } .days .is-on { border-color: var(--strong); background: var(--strong); color: var(--on-strong); }
+  .plan .keeps { align-self: end; margin-top: 8px; text-align: right; color: var(--text); } .go { display: grid; gap: var(--sp-3); } .go .ui-btn { width: 100%; }
+  .own { display: grid; gap: var(--sp-3); } .own li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); } .own li .ui-icon { color: var(--good); } .own .is-off { color: var(--text-muted); } .own .verdict { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
+  .lines li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 12px 0; border-bottom: 1px solid var(--line); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .lines .end { flex: none; text-align: right; }
+  .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-5); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .offer p { grid-column: 1; } .offer b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .offer .ui-btn { grid-area: 1 / 2 / 3; }
+  .free { font-weight: var(--fw-strong); } .mine { display: grid; gap: var(--sp-8); max-width: 640px; } .mine .big { text-wrap: balance; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); } .ways { display: grid; gap: var(--sp-3); }
+  @media (max-width: 860px) { main { padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 26px; line-height: 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .plan { padding: var(--sp-4); } }
+  @media (max-width: 520px) { .offer { grid-template-columns: minmax(0, 1fr); } .offer .ui-btn { grid-area: auto; margin-top: 8px; } .left > .ui-segment { justify-self: stretch; display: flex; } .left > .ui-segment button { flex: 1; } .big { font-size: 36px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page" id="view" tabindex="-1" style="outline:0"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="end-t"></h2></div><div class="ui-dialog__body"><p id="end-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="end">End the pass</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="plan"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan" id="plan-l"></div><p class="ui-small ui-muted" id="plan-p" style="margin-top:12px"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Change plan</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="card"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Pay with another card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Card"><label class="ui-choice"><input class="ui-radio" type="radio" name="cd" value="Mastercard ending 8820" checked><span>Mastercard ending 8820</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cd" value="Visa ending 4471"><span class="ui-choice__text"><span>Visa ending 4471</span><span class="ui-small ui-muted">Declined today</span></span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="pay" id="card-go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, addMonths, fromIso, MONTHS } = ui.date, m = ui.money;
+const say = (d, year) => `${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const FEE = 8, LEAST = 15, TRIAL = 30;
+const PLANS = { midweek: { name: 'Midweek', when: 'Tuesday to Thursday', days: [2, 3, 4], month: 4.9, year: 49 }, any: { name: 'Any day', when: 'Monday to Saturday', days: [1, 2, 3, 4, 5, 6], month: 7.9, year: 79 } };
+const OFTEN = ['2026-12-14', '2026-12-08', '2026-11-27', '2026-11-12', '2026-10-31'].map(fromIso), SELDOM = ['2026-11-12'].map(fromIso);
+const BASKET = [['Single origin, 250 g', 'Whole beans', 17], ['Filter papers, 100', '', 9.5]], goods = BASKET.reduce((n, l) => n + l[2], 0);
+let page, plan, per, past, added, pass, card;
+const cost = (p, by = per) => PLANS[p][by], unit = (by = per) => by === 'year' ? 'a year' : 'a month', price = (p, by) => `${m(cost(p, by))} ${unit(by)}`;
+// Three months of the pass, set against what these same deliveries cost
+const covers = (p, d) => PLANS[p].days.includes(d.getDay()), saved = (p) => past.filter((d) => covers(p, d)).length * FEE, three = (p) => per === 'year' ? cost(p) / 4 : cost(p) * 3, kept = (p) => saved(p) - three(p);
+const ends = () => addDays(today(), TRIAL), remind = () => addDays(ends(), -3);
+
+function offer() {
+  const k = kept(plan), good = k > 0;
+  return `<header><h1 tabindex="-1">Free delivery on every order</h1><p class="lead">One price for all your deliveries, instead of ${m(FEE)} each time.</p></header>
+  <div class="two"><div class="left">
+    <span class="ui-segment" role="group" aria-label="Pay"><button type="button" data-value="month" aria-pressed="${per === 'month'}" id="s-m">Monthly</button><button type="button" data-value="year" aria-pressed="${per === 'year'}" id="s-y">Yearly, 2 months free</button></span>
+    <fieldset class="plans" aria-label="Plan">${Object.entries(PLANS).map(([id, p]) => { const x = kept(id); return `<label class="plan"><input type="radio" name="p" id="p-${id}" value="${id}"${id === plan ? ' checked' : ''}><span><b>${p.name}</b><small>${p.when}</small></span><span class="cost"><b class="ui-num">${m(cost(id))}</b><small>${unit()}${per === 'year' ? `, ${m(cost(id) / 12)} a month` : ''}</small></span><span class="days" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map((d) => `<i${p.days.includes(d) ? ' class="is-on"' : ''}>${WD[d]}</i>`).join('')}</span><small class="keeps">${x > 0 ? `You would have saved ${m(x)}` : `${m(-x)} more than you paid`}</small></label>`; }).join('')}</fieldset>
+    <div class="go"><button class="ui-btn ui-btn--xl${good ? ' ui-btn--primary' : ''}" type="button" id="start">Try it free for ${TRIAL} days</button><p class="ui-small ui-muted pretty">Nothing to pay today. From ${say(ends())} it costs ${price(plan)}, from ${card}. We email you on ${say(remind())}, and you can end it any time.</p></div>
+    <div class="ui-accordion"><details><summary>What does it cover?</summary><p>Every order over ${m(LEAST)} to one address, one delivery a day, on the days of your plan. On other days a delivery costs ${m(FEE)}, as before.</p></details><details><summary>What happens when I end it?</summary><p>You pay nothing more. The pass works until the last day you paid for. If you had no delivery since the last payment, you get that payment back.</p></details></div>
+  </div>
+  <aside class="own" aria-labelledby="own-t"><h2 id="own-t">On your own orders</h2><p class="verdict" role="status">${good ? `${PLANS[plan].name} would have saved you ${m(k)} in three months` : `Not worth it yet: you would have paid ${m(-k)} more`}</p>
+    <ul aria-label="Deliveries you paid for since October">${past.map((d) => { const on = covers(plan, d); return `<li${on ? '' : ' class="is-off"'}>${on ? ui.icon('check', 'sm') : '<span></span>'}<span>${WD[d.getDay()]} ${say(d)}${on ? '' : ', not covered'}</span><span class="ui-num">${m(FEE)}</span></li>`; }).join('')}</ul>
+    <dl class="ui-totals"><dt>Deliveries covered</dt><dd>${m(saved(plan))}</dd><dt>Pass, three months</dt><dd>${m(-three(plan))}</dd><div class="ui-totals__sum"><dt>${good ? 'You keep' : 'You lose'}</dt><dd>${m(Math.abs(k))}</dd></div></dl>
+    ${good ? '' : '<p class="ui-small ui-muted pretty">It pays for itself from about one small order a month. Until then, stay as you are.</p>'}</aside></div>`;
+}
+function basket() {
+  const p = PLANS[plan], fee = added ? 0 : FEE, sum = goods + fee;
+  return `<header><h1 tabindex="-1">Basket</h1></header>
+  <div class="two"><div class="left"><ul class="lines">${BASKET.map(([n, d, x]) => `<li><span>${n}${d ? `<small>${d}</small>` : ''}</span><span class="ui-num end">${m(x)}</span></li>`).join('')}${added ? `<li><span>Delivery pass, ${p.name.toLowerCase()}<small>Free until ${say(ends())}, then ${price(plan)}</small></span><span class="end"><span class="ui-num">${m(0)}</span><br><button class="ui-btn ui-btn--link" type="button" id="drop" aria-label="Remove the delivery pass">Remove</button></span></li>` : ''}</ul>
+    ${added ? '' : `<section class="offer" aria-label="Delivery pass"><p><b>Get this delivery free, save ${m(FEE)} now</b></p><p class="ui-small pretty">Try the delivery pass free for ${TRIAL} days, then ${price(plan)}. End it any time. <a class="ui-link" href="#pass" id="see">Compare plans</a></p><button class="ui-btn" type="button" id="add">Add free trial</button></section>`}</div>
+  <aside class="own" aria-label="Total"><dl class="ui-totals" aria-live="polite"><dt>Items</dt><dd>${m(goods)}</dd><dt>Delivery, ${say(addDays(today(), 1))}</dt><dd${added ? ' class="free"' : ''}>${added ? 'Free' : m(FEE)}</dd><div class="ui-totals__sum"><dt>To pay</dt><dd>${m(sum)}</dd></div></dl><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="checkout">Check out</button><p class="ui-small ui-muted pretty">${added ? `We email you on ${say(remind())}, before the first payment.` : 'Orders over $40.00 are delivered free without a pass.'}</p></aside></div>`;
+}
+function mine() {
+  const s = pass, p = PLANS[s.plan], used = s.n * FEE;
+  const title = s.failed ? 'Your payment did not go through' : s.ending ? `Your pass ends on ${say(s.next)}` : s.trial ? `Free delivery until ${say(s.next)}` : `You are ${m(used - s.paid)} ahead`;
+  const line = s.failed ? `${card} was declined today. Your pass still works until ${say(addDays(today(), 7))}. After that a delivery costs ${m(FEE)} again.` : s.ending ? `No more payments. Until then every delivery stays free, and after it costs ${m(FEE)}.` : s.trial ? `Your next order over ${m(LEAST)} comes free. We email you on ${say(addDays(s.next, -3))}, before the first payment.` : `${s.n} deliveries since ${say(s.since)} would have cost ${m(used)}. You paid ${m(s.paid)} for the pass.`;
+  return `<div class="mine"><header><p class="ui-muted">Your delivery pass</p><h1 tabindex="-1">${title}</h1><p class="lead">${line}</p></header>
+  ${s.failed ? `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ui-dialog="card">Pay with another card</button><button class="ui-btn ui-btn--lg" type="button" id="again">Try ${card} again</button></div>` : s.ending ? '<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="keep">Keep my pass</button></div>' : ''}
+  <dl class="ui-dl ui-dl--rows"><div><dt>Plan</dt><dd>${p.name}, ${p.when}</dd>${s.ending || s.failed ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="plan" aria-label="Change plan">Change</button>'}</div>
+  ${s.later ? `<div><dt>From ${say(s.next)}</dt><dd>${PLANS[s.later].name}, ${PLANS[s.later].when}</dd></div>` : ''}
+  <div><dt>${s.ending ? 'Last day' : s.failed ? 'Due today' : s.trial ? 'First payment' : 'Next payment'}</dt><dd>${s.ending ? say(s.next, true) : `${m(cost(s.later || s.plan, s.per))}${s.failed ? '' : ` on ${say(s.next, true)}`}`}</dd></div>
+  ${s.ending ? '' : `<div><dt>Paid from</dt><dd>${card}</dd></div>`}<div><dt>Covers</dt><dd>Orders over ${m(LEAST)}, one delivery a day</dd></div></dl>
+  ${s.ending || s.failed ? '' : `<div class="acts"><a class="ui-btn" href="#shop">Go to the shop</a><button class="ui-btn ui-btn--ghost" type="button" data-ui-dialog="end">${s.trial ? 'End the trial' : 'End the pass'}</button></div>`}</div>`;
+}
+const draw = (focus) => { const id = !focus && document.activeElement.id; $('#view').innerHTML = { offer, basket, mine }[page](); const t = id && document.getElementById(id) || focus && $(typeof focus === 'string' ? focus : 'h1'); if (t) t.focus({ preventScroll: true }); if (focus === true) scrollTo(0, 0); };
+const begin = () => { pass = { plan, per, trial: true, next: ends(), n: 0, paid: 0 }; page = 'mine'; draw(true); ui.settle($('#view')); };
+const busy = (b, then) => { if (b.hasAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(then, 700); };
+const paid = () => { const n = cost(pass.plan, pass.per); pass = { ...pass, failed: false, paid: pass.paid + n, next: addMonths(today(), 1) }; draw(true); ui.toast(`${m(n)} paid from ${card}`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; page = s === 'basket' ? 'basket' : ['trial-started', 'active', 'ending', 'payment-failed'].includes(s) ? 'mine' : 'offer'; plan = 'any'; per = 'month'; added = false; card = 'Visa ending 4471'; past = s === 'not-worth-it' ? SELDOM : OFTEN; if (s === 'not-worth-it') plan = 'midweek';
+  pass = s === 'trial-started' ? { plan, per, trial: true, next: ends(), n: 0, paid: 0 } : { plan, per, since: fromIso(s === 'payment-failed' ? '2026-09-28' : '2026-10-05'), next: fromIso(s === 'payment-failed' ? '2026-12-28' : '2027-01-05'), n: 7, paid: 23.7, ending: s === 'ending', failed: s === 'payment-failed' };
+  draw();
+});
+$('#view').addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) { per = e.detail.value; draw(); } });
+$('#view').addEventListener('change', (e) => { if (e.target.name === 'p') { plan = e.target.value; draw(); } });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); if (a.id === 'see') { page = 'offer'; draw(true); } else ui.toast('Not part of this demo', { replace: true }); return; }
+  const b = e.target.closest('button'), id = b && b.id;
+  if (id === 'start') busy(b, begin);
+  if (id === 'add') { added = true; draw('#drop'); ui.say('Free trial added. Delivery is free'); }
+  if (id === 'drop') { added = false; draw('#add'); ui.say('Pass removed'); }
+  if (id === 'checkout') { if (added) busy(b, () => { begin(); ui.toast('Order placed, delivery free', { kind: 'good' }); }); else ui.toast('The checkout is a page of its own', { replace: true }); }
+  if (id === 'keep') { pass.ending = false; draw(true); ui.toast('Your pass goes on'); }
+  if (id === 'again') busy(b, () => { b.removeAttribute('aria-busy'); ui.toast(`${card} was declined again`, { kind: 'bad' }); });
+});
+$('#end').addEventListener('ui:open', () => { $('#end-t').textContent = pass.trial ? 'End the free trial?' : 'End your delivery pass?'; $('#end-p').textContent = `Deliveries stay free until ${say(pass.next)}, and you pay nothing more. After that each one costs ${m(FEE)}.`; });
+$('#end').addEventListener('close', () => { if ($('#end').returnValue !== 'end') return; pass.ending = true; pass.later = ''; draw(true); });
+$('#plan').addEventListener('ui:open', () => { $('#plan-l').innerHTML = Object.entries(PLANS).map(([id, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="np" value="${id}"${id === (pass.later || pass.plan) ? ' checked' : ''}><span class="ui-choice__text"><span>${p.name}, ${price(id, pass.per)}</span><span class="ui-small ui-muted">${p.when}</span></span></label>`).join(''); $('#plan-p').textContent = `The new plan starts on ${say(pass.next)}, with the next payment.`; });
+$('#plan').addEventListener('close', () => { if ($('#plan').returnValue !== 'save') return; const v = $('[name=np]:checked').value; pass.later = v === pass.plan ? '' : v; draw(); ui.toast(pass.later ? `${PLANS[v].name} from ${say(pass.next)}` : `You stay on ${PLANS[v].name}`); });
+$('#card').addEventListener('ui:open', () => { $('#card-go').textContent = `Pay ${m(cost(pass.plan, pass.per))}`; });
+$('#card').addEventListener('close', () => { if ($('#card').returnValue !== 'pay') return; const c = $('[name=cd]:checked').value; if (c === card) return ui.toast(`${card} was declined again`, { kind: 'bad' }); card = c; paid(); });
+</script>
+</body>
+</html>

@@ -104,6 +104,7 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - [Order cards by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
 - [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 - Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
+- Alternative to [Post-purchase question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/question-after-buying.md) in Surveys: One question on the thank-you page, right after the order. One press answers it.
 
 ## Tested by agents, not by people
 

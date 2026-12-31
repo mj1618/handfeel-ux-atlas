@@ -82,6 +82,7 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
 - Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- Alternative to [Cropped close-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-mockups/cropped-close-up.md) in Product mockups: No device at all: one part of the screen, large, running out at the edge.
 
 ## Tested by agents, not by people
 

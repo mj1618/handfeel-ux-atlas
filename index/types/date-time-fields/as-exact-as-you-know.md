@@ -3,7 +3,7 @@
 
 Give a year, or month and year, when the day is unknown; add About, Before or After.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things people half remember: when it was bought, installed or began, earlier jobs, medical and family history, archives.
@@ -85,3 +85,4 @@ How sure takes the first row, Day, Month and Year the second, each with its tick
 - [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Backdated entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/backdate-an-entry.md): Log something as Now or Earlier. A late entry shows when it happened and when it was written down.

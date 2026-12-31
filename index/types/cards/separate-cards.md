@@ -3,7 +3,7 @@
 
 Every item has its own card with its own text and buttons.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about ten cases that each need reading and a decision

@@ -70,4 +70,4 @@ The same order. Field and button stay side by side.
 
 - [Check gift card balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/check-balance.md): Type the number and PIN, or scan the card, and see what is left in one large figure.
 - [Pay part with a gift card](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/pay-part-with-gift-card.md): Tick the gift card at checkout, and choose another way to pay for the rest.
-- [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-history.md) in Loyalty points and referrals: Every point earned, used or ended with its reason, and on top what ends next.
+- [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-history.md) in Loyalty points, referrals and delivery pass: Every point earned, used or ended with its reason, and on top what ends next.

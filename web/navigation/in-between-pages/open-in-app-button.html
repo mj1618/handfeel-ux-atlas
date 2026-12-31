@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in app button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100vh; background: var(--surface); } [hidden] { display: none !important; } main { width: min(880px, 100%); padding: var(--sp-10) var(--sp-6); }
+  .file { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .file > .ui-icon { flex: none; width: 28px; height: 28px; } .file .ui-two { flex: 1; min-width: 0; } .file .ui-two > span { font-size: var(--fs-16); font-weight: 600; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); margin: var(--sp-10) 0 0; } .forms figure { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; } .forms figcaption { color: var(--text-muted); font-size: var(--fs-13); } .op { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; max-width: 100%; }
+  .am { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--strong); color: var(--on-strong); font-size: 12px; line-height: 1; font-weight: 600; }
+  .bar { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-lg); } @media (min-width: 641px) { #help { width: 320px; } } #help h2 { margin: 0; font-size: var(--fs-16); } #help p { margin: 4px 0 12px; color: var(--text-muted); } #help .ui-btn + .ui-btn { margin-top: 8px; }
+  @media (max-width: 640px) { #txt { display: inline-block; padding: 12px 0 !important; } .bar .ui-btn { min-width: 44px; } body { place-items: start stretch; } main { padding: var(--sp-6) var(--sp-4); } .file { flex-wrap: wrap; padding: var(--sp-4); } .file .ui-two { flex-basis: 60%; } .file .op, .file .op .ui-btn { width: 100%; } .forms { grid-template-columns: 1fr; gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main><div class="file"><i data-ui-icon="table"></i><span class="ui-two"><span>Price list 2027</span><small>Edited by Hannah Cole, 2:41 pm</small></span><div class="op" data-op="ready" data-main></div></div>
+<div class="forms"><figure><div class="op" data-op="opening" data-hold></div><figcaption>Opening</figcaption></figure><figure><div class="op" data-op="asked"></div><figcaption>After it was pressed</figcaption></figure><figure><div class="op" data-op="missing"></div><figcaption>App not installed</figcaption></figure>
+<figure><div class="bar" role="group" aria-label="File"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Share" data-away><i data-ui-icon="user-plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Download" data-away><i data-ui-icon="download"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Open in the Harrow app" id="mini"><span class="am" aria-hidden="true">H</span></button></div><figcaption>In a toolbar</figcaption></figure>
+<figure><button class="ui-btn" type="button" disabled><span class="am" aria-hidden="true">H</span>Open in app</button><figcaption>Not possible: file still uploads</figcaption></figure><figure><a class="ui-link" href="#x" id="txt" style="padding:8px 0">Open in the Harrow app</a><figcaption>As a link in a message</figcaption></figure></div></main>
+<div class="ui-popover ui-popover--sheet" id="help" popover aria-labelledby="hh"><h2 id="hh">The app did not open?</h2><p>Perhaps it is not on this computer yet.</p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-h="get">Get the Harrow app</button><button class="ui-btn ui-btn--block" type="button" data-h="file">Download the file</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" data-ui-close>Keep working here</button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+document.addEventListener('click', e => { if (e.target.closest('[data-away]')) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+/* ready > opening > asked. The page never says "opened": it cannot know. Without the app, the help opens by itself. */
+const am = '<span class="am" aria-hidden="true">H</span>', help = $('#help');
+function draw(op, s, focus) { op.dataset.op = s; const get = s === 'missing';
+  op.innerHTML = s === 'opening' ? '<button class="ui-btn ui-btn--spin" type="button" aria-busy="true">Opening the app</button>' : '<button class="ui-btn' + (op.dataset.main != null && s === 'ready' ? ' ui-btn--primary' : '') + '" type="button" data-press>' + (get ? ui.icon('download') + 'Get the Harrow app' : am + (s === 'asked' ? 'Open again' : 'Open in app')) + '</button>' + (s === 'asked' ? '<button class="ui-btn ui-btn--link" type="button" data-why>Did not open?</button>' : '');
+  if (focus) $('button', op).focus(); }
+const start = op => { draw(op, 'opening', true); setTimeout(() => { draw(op, 'asked', op.contains(document.activeElement) || document.activeElement === document.body); ui.settle(op); if (st === 'not-installed') ui.show(help, $('[data-why]', op), { align: 'end' }); else ui.toast('Look for the Harrow window'); }, 1200); };
+document.querySelectorAll('[data-op]').forEach(op => { draw(op, op.dataset.op); op.addEventListener('click', e => { if (e.target.closest('[data-press]')) op.dataset.op === 'missing' ? ui.toast('The download page opens in a new tab') : start(op); if (e.target.closest('[data-why]')) ui.show(help, e.target.closest('[data-why]'), { align: 'end' }); }); });
+$('#mini').onclick = $('#txt').onclick = e => { e.preventDefault(); ui.toast('Look for the Harrow window'); };
+help.addEventListener('click', e => { const h = e.target.closest('[data-h]')?.dataset.h; if (!h) return; ui.hide(help); ui.toast(h === 'get' ? 'The download page opens in a new tab' : 'Price list 2027.xlsx is in your downloads'); });
+const main = $('[data-main]'); if (st === 'asked') draw(main, 'asked'); if (st === 'not-installed') { draw(main, 'asked'); queueMicrotask(() => ui.show(help, $('[data-why]', main), { align: 'end' })); }
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Many short quotes in columns; press a topic to read only those, problems included.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with ten or more willing customers who value different things, and a page of its own for customers
@@ -81,7 +81,6 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - tablet: Two columns; topics on one or two rows.
 - tv: One quote at a time in large type in a shop or at a stand, changed every fifteen seconds.
 - voice: "What do people say about missed appointments?" One quote with its name, then "Another one?".
-- Equivalent to [Reviews-first profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.
 
 ## Also consider
 
@@ -90,6 +89,7 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - [Masonry grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
 - Alternative to [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- Alternative to [Community section](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/community-section.md): Channels with member counts beside this week's questions; open one to read the best answer.
 - Alternative to [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
 
 ## Tested by agents, not by people

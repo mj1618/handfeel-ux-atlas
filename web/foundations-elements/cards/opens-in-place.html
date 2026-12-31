@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card that opens in place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .cap { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; margin: 0; padding: 0; list-style: none; }
+  .grid > li { min-width: 0; }
+  .c { position: relative; border-color: var(--line-press); overflow-wrap: anywhere; transition: border-color var(--dur-1); }
+  .c p, .c h3, .c h4, .c ul { margin: 0; padding: 0; }
+  /* The heading holds the button. Its ::after covers the short part, so all of that opens and closes the card. */
+  .sum { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); }
+  .sum h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .sum h3 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline: 0; }
+  .sum h3 button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  .sum h3 button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sum:has(button:hover) { background: color-mix(in oklab, var(--text) 3%, var(--surface)); }
+  .sum .go { color: var(--text-muted); line-height: 0; padding-top: 2px; } .sum .go .ui-icon { transition: transform var(--dur-2) var(--ease-out); } .is-open > .sum .go .ui-icon { transform: rotate(180deg); }
+  .sum p { grid-column: 1 / -1; } .sum .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); margin-top: var(--sp-2); }
+  .more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-3) var(--ease-out), visibility var(--dur-3); } .is-open > .more { grid-template-rows: 1fr; visibility: visible; }
+  .more > div { min-height: 0; overflow: hidden; } .more .in { margin: 0 var(--sp-5); padding: var(--sp-4) 0 var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-4); }
+  .in h4 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .tasks { list-style: none; display: grid; gap: 6px; margin-top: 6px !important; } .tasks li { display: flex; justify-content: space-between; gap: var(--sp-3); } .tasks li span:last-child { flex: none; color: var(--text-muted); }
+  .in .ui-dl { margin: 0; } .in .ui-btn { justify-self: start; }
+  /* The card that grows: it lies over the whole group, so nothing else moves. */
+  .big { position: absolute; inset: 0 0 auto; z-index: 3; box-shadow: var(--shadow); background: var(--surface); outline: 0; }
+  .big__head { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-4) var(--sp-3) var(--sp-3) var(--sp-5); } .big__head > div { flex: 1; min-width: 0; } .big__head h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .big .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: 1px solid var(--line); } .big .in .note { grid-column: 1 / -1; max-width: 70ch; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); gap: var(--sp-6); } .sum { padding: var(--sp-4); } .more .in { margin-inline: var(--sp-4); }
+    .big { position: fixed; inset: 0; z-index: 20; border: 0; border-radius: 0; overflow: auto; } .big__head { position: sticky; top: 0; background: var(--surface); padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4); } .big .in { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Card that opens in place</h1>
+  <section aria-labelledby="h-a"><h2 class="cap" id="h-a">The part below opens</h2><ul class="grid" id="a"></ul></section>
+  <section aria-labelledby="h-b"><h2 class="cap" id="h-b">Grows over its neighbours</h2><ul class="grid" id="b"></ul></section>
+</main>
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, state = ui.state;
+  const P = [
+    { id: 'website', name: 'Website redesign', client: 'Harbour Supplies', done: '8 of 12 tasks done', due: 'Due 22 January', who: 'Priya Raghunathan', spent: '$18,400 of $24,000', next: [['Check the forms on a phone', '7 Jan'], ['Move 84 product pages', '12 Jan'], ['Show the shop team', '19 Jan']], note: 'The new home page is approved. Product pages move over in two batches, so the shop stays open.' },
+    { id: 'stock', name: 'Stock system', client: 'Bellbird Dental', done: '3 of 9 tasks done', due: 'Due 12 February', who: 'Malik Osei', spent: '$6,150 of $21,000', next: [['Count the store room', '8 Jan'], ['Import 1,240 products', '15 Jan'], ['Test the scanner', '22 Jan']], note: 'The scanner arrives on 6 January. Until then the count is done on paper.' },
+    { id: 'fitout', name: 'Office fit-out, Newcastle and Lake Macquarie', client: 'Fitzgerald-Nakamura Engineering', done: 'Waiting for approval', due: 'Due 30 April', who: 'Imogen Kerr', spent: '$0 of $64,900', next: [['Get the quote approved', '4 Jan'], ['Book the electrician', '11 Jan']], note: 'Work starts when the quote is approved. Both offices are done one after the other.' }];
+  const by = (id) => P.find((p) => p.id === id);
+  const tasks = (p) => `<div><h4>Next tasks</h4><ul class="tasks">${p.next.map(([t, d]) => `<li><span>${t}</span><span>${d}</span></li>`).join('')}</ul></div>`;
+  const facts = (p) => `<dl class="ui-dl ui-dl--start"><dt>Lead</dt><dd>${p.who}</dd><dt>Spent</dt><dd class="ui-num">${p.spent}</dd></dl>`;
+  const sum = (p, attrs, icon) => `<div class="sum"><h3><button type="button" ${attrs}>${esc(p.name)}</button></h3><span class="go">${icon}</span><p class="ui-muted">${esc(p.client)}</p><p class="foot"><span>${p.done}</span><span class="ui-muted">${p.due}</span></p></div>`;
+  const GROW = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4h4v4M16 4l-5 5M8 16H4v-4M4 16l5-5"/></svg>';
+
+  /* Way 1: the part below opens. Neighbours keep their height, the next row moves down. */
+  const body = (p) => `${tasks(p)}${facts(p)}<a class="ui-btn" href="#${p.id}">Open project</a>`;
+  const WAIT = '<span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:90%"></span><span class="ui-skel" style="width:50%"></span>';
+  const FAIL = '<p>The details did not load. The rest of the card is fine.</p><button class="ui-btn" type="button" data-again>Try again</button>';
+  $('#a').innerHTML = P.map((p) => `<li><article class="ui-card c" data-id="${p.id}">${sum(p, `aria-expanded="false" aria-controls="m-${p.id}" data-fold`, ui.icon('chevron-down'))}<div class="more" id="m-${p.id}"><div><div class="in">${body(p)}</div></div></div></article></li>`).join('');
+  const fold = (card, open) => { card.classList.toggle('is-open', open); $('[data-fold]', card).setAttribute('aria-expanded', open); };
+
+  /* Way 2: the card grows over the whole group. The rest waits underneath, and Escape or a press outside puts it back. */
+  $('#b').innerHTML = P.map((p) => `<li><article class="ui-card c" data-id="${p.id}">${sum(p, 'aria-haspopup="dialog" data-grow', GROW)}</article></li>`).join('');
+  let big = null, from = null;
+  const phone = () => matchMedia('(max-width: 640px)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const shape = () => { const b = big.getBoundingClientRect(), f = from.getBoundingClientRect(); return `inset(${Math.max(0, f.top - b.top)}px ${Math.max(0, b.right - f.right)}px ${Math.max(0, b.bottom - f.bottom)}px ${Math.max(0, f.left - b.left)}px round 10px)`; };
+  const others = (off) => { [...$('#b').children].forEach((li) => { if (!li.contains(big)) li.inert = off; }); if (phone() || !off) { $('#a').parentElement.inert = off; document.documentElement.style.overflow = off ? 'hidden' : ''; } };
+  function grow(id, still) {
+    if (big) return; const p = by(id); from = $(`#b [data-id="${id}"]`);
+    big = document.createElement('article'); big.className = 'ui-card c big'; big.tabIndex = -1; big.setAttribute('role', 'dialog'); big.setAttribute('aria-labelledby', 'big-h');
+    big.innerHTML = `<div class="big__head"><div><h3 id="big-h">${esc(p.name)}</h3><p class="ui-muted">${esc(p.client)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shrink aria-label="Close ${esc(p.name)}">${ui.icon('x')}</button></div><div class="in"><p class="note">${p.note}</p>${tasks(p)}<div class="ui-stack">${`<dl class="ui-dl ui-dl--start"><dt>Progress</dt><dd>${p.done}</dd><dt>Due</dt><dd>${p.due.slice(4)}</dd><dt>Lead</dt><dd>${p.who}</dd><dt>Spent</dt><dd class="ui-num">${p.spent}</dd></dl>`}<a class="ui-btn" href="#${p.id}">Open project</a></div></div>`;
+    const li = document.createElement('li'); li.append(big); $('#b').append(li); others(true);
+    $('#b').style.minHeight = phone() ? '' : `${big.offsetHeight}px`;
+    if (!still) { ui.settle(big); if (!calm.matches) big.animate([{ clipPath: shape(), boxShadow: 'none' }, { clipPath: 'inset(-40px round 10px)' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); big.focus({ preventScroll: true }); }
+  }
+  function shrink() {
+    if (!big) return; const old = big, li = old.parentElement, back = $('[data-grow]', from), end = () => li.remove(); others(false); const last = shape(); big = null; $('#b').style.minHeight = '';
+    back.focus({ preventScroll: true }); old.inert = true; if (calm.matches) end(); else old.animate([{ clipPath: 'inset(-40px round 10px)' }, { clipPath: last, opacity: .6 }], { duration: 180, easing: 'ease-in' }).onfinish = end;
+  }
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest('[data-fold]'), g = e.target.closest('[data-grow]'), again = e.target.closest('[data-again]');
+    if (e.target.closest('a[href^="#"]')) e.preventDefault();
+    if (f) { const c = f.closest('.c'); fold(c, !c.classList.contains('is-open')); }
+    else if (g) grow(g.closest('.c').dataset.id);
+    else if (e.target.closest('[data-shrink]') || (big && !big.contains(e.target))) shrink();
+    if (again) { const box = again.closest('.in'), id = again.closest('.c').dataset.id; box.innerHTML = WAIT; setTimeout(() => { box.innerHTML = body(by(id)); ui.say('Details loaded'); $('a', box).focus(); }, 800); }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && big) { e.preventDefault(); shrink(); } });
+  const first = $('#a .c');
+  if (state !== 'closed' && state !== 'grown') fold(first, true);
+  if (state === 'grown') grow('stock', true);
+  if (state === 'loading') { $('.in', first).innerHTML = WAIT; $('.in', first).setAttribute('aria-busy', 'true'); }
+  if (state === 'failed') $('.in', first).innerHTML = FAIL;
+</script>
+</body>
+</html>

@@ -92,7 +92,7 @@ Each code is a card: code, name, status, order. The figures scroll sideways. The
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Promo code banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
-- Alternative to [Digital stamp card](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/stamp-card.md) in Loyalty points and referrals: Ten circles that fill up; when all are stamped, the next one is free.
+- Alternative to [Digital stamp card](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/stamp-card.md) in Loyalty points, referrals and delivery pass: Ten circles that fill up; when all are stamped, the next one is free.
 
 ## Tested by agents, not by people
 

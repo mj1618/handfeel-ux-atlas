@@ -4,7 +4,7 @@
 Get shoppers from a broad category to the right shelf.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: category page, category landing page, intermediary category page, subcategory page, department page, collection page, category menu, mega menu, shop by category, shop by room, product categories.
+7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: category page, category landing page, intermediary category page, subcategory page, department page, collection page, category menu, mega menu, shop by category, shop by room, product categories, all collections, collections list, list of categories, all categories, all departments, shop all categories, category index, categories A to Z, all categories page, department tree.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the category has 4 to 12 clear kinds, and people know their names: **Category page with subcategory tiles** (`subcategory-tiles`). A picture and a name per kind. One press leads to the right shelf.
 - If many visitors want to see products straight away: **Product grid with subcategory chips** (`subcategory-chips`). Products start on the first screen, and a chip narrows them without another page.
 - If you have more than about 30 categories in several departments: **Category menu with side panel** (`category-menu-panel`). Everything is two presses away from every page. Use it together with one of the pages.
+- If people need one page to look over the whole range, or to find a category by its name: **All collections page** (`all-collections`). Everything is on one page to link to from the menu, the footer and empty searches. Pictures up to about 24, groups or A to Z above that.
 - If people come to look around and buy with their eyes: **Category page with a product row per subcategory** (`shelves-per-subcategory`). They see real products and prices of every kind before they choose one.
 - If people do not know the difference between the kinds: **Category page with a buying guide** (`category-with-buying-guide`). It explains two or three kinds in plain words, then opens the right shelf.
 - If one need takes products from several categories: **Shop by need or room** (`by-need-or-room`). "Too hot at night" brings the duvet, the sheet and the pillow together.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product grid with subcategory chips | Kind of product, in place | Yes, at once | One, or none | Little | Lowest: made from the data |
 | Category menu with side panel | Name in a list | No, it is a menu | Two, from any page | No: names only | Low, but names must be clear |
 | Category page with a product row per subcategory | Seeing the products | Yes, one row | One, after scrolling | Some: what it looks like, price | Medium: first six per row |
+| All collections page | Picture, department or first letter | No, categories only | One, or two through a group | A little: pictures and synonyms | Low: made from the data |
 | Category page with a buying guide | What suits them | No | One, after reading | Most of all | High: written and kept true |
 | Shop by need or room | Problem, occasion or room | No | One, to a mixed page | Much, if the need is listed | High: every product gets tags |
 
@@ -49,12 +51,17 @@ One button opens all departments at the left and everything in them at the right
 One row of products for each subcategory, each with See all, and a bar that jumps to a row. Best for: Home, fashion, gifts and food, where people want to look before they decide. Avoid when: People know exactly which kind they need. Rows make them scroll past the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/shelves-per-subcategory.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/shelves-per-subcategory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/shelves-per-subcategory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/shelves-per-subcategory.html)
 
-### 5. Category page with a buying guide (`category-with-buying-guide`)
+### 5. All collections page (`all-collections`)
+
+Every category of the shop on one page, as pictures, in groups or from A to Z. Best for: Shops with 10 to 200 categories, as the page behind "All categories" in the menu, the footer and empty searches. Avoid when: There are fewer than about eight categories: the menu shows them all. Or as the only way in, instead of a menu.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/all-collections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/all-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/all-collections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/all-collections.html)
+
+### 6. Category page with a buying guide (`category-with-buying-guide`)
 
 Explains the two or three kinds in plain words, each with a button to its shelf. Best for: Things people buy every few years: duvets, mattresses, washing machines, paint, bikes. Avoid when: Everybody knows the difference already, as with T-shirts or plates.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/category-with-buying-guide.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-with-buying-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/category-with-buying-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/category-with-buying-guide.html)
 
-### 6. Shop by need or room (`by-need-or-room`)
+### 7. Shop by need or room (`by-need-or-room`)
 
 Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups. Best for: Shops where one problem or occasion takes several products: home, health, sport, gifts, hardware. Avoid when: Products are bought one at a time by type, such as books or printer ink.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/by-need-or-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-category-pages/by-need-or-room.html)
@@ -70,9 +77,10 @@ Entrances such as "Too hot at night" or "Guest room" stand beside the usual grou
 - The menu opens or changes when the pointer only passes over it.
 - Losing the place on the page after going back from a shelf.
 - The same thing filed in one group only. A cot sheet belongs in Sheets and in Kids.
+- A page of all collections that shows empty ones, "Home page" or "Test" because the shop system lists everything. Choose what appears.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Advert slots and sponsored items](https://mj1618.github.io/handfeel-ux-atlas/index/types/advert-slots.md), [Collection editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shop-category-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages.json

@@ -104,6 +104,7 @@ One column. In a card the difference comes first, then the table with its three 
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
 - [Changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+- Alternative to [Commit by commit (stacked changes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/commit-by-commit.md) in Code review pages: A big change as small steps in order; approve each, and merge the first ones early.
 
 ## Tested by agents, not by people
 

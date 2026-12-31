@@ -73,6 +73,6 @@ The same rules help people with a screen reader. The keyboard of the phone stays
 ## Also consider
 
 - [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Focus kept in a dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-kept-in-a-dialog.md): Tab goes round inside the dialog. Closing puts you back on its button.
 - Alternative to [Skip link](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/skip-link.md): The first Tab shows a link that jumps over the menu to the content.

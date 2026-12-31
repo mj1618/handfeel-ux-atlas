@@ -3,7 +3,7 @@
 
 Only a magnifier shows; press it and a search field opens over the bar.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone headers, and toolbars that are full of other tools, when people search now and then.

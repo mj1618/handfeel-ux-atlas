@@ -3,7 +3,7 @@
 
 Everybody’s pointer moves over the page with a name; press a face to follow it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, boards, slides and drawings that a few people arrange at the same moment.
@@ -91,3 +91,4 @@ A finger has no pointer: others see you only while you touch. You see their arro
 - [Live presence avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
 - [Collision warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Shared editing toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/shared-editing-toolbar.md): One floating bar holds the tools and the people, with a small sign for what each is doing.

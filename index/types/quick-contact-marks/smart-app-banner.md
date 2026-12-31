@@ -75,4 +75,5 @@ This is the phone form. In the demo three phones stand side by side on a wide sc
 - [Open in app or continue in browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
 - [App store badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Open in app page](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-between-pages/open-in-app-page.md) in Open in app and leaving pages: The app opens by itself, and a button lets you go on in the browser.
 - Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md) in Download pages: The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.

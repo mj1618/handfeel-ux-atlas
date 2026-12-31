@@ -3,7 +3,7 @@
 
 Measures down the side, months across, then the total, the change and a small line for the trend.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly reports: sales, costs, orders, customers, hours, visits. Up to about 25 measures over 4 to 12 periods

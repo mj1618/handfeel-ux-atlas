@@ -10,7 +10,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Link `text-links` | element | 94 | built | `text-links` | 3 of 3 | Takes the reader to another page or place |
 | Card `cards` | component | 93 | built | `cards` | 7 of 18 | Groups what belongs to one thing inside a box |
 | Checkbox `checkbox` | element | 92 | reviewed | `checkboxes-switches` | 1 of 3 | Tick something, or several things, before saving |
-| Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 4 of 4 | Type words to find something |
+| Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 4 of 5 | Type words to find something |
 | Select `selects` | component | 92 | reviewed | `selects` | 3 of 5 | Pick one value from a closed list |
 | Icon `icon` | element | 91 | built | `icons-logos` | 3 of 3 | A small picture that stands for an action or thing |
 | Password field `password-fields` | component | 91 | built | `text-fields` | 1 of 5 | Type a secret and check it |
@@ -23,13 +23,13 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Field label, help and required mark `field-labels` | component | 89 | built | `field-labels` | 5 of 5 | Tells what a field wants and whether it can stay empty |
 | Image `image` | element | 89 | built | `images` | 3 of 4 | Shows a picture that loads well, fits its space and has a text version |
 | Date picker `date-time-fields` | component | 86 | reviewed | `date-time-fields` | 4 of 8 | Pick or type one day |
-| Number field `number-fields` | component | 86 | reviewed | `number-fields` | 3 of 6 | Type or step a number, with its unit |
+| Number field `number-fields` | component | 86 | reviewed | `number-fields` | 3 of 7 | Type or step a number, with its unit |
 | Avatar `avatars` | element | 84 | reviewed | `avatars` | 1 of 5 | Stands for a person or team |
 | Choice cards `choice-cards` | component | 84 | reviewed | `choice-lists` | 1 of 3 | Pick from a few larger boxes that each carry facts or a price |
 | Email field `email-field` | component | 84 | built | `personal-details-fields` | 2 of 3 | Type an email address without a typo |
 | Money field `money-field` | component | 84 | reviewed | `number-fields` | 2 of 4 | Type an amount with its currency |
 | Accordion `accordion` | component | 82 | reviewed | `accordions` | 2 of 12 | Headings that open and close the text under them |
-| Address field `address-fields` | component | 82 | reviewed | `address-fields` | 6 of 9 | Give a postal address without mistakes |
+| Address field `address-fields` | component | 82 | reviewed | `address-fields` | 6 of 10 | Give a postal address without mistakes |
 | Clickable card `clickable-card` | component | 82 | built | `cards` | 1 of 1 | Makes a whole card or box one link, while buttons on it still work |
 | Phone number field `phone-number-field` | component | 82 | reviewed | `text-fields` | 1 of 3 | Type a phone number for any country |
 | Text styles `paragraph` | element | 81 | built | `text-styles` | 3 of 3 | Body, lead, small and caption text that reads as one system |
@@ -67,8 +67,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` | 2 of 2 | One link or heading that shows more below it |
 | Copy button `copy-button` | element | 66 | reviewed | `description-lists` | 2 of 4 | Copies a value and says so |
 | Bulleted and numbered list `icon-list` | element | 66 | built | `text-styles` | 3 of 4 | Short points in a row, with dots, numbers or ticks |
-| Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 6 | Choose, crop and change one picture |
-| Star rating `ratings` | component | 66 | reviewed | `ratings` | 3 of 8 | Give or show a score in stars |
+| Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 7 | Choose, crop and change one picture |
+| Star rating `ratings` | component | 66 | reviewed | `ratings` | 3 of 9 | Give or show a score in stars |
 | Select with pictures or details `rich-select` | component | 66 | reviewed | `selects` | 1 of 2 | A list whose rows explain or show each choice |
 | Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 1 | Ticks or clears a whole group and shows a partial state |
 | Show more `show-more` | component | 66 | reviewed | `accordions` | 1 of 2 | Opens the rest of a long text or list |
@@ -109,7 +109,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Relative date range `relative-date-range` | component | 56 | reviewed | `date-ranges` | 1 of 1 | A period that moves with today, such as last 30 days |
 | Swatch picker `swatch-picker` | component | 56 | reviewed | `choice-lists` `colour-pickers` | 4 of 5 | Choose one of a few colours, sizes or patterns |
 | Was this helpful `helpful-vote` | component | 55 | reviewed | `ratings` | 1 of 4 | Yes or no under a text or answer |
-| Location picker `location-picker` | component | 55 | reviewed | `address-fields` | 2 of 6 | Set an exact place on a map or by coordinates |
+| Location picker `location-picker` | component | 55 | reviewed | `address-fields` | 2 of 7 | Set an exact place on a map or by coordinates |
 | Sums in a number field `calculator-field` | component | 54 | reviewed | `number-fields` | 1 of 2 | Type a sum and the field works it out |
 | Cascading select `cascading-select` | component | 54 | reviewed | `selects` | 1 of 3 | Pick step by step through levels |
 | Colour picker `colour-pickers` | component | 54 | reviewed | `colour-pickers` | 3 of 6 | Choose any colour |
@@ -173,7 +173,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Two values that move together `linked-values` | component | 46 | reviewed | `number-fields` `dependent-fields` | 2 of 4 | Change one side and the other follows |
 | National ID or passport number field `national-id-field` | component | 46 | built | `id-number-fields` | 5 of 6 | Type a government number that is checked and kept hidden |
 | Add button that becomes a counter `quantity-add-button` | component | 46 | built | `cart-pay-buttons` | 1 of 2 | Add once, then change the amount in the same place |
-| Search in one place `scoped-search` | component | 46 | built | `search-boxes` | 1 of 5 | Choose where to look before searching |
+| Search in one place `scoped-search` | component | 46 | built | `search-boxes` | 1 of 6 | Choose where to look before searching |
 | Sensitive personal question `sensitive-question` | component | 46 | built | `surveys` | 1 of 6 | Ask about gender, origin or health with a reason and a way out |
 | Signature field `signature-fields` | component | 46 | built | `signature-fields` | 7 of 7 | Sign with a drawing, a typed name or a picture |
 | Team or group picker `team-picker` | component | 46 | built | `comboboxes` | 1 of 3 | Choose a whole team or group instead of one person |
@@ -212,12 +212,12 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Up and down vote `vote-control` | component | 41 | built | `social-posts` | 3 of 4 | Push good things up and poor ones down |
 | Approximate date field `approximate-date-field` | component | 40 | built | `date-time-fields` | 1 of 3 | Give only a year or month when the day is unknown |
 | Code field `code-field` | component | 40 | built | `code-editors` | 3 of 3 | Type a few lines of code or settings with checks |
-| Location question `location-question` | component | 40 | mapped |  | 0 of 3 | Say where something happened |
-| Job, school or employer field `occupation-field` | component | 40 | mapped |  | 0 of 1 | Pick from a huge list that never has everything |
-| Paste many values `paste-many-values` | component | 40 | mapped |  | 0 of 1 | Paste lines and see each one parsed |
+| Location question `location-question` | component | 40 | built | `address-fields` | 1 of 3 | Say where something happened |
+| Job, school or employer field `occupation-field` | component | 40 | built | `comboboxes` | 1 of 1 | Pick from a huge list that never has everything |
+| Paste many values `paste-many-values` | component | 40 | built | `paste-to-fill` | 1 of 1 | Paste lines and see each one parsed |
 | Print button `print-button` | element | 40 | built | `single-job-buttons` | 1 of 3 | Prints this, without menus and backgrounds |
 | Reset button `reset-button` | element | 40 | built | `single-job-buttons` | 1 of 6 | Put values back to where they started |
-| Example searches `search-hints` | element | 40 | mapped |  | 0 of 2 | Shows what can be asked before you type |
+| Example searches `search-hints` | element | 40 | built | `search-boxes` | 1 of 2 | Shows what can be asked before you type |
 | Set a date by typing `set-a-date-by-typing` | component | 40 | built | `quick-create` `date-time-fields` | 2 of 2 | Date set from words in a line |
 | Slide to confirm `slide-to-confirm` | component | 40 | reviewed | `confirmations-on-phone` | 0 of 2 | Drag a handle all the way to commit |
 | State label for issues `state-label-for-issues` | element | 40 | built | `status-labels` | 0 of 0 | Colour and icon of a state |
@@ -232,8 +232,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Grade or score label `grade-label` | element | 38 | mapped |  | 0 of 3 | A letter or number that sums up quality or risk |
 | Picture magnifier `image-magnifier` | component | 38 | built | `product-zoom` | 1 of 4 | Enlarges the part under the pointer |
 | Inline code `inline-code` | element | 38 | mapped |  | 0 of 2 | A bit of code or a file name in a sentence |
-| One per line field `line-list-field` | component | 38 | mapped |  | 0 of 1 | Type or paste a plain list, one item on each line |
-| Open in another app button `open-in-app-button` | element | 38 | mapped |  | 0 of 3 | Hands this over to the app that can work on it |
+| One per line field `line-list-field` | component | 38 | built | `paste-to-fill` | 1 of 1 | Type or paste a plain list, one item on each line |
+| Open in another app button `open-in-app-button` | element | 38 | built | `in-between-pages` | 2 of 3 | Hands this over to the app that can work on it |
 | Serial or tracking number field `serial-number-field` | component | 38 | mapped |  | 0 of 3 | Type a long code printed on a thing |
 | Voice note field `voice-note-field` | component | 38 | reviewed | `voice-input-fields` `hold-slide-lock-voice-note` | 1 of 2 | Record an answer and keep the sound with its words |
 | Category colour mark `category-mark` | element | 36 | mapped |  | 0 of 3 | Ties things of one kind together by a small colour or shape |
@@ -313,10 +313,12 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Pattern lock `pattern-lock` | component | 18 | reviewed | `pattern-unlock-grid` | 0 of 2 | Draw a line through dots to unlock |
 | Reading aid above characters `ruby-text` | element | 18 | mapped |  | 0 of 2 | Shows how characters sound |
 | Morphing label `morphing-label` (for show) | element | 16 | mapped |  | 0 of 2 | Only the letters that differ move when a word changes |
+| Path or area field `path-or-area-field` | component | 16 | mapped |  | 0 of 3 | Answer a form question with a path or boundary, tapped on a map or recorded while walking it |
 | Stretchy selection marker `stretchy-selection` (for show) | element | 16 | mapped |  | 0 of 2 | The marker flows and stretches to the newly chosen part |
 | Scientific notation field `power-of-ten-field` | component | 15 | mapped |  | 0 of 3 | Takes 1.2e-6 or 4k7 and shows the size with its prefix |
 | Signature with its meaning `signature-with-meaning` | component | 15 | mapped |  | 0 of 3 | Sign with password and say why: wrote it, checked it or approved it |
 | Hand-drawn tick `drawn-tick` (for show) | element | 14 | mapped |  | 0 of 3 | A tick that is drawn stroke by stroke while its label is struck through |
+| Mark words in a text question `mark-words-question` | component | 14 | mapped |  | 0 of 1 | Ask people to select words in a sample text and judge each one, such as like or dislike |
 | Occupation code finder `occupation-code-finder` | component | 14 | mapped |  | 0 of 2 | Type a job title and duties to find the official group and number |
 | Say a code or number `voice-code-entry` | component | 14 | mapped |  | 0 of 1 | Say digits instead of typing |
 | Molecule or chemical formula field `chemistry-field` | component | 12 | mapped |  | 0 of 2 | Draw or type a structure |
@@ -332,6 +334,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Touch tolerance `touch-tolerance-settings` | screen | 9 | mapped |  | 0 of 3 | Ignore short or repeated touches so that a shaky hand hits the right thing |
 | Braille touch keyboard `braille-touch-keyboard` | component | 8 | mapped |  | 0 of 3 | Type braille with six fingers on the screen of a phone |
 | Break-glass button `break-glass-button` (for show) | element | 8 | mapped |  | 0 of 0 | Break the drawn cover first, then press the rare button |
+| Compass direction field `compass-direction-field` | element | 8 | mapped |  | 0 of 1 | Point the phone and store the direction in degrees as the answer |
 | Complex number field `complex-number-field` | component | 8 | mapped |  | 0 of 3 | Enter a number with a real and an imaginary part in one field |
 | Dissolving input `dissolving-input` (for show) | element | 8 | mapped |  | 0 of 2 | Sent text breaks into dust and leaves the field empty |
 | Swatch fan `swatch-fan` (for show) | component | 8 | mapped |  | 0 of 1 | Pick a hue, then a shade, from a fanned paint deck |

@@ -3,7 +3,7 @@
 
 Each use of your data has a Yes and a No, with what is stored and for how long.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Any site or product with statistics, adverts, suggestions or marketing emails. It is where the footer link and the cookie banner lead.
@@ -92,6 +92,7 @@ One column: text, then Yes and No side by side, then the date. The two buttons f
 - [Layered policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
 - Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 - Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- Alternative to [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md): Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 
 ## Tested by agents, not by people
 

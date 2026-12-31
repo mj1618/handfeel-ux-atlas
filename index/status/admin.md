@@ -8,21 +8,21 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Team members page `members-page` | page | 84 | reviewed | `team-members` | 2 of 3 | See who has access, with their role and state, and change it |
 | Notification settings `notification-settings` | page | 81 | reviewed | `notification-preferences` | 6 of 7 | Choose which news reaches me, by which way and how often |
 | Billing page `billing-page` | page | 79 | reviewed | `billing-pages` | 2 of 3 | Plan, next charge, payment method, use and invoices in one place |
-| Invite team members `invite-people` | flow | 79 | reviewed | `team-members` | 3 of 8 | Bring colleagues in with the right role |
+| Invite team members `invite-people` | flow | 79 | reviewed | `team-members` | 3 of 9 | Bring colleagues in with the right role |
 | Profile settings `profile-settings` | page | 77 | reviewed | `profile-security` `settings-pages` | 2 of 4 | Change my own name, picture, contact details and bio |
 | Security settings `security-settings` | page | 76 | reviewed | `profile-security` | 1 of 2 | Password, second proof, devices and recent sign-ins of my account |
 | Setting row `settings-row` | component | 75 | built | `action-panels` `settings-pages` | 4 of 5 | One setting: name, short note and its control |
 | Organisation settings `organisation-settings` | page | 73 | built | `organisation-settings` | 3 of 3 | Name, address, logo and basic rules of a company or workspace |
-| Plan picker `plan-picker` | section | 73 | reviewed | `plan-pickers` | 4 of 6 | Compare the plans and choose or switch to one |
+| Plan picker `plan-picker` | section | 73 | reviewed | `plan-pickers` | 4 of 7 | Compare the plans and choose or switch to one |
 | Invoice history `invoice-history` | component | 72 | reviewed | `billing-pages` | 1 of 3 | Find, view and download past bills and receipts |
 | Settings action panel `settings-panel` | component | 72 | built | `action-panels` | 4 of 4 | A box in settings for one action or value, with its explanation |
 | Upgrade prompt `upgrade-prompt` | component | 72 | reviewed | `usage-limits` | 1 of 5 | Offer a bigger plan at the moment a limit or paid feature is met |
 | Roles and permissions `roles-permissions` | page | 71 | reviewed | `permissions` | 4 of 4 | Decide what each kind of user may see and do |
 | Cancel a subscription `cancel-subscription` | flow | 70 | reviewed | `billing-pages` | 1 of 5 | Stop paying, know the last day and what is kept |
 | Import and export `imports-exports` | flow | 69 | reviewed | `imports-exports` | 8 of 13 | Bring data in from a file or another app, and take it out again |
-| Signed-in devices `active-sessions` | component | 68 | reviewed | `profile-security` | 1 of 2 | Where my account is signed in, with sign out |
+| Signed-in devices `active-sessions` | component | 68 | reviewed | `profile-security` | 1 of 3 | Where my account is signed in, with sign out |
 | Language and region settings `language-region-settings` | page | 68 | reviewed | `language-region-pickers` | 2 of 4 | Language, time zone, date, number and money form |
-| Saved payment methods `payment-methods` | component | 68 | reviewed | `billing-pages` `payment-fields` | 2 of 3 | Add, replace, remove or choose the default card or account |
+| Saved payment methods `payment-methods` | component | 68 | reviewed | `billing-pages` `payment-fields` | 2 of 4 | Add, replace, remove or choose the default card or account |
 | Usage meter `usage-meter` | component | 68 | reviewed | `usage-limits` `meters-gauges` | 4 of 5 | How much of an allowance is used and when it starts again |
 | Plan change preview `change-plan-preview` | component | 67 | reviewed | `plan-pickers` | 1 of 2 | What changes, what it costs today and from the next bill |
 | Delete account `delete-account` | flow | 67 | reviewed | `profile-security` | 1 of 5 | Close my account, knowing what goes and until when I can return |
@@ -35,21 +35,21 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Privacy settings `privacy-settings` | page | 64 | reviewed | `privacy-choices` | 3 of 3 | Decide who sees what about me and what the company may use |
 | Export dialog with preview `export-dialog-with-preview` | component | 63 | reviewed | `imports-exports` | 4 of 6 | Choose format, size and quality and see the result and file size |
 | Role editor `role-editor` | screen | 63 | reviewed | `permissions` | 2 of 4 | Make a role and choose its rights |
-| Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 5 of 5 | How long the trial lasts and what comes after |
+| Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 5 of 6 | How long the trial lasts and what comes after |
 | Admin panel `admin-panel` | page | 62 | built | `admin-panels` | 3 of 4 | The staff side of a product: find, check and correct records |
-| Sharing settings of an item `shared-item-access` | component | 62 | reviewed | `share-dialogs` | 4 of 4 | Who may open this thing and how |
+| Sharing settings of an item `shared-item-access` | component | 62 | reviewed | `share-dialogs` | 4 of 5 | Who may open this thing and how |
 | Unsubscribe and email preferences page `unsubscribe-page` | page | 62 | reviewed | `notification-preferences` `marketing-emails` | 3 of 6 | Stop or reduce mails from a link, without signing in |
 | Danger zone `danger-zone` | section | 61 | built | `action-panels` | 1 of 2 | Keep acts that cannot be undone apart from the rest |
 | Connected service status `connection-status` | component | 60 | reviewed | `integrations` | 1 of 2 | Is the link working, when did it last sync, and how to repair it |
 | Download my data `data-export-request` | flow | 60 | reviewed | `privacy-choices` | 1 of 2 | Ask for a copy of everything held about me and collect it later |
-| Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 2 | Let people in one by one |
+| Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 3 | Let people in one by one |
 | Paywall `paywall` | screen | 60 | reviewed | `plan-pickers` `usage-limits` | 0 of 18 | Ask for payment before going on, with a clear way back |
 | Seats and licences `seats` | component | 60 | built | `seats-licences` | 5 of 5 | Buy, give out and take back paid places |
 | Settings dialog `settings-dialog` | component | 60 | reviewed | `settings-pages` | 1 of 3 | Change settings without leaving the page |
 | API keys `api-keys` | page | 59 | reviewed | `integrations` | 1 of 8 | Give a program access with few rights, and replace or stop it |
 | Billing address and tax number `billing-details` | component | 59 | built | `billing-pages` | 3 of 3 | Who the bill is made out to, and the tax number on it |
 | Shipping zones and rates `shipping-zones` | page | 59 | reviewed | `rates-zones` | 5 of 6 | What delivery costs by place, weight or basket |
-| Manage a subscription `subscription-management` | page | 59 | reviewed | `billing-pages` `customer-account-pages` | 1 of 4 | See, change, pause or end a plan I pay for |
+| Manage a subscription `subscription-management` | page | 59 | reviewed | `billing-pages` `customer-account-pages` | 1 of 5 | See, change, pause or end a plan I pay for |
 | Branding settings `branding-settings` | page | 58 | reviewed | `colour-pickers` | 0 of 4 | Put our logo and colours on mails, documents and pages |
 | Column mapping `column-mapping` | section | 58 | reviewed | `imports-exports` | 2 of 5 | Pair the columns of a file with the fields of the product |
 | Custom domain setup `custom-domain` | flow | 58 | built | `connect-and-verify` | 3 of 3 | Use our own web address with this product |
@@ -59,7 +59,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Role picker `role-picker` | component | 58 | reviewed | `team-members` `permissions` | 2 of 3 | Give someone a role and see what it allows |
 | Settings search `settings-search` | component | 58 | reviewed | `settings-pages` | 1 of 2 | Type a word and jump to the right setting |
 | Integration settings `integration-settings` | page | 57 | built | `integrations` | 1 of 3 | What syncs, in which direction, how often and for whom |
-| Remove a member `remove-member` | flow | 57 | reviewed | `team-members` | 1 of 3 | Take away access and hand over the person's work |
+| Remove a member `remove-member` | flow | 57 | reviewed | `team-members` | 1 of 4 | Take away access and hand over the person's work |
 | Settings overview `settings-home` | page | 57 | reviewed | `settings-pages` | 1 of 4 | Choose an area of settings from cards or a list |
 | Display density setting `display-density` | component | 56 | built | `display-density` | 5 of 5 | Fit more rows on the screen or give them more air |
 | Monthly or yearly switch `billing-period-switch` | element | 55 | reviewed | `plan-pickers` | 2 of 5 | Show prices per month or year, with the saving |
@@ -109,7 +109,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Sign-in and security policy `sign-in-policy` | page | 47 | built | `security-settings` | 2 of 3 | Which ways of signing in are allowed or required for everyone |
 | Account on hold screen `account-restricted` | screen | 46 | built | `sign-in-messages` | 2 of 4 | Why the account does not work, what still does, and how to fix it |
 | Developer settings `developer-settings` | page | 46 | built | `integrations` | 0 of 2 | Keys, webhooks, test mode and logs for people who build on the product |
-| Transfer ownership `ownership-transfer` | flow | 46 | reviewed | `confirmations` | 0 of 3 | Hand a workspace, project or account to someone else |
+| Transfer ownership `ownership-transfer` | flow | 46 | built | `confirmations` | 0 of 3 | Hand a workspace, project or account to someone else |
 | Pause a subscription `pause-subscription` | flow | 46 | built | `subscription-changes` | 2 of 4 | Stop paying and come back on a date |
 | Sign-in history `sign-in-history` | page | 46 | built | `security-settings` | 2 of 2 | When and from where an account was used, and what looks odd |
 | Connect an AI assistant `ai-connector` | flow | 45 | built | `integrations` | 1 of 3 | Let an AI client use this product's tools and data |
@@ -155,7 +155,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Routing and assignment rules `routing-rules` | page | 41 | reviewed | `support-inboxes` `rule-builders` | 3 of 5 | Decide who gets new leads, tickets or orders |
 | Move from another system `site-import` | flow | 41 | reviewed | `imports-exports` | 1 of 4 | Bring content and data over from the product used before |
 | Cost estimate before running `cost-estimate` | component | 40 | reviewed | `usage-limits` | 1 of 3 | What this will cost before I press start |
-| What leaves your device `data-flow-disclosure` | section | 40 | mapped |  | 0 of 3 | Table of each kind of data: stays here, or goes where and when |
+| What leaves your device `data-flow-disclosure` | section | 40 | built | `privacy-choices` | 1 of 3 | Table of each kind of data: stays here, or goes where and when |
 | Settings of one add-on `plugin-settings` | page | 40 | built | `plugin-managers` | 2 of 2 | Options of one plug-in or extension |
 | Reactivate a subscription `reactivate-subscription` | flow | 40 | built | `subscription-changes` | 1 of 3 | Come back to a plan I left |
 | Keyboard shortcut settings `shortcut-settings` | page | 40 | built | `settings-pages` | 1 of 4 | See, change and reset key combinations |
@@ -221,7 +221,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Maintenance mode `maintenance-mode` | component | 33 | mapped |  | 0 of 5 | Close the product to visitors for a while, with a message |
 | Mail and calendar accounts `online-accounts` | page | 33 | mapped |  | 0 of 2 | Add accounts whose mail, calendar or files show here |
 | Password check-up `password-checkup` | page | 33 | mapped |  | 0 of 3 | Which passwords are weak, used twice or leaked |
-| Do not sell my data link `privacy-optout` | element | 33 | reviewed | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
+| Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
 | Record visibility rules `record-rules` | page | 33 | mapped |  | 0 of 5 | Which records a role may see: own, team or all |
 | Restore purchases `restore-purchases` | component | 33 | mapped |  | 0 of 2 | Get back what I paid for on a new phone |
 | Screen time limits `screen-time` | page | 33 | mapped |  | 0 of 3 | Hours per app or kind, and a bedtime |

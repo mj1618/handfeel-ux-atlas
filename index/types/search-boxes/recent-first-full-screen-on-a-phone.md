@@ -3,7 +3,7 @@
 
 Press the field and search fills the phone screen, with your last searches ready to press.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, in shops and business tools, where typing is slow and people look for the same things again.
@@ -92,3 +92,4 @@ This is the phone form. Rows are 48 px high and the small buttons 44 px. Give ea
 - [Expanding search button](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
 - [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - [Quick actions sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
+- Alternative to [Search with example searches](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/example-searches.md): Example searches in the empty field and as buttons under it; they turn into ways to narrow the search.

@@ -4,7 +4,7 @@
  "section": "inputs",
  "usefulness": 90,
  "job": "Find one record or person in a long list by typing a little, and pick it.",
- "summary": "Type a little to find a record: plain, from a button, with create, by team, by availability, in a table, or by code.",
+ "summary": "Find a record by typing a little: plain, from a button, with create, own words, by team, availability, table or code.",
  "aka": [
   "combobox",
   "autocomplete",
@@ -29,7 +29,15 @@
   "department picker",
   "team select",
   "user and group picker",
-  "share with a team"
+  "share with a team",
+  "job title field",
+  "occupation field",
+  "school picker",
+  "university search",
+  "employer field",
+  "autosuggest with free text",
+  "free solo autocomplete",
+  "combobox with free text"
  ],
  "tags": [
   "search",
@@ -77,6 +85,11 @@
    "if": "A form asks for a company’s legal name, number and address",
    "use": "company-lookup",
    "because": "A public register already holds them, so one choice fills what people would look up and retype."
+  },
+  {
+   "if": "The list is huge and never complete: job titles, schools, employers",
+   "use": "job-school-or-employer",
+   "because": "Suggestions keep the spelling alike, and a job that is not in the list is still an answer."
   }
  ],
  "compare": {
@@ -152,6 +165,14 @@
     "A hint",
     "Parent team in the row",
     "Full-screen list"
+   ],
+   "job-school-or-employer": [
+    "The usual name",
+    "A full text field",
+    "Two, plus typing",
+    "Your own words are saved",
+    "Town in the second row",
+    "List under the field"
    ]
   }
  },
@@ -178,7 +199,8 @@
   "Enter picking Danielle Carter for somebody who typed Daniel Carter.",
   "Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another.",
   "A closed button that says only “Sarah Mitchell” when there are three of them.",
-  "A team name with no number of people, so somebody tells 21 people what was meant for 3."
+  "A team name with no number of people, so somebody tells 21 people what was meant for 3.",
+  "Refusing a job title or a school because it is not in the list. The list is what is incomplete, not the answer."
  ],
  "usedIn": [
   "form-layouts",
@@ -187,7 +209,8 @@
   "booking-screen",
   "health-screen",
   "crm-screen",
-  "sign-up"
+  "sign-up",
+  "hiring"
  ],
  "goesWith": [
   "selects",
@@ -198,7 +221,8 @@
   "search-boxes",
   "table-filters",
   "share-dialogs",
-  "team-members"
+  "team-members",
+  "personal-details-fields"
  ],
  "sources": [
   {
@@ -343,6 +367,22 @@
    "publisher": "GitHub",
    "howUsed": "Type a person’s or a team’s name in one field, and the warning that a large team notifies every member.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Autosuggest",
+   "url": "https://service-manual.ons.gov.uk/design-system/components/autosuggest",
+   "publisher": "Office for National Statistics",
+   "howUsed": "Suggestions while typing, and people may enter their own answer when none fits. Basis for job-school-or-employer.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Accessible autocomplete",
+   "url": "https://alphagov.github.io/accessible-autocomplete/",
+   "publisher": "GOV.UK Design System",
+   "howUsed": "Keys, announcements and the choice between picking and keeping what was typed",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -778,7 +818,7 @@
      "as": "alternative"
     },
     {
-     "ref": "drawers/drawer-over-drawer",
+     "ref": "comboboxes/job-school-or-employer",
      "as": "alternative"
     }
    ],
@@ -1330,12 +1370,12 @@
      "as": "alternative"
     },
     {
-     "ref": "picture-fields/picture-from-email-or-website",
+     "ref": "comboboxes/job-school-or-employer",
      "as": "alternative"
     },
     {
-     "ref": "id-number-fields/tax-number-field",
-     "as": "equivalent"
+     "ref": "picture-fields/picture-from-email-or-website",
+     "as": "alternative"
     }
    ],
    "path": "web/inputs/comboboxes/company-lookup.html",
@@ -1345,6 +1385,129 @@
     533
    ],
    "previewPhone": "web/inputs/comboboxes/previews/company-lookup-phone.jpg"
+  },
+  {
+   "id": "job-school-or-employer",
+   "name": "Autocomplete that accepts own words",
+   "usefulness": 48,
+   "idea": "Suggestions as you type, but what you wrote counts too: for a job title, employer or school.",
+   "bestFor": "Answers from a huge list that never has everything: job titles, employers, schools, courses, skills, medicines.",
+   "avoidWhen": "The answer has to be one of your own records. Then use the combobox, with a create row if new ones turn up.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody is stuck because the list lacks their answer",
+     "Most answers still come out spelled the same way",
+     "Goes on working without the suggestions"
+    ],
+    "costs": [
+     "Some answers have to be sorted by hand later",
+     "Reports need a group for own words",
+     "Own words can hold slips"
+    ]
+   },
+   "seenIn": [
+    "ONS Design System",
+    "GOV.UK accessible autocomplete"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A label and a plain text field, with no arrow, because it is not a closed list.",
+     "One line of help below, which later says what the answer became.",
+     "A list under the field from the second letter: up to seven suggestions, with a second line (town, kind) where names repeat.",
+     "Last row, under a line: Use “dog groomer”."
+    ],
+    "flow": [
+     "Type two letters or more; the list narrows.",
+     "Press a suggestion, or go down to it and press Enter. The line below shows its town or \"From the list\".",
+     "Or type on and leave the field. The words stay, and the line says \"Saved in your own words.\"",
+     "Words that are nearly a suggestion get an offer: \"Use Electrician instead\"."
+    ],
+    "behaviour": [
+     "No row is marked at the start, so Enter keeps what was typed. Picking takes a deliberate step.",
+     "Names that start with the words come first, then names that hold them, then those found by another name: hr finds Human resources manager, marked \"Other name\".",
+     "Written exactly like one suggestion, it becomes that suggestion when the field is left. With two of the same name it stays as words.",
+     "The offer comes when about one letter in five differs. It is never applied by itself.",
+     "Stored: the words as shown, and the number of the suggestion if one was taken. Own words create no new record.",
+     "At most 80 letters. Double spaces are taken out."
+    ],
+    "states": [
+     "Own words in one field, a pick in the next, a list with schools of the same name in the third.",
+     "Typing: suggestions and the row with your own words.",
+     "Nothing fits: only the row Use “dog groomer”.",
+     "Own words saved.",
+     "Picked from the list.",
+     "A small slip: the offer beside \"Saved in your own words.\"",
+     "No suggestions: \"Suggestions are not available. Type it in full.\" The field works on.",
+     "Empty."
+    ],
+    "keyboard": [
+     "Down: into the list, or open it again",
+     "Enter: take the marked row, or keep the words",
+     "Escape: close the list, the words stay",
+     "Tab: keep the words and go on"
+    ],
+    "phone": "The same field and list, rows 48 px or more, about five in view above the keyboard. No full screen, because typing on is a full answer.",
+    "a11y": [
+     "A combobox with a list; the help line describes it.",
+     "The number of suggestions is read out half a second after the last key; with none, \"Your own words are fine.\"",
+     "The offer after a slip is a button right after the field: Enter then Tab reaches it, or Shift Tab from the next field."
+    ],
+    "copy": [
+     "Never \"No results\" or \"Invalid job title\".",
+     "\"Saved in your own words\" says that the answer is fine.",
+     "Help says how to write it: \"Type it the way you would say it.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "comboboxes-on-phone",
+     "how": "The same field; the suggestions also fit as a row above the keyboard."
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "People say it, and it asks back only when two schools have the same name."
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "comboboxes-on-kiosk",
+     "how": "Large rows, with \"My answer is not here\" as the last one."
+    }
+   ],
+   "alternatives": [
+    "filter-as-you-type",
+    "create-if-missing",
+    "company-lookup",
+    "text-fields"
+   ],
+   "states": [
+    "default",
+    "typing",
+    "nothing-fits",
+    "own-words",
+    "picked",
+    "small-slip",
+    "no-suggestions",
+    "empty"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "hr",
+    "education",
+    "health",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/comboboxes/job-school-or-employer.html",
+   "preview": "web/inputs/comboboxes/previews/job-school-or-employer.jpg",
+   "previewSize": [
+    528,
+    544
+   ],
+   "previewPhone": "web/inputs/comboboxes/previews/job-school-or-employer-phone.jpg"
   },
   {
    "id": "paste-or-scan-to-find",

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question after buying</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+  .done { grid-column: 1; } .done h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .done p { margin-top: 6px; color: var(--text-muted); overflow-wrap: anywhere; } .done b { color: var(--text); font-weight: var(--fw-strong); }
+  .order { grid-column: 2; grid-row: 1 / span 3; } .order h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .order ul { margin: 0; padding: 0; list-style: none; } .order li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .order .ui-totals { margin: 12px 0 16px; }
+  /* The question: one box, under the news that the order worked */
+  .ask { grid-column: 1; min-height: 236px; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; align-content: start; gap: var(--sp-4); }
+  .ask h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .ask h2:focus { outline: 0; } .ask h2 + p { margin-top: 2px; }
+  .taps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .taps .ui-btn { justify-content: flex-start; min-height: 44px; height: auto; white-space: normal; text-align: left; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp-6); margin: 0; padding: 0; border: 0; } .list .ui-choice { min-height: 36px; align-items: center; }
+  .own { display: grid; gap: var(--sp-3); } .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .acts .is-end { margin-left: auto; }
+  .said { display: flex; align-items: flex-start; gap: var(--sp-3); } .said .ui-icon { margin-top: 4px; color: var(--good); } .said p { margin-top: 2px; }
+  .ask.is-answered { min-height: 0; }
+  .try { grid-column: 1; display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } .order { grid-column: 1; grid-row: auto; } .try { order: 9; } }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .ask { padding: var(--sp-4); } .ask h2 { font-size: 18px; line-height: 24px; } .list { grid-template-columns: minmax(0, 1fr); } .list .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Office</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Shop</a><a class="ui-tab" href="#x">Orders</a><a class="ui-tab" href="#x">Invoices</a></nav></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Office</span></div>
+<main class="page">
+  <div class="done"><h1>Thank you, Imogen. Your order is in.</h1><p>Order <b>#4190</b> arrives on <b>Thursday 31 December</b>. We sent a confirmation to imogen@pellrowe.example.</p></div>
+  <section class="ask" id="ask" aria-labelledby="q"></section>
+  <aside class="order" aria-label="Your order"><h2>Your order</h2><ul><li><span>Ergonomic office chair</span><span class="ui-num">$349.00</span></li><li><span>Printer paper, 10 boxes</span><span class="ui-num">$84.50</span></li></ul><dl class="ui-totals"><dt>Delivery</dt><dd>0.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>433.50</dd></div></dl><a class="ui-btn" href="#x">See order</a></aside>
+  <div class="try"><span id="try-l">Try it. Answers as:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="way"><button type="button" data-value="tap" aria-pressed="true">One tap</button><button type="button" data-value="list" aria-pressed="false">Short list</button></span></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, box = $('ask'), OTHER = 'Somewhere else';
+  /* The order of the answers is shuffled once for each person. The last two always stay last. */
+  const FEW = ['A colleague or friend', 'Search engine', 'Social media', 'An advert', 'I do not remember', OTHER];
+  const MANY = ['A colleague or friend', 'Search engine', 'Social media', 'An online advert', 'A magazine or newspaper', 'A trade fair', 'Your van or shop sign', 'We bought here before', 'I do not remember', OTHER];
+  let way = 'tap', answer = '', own = '', offline = ui.state === 'not-sent';
+  const head = '<div><h2 id="q" tabindex="-1">How did you first hear about us?</h2><p class="ui-small ui-muted">One question. It helps us decide where to advertise.</p></div>';
+  const skip = '<button class="ui-btn ui-btn--link is-end" type="button" data-skip>Skip</button>';
+  const field = () => `<div class="ui-field"><label class="ui-label" for="own">Where was it? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="own" maxlength="80" autocomplete="off" value="${esc(own)}"></div>`;
+  function ask(focus) {
+    box.className = 'ask';
+    box.innerHTML = way === 'tap'
+      ? `${head}<div class="taps" role="group" aria-labelledby="q">${FEW.map((t) => `<button class="ui-btn" type="button" data-pick="${t}">${t}</button>`).join('')}</div><div class="acts">${skip}</div>`
+      : `${head}<form class="own" id="form"><fieldset class="list" aria-labelledby="q">${MANY.map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="${t}"${t === answer ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><div id="more"${answer === OTHER ? '' : ' hidden'}>${field()}</div><p class="ui-error" id="none" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer, or press Skip.</span></p><div class="acts"><button class="ui-btn">Send answer</button>${skip}</div></form>`;
+    if (focus) $('q').focus();
+  }
+  function askOwn() {
+    box.className = 'ask'; box.innerHTML = `${head}<form class="own" id="form">${field()}<div class="acts"><button class="ui-btn">Send answer</button><button class="ui-btn ui-btn--ghost" type="button" data-back>Back</button></div></form>`; $('own').focus();
+  }
+  function said(focus) {
+    const text = answer === OTHER && own ? own : answer; box.className = 'ask is-answered';
+    box.innerHTML = offline ? `<div class="said">${ui.icon('offline')}<div><h2 id="q" tabindex="-1">Your answer is not sent yet</h2><p class="ui-muted">“${esc(text)}” is kept here. Your order is not affected.</p></div></div><div class="acts"><button class="ui-btn" type="button" data-again>Try again</button></div>`
+      : `<div class="said">${ui.icon('check-circle')}<div><h2 id="q" tabindex="-1">Thank you, that helps</h2><p class="ui-muted">You said: ${esc(text)}. We will not ask this again.</p></div></div><div class="acts"><button class="ui-btn" type="button" data-change>Change answer</button></div>`;
+    if (focus) { ui.settle(box); $('q').focus(); }
+  }
+  function gone(focus) { box.className = 'ask is-answered'; box.innerHTML = '<div><h2 id="q" tabindex="-1">No problem</h2><p class="ui-muted">We will not ask this again.</p></div><div class="acts"><button class="ui-btn" type="button" data-change>Answer after all</button></div>'; if (focus) { ui.settle(box); $('q').focus(); } }
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pick) { answer = b.dataset.pick; if (answer === OTHER) askOwn(); else { own = ''; said(true); } }
+    else if ('skip' in b.dataset) { answer = ''; gone(true); } else if ('back' in b.dataset || 'change' in b.dataset) { ask(true); ui.settle(box); }
+    else if ('again' in b.dataset) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { offline = false; said(true); }, 700); }
+  });
+  box.addEventListener('change', (e) => { if (e.target.name === 'a') { answer = e.target.value; $('more').hidden = answer !== OTHER; $('none').hidden = true; if (answer === OTHER && e.detail !== 0) $('own').scrollIntoView({ block: 'nearest' }); } });
+  box.addEventListener('submit', (e) => { e.preventDefault(); if (!answer) { $('none').hidden = false; box.querySelector('[name="a"]').focus(); return; } own = answer === OTHER ? $('own').value.trim() : ''; said(true); });
+  const setWay = (w) => { way = w; answer = ''; own = ''; [...$('way').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === w)); ask(); };
+  $('way').addEventListener('ui:change', (e) => setWay(e.detail.value));
+  ({ 'short-list': () => setWay('list'), 'own-words': () => { answer = OTHER; own = 'A talk at the Newcastle business lunch'; askOwn(); }, answered: () => { answer = 'A colleague or friend'; said(); }, skipped: () => gone(), 'not-sent': () => { answer = 'Search engine'; said(); } }[ui.state] ?? (() => ask()))();
+}
+</script>
+</body>
+</html>

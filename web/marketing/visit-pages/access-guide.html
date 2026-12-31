@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access guide for Eastbank Museum</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h1 { font-size: 44px; line-height: 50px; letter-spacing: -.028em; } h2 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 48px 72px; } .muted { color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .hd { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-8); margin-bottom: var(--sp-8); } .hd > div:first-child { min-width: 0; flex: 1 1 420px; } .hd p { margin-top: 8px; font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 28px 48px; } h1 { font-size: 32px; line-height: 38px; } h2 { font-size: 22px; line-height: 28px; } .hd { margin-bottom: var(--sp-6); } .hd > div:first-child { flex-basis: 100%; } .hd p { font-size: var(--fs-16); line-height: 24px; } .site .wrap { min-height: 56px; } }
+  @media print { .noprint { display: none !important; } }
+  .ask { margin-bottom: 40px; } .ask h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; margin-bottom: 10px; } .needs { display: flex; flex-wrap: wrap; gap: 8px; } .ask .ui-btn--link { margin-left: 4px; }
+  .part { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 48px; border-top: 1px solid var(--text); padding: 20px 0 32px; } .part h2 { font-size: var(--fs-20); line-height: 28px; } .line { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; } .line + .line { border-top: 1px solid var(--line); } .line .ui-icon { margin-top: 2px; color: var(--text-muted); } .line b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .line p { color: var(--text-muted); } .line.no .ui-icon { color: var(--bad); }
+  .help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--surface-2); } .help p { color: var(--text-muted); } .ui-alert { margin-bottom: 32px; }
+  @media (max-width: 760px) { .part { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0 20px; } .ask { margin-bottom: 28px; } .help { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><span class="brand">Eastbank Museum</span><button class="ui-btn" data-book="">Book tickets</button></div></header>
+<main class="wrap">
+  <div class="hd"><div><h1>Access guide</h1><p>Every room is step-free except the boat deck.</p></div><div class="acts noprint"><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+  <div class="ui-alert ui-alert--warn" id="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The visitors’ lift is out of order until Wednesday 30 December</p><p>You can use the staff lift to the first floor. Ask at the desk, somebody goes with you.</p></div></div>
+  <section class="ask noprint" aria-labelledby="ah"><h2 id="ah">What matters to you?</h2><div class="needs" id="needs"></div></section>
+  <div id="out"></div>
+  <section class="help" aria-labelledby="hh"><div><h2 id="hh" style="font-size:20px;line-height:28px">Ask us before you come</h2><p>Samira and the access team, every day from 9:30 am to 4:30 pm.</p></div><div class="acts"><a class="ui-btn" href="tel:+61370104410"><i data-ui-icon="phone"></i>(03) 7010 4410</a><a class="ui-btn" href="mailto:access@eastbank.example"><i data-ui-icon="mail"></i>Email</a></div></section>
+  <p class="ui-sr" role="status" id="say"></p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let TODAY = ui.date.today(), NOW = 620; // the demo's clock says 10:20 am; a real page reads the museum's own time
+const plus = (d, n) => ui.date.addDays(d, n), iso = (d) => ui.date.iso(d), long = (d) => `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+const time = (m) => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const NEEDS = { wheel: 'Wheelchair or scooter', walk: 'Hard to walk far', see: 'Blind or low vision', hear: 'Deaf or hard of hearing', calm: 'Quiet and calm', pram: 'Pram' }, on = new Set(); let broken = false;
+const parts = () => [
+  ['Getting here', [['wheel walk', 'Six wide parking bays, 40 metres from the side door', 'Mill Lane car park. Free with a permit, up to 4 hours.'], ['wheel pram', 'Step-free from Eastbank station, 550 metres', 'Lift to Exit B, then a smooth pavement, slightly downhill.'], ['walk see', 'Drop-off at the main door', 'A taxi may stop for 10 minutes. Staff can meet you there: call ahead.']]],
+  ['Getting in', [['wheel walk pram', 'Side door on Mill Lane, no steps', '110 cm wide. It opens by itself.'], ['wheel walk pram see', 'The main door has 6 steps', 'With rails on both sides. No ramp there.', 'no'], ['see', 'Assistance dogs are welcome everywhere', 'Water bowls at the desk.'], ['hear', 'Hearing loop at the desk', 'Staff on Thursdays and Saturdays also sign.'], ['wheel walk see hear calm', 'Your companion comes in free', 'No proof needed. Choose it online or ask at the desk.']]],
+  ['Getting around', [['wheel walk pram', broken ? 'First floor by the staff lift until Wednesday' : 'Lift to the first floor, 140 by 160 cm', broken ? 'Ask at the desk. It is 120 by 140 cm.' : 'Door 90 cm wide, buttons at 100 cm, spoken floors.'], ['wheel walk pram', 'The boat deck has 4 steps and no lift', 'A film beside it shows the whole deck.', 'no'], ['wheel walk', 'Four wheelchairs to borrow, free', 'Call the day before to keep one.'], ['walk', 'A seat in every room', 'Never more than 25 metres apart. Folding stools at the desk.'], ['see', 'Audio guide with descriptions of 40 objects', 'Free, on your own phone or one of ours. Six objects may be touched.'], ['hear', 'All films have captions', 'The flood film also has Auslan.']]],
+  ['Sound, light and crowds', [['calm', 'Quiet hour, Tuesdays from 10:00 to 11:00 am', 'Sound off, softer light, at most 60 people.'], ['calm hear', 'The flood room is loud and dark', 'Thunder and flashes every 10 minutes. You can walk around it.', 'no'], ['calm', 'Quiet room beside the café', 'Always open. Low light, soft seats, a door that shuts.']]],
+  ['Toilets', [['wheel walk', 'Accessible toilets on both floors', 'Space on both sides, rails, red cord to the floor.'], ['wheel', 'Adult changing table and hoist, ground floor', 'Ask at the desk for the key.'], ['pram', 'Baby changing on both floors', 'In all toilets.']]]];
+$('#needs').innerHTML = Object.entries(NEEDS).map(([k, n]) => `<button class="ui-btn ui-btn--toggle" aria-pressed="false" data-n="${k}">${n}</button>`).join('') + '<button class="ui-btn ui-btn--link" id="all" hidden>Show everything</button>';
+function draw() {
+  $$('[data-n]').forEach((b) => b.setAttribute('aria-pressed', on.has(b.dataset.n))); $('#all').hidden = !on.size; let c = 0;
+  $('#out').innerHTML = parts().map(([h, ls]) => { const x = ls.filter(([t]) => !on.size || t.split(' ').some((k) => on.has(k))); c += x.length; return x.length ? `<section class="part"><h2>${h}</h2><div>${x.map(([, a, b, no]) => `<div class="line ${no ? 'no' : ''}">${ui.icon(no ? 'alert' : 'check')}<div><b>${a}</b><p>${b}</p></div></div>`).join('')}</div></section>` : ''; }).join('');
+  $('#say').textContent = on.size ? `${c} points for ${[...on].map((k) => NEEDS[k]).join(' and ')}` : `All ${c} points`;
+}
+$('#needs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'all') { on.clear(); draw(); $('[data-n]').focus(); return; } const k = b.dataset.n; on.has(k) ? on.delete(k) : on.add(k); draw(); });
+$('#print').onclick = () => window.print();
+document.addEventListener('ui:state', () => { if (ui.state === 'wheelchair') on.add('wheel'); if (ui.state === 'quiet') on.add('calm'); if (ui.state === 'lift-out') { broken = true; $('#alert').hidden = false; } draw(); });
+</script>
+</body>
+</html>

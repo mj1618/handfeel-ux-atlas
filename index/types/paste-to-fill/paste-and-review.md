@@ -3,7 +3,7 @@
 
 The pasted text stays on the left; every word that was used is marked with its field.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or messy emails, several people in one text, and records where a mistake is costly.
@@ -87,3 +87,4 @@ One column. The text stands on top, at most 240 px high, and scrolls by itself t
 - [Smart paste button](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/smart-paste-button.md): Copy an email, press one button, and the empty fields fill in. Undo takes it back.
 - [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/upload-and-check.md): Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- Alternative to [Paste a list, one per line](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill/paste-many-values.md): Paste many values at once. Every line is read and listed beside it, and only bad lines ask for work.

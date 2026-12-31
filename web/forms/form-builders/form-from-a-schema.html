@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form from a schema</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .views { display: none; } .code { min-width: 0; padding: 24px; background: var(--bg); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; grid-row: 1 / -1; } .code p { margin: 0; }
+  .code .ed { position: relative; min-height: 600px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: hidden; display: grid; grid-template-columns: 40px minmax(0, 1fr); } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .ed.is-bad { border-color: var(--bad); }
+  .nums { overflow: hidden; text-align: right; color: var(--text-muted); font: 12px/20px var(--font-mono); } .nums div { padding: 12px 0 40px; } .nums span { display: block; padding-right: 10px; } .nums .is-bad { color: var(--bad); font-weight: 600; background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  .ed textarea { width: 100%; height: 100%; padding: 12px 12px 12px 4px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: 13px/20px var(--font-mono); white-space: pre; overflow: auto; tab-size: 2; }
+  .said { min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .said.is-bad { color: var(--bad); }
+  .form { min-width: 0; padding: 24px 40px 40px; grid-row: 1 / -1; } .form .ui-form { max-width: 560px; margin-inline: auto; } .form h1 { margin: 0; } .form .lead { margin: 4px 0 0; } .form .note { color: var(--text-muted); }
+  .set { min-width: 0; margin: 0; padding: 0; border: 0; } .set legend { padding: 0; margin-bottom: 4px; font-weight: var(--fw-medium); } .set .ui-choice { min-height: 28px; } .set.is-group { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); } .set.is-group > legend { float: left; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; min-height: 0; } .views { display: flex; padding: 12px 16px 0; } .code, .form { grid-row: auto; padding: 16px; } main[data-view="form"] .code, main[data-view="code"] .form { display: none; } .code { background: none; } .code .ed { min-height: 520px; } .ed textarea { font-size: 16px; line-height: 24px; } .nums { line-height: 24px; } .set .ui-choice { min-height: 44px; } .ui-form__actions .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="main" data-view="form">
+  <div class="views"><span class="ui-segment" role="group" aria-label="View" id="views"><button type="button" aria-pressed="true" data-value="form">Form</button><button type="button" aria-pressed="false" data-value="code">Schema</button></span></div>
+  <section class="code" aria-label="Schema">
+    <div class="ui-spread"><span class="ui-segment" role="group" aria-label="File" id="files"><button type="button" aria-pressed="true" data-value="data">Data</button><button type="button" aria-pressed="false" data-value="layout">Layout</button><button type="button" aria-pressed="false" data-value="answers">Answers</button></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="copy"><i data-ui-icon="copy"></i>Copy</button></div>
+    <p class="ui-small ui-muted" id="about"></p>
+    <div class="ed" id="ed"><div class="nums" id="nums" aria-hidden="true"><div></div></div><textarea id="src" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="about said"></textarea></div>
+    <p class="said" id="said" role="status"></p>
+  </section>
+  <section class="form" aria-label="The form"><form class="ui-form" id="form" novalidate></form></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, src = $('src'), form = $('form'), S = ui.state;
+  const DATA = `{
+  "title": "Project enquiry",
+  "description": "Tell us what you need and we will reply within one working day.",
+  "type": "object",
+  "required": ["name", "email", "service"],
+  "properties": {
+    "name": { "type": "string", "title": "Full name" },
+    "email": { "type": "string", "format": "email", "title": "Work email" },
+    "service": {
+      "title": "What do you need help with?",
+      "enum": ["A new website", "An online shop", "Branding", "Support for an existing site"]
+    },
+    "budget": {
+      "title": "What is your budget?",
+      "enum": ["Under $5,000", "$5,000 to $20,000", "Over $20,000", "Not sure yet"]
+    },
+    "start": { "type": "string", "format": "date", "title": "When would you like to start?" },
+    "pages": { "type": "integer", "title": "Number of pages", "minimum": 1, "maximum": 200 },
+    "about": { "type": "string", "title": "Tell us about the project", "maxLength": 1000 },
+    "news": { "type": "boolean", "title": "Send me your newsletter" }
+  }
+}`, LAYOUT = `{
+  "order": ["name", "email", "service", "budget", "about", "start", "pages", "news"],
+  "fields": {
+    "name": { "width": "half" },
+    "email": { "width": "half", "placeholder": "you@company.example" },
+    "service": { "as": "radio" },
+    "budget": { "as": "select" },
+    "about": { "as": "textarea" },
+    "start": { "width": "half" },
+    "pages": { "width": "half", "help": "A guess is fine." }
+  },
+  "submit": "Send enquiry"
+}`;
+  const ABOUT = { data: 'What is asked, and which answers are allowed.', layout: 'Order, width and kind of field. Without it, every property gets a full-width field.', answers: 'What the form gives back.' };
+  const text = { data: DATA, layout: S === 'no-layout' ? '{}' : LAYOUT }, good = {}, broken = {}, answers = {}; let file = 'data', checked = false, wait;
+  if (S === 'mistake-in-the-code') text.data = DATA.replace('"title": "Work email" },', '"title": "Work email" }'); if (S === 'unknown-kind') text.data = DATA.replace('"properties": {', '"properties": {\n    "place": { "type": "geo", "title": "Where is your office?" },'); if (S === 'empty') { text.data = '{\n  "type": "object",\n  "properties": {}\n}'; text.layout = '{}'; }
+
+  /* JSON.parse says where it stopped as a position or a line; people want the line. A missing comma is noticed one line later. */
+  function parse(k) {
+    try { const v = JSON.parse(text[k]); if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('It has to start with {'); good[k] = v; delete broken[k]; }
+    catch (e) { const at = /position (\d+)/.exec(e.message), ln = /line (\d+)/.exec(e.message), end = /end of JSON|EOF/.test(e.message) || (at && +at[1] >= text[k].trimEnd().length), all = text[k].split('\n'); let line = end ? all.length : at ? text[k].slice(0, +at[1]).split('\n').length : ln ? +ln[1] : 1, comma = false;
+      if (line > 1 && /^\s*"/.test(all[line - 1]) && /["}\]\de]\s*$/.test(all[line - 2])) { line--; comma = true; } broken[k] = { line, say: comma ? 'a comma is missing at the end' : end ? 'a closing bracket is missing' : /has to/.test(e.message) ? e.message : 'this cannot be read' }; }
+  }
+  /* The kind of field comes from the data; the layout may choose another that holds the same answer. */
+  const kind = (p, l) => l.as ?? (p.enum ? p.enum.length > 5 ? 'select' : 'radio' : p.type === 'array' && p.items?.enum ? 'checks' : p.type === 'boolean' ? 'check' : p.type === 'object' ? 'group' : /integer|number/.test(p.type) ? 'number' : p.format === 'date' ? 'date' : p.format === 'email' ? 'email' : p.type === 'string' ? p.maxLength > 200 ? 'textarea' : 'text' : 'unknown');
+  const words = (k) => (k[0].toUpperCase() + k.slice(1)).replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, (_, a, b) => `${a} ${b.toLowerCase()}`);
+  const list = (o, order = []) => { const all = Object.keys(o.properties ?? {}); return [...order.filter((k) => all.includes(k)), ...all.filter((k) => !order.includes(k))]; };
+  let fields = [];
+  function field(key, p, path, must) {
+    const l = good.layout?.fields?.[path] ?? {}, k = kind(p, l), id = `f-${path.replace(/\W/g, '-')}`, v = answers[path], name = esc(p.title ?? words(key)), opt = must ? '' : ' <span class="ui-label__hint">Optional</span>', wide = l.width === 'half' ? ' is-half' : '';
+    if (k === 'group') return `<fieldset class="set is-group"><legend>${name}</legend><div class="ui-fields">${list(p).map((x) => field(x, p.properties[x], `${path}.${x}`, (p.required ?? []).includes(x))).join('')}</div></fieldset>`;
+    fields.push({ path, p, k, id, must, name: p.title ?? words(key) }); const help = k === 'unknown' ? `There is no field for “${esc(String(p.type ?? 'nothing'))}” yet, so this is plain text.` : l.help ?? p.description, by = `aria-describedby="${id}-h ${id}-e"`, foot = `${help ? `<p class="ui-help" id="${id}-h">${k === 'unknown' ? help : esc(help)}</p>` : ''}<p class="ui-error" id="${id}-e" hidden></p>`, on = (x) => (v === x || (Array.isArray(v) && v.includes(x)) ? ' checked' : '');
+    if (k === 'radio' || k === 'checks') return `<fieldset class="set ui-field${wide}" id="${id}" ${by}><legend>${name}${opt}</legend>${(p.enum ?? p.items?.enum ?? []).map((o, i) => `<label class="ui-choice"><input class="${k === 'radio' ? 'ui-radio' : 'ui-check'}" type="${k === 'radio' ? 'radio' : 'checkbox'}" name="${esc(path)}" value="${i}"${on(o)}><span>${esc(String(o))}</span></label>`).join('')}${foot}</fieldset>`;
+    if (k === 'check') return `<div class="ui-field${wide}"><label class="ui-choice"><input class="ui-check" type="checkbox" id="${id}" name="${esc(path)}"${v ? ' checked' : ''} ${by}><span>${name}</span></label>${foot}</div>`;
+    const a = `id="${id}" name="${esc(path)}" ${by}${l.placeholder ? ` placeholder="${esc(l.placeholder)}"` : ''}`, val = esc(String(v ?? ''));
+    const box = k === 'select' ? `<span class="ui-select"><select ${a}><option value="">Choose one</option>${(p.enum ?? []).map((o, i) => `<option value="${i}"${v === o ? ' selected' : ''}>${esc(String(o))}</option>`).join('')}</select></span>` : k === 'textarea' ? `<textarea class="ui-textarea" rows="3" ${a}>${val}</textarea>` : k === 'date' ? `<div class="ui-control" data-ui-date data-path="${esc(path)}"><input class="ui-input" ${a} data-value="${val}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>` : `<input class="ui-input" ${a} ${k === 'number' ? 'inputmode="numeric"' : k === 'email' ? 'type="email"' : ''} value="${val}">`;
+    return `<div class="ui-field${wide}"><label class="ui-label" for="${id}">${name}${opt}</label>${box}${foot}</div>`;
+  }
+  function build() {
+    const d = good.data ?? {}, keys = list(d, good.layout?.order); fields = [];
+    form.innerHTML = `${d.title ? `<header><h1 class="ui-title">${esc(d.title)}</h1>${d.description ? `<p class="ui-muted lead">${esc(d.description)}</p>` : ''}</header>` : ''}${keys.length ? `<div class="ui-fields">${keys.map((k) => field(k, d.properties[k], k, (d.required ?? []).includes(k))).join('')}</div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${esc(good.layout?.submit ?? 'Submit')}</button></div>` : '<p class="note">No properties yet. Add one under “properties” and its field appears here.</p>'}`;
+    if (checked) check();
+  }
+  const nice = () => { const out = {}; for (const f of fields) { const v = answers[f.path]; if (v === undefined || v === '' || v?.length === 0) continue; const parts = f.path.split('.'), last = parts.pop(); let o = out; for (const x of parts) o = o[x] ??= {}; o[last] = v; } return JSON.stringify(out, null, 2); };
+  function wrong({ p, must, k, path }) {
+    const v = answers[path], none = v === undefined || v === '' || v?.length === 0; if (none) return must ? k === 'radio' || k === 'select' ? 'Choose one.' : 'Fill this in.' : '';
+    if (k === 'email' && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return 'Write it like name@company.example.';
+    if (k === 'number') { if (typeof v !== 'number' || (p.type === 'integer' && v % 1)) return 'Write a whole number.'; if (v < p.minimum) return `The lowest is ${p.minimum}.`; if (v > p.maximum) return `The highest is ${p.maximum}.`; }
+    return v.length < p.minLength ? `At least ${p.minLength} characters.` : v.length > p.maxLength ? `At most ${p.maxLength} characters.` : '';
+  }
+  function mark(f) { const why = wrong(f), e = $(`${f.id}-e`), el = $(f.id); if (!e || !el) return why; e.hidden = !why; e.innerHTML = why ? `${ui.icon('alert', 'sm')}<span>${esc(why)}</span>` : ''; if (why) el.setAttribute('aria-invalid', true); else el.removeAttribute('aria-invalid'); return why; }
+  const check = () => fields.filter((f) => mark(f));
+
+  function lines() { const n = src.value.split('\n').length, b = broken[file]; $('nums').firstChild.innerHTML = Array.from({ length: n }, (_, i) => `<span${b?.line === i + 1 ? ' class="is-bad"' : ''}>${i + 1}</span>`).join(''); }
+  function tell() { const b = broken[file]; $('ed').classList.toggle('is-bad', !!b); $('said').classList.toggle('is-bad', !!b); $('said').textContent = b ? `Line ${b.line}: ${b.say}. The form shows the last version that worked.` : file === 'answers' ? '' : `${fields.length} ${fields.length === 1 ? 'field' : 'fields'}`; lines(); }
+  function open(f) { file = f; for (const b of $('files').children) b.setAttribute('aria-pressed', b.dataset.value === f); src.value = f === 'answers' ? nice() : text[f]; src.readOnly = f === 'answers'; src.setAttribute('aria-label', { data: 'Data schema', layout: 'Layout', answers: 'Answers' }[f]); $('about').textContent = ABOUT[f]; src.scrollTop = 0; tell(); roll(); }
+  const roll = () => { $('nums').scrollTop = src.scrollTop; };
+  src.addEventListener('scroll', roll); src.addEventListener('input', () => { if (file === 'answers') return; text[file] = src.value; lines(); clearTimeout(wait); wait = setTimeout(() => { parse(file); if (!broken[file]) build(); tell(); }, 400); });
+  $('files').addEventListener('ui:change', (e) => open(e.detail.value)); $('views').addEventListener('ui:change', (e) => { $('main').dataset.view = e.detail.value; });
+  $('copy').onclick = () => { navigator.clipboard?.writeText(src.value).catch(() => {}); ui.toast('Copied'); };
+
+  /* Answers are kept beside the form, so a new version of the schema never empties it */
+  function take(e) { const el = e.target, f = fields.find((x) => x.path === el.name); if (!f || f.k === 'date') return; const v = f.k === 'radio' ? f.p.enum[el.value] : f.k === 'select' ? el.value === '' ? '' : f.p.enum[el.value] : f.k === 'check' ? el.checked : f.k === 'checks' ? [...form.querySelectorAll(`[name="${CSS.escape(el.name)}"]:checked`)].map((x) => f.p.items.enum[x.value]) : f.k === 'number' ? el.value.trim() === '' ? '' : isFinite(el.value) ? +el.value : el.value : el.value; answers[f.path] = v; after(f, e.type === 'change'); }
+  function after(f, left) { if (checked || left) { const e = $(`${f.id}-e`); if (checked || !e.hidden || (left && answers[f.path] !== '')) mark(f); } if (file === 'answers') { src.value = nice(); lines(); } }
+  form.addEventListener('input', take); form.addEventListener('change', take); form.addEventListener('ui:change', (e) => { const p = e.target.dataset.path; if (!p) return; answers[p] = e.detail.value; const f = fields.find((x) => x.path === p); if (!e.detail.bad && f) after(f); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); checked = true; const bad = check(); if (bad.length) { const el = $(bad[0].id); (el.matches('fieldset') ? el.querySelector('input') : el).focus(); ui.say(`${bad.length} to fix`); return; } open('answers'); ui.toast('The answers fit the schema'); });
+
+  if (/filled-in|answers-to-fix/.test(S)) Object.assign(answers, S === 'filled-in' ? { name: 'Priya Raman', email: 'priya@bellbirdtrading.example', service: 'An online shop', budget: '$5,000 to $20,000', start: '2027-02-01', pages: 12, about: 'Our wholesale customers should be able to order online.', news: true } : { name: 'Priya Raman', email: 'priya@bellbirdtrading', pages: 400 });
+  if (S === 'mistake-in-the-code') good.data = JSON.parse(DATA); parse('data'); parse('layout'); if (S === 'answers-to-fix') checked = true; build();
+  open(S === 'filled-in' ? 'answers' : S === 'no-layout' ? 'layout' : 'data');
+});
+</script>
+</body>
+</html>

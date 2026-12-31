@@ -76,5 +76,5 @@ Rows of two lines with Use at the right. The code opens as a sheet from below.
 ## Also consider
 
 - [Clip coupons to your card](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/clip-coupons.md): Press Clip on what you want; the money comes off when the card is scanned.
-- [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-history.md) in Loyalty points and referrals: Every point earned, used or ended with its reason, and on top what ends next.
+- [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-history.md) in Loyalty points, referrals and delivery pass: Every point earned, used or ended with its reason, and on top what ends next.
 - [Promo code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.

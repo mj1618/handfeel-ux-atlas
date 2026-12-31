@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits with real numbers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  .sec { width: min(1040px, 100% - 64px); margin-inline: auto; padding-block: 64px 72px; } .sec h2.big { font-family: var(--font-display); font-size: 34px; line-height: 42px; letter-spacing: -.025em; text-wrap: balance; } .lead { max-width: 36em; margin-top: 10px; font-size: 17px; line-height: 26px; color: var(--text-muted); text-wrap: pretty; }
+  .all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: var(--fs-16); font-weight: var(--fw-medium); text-decoration: none; } .all:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) { .sec { width: calc(100% - 32px); padding-block: 36px 48px; } .sec h2.big { font-size: 27px; line-height: 34px; } .lead { font-size: 16px; line-height: 24px; } }
+
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 48px; margin-top: 44px; } .facts li > .ui-icon { width: 24px; height: 24px; color: var(--accent); } .facts b { display: block; margin-top: 10px; font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .facts h3 { margin-top: 2px; font-size: 17px; line-height: 24px; } .facts p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--text-muted); text-wrap: pretty; } .all { margin-top: 32px; }
+  @media (max-width: 860px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
+  @media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 24px; } .facts li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 16px; padding-block: 18px; border-top: 1px solid var(--line); } .facts li > * { grid-column: 2; } .facts li > .ui-icon { grid-column: 1; grid-row: 1; margin-top: 4px; } .facts b { margin-top: 0; font-size: 28px; line-height: 32px; } .all { margin-top: 12px; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="sec" aria-labelledby="h"><div class="head"><div><h2 class="big" id="h">What you get for working here</h2></div><span class="ui-segment" role="group" aria-label="Days a week" id="days"><button aria-pressed="true" data-value="5">5 days</button><button aria-pressed="false" data-value="4">4 days</button><button aria-pressed="false" data-value="3">3 days</button></span></div>
+<ul class="facts" id="facts"></ul><a class="all" href="#x" data-go="all benefits and their conditions">All benefits and conditions<i data-ui-icon="arrow-right sm"></i></a></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* figure for a full week, how it follows the days worked, name, condition */
+const part = (n, d) => Math.round(n * d / 5);
+const FACTS = [['calendar', (d) => part(25, d) + ' days', 'Paid holiday', () => 'Five weeks, whatever your days. Public holidays come on top.'], ['bank', () => '14%', 'Super on top of your pay', () => 'Two points more than the law asks.'], ['heart', () => '18 weeks', 'Parental leave at full pay', () => 'For every new parent, after six months with us.'], ['bulb', () => '$2,000', 'A year for learning', () => 'Courses, books, a conference. Your choice, the same for everybody.'], ['home', () => '$1,200', 'For your desk at home', () => 'Once, in your first month. You keep what you buy.'], ['clock', (d) => (d * 7.5).toLocaleString('en-AU') + ' hours', 'A full week', (d) => d === 5 ? 'Nobody answers messages after six.' : `${d} days of 7.5 hours, on the days you choose with your team.`]];
+const facts = document.getElementById('facts'), seg = document.getElementById('days');
+function draw(d) { const list = ui.state === 'three-benefits' ? FACTS.slice(0, 3) : FACTS; facts.innerHTML = list.map(([i, n, t, p]) => `<li>${ui.icon(i)}<b>${n(d)}</b><h3>${t}</h3><p>${p(d)}</p></li>`).join(''); }
+seg.addEventListener('ui:change', (e) => { const d = +e.detail.value; draw(d); ui.say(`${d} days a week: ${FACTS[0][1](d)} of paid holiday, ${FACTS[5][1](d)} a week`); });
+document.addEventListener('ui:state', () => { const d = ui.state === 'four-days' ? 4 : 5; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === d)); draw(d); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); } });
+</script>
+</body>
+</html>

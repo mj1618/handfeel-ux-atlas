@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring line with a job count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  .sec { width: min(1040px, 100% - 64px); margin-inline: auto; padding-block: 64px 72px; } .sec h2.big { font-family: var(--font-display); font-size: 34px; line-height: 42px; letter-spacing: -.025em; text-wrap: balance; } .lead { max-width: 36em; margin-top: 10px; font-size: 17px; line-height: 26px; color: var(--text-muted); text-wrap: pretty; }
+  .all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: var(--fs-16); font-weight: var(--fw-medium); text-decoration: none; } .all:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) { .sec { width: calc(100% - 32px); padding-block: 36px 48px; } .sec h2.big { font-size: 27px; line-height: 34px; } .lead { font-size: 16px; line-height: 24px; } }
+
+  .forms { display: grid; gap: 48px; width: min(1040px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; } .form > small { display: block; margin-bottom: 12px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .hire { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 22px 24px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); color: var(--text); font-size: 20px; line-height: 28px; text-decoration: none; } .hire b { font-weight: var(--fw-strong); } .hire .go { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--accent); font-size: var(--fs-16); font-weight: var(--fw-medium); } .hire:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: 99px; color: var(--text); font-weight: var(--fw-medium); text-decoration: none; } .pill:hover { background: var(--wash-1); } .hello { margin-top: 16px; font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  .menu b { display: block; margin-bottom: 4px; } .menu a { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 36px; color: var(--text); text-decoration: none; } .menu a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) { .forms { width: calc(100% - 32px); gap: 40px; padding-block: 24px 48px; } .two { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hire { flex-wrap: wrap; padding: 18px 16px; font-size: 18px; line-height: 26px; } .pill, .menu a { min-height: 44px; } .hello { font-size: 26px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="forms">
+<div class="form"><small>Across the page</small><a class="hire" id="line" href="#x" data-go="the page with all jobs"></a></div>
+<div class="two">
+<div class="form" id="f-pill"><small>Above a heading</small><a class="pill" id="pill" href="#x" data-go="the page with all jobs"></a><p class="hello">Accounting that takes ten minutes a day</p></div>
+<div class="form"><small>In the footer</small><nav class="menu" aria-label="Company"><b>Company</b><a href="#x" data-go="About us">About us</a><a href="#x" data-go="the page with all jobs" id="foot"></a><a href="#x" data-go="Contact">Contact</a></nav></div>
+</div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* the figure comes from the same list as the jobs page. Without a sure figure, no figure is shown */
+const SAY = { default: ['<b>We are hiring.</b> 12 open jobs, 7 of them from home', 'See the jobs', 'We are hiring: 12 jobs', 12], 'one-job': ['<b>We are hiring</b> a customer support specialist in Melbourne', 'See the job', 'We are hiring in support', 1], 'no-jobs': ['No open jobs right now', 'Hear about the next one', '', 0], 'count-unknown': ['<b>We are hiring.</b>', 'See the jobs', 'We are hiring', null] };
+document.addEventListener('ui:state', () => {
+  const [text, go, pill, n] = SAY[ui.state] || SAY.default, arrow = ui.icon('arrow-right', 'sm');
+  document.getElementById('line').innerHTML = `<span>${text}</span><span class="go">${go}${arrow}</span>`;
+  document.getElementById('pill').innerHTML = pill + arrow; document.getElementById('pill').hidden = !pill;
+  document.getElementById('foot').innerHTML = `Jobs${n ? ` <span class="ui-count" aria-label="${n} open">${n}</span>` : ''}`;
+});
+
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); } });
+</script>
+</body>
+</html>

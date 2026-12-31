@@ -3,7 +3,7 @@
   "name": "Data tables",
   "section": "tables",
   "job": "Show many records of one kind so people can find, compare and act on them.",
-  "summary": "Fifteen tables: plain, clickable, sortable, wide, grouped, nested, by month, coloured by value, live and more.",
+  "summary": "Sixteen tables: plain, with a caption, clickable, sortable, wide, grouped, nested, by month, coloured, live and more.",
   "usefulness": 97,
   "aka": [
     "datatable",
@@ -52,7 +52,15 @@
     "period table",
     "trend table",
     "monthly figures table",
-    "table with sparklines"
+    "table with sparklines",
+    "table caption",
+    "table title",
+    "table summary",
+    "table description",
+    "table note",
+    "table footnote",
+    "units and source",
+    "figure caption"
   ],
   "tags": [
     "rows",
@@ -87,6 +95,11 @@
       "if": "Records have more than about twelve columns, and different people need different ones",
       "use": "wide-table",
       "because": "One press shows only the sales or the stock columns, so most questions need no sideways scrolling."
+    },
+    {
+      "if": "The table stands in a report, an article, a help page or an export, and has to be understood by itself",
+      "use": "table-with-caption",
+      "because": "The title says what and when, the note gives units and source, and both go along when it is copied."
     },
     {
       "if": "Columns belong together by topic or by period, and people open one topic at a time",
@@ -252,6 +265,13 @@
         "Only what sold today",
         "A little: Sort again",
         "Good"
+      ],
+      "table-with-caption": [
+        "Nothing; a note mark jumps",
+        "About 11",
+        "Weak: fine for a few",
+        "No",
+        "Very good, becomes a list"
       ]
     }
   },
@@ -541,6 +561,22 @@
       "publisher": "Frappe",
       "howUsed": "Each period is a column with only the entries of that period; months, quarters or years can be compared",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Caption & Summary",
+      "url": "https://www.w3.org/WAI/tutorials/tables/caption-summary/",
+      "publisher": "W3C WAI",
+      "howUsed": "A caption works like a heading for a table and is read out by most screen readers; a summary says how the data is arranged and must not repeat the caption. Basis for table-with-caption.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Data table: usage",
+      "url": "https://carbondesignsystem.com/components/data-table/usage/",
+      "publisher": "IBM Carbon",
+      "howUsed": "Anatomy with a table title and an optional description above the toolbar.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1243,6 +1279,112 @@
         "nothing-found"
       ],
       "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "table-with-caption",
+      "name": "Table with a caption and notes",
+      "usefulness": 70,
+      "idea": "A title above says what the table shows, and a note below gives units and source.",
+      "bestFor": "Reports, articles, help pages, price lists, printed and exported tables",
+      "avoidWhen": "The page is only this one table and its heading says the same. Then keep the caption for screen readers and hide it",
+      "tradeoffs": {
+        "gains": [
+          "The table makes sense when it is copied, printed or found by search",
+          "Units and source are said once, not in every cell",
+          "Screen reader users know which table they are in"
+        ],
+        "costs": [
+          "Two or three lines more height",
+          "Somebody has to keep date and source right"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK Design System: a caption on every table",
+        "IBM Carbon: table title with an optional description"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title above, 16 px, strong, on the left edge of the table: what, for whom or where, and the date",
+          "One quiet sentence under it: how many rows, what they have in common, how they are sorted",
+          "The table",
+          "Notes below, 13 px, grey, in this order: units and signs, marked notes (a, b, c), source with date and time",
+          "A mark such as a small “a” before the figure it belongs to"
+        ],
+        "flow": [
+          "Read the title, then the table",
+          "Press a mark: its note gets the focus. Press the letter there: back to the figure",
+          "Filter the table: title and sentence change with it, for example “Products to reorder from Paper Lane” and “1 of 5 products”",
+          "Copy table takes title, sentence, rows and notes along"
+        ],
+        "behaviour": [
+          "Three ways, by need. Title above: always the start. Note below: as soon as there are units, exceptions or a source. Hidden caption: when a heading right above already says the same",
+          "The title says what is in the table now, so it follows filters and dates",
+          "The sentence adds to the title and never repeats it",
+          "Units belong in the note when all columns share them, else in the column heading",
+          "A note without a figure in view goes away with it",
+          "The mark stands before a right-aligned figure, so the digits still line up",
+          "Number tables (“Table 3”) only when the text refers to them, and link the words in the text",
+          "Title and notes wrap at about 70 to 90 characters, however wide the table is",
+          "On paper the title stays with the first row and is repeated on the next page"
+        ],
+        "states": [
+          "All rows, with title, sentence, notes and source",
+          "Filtered: title and count change",
+          "Nothing left: the title stays, the table says that there is nothing",
+          "Hidden caption, shown for a moment to check it"
+        ],
+        "keyboard": [
+          "Tab: the marks in the table, then the notes, then Copy table",
+          "Enter on a mark: to the note, and on the letter back"
+        ],
+        "phone": "Title and sentence go over the full width and wrap. The rows become a list. The notes stay below, and the mark stays beside its figure.",
+        "a11y": [
+          "A real caption element, first inside the table. Not a paragraph above it",
+          "The notes are tied to the table with aria-describedby",
+          "The hidden caption is hidden from the eye only, never with display none",
+          "A mark is a link named “Note a”"
+        ],
+        "copy": [
+          "Title without a verb: “Delivery prices, from 1 January 2027”. Not “Table showing the prices”",
+          "Sentence: “5 products with fewer than 15 left. The lowest stock comes first.”",
+          "Source: who, what, when: “Source: stock list of the Newcastle store, 28 December 2026, 9:00 am.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "small-screen-tables",
+          "how": "The title stays at the top of the list, units move to each value"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The title is repeated on each page, notes stand after the last row"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Products to reorder, five products. The first is…”: title and count are said before the rows"
+        }
+      ],
+      "alternatives": [
+        "plain-table",
+        "totals-row",
+        "comparisons/all-facts-side-by-side",
+        "description-lists"
+      ],
+      "states": [
+        "default",
+        "filtered",
+        "nothing-left",
+        "hidden-shown"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "any"

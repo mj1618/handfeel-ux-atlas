@@ -90,6 +90,7 @@ One column: name, address, entrance and the two buttons fill the first screen. T
 - [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - Alternative to [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
+- Alternative to [Getting here, by train, car or bike](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/getting-here-page.md) in Plan your visit pages: Pick how you come and get the last steps to the right door, with the walk drawn on a map.
 
 ## Tested by agents, not by people
 

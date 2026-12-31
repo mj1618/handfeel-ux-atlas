@@ -91,6 +91,7 @@ Cards turn into rows: photo 96 px at the left, name, title and line at the right
 - [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Careers page, culture first](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/careers-page-with-culture-first.md) in Job board and careers pages: Shows the people, a working day and the hard parts first, then the open jobs.
 - Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
+- Alternative to [Staff story beside open jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/staff-story-beside-open-jobs.md) in Careers sections: Somebody from a team says what work is like, with that team’s open jobs beside.
 
 ## Tested by agents, not by people
 

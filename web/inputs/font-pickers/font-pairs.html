@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font pairs for headings and text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  @media (min-width: 761px) { .duo { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); } }
+  .set { margin: 0; padding: 0; border: 0; min-width: 0; } .set legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-medium); }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair { position: relative; display: grid; align-content: start; min-width: 0; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+  .pair input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .pair b { font-size: 24px; line-height: 32px; font-weight: 400; overflow-wrap: anywhere; } .pair span { font-size: 14px; line-height: 21px; } .pair small { margin-top: 10px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .pair:hover { background: var(--wash-1); } .pair:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .pair:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; margin-bottom: 16px; }
+  @media (max-width: 480px) { .pair { padding: 12px; } .pair b { font-size: 20px; line-height: 26px; } .pair span { font-size: 13px; line-height: 19px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="duo">
+  <fieldset class="set"><legend>Font pair</legend><div class="pairs" id="pairs"></div></fieldset>
+  <section aria-label="Your document">
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="h">Headings</label><span class="ui-select"><select id="h"></select></span></div>
+      <button class="ui-btn ui-btn--lg ui-btn--icon" id="swap" data-ui-tip="Swap the two fonts"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-3-3M16 13H4l3 3"/></svg></button>
+      <div class="ui-field"><label class="ui-label" for="t">Text</label><span class="ui-select"><select id="t"></select></span></div>
+    </div>
+    <article class="doc"><h3>Spring price list</h3><p>Prices are valid from 2 March to 31 May 2027. Orders over $500 are delivered free.</p><dl><dt>Office chair</dt><dd>$249.00</dd><dt>Standing desk, 140 cm</dt><dd>$685.00</dd></dl></article>
+  </section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  const F = font, PAIRS = [[F('Georgia', 'serif'), F('Helvetica Neue', 'Segoe UI', 'sans')], [F('Futura', 'Tw Cen MT', 'Trebuchet MS', 'sans'), F('Palatino', 'Palatino Linotype', 'serif')], [F('Didot', 'Bodoni MT', 'Constantia', 'serif'), F('Avenir Next', 'Century Gothic', 'sans')], [F('Rockwell', 'Rockwell Nova', 'slab', 'mono'), F('Gill Sans', 'Gill Sans MT', 'Candara', 'Verdana', 'sans')], [F('Avenir Next Condensed', 'Arial Narrow', 'Bahnschrift Condensed', 'Impact', 'display', 'mono'), F('Charter', 'Sitka Text', 'Georgia', 'serif')], [F('Snell Roundhand', 'Segoe Script', 'hand'), F('Baskerville', 'Constantia', 'Cambria', 'serif')]];
+  const READ = FONTS.filter((f) => !['hand', 'display'].includes(f.kind));
+  let now = PAIRS[0], own = null;
+  const opts = (l) => Object.entries(KIND).map(([k, n]) => { const o = l.filter((f) => f.kind === k); return o.length ? `<optgroup label="${n}">${o.map((f) => `<option>${ui.escape(f.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  $('#h').innerHTML = opts(FONTS); $('#t').innerHTML = opts(READ);
+  const same = (a, b) => a && b && a[0].name === b[0].name && a[1].name === b[1].name;
+  const apply = () => { $('.doc').style.fontFamily = now[1].css; $('.doc h3').style.fontFamily = now[0].css; $('#h').value = now[0].name; $('#t').value = now[1].name; $('#swap').disabled = !READ.includes(now[0]); };
+  const draw = () => {
+    const all = own ? [own, ...PAIRS] : PAIRS;
+    $('#pairs').innerHTML = all.map((p, i) => `<label class="pair"><input type="radio" name="pair" value="${i}" ${same(p, now) ? 'checked' : ''} aria-label="${ui.escape(p[0].name)} with ${ui.escape(p[1].name)}"><b style="font-family:${ui.escape(p[0].css)}">Spring price list</b><span style="font-family:${ui.escape(p[1].css)}">Orders over $500 are delivered free.</span><small>${own && !i ? 'Your own: ' : ''}${ui.escape(p[0].name)} + ${ui.escape(p[1].name)}</small></label>`).join('');
+    $('#pairs').onchange = (e) => { now = all[e.target.value]; apply(); }; apply();
+  };
+  const mine = (p) => { now = PAIRS.find((x) => same(x, p)) ?? (own = p); draw(); };
+  $('#h').onchange = () => mine([F($('#h').value), now[1]]); $('#t').onchange = () => mine([now[0], F($('#t').value)]); $('#swap').onclick = () => { mine([now[1], now[0]]); ui.say('Swapped'); };
+  document.addEventListener('ui:state', () => { own = null; now = PAIRS[0]; if (ui.state === 'own-pair') mine([PAIRS[1][0], PAIRS[0][1]]); else draw(); });
+})();
+</script>
+</body>
+</html>

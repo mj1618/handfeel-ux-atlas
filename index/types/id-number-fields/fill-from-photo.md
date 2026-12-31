@@ -86,7 +86,7 @@ The camera fills the width and the shutter is under the thumb. On the result the
 - [National ID number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
 - [Picture of where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/number-shown-on-document.md): A drawing of the card marks the number that the field asks for.
 - [Expiry date field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/expiry-date-field.md): Month and year in one box, as printed, read back in words.
-- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, a list or a scan into filled fields, and check them.
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md): Fill a field by talking, and correct what was misheard.
 - Alternative to [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.

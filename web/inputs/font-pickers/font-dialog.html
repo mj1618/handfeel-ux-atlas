@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font dialog with fonts from this computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  .stage { max-width: 840px; }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .head { margin: 0; padding: 18px 24px 0; font-size: var(--fs-16); line-height: 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 176px 96px; gap: 16px; padding: 16px 24px; }
+  .col { display: flex; flex-direction: column; min-width: 0; } .col .ui-label { margin-bottom: 6px; }
+  .col .ui-listbox { height: 236px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .col .ui-listbox:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .col .ui-option[aria-selected="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .col .ui-option { min-height: 32px; padding-block: 3px; } .col .ui-option span { min-width: 0; font-size: 16px; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #size { margin-bottom: 8px; } #sizes { height: 190px; }
+  .more { margin-top: 8px; } .more p { margin: 0; } .more .ui-btn { width: 100%; }
+  .ask { display: grid; gap: 8px; }
+  .sample { padding: 0 24px 16px; } .sample .ui-label { display: block; margin-bottom: 6px; }
+  .sample textarea { display: block; width: 100%; height: 104px; padding: 16px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); line-height: 1.3; resize: none; }
+  .note { display: flex; gap: 8px; min-height: 20px; margin: 10px 0 0; } .note .ui-icon { flex: none; margin-top: 2px; }
+  .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) {
+    .cols { grid-template-columns: minmax(0, 1fr) 104px; padding: 12px 16px; gap: 12px; } .col:first-child { grid-column: 1 / -1; } .col .ui-listbox { height: 196px; } #styles { height: 124px; } #sizes { display: none; } #size { margin: 0; } .col .ui-option { min-height: 44px; }
+    .head { padding: 14px 16px 0; } .sample { padding: 0 16px 12px; } .foot { padding: 12px 16px; } .foot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<section class="panel" aria-labelledby="ttl">
+  <h2 class="head" id="ttl">Heading font</h2>
+  <div class="cols">
+    <div class="col"><span class="ui-label" id="lf">Font</span><div class="ui-listbox" id="fonts" role="listbox" aria-labelledby="lf" tabindex="0"></div><div class="more" id="more" role="status"></div></div>
+    <div class="col"><span class="ui-label" id="ls">Style</span><div class="ui-listbox" id="styles" role="listbox" aria-labelledby="ls" tabindex="0"></div></div>
+    <div class="col"><label class="ui-label" for="size">Size</label><input class="ui-input ui-input--num" id="size" inputmode="decimal" autocomplete="off"><div class="ui-listbox" id="sizes" role="listbox" aria-label="Usual sizes" tabindex="0"></div></div>
+  </div>
+  <div class="sample"><label class="ui-label" for="try">Sample</label><textarea id="try" spellcheck="false">Spring price list 2027</textarea><p class="note ui-small" id="note" role="status"></p></div>
+  <div class="foot"><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Use this font</button></div>
+</section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  const EVERY = ['Arial', 'Georgia', 'Verdana', 'Times New Roman', 'Trebuchet MS', 'Courier New'], shared = FONTS.filter((f) => EVERY.includes(f.name) || !!f.name.match(/^(Liberation|System|DejaVu)/)), local = FONTS.filter((f) => !shared.includes(f));
+  const stand = font('Arial', 'sans'), STYLES = [['Regular', 400, 'normal'], ['Italic', 400, 'italic'], ['Bold', 700, 'normal'], ['Bold italic', 700, 'italic']], SIZES = [9, 10, 11, 12, 14, 16, 18, 24, 32, 40, 48];
+  const start = () => ({ f: ui.state === 'default' ? font('Avenir Next', 'Segoe UI', 'serif') : font('Georgia', 'serif'), s: 0, n: 32 });
+  let now = start(), access = 'yes';
+  const row = (v, label, on, style = '') => `<div class="ui-option" role="option" data-v="${ui.escape(v)}" aria-selected="${on}"><span style="${ui.escape(style)}">${ui.escape(label)}</span></div>`;
+  const css = (f, s) => `font-family:${f.css};font-weight:${STYLES[s][1]};font-style:${STYLES[s][2]}`;
+  const look = () => {
+    $('#try').style.cssText = css(now.f, now.s) + `;font-size:${now.n}px`;
+    const mine = local.includes(now.f); $('#note').innerHTML = mine ? `${ui.icon('info', 'sm')}<span>Only on this computer. People without ${ui.escape(now.f.name)} see ${ui.escape(stand.name)}.</span>` : '<span class="ui-muted">Everybody sees this font.</span>';
+    if (document.activeElement !== $('#size')) $('#size').value = now.n;
+  };
+  const styles = () => { $('#styles').innerHTML = STYLES.map(([n], i) => row(i, n, i === now.s, css(now.f, i))).join(''); navS.set(navS.all()[now.s], false); };
+  const sizes = () => { $('#sizes').innerHTML = SIZES.map((n) => row(n, n, n === now.n)).join(''); navN.set(navN.all().find((o) => +o.dataset.v === now.n), false); };
+  const fonts = () => {
+    const l = (n, a) => (a.length ? `<div class="ui-listbox__label">${n}</div>` + a.map((f) => row(f.name, f.name, f === now.f, 'font-family:' + f.css)).join('') : '');
+    $('#fonts').innerHTML = l('Everybody has these', shared) + (access === 'yes' ? l('On this computer', local) : '');
+    const sel = navF.all().find((o) => o.dataset.v === now.f.name); navF.set(sel, false); if (sel) $('#fonts').scrollTop = Math.max(0, sel.offsetTop - $('#fonts').offsetTop - 90);
+    $('#more').innerHTML = { yes: '', ask: '<button class="ui-btn" id="get">Add fonts from this computer</button>', no: `<div class="ask"><p class="ui-small">Your browser does not let this page see your fonts. Allow “Fonts” in its site settings, or add a file.</p><label class="ui-btn">${ui.icon('upload')}Upload a font<input class="ui-sr" type="file" accept=".woff2,.woff,.ttf,.otf"></label></div>` }[access];
+    // Here a real page calls queryLocalFonts(). The browser asks the person once; the demo only waits a moment.
+    $('#get')?.addEventListener('click', (e) => { const b = e.currentTarget; if (b.ariaBusy === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { access = 'yes'; fonts(); const first = navF.all().find((o) => o.dataset.v === local[0]?.name); $('#fonts').focus(); if (first) $('#fonts').scrollTop = first.offsetTop - $('#fonts').offsetTop - 60; ui.say(local.length + ' fonts from this computer added'); }, 900); });
+    $('#more input')?.addEventListener('change', async (e) => { const file = e.target.files[0]; if (!file) return; const name = file.name.replace(/\.\w+$/, ''); try { const face = new FontFace(name, await file.arrayBuffer()); await face.load(); document.fonts.add(face); const f = { kind: 'sans', name, css: `'${name.replace(/'/g, '')}', sans-serif` }; shared.unshift(f); now.f = f; fonts(); styles(); look(); ui.toast(name + ' added.'); } catch { ui.toast(`${file.name} is not a font file. Use WOFF2, TTF or OTF.`, { kind: 'bad' }); } });
+  };
+  const list = (id, set) => { const el = $(id), nav = ui.listbox(el, el, { first: false, follow: true, pick() {} }); el.addEventListener('ui:active', (e) => { const o = e.detail.option; if (!o || o.dataset.v === String(set())) return; [...el.querySelectorAll('[aria-selected="true"]')].forEach((x) => x !== o && x.setAttribute('aria-selected', false)); }); el.addEventListener('pointermove', (e) => e.stopImmediatePropagation(), true); return nav; };
+  const navF = list('#fonts', () => now.f.name), navS = list('#styles', () => now.s), navN = list('#sizes', () => now.n);
+  $('#fonts').addEventListener('ui:active', (e) => { const o = e.detail.option; if (!o || o.dataset.v === now.f.name) return; now.f = [...shared, ...local].find((f) => f.name === o.dataset.v); styles(); look(); });
+  $('#styles').addEventListener('ui:active', (e) => { const o = e.detail.option; if (!o || +o.dataset.v === now.s) return; now.s = +o.dataset.v; look(); });
+  $('#sizes').addEventListener('ui:active', (e) => { const o = e.detail.option; if (!o || +o.dataset.v === now.n) return; now.n = +o.dataset.v; $('#size').value = now.n; look(); });
+  // Letters jump to a font, as in every system list
+  let typed = '', timer; $('#fonts').addEventListener('keydown', (e) => { if (e.key.length !== 1 || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); typed += e.key.toLowerCase(); clearTimeout(timer); timer = setTimeout(() => { typed = ''; }, 700); const o = navF.all().find((x) => x.dataset.v.toLowerCase().startsWith(typed)); if (o) navF.set(o); });
+  $('#size').addEventListener('input', () => { const n = parseFloat($('#size').value.replace(',', '.')); if (n >= 6 && n <= 200) { now.n = n; sizes(); look(); } });
+  $('#size').addEventListener('change', () => { const n = parseFloat($('#size').value.replace(',', '.')); now.n = Math.min(200, Math.max(6, n || now.n)); $('#size').value = now.n; sizes(); look(); });
+  $('#size').addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); now.n = Math.min(200, Math.max(6, now.n + d)); $('#size').value = now.n; sizes(); look(); } });
+  const all = () => { fonts(); styles(); sizes(); look(); };
+  let saved = null;
+  $('#ok').onclick = () => { saved = { ...now }; ui.toast(`Heading set in ${now.f.name} ${STYLES[now.s][0].toLowerCase()}, ${now.n}.`); };
+  $('#cancel').onclick = () => { now = { ...(saved ?? start()) }; all(); ui.toast('Nothing changed.'); };
+  document.addEventListener('ui:state', () => { access = { 'before-asking': 'ask', blocked: 'no' }[ui.state] ?? 'yes'; now = start(); all(); });
+})();
+</script>
+</body>
+</html>

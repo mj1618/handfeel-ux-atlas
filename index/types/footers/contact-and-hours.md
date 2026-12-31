@@ -84,6 +84,7 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
 - Alternative to [Open now badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
+- Alternative to [Service times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/service-times.md) in Public timetables: A few fixed times in large type, with length and who it is for.
 
 ## Tested by agents, not by people
 

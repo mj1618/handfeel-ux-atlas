@@ -71,6 +71,7 @@ The page fills the width. The row for the chosen thing scrolls sideways. Meant f
 ## The same job elsewhere
 
 - phone: A finished layout with only the words to fill in. See [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- Equivalent to [Slide editor with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/thumbnail-strip-editor.md) in Presentation editors: Small slides at the left, one large slide you change by pressing on it.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, stock, invoices, hours, budgets: any list where people ask “how much is that together?”
@@ -80,6 +80,7 @@ Rows become a two-line list with a box in front. The totals stay at the bottom a
 - phone: The two or three most important totals fixed at the bottom of the list, the others behind a press.
 - desktop: Mark any block of cells and read its sum in the status line. See [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - voice: “What did kitchen things sell this month?” answers with the sum and how many products it counts.
+- Equivalent to [Sum of selected cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/sum-of-selected-cells.md) in Editable tables: Drag over some figures and read their sum, average and count. Press one to copy it.
 
 ## Also consider
 
@@ -87,3 +88,4 @@ Rows become a two-line list with a box in front. The totals stay at the bottom a
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Tree table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Table with a caption and notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/table-with-caption.md): A title above says what the table shows, and a note below gives units and source.

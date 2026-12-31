@@ -85,4 +85,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
 - [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md): Let someone finish one short job without leaving the page.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.

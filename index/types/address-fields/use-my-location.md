@@ -3,7 +3,7 @@
 
 Press one button and the address where you are is filled in. Or see the nearest stores.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch
@@ -98,4 +98,5 @@ The same order at full width, and the place where it is most useful. The button 
 - [Delivery area check](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Office locations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Location question](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/say-where-it-happened.md): Where did it happen? Answer with an address or postcode, a point on a map, or your own words.
 - Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

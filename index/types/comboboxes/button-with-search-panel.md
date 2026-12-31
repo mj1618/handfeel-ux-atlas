@@ -3,7 +3,7 @@
 
 A button shows the value; press it for a small panel with a search box and the list.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Toolbars, filters, table cells and side panels, where a text field is too wide

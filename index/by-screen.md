@@ -35,6 +35,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - status-pages (uptime page; incident page): timelines, status-labels
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, uploads, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
+- in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 
 ## Settings
@@ -74,6 +75,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - course-catalogues (school programme; course catalogue by level): group-bookings, quizzes
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
+- visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
 
 ## Messaging
 
@@ -116,12 +118,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - order-detail-pages (single order view; purchase details): status-trackers, returns-refunds, transactional-emails, timelines, extra-checks
 - order-confirmation-pages (thank you; success page): status-trackers, timelines, getting-paid, returns-refunds, inline-messages
 - order-history-pages (my orders; past purchases): status-trackers, returns-refunds, data-tables, table-filters, pagination, search-boxes, drawers
-- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, footers
+- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, selling-forms, footers
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
-- rewards-referrals (Loyalty points and referrals; refer a friend): discounts, usage-limits, share-dialogs
+- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, share-dialogs
 - buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
@@ -155,6 +157,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - video-pages (watch page; player page): comments, search-boxes
 - site-settings (Website settings and menus; menu management): trees-reordering, connect-and-verify, editable-grids
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
+- live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
+- presentation-editors (slide editor; slides viewer): uploads, versions-suggestions, share-dialogs
+- code-reviews (pull request; change review): versions-suggestions, code-editors, comments
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, uploads, drawers
 
 ## Calendar and booking

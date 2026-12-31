@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsored card in a product grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  .spon { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: 600 var(--fs-12)/18px var(--font-ui); cursor: pointer; position: relative; } .spon::after { content: ""; position: absolute; inset: -11px -8px; } .spon:hover { background: var(--surface-2); } .spon svg { width: 14px; height: 14px; }
+  #why { width: 280px; } #why p { font-size: var(--fs-14); line-height: 20px; } #why p + p { margin-block: 6px 14px; }
+
+  .shop { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 32px 72px; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; } .bar h1 { flex: 1; font-size: 24px; line-height: 32px; } .note { min-height: 20px; margin-bottom: 16px; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; } .card { position: relative; min-width: 0; } .card .pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-lg); background: var(--surface-2); margin-bottom: 12px; } .card .pic svg { width: 58%; height: auto; } .pic .k { fill: var(--t); } .pic .k2 { fill: color-mix(in oklab, var(--t) 70%, var(--text)); } .pic .ln { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+  .card h2 { font-size: 15px; line-height: 21px; font-weight: var(--fw-medium); } .card h2 a { color: var(--text); text-decoration: none; } .card h2 a::after { content: ""; position: absolute; inset: 0; } .card h2 a:hover { text-decoration: underline; text-underline-offset: 3px; } .card .price { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; } .card .rate { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .card .spon { position: absolute; z-index: 1; top: 10px; left: 10px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 640px) { .shop { width: calc(100% - 32px); padding-top: 20px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .bar h1 { flex-basis: 100%; } .bar .ui-select { flex: 1; } .card .spon { top: 8px; left: 8px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="shop" aria-labelledby="h"><div class="bar"><h1 id="h">Office chairs</h1><button class="ui-btn ui-btn--toggle" type="button" data-ui-press aria-pressed="false" id="cheap">Under $300</button><span class="ui-select"><select id="sort" aria-label="Sort by"><option value="s">Suggested</option><option value="p">Lowest price</option><option value="r">Best rated</option></select></span></div><p class="note" id="note" role="status"></p><ul class="grid" id="grid"></ul></section>
+
+<div class="ui-popover" id="why" popover aria-label="About this advert"><p><b id="why-who"></b> paid for this place.</p><p class="ui-small ui-muted" id="why-text"></p><button class="ui-btn" type="button" id="hide">Hide this advert</button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const chair = `<svg viewBox="0 0 100 110" aria-hidden="true"><path class="k" d="M30 10h40l6 44H24z"/><path class="k2" d="M22 58h56v12H22z"/><path class="ln" d="M50 70v20M50 90L24 100M50 90l26 10M50 90v14M20 44v14M80 44v14"/></svg>`;
+/* name, maker, price, rating, how many, colour, paid */
+const ALL = [['Task chair with lumbar support', 'Bellbird', 249, 4.6, 312, 1], ['Mesh chair, high back', 'Pell Rowe', 329, 4.8, 208, 3], ['Folding visitor chair', 'Bellbird', 79, 4.1, 96, 6], ['Active stool', 'Kerr', 159, 4.3, 71, 4], ['Leather meeting chair', 'Pell Rowe', 485, 4.7, 54, 5], ['Compact desk chair', 'Kerr', 189, 4.4, 183, 1], ['Drafting chair, extra tall', 'Bellbird', 279, 4.2, 38, 6], ['24-hour chair for control rooms and reception desks', 'Pell Rowe', 890, 4.9, 27, 3], ['Long-day chair', 'Northgate Office', 299, 4.5, 121, 2, 1], ['Everyday chair, assembled', 'Sitwell Direct', 199, 4.0, 64, 4, 1]];
+const grid = document.getElementById('grid'), sort = document.getElementById('sort'), cheap = document.getElementById('cheap'), note = document.getElementById('note'), why = document.getElementById('why'); let hidden = new Set(), asked;
+const card = (c, paid) => `<li class="card" data-name="${c[0]}"><span class="pic" style="--t:var(--c${c[5]})">${chair}</span>${paid ? `<button class="spon" type="button" data-ui-popover="why" data-who="${c[1]}" aria-label="Sponsored by ${c[1]}. About this advert">Sponsored${ui.icon('info', 'sm')}</button>` : ''}<h2><a href="#x"${paid ? ' rel="sponsored nofollow"' : ''} data-go="${c[0]}">${c[0]}</a></h2><p class="price ui-num">$${c[2]}</p><p class="rate">${c[1]}, ${c[3].toFixed(1)} from ${c[4]}</p></li>`;
+function draw() {
+  const fits = ALL.filter((c) => cheap.getAttribute('aria-pressed') !== 'true' || c[2] < 300), by = sort.value; let html;
+  /* Bought places exist only in Suggested, at 1 and 6. Any other order is the true one, with every chair where its figure puts it */
+  if (by === 's' && ui.state !== 'no-advert') { const paid = fits.filter((c) => c[6] && !hidden.has(c[1])), row = fits.filter((c) => !paid.includes(c)).map((c) => card(c)); paid.forEach((c, i) => row.splice(i * 5, 0, card(c, true))); html = row.join(''); note.textContent = ''; }
+  else { const row = by === 's' ? fits : [...fits].sort((a, b) => by === 'p' ? a[2] - b[2] : b[3] - a[3]); html = row.map((c) => card(c)).join(''); note.textContent = by === 's' ? '' : `All ${row.length} chairs by ${by === 'p' ? 'price' : 'rating'}. No paid places in this order.`; }
+  grid.innerHTML = html;
+}
+sort.addEventListener('change', draw); cheap.addEventListener('click', () => queueMicrotask(draw));
+document.addEventListener('click', (e) => { const s = e.target.closest('.spon'); if (s) { asked = s.dataset.who; document.getElementById('why-who').textContent = asked; document.getElementById('why-text').textContent = 'It fits what you chose on this page. What you look at elsewhere is not used.'; } }, true);
+document.getElementById('hide').addEventListener('click', () => { const who = asked; ui.hide(why); hidden.add(who); draw(); sort.focus({ preventScroll: true }); ui.settle(grid); ui.toast(who + ' has no paid place here any more', { action: 'Undo', onAction() { hidden.delete(who); draw(); } }); });
+document.addEventListener('ui:state', () => { hidden = new Set(); sort.value = ui.state === 'sorted-by-price' ? 'p' : 's'; cheap.setAttribute('aria-pressed', 'false'); draw(); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); } });
+</script>
+</body>
+</html>

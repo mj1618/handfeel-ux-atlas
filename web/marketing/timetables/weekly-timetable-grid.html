@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly class timetable</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .sect { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 48px 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-6); } .top > div { min-width: 0; } .top p { color: var(--text-muted); margin-top: 4px; }
+  .foot { margin-top: var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .off { text-decoration: line-through; color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .sect { width: calc(100% - 32px); padding-block: 28px 40px; } h2 { font-size: 26px; line-height: 32px; } }
+  @media print { .noprint { display: none !important; } }
+  .weeknav { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+  .grid { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .grid th, .grid td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); }
+  .grid thead th { border-bottom-color: var(--text); color: var(--text-muted); } .grid thead b { display: block; font-size: var(--fs-16); line-height: 24px; color: var(--text); font-weight: var(--fw-strong); }
+  .grid tbody th { width: 96px; padding-left: 0; color: var(--text-muted); } .grid col.part { width: 92px; } .is-today { background: var(--wash-1); }
+  .s { display: block; width: 100%; padding: 6px 8px; margin: 0 -2px 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .s b { display: block; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .s span { display: block; line-height: 19px; } .s:hover { background: var(--wash-2); } .s.same { background: var(--wash-accent); box-shadow: 0 0 0 1px var(--accent); } .s small { font-size: var(--fs-13); }
+  .shut { color: var(--text-muted); } .days { display: none; } .pop { display: grid; gap: var(--sp-3); width: 300px; } .pop h3 { font-size: var(--fs-16); } .pop p + p { margin-top: 2px; }
+  .list .s { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; width: 100%; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); border-radius: 0; } .list .s small { grid-column: 2; color: var(--text-muted); } .list .s small.bad { color: var(--bad); } .list { display: none; }
+  @media (max-width: 860px) { .grid { display: none; } .list { display: block; } .days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--sp-3); }
+    .days button { min-height: 52px; padding: 4px 0; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; } .days button b { display: block; font-size: var(--fs-16); } .days button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .days button.t:not([aria-pressed="true"]) { border-color: var(--line-press); } }
+  @media (max-width: 640px) { .pop { width: auto; } .weeknav { width: 100%; } .weeknav #print { display: none; } }
+</style>
+</head>
+<body>
+<section class="sect" aria-labelledby="h">
+  <div class="top"><div><h2 id="h">Class timetable</h2><p id="range"></p></div>
+    <div class="weeknav noprint"><span class="ui-segment" role="group" aria-label="Week"><button aria-pressed="true" data-value="0">This week</button><button aria-pressed="false" data-value="1">Next week</button></span><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+  <div class="days" role="group" aria-label="Day" id="days"></div>
+  <table class="grid" id="grid" aria-labelledby="h"></table>
+  <div class="list" id="list" aria-live="polite"></div>
+  <p class="foot">Press a class for the teacher, the room and its other times. Closed on Sundays.</p>
+</section>
+<div class="ui-popover ui-popover--sheet" id="more" popover aria-label="Class"><div class="pop" id="pop"></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.today(), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mins = (s) => { const [h, m] = s.split(':'); return h * 60 + +m; };
+const time = (m, half = true) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (h < 12 ? ' am' : ' pm') : ''}`; };
+const plus = (d, n) => ui.date.addDays(d, n), short = (d) => `${DAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}`, wait = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+let NOW = mins('10:20'); // the demo's clock; a real page reads the visitor's own
+/*data*/
+const CLASSES = [
+  ['Yoga', 'Fitness', 'Priya Nair', 'Studio 1', 60, { 1: ['9:30'], 3: ['18:30'], 6: ['9:00'] }],
+  ['Pilates', 'Fitness', 'Priya Nair', 'Studio 1', 45, { 2: ['9:30'], 4: ['18:00'] }],
+  ['Indoor cycling', 'Fitness', 'Marcus Lee', 'Studio 2', 45, { 1: ['18:00'], 2: ['6:30'], 4: ['6:30'], 6: ['8:00'] }],
+  ['Strength for over 60s', 'Fitness', 'Marcus Lee', 'Gym', 45, { 2: ['11:00'], 4: ['11:00'] }],
+  ['Aqua aerobics', 'Swimming', 'Tom Okafor', 'Pool', 45, { 1: ['11:00'], 3: ['11:00'], 5: ['11:00'] }],
+  ['Learn to swim, ages 5 to 8', 'Swimming', 'Tom Okafor', 'Pool', 30, { 1: ['15:45', '16:30'], 3: ['15:45'], 6: ['10:30'] }],
+  ['English conversation', 'Languages', 'Helen Marsh', 'Room 3', 90, { 2: ['18:00'], 4: ['13:00'] }],
+  ['Spanish for beginners', 'Languages', 'Lucía Ortega', 'Room 3', 90, { 1: ['18:30'], 3: ['18:30'] }],
+  ['Music and movement, ages 2 to 4', 'Children', 'Lucía Ortega', 'Hall', 45, { 2: ['10:00'], 5: ['9:30'] }],
+  ['Homework club', 'Children', 'Helen Marsh', 'Room 2', 90, { 1: ['15:45'], 2: ['15:45'], 3: ['15:45'], 4: ['15:45'] }],
+].map(([name, kind, teacher, room, len, on], id) => ({ id, name, kind, teacher, room, len, on }));
+const CLOSED = { '2027-01-01': 'New Year’s Day' }, CHANGES = { '2026-12-29/6': { off: 'Cancelled', why: 'Helen is away. Back on 5 January.' }, '2026-12-30/0': { teacher: 'Marcus Lee', why: 'Marcus Lee teaches this week.' } };
+const onDay = (d) => { const iso = ui.date.iso(d); return CLASSES.flatMap((c) => (c.on[d.getDay()] || []).map((t) => { const ch = CHANGES[`${iso}/${c.id}`] || {}; return { ...c, teacher: ch.teacher || c.teacher, change: ch, off: ch.off || '', d, iso, from: mins(t), to: mins(t) + c.len }; })).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)); };
+const closed = (d) => CLOSED[ui.date.iso(d)] ? `Closed for ${CLOSED[ui.date.iso(d)]}` : d.getDay() === 0 ? 'Closed on Sundays' : '';
+let week = 0, day = 0;
+const start = () => plus(TODAY, week * 7 - ((TODAY.getDay() + 6) % 7)), PARTS = [['Morning', 0, 720], ['Afternoon', 720, 1020], ['Evening', 1020, 1440]];
+const cell = (s) => `<button class="s" data-ui-popover="more" data-id="${s.id}" data-day="${s.iso}" data-from="${s.from}"><b class="${s.off ? 'off' : ''}">${time(s.from)}</b><span class="${s.off ? 'off' : ''}">${esc(s.name)}</span>${s.off ? '<small class="bad">Cancelled</small>' : s.change.teacher ? `<small>With ${esc(s.teacher)}</small>` : ''}</button>`;
+function draw() {
+  const ds = [...Array(6)].map((_, i) => plus(start(), i)), today = (d) => (+d === +TODAY ? 'is-today' : '');
+  $('#range').textContent = `${short(ds[0])} to ${short(ds[5])}`;
+  $('#grid').innerHTML = `<colgroup><col class="part">${ds.map(() => '<col>').join('')}</colgroup><thead><tr><td></td>${ds.map((d) => `<th scope="col" class="${today(d)}"><b>${today(d) ? 'Today' : DAY[d.getDay()]}</b>${today(d) ? short(d) : `${d.getDate()} ${MON[d.getMonth()]}`}</th>`).join('')}</tr></thead><tbody>${PARTS.map(([name, a, b], i) => `<tr><th scope="row">${name}</th>${ds.map((d) => closed(d) ? (i ? '' : `<td rowspan="3" class="shut">${closed(d)}</td>`) : `<td class="${today(d)}">${onDay(d).filter((s) => s.from >= a && s.from < b).map(cell).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#days').innerHTML = ds.map((d, i) => `<button aria-pressed="${i === day}" class="${today(d) ? 't' : ''}" aria-label="${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}">${DAY[d.getDay()].slice(0, 3)}<b>${d.getDate()}</b></button>`).join('');
+  list(ds[day]);
+}
+function list(d) { $('#list').innerHTML = `<h3>${+d === +TODAY ? 'Today, ' : ''}${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</h3>${closed(d) ? `<p class="shut" style="padding-block:12px">${closed(d)}</p>` : onDay(d).map((s) => cell(s).replace('</button>', s.off || s.change.teacher ? '</button>' : `<small>${esc(s.room)}, ${s.len} min</small></button>`)).join('')}`; }
+$('#days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('#days button').forEach((x, i) => { x.setAttribute('aria-pressed', x === b); if (x === b) day = i; }); list(plus(start(), day)); });
+document.addEventListener('ui:change', (e) => { if (!e.target.closest('.weeknav')) return; week = +e.detail.value; day = 0; draw(); });
+$('#print').onclick = () => window.print();
+const mark = (id) => $$('#grid .s').forEach((x) => x.classList.toggle('same', x.dataset.id === String(id)));
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.s'); if (!b) return;
+  const s = onDay(ui.date.fromIso(b.dataset.day)).find((x) => x.id === +b.dataset.id && x.from === +b.dataset.from), other = Object.entries(s.on).flatMap(([d, ts]) => ts.map((t) => [+d, mins(t)])).filter(([d, t]) => d !== s.d.getDay() || t !== s.from);
+  $('#pop').innerHTML = `<div><h3>${esc(s.name)}</h3><p>${DAY[s.d.getDay()]}, ${time(s.from)} to ${time(s.to)}</p>${s.off ? `<p class="bad">Cancelled this week. <span>${esc(s.change.why)}</span></p>` : ''}</div><dl class="ui-dl ui-dl--start"><dt>Teacher</dt><dd>${esc(s.teacher)}${s.change.teacher ? ' (this week only)' : ''}</dd><dt>Room</dt><dd>${esc(s.room)}</dd>${other.length ? `<dt>Also on</dt><dd>${other.map(([d, t]) => `${DAY[d]} ${time(t)}`).join('<br>')}</dd>` : ''}</dl>`;
+  mark(s.id);
+}, true);
+$('#more').addEventListener('toggle', (e) => { if (e.newState === 'closed') mark(-1); });
+document.addEventListener('ui:state', () => { if (ui.state === 'next-week') { week = 1; $$('.weeknav .ui-segment button').forEach((b, i) => b.setAttribute('aria-pressed', i === 1)); } draw(); if (ui.state === 'class-open') queueMicrotask(() => setTimeout(() => { const b = $$('.s').find((x) => x.offsetParent && x.dataset.id === '0'); b?.click(); }, 60)); });
+</script>
+</body>
+</html>

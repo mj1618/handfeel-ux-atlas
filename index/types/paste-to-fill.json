@@ -2,8 +2,8 @@
  "id": "paste-to-fill",
  "name": "Paste text and fill the form",
  "section": "forms",
- "job": "Turn an email, card or note into filled fields, and check them.",
- "summary": "Smart paste button, paste box with marked source, suggestions to accept, and document upload.",
+ "job": "Turn an email, a list or a scan into filled fields, and check them.",
+ "summary": "Smart paste button, paste box with marked source, suggestions to accept, document upload, one value per line.",
  "usefulness": 48,
  "aka": [
   "smart paste",
@@ -18,7 +18,15 @@
   "OCR form",
   "extract fields from PDF",
   "resume autofill",
-  "data extraction review"
+  "data extraction review",
+  "bulk paste",
+  "bulk add",
+  "one per line",
+  "paste a list",
+  "multi-line input",
+  "bulk invite",
+  "line list field",
+  "textarea with line numbers"
  ],
  "tags": [
   "form",
@@ -52,6 +60,11 @@
    "if": "Only the address is pasted",
    "use": "address-fields/paste-and-split",
    "because": "It knows the parts of an address and two addresses in one text."
+  },
+  {
+   "if": "It is a list of one kind of thing: email addresses, order numbers, product codes",
+   "use": "paste-many-values",
+   "because": "One line, one value. The good ones go ahead and the bad lines stay to be fixed."
   }
  ],
  "compare": {
@@ -90,6 +103,13 @@
     "New records only",
     "PDF, scan, photo",
     "A second column"
+   ],
+   "paste-many-values": [
+    "One paste",
+    "Same line number on both sides",
+    "Skipped, with the reason",
+    "A list, one on each line",
+    "A second column"
    ]
   }
  },
@@ -110,14 +130,16 @@
   "Taking over Ctrl+V inside a field. There it must paste as usual",
   "Asking for the clipboard when the page opens. Ask on the press, and have a box to paste into when it is refused",
   "Guessing what the text does not say. Leave the field empty",
-  "Sending personal text to an outside service without saying so"
+  "Sending personal text to an outside service without saying so",
+  "Refusing a whole list because of one bad line. Take the good ones and leave the bad ones in the box."
  ],
  "usedIn": [
   "form-layouts",
   "record-pages",
   "invoice-editors",
   "bills-expenses",
-  "sign-up"
+  "sign-up",
+  "team-members"
  ],
  "goesWith": [
   "text-fields",
@@ -125,7 +147,9 @@
   "form-validation",
   "saving-changes",
   "imports-exports",
-  "uploads"
+  "uploads",
+  "multi-selects",
+  "team-members"
  ],
  "sources": [
   {
@@ -166,6 +190,22 @@
    "publisher": "W3C",
    "howUsed": "Why people should not have to retype what is already known.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Import contacts to Mailchimp",
+   "url": "https://mailchimp.com/help/import-contacts-mailchimp/",
+   "publisher": "Mailchimp",
+   "howUsed": "Contacts are copied and pasted from a spreadsheet or list into one box, then organised before they are added. Basis for paste-many-values.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add people to your group",
+   "url": "https://support.google.com/groups/answer/2465464?hl=en",
+   "publisher": "Google",
+   "howUsed": "Several addresses are entered in one go when members are invited",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -298,6 +338,122 @@
     679
    ],
    "previewPhone": "web/forms/paste-to-fill/previews/smart-paste-button-phone.jpg"
+  },
+  {
+   "id": "paste-many-values",
+   "name": "Paste a list, one per line",
+   "usefulness": 60,
+   "idea": "Paste many values at once. Every line is read and listed beside it, and only bad lines ask for work.",
+   "bestFor": "Adding many short values of one kind: email addresses to invite, order numbers, product codes, web addresses.",
+   "avoidWhen": "Each row has several columns that matter. Then use an import with matched columns.",
+   "tradeoffs": {
+    "gains": [
+     "Twenty people in one paste instead of twenty forms",
+     "Bad lines do not hold up the good ones",
+     "The text stays editable, so a slip is fixed where it stands"
+    ],
+    "costs": [
+     "Only for one kind of value",
+     "The rules for reading need testing with real lists",
+     "A long list needs its own scroll"
+    ]
+   },
+   "seenIn": [
+    "Mailchimp"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line on what may be pasted.",
+     "Left: a text box with line numbers, one value on each line, lines not wrapped. Numbers of bad lines are red.",
+     "Right: \"7 ready, 3 to fix, 2 skipped\", a switch All / To fix 3, and every value as it was read, with its line number.",
+     "A bad value says what is wrong and has a Fix button. A skipped one says why, in grey.",
+     "Below: one button with the number, \"Invite 7 people\", and \"The 3 lines to fix stay here.\""
+    ],
+    "flow": [
+     "Paste a column from a spreadsheet, a list with commas, or type.",
+     "The list beside it is there at once. Nothing has to be pressed to check.",
+     "Press Fix: the value is marked in the text box, ready to be typed over.",
+     "Press the button. The good ones go through, and the bad lines stay in the box.",
+     "A message says \"7 people invited\" with Undo for 10 seconds."
+    ],
+    "behaviour": [
+     "Values end at a new line, comma, semicolon or tab. Empty lines are passed over.",
+     "Marcus Adeyemi <marcus@…> gives the name and the address; so do two columns from a spreadsheet. \"Raman, Priya <…>\" is one person.",
+     "Twice in the list: the first counts, the other says \"Same as line 1\". Capitals make no difference.",
+     "Already there: skipped with \"Already a member\", not an error.",
+     "At most 100 in one go. Above it the button waits: \"You can invite 100 at a time. Take out 12.\"",
+     "The text is never tidied while somebody types. Only the list is redrawn."
+    ],
+    "states": [
+     "A mixed list: ready, to fix and skipped.",
+     "Empty: \"Nothing to read yet\" and an example in the box.",
+     "All good: no switch, no notes.",
+     "From a spreadsheet: names and addresses in two columns.",
+     "Too many: how many to take out.",
+     "After inviting: only the lines to fix are left."
+    ],
+    "keyboard": [
+     "Tab: text box, All, To fix, the list, each Fix, the button",
+     "Enter on Fix: goes to the value in the box and marks it",
+     "Ctrl Z: takes back a paste or the clearing after the button"
+    ],
+    "phone": "One column: the box with about eight lines, the count, then the list. The button stays at the bottom of the screen.",
+    "a11y": [
+     "The box is a normal text area; the line numbers are hidden from screen readers.",
+     "The count is read out just under a second after the last change.",
+     "Red numbers are never alone: the list says in words what is wrong."
+    ],
+    "copy": [
+     "Say what is wrong with it: \"Has a space in it\", \"The ending is missing, such as .com\".",
+     "\"Skipped\" for what is already there, \"to fix\" for what needs work.",
+     "The button says how many: \"Invite 7 people\"."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; Paste from the clipboard is a button above the box."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Box and list side by side, as on a computer."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A file or a pipe with one value on each line; bad lines come back with their number."
+    }
+   ],
+   "alternatives": [
+    "imports-exports",
+    "multi-selects",
+    "team-members",
+    "paste-and-review"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "all-good",
+    "from-a-spreadsheet",
+    "too-many",
+    "after-inviting"
+   ],
+   "height": 620,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/paste-to-fill/paste-many-values.html",
+   "preview": "web/forms/paste-to-fill/previews/paste-many-values.jpg",
+   "previewSize": [
+    1024,
+    634
+   ],
+   "previewPhone": "web/forms/paste-to-fill/previews/paste-many-values-phone.jpg"
   },
   {
    "id": "upload-and-check",
@@ -538,7 +694,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "paste-to-fill/paste-many-values",
+     "as": "alternative"
+    }
+   ],
    "path": "web/forms/paste-to-fill/paste-and-review.html",
    "preview": "web/forms/paste-to-fill/previews/paste-and-review.jpg",
    "previewSize": [

@@ -2,8 +2,8 @@
   "id": "confirmations",
   "name": "Confirmations and undo",
   "section": "overlays",
-  "job": "Delete or cancel something without losing the wrong thing.",
-  "summary": "Nine ways to delete or cancel safely: confirm, undo, only when unusual, popover, typed name, settle, own page.",
+  "job": "Delete, cancel or close something without losing the wrong thing.",
+  "summary": "Ten ways to delete, cancel or close safely: confirm, undo, only when unusual, typed name, settle, close with a result.",
   "usefulness": 88,
   "aka": [
     "delete dialog",
@@ -39,7 +39,15 @@
     "interruption page",
     "interruption card",
     "warning page",
-    "are you sure page"
+    "are you sure page",
+    "resolution",
+    "resolve dialog",
+    "close reason",
+    "closing code",
+    "close as duplicate",
+    "close issue dialog",
+    "resolve ticket",
+    "mark as won't do"
   ],
   "tags": [
     "delete",
@@ -73,6 +81,11 @@
       "if": "It cannot be undone, but one sentence says it all",
       "use": "ask-beside-the-button",
       "because": "Two presses close together, and the row stays in view."
+    },
+    {
+      "if": "A task, ticket or case is closed, and others will ask later how it ended",
+      "use": "close-with-a-result",
+      "because": "One choice and one line are written while somebody still knows, and open steps are not lost."
     },
     {
       "if": "A whole project or account is erased for good",
@@ -166,6 +179,13 @@
         "One or two sentences",
         "No",
         "Small, plus an address"
+      ],
+      "close-with-a-result": [
+        "2 to 3, with a result",
+        "Undo, then Reopen",
+        "Yes, loose ends come first",
+        "No, each has its own result",
+        "Medium: results, search, loose ends"
       ]
     }
   },
@@ -203,7 +223,9 @@
     "data-tables",
     "profile-security",
     "order-handling",
-    "my-bookings-pages"
+    "my-bookings-pages",
+    "help-desk-screen",
+    "projects-screen"
   ],
   "goesWith": [
     "toasts",
@@ -213,7 +235,9 @@
     "approvals",
     "change-history",
     "returns-refunds",
-    "multi-step-forms"
+    "multi-step-forms",
+    "task-lists",
+    "buttons"
   ],
   "sources": [
     {
@@ -374,6 +398,22 @@
       "publisher": "Ministry of Justice Design System",
       "howUsed": "The card is the only content of the page, has one kind of button, and its heading has to make the interruption clear to screen readers.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "What are work item statuses, priorities, and resolutions?",
+      "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-statuses-priorities-and-resolutions/",
+      "publisher": "Atlassian Support",
+      "howUsed": "The usual results: Done, Won’t do, Duplicate, and Cannot reproduce. Basis for close-with-a-result.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Closing an issue",
+      "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue",
+      "publisher": "GitHub Docs",
+      "howUsed": "Closing sets Done, Not planned or Duplicate, depending on the reason chosen with the close button.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1001,6 +1041,137 @@
       "height": 620,
       "width": "container",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "close-with-a-result",
+      "name": "Close with a result (resolution)",
+      "usefulness": 60,
+      "idea": "Closing asks how it ended: done, duplicate, will not do. Then the one thing that result needs.",
+      "bestFor": "Tasks, tickets, faults, cases and leads that others look up again, or that are counted in reports",
+      "avoidWhen": "A plain to-do list. There a tick is enough, and a question at every tick is ignored",
+      "tradeoffs": {
+        "gains": [
+          "The next person finds what solved it",
+          "Reports can tell done from given up",
+          "Duplicates lead to the task that goes on",
+          "Open steps and running timers are settled"
+        ],
+        "costs": [
+          "Two or three presses more than a tick",
+          "Forced text turns into “done” and “ok” if you ask for too much",
+          "The list of results has to be kept short"
+        ]
+      },
+      "seenIn": [
+        "Jira: resolutions Done, Won’t do, Duplicate, Cannot reproduce",
+        "GitHub: close as completed, not planned or duplicate"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "On the page: a split button. “Close task”, and an arrow with the four results",
+          "Dialog title, a question: “How did this task end?”",
+          "First, on a grey ground, what is still open: 2 steps, your running timer. Each with its usual answer in a menu",
+          "Result: four radio buttons, each with a few words of meaning",
+          "Under them only what the chosen result needs. Done: “What solved it?”. Duplicate: a search for the other task, similar ones first. Will not do: a reason and an optional note. Cannot reproduce: “What did you try?”",
+          "Foot: Keep it open, and a button that names the result: “Close as duplicate”"
+        ],
+        "flow": [
+          "Press Close task and choose a result, or take the result straight from the arrow menu",
+          "Fill the one field",
+          "Press Close as done. The dialog closes, and the page says how it ended, by whom, when, and what became of the open steps",
+          "A message offers Undo for some seconds. After that Reopen stands where Close task was"
+        ],
+        "behaviour": [
+          "Nothing is chosen in advance when it opens from Close task, because people would leave it and the reports would be worthless",
+          "From the arrow menu the result is chosen and the cursor is in its field",
+          "Loose ends come first and only when there are any. Usual answers: steps move to a new task, the timer stops and is logged",
+          "A result asks for one thing at most. Optional things are marked as optional",
+          "Changing the result keeps what was typed for the others",
+          "Duplicate: the followers move to the other task, and both tasks link to each other. A closed task can be chosen too, and says that it is closed",
+          "“What solved it” is what search finds first when somebody has the same fault",
+          "The button can always be pressed. If something is missing, it marks the field and goes there",
+          "A press outside does not close the dialog",
+          "Undo brings back steps and timer too. Reopen keeps the old result in the history",
+          "Up to five results in one team. More, and people take the first one"
+        ],
+        "states": [
+          "Done, from the menu",
+          "Nothing chosen yet",
+          "Menu open on the split button",
+          "Duplicate with the other task",
+          "Will not do, with a reason",
+          "Something missing: error at the field",
+          "No loose ends: the grey part is left out",
+          "Closed: result, link, who and when, Reopen",
+          "Task still open"
+        ],
+        "keyboard": [
+          "Tab: loose ends, result, field, buttons",
+          "Arrow keys: between results",
+          "Down in the search: through similar tasks, Enter takes one",
+          "Escape: keeps the task open"
+        ],
+        "phone": "A sheet. Results in one column with rows of 48 px, menus of the loose ends under their text, both buttons side by side at the bottom.",
+        "a11y": [
+          "The results are a radio group with a name",
+          "Each menu says what it is for: “What happens to the open steps”",
+          "Errors are tied to their field and get the focus",
+          "After closing, the focus is on the title of the task"
+        ],
+        "copy": [
+          "“How did this task end?”, not “Select resolution”",
+          "“Will not do” with “Decided against it”: say each result in plain words",
+          "“Keep it open”, not “Cancel”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with the four results as large rows; the chosen one opens its field"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same dialog"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "Reply “close as duplicate of MOB-88” in the thread, and the bot confirms"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "close MOB-93 --as duplicate --of MOB-88; it asks when something is missing"
+        }
+      ],
+      "alternatives": [
+        "cancel-and-settle",
+        "do-it-and-offer-undo",
+        "move-things-first",
+        "say-what-it-does"
+      ],
+      "states": [
+        "default",
+        "not-chosen",
+        "menu",
+        "duplicate",
+        "will-not-do",
+        "missing",
+        "no-loose-ends",
+        "closed",
+        "task-open"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "projects",
+        "support",
+        "crm",
         "any"
       ]
     },

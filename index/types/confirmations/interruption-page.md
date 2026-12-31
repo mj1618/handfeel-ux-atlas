@@ -3,7 +3,7 @@
 
 A full page in another colour says one thing. One button goes on, a link goes back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Final or unlikely steps inside long applications and services, for people who come once and often on a phone.

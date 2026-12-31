@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open with menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } main { width: min(760px, 100%); margin: 0 auto; padding: var(--sp-10) var(--sp-6) 420px; }
+  .file { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .file > .ui-icon { flex: none; width: 28px; height: 28px; } .file .ui-two { flex: 1; min-width: 0; } .file .ui-two > span { font-size: var(--fs-16); font-weight: 600; }
+  #with .am { flex: 0 0 24px; } .am { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--strong); color: var(--on-strong); font-size: 13px; line-height: 1; font-weight: 600; } .am--t { background: var(--c1); color: var(--surface); } .am--g { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); } @media (min-width: 641px) { #with { width: 360px; } } #with .ui-menu__item { min-height: 44px; } #with small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  #out { margin: var(--sp-4) 0 0; } #out:empty { display: none; }
+  @media (max-width: 640px) { main { padding: var(--sp-6) var(--sp-4); } .file { flex-wrap: wrap; padding: var(--sp-4); } .file .ui-two { flex-basis: 60%; } #split { width: 100%; } #split > :first-child { flex: 1; } }
+</style>
+</head>
+<body>
+<main><div class="file"><i data-ui-icon="table"></i><span class="ui-two"><span>Price list 2027</span><small>Spreadsheet, 2.4 MB</small></span>
+<span class="ui-btn-group" id="split"><button class="ui-btn ui-btn--primary" type="button" id="main"></button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" id="arrow" data-ui-menu="with" data-ui-align="end" data-ui-anchor="split" aria-label="Open with another app"><i data-ui-icon="chevron-down sm"></i></button></span></div>
+<div id="out" role="status"></div></main>
+<div class="ui-menu ui-menu--sheet" id="with" popover aria-label="Open with"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+document.addEventListener('click', e => { if (e.target.closest('[data-away]')) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+/* The two headings say what happens to your changes: that is the real difference. */
+const none = st === 'no-apps', apps = { harrow: ['H', '', 'Harrow app'], tablo: ['T', 'am--t', 'Tablo'], web: [ui.icon('globe', 'sm'), 'am--g', 'This browser' ] };
+let last = none ? 'web' : 'harrow', open = '';
+const am = a => '<span class="am ' + a[1] + '" aria-hidden="true">' + a[0] + '</span>', item = k => { const a = apps[k]; return '<button class="ui-menu__item" type="button" data-app="' + k + '">' + am(a) + '<span>' + a[2] + '</span>' + (k === last ? '<span class="ui-menu__end">Last used</span>' : '') + '</button>'; };
+const copy = t => '<button class="ui-menu__item" type="button" data-copy="' + t + '">' + ui.icon('download') + '<span>Download as ' + t + '</span></button>';
+function draw() { const a = apps[last]; $('#main').textContent = last === 'web' ? 'Open here' : 'Open in ' + a[2]; const rest = Object.keys(apps).filter(k => k !== last && (k === 'web' || !none));
+  $('#with').innerHTML = '<div class="ui-menu__label">Edit this file. Changes are saved here</div>' + item(last) + rest.map(item).join('') + (none ? '<button class="ui-menu__item" type="button" data-get>' + am(apps.harrow) + '<span>Harrow app<small>Not on this computer</small></span><span class="ui-menu__end">Get it</span></button>' : '') + '<div class="ui-menu__sep"></div><div class="ui-menu__label">Take a copy. Changes stay in your copy</div>' + copy('Excel file') + copy('PDF');
+  $('#out').innerHTML = open ? '<div class="ui-alert ui-alert--info">' + ui.icon('external') + '<div class="ui-alert__body"><p class="ui-alert__title">You are editing in ' + open + '</p><p>Changes show up here when you save there.</p></div><button class="ui-btn ui-btn--sm" type="button" id="end">I am done</button></div>' : ''; }
+const start = k => { last = k; open = k === 'web' ? '' : apps[k][2]; draw(); if (k === 'web') ui.toast('The file opens in this tab'); };
+$('#main').onclick = () => start(last);
+$('#with').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#with')); if (b.dataset.app) { start(b.dataset.app); $('#main').focus(); } if (b.dataset.copy) ui.toast('Your copy is in the downloads folder'); if ('get' in b.dataset) ui.toast('The download page opens in a new tab'); });
+$('#out').addEventListener('click', e => { if (e.target.id === 'end') { open = ''; draw(); $('#main').focus(); } });
+if (st === 'editing-elsewhere') { last = 'tablo'; open = 'Tablo'; } draw(); if (st !== 'editing-elsewhere') document.addEventListener('DOMContentLoaded', () => setTimeout(() => ui.show($('#with'), $('#arrow'), { align: 'end', from: $('#split') }), 60));
+</script>
+</body>
+</html>

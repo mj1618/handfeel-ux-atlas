@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close with a result</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .top { display: flex; align-items: flex-start; gap: var(--sp-3) var(--sp-5); flex-wrap: wrap; } .top > div { flex: 1 1 320px; min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top h1:focus { outline: 0; } .top p { margin-top: 4px; }
+  .ended { display: grid; gap: 4px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow-wrap: anywhere; } .ended[hidden] { display: none; } .ended h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 8px; } .steps { margin: 0; padding: 0; list-style: none; } .steps li { padding: 7px 0; border-top: 1px solid var(--line); } .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .part .ui-dl { margin: 0; }
+  #ask { --top: max(20px, 5dvh); width: min(560px, calc(100vw - 32px)); }
+  @media (min-width: 641px) { #ask { margin-top: var(--top); max-height: calc(100dvh - var(--top) - 16px); } }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .ask legend { float: left; width: 100%; padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-strong); } .ask legend + * { clear: both; }
+  .loose { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .loose h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .loose .l { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px var(--sp-4); padding: 6px 0; } .loose .l + .l { border-top: 1px solid var(--line); } .loose small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .loose .ui-select select { min-width: 164px; }
+  .res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); } .res small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .ask .ui-textarea { min-height: 64px; } .ask .ui-listbox { max-height: 190px; }
+  @media (max-width: 640px) {
+    .page { padding: var(--sp-4); } .top .ui-btn-group { width: 100%; } .top .ui-btn-group .ui-btn:first-child { flex: 1; } #ask { width: 100vw; } .res { grid-template-columns: minmax(0, 1fr); gap: 0; } .res .ui-choice { min-height: 48px; align-items: center; }
+    .loose { padding: var(--sp-3); } .loose .l { grid-template-columns: minmax(0, 1fr); } .loose .ui-select, .loose .ui-select select { width: 100%; } #ask .ui-dialog__foot .ui-btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Projects</a></li><li><a href="#x">Mobile app</a></li></ol></nav>
+  <div class="top"><div><h1 id="title" tabindex="-1">Photo upload stops at 2 MB</h1><p class="ui-muted" id="under"></p></div>
+    <span class="ui-btn-group" id="split"><button class="ui-btn ui-btn--primary" type="button" id="close">Close task</button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" id="more" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="split" aria-label="Close with a result"><i data-ui-icon="chevron-down sm"></i></button></span>
+    <button class="ui-btn" type="button" id="reopen" hidden>Reopen</button></div>
+  <section class="ended" id="ended" aria-label="How it ended" hidden></section>
+  <section class="part"><h2>What happens</h2><p>Photos larger than 2 MB never finish. The bar stops at 99% and no message is shown. Two customers wrote about it this week.</p></section>
+  <section class="part"><h2>Steps</h2><ul class="steps" id="steps"></ul></section>
+  <section class="part"><h2>Details</h2><dl class="ui-dl ui-dl--start"><dt>Assigned to</dt><dd>James Fairweather</dd><dt>Followers</dt><dd>Maya Cohen, Samir Haddad, Priya Nair</dd><dt>Due</dt><dd>8 January</dd></dl></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ways" popover><div class="ui-menu__label">Close as</div><button class="ui-menu__item" data-way="done"><i data-ui-icon="check"></i><span>Done</span></button><button class="ui-menu__item" data-way="dup"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-menu__item" data-way="wont"><i data-ui-icon="x"></i><span>Will not do</span></button><button class="ui-menu__item" data-way="cant"><i data-ui-icon="search"></i><span>Cannot reproduce</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-labelledby="ask-h">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h">How did this task end?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Keep it open"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><form class="ask" id="form" novalidate></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep it open</button><button class="ui-btn ui-btn--primary" form="form" id="go">Close task</button></div>
+</dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const WAYS = { done: ['Done', 'It works now'], dup: ['Duplicate', 'Another task covers it'], wont: ['Will not do', 'Decided against it'], cant: ['Cannot reproduce', 'Tried, but it did not happen'] };
+  const TASKS = [['MOB-88', 'Large photos fail to send', 'Bettina Okonkwo, open'], ['MOB-61', 'Upload bar stops before the end', 'James Fairweather, open'], ['MOB-97', 'Photo is turned on its side after upload', 'Philippa Vandersteen-Achebe, open'], ['MOB-42', 'Allow photos up to 10 MB', 'James Fairweather, closed on 3 December']];
+  const WHY = ['No longer needed', 'Costs more than it brings', 'Works as intended', 'Another reason'];
+  const steps = () => [['Find the limit in the upload service', true], ['Raise it to 20 MB', true], ['Show a message when a photo is too large', true], ['Test on older phones', false], ['Tell the two customers', false]];
+  let list = steps(), timer = true, closed = null, way = '', text = {}, dup = '', why = '', loose = { steps: 'task', timer: 'log' };
+  const left = () => list.filter((s) => !s[1]);
+  function page() {
+    $('under').innerHTML = closed ? `<span class="ui-status ui-status--${closed.way === 'done' ? 'done' : 'stopped'}">Closed</span>` : `<span class="ui-status ui-status--part">In progress</span>${timer ? ' &nbsp;Your timer is running, 0:48' : ''}`;
+    $('steps').innerHTML = list.map(([t, ok, moved]) => `<li><span class="ui-status ${ok ? 'ui-status--done' : moved ? 'ui-status--stopped' : ''}">${t}${moved ? `, ${moved}` : ''}</span></li>`).join('');
+    $('split').hidden = !!closed; $('reopen').hidden = !closed; $('ended').hidden = !closed;
+    if (closed) $('ended').innerHTML = `<h2>${WAYS[closed.way][0]}</h2>${closed.text}<p class="ui-small ui-muted">Closed by you, today at 2:41 pm.${closed.also ? ` ${closed.also}` : ''}</p>`;
+  }
+
+  /* ---------- The dialog: loose ends, the result, then the one thing this result needs ---------- */
+  const choose = (id, name, opts, v) => `<span class="ui-select ui-select--sm"><select id="${id}" aria-label="${name}">${opts.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+  function ends() {
+    const n = left().length; if (!n && !timer) return '';
+    return `<section class="loose" aria-labelledby="loose-h"><h3 id="loose-h">Still open</h3>${n ? `<div class="l"><span>${n} ${n === 1 ? 'step' : 'steps'}<small>${left().map((s) => s[0]).join(', ')}</small></span>${choose('l-steps', 'What happens to the open steps', [['task', 'Move to a new task'], ['drop', 'Close them too']], loose.steps)}</div>` : ''}${timer ? `<div class="l"><span>Your timer<small>Running for 48 minutes</small></span>${choose('l-timer', 'What happens to the timer', [['log', 'Stop and log it'], ['throw', 'Stop, do not log']], loose.timer)}</div>` : ''}</section>`;
+  }
+  const err = (id, t) => `<p class="ui-error" id="${id}" hidden>${ui.icon('alert', 'sm')}<span>${t}</span></p>`;
+  const area = (id, label, hint, error) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}${hint ? ` <span class="ui-label__hint">${hint}</span>` : ''}</label><textarea class="ui-textarea" id="${id}" rows="2" aria-describedby="${id}-e">${esc(text[id] ?? '')}</textarea>${error ? err(`${id}-e`, error) : ''}</div>`;
+  const EXTRA = {
+    done: () => area('solved', 'What solved it?', '', 'Write one line, so the next person finds the answer.'),
+    dup: () => `<div class="ui-field"><label class="ui-label" for="dup">Which task covers it?</label><div class="ui-combo" data-ui-combo id="dup-box"><div class="ui-control"><input class="ui-input" id="dup" placeholder="Name or number" autocomplete="off" aria-describedby="dup-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show tasks"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Tasks"><div class="ui-listbox__label">Similar tasks</div>${TASKS.map(([id, t, d]) => `<div class="ui-option" role="option" data-value="${id}" data-label="${id} ${t}"${id === dup ? ' aria-selected="true"' : ''}><span class="ui-two"><span>${t}</span><small>${id}, ${d}</small></span></div>`).join('')}</div></div>${err('dup-e', 'Choose the task that stays open.')}<p class="ui-help">The 3 followers move over to that task.</p></div>`,
+    wont: () => `<div class="ui-field"><label class="ui-label" for="why">Why not?</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option>${WHY.map((w) => `<option${w === why ? ' selected' : ''}>${w}</option>`).join('')}</select></span>${err('why-e', 'Choose a reason. The followers get to read it.')}</div>${area('note', 'Note', 'Optional')}`,
+    cant: () => area('tried', 'What did you try?', '', 'Write what you tried, so nobody repeats it.') };
+  function extra() { $('extra').innerHTML = way ? EXTRA[way]() : ''; ui.enhance($('extra')); $('go').textContent = way ? `Close as ${WAYS[way][0].toLowerCase()}` : 'Close task'; }
+  function fill(w) {
+    way = w ?? '';
+    $('form').innerHTML = `${ends()}<fieldset><legend id="res-l">Result</legend><div class="res" role="radiogroup" aria-labelledby="res-l" aria-describedby="res-e">${Object.entries(WAYS).map(([k, [t, d]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${k}"${k === way ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span><small>${d}</small></span></label>`).join('')}</div>${err('res-e', 'Choose how it ended.')}</fieldset><div id="extra" class="ui-stack"></div>`;
+    extra();
+  }
+  const FIRST = { done: 'solved', dup: 'dup', wont: 'why', cant: 'tried' };
+  function ask(w) { fill(w); ui.open('ask', $('split').hidden ? null : $('close')); (w ? $(FIRST[w]) : document.querySelector('[name="way"]')).focus(); }
+  const show = (id, on) => { const e = $(id); if (e) e.hidden = !on; };
+  $('form').addEventListener('change', (e) => { const t = e.target; if (t.name === 'way') { way = t.value; show('res-e', false); extra(); } if (t.id === 'l-steps') loose.steps = t.value; if (t.id === 'l-timer') loose.timer = t.value; if (t.id === 'why') { why = t.value; if (why) { show('why-e', false); t.removeAttribute('aria-invalid'); } } });
+  $('form').addEventListener('input', (e) => { if (e.target.matches('textarea')) { text[e.target.id] = e.target.value; if (e.target.value.trim()) { show(`${e.target.id}-e`, false); e.target.removeAttribute('aria-invalid'); } } });
+  $('form').addEventListener('ui:change', (e) => { if (e.target.id === 'dup-box') { dup = e.detail.value || ''; if (dup) { show('dup-e', false); $('dup').removeAttribute('aria-invalid'); } } });
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!way) { show('res-e', true); document.querySelector('[name="way"]').focus(); return; }
+    const id = FIRST[way], ok = way === 'dup' ? dup : way === 'wont' ? why : (text[id] ?? '').trim(); if (!ok) { show(`${id}-e`, true); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); return; }
+    finish(); ui.close('ask'); ui.settle(document.querySelector('.page')); $('title').focus();
+    ui.toast(`Closed as ${WAYS[way][0].toLowerCase()}`, { action: 'Undo', onAction: () => { back(); $('close').focus(); } });
+  });
+  let was = null;
+  function finish() {
+    was = { list, timer }; const n = left().length, also = [], t = TASKS.find((x) => x[0] === dup);
+    if (n) { const to = loose.steps === 'task' ? 'moved to MOB-104' : 'not done'; list = list.map((s) => (s[1] ? s : [s[0], false, to])); also.push(loose.steps === 'task' ? `${n} steps moved to MOB-104.` : `${n} steps were not done.`); }
+    if (timer) { also.push(loose.timer === 'log' ? '48 minutes logged.' : ''); timer = false; }
+    const words = { done: () => `<p>${esc(text.solved)}</p>`, dup: () => `<p>Goes on in <a class="ui-link" href="#x">${t[0]} ${esc(t[1])}</a></p>`, wont: () => `<p>${esc(why)}${text.note?.trim() ? `. ${esc(text.note)}` : ''}</p>`, cant: () => `<p>${esc(text.tried)}</p>` };
+    closed = { way, text: words[way](), also: also.filter(Boolean).join(' ') }; page();
+  }
+  function back() { if (was) ({ list, timer } = was); closed = null; page(); ui.say('The task is open again'); }
+  $('close').onclick = () => ask(); $('ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) { ui.hide($('ways')); ask(b.dataset.way); } });
+  $('reopen').onclick = () => { closed = null; list = list.map((s) => (s[2] === 'not done' ? [s[0], false] : s)); page(); $('close').focus(); ui.toast('Open again. The result stays in the history'); };
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  page();
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state;
+    if (s === 'closed') { way = 'dup'; dup = 'MOB-88'; finish(); return; }
+    if (s === 'menu') { setTimeout(() => $('more').click(), 60); return; }
+    if (s === 'task-open') return;
+    if (s === 'no-loose-ends') { list = list.map((x) => [x[0], true]); timer = false; page(); }
+    if (s === 'duplicate') dup = 'MOB-88';
+    if (s === 'default' || s === 'no-loose-ends') text.solved = 'The limit in the upload service was 2 MB. It is 20 MB now.';
+    ask({ duplicate: 'dup', 'will-not-do': 'wont', missing: 'done' }[s] ?? (s === 'not-chosen' ? undefined : 'done'));
+    if (s === 'missing') $('form').requestSubmit();
+  }));
+}
+</script>
+</body>
+</html>

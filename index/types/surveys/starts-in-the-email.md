@@ -3,7 +3,7 @@
 
 Press a number in the email. That answer is saved, and the page offers the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who seldom visit: after a purchase, a stay, a repair, or once a year
@@ -72,6 +72,7 @@ The five numbers share the width of the email in one row, 56 px high. The page i
 
 - phone: The same email. In a text message: answer with a number from 1 to 5, then a link.
 - watch: The notification of the message with the five numbers as quick answers.
+- Equivalent to [Post-purchase question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/question-after-buying.md): One question on the thank-you page, right after the order. One press answers it.
 
 ## Also consider
 

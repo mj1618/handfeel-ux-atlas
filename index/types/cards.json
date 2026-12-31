@@ -3,7 +3,7 @@
  "name": "Cards and containers",
  "section": "foundations-elements",
  "job": "Show which things on a page belong together, with a box or without one.",
- "summary": "Card, header and footer, clickable card, rows in one card, status card, separate cards, inset panel, or only space.",
+ "summary": "Card, header and footer, clickable, opening in place, rows in one card, status, separate, inset panel, or only space.",
  "usefulness": 93,
  "aka": [
   "card",
@@ -29,7 +29,12 @@
   "service card",
   "health card",
   "alert card",
-  "action required card"
+  "action required card",
+  "expandable card",
+  "accordion card",
+  "collapsible card",
+  "card that opens",
+  "expandable tile"
  ],
  "tags": [
   "card",
@@ -79,6 +84,11 @@
    "if": "The same page is used on a phone",
    "use": "edge-to-edge-on-phone",
    "because": "Cards lose their sides under 480 px and rows gain about 32 px."
+  },
+  {
+   "if": "People want a little more about one card, and a page of its own would be too much",
+   "use": "opens-in-place",
+   "because": "The details come to the card, and the other cards stay in sight."
   },
   {
    "if": "Something inside a card supports it: a breakdown, details to copy, options of a switch",
@@ -157,6 +167,13 @@
     "One, under the reason",
     "Only its button",
     "An old state shown as new"
+   ],
+   "opens-in-place": [
+    "Border you can press",
+    "Few, fewer when open",
+    "In the part that opens",
+    "The short part, to open",
+    "Too much put inside"
    ]
   }
  },
@@ -166,7 +183,6 @@
   "Picture on top, on the left, or none",
   "Header with or without a line under it",
   "Two halves in one card with a line between them",
-  "A card that folds: put an accordion heading in the header",
   "Square, wide or equal height in a row"
  ],
  "pitfalls": [
@@ -278,6 +294,22 @@
    "publisher": "GitHub Docs",
    "howUsed": "Separate names for waiting, running, failed and finished, so that \"no answer yet\" is not shown as a failure.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Expandable Cards",
+   "url": "https://ui.aceternity.com/components/expandable-card",
+   "publisher": "Aceternity UI",
+   "howUsed": "A card that grows on a press to show more, in a list and in a grid. Basis for the way that grows over its neighbours.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Expandable Card",
+   "url": "https://www.mongodb.design/component/expandable-card/live-example",
+   "publisher": "MongoDB LeafyGreen",
+   "howUsed": "A card in a product design system that opens downward to show its content. Basis for the part below that opens.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1263,6 +1295,126 @@
     720
    ],
    "previewPhone": "web/foundations-elements/cards/previews/edge-to-edge-on-phone-phone.jpg"
+  },
+  {
+   "id": "opens-in-place",
+   "name": "Expandable card (opens in place)",
+   "usefulness": 60,
+   "idea": "Press the card and it grows to show more, without leaving the page.",
+   "bestFor": "Overviews of projects, plans, orders or people where a glance at the next few facts is often enough",
+   "avoidWhen": "The details are a whole page of work, or people compare the details of many cards",
+   "tradeoffs": {
+    "gains": [
+     "The place on the page is kept",
+     "Short cards stay short, so more of them fit",
+     "No new page to load and no way back to find"
+    ],
+    "costs": [
+     "The part below pushes the next row down",
+     "Links to one open card need extra work",
+     "Cards of uneven height in one row"
+    ]
+   },
+   "seenIn": [
+    "Aceternity UI: cards that grow in a list and in a grid",
+    "MongoDB LeafyGreen: an expandable card that opens downward"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Short part, always there: name (16 px, strong), customer, progress on the left and due date on the right",
+     "An icon at the top right that says which way it is: an arrow down for “opens below”, two arrows apart for “grows over”",
+     "Way 1, part below opens: a thin line, then the next three tasks with dates, lead, money spent, and Open project",
+     "Way 2, grows over its neighbours: the same name larger, a close button, one sentence of news, tasks on the left, facts on the right, Open project"
+    ],
+    "flow": [
+     "Press anywhere on the short part",
+     "Way 1: the part below slides open in 0.3 seconds. The arrow turns. Press the short part again to close",
+     "Way 2: the card grows from its own place over the whole group in a quarter of a second. Close, Escape or a press outside brings it back to where it was",
+     "Open project leads to the page for everything else"
+    ],
+    "behaviour": [
+     "Way 1 lets several cards be open at once. Neighbours in the row keep their height, only the rows below move",
+     "Way 2 has one open card. Nothing else on the page moves, unless the card is taller than the group",
+     "Choose way 1 for up to about six lines, way 2 when the details need two columns",
+     "One way in a product, never both. The demo shows both to compare them",
+     "The short part stays the same when open, so people see that it is the same card",
+     "Load the details when the card is first opened, and keep them",
+     "Never open on hover",
+     "Buttons for work sit in the open part, not on the short part, because all of that is the target",
+     "With reduced motion the card changes at once"
+    ],
+    "states": [
+     "One open, the others closed",
+     "All closed",
+     "Grown over its neighbours",
+     "Loading: three grey lines in the open part, the short part stays readable",
+     "Did not load: a sentence and Try again, inside the open part only"
+    ],
+    "keyboard": [
+     "Tab: from card to card, and through the links of an open one",
+     "Enter or Space: open, and close again in way 1",
+     "Escape: closes the grown card, focus goes back to the card it came from"
+    ],
+    "phone": "One column. Way 1 works the same and is the better one here. In way 2 the card fills the screen, with name and close button fixed at the top.",
+    "a11y": [
+     "Way 1: a button in the heading with aria-expanded and aria-controls. The closed part cannot be reached by keyboard",
+     "Way 2: role dialog named by the card, focus moves in, the cards underneath are inert",
+     "The name of the button is only the name of the card"
+    ],
+    "copy": [
+     "No “Read more”: the arrow and the whole card say it",
+     "Close button for screen readers: “Close Stock system”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "accordions",
+     "how": "A row that opens below, or a sheet from the bottom for longer details"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same; way 2 fills the group, not the screen"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The focused tile grows after a moment and pushes the others aside"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A press opens the details on a screen of their own"
+    }
+   ],
+   "alternatives": [
+    "clickable-card",
+    "accordions/details-link",
+    "data-tables/opens-in-the-row",
+    "list-and-detail/peek-from-a-table"
+   ],
+   "states": [
+    "default",
+    "closed",
+    "grown",
+    "loading",
+    "failed"
+   ],
+   "height": 690,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/foundations-elements/cards/opens-in-place.html",
+   "preview": "web/foundations-elements/cards/previews/opens-in-place.jpg",
+   "previewSize": [
+    1000,
+    639
+   ],
+   "previewPhone": "web/foundations-elements/cards/previews/opens-in-place-phone.jpg"
   },
   {
    "id": "inset-well",

@@ -75,6 +75,6 @@ One column: gift cards, the rest, then the sum with the button.
 
 ## Also consider
 
-- [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-at-checkout.md) in Loyalty points and referrals: On the payment page, choose how many points to use and see the total drop.
+- [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-at-checkout.md) in Loyalty points, referrals and delivery pass: On the payment page, choose how many points to use and see the total drop.
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Add a gift card to your account](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers/add-to-account-balance.md): Type the code once; its money joins your balance and comes off the next order.

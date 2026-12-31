@@ -85,6 +85,7 @@ One column. The button fills the width of the band and the quiet link stands cen
 - [Hero with common questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 - [Multi-column footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
 - Alternative to [Large statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections/large-statement.md) in Text and content sections on marketing pages: One strong sentence in very large type fills the whole band.
+- Alternative to [Hiring line with a job count](https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections/hiring-line-with-count.md) in Careers sections: One line says you are hiring and how many jobs are open, with a link to them.
 
 ## Tested by agents, not by people
 

@@ -77,4 +77,4 @@ Same list. The mark “Goes off too” moves under the name, and the buttons are
 
 - [Feature cards with switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/feature-switch-cards.md): One card per part of the product with a switch. The menu at the side changes as you press.
 - [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/dependent-fields.md): Fill or limit one field from the answer in another, so nobody types or picks it twice.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.

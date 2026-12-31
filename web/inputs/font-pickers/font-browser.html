@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font browser with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips .fav { margin-left: auto; }
+  .rows { margin: 0; padding: 0; list-style: none; height: 420px; overflow-y: auto; overscroll-behavior: contain; }
+  .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); }
+  .row > button:first-child { display: grid; gap: 2px; min-width: 0; padding: 12px 8px 12px 20px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+  .row > button:first-child:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
+  .row b { font-size: 30px; line-height: 42px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .row small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .row:hover { background: var(--wash-1); } .row.is-on { background: var(--wash-accent); }
+  .star { margin-right: 14px; } .star[aria-pressed="true"] { color: var(--accent); background: none; } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .wait b { color: transparent; } .wait b::before { content: ""; display: block; width: 46%; height: 20px; margin: 11px 0; border-radius: 4px; background: var(--surface-2); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); margin-top: -1px; position: relative; background: var(--surface); }
+  .none { display: grid; justify-items: center; gap: 10px; padding: 96px 20px; text-align: center; } .none p { margin: 0; }
+  @media (max-width: 640px) {
+    .top { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; } .chips .fav { margin: 0; order: -1; } .chips .ui-btn { flex: none; }
+    .row > button:first-child { padding-left: 16px; } .row b { font-size: 24px; line-height: 34px; } .star { margin-right: 6px; } .rows { height: 380px; } .foot { padding: 12px 16px; } .foot span { display: none; } .foot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<section class="panel" aria-label="Choose a font">
+  <div class="top">
+    <div class="ui-field"><label class="ui-label" for="own">Try your own words</label><input class="ui-input" id="own" value="Spring price list 2027" maxlength="60" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="q">Font name</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Any" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="chips" role="group" aria-label="Kind of font" id="chips"></div>
+  </div>
+  <ul class="rows" id="rows" aria-label="Fonts"></ul>
+  <div class="foot"><span class="ui-small ui-muted" id="count" role="status"></span><button class="ui-btn ui-btn--primary" id="use"></button></div>
+</section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), rows = $('#rows'), own = $('#own'), q = $('#q');
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  const stars = new Set([font('Georgia', 'serif'), font('Futura', 'Century Gothic', 'sans'), font('Rockwell', 'mono')].map((f) => f.name));
+  let kind = '', only = false, used = font('Georgia', 'serif').name, on = used, wait = false;
+  const words = () => own.value.trim() || 'Spring price list 2027';
+  const chips = () => { $('#chips').innerHTML = [['', 'All'], ...Object.entries(KIND)].filter(([k]) => !k || FONTS.some((f) => f.kind === k)).map(([k, n]) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-k="${k}" aria-pressed="${!only && k === kind}">${n}</button>`).join('') + `<button class="ui-btn ui-btn--sm ui-btn--toggle fav" data-fav aria-pressed="${only}">${ui.icon('star', 'sm')}Favourites</button>`; };
+  const draw = () => {
+    const t = q.value.trim(), hit = FONTS.filter((f) => (only ? stars.has(f.name) : !kind || f.kind === kind) && (!t || ui.matches(f.name, t))).sort((a, b) => (b.name === used) - (a.name === used));
+    rows.innerHTML = hit.map((f) => `<li class="row ${f.name === on ? 'is-on' : ''} ${wait ? 'wait' : ''}" data-f="${ui.escape(f.name)}"><button aria-pressed="${f.name === on}" aria-label="${ui.escape(f.name)}, ${KIND[f.kind]}"><b style="font-family:${ui.escape(f.css)}">${ui.escape(words())}</b><small>${ui.escape(f.name)}${f.name === used ? ', in use now' : ''}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon star" aria-pressed="${stars.has(f.name)}" aria-label="Favourite: ${ui.escape(f.name)}">${ui.icon('star')}</button></li>`).join('')
+      || `<li class="none"><p>${t ? `No ${only ? 'favourite' : kind ? KIND[kind].toLowerCase() + ' font' : 'font'} is called “${ui.escape(t)}”.` : 'No favourites yet. Press the star beside a font.'}</p><button class="ui-btn" data-all>Show all fonts</button></li>`;
+    $('#count').textContent = hit.length === 1 ? '1 font' : hit.length + ' fonts'; go();
+  };
+  const go = () => { $('#use').textContent = on === used ? 'In use' : 'Use ' + on; $('#use').disabled = on === used; };
+  $('#chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const f = 'fav' in b.dataset; if (f) only = !only; else { kind = b.dataset.k; only = false; } rows.scrollTop = 0; chips(); draw(); $(f ? '[data-fav]' : `[data-k="${kind}"]`).focus({ preventScroll: true }); };
+  rows.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('all' in b.dataset) { q.value = ''; kind = ''; only = false; chips(); draw(); q.focus(); return; }
+    const li = b.closest('li'), n = li.dataset.f;
+    if (b.matches('.star')) { stars.has(n) ? stars.delete(n) : stars.add(n); b.setAttribute('aria-pressed', stars.has(n)); return; }
+    on = n; rows.querySelectorAll('.row').forEach((r) => { r.classList.toggle('is-on', r === li); r.firstElementChild.setAttribute('aria-pressed', r === li); }); go();
+  };
+  rows.addEventListener('dblclick', (e) => { if (e.target.closest('.row > button:first-child')) $('#use').click(); });
+  rows.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], li = e.target.closest('.row'); if (!d || !li) return; e.preventDefault(); const to = d > 0 ? li.nextElementSibling : li.previousElementSibling; to?.children[[...li.children].indexOf(e.target)]?.focus(); });
+  own.oninput = () => rows.querySelectorAll('b').forEach((b) => { b.textContent = words(); });
+  q.oninput = draw;
+  const take = (n) => { used = on = n; draw(); };
+  $('#use').onclick = () => { const was = used; take(on); rows.scrollTop = 0; rows.querySelector('button')?.focus({ preventScroll: true }); ui.toast(`${on} is now the font of your price list.`, { action: 'Undo', onAction: () => take(was) }); };
+  document.addEventListener('ui:state', () => { const s = ui.state; only = s === 'favourites'; wait = s === 'loading'; q.value = s === 'nothing-found' ? 'Gorgia' : ''; kind = ''; chips(); draw(); });
+})();
+</script>
+</body>
+</html>

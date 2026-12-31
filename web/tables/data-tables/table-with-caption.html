@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table with a caption</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-8); align-content: start; }
+.t { --_row: 40px; }
+.t caption { padding: 0 0 var(--sp-3); text-align: left; white-space: normal; }
+.t caption b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.t caption span { display: block; max-width: 68ch; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; text-wrap: pretty; }
+.t tbody tr:hover { background: none; }
+.t tbody th { font-weight: var(--fw-medium); }
+.t :is(td, th) { padding-block: 9px; line-height: 20px; } .t thead th { padding-block: 0; }
+.t sup { line-height: 0; } .t sup a, .notes a { color: var(--accent); text-underline-offset: 2px; } .t sup a { padding: 6px 9px; margin-right: -5px; }
+.notes { display: grid; gap: 2px; margin: var(--sp-3) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.notes li { max-width: 90ch; border-radius: var(--r-sm); outline-offset: 2px; } .notes li:target, .notes li:focus { color: var(--text); }
+.try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); align-items: start; }
+.parts > div { min-width: 0; } .parts h2 { margin: 0 0 var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.parts .t { --_row: 36px; } .parts .t :is(td, th) { padding-block: 7px; } .parts .t caption b { font-size: var(--fs-14); line-height: 20px; }
+.parts h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.shown { display: inline-block; padding: 2px 8px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); font-size: var(--fs-13); line-height: 20px; }
+.gone td { height: 120px; text-align: center; color: var(--text-muted); }
+.notes .ui-link { min-height: 24px; }
+.phone { display: none; }
+@media (max-width: 900px) { .parts { grid-template-columns: minmax(0, 1fr); } }
+@container ui-table (max-width: 640px) {
+  .phone { display: inline; } .t.ui-table--reflow { display: block; } .t.ui-table--reflow caption { display: block; } .t.ui-table--reflow tbody { display: block; border-top: 1px solid var(--line-press); }
+  .t.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; }
+  .t.ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; } .t.ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .t.ui-table--reflow tbody [data-m="status"] { grid-row: 3; margin: 0; color: var(--text-muted); }
+  .t.ui-table--reflow tbody.gone tr, .t.ui-table--reflow tbody.gone td { display: block; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <h1 class="ui-sr">Table with a caption</h1>
+  <section>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow t" id="low" aria-describedby="notes">
+      <caption><b id="cap"></b><span id="how"></span></caption>
+      <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Supplier</th><th scope="col">Arrives</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Price</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <ul class="notes" id="notes"><li>Prices in Australian dollars, with GST. A dash means not ordered yet.</li><li id="note-a" tabindex="-1"><a href="#mark-a" id="back" aria-label="Back to the figure">a</a>&nbsp; Counted by hand on 22 December. All others come from the till.</li><li>Source: stock list of the Newcastle store, 28 December 2026, 9:00 am.</li></ul>
+    <div class="try"><label for="sup">Try it. Supplier:</label><span class="ui-select ui-select--sm"><select id="sup"></select></span><button class="ui-btn ui-btn--sm" type="button" id="copy"><i data-ui-icon="copy"></i>Copy table</button></div>
+  </section>
+  <section class="parts" aria-label="The three kinds of caption">
+    <div><h2>Title above</h2><div class="ui-tablewrap"><table class="ui-table t"><caption><b>Delivery prices, from 1 January 2027</b></caption><thead><tr><th scope="col">Delivery</th><th scope="col" class="is-num">Price</th></tr></thead><tbody><tr><th scope="row">Standard</th><td class="is-num">$9.50</td></tr><tr><th scope="row">Express</th><td class="is-num">$16.00</td></tr><tr><th scope="row">Same day</th><td class="is-num">$24.00</td></tr></tbody></table></div></div>
+    <div><h2>Note below: units and source</h2><div class="ui-tablewrap"><table class="ui-table t" aria-describedby="n2"><caption><b>Rain jacket sizes</b></caption><thead><tr><th scope="col">Size</th><th scope="col" class="is-num">Chest</th><th scope="col" class="is-num">Length</th></tr></thead><tbody><tr><th scope="row">S</th><td class="is-num">96</td><td class="is-num">69</td></tr><tr><th scope="row">M</th><td class="is-num">102</td><td class="is-num">71</td></tr><tr><th scope="row">L</th><td class="is-num">110</td><td class="is-num">73</td></tr></tbody></table></div><p class="notes" id="n2">In centimetres, measured on the jacket. Source: Harbour Textiles.</p></div>
+    <div><h2>Hidden, for screen readers</h2><h3>Opening hours</h3><div class="ui-tablewrap"><table class="ui-table t"><caption id="hid" class="ui-sr">Opening hours of the Newcastle store, by day</caption><thead><tr><th scope="col">Day</th><th scope="col" class="is-num">Open</th></tr></thead><tbody><tr><th scope="row">Monday to Friday</th><td class="is-num">9 am to 6 pm</td></tr><tr><th scope="row">Saturday</th><td class="is-num">9 am to 4 pm</td></tr><tr><th scope="row">Sunday</th><td class="is-num">Closed</td></tr></tbody></table></div>
+      <p class="notes"><span>The heading already says it, so the caption is only read out. <button class="ui-link" type="button" id="reveal" aria-expanded="false">Show the caption</button></span></p></div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ROWS = [['Wool rug, natural', 'Decor', 'Paper Lane', '10 Jan', 2, 249], ['Shoe rack, black', 'Furniture', 'Lindqvist and Daughters', '8 Jan', 3, 79], ['Cotton towel, sage', 'Bathroom', 'Northgate Trading', '5 Jan', 5, 25], ['Bathrobe, sand', 'Clothing', 'Lindqvist and Daughters', '6 Jan', 9, 99], ['Waterproof hooded rain jacket with taped seams and travel pouch, navy', 'Clothing', 'Harbour Textiles', '', 12, 159]];
+  const from = () => $('sup').value, seen = () => ROWS.filter((r) => !from() || r[2] === from());
+  $('sup').innerHTML = `<option value="">All</option>${[...new Set(ROWS.map((r) => r[2])), 'Oak and Iron'].sort().map((s) => `<option>${s}</option>`).join('')}`;
+  /* The caption says what is in the table now, so it changes with the filter. */
+  const title = () => `Products to reorder${from() ? ` from ${from()}` : ''}, 28 December 2026`;
+  const how = () => { const n = seen().length; return !n ? '' : `${from() ? `${n} of ${ROWS.length} products` : `${n} products`} with fewer than 15 left.${n > 1 ? ' The lowest stock comes first.' : ''}`; };
+  function draw() {
+    const rows = seen(); $('cap').textContent = title(); $('how').textContent = how(); $('rows').className = rows.length ? '' : 'gone';
+    $('rows').innerHTML = rows.length ? rows.map(([n, c, s, d, q, p], i) => `<tr><th scope="row" data-m="title">${esc(n)}</th><td data-m="meta">${c}</td><td data-m="status">${s}</td><td>${d || '<span aria-hidden="true" class="ui-muted">–</span><span class="ui-sr">Not ordered yet</span>'}</td><td class="is-num" data-m="meta-end">${n.startsWith('Wool') ? '<sup><a href="#note-a" id="mark-a" aria-label="Note a">a</a></sup>' : ''}${q}<span class="phone"> in stock</span></td><td class="is-num" data-m="end">${ui.money(p)}</td></tr>`).join('') : `<tr><td colspan="6">Nothing to reorder from ${esc(from())}.</td></tr>`;
+    $('note-a').hidden = !rows.some((r) => r[0].startsWith('Wool'));
+  }
+  $('sup').onchange = () => { draw(); ui.say(`${title()}. ${how()}`); };
+  document.addEventListener('click', (e) => { const a = e.target.closest('#mark-a, #back'); if (!a) return; e.preventDefault(); const to = a.id === 'back' ? $('mark-a') : $('note-a'); to.scrollIntoView({ block: 'nearest' }); to.focus(); });
+  $('copy').onclick = async () => {
+    const notes = [...$('notes').children].filter((l) => !l.hidden).map((l) => l.textContent.replace(/\s+/g, ' ').trim());
+    const text = [title(), how(), '', ['Product', 'Category', 'Supplier', 'Arrives', 'In stock', 'Price'].join('\t'), ...seen().map((r) => r.map((x, i) => (i === 5 ? x.toFixed(2) : x || '–')).join('\t')), '', ...notes].join('\n');
+    try { await navigator.clipboard.writeText(text); ui.toast('Copied with its caption and notes'); } catch { ui.toast('Copying is blocked here. Select the table and copy it.', { kind: 'warn' }); }
+  };
+  const reveal = (on) => { $('hid').className = on ? '' : 'ui-sr'; $('hid').innerHTML = on ? '<i class="shown">Opening hours of the Newcastle store, by day</i>' : 'Opening hours of the Newcastle store, by day'; $('reveal').textContent = on ? 'Hide the caption' : 'Show the caption'; $('reveal').setAttribute('aria-expanded', on); };
+  $('reveal').onclick = () => reveal($('reveal').getAttribute('aria-expanded') !== 'true');
+  if (ui.state === 'filtered') $('sup').value = 'Lindqvist and Daughters'; if (ui.state === 'nothing-left') $('sup').value = 'Oak and Iron';
+  draw(); if (ui.state === 'hidden-shown') reveal(true);
+}
+</script>
+</body>
+</html>

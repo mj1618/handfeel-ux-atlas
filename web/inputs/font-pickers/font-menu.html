@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font menu with previews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+  .cap { margin: 0 0 12px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  /* The page the font is chosen for */
+  .doc { padding: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+  .doc h3 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; font-weight: 400; }
+  .doc p { margin: 0 0 18px; }
+  .doc dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); } .doc dd { margin: 0; text-align: right; }
+  @media (max-width: 760px) { .stage { padding: 20px 16px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .doc { padding: 24px 20px; } .doc h3 { font-size: 28px; } }
+  .ed { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 440px; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+  .bar .sp { flex: 1; }
+  .fb { justify-content: space-between; min-width: 0; } .fb > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .fb { width: 212px; }
+  .page { display: grid; justify-items: start; gap: 14px; max-width: 520px; padding: 32px; }
+  .page button { max-width: 100%; padding: 2px 6px; margin: 0 -6px; border: 0; border-radius: 3px; background: none; color: inherit; font-size: 17px; line-height: 1.55; text-align: left; overflow-wrap: anywhere; cursor: text; }
+  .page button:first-child { font-size: 36px; line-height: 1.25; }
+  .page button[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #pop { width: 300px; } #pop .ui-listbox { max-height: 336px; }
+  .find { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 44px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .find input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text); font: inherit; outline: 0; }
+  .ui-option__text { font-size: 18px; line-height: 26px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  .forms .ui-btn { width: 100%; } .forms .ui-label { display: block; margin-bottom: 6px; } .forms p { margin: 6px 0 0; }
+  @media (max-width: 860px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .ed { min-height: 330px; } .bar { flex-wrap: wrap; } .bar .sp { display: none; } .bar .fb { order: -1; width: auto; flex: 1 1 100%; } .page { padding: 20px; } .page button { min-height: 44px; } .page button:first-child { font-size: 30px; }
+    .forms { grid-template-columns: minmax(0, 1fr); } #pop { width: 100%; } #pop .ui-listbox { max-height: 40vh; } .find input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ed">
+  <div class="bar" role="toolbar" aria-label="Text">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="b" aria-pressed="false" aria-label="Bold"><i data-ui-icon="bold"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="i" aria-pressed="false" aria-label="Italic"><i data-ui-icon="italic"></i></button>
+    <span class="sp"></span>
+    <button class="ui-btn fb" id="main" data-ui-popover="pop" data-ui-align="end"><span></span><i data-ui-icon="chevron-down sm"></i></button>
+  </div>
+  <div class="page" role="group" aria-label="Page. Press a part to mark it">
+    <button aria-pressed="true">Spring price list</button>
+    <button aria-pressed="false">Prices are valid from 2 March to 31 May 2027. Orders over $500 are delivered free.</button>
+    <button aria-pressed="false">Office chair, height adjustable: $249.00</button>
+  </div>
+</div>
+<div class="forms">
+  <section><h2 class="cap">In a form</h2><span class="ui-label" id="l1">Invoice font</span><button class="ui-btn fb" id="form" data-ui-popover="pop" aria-labelledby="l1 form"><span></span><i data-ui-icon="chevron-down sm"></i></button></section>
+  <section><h2 class="cap">Several fonts marked</h2><span class="ui-label" id="l2">Font</span><button class="ui-btn fb" id="mixed" data-ui-popover="pop" aria-labelledby="l2 mixed"><span class="ui-muted"></span><i data-ui-icon="chevron-down sm"></i></button></section>
+  <section><h2 class="cap">Font is missing</h2><span class="ui-label" id="l3">Font</span><button class="ui-btn fb" id="gone" data-ui-popover="pop" aria-labelledby="l3 gone" aria-describedby="gone-p"><span></span><i data-ui-icon="chevron-down sm"></i></button><p class="ui-small" id="gone-p"></p></section>
+  <section><h2 class="cap">Disabled</h2><span class="ui-label" id="l4">Font</span><button class="ui-btn fb" id="off" disabled aria-labelledby="l4 off" aria-describedby="off-p"><span></span><i data-ui-icon="chevron-down sm"></i></button><p class="ui-small ui-muted" id="off-p">Set by your company template.</p></section>
+</div>
+<div class="ui-popover ui-popover--flush ui-popover--sheet" id="pop" popover aria-label="Choose a font">
+  <label class="find"><i data-ui-icon="search sm"></i><input id="q" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find a font" placeholder="Find a font" autocomplete="off" spellcheck="false"></label>
+  <div class="ui-listbox" id="list" role="listbox" aria-label="Fonts"></div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), parts = [...document.querySelectorAll('.page button')], pop = $('#pop'), q = $('#q'), list = $('#list');
+// A demo may not load font files, so it uses what is on the computer: each line is one kind of look, and the first font found there takes the place.
+  const KIND = { sans: 'Sans serif', serif: 'Serif', slab: 'Slab serif', display: 'Display', hand: 'Handwriting', mono: 'Monospace' };
+  const LOOKS = [['sans', 'Helvetica Neue|Segoe UI|Roboto'], ['sans', 'Arial|Liberation Sans'], ['sans', 'Avenir Next|Century Gothic|URW Gothic'], ['sans', 'Futura|Tw Cen MT'], ['sans', 'Gill Sans|Gill Sans MT|Candara'], ['sans', 'Optima|Corbel'], ['sans', 'Verdana|DejaVu Sans'], ['sans', 'Trebuchet MS|Ubuntu'],
+    ['serif', 'Georgia|Noto Serif|DejaVu Serif'], ['serif', 'Times New Roman|Liberation Serif'], ['serif', 'Palatino|Palatino Linotype'], ['serif', 'Baskerville|Constantia'], ['serif', 'Hoefler Text|Cambria'], ['serif', 'Didot|Bodoni MT'], ['serif', 'Charter|Sitka Text'], ['serif', 'Cochin|Garamond'],
+    ['slab', 'Rockwell|Rockwell Nova'], ['slab', 'American Typewriter'], ['slab', 'Superclarendon'], ['display', 'Copperplate|Copperplate Gothic Light'], ['display', 'Impact|Haettenschweiler'], ['display', 'Avenir Next Condensed|Arial Narrow|Bahnschrift Condensed'], ['display', 'Phosphate|Broadway'],
+    ['hand', 'Snell Roundhand|Segoe Script|Dancing Script'], ['hand', 'Bradley Hand|Ink Free'], ['hand', 'Noteworthy|Segoe Print|Comic Sans MS'], ['hand', 'Marker Felt|Gabriola'], ['mono', 'Menlo|Consolas|DejaVu Sans Mono'], ['mono', 'Courier New|Liberation Mono'], ['mono', 'Andale Mono|Lucida Console']];
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const wide = (family, text = 'mmMwWliI10RQg&') => { pen.font = '72px ' + family; return pen.measureText(text).width; };
+  const found = (n) => ['monospace', 'serif'].some((g) => Math.abs(wide(`"${n}", ${g}`) - wide(g)) > .5);
+  const BASE = { sans: 'sans-serif', serif: 'serif', slab: 'serif', display: 'sans-serif', hand: 'cursive', mono: 'monospace' };
+  const FONTS = LOOKS.map(([kind, names]) => ({ kind, name: names.split('|').find(found) })).filter((f) => f.name);
+  for (const [kind, name, css] of [['sans', 'System sans', 'sans-serif'], ['serif', 'System serif', 'serif'], ['mono', 'System mono', 'monospace'], ['hand', 'System handwriting', 'cursive']]) if (!FONTS.some((f) => f.kind === kind)) FONTS.push({ kind, name, css });
+  FONTS.forEach((f) => { f.css ??= `'${f.name}', ${BASE[f.kind]}`; }); FONTS.sort((a, b) => a.name.localeCompare(b.name));
+  const font = (...names) => { for (const n of names) { const f = FONTS.find((x) => x.name === n) ?? FONTS.find((x) => x.kind === n); if (f) return f; } return FONTS[0]; };
+  const looks = [font('Georgia', 'serif'), font('Arial', 'sans'), font('Arial', 'sans')].map((f) => ({ f, b: false, i: false })), past = [];
+  let recent = [font('Futura', 'Century Gothic', 'slab'), font('Baskerville', 'Constantia', 'mono')], at = 0, who = 'main', user = false;
+  const others = { form: font('Avenir Next', 'Segoe UI', 'sans'), mixed: null, gone: 'Kestrel Sans' };
+  const paint = (n, f = looks[n].f) => { Object.assign(parts[n].style, { fontFamily: f.css, fontWeight: looks[n].b ? 700 : 400, fontStyle: looks[n].i ? 'italic' : 'normal' }); };
+  const label = (id, text) => { $('#' + id + ' > span').textContent = text; };
+  const draw = () => {
+    parts.forEach((p, n) => { paint(n); p.setAttribute('aria-pressed', n === at); });
+    label('main', looks[at].f.name); $('#main').setAttribute('aria-label', 'Font: ' + looks[at].f.name); $('#b').setAttribute('aria-pressed', looks[at].b); $('#i').setAttribute('aria-pressed', looks[at].i); $('#undo').disabled = !past.length;
+    label('form', others.form.name); label('mixed', others.mixed?.name ?? 'Several fonts'); label('off', font('Georgia', 'serif').name);
+    const lost = typeof others.gone === 'string'; label('gone', lost ? others.gone : others.gone.name); $('#gone-p').textContent = lost ? `Not on this computer. Shown in ${font('Arial', 'sans').name}.` : '';
+  };
+  const change = (fn) => { past.push(structuredClone(looks)); fn(); draw(); };
+  const undo = () => { const l = past.pop(); if (l) { looks.splice(0, 3, ...l); draw(); ui.say('Undone'); } };
+  const now = () => (who === 'main' ? looks[at].f : others[who]);
+  const row = (f) => `<div class="ui-option" role="option" data-f="${ui.escape(f.name)}" aria-selected="${f.name === now()?.name}"><span class="ui-option__text" style="font-family:${ui.escape(f.css)}">${ui.escape(f.name)}</span>${ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ui-option__check')}</div>`;
+  const rows = () => {
+    const t = q.value.trim(), group = (name, l) => l.length ? `<div class="ui-listbox__label">${name}</div>${l.map(row).join('')}` : '';
+    if (t) { const hit = FONTS.filter((f) => ui.matches(f.name + ' ' + KIND[f.kind], t)); list.innerHTML = hit.length ? hit.map(row).join('') : `<p class="ui-listbox__none">No font matches “${ui.escape(t)}”. Try a kind, such as serif.</p>`; if (!hit.length) ui.say('No font found'); }
+    else { const used = [...new Set(looks.map((l) => l.f.name))].map((n) => font(n)), rec = recent.filter((f) => !used.some((u) => u.name === f.name)).slice(0, 3); list.innerHTML = group('In this document', used) + group('Recent', rec) + group('All fonts', FONTS); }
+    user = false; nav.refresh(); if (!t) { const c = nav.all().find((o) => o.getAttribute('aria-selected') === 'true'); if (c) nav.set(c, false); }
+  };
+  const nav = ui.listbox(q, list, { pick(o) {
+    const f = font(o.dataset.f); recent = [f, ...recent.filter((r) => r.name !== f.name)].slice(0, 5);
+    if (who === 'main') { if (f.name !== looks[at].f.name) change(() => { looks[at] = { ...looks[at], f }; }); } else others[who] = f;
+    ui.hide(pop); draw(); ui.say(f.name + ' chosen');
+  } });
+  q.addEventListener('keydown', (e) => { if (/^(Arrow|Page)/.test(e.key)) user = true; }, true);
+  list.addEventListener('pointermove', (e) => { user = e.pointerType === 'mouse'; }, true);
+  list.addEventListener('ui:active', (e) => { if (user && who === 'main' && e.detail.option) paint(at, font(e.detail.option.dataset.f)); });
+  list.addEventListener('pointerleave', () => draw());
+  q.addEventListener('input', rows);
+  for (const id of ['main', 'form', 'mixed', 'gone']) $('#' + id).addEventListener('click', () => { who = id; q.value = ''; rows(); });
+  pop.addEventListener('toggle', (e) => { if (e.newState === 'closed') draw(); });
+  parts.forEach((p, n) => p.addEventListener('click', () => { at = n; draw(); }));
+  $('#b').onclick = () => change(() => { looks[at] = { ...looks[at], b: !looks[at].b }; }); $('#i').onclick = () => change(() => { looks[at] = { ...looks[at], i: !looks[at].i }; }); $('#undo').onclick = undo;
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('input')) { e.preventDefault(); undo(); } });
+  draw();
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'menu-closed') return; queueMicrotask(() => requestAnimationFrame(() => { who = 'main'; if (s === 'nothing-found') q.value = 'hevetica'; rows(); ui.show(pop, $('#main'), { align: 'end' }); })); });
+})();
+</script>
+</body>
+</html>

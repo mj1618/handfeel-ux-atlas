@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsored item in a feed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, figure { margin: 0; } ul { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  .spon { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: 600 var(--fs-12)/18px var(--font-ui); cursor: pointer; position: relative; } .spon::after { content: ""; position: absolute; inset: -11px -8px; } .spon:hover { background: var(--surface-2); } .spon svg { width: 14px; height: 14px; }
+  #why { width: 280px; } #why p { font-size: var(--fs-14); line-height: 20px; } #why p + p { margin-block: 6px 14px; }
+
+  .feed { width: min(720px, 100% - 32px); margin-inline: auto; padding-block: 32px 72px; } .feed h1 { margin-bottom: 8px; font-size: 24px; line-height: 32px; }
+  .item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 4px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); } .item > * { grid-column: 1; }
+  .item .pic { grid-column: 2; grid-row: 1 / 4; width: 148px; height: 104px; border-radius: var(--r-md); display: grid; place-items: center; background: color-mix(in oklab, var(--t) 16%, var(--surface)); color: color-mix(in oklab, var(--t) 70%, var(--text)); } .item .pic svg { width: 40px; height: 40px; } .item .pic svg.big { width: 74px; height: 84px; } .pic .k { fill: var(--t); } .pic .k2 { fill: color-mix(in oklab, var(--t) 70%, var(--text)); } .pic .ln { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 24px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .item h2 { font-size: 18px; line-height: 25px; text-wrap: pretty; } .item h2 a { color: var(--text); text-decoration: none; } .item h2 a::after { content: ""; position: absolute; inset: 0; } .item h2 a:hover { text-decoration: underline; text-underline-offset: 3px; } .item .meta { z-index: 1; justify-self: start; } .item > p:not(.meta) { color: var(--text-muted); line-height: 21px; }
+  .gone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 14px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .feed > .ui-btn { margin-top: 24px; }
+  @media (max-width: 640px) { .feed { padding-top: 20px; } .item { grid-template-columns: minmax(0, 1fr) 88px; gap: 4px 16px; padding-block: 18px; } .item .pic { width: 88px; height: 88px; } .item .pic svg { width: 32px; height: 32px; } .item .pic svg.big { width: 60px; height: 68px; } .item h2 { font-size: 16px; line-height: 22px; } .item > p:not(.meta) { grid-column: 1 / 3; } .feed > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="feed" aria-labelledby="h"><h1 id="h">New for small businesses</h1><ul id="list"></ul><button class="ui-btn" type="button" id="more">Show more stories</button></section>
+
+<div class="ui-popover" id="why" popover aria-label="About this advert"><p><b id="why-who"></b> paid for this place.</p><p class="ui-small ui-muted" id="why-text"></p><button class="ui-btn" type="button" id="hide">Hide this advert</button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const chair = `<svg class="big" viewBox="0 0 100 110" aria-hidden="true"><path class="k" d="M30 10h40l6 44H24z"/><path class="k2" d="M22 58h56v12H22z"/><path class="ln" d="M50 70v20M50 90L24 100M50 90l26 10M50 90v14M20 44v14M80 44v14"/></svg>`;
+const van = '<svg viewBox="0 0 100 70" class="big" aria-hidden="true"><path class="k" d="M6 12h56v42H6z"/><path class="k2" d="M62 24h16l14 16v14H62z"/><circle cx="26" cy="56" r="7" class="ln"/><circle cx="74" cy="56" r="7" class="ln"/></svg>';
+const STORIES = [['Getting paid', 4, 'How to get your invoices paid on time', 'Most late payers are not short of money. The invoice went to the wrong person.', 'receipt', 1], ['Hiring', 6, 'Five things to check before you hire your first person', 'Insurance, a contract, and three things people find out too late.', 'user-plus', 6], ['Costs', 3, 'Cash or card: what each one costs you', 'We added up a week of takings in a cafe with 900 customers.', 'card', 3], ['Tax', 5, 'How long to keep receipts', 'Five years for most of them, and a photo is enough.', 'folder', 4], ['Selling', 7, 'Write a quote that wins the job', 'Say what is not included. It makes the rest easier to believe.', 'edit', 5],
+  ['Getting paid', 4, 'Deposits: how much to ask for, and when', 'A third at the start is common, and hardly anybody is surprised.', 'wallet', 1], ['Stock', 5, 'Count your stock without closing the shop', 'One shelf a day, always at the same time.', 'box', 6], ['Hiring', 8, 'A first week that new people remember', 'Have the desk, the passwords and one real task ready.', 'calendar-check', 3], ['Costs', 4, 'What a second van really costs', 'Fuel is the small part. Here is the whole sum.', 'truck', 4], ['Tax', 6, 'Working from home: what you can claim', 'Two ways to work it out, and which one suits whom.', 'home', 5]];
+const ADS = [{ who: 'Northgate Office', title: 'Chairs for long days: try one for 30 days', text: 'Delivered in the city within two days. We pick it up again for free.', pic: chair, c: 2, why: 'It is shown to everybody who reads this page. What you read elsewhere is not used.' }, { who: 'Harrow Vans', title: 'Lease a van from $129 a week', text: 'Servicing and tyres included. Three months at least.', pic: van, c: 4, why: 'It is shown because you are in Australia. What you read elsewhere is not used.' }];
+const list = document.getElementById('list'), more = document.getElementById('more'), why = document.getElementById('why'); let hidden = new Set(), pages = 1, asked;
+const story = ([kind, min, title, text, icon, c]) => `<li class="item"><p class="meta">${kind}, ${min} min</p><h2><a href="#x" data-go="the story">${title}</a></h2><p>${text}</p><span class="pic" style="--t:var(--c${c})">${ui.icon(icon)}</span></li>`;
+const paid = (a, i) => hidden.has(i) ? `<li class="gone" data-ad="${i}"><span>${a.who} is hidden.</span><button class="ui-btn ui-btn--sm" type="button" data-undo="${i}">Undo</button></li>`
+  : `<li class="item" data-ad="${i}"><div class="meta"><button class="spon" type="button" data-ui-popover="why" data-i="${i}" aria-label="Sponsored by ${a.who}. About this advert">Sponsored${ui.icon('info', 'sm')}</button><span>${a.who}</span></div><h2><a href="#x" rel="sponsored nofollow" data-go="the page of ${a.who}">${a.title}</a></h2><p>${a.text}</p><span class="pic" style="--t:var(--c${a.c})">${a.pic}</span></li>`;
+/* one paid item after every two, then every five stories: never first, never two together */
+function draw() { let out = ''; STORIES.slice(0, pages * 5).forEach((s, i) => { out += story(s); const ad = i % 5 === 1 ? (i - 1) / 5 : -1; if (ad >= 0 && ui.state !== 'no-advert') out += paid(ADS[ad], ad); }); list.innerHTML = out; more.hidden = pages > 1; }
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('.spon'); if (s) { asked = +s.dataset.i; document.getElementById('why-who').textContent = ADS[asked].who; document.getElementById('why-text').textContent = ADS[asked].why; }
+  const u = e.target.closest('[data-undo]'); if (u) { hidden.delete(+u.dataset.undo); swap(+u.dataset.undo, '.spon'); }
+}, true);
+function swap(i, focus) { const li = list.querySelector(`[data-ad="${i}"]`); li.insertAdjacentHTML('afterend', paid(ADS[i], i)); const now = li.nextElementSibling; li.remove(); now.querySelector(focus).focus({ preventScroll: true }); ui.settle(now); }
+document.getElementById('hide').addEventListener('click', () => { ui.hide(why); hidden.add(asked); swap(asked, '[data-undo]'); ui.say(ADS[asked].who + ' is hidden'); });
+more.addEventListener('click', () => { pages = 2; const n = list.children.length; draw(); list.children[n].querySelector('a').focus({ preventScroll: true }); });
+document.addEventListener('ui:state', () => { pages = 1; hidden = new Set(ui.state === 'advert-hidden' ? [0] : []); draw(); });
+
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-go]'); if (a) { e.preventDefault(); ui.toast('This would open ' + a.dataset.go); } });
+</script>
+</body>
+</html>
