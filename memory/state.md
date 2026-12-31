@@ -1,6 +1,17 @@
 # State
 
-As of 2026-12-28. Everything that was half finished is finished: built, tested and passing `check.mjs`.
+As of 2026-12-31. **Nothing is half finished.** All work is on `main`, GitHub's check passes, and nothing waits in a branch or pull request. 406 web types with 2,822 options and 301 device components are built.
+
+**Where the work stands**
+- **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose. **Reviewing** has to be done again: see the next point.
+- **The review method changed on 2026-12-30.** Judge as a person, not as a bot: `skills/handfeel-ux-atlas/references/people.md`, `docs/REVIEWING.md`, `scripts/glance.mjs`. No type has been reviewed that way yet, so the first few are also a test of the method: look at what comes back before you start many. 209 types have an older review (`node scripts/status.mjs --again`), 197 none.
+- **What comes next** is in [next.md](next.md).
+
+**Starting in a fresh copy or worktree:** `npm install && npx playwright install chromium`, then `node scripts/status.mjs`. Work in small commits and push to `main`; generated files only with `npm run index`. The owner's own checkout has a commit hook that stops private words. A fresh clone has not: read your diff for names, emails and paths before you commit.
+
+**Only on the owner's computer:** `.parked/`, about 38 unfinished drafts of device components that were set aside on purpose. Nothing depends on them.
+
+**The old web address** is served by the repo `mj1618/handfeel-ui-library` (`build.mjs` and a workflow, copied text files are refreshed on Mondays). It checks out this repo by name, so after another rename change it there too.
 
 What is planned, built and tested is read from the files: [index/status.md](../index/status.md) or `node scripts/status.mjs`. Do not keep such lists here.
 

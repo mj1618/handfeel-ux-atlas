@@ -1,7 +1,7 @@
 export const meta = {
   name: 'handfeel-ux-atlas-build-web',
   description: 'Build web index types, then have a fresh agent test all options side by side, fix and record',
-  whenToUse: 'args: { repo, scratch, notes?, lanes? (most agents at a time), review? (false = build only), batches (most valuable first): [{ key, types: [{ id, variants }] }] }',
+  whenToUse: 'args: { repo, scratch, notes?, lanes? (most agents at a time), review? (false = build only), batches (most valuable first): [{ key, built? (true = review only, for types that exist), types: [{ id, variants }] }] }',
   phases: [{ title: 'Build' }, { title: 'Test side by side' }, { title: 'Second look' }],
 }
 const { repo, scratch, batches, notes = '', lanes = 16, review = true } = args // review: false builds only; the tests come later

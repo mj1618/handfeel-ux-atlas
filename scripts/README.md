@@ -16,6 +16,9 @@ Every browser script starts its own server on a free port and its own browser, s
 | `node scripts/build-index.mjs [--check] [--strict]` | Generate `index/` with a page per type and per option in `index/types/`, `llms.txt`, `llms-full.txt` |
 | `node scripts/glance.mjs <address...> --out <dir> [--state key]` | The first look of a review: the first screen blurred and sharp, with a count of words and things to press |
 | `node scripts/drive.mjs <address> <steps> --out <dir>` | Use a demo with real input and record it |
+| `node scripts/sheet.mjs <type...> --out <prefix>` | Contact sheets, 30 pictures each, to look over a wave |
+| `node scripts/plan-wave.mjs <wave.json> --out <plan.json>` | Before a building wave: briefs into `backlog.json`, pieces of the map into a plan. Then run the workflow `build-from-map` |
+| `node scripts/link-pieces.mjs <result.json>` | After it: write into the map where each piece was built |
 | `node scripts/measure.mjs <address>` | Numbers for `review.json` |
 
 A builder runs `check`, then `shots`. A tester runs `drive` and `measure`. Whoever merges runs `build-index`.

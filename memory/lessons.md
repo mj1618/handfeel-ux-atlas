@@ -18,5 +18,9 @@
 - Every push used to cancel the check that was running, so none ever finished. That is why only pull requests cancel now.
 - Agents that start scripts in the repo folder leave `*.err`, `*.log` and `goals.json` in the root. They are rubbish: do not commit them.
 
+- A Pages run that failed at "deploy" fails again when it is run again, because it then finds two uploads. Start a new run: `gh workflow run pages.yml`.
+- GitHub forwards the old address of a renamed repo, but not its Pages address. After a rename follow the old links in a browser at once.
+- Publish a wave from its own git worktree: copy finished folders in, check, index, commit, push to `main`. Half-built types of other agents then stay out.
+
 **The machine**
 - With load above about twice the number of cores, tests give wrong timings. Start nothing new and find the cause.
